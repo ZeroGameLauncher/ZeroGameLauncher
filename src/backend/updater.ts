@@ -26,10 +26,9 @@ const DOWNLOADS = `${REPO_URL}/releases/latest/download`
 /** The signed description of a build, and the build itself */
 const system =
   (isWindows ? 'Windows' : isMac ? 'macOS' : 'Linux') +
-  (process.arch === 'arm64' ? '-ARM64' : isMac ? '-Intel' : '')
+  (process.arch === 'arm64' ? '-ARM64' : '-x64')
 const PROGRAM_FILE = `Zero-${system}-Portable.${isWindows ? 'zip' : 'tar.gz'}`
-// Without the system for Windows
-const INFO_FILE = `update-${system}.json`.toLowerCase().replace('-windows', '')
+const INFO_FILE = `update-${system}.json`.toLowerCase()
 const CHECK_MS = 12 * 60 * 60_000
 /**
  * Puts the new Zero.app in place of the old one, which is given with the update

@@ -57,7 +57,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { machine: windows-2025, system: Windows }
+          - { machine: windows-2025, system: Windows-x64 }
           - { machine: windows-11-arm, system: Windows-ARM64 }
     steps:
       - uses: actions/checkout@v6
@@ -74,7 +74,7 @@ jobs:
           if-no-files-found: error
 
   # The oldest Ubuntu, for the widest range of systems. The scripts also work on
-  # macOS: add macos-latest as macOS-ARM64 and macos-15-intel as macOS-Intel.
+  # macOS: add macos-latest as macOS-ARM64 and macos-15-intel as macOS-x64.
   unix:
     runs-on: ${{ matrix.machine }}
     timeout-minutes: 20
@@ -82,7 +82,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { machine: ubuntu-22.04, system: Linux }
+          - { machine: ubuntu-22.04, system: Linux-x64 }
           - { machine: ubuntu-22.04-arm, system: Linux-ARM64 }
     steps:
       - uses: actions/checkout@v6
@@ -101,7 +101,7 @@ jobs:
           echo "::notice::$(du -m $file | cut -f1) MB $file"
       - uses: actions/upload-artifact@v6
         with:
-          name: release-${{ matrix.system }}
+          name: Zero-${{ matrix.system }}-tar.gz
           path: Zero-*-Portable.*
           compression-level: 0
           if-no-files-found: error
@@ -114,9 +114,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { machine: ubuntu-22.04, system: Linux }
+          - { machine: ubuntu-22.04, system: Linux-x64 }
           # The newer one does not allow Chromium's sandbox to every program
-          - { machine: ubuntu-24.04, system: Linux }
+          - { machine: ubuntu-24.04, system: Linux-x64 }
           - { machine: ubuntu-24.04-arm, system: Linux-ARM64 }
     env:
       TEST: node .github/scripts/test-portable-unix.mjs Zero-${{ matrix.system }}-Portable.tar.gz
@@ -124,7 +124,7 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/download-artifact@v7
         with:
-          name: release-${{ matrix.system }}
+          name: Zero-${{ matrix.system }}-tar.gz
       - name: Test the packaged app
         run: |
           install='sudo apt-get install -y --no-install-recommends xvfb openbox'
@@ -139,7 +139,7 @@ jobs:
       fail-fast: false
       matrix:
         windows:
-          - { machine: windows-2025, system: Windows }
+          - { machine: windows-2025, system: Windows-x64 }
           - { machine: windows-11-arm, system: Windows-ARM64 }
         part: [start, play, launch, update]
     steps:
@@ -162,7 +162,7 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/download-artifact@v7
         with:
-          name: Zero-Windows-Portable
+          name: Zero-Windows-x64-Portable
           path: dist/Zero
       - name: Measure with a large library
         shell: pwsh
@@ -176,8 +176,8 @@ jobs:
     strategy:
       matrix:
         include:
-          - { system: Windows, type: zip, level: 7 }
-          - { system: Windows, type: 7z, level: 9 }
+          - { system: Windows-x64, type: zip, level: 7 }
+          - { system: Windows-x64, type: 7z, level: 9 }
           - { system: Windows-ARM64, type: zip, level: 7 }
     steps:
       - uses: actions/download-artifact@v7
@@ -196,7 +196,7 @@ jobs:
           '::notice::{0:N0} MB {1}' -f ((Get-Item "../$file").Length / 1MB), $file
       - uses: actions/upload-artifact@v6
         with:
-          name: release-${{ matrix.system }}-${{ matrix.type }}
+          name: Zero-${{ matrix.system }}-${{ matrix.type }}
           path: Zero-*-Portable.*
           compression-level: 0
           if-no-files-found: error
@@ -212,7 +212,7 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/download-artifact@v7
         with:
-          pattern: release-*
+          pattern: Zero-*-{zip,7z,tar.gz}
           path: dist
           merge-multiple: true
       - name: Sign for the updater
@@ -232,4 +232,9 @@ jobs:
           } else {
             # The same version again, with newer files
             gh release upload $tag $files --repo $repo --clobber
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            # Files whose names are no longer used
+            gh release view $tag --repo $repo --json assets --jq '.assets[].name' |
+              Where-Object { $_ -notin (Split-Path $files -Leaf) } |
+              ForEach-Object { gh release delete-asset $tag $_ --repo $repo --yes }
           }
