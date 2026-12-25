@@ -91,6 +91,8 @@ import { getSystemInfo } from './utils/systeminfo'
 import { backendEvents } from './backend_events'
 import { wikiGameInfoStore } from './wiki_game_info/electronStore'
 import { clearImagesCache } from './images_cache'
+import { cleanStorePages } from './store_pages'
+import { withTimeout } from './utils/with_timeout'
 import EasyDl from 'easydl'
 
 import { deviceNameCache, vendorNameCache } from './utils/systeminfo/gpu'
@@ -232,6 +234,7 @@ export async function handleExit(relaunch?: Electron.RelaunchOptions) {
   mainWindow?.hide()
   await gogPresence.deletePresence()
   await stopAureliaDaemonOnExit()
+  await withTimeout(cleanStorePages(), 3000, undefined)
 
   if (relaunch) app.relaunch(relaunch)
   app.exit()

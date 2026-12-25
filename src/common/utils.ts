@@ -4,6 +4,17 @@ export const REPO_URL = 'https://github.com/HattDroid/ZeroGameLauncher'
 export const NEW_ISSUE_URL = `${REPO_URL}/issues/new`
 export const EOS_OVERLAY = '98bc04bc842e4906993fd6d6644ffb8d'
 
+/** The site of each store, by the name its pages are stored under */
+export const STORE_DOMAINS: Record<string, string> = {
+  epic: 'epicgames.com',
+  gog: 'gog.com',
+  amazon: 'gaming.amazon.com',
+  zoom: 'zoom-platform.com',
+  itchio: 'itch.io',
+  steam: 'steampowered.com',
+  'humble-bundle': 'humblebundle.com'
+}
+
 export const storeMap = {
   legendary: 'epic',
   gog: 'gog',

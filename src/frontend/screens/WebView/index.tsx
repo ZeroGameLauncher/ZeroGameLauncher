@@ -13,6 +13,7 @@ import { useNavigate, useLocation, useParams } from 'react-router-dom'
 
 import { ITCHIO_OAUTH_REDIRECT_URI } from 'common/types/itchio'
 import type { NileLoginData } from 'common/types/nile'
+import { STORE_DOMAINS } from 'common/utils'
 import { UpdateComponent } from 'frontend/components/UI'
 import Button from 'frontend/components/UI/Button'
 import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
@@ -24,16 +25,6 @@ import {
   toggleWebviewFocus
 } from 'frontend/helpers/gamepad'
 import ContextProvider from 'frontend/state/ContextProvider'
-
-const STORE_DOMAINS: Record<string, string> = {
-  epic: 'epicgames.com',
-  gog: 'gog.com',
-  amazon: 'gaming.amazon.com',
-  zoom: 'zoom-platform.com',
-  itchio: 'itch.io',
-  steam: 'steampowered.com',
-  'humble-bundle': 'humblebundle.com'
-}
 
 // A Cloudflare challenge is not worth coming back to
 const isStoreUrl = (url: string, store: string) =>
