@@ -74,7 +74,10 @@ jobs:
           done
           ! git diff --quiet
       - uses: ./.github/actions/install-deps
+      # The start test below fails if it finds their files outside of Zero
       - name: Check what Zero asks of them
+        env:
+          XDG_CACHE_HOME: ${{ runner.temp }}
         run: |
           cd public/bin/x64/${{ runner.os == 'Windows' && 'win32' || 'linux' }}
           for name in legendary gogdl nile comet aurelia; do
