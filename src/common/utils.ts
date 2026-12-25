@@ -1,6 +1,8 @@
 import type { GameInfo, GameSettings, InstallPlatform, Runner } from './types'
 
 export const REPO_URL = 'https://github.com/HattDroid/ZeroGameLauncher'
+export const COPYRIGHT =
+  '(C) 2026 HattDroid, (C) Heroic Games Launcher contributors'
 export const NEW_ISSUE_URL = `${REPO_URL}/issues/new`
 export const EOS_OVERLAY = '98bc04bc842e4906993fd6d6644ffb8d'
 

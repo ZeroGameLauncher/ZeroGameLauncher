@@ -97,7 +97,7 @@ import { deviceNameCache, vendorNameCache } from './utils/systeminfo/gpu'
 import { isUmuSupported } from './utils/compatibility_layers'
 import { configStore } from './constants/key_value_stores'
 import { commit } from 'common/build'
-import { REPO_URL, unquotePath } from 'common/utils'
+import { COPYRIGHT, REPO_URL, unquotePath } from 'common/utils'
 import { isLinux, isMac, isIntelMac, isWindows } from './constants/environment'
 import {
   configPath,
@@ -203,7 +203,7 @@ export const showAboutWindow = () => {
   app.setAboutPanelOptions({
     applicationName: 'Zero Game Launcher',
     applicationVersion: `${app.getVersion()} ${commit}`,
-    copyright: 'GPL V3',
+    copyright: `Copyright ${COPYRIGHT}, GPL-3.0`,
     iconPath: windowIcon,
     website: REPO_URL
   })

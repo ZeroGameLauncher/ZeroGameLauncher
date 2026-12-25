@@ -8,6 +8,7 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("Zero Game Launcher")]
 [assembly: AssemblyProduct("Zero Game Launcher")]
+[assembly: AssemblyCopyright("Copyright (C) 2026 HattDroid")]
 
 static class Starter
 {

@@ -11,7 +11,7 @@ import type { SystemInformation } from 'backend/utils/systeminfo'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { built, commit } from 'common/build'
-import { REPO_URL } from 'common/utils'
+import { COPYRIGHT, REPO_URL } from 'common/utils'
 import { Link } from 'frontend/components/UI/basics'
 import ZeroIcon from 'frontend/components/UI/ZeroIcon'
 import { useAwaited } from 'frontend/hooks'
@@ -170,6 +170,7 @@ function AboutZero({ software }: SoftwareProps) {
     )
   }
   rows.push(
+    ['Copyright', COPYRIGHT],
     [t('settings.about.license'), 'GPL-3.0'],
     [
       t('settings.about.source'),
