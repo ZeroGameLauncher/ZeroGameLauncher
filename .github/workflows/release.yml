@@ -93,8 +93,7 @@ jobs:
       matrix:
         include:
           - { arch: arm64, system: macOS-ARM64 }
-          # Hidden for now, it freezes at the first start under Rosetta
-          # - { arch: x64, system: macOS-x64 }
+          - { arch: x64, system: macOS-x64 }
     env:
       BUILD_PLATFORM: darwin
       BUILD_ARCH: ${{ matrix.arch }}

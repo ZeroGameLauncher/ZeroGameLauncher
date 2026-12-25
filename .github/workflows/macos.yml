@@ -1,7 +1,7 @@
 name: Test on a Mac (optional)
 
 # On its own, since GitHub often has no free Mac: nothing waits for it. Tries
-# again until there is one. A release leaves the Mac version out if this fails.
+# again until there is one. A release only gets the Mac versions that passed.
 on:
   workflow_run:
     workflows: [Windows and Linux]
@@ -33,7 +33,7 @@ jobs:
   test:
     if: inputs.run || github.event.workflow_run.conclusion == 'success'
     runs-on: ${{ inputs.machine || 'macos-latest' }}
-    timeout-minutes: 15
+    timeout-minutes: 20
     permissions:
       contents: read
       actions: read
@@ -51,22 +51,29 @@ jobs:
           runtime: node
       - uses: actions/download-artifact@v7
         with:
-          name: Zero-macOS-ARM64-tar.gz
+          pattern: Zero-macOS-*-tar.gz
+          merge-multiple: true
           run-id: ${{ env.RUN }}
           github-token: ${{ github.token }}
-      - name: Test the packaged app
-        id: test
+      - name: Install Rosetta, which runs Intel programs
+        run: softwareupdate --install-rosetta --agree-to-license
+      # One after the other, so that one Mac is enough. find-builds.sh reads the
+      # results at the commit.
+      - name: Test the packaged apps
         run: |
-          mkdir signed
-          tar -xf Zero-macOS-ARM64-Portable.tar.gz -C signed
-          codesign --verify --deep --strict signed/Zero.app
-          node .github/scripts/test-portable-unix.mjs Zero-macOS-ARM64-Portable.tar.gz
-      # Read by find-builds.sh
-      - name: Note the result at the commit
-        if: always() && steps.test.conclusion != 'skipped'
-        env:
-          RESULT: ${{ steps.test.outcome == 'success' && 'success' || 'failure' }}
-        run: gh api "repos/$GH_REPO/statuses/${{ steps.build.outputs.commit }}" -f context=macOS -f state=$RESULT -f description='Tested on a Mac' --silent
+          failed=0
+          for arch in arm64 x64; do
+            system=macOS-$([ $arch = arm64 ] && echo ARM64 || echo x64)
+            file=Zero-$system-Portable.tar.gz
+            mkdir -p signed/$arch /tmp/$arch
+            state=success
+            tar -xf $file -C signed/$arch &&
+              codesign --verify --deep --strict signed/$arch/Zero.app &&
+              BUILD_ARCH=$arch TMPDIR=/tmp/$arch node .github/scripts/test-portable-unix.mjs $file ||
+              { state=failure; failed=1; echo "::error::$system did not pass"; }
+            gh api "repos/$GH_REPO/statuses/${{ steps.build.outputs.commit }}" -f context=$system -f state=$state -f description='Tested on a Mac' --silent
+          done
+          exit $failed
 
   # GitHub gives up after 15 minutes without a free Mac
   again:

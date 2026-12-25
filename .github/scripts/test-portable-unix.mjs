@@ -193,7 +193,9 @@ const starts = () =>
 
 // 1. Launch without interface: works after a move, then exits by itself
 start('--no-gui', 'heroic://launch?appName=ci-sh&runner=sideload')
-await waitFor(90, 'the game did not start', () => starts().length === 1)
+// Rosetta first translates the whole program
+const patience = isMac && process.env.BUILD_ARCH === 'x64' ? 300 : 90
+await waitFor(patience, 'the game did not start', () => starts().length === 1)
 await waitFor(
   180,
   'Zero did not exit after the game',

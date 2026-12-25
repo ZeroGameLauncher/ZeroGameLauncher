@@ -59,7 +59,9 @@ jobs:
           mkdir dist
           gh run download $RUN --dir new -p 'Zero-*-zip' -p 'Zero-*-7z' -p 'Zero-*-tar.gz'
           find new -type f -exec mv {} dist/ \;
-          [ "$MAC" != failure ] || rm -f dist/Zero-macOS-*
+          for system in macOS-ARM64 macOS-x64; do
+            [[ " $MAC " == *" $system "* ]] || rm -f dist/Zero-$system-*
+          done
           node .github/scripts/sign-update.mjs dist $COMMIT
       # GitHub sorts the attached files by name, the notes list them in this order.
       # The _ in the names of the update files puts those last.

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Finds the build of main with the same program as this commit, and waits for
-# it. Writes `run`, `commit` and `mac`, the result of the test on a Mac.
+# it. Writes `run`, `commit` and `mac`, the versions that passed on a Mac.
 set -euo pipefail
 runs=repos/$GITHUB_REPOSITORY/actions/runs
 
@@ -23,7 +23,6 @@ if [ "$result" != success ]; then
   exit 1
 fi
 
-mac=$(gh api "repos/$GITHUB_REPOSITORY/commits/$commit/status" --jq '[.statuses[] | select(.context == "macOS")][0].state // "missing"')
-[ "$mac" = success ] || echo "::warning::Result of the test on a Mac: $mac"
-echo "::notice::Publishes the build $run of $commit"
+mac=$(gh api "repos/$GITHUB_REPOSITORY/commits/$commit/status" --jq '[.statuses[] | select((.context | startswith("macOS-")) and .state == "success") | .context] | join(" ")')
+echo "::notice::Publishes the build $run of $commit. Passed on a Mac: ${mac:-none yet}"
 printf '%s\n' "run=$run" "commit=$commit" "mac=$mac" >> "$GITHUB_OUTPUT"
