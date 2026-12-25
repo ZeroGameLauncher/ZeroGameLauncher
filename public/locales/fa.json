@@ -8,15 +8,33 @@
       "actions_font_family_default": "خانواده فونت فعالیت ها (پیش‌فرض: {{fontFamily}})",
       "content_font_family_default": "خانواده فونت محتوا (پیش‌فرض: {{fontFamily}})",
       "section": {
-        "library": "کتابخانه"
-      }
+        "library": "کتابخانه",
+        "appearance": "ظاهر",
+        "motion": "حرکت و تعامل"
+      },
+      "subtitle": "ظاهر و رفتار Zero را تنظیم کنید",
+      "disable_animations": "غیرفعال کردن پویانمایی‌های رابط",
+      "disable_smooth_scrolling": "غیرفعال کردن پیمایش نرم (نیاز به راه‌اندازی دوباره)",
+      "disable_dialog_backdrop_close": "با کلیک بیرون از پنجره بسته نشود",
+      "titles_always_visible": "همیشه عنوان‌ها را در کتابخانه نشان بده"
     },
     "add_game": "افزودن بازی",
     "anticheat": {
       "anticheats": "آنتی چیت ها",
       "reference": "مرجع",
       "title": "این بازی شامل نرم افزار آنتی چیت می باشد",
-      "multiplayer_may_not_work": "ممکن است به خاطر پشتیبانی ناقص یا عدم پشتیبانی آنتی چیت کار نکند."
+      "multiplayer_may_not_work": "ممکن است به خاطر پشتیبانی ناقص یا عدم پشتیبانی آنتی چیت کار نکند.",
+      "fortnite_linux": {
+        "body": "Epic سیستم Easy Anti-Cheat را برای لینوکس در Fortnite فعال کرده است. Fortnite در Zero از طریق Proton روی سیستم‌هایی اجرا می‌شود که شرایط Epic را دارند: Secure Boot (با کلیدهای توزیع شما)، TPM 2.0 و IOMMU فعال.",
+        "caveat": "Fortnite هنوز از Steam Deck و SteamOS پشتیبانی نمی‌کند.",
+        "continue_installation": "ادامه نصب",
+        "guide": "راهنمای راه‌اندازی لینوکس Epic را بخوانید",
+        "title": "Fortnite روی لینوکس (بتا)",
+        "tracker_note": "ممکن است AreWeAntiCheatYet هنوز Fortnite را پشتیبانی‌نشده نشان دهد."
+      },
+      "removed": "آنتی چیت حذف شده",
+      "source": "منبع",
+      "status": "وضعیت"
     },
     "app-update": {
       "available": "به‌روزرسانی Zero",
@@ -77,13 +95,35 @@
         },
         "moving": "خطا در انتقال بازی {{error}}",
         "legendary": {
-          "generic": "خطایی رخ داده است! سعی کنید از حساب Epic خود خارج شده و وارد شوید. {{newline}} {{error}}"
+          "generic": "خطایی رخ داده است! سعی کنید از حساب Epic خود خارج شده و وارد شوید. {{newline}} {{error}}",
+          "unreachable": "سرورهای Epic در دسترس نیستند. اتصال اینترنت را بررسی کنید و بعداً دوباره امتحان کنید. جزئیات در گزارش است."
         },
         "remove": {
           "steam": {
-            "body": "حذف کردن {{game}} از استیم با مشکل مواجه شد:{{newLine}} {{error}}"
+            "body": "حذف کردن {{game}} از استیم با مشکل مواجه شد:{{newLine}} {{error}}",
+            "title": "خطا در حذف بازی از Steam"
           }
-        }
+        },
+        "steam": {
+          "exe-not-found": "فایل اجرایی بازی در {{path}} پیدا نشد",
+          "language-change": "تغییر زبان {{game}} ممکن نشد",
+          "language-change-unknown": "Aurelia دلیلی اعلام نکرد. جزئیات در گزارش Steam است.",
+          "no-windows-build": "این بازی Steam گزینه اجرایی برای ویندوز ندارد.",
+          "wine-not-ready": "Wine برای این بازی درست پیکربندی نشده است.",
+          "running": "Steam در حال اجراست. آن را ببندید و دوباره امتحان کنید، یا یک بار Steam را دوباره راه‌اندازی کنید تا Zero هنگام باز بودن Steam میانبرها را مدیریت کند.",
+          "running-gamemode": "پیش از آنکه Zero میانبرهای Steam را در این دستگاه مدیریت کند، یک بار راه‌اندازی دوباره Steam لازم است. Steam را دوباره راه‌اندازی کنید و باز امتحان کنید."
+        },
+        "steam-move-no-library": "یک پوشه کتابخانه Steam برای انتقال بازی انتخاب کنید.",
+        "steam-platform-switch": {
+          "title": "تغییر نسخه بازی ممکن نشد"
+        },
+        "steam-running": "Steam در حال اجراست. Steam را ببندید و دوباره امتحان کنید.",
+        "dxmt": {
+          "message": "خطا در دانلود DXMT! اتصال خود را بررسی کنید!",
+          "title": "خطای دانلود DXMT"
+        },
+        "executableNotFound": "فایل اجرایی پیدا نشد",
+        "executableNotFoundMessage": "Zero فایل اجرایی این بازی را پیدا نکرد. آن را دستی در تنظیمات بازی تعیین کنید."
       },
       "no": "خیر",
       "ok": "اوکی",
@@ -98,7 +138,8 @@
       },
       "reset-app": {
         "question": {
-          "message": "آیا از بازنشانی Zero مطمئن هستید؟ این کار تمام تنظیمات و کش ها را پاک می کند اما بازی های نصب شده شما یا اعتبارهای Epic شما را پاک نمی کند."
+          "message": "آیا از بازنشانی Zero مطمئن هستید؟ این کار تمام تنظیمات و کش ها را پاک می کند اما بازی های نصب شده شما یا اعتبارهای Epic شما را پاک نمی کند.",
+          "title": "بازنشانی Zero"
         }
       },
       "runexe": {
@@ -106,7 +147,8 @@
       },
       "select": {
         "button": "انتخاب",
-        "exe": "انتخاب EXE"
+        "exe": "انتخاب EXE",
+        "script": "انتخاب اسکریپت ..."
       },
       "shortcuts": {
         "message": "میانبرها در دسکتاپ و منوی استارت ایجاد شدند",
@@ -144,6 +186,19 @@
             "title": "آیا مطمئن هستید که می خواهید خارج شوید؟",
             "message": "پیشرفت های ذخیره نشده ممکن است پاک شود"
           }
+        },
+        "itchio": {
+          "installer": {
+            "message": "Zero تشخیص داد که فایل اجرایی \"{{title}}\" یک نصب‌کننده است ({{exe}}).\n\nZero سعی می‌کند آن را بی‌صدا اجرا کند و بازی را در این مسیر نصب کند:\n{{path}}\n\nاگر بعد از آن بازی اجرا نشد، تنظیمات بازی > پیشرفته > EXE جایگزین را باز کنید و فایل اجرایی اصلی بازی را انتخاب کنید.\n\nاجرا ادامه یابد؟",
+            "title": "نصب‌کننده شناسایی شد"
+          }
+        },
+        "steam": {
+          "dlcChangeFailed": "Steam پس از {{attempts}} تلاش نتوانست تغییر DLC را برای {{ids}} اعمال کند. برای تلاش دوباره، DLC را یک بار دیگر تغییر دهید."
+        },
+        "rosetta": {
+          "message": "Zero برای اجرای درست در macOS با تراشه Apple Silicon به Rosetta نیاز دارد. آن را از ترمینال macOS با این دستور نصب کنید: \"softwareupdate --install-rosetta\" و Zero را دوباره راه‌اندازی کنید.",
+          "title": "Rosetta پیدا نشد"
         }
       },
       "wineprefix": "انتخاب پوشه Wine Prefix",
@@ -152,13 +207,37 @@
       "choose-nile-binary": "باینری Nile را انتخاب کنید",
       "cancel": "انصراف",
       "saveConflict": {
-        "cancel": "انصراف"
-      }
+        "cancel": "انصراف",
+        "detail": "استفاده از ذخیره‌های این رایانه نسخه ابری را برای همیشه جایگزین می‌کند. ذخیره‌های ابری در پشتیبان‌های محلی نیستند.",
+        "keepCloud": "استفاده از ذخیره‌های ابری",
+        "keepLocal": "استفاده از ذخیره‌های این رایانه",
+        "message": "ذخیره‌های ابری و محلی {{game}} با هم فرق دارند. انتخاب کنید کدام نسخه بماند.",
+        "title": "تداخل ذخیره‌ها"
+      },
+      "apply": "اعمال",
+      "choose-aurelia-binary": "انتخاب فایل Aurelia",
+      "move": {
+        "steam-destination": "مقصد (کتابخانه Steam)"
+      },
+      "steam": {
+        "cloudConflict": {
+          "keepCloud": "استفاده از ذخیره ابری",
+          "keepLocal": "استفاده از ذخیره محلی",
+          "message": "ذخیره‌های ابری و محلی {{game}} با هم فرق دارند، انتخاب کنید کدام نسخه بماند:\n\n{{files}}",
+          "title": "تداخل ذخیره Steam Cloud"
+        },
+        "cloudIncomplete": {
+          "message": "همه ذخیره‌های ابری {{game}} دانلود نشدند، بنابراین ذخیره‌های این رایانه ناقص است. اگر الان بازی کنید ممکن است پیشرفت ناموجود در فضای ابری بازنویسی شود.\n\n{{details}}",
+          "title": "ذخیره‌های Steam Cloud ناقص است"
+        }
+      },
+      "windowsSteamPrefix": "انتخاب پوشه پیشوند Windows Steam"
     },
     "button": {
       "cancel": "انصراف",
       "continue": "ادامه",
-      "close": "بستن"
+      "close": "بستن",
+      "backToLibrary": "بازگشت به کتابخانه"
     },
     "controller": {
       "hints": {
@@ -175,29 +254,118 @@
         "select": "انتخاب",
         "space": "فاصله",
         "update_game": "به روزرسانی بازی",
-        "exit": "خروج"
+        "exit": "خروج",
+        "backspace": "Backspace",
+        "options": "گزینه‌ها",
+        "switch_tab": "تغییر زبانه",
+        "toggle": "تغییر وضعیت",
+        "move_focus": "جابه‌جایی تمرکز",
+        "next_page": "صفحه بعد",
+        "previous_page": "صفحه قبل",
+        "scroll": "پیمایش صفحه",
+        "search": "جستجو",
+        "url_bar": "نوار نشانی"
       }
     },
     "download-manager": {
       "queue": {
         "end-time": "به پایان رسیده در",
-        "queue-time": "افزوده شده در"
+        "queue-time": "افزوده شده در",
+        "move-down": "انتقال به پایین",
+        "move-up": "انتقال به بالا",
+        "type": "نوع",
+        "status": "وضعیت"
+      },
+      "empty": {
+        "current": "پیشرفت بازی‌هایی که نصب یا به‌روزرسانی می‌کنید اینجا دیده می‌شود.",
+        "queue": {
+          "description": "دانلودهایی که هنگام اجرای دانلود دیگری شروع می‌کنید اینجا منتظر می‌مانند.",
+          "title": "صف خالی است"
+        }
+      },
+      "label": {
+        "disk-write": "نوشتن روی دیسک",
+        "speed": "دانلود"
+      },
+      "limit": {
+        "label": "محدودیت دانلود",
+        "short": "محدودیت {{value}}",
+        "tooltip": "محدودیت دانلود: {{limit}} (≈ {{speed}})",
+        "unlimited": "نامحدود"
+      },
+      "link": "دانلودها",
+      "pageSubtitle": "چه چیزی الان نصب می‌شود، بعدی چیست و چه چیزی تمام شده است",
+      "title": "دانلودها",
+      "install-type": {
+        "install": "نصب کردن",
+        "update": "بهروزرسانی"
       }
     },
     "epic": {
-      "offline-notification-body": "به علت آفلاین بودن سرورهای اپیک گیمز سرویسهای آنلاین ممکن است کار نکنند!"
+      "offline-notification-body": "به علت آفلاین بودن سرورهای اپیک گیمز سرویسهای آنلاین ممکن است کار نکنند!",
+      "offline-notification-title": "آفلاین"
     },
     "error": {
       "context": {
-        "game": "بازی"
+        "game": "بازی",
+        "runner": "اجراکننده",
+        "store": "فروشگاه",
+        "error": "خطا"
       },
-      "unknown-error": "خطای نامشخص"
+      "unknown-error": "خطای نامشخص",
+      "boundary": {
+        "subtitle": "Zero نتوانست این صفحه را کامل بارگذاری کند. بارگذاری دوباره معمولاً مشکل را حل می‌کند.",
+        "title": "مشکلی پیش آمد"
+      },
+      "copy-failed": "کپی ممکن نشد. دوباره امتحان کنید یا پوشه گزارش را باز کنید.",
+      "copy-report": "کپی گزارش خطا",
+      "download-report": "دانلود گزارش خطا",
+      "install-info": {
+        "description": "Zero نتوانست اطلاعات نصب {{game}} را از {{store}} بارگذاری کند.",
+        "still-unavailable": "هنوز در دسترس نیست. از منوی بیشتر، کتابخانه را تازه‌سازی یا حافظه پنهان را پاک کنید.",
+        "title": "اطلاعات نصب در دسترس نیست",
+        "try-again": "تلاش دوباره",
+        "trying-again": "در حال تلاش دوباره…"
+      },
+      "more-actions": "کارهای بیشتر",
+      "open-log-folder": "باز کردن پوشه گزارش",
+      "page": {
+        "subtitle": "بقیه Zero همچنان کار می‌کند. به کتابخانه برگردید یا این صفحه را دوباره امتحان کنید.",
+        "title": "این صفحه بارگذاری نشد"
+      },
+      "preparing-report": "در حال آماده‌سازی…",
+      "recovery": "تازه‌سازی کتابخانه معمولاً مشکل را حل می‌کند. اگر نشد، حافظه پنهان را پاک کنید یا Zero را بازنشانی کنید.",
+      "reload": "بارگذاری دوباره Zero",
+      "report-copied": "گزارش خطا کپی شد. آن را در گزارش مشکل خود در GitHub بچسبانید.",
+      "report-copied-no-log": "گزارش خطا بدون گزارش Zero کپی شد (گزارشی پیدا نشد).",
+      "report-download-failed": "دانلود گزارش ممکن نشد. دوباره امتحان کنید.",
+      "report-downloaded": "گزارش خطا دانلود شد. آن را به گزارش مشکل خود در GitHub پیوست کنید.",
+      "report-issue": "گزارش در GitHub",
+      "reset-app": {
+        "message": "بازنشانی، تنظیمات Zero و پیکربندی هر بازی را پاک می‌کند و سپس برنامه را دوباره راه می‌اندازد. بازی‌های نصب‌شده، پیشوندها، فایل‌های دانلودشده و ورود به فروشگاه‌ها می‌مانند."
+      },
+      "retry-page": "این صفحه را دوباره امتحان کنید",
+      "show-full-message": "نمایش پیام کامل",
+      "technical-details": "جزئیات فنی",
+      "back-to-library": "بازگشت به کتابخانه"
     },
     "favourites": "علاقه مندی ها",
     "game": {
       "store": "فروشگاه",
       "title": "عنوان بازی",
-      "settings": "تنظیمات بازی"
+      "settings": "تنظیمات بازی",
+      "drm": {
+        "none": "DRM پیدا نشد",
+        "noneHint": "هیچ Steam DRM یا اعلانی درباره DRM شخص ثالث پیدا نشد. این تضمین نمی‌کند که بازی بدون Steam اجرا شود.",
+        "noSteam": "بدون Steam DRM",
+        "noSteamHint": "Steam DRM پیدا نشد. DRM شخص ثالث بررسی نشده است.",
+        "steam": "Steam DRM",
+        "steamHint": "Steam DRM شناسایی شد. این بازی به برنامه Steam نیاز دارد.",
+        "steamworks": "نیازمند Steam",
+        "steamworksHint": "Steamworks API شناسایی شد. این بازی ممکن است به برنامه Steam نیاز داشته باشد.",
+        "thirdParty": "DRM شخص ثالث"
+      },
+      "modify": "تغییر نصب"
     },
     "generic": {
       "library": {
@@ -211,7 +379,27 @@
     "header": {
       "show_favourites_only": "نمایش مورد علاقه ها",
       "filters": "فیلتر",
-      "platforms": "پلتفرم‌ها"
+      "platforms": "پلتفرم‌ها",
+      "categories_selected_one": "{{count}} دسته انتخاب شده",
+      "categories_selected_other": "{{count}} دسته انتخاب شده",
+      "display": "نمایش",
+      "filters_applied_one": "{{count}} فیلتر اعمال شده",
+      "filters_applied_other": "{{count}} فیلتر اعمال شده",
+      "hidden": "پنهان",
+      "non_available": "ناموجود",
+      "show_bundles_only": "از بسته‌ها",
+      "show_itchio_software_only": "نرم‌افزارها و منابع Itch.io",
+      "show_steam_owned_only": "فقط نمایش بازی‌های خریداری‌شده در Steam",
+      "reset": "بازنشانی",
+      "show_free_only": "رایگان",
+      "show_updates_only": "فقط نمایش بازی‌های دارای به‌روزرسانی",
+      "categories": "فیلترها",
+      "no_categories": "دسته سفارشی وجود ندارد. دسته‌ها را از منوی هر بازی اضافه کنید.",
+      "only": "فقط",
+      "select_all": "انتخاب همه",
+      "show_installed_only": "فقط نمایش نصب‌شده‌ها",
+      "show_support_offline_only": "فقط نمایش موارد دارای پشتیبانی آفلاین",
+      "show_third_party_managed_only": "فقط نمایش موارد مدیریت‌شده توسط شخص ثالث"
     },
     "help": {
       "amdfsr": "AMD's FSR با ارتقاء مقیاس وضوح پایینتر در حالت تمام صفحه به افزایش فریم ریت کمک می کند. کیفیت تصویر در ازای کاهش جزئی عملکرد از ۵ به ۱ افزایش می یابد. فعال کردن ممکن است باعث بهبود کارایی شود.",
@@ -252,23 +440,72 @@
       "title": {
         "settings": "تنظیمات",
         "wineManager": "مدیریت کننده Wine",
-        "library": "کتابخانه"
+        "library": "کتابخانه",
+        "login": "ورود",
+        "downloadManager": "مدیر دانلود"
       },
       "msync": "Msync در بازی‌های متمرکز بر CPU سبب کاهش سربار wineserver می‌شود. فعال کردن ممکن است باعث افزایش کارایی شود.",
       "dxfpslimit": "محدودیت نرخ فریم را برای بازی‌های DirectX تنظیم می‌کند (9-12)",
       "button": {
-        "open": "باز کردن راهنما"
+        "open": "باز کردن راهنما",
+        "close": "بستن راهنما"
       },
       "nvidiaprime": {
-        "details": "استفاده از کارت گرافیک اختصاصی برای رندر بازی در سیستم های حاوی چندین کارت گرافیک. فقط برای سیستم ها و لب تاپ هایی که از headless GPU برای رندر کردن استفاده می کنند (NVIDIA Optimus, AMD Dynamic Switchable Graphics)"
-      }
+        "details": "استفاده از کارت گرافیک اختصاصی برای رندر بازی در سیستم های حاوی چندین کارت گرافیک. فقط برای سیستم ها و لب تاپ هایی که از headless GPU برای رندر کردن استفاده می کنند (NVIDIA Optimus, AMD Dynamic Switchable Graphics)",
+        "link": "جزئیات بیشتر در ویکی ما"
+      },
+      "aureliaLinuxRuntime": "Aurelia بازی‌های Steam را در همان محیطی اجرا می‌کند که Steam استفاده می‌کرد. محیط دیگری انتخاب کنید، یا هیچ‌کدام تا بازی مستقیم روی سیستم اجرا شود. از اجرای بعدی اعمال می‌شود.",
+      "backupSaves": "پشتیبان‌ها افزایشی هستند و در پوشه Saves_Backup در مسیر نصب پیش‌فرض ذخیره می‌شوند",
+      "custom_themes_path": "از فایل‌های CSS منابع نامطمئن استفاده نکنید.",
+      "disableNTSync": "NTSync روی هسته 6.14 و جدیدتر خودکار فعال می‌شود. غیرفعال کردن آن فقط برای بررسی مشکل بازی‌های خاص مفید است.",
+      "disableProtonFixes": "وقتی یک اصلاح Proton بازی را خراب می‌کند از این استفاده کنید. فقط روی اصلاح‌های umu اثر دارد، نه خود Proton.",
+      "dlssUpgrade": "به GE-Proton یا Proton-CachyOS و کارت گرافیک NVIDIA RTX نیاز دارد. Valve Proton این متغیرها را نادیده می‌گیرد.",
+      "fsr4Upgrade": "به GE-Proton،‏ Proton-CachyOS یا umu-protonfixes نیاز دارد. ممکن است Valve Proton خودش DLL جدید را داشته باشد.",
+      "fsync": "Fsync فقط وقتی به کار می‌رود که NTSync در دسترس نباشد، مثلاً روی هسته‌های قدیمی‌تر از 6.14 یا وقتی /dev/ntsync وجود ندارد.",
+      "gamescope": {
+        "adaptiveSync": "نرخ تازه‌سازی متغیر را برای پنجره بازی فعال می‌کند، اگر نمایشگر پشتیبانی کند.",
+        "hdr": "از gamescope می‌خواهد خروجی HDR را فعال کند. نمایشگر، کامپوزیتور و بازی باید از HDR پشتیبانی کنند.",
+        "windowType": "نحوه نمایش پنجره بازی توسط gamescope.",
+        "forceGrabCursor": "به‌جای تغییر بر اساس دیده شدن نشانگر، همیشه از حالت نسبی ماوس استفاده کن. (وقتی برنامه‌ها مدام تمرکز را از دست می‌دهند مفید است)",
+        "additionalOptions": "گزینه‌های خط فرمان بیشتر برای gamescope.",
+        "fpsLimiter": "تعداد فریمی که gamescope به آن محدود کند. مثلاً 60",
+        "fpsLimiterNoFocus": "محدودیت فریم در ثانیه gamescope وقتی بازی در کانون نیست.",
+        "gameHeight": "ارتفاع وضوح بازی. gamescope نسبت 16:9 را فرض می‌کند.",
+        "gameWidth": "عرض وضوح بازی. gamescope نسبت 16:9 را فرض می‌کند.",
+        "upscaleHeight": "ارتفاع وضوح gamescope. نسبت 16:9 فرض می‌شود.",
+        "upscaleMethod": "روش بزرگ‌نمایی که gamescope استفاده کند.",
+        "upscaleWidth": "عرض وضوح gamescope. نسبت 16:9 فرض می‌شود."
+      },
+      "hdrMode": "حالت خودکار اجازه می‌دهد بازی و کامپوزیتور درباره HDR توافق کنند. اجبار برای کامپوزیتورهایی مفید است که محدوده HDR را اعلام نمی‌کنند (مثلاً KDE Plasma یا Hyprland). خاموش، HDR را برای بازی‌هایی با تصویر رنگ‌پریده یا خراب غیرفعال می‌کند.",
+      "nvapiMode": "Proton به‌طور پیش‌فرض NVAPI را فعال می‌کند. اگر بازی روی کارت غیر NVIDIA بسته یا قفل می‌شود آن را خاموش کنید، یا برای بازی‌هایی که خودکار DLSS را فعال نمی‌کنند آن را اجبار کنید.",
+      "steamruntime": "بازی‌های لینوکس را داخل محیط Steam Linux Runtime اجرا می‌کند. تنظیم عمومی برای بازی‌هایی است که انتخاب جداگانه ندارند. بازی‌های Proton خودکار از طریق umu اجرا می‌شوند.",
+      "umuGameId": "UMU از GAMEID برای اعمال اصلاح‌های Proton و اطلاعات فروشگاه استفاده می‌کند. فقط وقتی تعیین کنید که بازی در پایگاه داده UMU نیست یا اصلاح‌های اشتباه اعمال می‌شود.",
+      "useOptiScaler": "به GE-Proton،‏ Proton-CachyOS یا umu-protonfixes نیاز دارد. روی کارت‌های AMD برای اجرای FSR 4 در بازی‌هایی که فقط DLSS دارند مفید است.",
+      "advertiseAvxForRosetta": "هنگام اجرای بازی‌های ویندوز با Rosetta در Macهای Apple Silicon، دستورهای AVX را فعال می‌کند. بعضی بازی‌ها مانند Death Stranding به آن نیاز دارند.",
+      "download_proton_steam": "وقتی فعال باشد، GE-Proton به‌جای مسیر پیش‌فرض Zero مستقیم در پوشه ابزارهای سازگاری Steam دانلود می‌شود. از مسیر پیش‌فرض Steam که در بالا تنظیم شده استفاده می‌کند.",
+      "hide-window-on-protocol-launch": "وقتی بازی از میانبر بیرونی اجرا می‌شود، مانند \"افزودن به Steam\"، پنجره Zero را پنهان نگه می‌دارد.",
+      "wine-wayland": "درایور Wine-Wayland بازی‌ها را مستقیم زیر پروتکل Wayland اجرا می‌کند. هنوز آزمایشی است و ممکن است بعضی بازی‌ها را خراب کند. در GE-Proton و Proton-CachyOS از PROTON_ENABLE_WAYLAND استفاده می‌شود؛ Valve Proton شاید آن را نادیده بگیرد.",
+      "WoW64": "حالت جدید WoW64 بازی‌های 32 بیتی ویندوز را بدون کتابخانه‌های 32 بیتی سیستم در پیشوند 64 بیتی Wine اجرا می‌کند. در Wine 11 کامل پشتیبانی می‌شود اما در Proton هنوز اختیاری است.",
+      "content": {
+        "customThemesPath": "ویکی ما را ببینید.",
+        "defaultInstallPath": "این مسیر پیش‌فرضی است که هنگام نصب بازی انتخاب می‌شود.",
+        "downloadManager": "دانلودهای فعلی و گذشته را نشان می‌دهد.",
+        "library": "همه بازی‌های شما را نشان می‌دهد.",
+        "login": "وارد فروشگاه‌های مختلف شوید.",
+        "settingsDefault": "همه تنظیمات Zero و پیش‌فرض بازی‌ها را نشان می‌دهد.",
+        "wineManager": "نسخه‌های مختلف Wine،‏ Proton،‏ Crossover و غیره را نصب کنید."
+      },
+      "dxvknvapi": "DXVK-NVAPI پیاده‌سازی NVAPI بر پایه DXVK و NVAPI بومی لینوکس است و استفاده از DLSS را در کارت‌های Nvidia ممکن می‌کند."
     },
     "info": {
       "save-sync": {
         "searching": "در حال تلاش برای یافتن پوشه ذخیره صحیح (برای انصراف کلیک کنید)"
       },
       "settings": "تنظیمات به صورت خودکار ذخیره می‌شوند",
-      "version": "نسخه Wine"
+      "version": "نسخه Wine",
+      "app": {
+        "version": "نسخه Zero"
+      }
     },
     "infobox": {
       "help": "راهنما",
@@ -277,7 +514,8 @@
         "message": "واین از WINEPREFIX برای کپسوله کردن اپلیکیشن های ویندوز استفاده می کند. این مسیر شامل فایل های پیکربندی واین و فایل سیستم اصلی :C ویندوز می شود. در این بازسازی درایو :C، ذخیره های بازی و وابستگی هایی که توسط winetricks نصب شده اند ذخیره می شوند."
       },
       "wine-path-invalid": "مسیر Wine نامعتبر است، لطفاً مسیر دیگری را انتخاب کنید.",
-      "wine-path-none-found": "نسخه Wine پیدا نشد، یکی از Wine Manager را دانلود کنید"
+      "wine-path-none-found": "نسخه Wine پیدا نشد، یکی از Wine Manager را دانلود کنید",
+      "steam-wineprefix": "Proton پیشوند را در پوشه pfx داخل این پوشه نگه می‌دارد. خالی بگذارید تا پوشه‌ای استفاده شود که Steam برای این بازی در کتابخانه نصب آن به کار می‌برد."
     },
     "label": {
       "loading": "درحال بارگذاری"
@@ -289,7 +527,13 @@
       "toggleLayout": {
         "grid": "تغییر به چیدمان شبکه ای",
         "list": "تغییر به چیدمان لیستی"
-      }
+      },
+      "alphabetFilter": "فیلتر بر اساس حرف اول",
+      "backToTop": "بازگشت به بالا",
+      "gamesCount_one": "{{count}} بازی",
+      "gamesCount_other": "{{count}} بازی",
+      "hideAlphabetFilter": "پنهان کردن فیلتر الفبا",
+      "showAlphabetFilter": "نمایش فیلتر الفبا"
     },
     "Library": "کتابخانه",
     "loading": {
@@ -304,7 +548,21 @@
         "message": "آیا می‌خواهید از حساب {{store}} خارج شوید؟",
         "title": "خروج از حساب"
       },
-      "title_epic": "اپیک گیمز"
+      "title_epic": "اپیک گیمز",
+      "browse_store": "دیدن فروشگاه",
+      "description_amazon": "با Amazon Prime Gaming بازی بگیرید و بازی کنید.",
+      "description_epic": "از Epic Games Store بازی بخرید و بازی کنید.",
+      "description_gog": "از GOG.com بازی‌های بدون DRM بخرید و بازی کنید.",
+      "description_humble_bundle": "بازی‌های کتابخانه Humble Bundle خود را بازی کنید.",
+      "description_itchio": "بازی‌های مستقل را در itch.io پیدا کنید و بازی کنید.",
+      "description_steam": "از Steam بازی بخرید و بازی کنید.",
+      "description_zoom": "از Zoom Platform بازی‌های بدون DRM بخرید و بازی کنید.",
+      "status": {
+        "connected": "متصل",
+        "connected_as": "متصل با نام {{user}}",
+        "not_connected": "متصل نیست"
+      },
+      "old-mac": "نسخه macOS شما {{version}} است. برای ورود macOS 12 یا جدیدتر لازم است."
     },
     "message": {
       "sync": "همگامسازی کامل شد",
@@ -313,21 +571,25 @@
     "notify": {
       "error": {
         "move": "خطا در جابهجا کردن بازی",
-        "reparing": "خطا در تعمیر"
+        "reparing": "خطا در تعمیر",
+        "uninstall": "خطا در حذف نصب"
       },
       "finished": {
         "add": {
           "steam": {
             "corrupt": "{{game}} به تمام کاربرهای پیدا شده استیم افزوده نشد. برای اطلاعات بیشتر به لاگ ها مراجعه کنید. راه اندازی مجدد برای اعمال تغییرات لازم است.",
             "success": "{{game}} موفقانه به استیم افزوده شد. راه اندازی مجدد استیم برای اعمال تغییرات الزامی است.",
-            "title": "به استیم افزوده شد"
+            "title": "به استیم افزوده شد",
+            "already": "{{game}} قبلاً به Steam اضافه شده است.",
+            "success-no-restart": "{{game}} با موفقیت به Steam اضافه شد."
           }
         },
         "remove": {
           "steam": {
             "corrupt": "{{game}} از تمامی کابرهای پیدا شده استیم حذف نشد. برای اطلاعات بیشتر به لاگ ها مراجعه کنید. راه اندازی مجدد استیم برای اعمال تغییرات الزامی است.",
             "success": "{{game}} موفقانه از استیم حذف شد. راه اندازی مجدد استیم برای اعمال تغییرات الزامی است.",
-            "title": "از استیم حذف شد"
+            "title": "از استیم حذف شد",
+            "success-no-restart": "{{game}} با موفقیت از Steam حذف شد."
           }
         },
         "reparing": "تعمیر کردن کامل شد"
@@ -353,30 +615,49 @@
         "started": "بهروزرسانی آغاز شد",
         "failed": "به روز رسانی ناموفق بود",
         "paused": "به روز رسانی متوقف شد"
+      },
+      "free-game": "الان رایگان است و برای همیشه مال شماست. برای باز کردن صفحه فروشگاه کلیک کنید.",
+      "import": {
+        "failed": "درون‌ریزی ناموفق بود"
       }
     },
     "offline-message": {
       "hint": "در حال بررسی ارتباط با:{{newline}}github.com,{{newline}}gog.com,{{newline}}store.epicgames.com و{{newline}}cloudflare-dns.com",
       "offline-retry-in": "آفلاین. تلاش مجدد در {{seconds}} ثانیه.",
-      "retrying": "تلاش مجدد"
+      "retrying": "تلاش مجدد",
+      "hint-label": "جزئیات بررسی اتصال",
+      "ignore": "نادیده گرفتن",
+      "offline": "آفلاین"
     },
     "options": {
       "advanced": {
         "title": "متغیرهای محیطی",
-        "value": "مقدار"
+        "value": "مقدار",
+        "placeHolderKey": "نام",
+        "key": "نام متغیر",
+        "placeHolderV": "مقدار"
       },
       "env_variables": {
         "error": {
           "empty_key": "نام متغیر نمی تواند خالی باشد",
           "equal_sign_in_key": "نام متغیر نمی تواند شامل علامت \"=\" باشد",
-          "space_in_key": "نام متغیر نمیتواند شامل فاصله باشد"
+          "space_in_key": "نام متغیر نمیتواند شامل فاصله باشد",
+          "duplicate_key": "متغیری با این نام از قبل وجود دارد"
         },
         "example": "از علامت \"=\" استفاده نکنید، به عنوان مثال: برای یک متن مانند \"MY_FLAG=123\"،‌ در قسمت اسم، MY_FLAG و در قسمت مقدار، 123 را درج کنید.",
-        "info": "تنظیم متغیرهای محیطی برای افزودن به دستور."
+        "info": "تنظیم متغیرهای محیطی برای افزودن به دستور.",
+        "add_new": "افزودن متغیر جدید",
+        "bulk_edit": "ویرایش گروهی",
+        "bulk_edit_error": "بعضی متغیرها نادرست‌اند. بررسی کنید همه خط‌ها به شکل KEY=VALUE باشند.",
+        "clear_all_confirm": "همه متغیرهای محیطی پاک شوند؟"
       },
       "gameargs": {
         "placeholder": "آرگومانهای لانچر را اینجا بگذارید",
-        "title": "آرگومانهای بازی (برای اجرا پس از دستور):"
+        "title": "آرگومانهای بازی (برای اجرا پس از دستور):",
+        "error": {
+          "command": "دستور %command% از Steam به‌عنوان آرگومان بازی معتبر نیست.",
+          "env": "متغیرهای محیطی باید در جدول زیر تنظیم شوند."
+        }
       },
       "quote-args-with-spaces": "هشدار: مطمئن شوید که برای آرگومان های به همراه فاصله از کوت استفاده کنید! مثال: \"path/with spaces/\"",
       "wrapper": {
@@ -384,16 +665,33 @@
         "arguments_example": "مثال آرگومان ها: --arg; --extra-file=\"file-path/ with/spaces\"",
         "placeHolderKey": "Wrapper جدید",
         "placeHolderValue": "آرگومان های Wrapper",
-        "title": "دستور Wrapper:"
+        "title": "دستور Wrapper:",
+        "exe": "پوشش"
       },
       "gamescope": {
-        "windowed": "پنجره‌ای"
+        "windowed": "پنجره‌ای",
+        "monitorResolution": "نمایشگر",
+        "upscaleMethod": "روش بزرگ‌نمایی",
+        "windowType": "نوع پنجره",
+        "nis": "NVIDIA Image Scaling (NIS)",
+        "additionalOptions": "گزینه‌های بیشتر",
+        "borderless": "بدون حاشیه",
+        "fpsLimiter": "محدودکننده FPS",
+        "fpsLimiterNoFocus": "محدودکننده FPS (بدون تمرکز)",
+        "fullscreen": "تمام‌صفحه",
+        "gameHeight": "ارتفاع بازی",
+        "gameWidth": "عرض بازی",
+        "interger": "بزرگ‌نمایی عدد صحیح",
+        "stretch": "کشیدن تصویر",
+        "upscaleHeight": "ارتفاع بزرگ‌نمایی",
+        "upscaleWidth": "عرض بزرگ‌نمایی"
       }
     },
     "other": {
       "gogdl-version": "نسخه GOGDL: ",
       "legendary-version": "نسخه Legendary: ",
-      "nile-version": "نسخه نیل: "
+      "nile-version": "نسخه نیل: ",
+      "aurelia-version": "نسخه Aurelia: "
     },
     "placeholder": {
       "alt-gogdl-bin": "استفاده از باینری GOGDL داخلی...",
@@ -403,7 +701,8 @@
       "egs-prefix": "محل نصب شده EGS",
       "prefered_language": "کد دو حرفی (مانند \"en\" یا \"fr\")",
       "alt-nile-bin": "استفاده از باینری داخلی نیل...",
-      "alt-aurelia-bin": "استفاده از باینری Aurelia داخلی..."
+      "alt-aurelia-bin": "استفاده از باینری Aurelia داخلی...",
+      "umuGameId": "خالی بگذارید تا مقدار پایگاه داده UMU استفاده شود"
     },
     "platforms": {
       "linux": "لینوکس",
@@ -418,7 +717,12 @@
         "downloading": "در حال دانلود",
         "empty": "محتوایی برای دانلود نیست",
         "finished": "کامل شد",
-        "queued": "در صف"
+        "queued": "در صف",
+        "downloaded": "دانلود شده",
+        "failed": "ناموفق",
+        "paused": "متوقف شده",
+        "preparing": "در حال آماده‌سازی",
+        "updated": "به‌روز شده"
       }
     },
     "Recent": "اخیرا بازی شده",
@@ -460,7 +764,10 @@
         "remove": "حذف",
         "removeConfirm": "آیا مطمئن هستید که می خواهید EOS Overlay را حذف کنید؟",
         "removeConfirmTitle": "تایید حذف overlay",
-        "updating": "در حال به روزرسانی..."
+        "updating": "در حال به روزرسانی...",
+        "description": "لایه درون بازی Epic؛ بعضی بازی‌های Epic برای دوستان و دستاوردها به آن نیاز دارند",
+        "install": "نصب کردن",
+        "updateNow": "بهروزرسانی"
       },
       "esync": "فعالسازی Esync",
       "exit-to-tray": "خروج به سینی سیستم",
@@ -483,9 +790,48 @@
         "upload": {
           "actions": "Action",
           "uploading": {
-            "title": "در حال آپلود"
-          }
-        }
+            "title": "در حال آپلود",
+            "content": "در حال بارگذاری فایل گزارش..."
+          },
+          "error": {
+            "manual_upload": "روی دکمه‌ای که فایل گزارش را در پوشه نشان می‌دهد کلیک کنید و فایل \"launch.log\" را دستی در یک سرویس اشتراک فایل بارگذاری کنید.",
+            "content": "بارگذاری فایل گزارش ناموفق بود. جزئیات در گزارش عمومی Zero است",
+            "title": "بارگذاری ناموفق بود"
+          },
+          "button": "بارگذاری فایل گزارش",
+          "confirm": {
+            "content": "واقعاً \"{{name}}\" بارگذاری شود؟",
+            "title": "فایل گزارش بارگذاری شود؟"
+          },
+          "done": {
+            "content": "در {{url}} بارگذاری شد (نشانی در کلیپ‌بورد کپی شد)",
+            "title": "بارگذاری کامل شد"
+          },
+          "header": "گزارش‌های بارگذاری‌شده",
+          "hours-ago": "بارگذاری شده {{hoursAgo, relativetime(hours)}}",
+          "minutes-ago": "بارگذاری شده {{minutesAgo, relativetime(minutes)}}",
+          "no-files": "گزارشی بارگذاری نشده است",
+          "open": "باز کردن گزارش بارگذاری‌شده",
+          "title": "عنوان گزارش",
+          "upload-date": "تاریخ بارگذاری"
+        },
+        "descriptiveNames": {
+          "humble": "گزارش Humble Bundle",
+          "itchio": "گزارش itch.io",
+          "steam": "گزارش Steam / Aurelia",
+          "nile": "گزارش Amazon / Nile",
+          "zoom": "گزارش Zoom",
+          "app": "گزارش عمومی Zero",
+          "game-log": "گزارش بازی {{gameTitle}}",
+          "gog": "گزارش GOG",
+          "legendary": "گزارش Epic Games / Legendary"
+        },
+        "instructions": "در GitHub گزارش مشکل باز کنید، بنویسید چه شد و چه انتظاری داشتید، و گزارش بازی یا لانچر را پیوست کنید.",
+        "jump-to-end": "رفتن به انتهای گزارش",
+        "jump-to-start": "رفتن به ابتدای گزارش",
+        "wrap-lines": "شکستن خطوط بلند",
+        "error": "خطای داخلی در خواندن فایل گزارش",
+        "show-uploads": "نمایش گزارش‌های بارگذاری‌شده"
       },
       "mangohud": "فعالسازی Mangohud (Mangohud باید نصب شده باشد)",
       "manualsync": {
@@ -503,12 +849,16 @@
       "prefered_language": "زبان ترجیحی (کد زبان)",
       "preferSystemLibs": "ارجحیت کتابخانه های سیستم",
       "runexe": {
-        "title": "اجرای EXE در Prefix"
+        "title": "اجرای EXE در Prefix",
+        "description": "اجرای هر برنامه‌ای در این پیشوند، مانند یک نصب‌کننده"
       },
       "savefolder": {
         "not-found": "پوشه سیو ها یافت نشد، لطفا به صورت دستی انتخاب کنید (برای تلاش مجدد کلیک کنید)",
         "placeholder": "پوشه ی دقیق سیو بازی ها را انتخاب کنید",
-        "warning": "لطفا برای درست بودن مسیر مجددا آن را چک کنید (برای تلاش مجدد کلیک کنید)"
+        "warning": "لطفا برای درست بودن مسیر مجددا آن را چک کنید (برای تلاش مجدد کلیک کنید)",
+        "detect-failed": "پوشه ذخیره خودکار شناسایی نشد. آن را در پایین دستی انتخاب کنید یا گزارش Zero را ببینید.",
+        "retry": "شناسایی دوباره",
+        "title": "پوشه ذخیره"
       },
       "select_theme": "انتخاب تم",
       "showfps": "نمایش تعداد فریم (DX9، 10 و 11)",
@@ -524,18 +874,313 @@
       "autodxvknvapi": "نصب/بهروزرسانی خودکار DXVK-NVAPI در Prefix",
       "msync": "فعالسازی Msync",
       "steamRuntime": {
-        "label": "استفاده از Steam Runtime"
+        "label": "استفاده از Steam Runtime",
+        "defaultLabel": "محیط پیش‌فرض Steam (بازی‌های لینوکس)",
+        "noRuntimeOption": "هیچ‌کدام (مستقیم روی سیستم)"
       },
       "tools": {
         "open": "باز کردن",
-        "selectExe": "انتخاب EXE"
+        "selectExe": "انتخاب EXE",
+        "running": "در حال اجرا..."
       },
-      "aurelia-idle-timeout-never": "هرگز"
+      "aurelia-idle-timeout-never": "هرگز",
+      "adddesktopshortcuts-description": "هر بار که بازی نصب می‌شود، روی دسکتاپ میانبر بساز.",
+      "addgamestoapplications-description": "هر بار که بازی نصب می‌شود، میانبر برنامه بساز.",
+      "addgamestosteam-real-description": "هر بازی نصب‌شده را به‌صورت میانبر به کتابخانه Steam اضافه کن.",
+      "advertiseAvxForRosetta-description": "به بازی‌ها بگو AVX در دسترس است؛ بعضی بازی‌ها با Rosetta به آن نیاز دارند",
+      "allow-broken-anticheat": {
+        "description": "بازی‌ها را نصب کن حتی اگر آنتی چیت آن‌ها روی این سیستم کار نکند"
+      },
+      "aurelia-idle-timeout": "توقف سرویس پس‌زمینه Steam پس از",
+      "aurelia-idle-timeout-description": "سرویس پس‌زمینه Aurelia نشست Steam شما را آماده نگه می‌دارد و پس از این مدت بیکاری بسته می‌شود. هرگز وسط دانلود یا انتقال متوقف نمی‌شود. سرویس در حال اجرا ظرف یک دقیقه تغییر را اعمال می‌کند. با گزینه \"بسته شدن Zero\" هنگام خروج Zero متوقف می‌شود.",
+      "aurelia-idle-timeout-app": "بسته شدن Zero",
+      "aurelia-idle-timeout-minutes_one": "{{count}} دقیقه",
+      "aurelia-idle-timeout-minutes_other": "{{count}} دقیقه",
+      "aureliaLinuxRuntime": {
+        "auto": "خودکار",
+        "autoNative": "خودکار ({{name}})",
+        "host": "بدون کانتینر",
+        "none": "هیچ‌کدام (مستقیم روی سیستم)"
+      },
+      "autodxvk-description": "فراخوانی‌های DirectX 9، 10 و 11 را برای کارایی بهتر به Vulkan تبدیل کن",
+      "autodxvknvapi-description": "قابلیت‌های NVIDIA مانند DLSS را در اختیار بازی‌هایی بگذار که با DXVK اجرا می‌شوند",
+      "autoUpdateGames-description": "به‌روزرسانی بازی‌ها را به محض انتشار دانلود کن",
+      "autovkd3d-description": "فراخوانی‌های DirectX 12 را به Vulkan تبدیل کن",
+      "backups": "پشتیبان ذخیره‌ها",
+      "backups-already-current-body": "این پشتیبان با ذخیره‌های فعلی یکی است",
+      "backups-already-current-title": "ذخیره‌ها از قبل به‌روز هستند",
+      "backups-current": "با ذخیره‌های فعلی یکی است",
+      "backups-empty": "هنوز پشتیبانی از ذخیره‌ها نیست",
+      "backups-error-failed": "ساخت پشتیبان ایمنی پیش از بازیابی ممکن نشد",
+      "backups-error-incomplete": "این پشتیبان ناقص است و بازیابی نمی‌شود",
+      "backups-error-location": "محل ذخیره از زمان ساخت این پشتیبان تغییر کرده است",
+      "backups-error-removed": "این پشتیبان به‌دلیل محدودیت حجم حذف شده است",
+      "backups-open-folder": "باز کردن پوشه پشتیبان‌ها",
+      "backups-restore": "بازیابی پشتیبان ذخیره‌ها",
+      "backups-restore-button": "بازیابی",
+      "backups-restore-confirm": "فایل‌های ذخیره {{date}} بازیابی شوند؟",
+      "backups-restore-failed": "بازیابی پشتیبان ممکن نشد",
+      "backups-restored-body": "فایل‌های ذخیره از پشتیبان انتخابی بازیابی شدند",
+      "backups-restored-title": "ذخیره‌ها بازیابی شدند",
+      "backups-summary": "{{changed}} تغییر کرد، {{deleted}} حذف شد",
+      "backupSaves": "پشتیبان‌گیری از ذخیره‌ها در هر همگام‌سازی",
+      "backupSaves-description": "در هر همگام‌سازی از فایل‌های ذخیره تغییرکرده پشتیبان بگیر",
+      "check-for-app-updates": "بررسی نسخه‌های جدید Zero",
+      "check-for-app-updates-description": "هنگام شروع از GitHub می‌پرسد. تا وقتی در نوار کناری روی \"به‌روزرسانی Zero\" کلیک نکنید چیزی دانلود نمی‌شود.",
+      "custom_css": {
+        "warning": "هشدار: این روی کل رابط اعمال می‌شود. سبک اشتباه می‌تواند Zero را غیرقابل استفاده کند. در صورت نیاز می‌توانید تنظیم را دستی در `config.json` تغییر دهید. از منابعی که به آن‌ها اعتماد ندارید سبک کپی نکنید."
+      },
+      "disable-gog-presence": {
+        "description": "به دوستانتان نشان نده کدام بازی GOG را بازی می‌کنید"
+      },
+      "disable_guide_button": "غیرفعال کردن میانبر حالت کنسول",
+      "disableController": {
+        "description": "Zero به ورودی دسته بازی پاسخ ندهد"
+      },
+      "disableDiscounts": "غیرفعال کردن صفحه \"بازی‌های رایگان و تخفیف‌ها\"",
+      "disableGuideButton": {
+        "description": "دکمه Guide/PS حالت کنسول را باز نکند. همچنان می‌توانید از کتابخانه وارد آن شوید."
+      },
+      "disableNTSync": "غیرفعال کردن NTSync (رفع مشکل)",
+      "disableNTSync-description": "وقتی بازی با NTSync قفل یا کند می‌شود به fsync/wineserver برگرد",
+      "disableProtonFixes": "غیرفعال کردن اصلاح‌های بازی UMU",
+      "disableProtonFixes-description": "umu-protonfixes را برای این بازی رد کن",
+      "disableUMU-description": "Proton را مستقیم و بدون umu اجرا کن",
+      "discordRPC-description": "بازی‌ای را که بازی می‌کنید در نمایه Discord نشان بده",
+      "dlssUpgrade": "ارتقای DLSS / Streamline",
+      "dlssUpgrade-description": "استفاده از DLLهای جدیدتر DLSS و Streamline، از جمله تولید چند فریم",
+      "download-no-https-description": "فایل‌های بازی را بدون HTTPS بگیر؛ با حافظه پنهان CDN محلی مفید است",
+      "dxfpslimit-description": "نرخ فریم بازی‌های DirectX را برای کاهش گرما و مصرف برق محدود کن",
+      "enable-controller-in-console-mode": "دسته بازی در حالت کنسول همیشه فعال باشد",
+      "enableFSRHack-description": "بزرگ‌نمایی تمام‌صفحه قدیمی برای بازی‌های DirectX (فقط X11)",
+      "esync-description": "همگام‌سازی قدیمی eventfd؛ فقط نسخه‌های قدیمی Proton/Wine از آن استفاده می‌کنند",
+      "exit-to-tray-description": "به‌جای خروج، Zero در سینی سیستم باز بماند",
+      "experimental_features": {
+        "steamExperimentalSupport": "یکپارچگی با Steam (آزمایشی)",
+        "cometSupport": "پشتیبانی از Comet",
+        "enableHelp": "جزء راهنما"
+      },
+      "experimental_features_description": {
+        "cometSupport": "فعال کردن قابلیت‌های GOG Galaxy مانند دستاوردها و بازی چندنفره",
+        "enableHelp": "نمایش پنل راهنما درباره تنظیمی که نشانگر روی آن است",
+        "steamExperimentalSupport": "یکپارچگی با Steam را در macOS و Flatpak فعال می‌کند. هنوز ناپایدار است و شاید درست کار نکند."
+      },
+      "framelessWindow": {
+        "description": "نوار عنوان سیستم را پنهان کن و از دکمه‌های پنجره Zero استفاده کن"
+      },
+      "fsr4Upgrade": "ارتقای FSR 3.1 به FSR 4",
+      "fsr4Upgrade-description": "در صورت پشتیبانی، DLL مربوط به FSR 3.1 بازی را با FSR 4 جایگزین کن",
+      "fsync-description": "فقط وقتی NTSync در دسترس نیست از fsync استفاده کن",
+      "gamemode-description": "از سیستم بخواه هنگام اجرا به بازی اولویت دهد",
+      "gamepad-deadzone": "ناحیه مرده استیک",
+      "gamepad-initial-repeat-delay": "تأخیر اولیه تکرار ورودی دسته",
+      "gamepad-repeat-frequency": "سرعت تکرار ورودی دسته",
+      "gamescope": {
+        "additionalOptionsDocs": "مستندات gamescope را ببینید",
+        "additionalOptionsWarning": "گزینه‌ها همان‌طور که هستند به gamescope داده می‌شوند. گزینه‌های نامعتبر ممکن است مانع اجرای بازی شوند.",
+        "enableAdaptiveSync": "فعال کردن همگام‌سازی تطبیقی (VRR)",
+        "enableLimiter-description": "محدود کردن نرخ فریم با gamescope",
+        "enableUpscaling-description": "بازی را زیر وضوح اصلی اجرا و سپس بزرگ‌نمایی کن",
+        "enableForceGrabCursor": "اجبار به گرفتن نشانگر",
+        "enableHDR": "فعال کردن HDR",
+        "warningFlatpak": "نسخه سازگار gamescope پیدا نشد. بسته flatpak مربوط به gamescope را با محیط {{runtimeVersion}} نصب کنید و Zero را دوباره راه‌اندازی کنید.",
+        "enableLimiter": "فعال کردن محدودکننده FPS",
+        "enableUpscaling": "فعال کردن بزرگ‌نمایی",
+        "missingMsg": "gamescope در PATH پیدا نشد. آن را نصب کنید یا به PATH اضافه کنید."
+      },
+      "hdrMode": {
+        "auto": "خودکار (پیشنهادی)",
+        "force": "اجبار",
+        "off": "خاموش"
+      },
+      "hideChangelogsOnStartup-description": "یادداشت‌های انتشار پس از به‌روزرسانی Zero نشان داده نشود",
+      "ignoreGameUpdates-description": "این بازی هرگز به‌روزرسانی نشود، حتی اگر نسخه جدیدی باشد",
+      "itchio-collections": {
+        "default": "خودکار: \"zero\"،‏ \"heroic\" و \"lutris\"",
+        "description": "بازی‌های آن‌ها کنار بازی‌های شما دیده می‌شوند. بازی‌های رایگانی که در Zero اضافه می‌کنید به اولی می‌روند.",
+        "empty": "برای دیدن مجموعه‌هایتان وارد itch.io شوید و کتابخانه را تازه‌سازی کنید",
+        "label": "مجموعه‌های itch.io برای نمایش"
+      },
+      "launch-delay": {
+        "description": "به Zero زمان بیشتری برای آزاد کردن حافظه ویدیو می‌دهد. اگر بازی چون حافظه را زود بررسی می‌کند تنظیمات پایین انتخاب می‌کند، آن را بیشتر کنید.",
+        "general": "مانند تنظیم عمومی",
+        "label": "انتظار پیش از شروع بازی (ثانیه)"
+      },
+      "legendary-api-timeout": "مهلت Epic API (ثانیه)",
+      "legendary-api-timeout-description": "مدتی که Legendary پیش از منصرف شدن منتظر سرورهای Epic می‌ماند. اگر بارگذاری کتابخانه Epic به‌دلیل پایان مهلت ناموفق است آن را بیشتر کنید؛ در کتابخانه‌های بزرگ پیش می‌آید.",
+      "logo": {
+        "clean": "تمیز",
+        "cut": "بریده",
+        "title": "لوگو",
+        "worn": "کهنه"
+      },
+      "mangohud-description": "نمایش لایه‌ای با نرخ فریم، دما و بار سیستم",
+      "maxSaveBackupSize": "محدودیت حجم پشتیبان",
+      "maxworkers-description": "فرایندهای بیشتر سریع‌تر دانلود می‌کنند اما پردازنده و پهنای باند بیشتری می‌گیرند. حداکثر از همه هسته‌ها استفاده می‌کند.",
+      "minimizeOnLaunch": {
+        "description": "پس از شروع بازی Zero را به پس‌زمینه ببر"
+      },
+      "msync-description": "بازی‌های چندرشته‌ای را با همگام‌سازی macOS سریع‌تر کن",
+      "nvidiaPrime": {
+        "description": "بازی را به‌جای گرافیک یکپارچه روی کارت مجزای NVIDIA اجرا کن"
+      },
+      "offlinemode-description": "این بازی را بدون اتصال به فروشگاه اجرا کن",
+      "preferSystemLibs-description": "به‌جای کتابخانه‌های همراه، از کتابخانه‌های نصب‌شده سیستم استفاده کن",
+      "remember-console-mode": "به خاطر سپردن حالت کنسول",
+      "remember-console-mode-description": "اگر هنگام خروج از Zero حالت کنسول باز بود، در همان حالت شروع کن",
+      "showfps-description": "نمایش شمارنده فریم روی بازی",
+      "start-in-console-mode-description": "Zero را در رابط بزرگ مخصوص دسته بازی باز کن",
+      "steam_linux_runtime": {
+        "auto-install": "دانلود Steam Linux Runtime ناموجود پیش از اجرا",
+        "auto-install-description": "وقتی خاموش باشد، بازی‌ای که محیطش موجود نیست بدون آن اجرا می‌شود.",
+        "enabled": "اجرای بازی‌های Steam در Steam Linux Runtime",
+        "enabled-description": "مانند Steam: بازی‌های لینوکس از محیطی که Steam برایشان انتخاب می‌کند استفاده می‌کنند و Proton از محیطی که لازم دارد. هر بازی می‌تواند این را در تنظیماتش تغییر دهد."
+      },
+      "steamLaunchTarget": {
+        "automatic": "خودکار",
+        "fallback": "تا آن زمان دکمه اجرا از این استفاده می‌کند:",
+        "host": "Steam سیستم",
+        "info": {
+          "host": "Steam سیستم: برنامه Steam نصب‌شده را بی‌صدا در پس‌زمینه اجرا می‌کند. برای بازی آنلاین، چندنفره و DRM لازم است.",
+          "none": "بدون Steam: بازی را بدون Steam شروع می‌کند. قابلیت‌های آنلاین و بازی‌های دارای DRM شاید کار نکنند.",
+          "runtime": "Windows Steam: وقتی Steam روی سیستم نصب نیست، یک Steam جداگانه داخل Wine اجرا می‌کند."
+        },
+        "installDone": "Windows Steam نصب شد. پیش از اجرا وارد آن شوید.",
+        "installRuntime": "نصب Windows Steam",
+        "native": "نسخه لینوکس",
+        "none": "بدون Steam",
+        "opening": "در حال باز کردن Windows Steam…",
+        "openingFailed": "Windows Steam باز نشد. گزارش را ببینید و دوباره امتحان کنید.",
+        "platformSwitchNote": "با تغییر پلتفرم، در اجرای بعدی دانلود می‌شود.",
+        "platformSwitchNoteNow": "با تغییر پلتفرم، هنگام بستن تنظیمات دانلود می‌شود.",
+        "signIn": "ورود به Windows Steam",
+        "signInOpened": "در پنجره Windows Steam وارد شوید. این صفحه خودکار به‌روز می‌شود.",
+        "steamRunning": "Windows Steam باز است. در همان پنجره وارد شوید.",
+        "title": "نسخه بازی برای اجرا",
+        "downloadBuild": "دانلود"
+      },
+      "steamPlatformSwitchInstall": "دانلود نسخه‌های بازی Steam هنگام تغییر",
+      "steamPlatformSwitchInstall-description": "پس از انتخاب نسخه لینوکس یا ویندوز بازی Steam، دانلود را هنگام بستن تنظیمات بازی شروع کن، نه در اجرای بعدی",
+      "umuGameId": "جایگزین UMU GAMEID",
+      "units": "واحدهای حجم و سرعت",
+      "units-description": "نحوه نمایش حجم و سرعت.",
+      "units-info": "1 {{mib}} = 1,048,576 بایت؛ 1 {{mb}} = 1,000,000 بایت، بنابراین همان حجم یا سرعت در {{mb}} حدود 5٪ بیشتر دیده می‌شود.",
+      "units-option-mb": "{{unit}} (ده‌دهی)",
+      "units-option-mib": "{{unit}} (دودویی)",
+      "useOptiScaler": "فعال کردن OptiScaler",
+      "useOptiScaler-description": "تزریق OptiScaler برای تغییر مسیر بزرگ‌نمایی DLSS،‏ FSR و XeSS",
+      "verboseLogs": {
+        "hint": "در هر اجرا گزارش کامل ثبت کن؛ برای گزارش مشکل مفید است",
+        "description": "فعال کردن گزارش کامل"
+      },
+      "windowsSteamPrefix": "پیشوند Windows Steam",
+      "windowsSteamRuntime": {
+        "blackWindow": "اگر پنجره Steam سیاه ماند، Windows Steam را متوقف کنید و دوباره امتحان کنید.",
+        "checking": "در حال بررسی…",
+        "notInstalled": "Windows Steam نصب نیست. برای بازی‌های ویندوزی دارای Steam DRM در macOS آن را نصب کنید.",
+        "notSignedIn": "Windows Steam نصب است اما وارد نشده‌اید.",
+        "openFailed": "باز کردن Windows Steam ممکن نشد.",
+        "prefix": "پیشوند: {{path}}",
+        "ready": "Windows Steam آماده است.",
+        "runnerMissing": "یک نسخه Wine برای Windows Steam انتخاب کنید.",
+        "runnerSaved": "نسخه Wine ذخیره شد.",
+        "stop": "توقف Windows Steam",
+        "stopped": "Windows Steam متوقف شد.",
+        "unsupported": "این نسخه Aurelia از Windows Steam پشتیبانی نمی‌کند.",
+        "wineVersion": "نسخه Wine برای Windows Steam",
+        "wineVersionAutomatic": "خودکار (پیشنهادی)",
+        "wineVersionDescription": "نسخه Wine برای نصب و اجرای Windows Steam.",
+        "wineVersionInstalled": "تغییر این گزینه پس از نصب Windows Steam ممکن است به نصب دوباره آن نیاز داشته باشد.",
+        "install": "نصب Windows Steam",
+        "installDone": "Windows Steam نصب شد. پیش از اجرا وارد آن شوید.",
+        "loginOpened": "در پنجره Windows Steam وارد شوید. این صفحه خودکار به‌روز می‌شود.",
+        "opening": "در حال باز کردن Windows Steam…",
+        "openingFailed": "Windows Steam باز نشد. گزارش را ببینید و دوباره امتحان کنید.",
+        "running": "Windows Steam باز است. در همان پنجره وارد شوید.",
+        "signIn": "ورود به Windows Steam"
+      },
+      "winecfg": {
+        "description": "باز کردن پنل پیکربندی Wine برای این پیشوند"
+      },
+      "winecrossoverbottle": "بطری CrossOver",
+      "wineprefix-save-warning": "با تغییر پیشوند Wine یا نسخه Wine/Proton ممکن است Zero محل ذخیره این بازی را گم کند. پیش از اجرا زبانه ذخیره‌های ابری را ببینید.",
+      "winetricks": {
+        "description": "نصب کتابخانه‌ها و اجزای ویندوز در این پیشوند"
+      },
+      "wineWayland-description": "اجرای بازی با درایور آزمایشی Wine-Wayland",
+      "wow64": {
+        "description": "اجرای بازی‌های 32 بیتی در پیشوند 64 بیتی، بدون پیشوند جداگانه"
+      },
+      "program-icon": {
+        "description": "برای پنجره، نوار وظیفه، نماد کنار ساعت و Zero.exe. اگر Zero به نوار وظیفه سنجاق شده، سنجاق را بردارید و دوباره بزنید.",
+        "description-linux": "برای پنجره، نوار وظیفه و نماد کنار ساعت.",
+        "light": "پس‌زمینه روشن برای نماد برنامه",
+        "reset": "بازگشت به قرمز",
+        "restart": "برای گرفتن نماد جدید Zero.exe،‏ Zero را دوباره راه‌اندازی کنید. پنجره و نوار وظیفه آن را دارند.",
+        "title": "نماد برنامه"
+      },
+      "game-program": {
+        "info": "Zero بازی در حال اجرا را خودش پیدا می‌کند، حتی وقتی پیوند، اسکریپت یا لانچری آن را شروع کند. اگر منتظر برنامه اشتباه یا هیچ برنامه‌ای می‌ماند، نامی را که در زبانه جزئیات Task Manager می‌بینید وارد کنید.",
+        "label": "برنامه بازی"
+      },
+      "free-games": {
+        "title": "خبر دادن بازی‌های رایگان جدید در"
+      },
+      "advertiseAvxForRosetta": "اعلام AVX برای Rosetta",
+      "alt-aurelia-bin": "انتخاب فایل Aurelia جایگزین",
+      "disable_gog_presence": "غیرفعال کردن به‌روزرسانی حضور GOG",
+      "disableUMU": "غیرفعال کردن umu",
+      "download-proton-steam": "دانلود GE-Proton در پوشه Steam",
+      "dxfpslimit": "محدود کردن FPS بازی‌های DirectX",
+      "hide-window-on-protocol-launch": "وقتی میانبر بازی را شروع می‌کند Zero را پنهان کن",
+      "no-tray-icon": "پنهان کردن نماد سینی سیستم (نیاز به راه‌اندازی دوباره)",
+      "nvidiaprime": {
+        "description": "رندر PRIME (NVIDIA Optimus / گرافیک قابل تعویض AMD)"
+      },
+      "scripts": "اسکریپت‌ها",
+      "show_valve_proton": {
+        "confirmation": {
+          "dont_show": "نشان نده",
+          "message": "پیشنهاد می‌کنیم با Zero از نسخه‌های سفارشی Proton (GE-Proton،‏ Proton-CachyOS و غیره) استفاده کنید چون نسخه‌های Valve فاقد winetricks و protonfixes هستند. اگر بخواهید همچنان می‌توانید از آن‌ها استفاده کنید.",
+          "show": "متوجهم، نشان بده",
+          "title": "مطمئنید؟"
+        },
+        "info_label": "نسخه‌های Valve Proton نادیده گرفته می‌شوند",
+        "label": "اجازه اجرای بازی‌ها با نسخه‌های Valve Proton",
+        "wine_selector_warning": "نسخه‌های Proton شرکت Valve به‌طور پیش‌فرض نادیده گرفته می‌شوند، آن‌ها را در تنظیمات عمومی پیشرفته فعال کنید"
+      },
+      "start-in-console-mode": "شروع در حالت کنسول",
+      "wineWayland": "اجبار Wine-Wayland (آزمایشی)",
+      "WoW64": "اجبار حالت جدید WoW64",
+      "after-launch-script-path": "انتخاب اسکریپت برای اجرا پس از خروج بازی",
+      "allow_installation_broken_anticheat": {
+        "confirmation": {
+          "message": "بازی‌های دارای آنتی چیت خراب یا ردشده شاید اجرا شوند اما قابلیت‌های چندنفره کار نمی‌کند. اگر با این آگاهی نصب می‌کنید درخواست پشتیبانی نکنید.",
+          "title": "مطمئنید؟",
+          "understand": "متوجهم"
+        },
+        "label": "اجازه نصب بازی‌های دارای آنتی چیت خراب یا ردشده"
+      },
+      "before-launch-script-path": "انتخاب اسکریپت برای اجرا پیش از شروع بازی",
+      "disablePlaytimeSync": "غیرفعال کردن همگام‌سازی زمان بازی",
+      "frameless-window": {
+        "confirmation": {
+          "message": "این قابلیت هنوز آزمایشی است. لطفاً مشکلات آن را در GitHub گزارش کنید.",
+          "title": "قابلیت آزمایشی"
+        },
+        "description": "استفاده از پنجره بدون قاب (نیاز به راه‌اندازی دوباره)"
+      },
+      "nvapiMode": {
+        "auto": "خودکار (پیشنهادی)",
+        "force": "اجبار",
+        "off": "خاموش"
+      }
     },
     "settings": {
       "battlEyeRuntime": {
         "installing": "در حال نصب ران تایم BattlEye...",
-        "name": "ران تایم BattlEye AntiCheat"
+        "name": "ران تایم BattlEye AntiCheat",
+        "hint": "محیط قدیمی برای بازی‌های دارای BattlEye"
       },
       "clear-cache": "پاک کردن کش Zero",
       "copiedToClipboard": "در کلیپ‌بورد کپی شد!",
@@ -547,7 +1192,8 @@
           "title": "GameMode الزامی است"
         },
         "installing": "در حال نصب ران تایم EAC...",
-        "name": "ران تایم Easy AntiCheat"
+        "name": "ران تایم Easy AntiCheat",
+        "hint": "محیط قدیمی برای بازی‌های دارای EasyAntiCheat"
       },
       "gameMode": {
         "eacRuntimeEnabled": {
@@ -563,34 +1209,174 @@
         "games_settings_defaults": "پیش فرض های بازی",
         "general": "عمومی",
         "other": "بقیه",
-        "sync": "همگام سازی ذخیره های ابری"
+        "sync": "همگام سازی ذخیره های ابری",
+        "gamepad": "دسته بازی",
+        "importExport": "درون‌ریزی / برون‌ریزی",
+        "log": "گزارش",
+        "runners": "اجراکننده‌ها",
+        "tabs": "بخش‌های تنظیمات",
+        "legacy": "قدیمی",
+        "about": "درباره",
+        "categories": "فیلترها"
       },
       "open-config-file": "باز کردن فایل پیکربندی",
       "advanced": {
         "clearCache": {
           "help8": "بازی‌های نصب شده",
-          "help9": "تنظیمات بازی‌ها"
+          "help9": "تنظیمات بازی‌ها",
+          "description": "داده‌های ذخیره‌شده بازی، فروشگاه و مرورگر را پاک می‌کند تا Zero دوباره آن‌ها را بگیرد. بازی‌ها، ورودها و تنظیمات می‌مانند.",
+          "help1": "این کار حافظه‌های پنهان زیر را پاک می‌کند:",
+          "help10": "پیکربندی Zero",
+          "help2": "اطلاعات بازی از منابع دیگر (امتیازها، سازگاری Steam،‏ howlongtobeat،‏ pcgamingwiki،‏ applegamingwiki)",
+          "help3": "اطلاعات کتابخانه Legendary (فهرست بازی‌ها، اطلاعات نصب، اطلاعات بازی)",
+          "help4": "اطلاعات کتابخانه GOG (فهرست بازی‌ها، اطلاعات نصب، اطلاعات API مانند نیازمندی‌ها)",
+          "help5": "اطلاعات کتابخانه Amazon (فهرست بازی‌ها، اطلاعات نصب)",
+          "help6": "این موارد حذف نمی‌شوند:",
+          "help7": "ورود به فروشگاه"
         },
         "resetApp": {
-          "help": "این کار تمام تنظیمات و کش را پاک می‌کند، اما بازی‌های نصب شده و ورود به فروشگاه‌ها حفظ می‌شوند. سپس Zero دوباره راه‌اندازی می‌شود."
+          "help": "این کار تمام تنظیمات و کش را پاک می‌کند، اما بازی‌های نصب شده و ورود به فروشگاه‌ها حفظ می‌شوند. سپس Zero دوباره راه‌اندازی می‌شود.",
+          "description": "Zero را به حالت پیش‌فرض برمی‌گرداند. بازی‌های نصب‌شده و ورود به فروشگاه‌ها می‌مانند."
+        },
+        "clearImagesCache": {
+          "description": "فقط کاورهای دانلودشده را پاک می‌کند تا به‌تدریج دوباره دانلود شوند."
+        },
+        "title": {
+          "clearImagesCache": "پاک کردن حافظه پنهان تصاویر",
+          "resetApp": "بازنشانی Zero",
+          "clearCache": "پاک کردن حافظه پنهان"
         }
       },
       "systemInformation": {
-        "copyToClipboard": "کپی در کلیپ‌بورد"
+        "copyToClipboard": "کپی در کلیپ‌بورد",
+        "cpuCores": "{{numOfCores}} هسته",
+        "memoryPercent": "{{percentUsed}}٪ استفاده شده",
+        "memoryUsage": "{{usedGib}} از {{totalGib}}",
+        "osVersion": "نسخه {{versionNumber}}",
+        "gpuDriver": "درایور: {{driverVersion}}",
+        "osNameFlatpak": "{{osName}} (داخل Flatpak)",
+        "memory": "حافظه",
+        "os": "سیستم‌عامل",
+        "systemModel": "مدل سیستم"
       },
       "launchOptions": "گزینه‌های اجرا",
       "section": {
         "launch": "گزینه‌های اجرا",
-        "wineTools": "ابزارها"
+        "wineTools": "ابزارها",
+        "anticheat": "محیط‌های آنتی چیت",
+        "behaviour": "رفتار",
+        "controller": "دسته بازی",
+        "environment": "پوشش و محیط",
+        "eosOverlay": "لایه EOS",
+        "gameplay": "بازی",
+        "gamescopeLimiter": "محدودکننده فریم",
+        "gamescopeUpscaling": "بزرگ‌نمایی",
+        "graphics": "گرافیک و تبدیل",
+        "integrations": "یکپارچگی‌ها",
+        "language": "زبان و منطقه",
+        "legacyGraphics": "گرافیک",
+        "legacySync": "همگام‌سازی",
+        "locations": "مکان‌ها",
+        "maintenance": "سفارشی‌سازی و نگهداری",
+        "performance": "کارایی و لایه‌ها",
+        "privacy": "حریم خصوصی",
+        "runtimes": "محیط‌های اجرا",
+        "system": "سیستم",
+        "winePerformance": "کارایی",
+        "experimental": "قابلیت‌های آزمایشی",
+        "appearance": "ظاهر",
+        "downloads": "دانلودها",
+        "epic": "اپیک گیمز",
+        "gamescopeDisplay": "نمایش",
+        "gamescopeAdditionalOptions": "گزینه‌های بیشتر"
       },
       "copySettings": {
-        "button": "کپی"
+        "button": "کپی",
+        "description": "پیکربندی فعلی Zero را به‌صورت JSON در کلیپ‌بورد کپی کن."
       },
       "gamepad": {
         "button": {
-          "back": "بازگشت"
+          "back": "بازگشت",
+          "alt": "اجرا / نصب بازی",
+          "context": "منوی گزینه‌ها",
+          "enter": "ارسال / باز کردن صفحه‌کلید",
+          "main": "تأیید / انتخاب",
+          "nextPage": "صفحه پایین",
+          "nextTab": "زبانه بعدی",
+          "prevPage": "صفحه بالا",
+          "prevTab": "زبانه قبلی",
+          "unbound": "تعیین نشده",
+          "guide": "حالت کنسول",
+          "reset": "بازگشت به پیش‌فرض‌ها"
+        },
+        "buttonMapping": {
+          "description": "انتخاب کنید هر کار با کدام دکمه انجام شود",
+          "title": "تعیین دکمه‌ها"
+        },
+        "description": "پیمایش، سرعت تکرار و حساسیت استیک‌ها",
+        "detected": {
+          "copy": "کپی جزئیات",
+          "custom": "سفارشی",
+          "description": "آنچه سیستم درباره هر دسته متصل گزارش می‌دهد. برای دسته‌های متفرقه با تعیین اشتباه دکمه‌ها مفید است.",
+          "device": "دستگاه",
+          "empty": "دسته‌ای شناسایی نشد. یک دکمه آن را بزنید تا سیستم آن را ببیند.",
+          "id": "شناسه سیستم",
+          "index": "جایگاه",
+          "layout": "چیدمان Zero",
+          "mapping": "تعیین مرورگر",
+          "title": "دسته شناسایی‌شده",
+          "vendor": "سازنده / محصول"
         }
-      }
+      },
+      "about": {
+        "built": "ساخته شده",
+        "commit": "کامیت",
+        "license": "مجوز",
+        "source": "کد منبع",
+        "tools": "ابزارهای مورد استفاده Zero"
+      },
+      "pageSubtitle": {
+        "advanced": "رفتار، قابلیت‌های آزمایشی و نگهداری",
+        "gamepad": "پیمایش با دسته، ناحیه مرده و تعیین دکمه‌ها",
+        "games_settings_defaults": "پیش‌فرض بازی‌های تازه نصب‌شده",
+        "general": "تنظیمات لانچر خود را پیکربندی کنید",
+        "importExport": "از تنظیمات Zero پشتیبان بگیرید یا آن را بازیابی کنید",
+        "log": "گزارش‌های Zero را بخوانید و به اشتراک بگذارید",
+        "runners": "یکپارچگی فروشگاه‌ها و گزینه‌های اجراکننده‌ها",
+        "systeminfo": "این نسخه Zero، ابزارهای آن و سخت‌افزار شما"
+      },
+      "search": {
+        "noResults": "تنظیمی پیدا نشد",
+        "placeholder": "جستجوی تنظیمات",
+        "results": "نتایج تنظیمات"
+      },
+      "custom_css": {
+        "title": "سبک CSS سفارشی"
+      },
+      "legacy_warning": "هشدار: این تنظیمات منسوخ شده‌اند یا فقط برای نسخه‌های قدیمی Proton/Wine هستند. برای رفع مشکل نگه داشته شده‌اند.",
+      "open-game-settings-file-hint": "برای باز کردن فایل تنظیمات بازی کلیک کنید",
+      "saves": {
+        "gog_linux_native_warning": "بازی‌های لینوکس از ذخیره ابری GOG پشتیبانی نمی‌کنند. از نسخه ویندوز استفاده کنید.",
+        "not_supported": "این بازی از ذخیره ابری پشتیبانی نمی‌کند."
+      },
+      "steamgriddb": {
+        "apikey": {
+          "placeholder": "کلید SteamGridDB API را اینجا وارد کنید",
+          "placeholder_saved": "کلید ذخیره شد. برای جایگزینی بنویسید، برای حذف پاک کنید",
+          "title": "کلید SteamGridDB API"
+        },
+        "help": {
+          "description": "برای جستجوی کاور، کلید SteamGridDB API خود را وارد کنید. اگر سیستم پشتیبانی کند، کلید رمزگذاری‌شده ذخیره می‌شود. آن را از {{url}} بگیرید"
+        }
+      },
+      "gamescope": {
+        "searchMsg": "در حال جستجوی فایل اجرایی gamescope."
+      },
+      "offline": {
+        "warning": "این بازی حالت آفلاین را صراحتاً مجاز نکرده است، با مسئولیت خودتان روشن کنید. شاید بازی کار نکند."
+      },
+      "clear-images-cache": "پاک کردن حافظه پنهان تصاویر",
+      "reset-app": "بازنشانی Zero"
     },
     "Settings": "تنظیمات",
     "status": {
@@ -598,7 +1384,8 @@
       "logging": "در حال ورود...",
       "processing": "در حال پردازش فایلها، لطفا منتظر بمانید",
       "preparing_login": "در حال آماده سازی ورود...",
-      "installed": "نصب شده"
+      "installed": "نصب شده",
+      "preparing": "در حال آماده‌سازی…"
     },
     "stores": "فروشگاهها",
     "title": {
@@ -620,7 +1407,10 @@
       "show": "نمایش"
     },
     "two_col_table": {
-      "save_hint": "تغییرات این جدول به صورت خودکار ذخیره نمی‌شوند. بر روی دکمه + کلیک کنید"
+      "save_hint": "تغییرات این جدول به صورت خودکار ذخیره نمی‌شوند. بر روی دکمه + کلیک کنید",
+      "edit": "ویرایش",
+      "remove": "حذف",
+      "add": "افزودن"
     },
     "userselector": {
       "logging_out": "در حال خارج شدن",
@@ -634,7 +1424,10 @@
         "back": "بازگشت به عقب",
         "forward": "رفتن به جلو",
         "openInBrowser": "باز کردن در مرورگر",
-        "reload": "تازه کردن صفحه"
+        "reload": "تازه کردن صفحه",
+        "disableGameInput": "غیرفعال کردن ورودی بازی و بازگشت به پیمایش Zero",
+        "enableGameInput": "فعال کردن صفحه‌کلید و دسته برای صفحه",
+        "home": "رفتن به صفحه اصلی فروشگاه"
       }
     },
     "wine": {
@@ -643,9 +1436,17 @@
         "not-found": "هیچ نسخه Wine یافت نشد. برای تلاش مجدد روی آیکون بارگذاری کلیک کنید.",
         "title": "مدیریت کننده Wine",
         "unzipping": "در حال خارج کردن از حالت فشرده",
-        "settings": "تنظیمات"
+        "settings": "تنظیمات",
+        "subtitle": "نسخه‌های Wine،‏ Proton و CrossOver مورد استفاده Zero را دانلود و مدیریت کنید",
+        "no-results": "هیچ نسخه Wine با جستجوی شما مطابقت ندارد.",
+        "open_folder": "باز کردن پوشه",
+        "search": "جستجوی نسخه‌ها...",
+        "update": "بهروزرسانی"
       },
-      "size": "اندازه"
+      "size": "اندازه",
+      "actions": "کار",
+      "notes": "یادداشت‌ها",
+      "release": "تاریخ انتشار"
     },
     "dlc": {
       "actions": "اقدامات",
@@ -655,76 +1456,332 @@
       "title": "عنوان"
     },
     "winetricks": {
-      "loading": "درحال بارگذاری"
+      "loading": "درحال بارگذاری",
+      "loading-available": "در حال بارگذاری اجزای موجود ...",
+      "no-components": "جزء موجودی نیست",
+      "installed": "اجزای نصب‌شده:",
+      "installing": "در حال نصب: {{component}}",
+      "nothingYet": "هنوز چیزی با winetricks نصب نشده است",
+      "openGUI": "باز کردن رابط winetricks",
+      "search": "جستجوی قلم یا اجزا",
+      "install": "نصب کردن"
     },
     "window": {
-      "close": "بستن"
+      "close": "بستن",
+      "maximize": "بزرگ کردن پنجره",
+      "minimize": "کوچک کردن پنجره",
+      "restore": "بازگرداندن پنجره"
     },
     "category-settings": {
       "cancel": "انصراف",
-      "warning": "هشدار"
+      "warning": "هشدار",
+      "delete-question": "با ادامه، این دسته برای همیشه حذف و از همه بازی‌ها برداشته می‌شود. ادامه می‌دهید؟",
+      "new-category": "دسته جدید",
+      "remove-category": "حذف دسته",
+      "add-new-category": "افزودن دسته جدید"
     },
     "tour": {
       "back": "بازگشت",
       "sidebar": {
-        "generalTitle": "عمومی"
-      }
+        "generalTitle": "عمومی",
+        "general": "در \"عمومی\" به کتابخانه، فروشگاه‌ها (همراه ورود)، بازی‌های رایگان و تخفیف‌ها، دانلودها و تنظیمات Zero می‌رسید و \"خروج\" در پایین است.",
+        "versionTitle": "نسخه و راهنما",
+        "version": "برای خواندن تغییرات روی نسخه کلیک کنید؛ دکمه علامت سؤال کنار آن این گردش را تکرار می‌کند.",
+        "welcome": {
+          "intro": "به Zero خوش آمدید! این نوار کناری راه اصلی پیمایش در همه صفحه‌هاست."
+        },
+        "welcomeTitle": "به Zero خوش آمدید"
+      },
+      "library": {
+        "actions": "این نوار بین شبکه و فهرست جابه‌جا می‌شود، الفبایی مرتب می‌کند، بازی‌های نصب‌شده را اول می‌آورد، نوار الفبا را نشان می‌دهد، کتابخانه را تازه می‌کند و این گردش را تکرار می‌کند.",
+        "actionsTitle": "کارهای کتابخانه",
+        "empty": "کتابخانه شما فعلاً خالی است. از \"فروشگاهها\" در نوار کناری برای ورود و از \"افزودن بازی\" برای اضافه کردن هر چیزی استفاده کنید، یا پشتیبان Zero را از تنظیمات بازیابی کنید.",
+        "emptyTitle": "بیایید پرش کنیم",
+        "endTitle": "خوش بگذرد!",
+        "filterControls": "دسته‌ها و فیلترها اینجا هستند. دسته‌ها کادر انتخاب دارند و تعداد انتخاب‌شده را نشان می‌دهند. فیلترها فروشگاه، پلتفرم و نمایش را شامل می‌شوند و تعداد فعال را نشان می‌دهند.",
+        "filterControlsTitle": "دسته‌ها و فیلترها",
+        "gameCardTitle": "کارت بازی شما",
+        "sectionActions": "حالت کنسول رابط تمام‌صفحه دسته بازی را باز می‌کند و \"افزودن بازی\" راهنمایی برای اضافه کردن برنامه، فایل اجرایی، اسکریپت یا نشانی وب باز می‌کند.",
+        "sectionActionsTitle": "حالت کنسول و افزودن بازی",
+        "welcomeTitle": "کتابخانه شما",
+        "end": {
+          "intro": "تمام شد! کتابخانه شما آماده است. از بازی‌ها لذت ببرید!"
+        },
+        "gameCard": "برای باز کردن صفحه بازی روی کارت کلیک کنید؛ آنجا می‌توانید نصب، اجرا و تنظیم کنید. کلیک راست منوی سریعی با نصب، ویرایش، علاقه‌مندی، پنهان کردن و موارد دیگر باز می‌کند.",
+        "search": "جستجو هنگام نوشتن کتابخانه را فیلتر و بازی‌ها را با نام پیشنهاد می‌کند. در هر جای کتابخانه / را بزنید تا به کادر بروید و Esc برای خروج.",
+        "welcome": {
+          "intro": "کتابخانه شما همه فروشگاه‌های متصل را کنار هم می‌آورد. این‌ها دکمه‌هایی هستند که بیشتر استفاده می‌کنید."
+        },
+        "searchTitle": "جستجو"
+      },
+      "skip": "رد کردن",
+      "startTour": "شروع گردش",
+      "done": "انجام شد",
+      "next": "بعدی"
     },
     "launch": {
       "options": "گزینه های اجرا..."
     },
     "emptyLibrary": {
-      "noResultsTitle": "بازی یافت نشد"
+      "noResultsTitle": "بازی یافت نشد",
+      "backupHint": "پشتیبان Zero دارید؟ <2>آن را بازیابی کنید تا از همان‌جا ادامه دهید</2>.",
+      "description": "با حساب‌های Epic،‏ GOG.com،‏ Amazon،‏ itch.io یا Zoom <0>وارد شوید</0> تا بازی‌هایتان اینجا دیده شوند. بازی‌های منابع دیگر را هم می‌توانید دستی اضافه کنید.",
+      "title": "کتابخانه شما خالی است.",
+      "noResults": "فیلترهای فعلی نتیجه‌ای نداشت."
     },
     "discounts": {
       "filters": {
-        "ageRatingAll": "همه"
-      }
+        "ageRatingAll": "همه",
+        "genres": "ژانرها",
+        "platformAny": "هر پلتفرم",
+        "showMature": "نمایش محتوای بزرگسالان",
+        "ageRating": "مناسب سن",
+        "ageRatingOption": "PEGI {{age}} یا کمتر",
+        "features": "قابلیت‌ها",
+        "featuresPlaceholder": "هر قابلیت",
+        "genresPlaceholder": "هر ژانر",
+        "hideDlcs": "پنهان کردن DLCها",
+        "hideOwned": "پنهان کردن خریداری‌شده‌ها",
+        "pageSize": "در هر صفحه",
+        "price": "قیمت",
+        "rating": "امتیاز",
+        "releaseYear": "سال انتشار",
+        "sort": "مرتب‌سازی بر اساس",
+        "wishlistOnly": "فقط فهرست علاقه‌مندی",
+        "platform": "پلتفرم"
+      },
+      "affiliate": {
+        "message": "این فهرست از Heroic می‌آید. پیوندهای آن به Green Man Gaming و Humble پیوندهای همکاری Heroic هستند: خرید از آن‌ها به Heroic سود می‌رساند، نه به Zero.",
+        "title": "پیوندهای همکاری"
+      },
+      "aria": {
+        "pagination": "صفحه‌بندی",
+        "rating": "امتیاز {{rating}} از 10"
+      },
+      "region": {
+        "auto": "خودکار ({{code}})",
+        "countries": {
+          "CA": "کانادا",
+          "CN": "چین",
+          "FR": "فرانسه",
+          "IL": "اسرائیل",
+          "JP": "ژاپن",
+          "PT": "پرتغال",
+          "TW": "تایوان",
+          "UA": "اوکراین",
+          "AU": "استرالیا",
+          "BR": "برزیل",
+          "CH": "سوئیس",
+          "CZ": "چک",
+          "DE": "آلمان",
+          "DK": "دانمارک",
+          "ES": "اسپانیا",
+          "FI": "فنلاند",
+          "GB": "بریتانیا",
+          "GR": "یونان",
+          "HU": "مجارستان",
+          "IT": "ایتالیا",
+          "KR": "کره جنوبی",
+          "NL": "هلند",
+          "NO": "نروژ",
+          "PL": "لهستان",
+          "RO": "رومانی",
+          "RU": "روسیه",
+          "SE": "سوئد",
+          "TR": "ترکیه",
+          "US": "ایالات متحده",
+          "ZA": "آفریقای جنوبی"
+        },
+        "label": "منطقه فروشگاه"
+      },
+      "tabs": {
+        "free": "بازی‌های رایگان",
+        "all": "همه فروشگاه‌ها",
+        "label": "فروشگاه"
+      },
+      "free": {
+        "empty": "فعلاً بازی رایگانی نیست.",
+        "error": "بارگذاری بازی‌های رایگان ممکن نشد. بعداً دوباره امتحان کنید.",
+        "loading": "در حال بارگذاری بازی‌های رایگان...",
+        "source": "بازی‌های رایگان از GamerPower.com",
+        "until": "رایگان تا {{date}}"
+      },
+      "currency": {
+        "label": "واحد پول"
+      },
+      "empty": "فعلاً بازی تخفیف‌داری نیست.",
+      "error": "بارگذاری تخفیف‌ها ممکن نشد. بعداً دوباره امتحان کنید.",
+      "loading": "در حال بارگذاری بازی‌های تخفیف‌دار...",
+      "noMatches": "هیچ بازی‌ای با فیلترهای فعلی نیست.",
+      "pagination": {
+        "prev": "قبلی"
+      },
+      "sort": {
+        "discount": "بیشترین تخفیف",
+        "priceAsc": "قیمت: کم به زیاد",
+        "priceDesc": "قیمت: زیاد به کم",
+        "ratingAsc": "امتیاز: کم به زیاد",
+        "ratingDesc": "امتیاز: زیاد به کم",
+        "releaseAsc": "تاریخ انتشار: قدیم به جدید",
+        "releaseDesc": "تاریخ انتشار: جدید به قدیم",
+        "trending": "پرطرفدار"
+      },
+      "storeBadge": {
+        "gmgDrmHint": "Green Man Gaming: کلید {{drm}}، بیرون از Zero فعال می‌شود",
+        "gmgHint": "Green Man Gaming: کلید فروشگاه دیگر، از طریق Zero نصب نمی‌شود",
+        "humbleHint": "Humble Bundle: کلید فروشگاه دیگر، از طریق Zero نصب نمی‌شود"
+      },
+      "sidebar": "بازی‌های رایگان و تخفیف‌ها",
+      "titleMulti": "بازی‌های رایگان و تخفیف‌ها"
     },
     "steamgriddb": {
       "error": {
         "no-games": "بازی یافت نشد",
-        "no-grids": "برای این بازی کاوری پیدا نشد."
+        "no-grids": "برای این بازی کاوری پیدا نشد.",
+        "grids": "دریافت تصاویر ناموفق بود",
+        "search": "جستجوی بازی ناموفق بود، کلید SteamGridDB API را بررسی کنید و دوباره امتحان کنید"
       },
       "picker": {
-        "search": "جست و جو برای بازی ها"
+        "search": "جست و جو برای بازی ها",
+        "title": "کاورهای SteamGridDB",
+        "select-game": "یک بازی انتخاب کنید:"
       }
     },
     "console": {
       "sort": {
-        "last_played": "آخرین اجرا"
+        "last_played": "آخرین اجرا",
+        "label": "مرتب‌سازی"
       },
       "hints": {
-        "launch": "اجرا"
+        "launch": "اجرا",
+        "change_page": "تغییر صفحه",
+        "hold_quit": "برای خروج نگه دارید",
+        "toggle_installed": "نمایش/پنهان کردن نصب‌شده‌ها",
+        "change_store": "تغییر فروشگاه",
+        "navigate": "پیمایش",
+        "sort": "مرتب‌سازی"
       },
       "launching": "در حال راه اندازی",
       "filter": {
-        "all": "همه"
+        "all": "همه",
+        "sideload": "بقیه"
       },
       "games": "بازی‌های نصب شده",
       "install": {
         "title": "نصب بازی",
         "wineLoading": "درحال بارگذاری",
         "path": "نصب در",
-        "wineMissing": "انتخاب نشده"
+        "wineMissing": "انتخاب نشده",
+        "platform": "پلتفرم"
+      },
+      "close": {
+        "hintSuffix": "به مدت ۳ ثانیه برای بستن بازی"
+      },
+      "confirm": {
+        "enter": "ورود به حالت کنسول",
+        "message": "حالت کنسول یک رابط تمام‌صفحه مناسب دسته بازی است. نوار کناری و دکمه‌های پنجره پنهان می‌شوند.",
+        "remember": "انتخابم را به خاطر بسپار",
+        "title": "وارد حالت کنسول می‌شوید؟"
+      },
+      "launchError": "اجرای بازی ناموفق بود. جزئیات را در گزارش‌ها ببینید.",
+      "launchErrorNotLoggedIn": "اجرای بازی ناموفق بود. ابتدا باید وارد Steam شوید.",
+      "launchErrorPrefix": "اجرای بازی ناموفق بود:",
+      "quitHold": {
+        "hintSuffix": "به مدت ۳ ثانیه برای خروج"
+      },
+      "quitting": "در حال خروج از کنسول",
+      "cancel": {
+        "hintPrefix": "نگه دارید",
+        "hintSuffix": "به مدت ۳ ثانیه برای لغو"
+      },
+      "cancelInstall": {
+        "message": "این بازی در حال نصب است. نصب لغو شود؟",
+        "title": "نصب لغو شود؟"
+      },
+      "cancelUpdate": {
+        "message": "این بازی در حال دانلود است. به‌روزرسانی جاری لغو شود؟",
+        "title": "به‌روزرسانی لغو شود؟"
+      },
+      "card": {
+        "needsUpdate": "نیاز به به‌روزرسانی"
+      },
+      "empty": "بازی نصب‌شده‌ای نیست. ابتدا چیزی نصب کنید.",
+      "loading": "در حال بارگذاری کتابخانه شما…",
+      "quit": "خروج از کنسول",
+      "quitApp": "بستن برنامه",
+      "removeFromQueue": {
+        "message": "این بازی در صف دانلود است. از صف حذف شود؟"
       }
     },
     "common": {
       "cancel": "انصراف",
-      "warning": "هشدار"
+      "warning": "هشدار",
+      "clear_all": "پاک کردن همه",
+      "confirm": "تأیید",
+      "duplicate": "ساخت نسخه مشابه",
+      "edit": "ویرایش",
+      "remove": "حذف",
+      "save": "ذخیره",
+      "add": "افزودن"
     },
     "General": "عمومی",
     "cloudSync": {
       "back": "بازگشت",
       "button": {
         "sync": "همگام سازی",
-        "upload": "آپلود"
+        "upload": "آپلود",
+        "keep": "نگه داشتن",
+        "view": "دیدن",
+        "download": "دانلود"
       },
       "column": {
         "file": "فایل",
-        "size": "اندازه"
+        "size": "اندازه",
+        "modified": "تغییر کرده"
       },
-      "never": "هرگز"
+      "never": "هرگز",
+      "noFiles": "برای این بازی فایلی در Steam Cloud نیست.",
+      "pull": "دانلود ذخیره‌ها از فضای ابری",
+      "push": "بارگذاری ذخیره‌های محلی در فضای ابری",
+      "section": {
+        "actions": "کارهای همگام‌سازی",
+        "files": "فایل‌های ابری"
+      },
+      "state": {
+        "conflicts": "ذخیره‌های Steam Cloud با این رایانه تداخل دارند",
+        "failed": "همگام‌سازی Steam Cloud ناموفق بود",
+        "incomplete": "همگام‌سازی Steam Cloud ناقص است",
+        "ok": "ذخیره‌های Steam Cloud به‌روز هستند",
+        "syncing": "در حال همگام‌سازی ذخیره‌های Steam Cloud…",
+        "unknown": "ذخیره‌های Steam Cloud: هنوز همگام نشده"
+      },
+      "sync": "همگام‌سازی اکنون (دو طرفه)",
+      "syncing": "در حال همگام‌سازی… لطفاً صبر کنید.",
+      "viewFiles": "دیدن فایل‌های ذخیره ابری",
+      "count": {
+        "conflicts_one": "{{count}} متداخل",
+        "conflicts_other": "{{count}} متداخل",
+        "failed_one": "{{count}} ناموفق",
+        "failed_other": "{{count}} ناموفق",
+        "skipped_one": "{{count}} رد شده",
+        "skipped_other": "{{count}} رد شده"
+      },
+      "genericIssue": "آخرین همگام‌سازی مشکل داشت.",
+      "hint": {
+        "checking": "در حال بررسی Steam Cloud…",
+        "cloudCopy": "نسخه ابری از {{when}}",
+        "cloudEmpty": "هنوز چیزی در Steam Cloud نیست",
+        "discardCloud": "نسخه ابری {{when}} را کنار می‌گذارد",
+        "fileCount_one": "{{count}} فایل · {{size}}",
+        "fileCount_other": "{{count}} فایل · {{size}}",
+        "firstUpload": "اولین نسخه ابری را می‌سازد",
+        "lastSync": "آخرین همگام‌سازی {{when}}",
+        "neverSynced": "هنوز از Zero همگام نشده",
+        "replaceCloud": "نسخه ابری {{when}} را جایگزین می‌کند"
+      },
+      "keepCloud": "حل تداخل: نگه داشتن ذخیره‌های Steam Cloud",
+      "keepLocal": "حل تداخل: نگه داشتن ذخیره‌های این رایانه",
+      "lastSync": "آخرین همگام‌سازی: {{when}}"
     },
     "import-export": {
       "back": "بازگشت",
@@ -733,27 +1790,231 @@
       "per-game": "تنظیمات بازی",
       "stage": {
         "globalSettings": "تنظیمات عمومی",
-        "perGameSettings": "تنظیمات بازی"
+        "perGameSettings": "تنظیمات بازی",
+        "libraryCache": "بازی‌های نصب‌شده و کتابخانه",
+        "playtime": "زمان و تاریخچه بازی",
+        "sideloadLibrary": "بازی‌های دستی",
+        "wineMetadata": "نسخه‌های Wine / Proton",
+        "credentials": "ورود به فروشگاه‌ها",
+        "categories": "دسته‌های سفارشی"
       },
       "step3": {
-        "title": "تنظیمات عمومی"
+        "title": "تنظیمات عمومی",
+        "categories_one": "درون‌ریزی دسته‌های سفارشی ({{count}})",
+        "categories_other": "درون‌ریزی دسته‌های سفارشی ({{count}})",
+        "categoriesHint": "دسته‌های سفارشی فعلی را با دسته‌های پشتیبان جایگزین می‌کند.",
+        "none": "این پشتیبان تنظیمات عمومی ندارد.",
+        "overwrite": "بازنویسی تنظیمات عمومی فعلی",
+        "overwriteBody": "به‌طور پیش‌فرض خاموش است. برای جایگزینی تنظیمات فعلی Zero با تنظیمات پشتیبان آن را روشن کنید.",
+        "playtime_one": "درون‌ریزی زمان و تاریخچه بازی ({{count}} بازی)",
+        "playtime_other": "درون‌ریزی زمان و تاریخچه بازی ({{count}} بازی)",
+        "playtimeHint": "تاریخچه محلی را با داده‌های پشتیبان به‌روز می‌کند. بازی‌های دیگر تغییر نمی‌کنند.",
+        "toggle": "درون‌ریزی تنظیمات عمومی"
       },
       "step6": {
-        "wine-downloadable": "قابل دانلود"
+        "wine-downloadable": "قابل دانلود",
+        "allGood": "همه مسیرهای نصب و نسخه‌های Wine روی این سیستم موجودند.",
+        "downloadMissing": "دانلود دوباره بازی‌های ناموجود انتخاب‌شده پس از درون‌ریزی",
+        "installedOKHint": "این بازی‌ها روی سیستم مبدأ نصب بودند و پوشه‌هایشان هنوز روی این رایانه هست. همان‌طور که هستند دوباره ثبت می‌شوند.",
+        "installedOKSummary_one": "بازی‌های پیدا شده و آماده ({{count}})",
+        "installedOKSummary_other": "بازی‌های پیدا شده و آماده ({{count}})",
+        "installPathsHint": "پوشه‌های نصب این بازی‌ها روی این سیستم نیست. هر کدام را می‌خواهید دوباره دانلود کنید. بازی‌های انتخاب‌نشده با مسیر اصلی (نامعتبر) در فهرست می‌مانند.",
+        "installPathsSummary_one": "بازی‌های بدون مسیر نصب ({{count}})",
+        "installPathsSummary_other": "بازی‌های بدون مسیر نصب ({{count}})",
+        "prefixPathsHint": "انتخاب کنید با هر پیشوند چه شود. رفتن به پیشوند پیش‌فرض معمولاً ساده‌ترین راه است.",
+        "prefixPathsSummary_one": "بازی‌های بدون پیشوند Wine ({{count}})",
+        "prefixPathsSummary_other": "بازی‌های بدون پیشوند Wine ({{count}})",
+        "title": "کتابخانه و سیستم",
+        "wineHint": "این نسخه‌ها روی سیستم مبدأ نصب بودند اما اینجا نیستند. انتخاب کنید کدام‌ها دانلود شوند. نسخه‌هایی که دیگر در دسترس نیستند غیرفعال‌اند.",
+        "wineSummary_one": "نسخه‌های ناموجود Wine / Proton ({{count}})",
+        "wineSummary_other": "نسخه‌های ناموجود Wine / Proton ({{count}})",
+        "prefixPath": "پیشوند Wine",
+        "wine-unavailable": "موجود نیست"
       },
       "steps": {
         "global-settings": "تنظیمات عمومی",
-        "per-game": "تنظیمات بازی"
+        "per-game": "تنظیمات بازی",
+        "library-system": "کتابخانه و سیستم",
+        "pick-file": "یک فایل پشتیبان انتخاب کنید",
+        "summary": "خلاصه",
+        "done": "انجام شد",
+        "credentials": "ورود به فروشگاه‌ها"
       },
       "summaryValue": "مقدار",
-      "wine-versions": "نسخه‌های Wine"
+      "wine-versions": "نسخه‌های Wine",
+      "action": {
+        "browse": "مرور",
+        "defaultPrefix": "استفاده از پیشوند پیش‌فرض",
+        "ignore": "نگه داشتن"
+      },
+      "apply": "اعمال پشتیبان",
+      "applying": "در حال اعمال...",
+      "categories": "دسته‌های سفارشی",
+      "created": "ایجاد شده",
+      "different-platform": "متفاوت با فعلی ({{current}})",
+      "export": {
+        "done": "ذخیره شد در",
+        "failed": "برون‌ریزی ناموفق بود",
+        "filename": "نام فایل",
+        "hint": "تنظیمات، ورودها و کتابخانه Zero را در یک فایل zip جمع کنید تا بعداً بازیابی کنید یا به رایانه دیگری ببرید.",
+        "output": "پوشه خروجی",
+        "output-placeholder": "یک پوشه انتخاب کنید...",
+        "pickDir": "محل ذخیره پشتیبان را انتخاب کنید",
+        "run": "برون‌ریزی",
+        "running": "در حال برون‌ریزی...",
+        "summary_one": "{{count}} از {{total}} گنجانده شده",
+        "summary_other": "{{count}} از {{total}} گنجانده شده",
+        "title": "برون‌ریزی Zero"
+      },
+      "import": {
+        "hint": "یک راهنمای مرحله‌به‌مرحله برای دیدن و اعمال پشتیبان قبلی Zero باز می‌کند.",
+        "open": "باز کردن راهنمای درون‌ریزی",
+        "row": "بازیابی از فایل پشتیبان",
+        "title": "درون‌ریزی پشتیبان Zero"
+      },
+      "invalid-backup": "این فایل پشتیبان معتبر Zero نیست.",
+      "pick-backup": "انتخاب بایگانی پشتیبان Zero",
+      "platform-limitations": {
+        "paths": "مسیرهای نصب از سیستم‌عامل دیگر معمولاً نامعتبرند، پس شاید لازم باشد بازی‌های واردشده را دوباره نصب کنید یا مسیرشان را در مراحل بعد اصلاح کنید.",
+        "settings": "تنظیمات عمومی ممکن است به ابزارها و پوشه‌هایی اشاره کند که اینجا نیستند. پیش از بازنویسی تنظیمات فعلی آن‌ها را بررسی کنید.",
+        "title": "درون‌ریزی بین پلتفرم‌ها محدودیت دارد",
+        "wine": "نسخه‌های Wine/Proton، پیشوندها و تنظیمات مربوط فقط روی لینوکس و macOS کاربرد دارند. در ویندوز نادیده گرفته می‌شوند.",
+        "works": "ورود به فروشگاه‌ها، کتابخانه بازی، بازی‌های دستی و دسته‌های سفارشی روی هر پلتفرمی کار می‌کنند."
+      },
+      "rollback": {
+        "confirm-message": "تغییراتی که آخرین درون‌ریزی در تنظیمات، ورودها و کتابخانه داده برگردانده می‌شود. این کار قابل بازگشت نیست.",
+        "confirm-title": "آخرین درون‌ریزی برگردانده شود؟",
+        "done": "بازگردانی انجام شد. برای اعمال همه تغییرات Zero را دوباره راه‌اندازی کنید.",
+        "failed": "بازگردانی ناموفق بود",
+        "hint": "وضعیت قبلی هنگام آخرین درون‌ریزی ذخیره شده است. با این دکمه به آن برگردید.",
+        "run": "برگرداندن آخرین درون‌ریزی",
+        "running": "در حال بازگردانی...",
+        "saved": "ذخیره شد"
+      },
+      "step1": {
+        "found": "پشتیبان‌های موجود در {{folder}}",
+        "hint": "یک بایگانی پشتیبان (.zip) که قبلاً از Zero برون‌ریزی شده انتخاب کنید. پشتیبان‌های پوشه پیش‌فرض در پایین آمده‌اند.",
+        "none": "پشتیبانی از Zero در این پوشه نیست. می‌توانید جای دیگری را بگردید.",
+        "placeholder": "فایل پشتیبانی انتخاب نشده",
+        "title": "یک فایل پشتیبان برای درون‌ریزی انتخاب کنید"
+      },
+      "step2": {
+        "title": "خلاصه پشتیبان"
+      },
+      "step4": {
+        "deselectAll": "لغو انتخاب همه",
+        "filter": "فیلتر بازی‌ها",
+        "selectAllGames": "انتخاب همه بازی‌ها",
+        "selected": "{{selected}} از {{total}} انتخاب شده",
+        "title": "تنظیمات بازی‌ها برای درون‌ریزی",
+        "none": "هیچ بازی‌ای با فیلتر مطابقت ندارد.",
+        "selectAll": "انتخاب همه"
+      },
+      "step5": {
+        "found": "موجود در پشتیبان",
+        "hint": "اطلاعات ورود همان‌طور که هست وارد می‌شود. اگر منقضی شده باشد، بار بعد که فروشگاه را باز کنید باید دوباره وارد شوید.",
+        "include": "گنجاندن",
+        "missing": "در پشتیبان نیست",
+        "title": "ورود به فروشگاه‌ها"
+      },
+      "step7": {
+        "failure": "بعضی مراحل کامل نشد",
+        "queued_one": "{{count}} بازی به صف دانلود اضافه شد.",
+        "queued_other": "{{count}} بازی به صف دانلود اضافه شد.",
+        "restart-body": "بعضی تنظیمات در حافظه می‌مانند و فقط پس از راه‌اندازی دوباره اعمال می‌شوند.",
+        "restart-btn": "راه‌اندازی دوباره اکنون",
+        "restart-title": "برای اعمال همه تغییرات Zero را دوباره راه‌اندازی کنید",
+        "rollback-hint": "وضعیت قبلی ذخیره شد. بعداً می‌توانید این درون‌ریزی را از تنظیمات > درون‌ریزی/برون‌ریزی برگردانید.",
+        "success": "پشتیبان اعمال شد",
+        "wine-busy-hint": "صبر کنید تا نصب Wine / Proton تمام شود",
+        "wine-progress-body": "لطفاً صبر کنید. تا نصب همه نسخه‌های انتخابی تمام نشود، راه‌اندازی دوباره و بستن غیرفعال است.",
+        "wine-progress-title": "در حال نصب نسخه Wine / Proton ({{current}}/{{total}})"
+      },
+      "summaryProperty": "ویژگی",
+      "validating": "در حال اعتبارسنجی...",
+      "wizard-title": "درون‌ریزی پشتیبان Zero",
+      "next": "بعدی",
+      "version": "نسخه Zero",
+      "platform": "پلتفرم"
     },
     "zoom": {
       "collections": {
         "gameGroup": "فایل‌های بازی",
-        "close": "بستن"
+        "close": "بستن",
+        "changePlatform": "تغییر پلتفرم",
+        "description": "این محصول بیش از یک فایل دارد. انتخاب کنید چه چیزی نصب شود.",
+        "loadError": "بارگذاری فایل‌ها ممکن نشد.",
+        "loading": "در حال بارگذاری فایل‌ها…",
+        "noBuild": "برای این پلتفرم فایل بازی وجود ندارد.",
+        "noBuildHint": "برای دیدن فایل‌ها پلتفرم دیگری انتخاب کنید.",
+        "noFiles": "این محصول فایلی برای نصب ندارد.",
+        "selectedTotal": "انتخاب شده: {{size}}",
+        "selectOne": "برای ادامه دست‌کم یک فایل بازی انتخاب کنید.",
+        "title": "انتخاب فایل‌ها برای نصب",
+        "extrasGroup": "موارد اضافی",
+        "extrasSummary_one": "{{count}} فایل · {{size}}",
+        "extrasSummary_other": "{{count}} فایل · {{size}}",
+        "retry": "تلاش دوباره"
       }
-    }
+    },
+    "carousel": {
+      "close": "بستن نمای تمام‌صفحه",
+      "expand": "نمایش تصویر در تمام صفحه",
+      "loading": "در حال بارگذاری تصویر",
+      "pause": "توقف نمایش اسلاید",
+      "play": "پخش نمایش اسلاید",
+      "position": "{{index}} از {{total}}",
+      "roleDescription": "چرخ‌فلک",
+      "show": "نمایش تصویر {{index}}",
+      "slide": "اسلاید",
+      "next": "تصویر بعدی",
+      "previous": "تصویر قبلی"
+    },
+    "humble": {
+      "no_executable": "Zero فایل اجرایی این بازی Humble را پیدا نکرد. آن را در تنظیمات بازی تعیین کنید.",
+      "thirty_two_bit": "این بازی نسخه 32 بیتی Intel است و روی این نسخه macOS اجرا نمی‌شود. می‌توانید نسخه ویندوز را با Wine از پنجره نصب امتحان کنید."
+    },
+    "install": {
+      "anticheat": {
+        "hideDetails": "پنهان کردن جزئیات",
+        "details": "جزئیات"
+      },
+      "dlc": {
+        "selectAllDescription": "انتخاب همه DLCهای موجود برای این بازی.",
+        "title": "انتخاب برای نصب"
+      }
+    },
+    "sidebar": {
+      "pin": "باز نگه داشتن نوار کناری",
+      "unpin": "رها کردن نوار کناری",
+      "console": "حالت کنسول"
+    },
+    "changelog": {
+      "view_full": "دیدن همه تغییرات در GitHub"
+    },
+    "progress": "پیشرفت",
+    "wineExplanation": {
+      "gpt": "Game Porting Toolkit را Apple ساخته و برای Macهای Apple Silicon (M1 و جدیدتر) پیشنهاد می‌شود. با بازی‌های جدیدتر DX12 بهتر کار می‌کند.",
+      "proton-cachyos": "Proton-CachyOS گونه‌ای از Proton است که تیم CachyOS نگهداری می‌کند. ابزارهای بیشتری مانند DXVK-Sarek و D7VK دارد.",
+      "proton-ge": "GE-Proton گونه‌ای از Proton ساخته Glorious Eggroll است. برای استفاده همراه umu ساخته شده (پیش‌فرض Zero).",
+      "wine-crossover": "Wine-Crossover بر پایه پروژه متن‌باز Wine از CrossOver است و برای Macهای Intel و بازی‌های DX11 یا قدیمی‌تر پیشنهاد می‌شود.",
+      "wine-staging-macos": "Wine-Staging-macOS بر پایه پروژه اصلی Wine است و برای Macهای Intel و بازی‌های DX11 یا قدیمی‌تر پیشنهاد می‌شود، به‌ویژه همراه DXMT."
+    },
+    "categories-manager": {
+      "add": "افزودن",
+      "add-placeholder": "افزودن دسته جدید",
+      "cancel-remove": "لغو حذف \"{{name}}\"",
+      "cancel-rename": "لغو تغییر نام \"{{name}}\"",
+      "confirm-remove": "تأیید حذف \"{{name}}\"",
+      "confirm-rename": "تأیید تغییر نام \"{{oldName}}\" به \"{{newName}}\"",
+      "no-categories": "هنوز دسته‌ای نیست.",
+      "remove": "حذف \"{{name}}\"",
+      "rename": "تغییر نام \"{{name}}\"",
+      "title": "مدیریت دسته‌ها"
+    },
+    "uncategorized": "بدون دسته",
+    "next": "بعدی",
+    "Other": "بقیه"
   },
   "gamepage": {
     "box": {
@@ -767,7 +2028,19 @@
       "move": {
         "message": "این کار میتواند زمان زیادی ببرد، آیا مطمئن هستید؟",
         "path": "انتخاب کنید که به کجا میخواهید منتقل کنید",
-        "title": "انتقال نصب بازی"
+        "title": "انتقال نصب بازی",
+        "steam-close": "اگر Steam باز است آن را می‌بندد. فقط اگر باز بوده دوباره شروع می‌شود.",
+        "steam-destination": "مقصد",
+        "steam-no-destination": "پوشه کتابخانه Steam دیگری برای انتقال بازی نیست. ابتدا در Steam یک درایو اضافه کنید.",
+        "steam-confirm": "انتقال",
+        "steam-duplicate": {
+          "keep-destination": "نگه داشتن نسخه مقصد",
+          "keep-source": "نگه داشتن نسخه فعلی",
+          "message": "{{game}} از قبل در کتابخانه مقصد نصب است:\n{{destination}}\n\nکدام نسخه بماند؟ نسخه دیگر حذف می‌شود.",
+          "title": "بازی از قبل نصب است"
+        },
+        "steam-source": "محل فعلی",
+        "steam-warning": "توجه کنید که این کار ممکن است طول بکشد. هنگام انتقال Steam باید بسته باشد."
       },
       "no": "خیر",
       "repair": {
@@ -778,17 +2051,22 @@
         "title": "انتخاب EXE برای اجرا"
       },
       "select": {
-        "button": "انتخاب"
+        "button": "انتخاب",
+        "image": "انتخاب تصویر"
       },
       "sideload": {
-        "exe": "انتخاب فایل اجرایی"
+        "exe": "انتخاب فایل اجرایی",
+        "launcher-exe": "انتخاب فایل اجرایی لانچر"
       },
       "stopInstall": {
         "keepInstalling": "ادامه به نصب",
         "message": "آیا مایل هستید فایلهای دانلود شده را نگه دارید؟",
         "title": "نصب متوقف شود؟",
         "removeFromQueue": "حذف از صف",
-        "titleQueued": "حذف از صف؟"
+        "titleQueued": "حذف از صف؟",
+        "messageQueued": "هنوز چیزی دانلود نشده، پس حذف از صف چیزی را پاک نمی‌کند.",
+        "stopDeleteFiles": "توقف و حذف فایل‌ها",
+        "stopKeepFiles": "توقف و نگه داشتن فایل‌ها"
       },
       "uninstall": {
         "checkbox": "حذف prefix: {{prefix}}{{newLine}}نکته:این کار قابل بازگشت نیست و همچنین فایل های ذخیره پشتیبانی گرفته نشده را پاک می کند.",
@@ -797,7 +2075,10 @@
         "title": "حذف",
         "prefix_warning": "مسیر Wine برای این بازی مسیر پیش فرض است. اگر واقعاً می خواهید آن را حذف کنید، باید آن را به صورت دستی انجام دهید.",
         "dlc": "آیا می‌خواهید «{{title}}» (DLC) را حذف کنید؟",
-        "cannotUninstallEpic": "تا زمانی که بازی دیگری از Epic در حال نصب است، نمی‌توان بازی‌های Epic را حذف کرد."
+        "cannotUninstallEpic": "تا زمانی که بازی دیگری از Epic در حال نصب است، نمی‌توان بازی‌های Epic را حذف کرد.",
+        "steam_restart": "هنگام حذف بازی Steam بسته می‌شود و اگر باز بوده دوباره شروع می‌شود.",
+        "shared_prefix_warning": "این بازی از پیشوند لانچر استفاده می‌کند که شاید بازی‌های دیگر هم از آن استفاده کنند. برای حذف آن پیشوند، خود لانچر را حذف کنید.",
+        "gameIsRunning": "{{title}} در حال اجراست. برای حذف نصب، بازی را ببندید."
       },
       "update": {
         "message": "این بازی به روزرسانی دارد، آیا مایل به روزرسانی هستید؟",
@@ -810,7 +2091,20 @@
         "title": "هشدار"
       },
       "ok": "اوکی",
-      "cancel": "انصراف"
+      "cancel": "انصراف",
+      "offline_warning": {
+        "message": "این بازی شاید آفلاین درست کار نکند. باز هم بازی می‌کنید؟",
+        "playAnyway": "در هر حال اجرا کن",
+        "title": "هشدار آفلاین"
+      },
+      "selectLaunchOption": {
+        "body": "یک گزینه اجرا برای این بازی انتخاب کنید (بعداً در تنظیمات بازی قابل تغییر است):",
+        "title": "انتخاب گزینه اجرا ({{seconds}} ثانیه)"
+      },
+      "sync": {
+        "force_download_warning": "ذخیره‌های محلی پاک می‌شوند. ادامه می‌دهید؟",
+        "force_upload_warning": "ذخیره‌های ابری بازنویسی می‌شوند. ادامه می‌دهید؟"
+      }
     },
     "button": {
       "add_to_favourites": "افزودن به مورد علاقه ها",
@@ -839,7 +2133,23 @@
       "edit-game": "ویرایش بازی",
       "favourite": "افزودن به مورد علاقه ها",
       "unfavourite": "حذف کردن از مورد علاقه ها",
-      "back": "بازگشت"
+      "back": "بازگشت",
+      "backToLibrary": "بازگشت به کتابخانه",
+      "browse_files": "مرور فایل‌ها",
+      "browse_wine_prefix": "مرور پیشوند Wine",
+      "play": "اجرا",
+      "run-installer": {
+        "subtitle": "بازی نصب‌کننده‌ای دارد که باید پیش از بازی اجرا کنم",
+        "title": "اجرای نصب‌کننده"
+      },
+      "skip-installer": {
+        "subtitle": "از قبل فایل اجرایی بازی را دارم",
+        "title": "رد کردن"
+      },
+      "skip-waiting": "رد کردن انتظار",
+      "steamStore": "باز کردن صفحه Steam",
+      "changelog": "نمایش تغییرات",
+      "next": "بعدی"
     },
     "cloud_save_unsupported": "پشتیبانی نشده",
     "disabled": "غیر فعال",
@@ -858,13 +2168,36 @@
       "totalPlayed": "زمان بازی",
       "dlcs": "DLCها",
       "branch": {
-        "disabled": "غیر فعال"
+        "disabled": "غیر فعال",
+        "password": "تعیین رمز کانال خصوصی",
+        "select": "انتخاب کانال بتا",
+        "setPrivateBranchPassword": "تعیین رمز کانال خصوصی"
       },
       "builds": {
-        "version": "نسخه"
+        "version": "نسخه",
+        "buildsSelector": "انتخاب نسخه بازی",
+        "toggle": "نگه داشتن بازی در نسخه مشخص"
       },
       "about": "درباره",
-      "installation": "نصب"
+      "installation": "نصب",
+      "appLogoAlt": "لوگوی Zero Game Launcher",
+      "backgroundAlt": "تصویر {{title}}",
+      "coverAlt": "کاور {{title}}",
+      "hiddenAchievement": "دستاورد پنهان",
+      "info": "اطلاعات",
+      "logoAlt": "لوگوی {{title}}",
+      "openStorePage": "باز کردن صفحه بازی",
+      "screenshots": "تصاویر صفحه",
+      "showLess": "نمایش کمتر",
+      "achievements": "دستاوردها",
+      "hoursPlayedShort": "{{hours}} ساعت",
+      "screenshotAlt": "تصویر {{index}} از {{title}}",
+      "showMore": "نمایش بیشتر",
+      "tabs": "اطلاعات بازی",
+      "changelogFor": "تغییرات {{gameTitle}}",
+      "extra_info": "موارد دیگر",
+      "detailsSection": "جزئیات",
+      "modify": "تغییر نصب"
     },
     "gamecard": {
       "moving": "در حال انتقال",
@@ -892,8 +2225,19 @@
       "protondb-compatibility-info": "سطح سازگاری Proton",
       "steamdeck-compatibility-info": "سازگاری SteamDeck",
       "steamdeck": {
-        "unsupported": "پشتیبانی نشده"
-      }
+        "unsupported": "پشتیبانی نشده",
+        "playable": "قابل بازی",
+        "unknown": "نامشخص",
+        "verified": "تأیید شده"
+      },
+      "developer": "سازنده",
+      "dlc": {
+        "disabled": "غیرفعال. برای فعال کردن کلیک کنید",
+        "enabled": "فعال. برای غیرفعال کردن کلیک کنید",
+        "notBought": "خریداری نشده"
+      },
+      "third-party-app": "مدیر شخص ثالث",
+      "scoreNotAvailable": "موجود نیست"
     },
     "install": {
       "disk-space-left": "فضای موجود",
@@ -905,13 +2249,48 @@
       "anticheat-warning": {
         "title": "آنتی چیت ناقص / رد شده",
         "cancel": "نه",
-        "multiplayer_message": "پشتیبانی از آنتی چیت ناقص و یا رد شده است. بازی ممکن است باز شود، اما بخش چندنفره کار نخواهد کرد. آیا می خواهید با این وجود نصب کنید؟"
+        "multiplayer_message": "پشتیبانی از آنتی چیت ناقص و یا رد شده است. بازی ممکن است باز شود، اما بخش چندنفره کار نخواهد کرد. آیا می خواهید با این وجود نصب کنید؟",
+        "ok": "باشه",
+        "disabled_installation": "این بازی از آنتی چیتی استفاده می‌کند که با سیستم‌عامل شما سازگار نیست یا سازندگان پشتیبانی آن را فعال نکرده‌اند. یعنی قابلیت‌های چندنفره کار نمی‌کند و نه شما و نه تیم Zero نمی‌توانید کاری کنید.<br /><br />برای نصب و امتحان بازی، به تنظیمات، پیشرفته بروید و گزینه اجازه نصب بازی‌های دارای آنتی چیت خراب یا ردشده را فعال کنید.<br /><br />توجه کنید که راه‌حلی وجود ندارد و خطر مسدود شدن در بازی هست.",
+        "install_anyway": "بله (می‌دانم قابلیت‌های چندنفره کار نمی‌کند)"
       },
       "flatpak-path-not-writtable": "خطا: دسترسی سندباکس برای این مسیر داده نشده است، از دست دادن داده رخ خواهد داد.",
       "tabs": {
         "dlcs": "DLCها",
-        "installation": "نصب"
-      }
+        "installation": "نصب",
+        "ariaLabel": "بخش‌های نصب",
+        "components": "اجزا"
+      },
+      "free": "رایگان",
+      "humble-windows-warning": {
+        "continue": "ادامه",
+        "continue-no-again": "ادامه بده و دیگر نشان نده",
+        "intro": "نصب‌کننده‌های Humble Bundle ممکن است راهنمای خودشان را نشان دهند یا مسیر انتخابی در Zero را نادیده بگیرند.",
+        "pick_folder": "اگر نصب‌کننده پوشه خواست، دقیقاً این مسیر را انتخاب کنید تا Zero بازی را پیدا کند:",
+        "title": "یک بازی Humble Bundle نصب می‌شود"
+      },
+      "steam": {
+        "checking-windows-steam": "در حال بررسی Windows Steam…",
+        "install-steam": "نصب Steam",
+        "open-settings": "باز کردن تنظیمات Steam",
+        "open-windows-steam": "باز کردن Windows Steam",
+        "windows-installed": "Windows Steam نصب شد. پیش از نصب بازی وارد آن شوید.",
+        "windows-not-installed": "Windows Steam نصب نیست. برای بازی‌های Steam در macOS آن را نصب کنید.",
+        "windows-not-signed-in": "برای پیدا کردن پوشه‌های کتابخانه وارد Windows Steam شوید.",
+        "windows-sign-in-opened": "در پنجره Windows Steam وارد شوید.",
+        "windows-signed-in": "وارد Windows Steam شده‌اید.",
+        "windows-unsupported": "این نسخه Aurelia نمی‌تواند Windows Steam را اجرا کند.",
+        "install-windows-steam": "نصب Windows Steam",
+        "sign-in-windows-steam": "ورود به Windows Steam",
+        "windows-steam-open": "Windows Steam باز است. در همان پنجره وارد شوید."
+      },
+      "components": {
+        "required": "الزامی"
+      },
+      "linux-arm-native-warning": "بازی‌های لینوکس برای x86_64 ساخته شده‌اند و برای اجرا روی ARM به شبیه‌سازی مانند FEX نیاز دارند. نصب نسخه ویندوز پیشنهاد می‌شود.",
+      "steam-no-libraries": "پوشه کتابخانه Steam پیدا نشد. ابتدا در Steam یک درایو اضافه کنید.",
+      "steam-path": "مسیر نصب (کتابخانه Steam)",
+      "steam-single-library": "این بازی در کتابخانه Steam شما نصب می‌شود"
     },
     "label": {
       "game": {
@@ -920,12 +2299,18 @@
       },
       "playing": {
         "start": "اجرا",
-        "stop": "در حال اجرا (توقف)"
+        "stop": "در حال اجرا (توقف)",
+        "start_with_logs_hint": "بازی را با ثبت گزارش کامل اجرا می‌کند؛ برای گزارش مشکل مفید است",
+        "start_with_logs": "اجرا با گزارش"
       },
       "saves": {
         "syncing": "در حال همگام سازی ذخیره ها"
       },
-      "launching": "در حال راه اندازی"
+      "launching": "در حال راه اندازی",
+      "steam-family-share": "اشتراک خانوادگی Steam",
+      "redist": "در حال نصب Redistributableها",
+      "winetricks": "در حال نصب بسته‌های Winetricks",
+      "releaseDate": "تاریخ انتشار"
     },
     "not_logged_in": {
       "epic": "شما با حساب Epic در Zero وارد نشده اید. از صفحه استور برای ورود استفاده نکنید، به جای آن بر دکمه زیر کلیک کنید:",
@@ -933,7 +2318,8 @@
       "login": "ورود",
       "title": "شما وارد نشده اید",
       "amazon": "شما با حساب Amazon در Zero وارد نشده اید. از صفحه استور برای ورود استفاده نکنید، به جای آن بر دکمه زیر کلیک کنید:",
-      "zoom": "شما با حساب Zoom در Zero وارد نشده اید. از صفحه استور برای ورود استفاده نکنید، به جای آن بر دکمه زیر کلیک کنید:"
+      "zoom": "شما با حساب Zoom در Zero وارد نشده اید. از صفحه استور برای ورود استفاده نکنید، به جای آن بر دکمه زیر کلیک کنید:",
+      "humble-bundle": "با حساب Humble Bundle وارد Zero نشده‌اید. از صفحه فروشگاه وارد نشوید، روی این دکمه کلیک کنید:"
     },
     "report_problem": "گزارش مشکل اجرای این بازی",
     "sdl": {
@@ -945,38 +2331,162 @@
       },
       "info": {
         "exe": "انتخاب فایل اجرایی",
-        "title": "عنوان بازی/برنامه"
+        "title": "عنوان بازی/برنامه",
+        "game-executable": "فایل اجرایی بازی",
+        "launcher-exe": "Zero فایل‌های اجرایی این پیشوند را شناسایی کرد، اما این مورد باید خود لانچر ({{title}}) را اجرا کند. اینجا فایل بازی انتخاب نکنید. بازی‌های نصب‌شده را بعداً با \"جستجوی بازی‌ها\" در صفحه لانچر اضافه کنید.",
+        "launcher-exe-label": "فایل اجرایی لانچر",
+        "launcher-shortcuts-hint": "Zero فایل‌های اجرایی زیر را پیدا کرد. لانچر ({{title}}) را انتخاب‌شده نگه دارید. بازی‌ها بعداً با \"جستجوی بازی‌ها\" اضافه می‌شوند.",
+        "launcher-shortcuts-title": "نرم‌افزارهای شناسایی‌شده: لانچر را انتخاب کنید",
+        "no-proton-shortcuts": {
+          "subtitle": "Zero نرم‌افزار نصب‌شده‌ای پیدا نکرد. فایل اجرایی را دستی انتخاب کنید.",
+          "title": "میانبری پیدا نشد"
+        },
+        "proton-shortcuts": "نرم‌افزارهای شناسایی‌شده",
+        "store-app": "یا یک برنامه نصب‌شده از Microsoft Store",
+        "target": "چه چیزی شروع شود: برنامه، اسکریپت، میانبر یا پیوند",
+        "cover-hint": "کاور/تصویر عریض (برای جستجو در SteamGridDB روی تصویر کلیک کنید)",
+        "image-hint": "کاور مربعی (برای جستجو در SteamGridDB روی تصویر کلیک کنید)",
+        "broser": "نشانی مرورگر",
+        "fullscreen": "اجرا در تمام صفحه (F11 برای خروج)",
+        "useragent": "User Agent سفارشی",
+        "launcher-exe-placeholder": "فایل اجرایی لانچر"
       },
       "placeholder": {
         "image": "نشانی اینترنتی یک تصویر را وارد کنید یا تصویری از رایانه خود انتخاب کنید",
         "title": "افزودن عنوان به بازی/نرم افزار شما",
-        "url": "آدرس بازی را اینجا قرار دهید"
+        "url": "آدرس بازی را اینجا قرار دهید",
+        "store-app": "یک برنامه انتخاب کنید",
+        "target": "C:\\Games\\game.exe یا uplay://launch/16232/1",
+        "useragent": "User Agent سفارشی این برنامه/بازی مرورگری را اینجا بنویسید"
       },
       "step": {
         "compat": "سازگاری",
         "finish": "اتمام",
-        "install": "نصب"
+        "install": "نصب",
+        "compat-desc": "راه‌اندازی Wine / Proton",
+        "finish-desc": "فایل اجرایی و گزینه‌ها",
+        "images": "تصاویر",
+        "images-desc": "کاور و تصویر عریض",
+        "install-desc": "اجرای نصب‌کننده",
+        "meta": "فراداده",
+        "meta-desc": "نام و پلتفرم"
       },
       "presets": {
         "step": {
-          "install": "نصب"
+          "install": "نصب",
+          "install-desc": "دانلود و اجرای نصب‌کننده",
+          "install-options": "گزینه‌های نصب",
+          "options-desc": "فایل اجرایی و گزینه‌های اجرا",
+          "setup": "راه‌اندازی",
+          "setup-desc": "پیشوند و نسخه Wine",
+          "install-options-desc": "نصب بی‌صدا",
+          "options": "گزینه‌ها"
         },
         "closing": {
-          "cancel": "ادامه به نصب"
+          "cancel": "ادامه به نصب",
+          "continue": "در هر حال ببند",
+          "message": "نصب‌کننده هنوز در حال اجراست. پنجره بسته شود؟ ممکن است در پس‌زمینه ادامه دهد.",
+          "title": "نصب هنوز ادامه دارد"
         },
         "warning": {
-          "cancel": "انصراف"
+          "cancel": "انصراف",
+          "continue": "در هر حال ادامه بده"
         },
         "cancel": "انصراف",
-        "installed": "نصب شده"
+        "installed": "نصب شده",
+        "add-again": "افزودن دوباره",
+        "badge-web": "برنامه وب",
+        "battlenet": {
+          "description": "لانچر Blizzard برای World of Warcraft،‏ Diablo،‏ Overwatch و موارد دیگر."
+        },
+        "check-again": "بررسی دوباره",
+        "continue": "در هر حال ادامه بده",
+        "custom": {
+          "description": "از هر فایل اجرایی، اسکریپت یا نشانی وب استفاده کنید.",
+          "store-hint": "بازی‌های Epic،‏ GOG و Amazon پس از ورود از کتابخانه وارد می‌شوند، نه از اینجا.",
+          "title": "افزودن برنامه، بازی یا اسکریپت دلخواه",
+          "action": "سفارشی"
+        },
+        "detecting": "در حال جستجوی برنامه نصب‌شده…",
+        "disclaimer-short": "الگوها نصب‌کننده رسمی را مستقیم از سازنده دانلود می‌کنند. هیچ نرم‌افزار شخص ثالثی همراه نیست.",
+        "done": "فایل اجرایی پیدا شد، می‌توانید راه‌اندازی را تمام کنید.",
+        "downloading": "در حال دانلود نصب‌کننده…",
+        "downloading-hint": "Zero برنامه {{title}} را مستقیم از سرور رسمی سازنده دانلود می‌کند. چیزی همراه برنامه نیست.",
+        "ea-app": {
+          "description": "لانچر Electronic Arts برای بازی‌های EA.",
+          "note": "برنامه EA به نسخه جدید Wine نیاز دارد. اگر نصب ناموفق بود، در مرحله راه‌اندازی نسخه دیگری از Wine یا Proton را امتحان کنید."
+        },
+        "error": {
+          "description": "Zero نتوانست راه‌اندازی {{title}} را تمام کند. دوباره امتحان کنید یا فایل اجرایی را دستی انتخاب کنید.",
+          "title": "مشکلی پیش آمد"
+        },
+        "installed-warning": {
+          "message": "با ادامه، الگو دوباره اجرا می‌شود و ممکن است فایل‌های {{prefix}} را دوباره نصب یا بازنویسی کند. پیشوند را می‌توانید در مرحله بعد تغییر دهید.",
+          "no-prefix-message": "با ادامه، الگو دوباره اجرا می‌شود. راه‌اندازی را می‌توانید در مرحله بعد تغییر دهید.",
+          "title": "{{title}} از قبل نصب است"
+        },
+        "macos-installer-notice": "macOS: نصب‌کننده در پایان {{title}} را شروع می‌کند. آن پنجره شاید خالی بماند چون از تنظیمات گرافیکی Zero استفاده نمی‌کند. آن را ببندید، راه‌اندازی را تمام کنید و {{title}} را از Zero اجرا کنید.",
+        "macos-requires-crossover": "macOS: این لانچر به نسخه تجاری CrossOver نیاز دارد. نسخه‌های رایگان Wine آن را نصب می‌کنند اما پنجره‌اش باز نمی‌شود.",
+        "next-steps": "{{title}} را باز کنید، وارد شوید، آنجا بازی نصب کنید، به این صفحه برگردید و با \"جستجوی بازی‌ها\" آن را به Zero اضافه کنید.",
+        "not-found": {
+          "description": "نصب تمام شد اما Zero برنامه {{title}} را در پیشوند Wine پیدا نکرد. دوباره امتحان کنید یا فایل اجرایی را دستی انتخاب کنید.",
+          "title": "برنامه نصب‌شده پیدا نشد"
+        },
+        "or-use-presets": "یا از یکی از الگوهای ما استفاده کنید",
+        "prefix-warning": {
+          "message": "Zero یک پیشوند موجود در {{prefix}} پیدا کرد. با ادامه، دوباره از آن استفاده می‌شود. در مرحله بعد می‌توانید تغییرش دهید.",
+          "title": "پیشوند Wine از قبل وجود دارد"
+        },
+        "preparing": "در حال آماده‌سازی نصب‌کننده…",
+        "retry-interactive": "اجرای نصب‌کننده با پنجره",
+        "running": {
+          "description": "نصب را در پنجره‌ای که باز شد تمام کنید. اگر در پایان {{title}} اجرا شد آن را ببندید تا Zero ادامه دهد. می‌توانید همین حالا ادامه دهید و فایل اجرایی را دستی انتخاب کنید.",
+          "title": "نصب {{title}} را کامل کنید",
+          "waiting-log": "در انتظار خروجی نصب‌کننده…"
+        },
+        "scan-platform-note": "جستجوی بازی‌های نصب‌شده فعلاً فقط در لینوکس و macOS ممکن است. در ویندوز فعلاً بازی‌ها را دستی اضافه کنید.",
+        "select-manually": "انتخاب دستی فایل اجرایی",
+        "silent-install": {
+          "description": "نصب‌کننده را بدون نمایش پنجره اجرا کن. اگر نصب بی‌صدا ناموفق بود این را خاموش کنید.",
+          "title": "نصب بی‌صدا"
+        },
+        "subtitle": "از یک الگو شروع کنید یا فایل اجرایی یا نشانی وب خودتان را اضافه کنید.",
+        "title": "افزودن بازی یا برنامه",
+        "ubisoft-connect": {
+          "description": "لانچر Ubisoft برای Assassin's Creed،‏ Far Cry و موارد دیگر.",
+          "note": "Ubisoft Connect با همه نسخه‌های Wine کار نمی‌کند. اگر شروع نشد نسخه دیگری را امتحان کنید."
+        },
+        "xbox-cloud": {
+          "description": "بازی‌های Xbox را از فضای ابری در پنجره تمام‌صفحه جداگانه بازی کنید.",
+          "note": "Xbox Cloud Gaming رسماً در Edge و Chrome روی ویندوز و macOS پشتیبانی می‌شود. در لینوکس ممکن است Microsoft پخش را مسدود کند و پشتیبانی دسته به سیستم شما بستگی دارد."
+        },
+        "badge-launcher": "لانچر",
+        "retry": "تلاش دوباره",
+        "add": "افزودن"
       },
       "advanced": {
-        "title": "پیشرفته"
+        "title": "پیشرفته",
+        "hint": "اختیاری. پیش از نصب، وابستگی‌های Wine،‏ UMU GAMEID و متغیرهای محیطی را تنظیم کنید.",
+        "umu-info": "UMU از GAMEID برای اعمال اصلاح‌های Proton و اطلاعات فروشگاه استفاده می‌کند. وقتی بازی یا لانچر در پایگاه داده UMU نیست آن را تعیین کنید.",
+        "umu-placeholder": "برای مقدار پیش‌فرض خالی بگذارید",
+        "winetricks": "اجرای winetricks",
+        "winetricks-description": "وابستگی‌های Wine را در پیشوند انتخابی نصب می‌کند. نصب‌کننده و سپس برنامه از آن‌ها استفاده می‌کنند."
+      },
+      "images": {
+        "heading": "انتخاب کاور بازی",
+        "preview": "پیش‌نمایش",
+        "subheading": "یک کاور مربعی و یک تصویر عریض انتخاب کنید یا در SteamGridDB جستجو کنید"
+      },
+      "install": {
+        "installing": "در حال نصب {{title}}…",
+        "waiting-log": "در انتظار خروجی نصب‌کننده…"
       }
     },
     "specs": {
       "minimum": "حداقل",
-      "recommended": "پیشنهادی"
+      "recommended": "پیشنهادی",
+      "notes": "یادداشت‌ها",
+      "other": "بقیه"
     },
     "status": {
       "gameNotAvailable": "بازی در دسترس نیست",
@@ -1002,7 +2512,14 @@
       "gog-goodie": "به نظر نمی رسد این بازی قابل نصب باشد. محتوای قابل دانلود را در https://gog.com/account بررسی کنید",
       "goodie": "قابل نصب نیست",
       "importing": "در حال وارد کردن",
-      "moving-short": "در حال انتقال"
+      "moving-short": "در حال انتقال",
+      "delisted": "از فروش خارج شده",
+      "removed": "حذف شد",
+      "redist": "در حال نصب Redistributableها ({{redist}})",
+      "winetricks": "در حال اعمال اصلاح‌های Winetricks",
+      "moving-preparing": "در حال آماده‌سازی",
+      "paused": "متوقف شده",
+      "unavailable": "موجود نیست"
     },
     "submenu": {
       "addShortcut": "افزودن میانبر",
@@ -1017,41 +2534,175 @@
       "settings": "تنظیمات",
       "store": "صفحه فروشگاه",
       "verify": "بررسی و تعمیر",
-      "logs": "لاگ ها"
+      "logs": "لاگ ها",
+      "options": "گزینه‌ها",
+      "categories": "فیلترها"
     },
     "help": {
-      "cloud_save_unsupported": "این بازی از ذخیره ابری پشتیبانی نمی کند. این اطلاعات توسط سازندگان بازی ارائه شده است. برخی از بازی ها سیستم ذخیره ابری خود را پیاده سازی می کنند"
+      "cloud_save_unsupported": "این بازی از ذخیره ابری پشتیبانی نمی کند. این اطلاعات توسط سازندگان بازی ارائه شده است. برخی از بازی ها سیستم ذخیره ابری خود را پیاده سازی می کنند",
+      "content": {
+        "gamePage": "نمایش همه جزئیات و کارهای بازی. برای گزینه‌های بیشتر از منوی سه نقطه استفاده کنید."
+      },
+      "title": {
+        "gamePage": "صفحه بازی"
+      }
     },
     "queue": {
       "label": {
         "canceled": "لغو شده",
         "remove": "پاک کردن از دانلودها",
-        "resume": "ادامه دانلود"
+        "resume": "ادامه دانلود",
+        "pause": "توقف دانلود"
       }
     },
     "Open": "باز کردن",
     "modifyInstall": {
-      "dlcsCollapsible": "DLCها"
+      "dlcsCollapsible": "DLCها",
+      "redMod": {
+        "move": "جابه‌جایی {{mod}}",
+        "help": {
+          "detected": "فهرست زیر همه مادهایی را دارد که REDmod شناسایی کرده است.",
+          "enable": "\"فعال کردن مادها\" تعیین می‌کند بازی با ماد اجرا شود یا نه. گزارش استقرار مادها بخشی از گزارش بازی است.",
+          "one": "دست‌کم یک ماد باید فعال باشد.",
+          "order": "ترتیب مادها قابل تغییر است و ترتیب بارگذاری را عوض می‌کند. اگر دو ماد یک فایل را تغییر دهند، ماد پایین‌تر برنده است."
+        },
+        "collapsible": "یکپارچگی REDmod",
+        "enable": "فعال کردن مادها"
+      },
+      "steam": {
+        "noInfo": "Aurelia نتوانست زبان‌های این بازی را فهرست کند. بررسی کنید وارد Steam شده باشید.",
+        "noLanguages": "تغییر زبان بازی Steam به Aurelia جدیدتر نیاز دارد.",
+        "oneLanguage": "این بازی فقط به یک زبان موجود است."
+      },
+      "nodlcs": "DLC موجود نیست",
+      "versionCollapsable": "نسخه بازی"
     },
     "edit-game": {
       "placeholder": {
         "image": "نشانی اینترنتی یک تصویر را وارد کنید"
       },
-      "title": "ویرایش بازی"
+      "title": "ویرایش بازی",
+      "cover": "کاور",
+      "info": {
+        "cover": "تصویر کاور",
+        "square": "تصویر مربعی"
+      },
+      "reset": "بازگشت به پیش‌فرض",
+      "sgdb": {
+        "no-key-link": "تنظیمات ← پیشرفته",
+        "no-key-prefix": "برای جستجوی کاور در SteamGridDB، کلید API را اینجا اضافه کنید:"
+      },
+      "square": "کاور مربعی",
+      "advanced": "پیشرفته"
     },
     "steam": {
       "data": {
         "dlc": "DLCها",
-        "installInfo": "سایز دانلود"
+        "installInfo": "سایز دانلود",
+        "achievements": "دستاوردها",
+        "launchOptions": "گزینه‌های اجرا",
+        "storeInfo": "اطلاعات فروشگاه"
+      },
+      "loggedOut": {
+        "failed": "دریافت {{data}} ناموفق بود.",
+        "message": "قابلیت‌های آنلاین شاید کار نکنند.",
+        "title": "در Zero وارد حساب Steam نشده‌اید"
       }
     },
     "store_status_warning": {
-      "cancel": "انصراف"
+      "cancel": "انصراف",
+      "agree": "موافقم",
+      "delisted": "{{title}} از فروش در Steam خارج شده است.\n\nباید همچنان اجرا شود اما شاید دیگر به‌روزرسانی نگیرد.",
+      "removed": "{{title}} از Steam حذف شده است.\n\nقابلیت‌های آنلاین و حتی خود بازی شاید کار نکنند.",
+      "title": "توجه"
     },
     "scan-games": {
       "button": "جستجوی بازی‌های نصب شده",
       "cancel": "انصراف",
-      "title": "جستجوی بازی‌های نصب شده"
+      "title": "جستجوی بازی‌های نصب شده",
+      "add-selected": "افزودن انتخاب‌شده‌ها",
+      "adding": "در حال افزودن…",
+      "empty": "بازی نصب‌شده‌ای پیدا نشد. با {{launcher}} یک بازی نصب کنید و سپس دوباره جستجو کنید.",
+      "error": {
+        "add": "افزودن بازی‌های انتخاب‌شده ممکن نشد: {{error}}",
+        "generic": "بررسی پیشوند لانچر ممکن نشد: {{error}}",
+        "prefix-not-found": "پیشوند Wine مورد استفاده {{launcher}} پیدا نشد.",
+        "registry-not-found": "خواندن رجیستری Wine این پیشوند ممکن نشد.",
+        "title": "افزودن بازی‌ها ممکن نشد",
+        "unsupported-platform": "جستجوی بازی‌های نصب‌شده فقط برای پیشوندهای Wine/Proton ممکن است."
+      },
+      "launch-direct": "فایل اجرایی مستقیم",
+      "launch-via": "اجرا از طریق {{launcher}}",
+      "loading": "در حال بررسی پیشوند…",
+      "missing": {
+        "banner": "هنوز در کتابخانه Zero هستند اما دیگر با {{launcher}} نصب نیستند:",
+        "confirm-message": "این بازی‌ها از {{launcher}} حذف شده‌اند اما هنوز در کتابخانه Zero هستند:",
+        "confirm-title": "از Zero حذف شوند؟",
+        "failed": "حذف بازی‌ها از Zero ممکن نشد: {{error}}",
+        "remove": "حذف از Zero",
+        "removing": "در حال حذف…",
+        "title": "بازی‌هایی که دیگر نصب نیستند"
+      },
+      "rescan": "جستجوی دوباره",
+      "select": "انتخاب {{title}}",
+      "subtitle": "بازی‌های نصب‌شده با {{launcher}} در این پیشوند:",
+      "success": {
+        "message_one": "بازی به کتابخانه شما اضافه شد.",
+        "message_other": "{{count}} بازی به کتابخانه شما اضافه شد.",
+        "none": "بازی جدیدی اضافه نشد؛ از قبل در کتابخانه شما هستند.",
+        "title": "به کتابخانه شما اضافه شد"
+      },
+      "added": "اضافه شد",
+      "button-short": "جستجوی بازی‌ها"
+    },
+    "add-games": {
+      "add_one": "افزودن {{count}} بازی",
+      "add_other": "افزودن {{count}} بازی",
+      "added": "از قبل در کتابخانه شما:",
+      "files": "انتخاب فایل‌ها",
+      "hint": "میانبرها، برنامه‌ها یا اسکریپت‌ها را هر جای Zero رها کنید یا اینجا انتخاب کنید. Zero کاورها را پیدا می‌کند.",
+      "title": "افزودن چند بازی"
+    },
+    "itchio": {
+      "catalog": {
+        "added": {
+          "title": "به کاتالوگ شما اضافه شد",
+          "message": "بازی به مجموعه شما در itch.io اضافه شد."
+        },
+        "failed": {
+          "title": "افزودن به کاتالوگ ممکن نشد"
+        }
+      },
+      "import": {
+        "warning": "پوشه‌هایی که برنامه itch.io نصب کرده کامل وارد می‌شوند، همراه به‌روزرسانی‌ها. برای پوشه‌های دیگر Zero نمی‌تواند به‌روزرسانی را بررسی کند و حذف نصب، فایل‌های بازی را پاک نمی‌کند."
+      },
+      "locked": {
+        "add": "افزودن به کاتالوگ",
+        "message": "Zero نمی‌تواند این بازی را نصب کند چون مال شما نیست و در itch.io رایگان نیست. می‌توانید آن را به کاتالوگ itch.io خود اضافه کنید تا در این کتابخانه بماند.",
+        "open": "باز کردن در itch.io",
+        "title": "در Zero موجود نیست"
+      },
+      "status": {
+        "bundle": "بسته",
+        "free": "رایگان",
+        "unowned": "خریداری نشده"
+      }
+    },
+    "setting": {
+      "winecrossoverbottle": "بطری CrossOver",
+      "use-shared-wine-config": "استفاده از پیشوند Wine مشترک",
+      "show-wine-settings": "نمایش تنظیمات Wine",
+      "warn-use-shared-wine-config": "فقط اگر می‌دانید چه می‌کنید از این گزینه استفاده کنید.<br />پیشوند مشترک برای چند بازی، اگر وابستگی‌هایشان ناسازگار باشد، مشکل ایجاد می‌کند."
+    },
+    "launch": {
+      "default": "پیش‌فرض"
+    },
+    "open-saves-folder": "باز کردن پوشه ذخیره‌ها",
+    "wikiLink": "اطلاعات مهم درباره این بازی، بخوانید:&nbsp;<1>باز کردن صفحه</1>",
+    "third-party-managed": {
+      "header": "این بازی را برنامه دیگری مدیریت می‌کند",
+      "notice1": "این بازی را برنامه دیگری مدیریت می‌کند: \"{{application_name}}\"",
+      "notice2": "پس از کلیک روی نصب، Zero آن برنامه را اجرا می‌کند تا نصب کامل شود"
     }
   },
   "login": {
@@ -1062,7 +2713,8 @@
       "copied": "کپی شد!",
       "error": "خطا، کد دیگری را امتحان کنید",
       "loading": "درحال بارگذاری",
-      "close": "بستن"
+      "close": "بستن",
+      "itchio_error": "خطا، کلید API دیگری را امتحان کنید"
     },
     "message": {
       "part1": "برای اینکه بتوانید وارد شوید و بازی های خود را نصب کنید، ابتدا باید مراحل زیر را دنبال کنید:",
@@ -1074,6 +2726,45 @@
       "part7": "را در کادر زیر",
       "part8": "جای‌گذاری کرده و روی دکمه ورود کلیک کنید."
     },
-    "welcome": "خوش آمدید!"
+    "welcome": "خوش آمدید!",
+    "itchio": {
+      "instructions": "اگر ورود معمولی itch.io کار نمی‌کند، می‌توانید با کلید API شخصی متصل شوید. صفحه کلیدهای API را در itch.io باز کنید، کلیدی بسازید و در پایین بچسبانید.",
+      "paste_and_login": "چسباندن از کلیپ‌بورد و ورود",
+      "api_key_placeholder": "کلید API خود را بچسبانید"
+    },
+    "sid": {
+      "placeholder": "کد SID را اینجا بچسبانید",
+      "paste_and_login": "چسباندن از کلیپ‌بورد و ورود"
+    },
+    "steam": {
+      "accountName": "ورود با نام حساب",
+      "error": "ورود ناموفق بود. اطلاعات و کد Steam Guard را بررسی کنید.",
+      "guard": {
+        "device": "کد Steam Guard را وارد کنید",
+        "deviceConfirmation": "این ورود را در برنامه موبایل Steam تأیید کنید.",
+        "email": "کد ارسال‌شده به ایمیل خود را وارد کنید",
+        "placeholder": "کد Steam Guard"
+      },
+      "loadingLibrary": "وارد شدید، کتابخانه در حال بارگذاری است…",
+      "notice": {
+        "text": "برای این قابلیت برنامه Steam باید نصب باشد.\n\nپشتیبانی از Steam جدید است، پس شاید بعضی بازی‌ها شروع نشوند، از جمله بازی‌های Valve مانند Half-Life 2.\n\nبازی‌های آنلاین شاید به باز بودن Steam نیاز داشته باشند و بازی‌های دارای آنتی چیت احتمالاً کار نمی‌کنند.\n\nلطفاً مشکلات را در GitHub گزارش کنید.",
+        "agree": "موافقم",
+        "title": "توجه"
+      },
+      "qr": {
+        "caption": "برای ورود با QR از برنامه موبایل Steam استفاده کنید",
+        "denied": "ورود در برنامه موبایل Steam رد شد.",
+        "error": "ورود با QR ناموفق بود. دوباره امتحان کنید.",
+        "expired": "کد QR پیش از تأیید منقضی شد. دوباره امتحان کنید.",
+        "offline": "اتصال به Steam ممکن نشد. اینترنت خود را بررسی کنید.",
+        "scanned": "اسکن شد. ورود را در برنامه موبایل Steam تأیید کنید.",
+        "title": "یا با QR وارد شوید"
+      },
+      "username": "نام کاربری",
+      "welcome": "ورود به Steam",
+      "password": "رمز عبور",
+      "signingIn": "در حال ورود…",
+      "submitCode": "ارسال کد"
+    }
   }
 }
