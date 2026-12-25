@@ -528,14 +528,18 @@ export function parseAureliaJson<T>(res: ExecResult): T {
 function onJsonLines<T extends object>(
   handle: (event: Partial<T>) => void
 ): (data: string) => void {
+  // The start of a line whose end comes with the next data
+  let rest = ''
   return (data) => {
-    for (const rawLine of stripAnsi(data).split('\n')) {
-      const line = rawLine.trim()
-      if (!line.startsWith('{')) continue
+    const lines = (rest + stripAnsi(data)).split('\n')
+    rest = ''
+    for (const [index, line] of lines.entries()) {
+      if (!line.trimStart().startsWith('{')) continue
       let event: Partial<T>
       try {
         event = JSON.parse(line)
       } catch {
+        if (index === lines.length - 1) rest = line
         continue
       }
       handle(event)

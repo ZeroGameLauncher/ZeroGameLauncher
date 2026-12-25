@@ -16,7 +16,6 @@ import {
   HumbleInstallPlatform
 } from 'common/types/humble_bundle'
 import { existsSync, mkdirSync } from 'graceful-fs'
-import { rm } from 'fs/promises'
 import { basename, dirname, join } from 'path'
 import { isLinux, isMac, isWindows } from 'backend/constants/environment'
 import {
@@ -47,7 +46,13 @@ import {
   missingGameInfo
 } from '../storeManagerCommon/games'
 import { getSteamScreenshotsByTitle } from '../storeManagerCommon/steam_storefront'
-import { cleanDownloadDir, downloadToFile, runInstaller } from './installers'
+import {
+  cleanDownloadDir,
+  downloadToFile,
+  removeFiles,
+  replaceInstall,
+  runInstaller
+} from './installers'
 import { findGameExecutable, isThirtyTwoBitOnlyMachO } from './executable'
 import { fetchSignedUrls } from './api'
 import {
@@ -96,9 +101,6 @@ function saveInstall(
   updateLibraryEntry(appName)
   sendFrontendMessage('refreshLibrary', 'humble-bundle')
 }
-
-const removeFiles = async (folder: string) =>
-  rm(folder, { recursive: true, force: true, maxRetries: 5 })
 
 function showLaunchAborted(log: string, message: string) {
   logError(log, LogPrefix.HumbleBundle)
@@ -185,19 +187,21 @@ async function runDownloadAndInstall(
       }
     })
 
-    if (action === 'updating') await removeFiles(installPath)
-    mkdirSync(installPath, { recursive: true })
-
-    await runInstaller({
-      appName,
-      archivePath: archive,
-      installPath,
-      title: item.title,
-      gameSettings,
-      platform
-    })
-
-    const executable = findGameExecutable(installPath, item.title, platform)
+    const install = async () => {
+      await runInstaller({
+        appName,
+        archivePath: archive,
+        installPath,
+        title: item.title,
+        gameSettings,
+        platform
+      })
+      return findGameExecutable(installPath, item.title, platform)
+    }
+    const executable =
+      action === 'updating'
+        ? await replaceInstall(installPath, install)
+        : await install()
     if (!executable) {
       logWarning(
         `Could not auto-detect a launcher for ${appName}; the user may need to set the target executable`,

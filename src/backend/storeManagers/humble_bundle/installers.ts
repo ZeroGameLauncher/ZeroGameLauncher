@@ -5,12 +5,14 @@ import {
   copyFileSync,
   createWriteStream,
   existsSync,
+  lstatSync,
   mkdirSync,
   readdirSync,
   renameSync,
   rmSync,
   statSync
 } from 'graceful-fs'
+import { cp, rm } from 'fs/promises'
 import { basename, extname, join } from 'path'
 import { pipeline } from 'stream/promises'
 import { LogPrefix, logError, logInfo, logWarning } from 'backend/logger'
@@ -117,6 +119,56 @@ export function cleanDownloadDir(basePath: string) {
       LogPrefix.HumbleBundle
     )
   }
+}
+
+export const removeFiles = async (folder: string) =>
+  rm(folder, { recursive: true, force: true, maxRetries: 5 })
+
+/**
+ * Installs a game anew in its folder. What only the old folder has, like saves,
+ * is kept, and the old folder comes back when the installation fails.
+ */
+export async function replaceInstall<T>(
+  folder: string,
+  install: () => Promise<T>
+): Promise<T> {
+  const old = `${folder}.old`
+  const keepOldFiles = async () =>
+    cp(old, folder, {
+      recursive: true,
+      preserveTimestamps: true,
+      filter: (from, to) => {
+        // Other files inside would break the signature of a macOS app
+        if (from.endsWith('.app')) return false
+        const source = lstatSync(from)
+        const target = lstatSync(to, { throwIfNoEntry: false })
+        return target
+          ? source.isDirectory() && target.isDirectory()
+          : !source.isSymbolicLink()
+      }
+    })
+
+  // Zero was closed in the middle of the last time
+  if (existsSync(old)) {
+    await keepOldFiles()
+    await removeFiles(old)
+  }
+  if (!existsSync(folder)) return install()
+
+  renameSync(folder, old)
+  let result: T
+  try {
+    result = await install()
+    await keepOldFiles()
+  } catch (error) {
+    await removeFiles(folder)
+    renameSync(old, folder)
+    throw error
+  }
+  await removeFiles(old).catch((error) =>
+    logWarning([`Could not remove ${old}:`, error], LogPrefix.HumbleBundle)
+  )
+  return result
 }
 
 interface InstallContext {

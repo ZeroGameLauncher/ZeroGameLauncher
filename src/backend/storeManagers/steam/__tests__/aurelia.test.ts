@@ -129,6 +129,17 @@ describe('makeAureliaPlatformInstallHandler', () => {
   })
 })
 
+it('joins a line that arrives in two pieces', () => {
+  const onEvent = jest.fn()
+  const handler = makeAureliaPlatformInstallHandler(onEvent)
+  handler('{"event":"platform_install","state":"sta')
+  expect(onEvent).not.toHaveBeenCalled()
+  handler('rted","platform":"linux"}\n')
+  expect(onEvent.mock.calls).toEqual([
+    [{ state: 'started', platform: 'linux' }]
+  ])
+})
+
 describe('aureliaPinsPlatform', () => {
   const run = callRunner as jest.MockedFunction<typeof callRunner>
 

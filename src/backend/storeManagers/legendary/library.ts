@@ -375,7 +375,9 @@ export default class LegendaryLibraryManager implements LibraryManager {
     installPlatform: InstallPlatform,
     { retries = 3 }: { retries?: number } = {}
   ): Promise<LegendaryInstallInfo> {
-    const cache = installStore.get(appName)
+    const platform = LegendaryPlatform.parse(installPlatform)
+    const cacheKey = `${appName}_${platform}`
+    const cache = installStore.get(cacheKey)
     if (cache?.manifest) {
       logDebug('Using cached install info', LogPrefix.Legendary)
       return cache
@@ -386,7 +388,7 @@ export default class LegendaryLibraryManager implements LibraryManager {
       subcommand: 'info',
       appName: LegendaryAppName.parse(appName),
       '--json': true,
-      '--platform': LegendaryPlatform.parse(installPlatform)
+      '--platform': platform
     }
     if (await isEpicServiceOffline()) command['--offline'] = true
 
@@ -408,7 +410,7 @@ export default class LegendaryLibraryManager implements LibraryManager {
         )
       }
       if (info.manifest) {
-        installStore.set(appName, info)
+        installStore.set(cacheKey, info)
         return info
       }
       const problem = `Install info for ${appName} does not include manifest data`
