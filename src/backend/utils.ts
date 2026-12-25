@@ -98,7 +98,7 @@ import { isUmuSupported } from './utils/compatibility_layers'
 import { configStore } from './constants/key_value_stores'
 import { commit } from 'common/build'
 import { COPYRIGHT, REPO_URL, unquotePath } from 'common/utils'
-import { isLinux, isMac, isWindows } from './constants/environment'
+import { isLinux, isMac, isIntelMac, isWindows } from './constants/environment'
 import {
   configPath,
   fixAsarPath,
@@ -735,11 +735,12 @@ export async function downloadDefaultWine() {
   await updateWineVersionInfos(true)
   // get list of wines on wineDownloaderInfoStore
   const availableWine = wineDownloaderInfoStore.get('wine-releases', [])
+  const isMacOSUpToDate = isMacSonomaOrHigher()
   const wantedType = isLinux
     ? 'Proton-CachyOS'
-    : isMacSonomaOrHigher()
-      ? 'Game-Porting-Toolkit'
-      : 'Wine-Crossover'
+    : isIntelMac || !isMacOSUpToDate
+      ? 'Wine-Crossover'
+      : 'Game-Porting-Toolkit'
   const release = availableWine.find(({ type }) => type === wantedType)
 
   if (!release) {
@@ -1040,6 +1041,8 @@ export async function getPathDiskSize(path: string): Promise<number> {
 }
 
 export async function checkRosettaInstall() {
+  if (isIntelMac) return
+
   try {
     // Fails when Rosetta is not installed
     await execAsync('arch -x86_64 /usr/sbin/sysctl sysctl.proc_translated')

@@ -32,5 +32,6 @@ mac:
   category: public.app-category.games
   # A program with other files next to Resources cannot be signed
   extraResources: COPYING
-  # Built on Linux, release.yml signs it
-  identity: null
+  # Signed without a certificate, which Apple Silicon asks for
+  identity: '-'
+  hardenedRuntime: false

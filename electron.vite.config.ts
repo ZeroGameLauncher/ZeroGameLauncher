@@ -25,10 +25,7 @@ export default defineConfig(({ mode }) => ({
       mode === 'development'
         ? {}
         : {
-            // The build for macOS runs on Linux
-            'process.platform': JSON.stringify(
-              process.env.BUILD_PLATFORM ?? process.platform
-            ),
+            'process.platform': JSON.stringify(process.platform),
             ...buildInfo
           },
     build: {

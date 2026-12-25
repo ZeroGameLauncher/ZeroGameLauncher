@@ -21,8 +21,8 @@ const aurelia = 'v0.5.8'
 const epicIntegration = 'v0.4'
 const butler = '15.32.0'
 
-// The build for macOS runs on Linux
-const platform = process.env.BUILD_PLATFORM ?? process.platform
+const { platform } = process
+// An Intel Mac also builds for Apple Silicon
 const arch = process.env.BUILD_ARCH ?? process.arch
 const end = platform === 'win32' ? '.exe' : ''
 const ownFolder = `${arch}/${platform}`
@@ -41,6 +41,7 @@ const NAMES = {
       'linux_arm64 linux_arm64 linux_arm64 aarch64-unknown-linux-gnu linux_arm64 linux-arm64'
   },
   darwin: {
+    x64: 'macOS_x64 macos_x86_64 macOS_x86_64 x86_64-apple-darwin macos_x86_64 darwin-amd64',
     arm64:
       'macOS_arm64 macos_arm64 macOS_arm64 aarch64-apple-darwin macos_arm64 darwin-arm64'
   }

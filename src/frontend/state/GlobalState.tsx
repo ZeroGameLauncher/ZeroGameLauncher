@@ -82,6 +82,7 @@ type StateProps = { [K in StoreKey]: Fields<ContextType[K]> } & Pick<
   | 'libraryStatus'
   | 'libraryTopSection'
   | 'platform'
+  | 'isIntelMac'
   | 'isLinuxArm'
   | 'refreshing'
   | 'refreshingInTheBackground'
@@ -255,6 +256,7 @@ class GlobalState extends PureComponent<Props> {
     libraryStatus: [],
     libraryTopSection: globalSettings?.libraryTopSection || 'disabled',
     platform: window.platform,
+    isIntelMac: false,
     isLinuxArm: false,
     refreshing: false,
     refreshingInTheBackground: true,
@@ -943,12 +945,14 @@ class GlobalState extends PureComponent<Props> {
 
   private checkWindow = async () => {
     const { platform } = this.state
-    const [isFullscreen, isFrameless, isLinuxArm] = await Promise.all([
-      window.api.isFullscreen(),
-      window.api.isFrameless(),
-      platform === 'linux' && window.api.isLinuxArm()
-    ])
-    this.setState({ isFullscreen, isFrameless, isLinuxArm })
+    const [isFullscreen, isFrameless, isIntelMac, isLinuxArm] =
+      await Promise.all([
+        window.api.isFullscreen(),
+        window.api.isFrameless(),
+        platform === 'darwin' && window.api.isIntelMac(),
+        platform === 'linux' && window.api.isLinuxArm()
+      ])
+    this.setState({ isFullscreen, isFrameless, isIntelMac, isLinuxArm })
   }
 
   // Re-apply the theme with the same fallback used on startup, so a stale
