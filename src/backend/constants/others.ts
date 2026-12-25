@@ -9,6 +9,3 @@ export const execOptions = {
   maxBuffer: 25 * 1024 * 1024,
   shell: shells[process.platform] ?? '/bin/bash'
 }
-
-export const GITHUB_API =
-  'https://api.github.com/repos/HattDroid/ZeroGameLauncher/releases'

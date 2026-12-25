@@ -38,10 +38,16 @@
     },
     "app-update": {
       "available": "Update Zero",
+      "check": "Check for a new version",
+      "checking": "Checking for a new version...",
       "downloading": "Downloading",
       "failed": "Zero could not be updated",
       "failed-message": "Check your internet connection and click Update Zero again. Zero keeps working as before. The details are in the log.",
-      "restart": "Restart to update"
+      "manual": "How to update by hand",
+      "new-version": "A new version is available. The button in the sidebar installs it.",
+      "restart": "Restart to update",
+      "unknown": "Could not check for a new version. Check your internet connection.",
+      "up-to-date": "Zero is up to date."
     },
     "box": {
       "apply": "Apply",
@@ -947,7 +953,6 @@
     },
     "info": {
       "app": {
-        "click-to-see-changelog": "Click to see changelog",
         "version": "Zero version"
       },
       "save-sync": {

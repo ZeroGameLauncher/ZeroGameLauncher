@@ -329,7 +329,7 @@ real games with them yet.
 
 </details>
 
-<details>
+<details id="update">
 	<summary>How to update Zero Game Launcher</summary>
 
 <dl><dd>

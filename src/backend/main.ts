@@ -72,7 +72,6 @@ import {
   showItemInFolder,
   getFileSize,
   detectVCRedist,
-  getCurrentChangelog,
   downloadDefaultWine,
   sendGameStatusUpdate,
   checkRosettaInstall,
@@ -712,8 +711,6 @@ addHandler('getGameOverride', async () =>
 addHandler('getGameSdl', async (event, appName) =>
   libraryManagerMap['legendary'].getGameSdl(appName)
 )
-
-addHandler('getCurrentChangelog', getCurrentChangelog)
 
 addListener('clearCache', (event, showDialog, fromVersionChange = false) => {
   clearCache(undefined, fromVersionChange)

@@ -5757,7 +5757,7 @@ body.isRTL .dropdownContainer .dropdown {
   }
 }
 
-.changelogModal .Modal__title {
+.versionModal .Modal__title {
   font-size: var(--title-lg);
   font-weight: var(--bold);
   line-height: var(--leading-tight);
@@ -5831,7 +5831,9 @@ body.isRTL .dropdownContainer .dropdown {
   }
 }
 
-.changelogModalFullLink {
+.versionModal .Link {
+  display: flex;
+  width: fit-content;
   margin-block-start: var(--space-md-fixed);
 }
 

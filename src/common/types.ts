@@ -96,16 +96,6 @@ interface About {
   shortDescription: string
 }
 
-export type Release = {
-  type: 'stable' | 'beta'
-  html_url: string
-  name: string
-  tag_name: string
-  published_at: string
-  id: number
-  body_html?: string
-}
-
 export type ExperimentalFeatures = {
   enableHelp: boolean
   cometSupport: boolean

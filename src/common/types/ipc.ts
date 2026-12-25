@@ -34,7 +34,6 @@ import {
   type MoveGameArgs,
   type MoveGameOutcome,
   type RecentGame,
-  type Release,
   type Runner,
   type RuntimeName,
   type SaveSyncArgs,
@@ -189,6 +188,7 @@ export interface AsyncIPCFunctions {
   getMaxCpus: () => number
   getAppVersion: () => string
   getAppUpdate: () => AppUpdate | undefined
+  checkForAppUpdate: () => Promise<boolean | undefined>
   getControllerBatteries: () => Promise<ControllerBattery[]>
   getLegendaryVersion: () => Promise<string>
   getGogdlVersion: () => Promise<string>
@@ -197,7 +197,6 @@ export interface AsyncIPCFunctions {
   isFullscreen: () => boolean
   isFrameless: () => boolean
   isMaximized: () => boolean
-  getCurrentChangelog: () => Promise<Release | null>
   getGameInfo: (appName: string, runner: Runner) => Promise<GameInfo | null>
   getAchievements: (
     appName: string,

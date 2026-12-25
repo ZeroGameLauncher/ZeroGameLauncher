@@ -2,7 +2,6 @@ import {
   Runner,
   WineInstallation,
   RpcClient,
-  Release,
   GameInfo,
   GameSettings,
   GameStatus,
@@ -97,7 +96,6 @@ import EasyDl from 'easydl'
 import { deviceNameCache, vendorNameCache } from './utils/systeminfo/gpu'
 import { isUmuSupported } from './utils/compatibility_layers'
 import { configStore } from './constants/key_value_stores'
-import { GITHUB_API } from './constants/others'
 import { commit } from 'common/build'
 import { REPO_URL, unquotePath } from 'common/utils'
 import { isLinux, isMac, isIntelMac, isWindows } from './constants/environment'
@@ -602,25 +600,6 @@ export async function detectVCRedist(mainWindow: BrowserWindow) {
     }
   } catch (error) {
     logError(['Check of VCRuntime failed with:', error], LogPrefix.Backend)
-  }
-}
-
-export const getCurrentChangelog = async (): Promise<Release | null> => {
-  logInfo('Checking for current version changelog', LogPrefix.Backend)
-
-  try {
-    // A version can have several releases, the newest one comes first
-    const { data } = await axiosClient.get<Release[]>(GITHUB_API, {
-      headers: { Accept: 'application/vnd.github.html+json' }
-    })
-    const tag = `v${app.getVersion()}`
-    return data.find(({ tag_name }) => tag_name.startsWith(tag)) ?? null
-  } catch (error) {
-    logError(
-      ['Error when checking for current Zero changelog:', error],
-      LogPrefix.Backend
-    )
-    return null
   }
 }
 

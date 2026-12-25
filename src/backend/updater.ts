@@ -88,23 +88,33 @@ export async function keepTrying<T>(
 }
 
 /** The latest build, unless this one is newer or the same */
-async function fetchNewerBuild() {
-  const { data } = await keepTrying(() =>
-    axiosClient.get<SignedBuild>(`${DOWNLOADS}/${INFO_FILE}`, {
-      timeout: 30_000
-    })
+async function fetchNewerBuild(tries?: number) {
+  const { data } = await keepTrying(
+    () =>
+      axiosClient.get<SignedBuild>(`${DOWNLOADS}/${INFO_FILE}`, {
+        timeout: 30_000
+      }),
+    tries
   )
   const latest = readBuild(data)
   return latest.built > built ? latest : undefined
 }
 
-async function check() {
-  if (update || !GlobalConfig.get().getSettings().checkForAppUpdates) return
+/** Whether there is a newer Zero, undefined when that is not known */
+async function check(tries?: number) {
   try {
-    if (await fetchNewerBuild()) setUpdate({ status: 'available' })
+    if (!update && (await fetchNewerBuild(tries))) {
+      setUpdate(update ?? { status: 'available' })
+    }
+    return !!update
   } catch (error) {
     logWarning(['Could not check for a new Zero:', error], LogPrefix.Backend)
+    return undefined
   }
+}
+
+const checkInBackground = () => {
+  if (GlobalConfig.get().getSettings().checkForAppUpdates) void check()
 }
 
 /** The starter puts the files in `ready` in place, before it starts the program */
@@ -159,6 +169,8 @@ async function download(folder: string) {
 }
 
 addHandler('getAppUpdate', () => update)
+// Someone waits for the answer, so not many tries
+addHandler('checkForAppUpdate', async () => check(1))
 
 export function initUpdater() {
   if (!portableData || !built) return
@@ -183,6 +195,6 @@ export function initUpdater() {
   if (existsSync(join(folder, 'ready'))) return setUpdate({ status: 'ready' })
   // The version before this one
   rm(folder, { recursive: true, force: true }).catch(() => undefined)
-  void check()
-  setInterval(() => void check(), CHECK_MS)
+  checkInBackground()
+  setInterval(checkInBackground, CHECK_MS)
 }

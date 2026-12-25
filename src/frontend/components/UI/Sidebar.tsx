@@ -27,14 +27,12 @@ import type {
   AppUpdate,
   DownloadManagerState,
   Runner,
-  DMQueueElement,
-  Release
+  DMQueueElement
 } from 'common/types'
 import { commit } from 'common/build'
-import { EOS_OVERLAY } from 'common/utils'
+import { EOS_OVERLAY, REPO_URL } from 'common/utils'
 import { Icon, Link as ExternalLink } from 'frontend/components/UI/basics'
 import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
-import { RemoteHtml } from 'frontend/components/UI/RemoteHtml'
 import { ProgressBar } from 'frontend/components/UI/UpdateComponent'
 import {
   TourButton,
@@ -162,36 +160,44 @@ const CurrentDownload = React.memo(function CurrentDownload({
   )
 })
 
-function ChangelogModal({ onClose }: { onClose: () => void }) {
+function VersionModal({
+  version,
+  onClose
+}: {
+  version: string
+  onClose: () => void
+}) {
   const { t } = useTranslation()
-  const [release, setRelease] = useState<Release | null>(null)
+  const [status, setStatus] = useState(t('app-update.checking'))
 
   useEffect(() => {
-    void window.api.getCurrentChangelog().then(setRelease)
+    void window.api
+      .checkForAppUpdate()
+      .then((isAvailable) =>
+        setStatus(
+          isAvailable === undefined
+            ? t('app-update.unknown')
+            : isAvailable
+              ? t('app-update.new-version')
+              : t('app-update.up-to-date')
+        )
+      )
   }, [])
 
-  if (!release) {
-    return <></>
-  }
-
   return (
-    <div className="changelogModal">
+    <div className="versionModal">
       <Modal onClose={onClose} showCloseButton={true}>
-        <ModalHeader>{release.name}</ModalHeader>
+        <ModalHeader>
+          Zero {version} {commit && `(${commit})`}
+        </ModalHeader>
         <ModalContent>
-          <RemoteHtml
-            html={release.body_html ?? ''}
-            className="changelogModalContent"
-          />
-          {release.html_url && (
-            <ExternalLink
-              className="changelogModalFullLink"
-              href={release.html_url}
-              external
-            >
-              {t('changelog.view_full')}
-            </ExternalLink>
-          )}
+          <p role="status">{status}</p>
+          <ExternalLink href={`${REPO_URL}#update`} external>
+            {t('app-update.manual')}
+          </ExternalLink>
+          <ExternalLink href={`${REPO_URL}/releases/tag/v${version}`} external>
+            {t('changelog.view_full')}
+          </ExternalLink>
         </ModalContent>
       </Modal>
     </div>
@@ -205,7 +211,7 @@ const AppVersion = React.memo(function AppVersion() {
   const { t } = useTranslation()
   const [appVersion, setAppVersion] = useState('')
   // Undefined until it was opened or closed by hand
-  const [isChangelogOpen, setIsChangelogOpen] = useState<boolean>()
+  const [isOpen, setIsOpen] = useState<boolean>()
 
   const { hideChangelogsOnStartup, lastChangelogShown, setLastChangelogShown } =
     useContext(ContextProvider)
@@ -230,10 +236,11 @@ const AppVersion = React.memo(function AppVersion() {
 
   return (
     <div data-tour="sidebar-version">
-      {(isChangelogOpen ?? isNewVersion) && (
-        <ChangelogModal
+      {(isOpen ?? isNewVersion) && (
+        <VersionModal
+          version={appVersion}
           onClose={() => {
-            setIsChangelogOpen(false)
+            setIsOpen(false)
             setLastChangelogShown(appVersion)
           }}
         />
@@ -241,8 +248,8 @@ const AppVersion = React.memo(function AppVersion() {
       <div className="appVersionWrapper">
         <span
           className="appVersion"
-          title={t('info.app.click-to-see-changelog')}
-          {...pressable(() => setIsChangelogOpen(true))}
+          title={t('app-update.check')}
+          {...pressable(() => setIsOpen(true))}
         >
           <span className="appVersion__title">
             <span>{t('info.app.version')}: </span>
