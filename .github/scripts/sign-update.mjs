@@ -1,10 +1,12 @@
 // Writes the files that tell installed versions about this build. They only
 // accept them with a signature of the private key in UPDATE_KEY.
+// Usage: sign-update.mjs <folder with the files> <commit they were built from>
 import { execFileSync } from 'child_process'
 import { createHash, createPublicKey, sign } from 'crypto'
 import { readdirSync, readFileSync, writeFileSync } from 'fs'
 
 const { UPDATE_KEY } = process.env
+const [folder, commit] = process.argv.slice(2)
 if (UPDATE_KEY) {
   const key = createPublicKey(UPDATE_KEY).export({
     type: 'spki',
@@ -15,18 +17,19 @@ if (UPDATE_KEY) {
   }
   const { version } = JSON.parse(readFileSync('package.json', 'utf-8'))
   // The date that install-deps gave to the builds
-  const built = Number(execFileSync('git', ['log', '-1', '--format=%ct']))
-  for (const file of readdirSync('dist')) {
+  const date = execFileSync('git', ['log', '-1', '--format=%ct', commit])
+  const built = Number(date)
+  for (const file of readdirSync(folder)) {
     const system = /^Zero-(.+)-Portable\.(zip|tar\.gz)$/.exec(file)?.[1]
     if (!system) continue
     // The same name as in updater.ts
     const name = `Zero_update-${system}.json`
-    const hash = createHash('sha256').update(readFileSync(`dist/${file}`))
+    const hash = createHash('sha256').update(readFileSync(`${folder}/${file}`))
     const sha256 = hash.digest('hex')
     const info = JSON.stringify({ version, built, sha256 })
     const signature = sign(null, Buffer.from(info), UPDATE_KEY)
     writeFileSync(
-      `dist/${name}`,
+      `${folder}/${name}`,
       JSON.stringify({ info, signature: signature.toString('base64') })
     )
   }

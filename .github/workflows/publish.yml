@@ -1,0 +1,102 @@
+name: Publish release
+
+# Builds nothing: a tag publishes the files that were built and tested on main
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+jobs:
+  # Before the approval, so that nobody approves files that are not there
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      runs: ${{ steps.find.outputs.runs }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 200
+          filter: 'blob:none'
+      - name: Find the builds of this version
+        id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .github/scripts/find-builds.sh
+
+  # Runs none of the installed packages, since it can read the signing key
+  publish:
+    needs: find
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: release
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 200
+          filter: 'blob:none'
+      - name: Download and sign the builds
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPDATE_KEY: ${{ secrets.UPDATE_KEY }}
+          RUNS: ${{ needs.find.outputs.runs }}
+        run: |
+          mkdir dist
+          for build in $RUNS; do
+            run=${build%:*} commit=${build#*:}
+            gh run download $run --dir new/$run -p 'Zero-*-zip' -p 'Zero-*-7z' -p 'Zero-*-tar.gz'
+            mkdir files
+            find new/$run -type f -exec mv {} files/ \;
+            node .github/scripts/sign-update.mjs files $commit
+            mv files/* dist/
+            rmdir files
+          done
+      # GitHub sorts the attached files by name, the notes list them in this order.
+      # The _ in the names of the update files puts those last.
+      - name: List the downloads
+        run: |
+          url=https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME
+          {
+            echo 'Unpack it anywhere and run Zero.exe on Windows, Zero on Linux. ARM64 is for Snapdragon and other ARM computers. The 7z has the same content as the zip and is smaller.'
+            for system in Windows Linux macOS; do
+              title="### $system"
+              [ $system != macOS ] || title="$title"$'\n\nOpen Zero.app. It is not signed by Apple: after unpacking, run `xattr -dr com.apple.quarantine` with the path of the folder once.'
+              for file in Zero-$system-{x64,ARM64}-Portable.{zip,7z,tar.gz}; do
+                [ -f "dist/$file" ] || continue
+                [ -z "$title" ] || printf '\n%s\n\n' "$title"
+                title=
+                echo "- [$file]($url/$file) ($(du -m "dist/$file" | cut -f1) MB, [SHA-256]($url/$file.sha256))"
+              done
+            done
+          } > notes.md
+      - name: Publish release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag, $repo = $env:GITHUB_REF_NAME, $env:GITHUB_REPOSITORY
+          $files = (Get-Item dist/Zero-*, dist/Zero_update*.json).FullName
+          gh release view $tag --repo $repo *> $null
+          if ($LASTEXITCODE) {
+            gh release create $tag $files --repo $repo --title $tag --notes-file notes.md
+          } else {
+            # The same version again, with newer files
+            gh release upload $tag $files --repo $repo --clobber
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            gh release edit $tag --repo $repo --notes-file notes.md
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            # Files whose names are no longer used
+            gh release view $tag --repo $repo --json assets --jq '.assets[].name' |
+              Where-Object { $_ -notin (Split-Path $files -Leaf) } |
+              ForEach-Object { gh release delete-asset $tag $_ --repo $repo --yes }
+          }

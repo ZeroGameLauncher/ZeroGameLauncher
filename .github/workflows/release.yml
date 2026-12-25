@@ -1,15 +1,21 @@
-name: Release portable builds
+name: Windows and Linux
 
+# A release publishes the files that were built here, see publish.yml
 on:
   push:
     branches: [main]
-    tags: ['v*']
-    # Not part of the program. A tag always builds.
-    paths-ignore: ['docs/**', '*.md']
+    # What does not change these builds. publish.yml reads this list too.
+    paths-ignore:
+      - 'docs/**'
+      - '*.md'
+      - '.github/workflows/macos.yml'
+      - '.github/workflows/publish.yml'
+      - '.github/scripts/find-builds.sh'
+      - '.github/scripts/sign-update.mjs'
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -36,9 +42,10 @@ jobs:
       - name: Check types and lint rules
         run: node .github/scripts/report-code.mjs
 
-  # Shows which functions take the time, with readable names
+  # Shows which functions take the time, with readable names. Needs a build of its
+  # own, so it only runs when started by hand, like the measurement below.
   profile:
-    if: github.ref_type != 'tag'
+    if: github.event_name == 'workflow_dispatch'
     runs-on: windows-2025
     timeout-minutes: 15
     continue-on-error: true
@@ -149,7 +156,7 @@ jobs:
         run: ./.github/scripts/test-portable.ps1 -App dist/Zero -Part ${{ matrix.part }}
 
   measure:
-    if: github.ref_type != 'tag'
+    if: github.event_name == 'workflow_dispatch'
     needs: windows
     runs-on: windows-2025
     timeout-minutes: 15
@@ -196,74 +203,3 @@ jobs:
           path: Zero-*-Portable.*
           compression-level: 0
           if-no-files-found: error
-
-  # Runs none of the installed packages, since it can read the signing key
-  publish:
-    if: github.ref_type == 'tag'
-    needs: [tests, code, windows, test-app, package, unix, test-unix]
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    environment: release
-    permissions:
-      contents: write
-      actions: read
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/download-artifact@v7
-        with:
-          pattern: Zero-*-{zip,7z,tar.gz}
-          path: dist
-          merge-multiple: true
-      - name: Add the macOS builds that are ready
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          mkdir mac
-          for run in $(gh run list --workflow macos.yml --commit $GITHUB_SHA --json databaseId --jq '.[].databaseId'); do
-            gh run download $run --pattern 'Zero-macOS-*' --dir mac/$run || true
-          done
-          find mac -type f -name 'Zero-macOS-*' -exec mv {} dist/ \;
-      - name: Sign for the updater
-        env:
-          UPDATE_KEY: ${{ secrets.UPDATE_KEY }}
-        run: node .github/scripts/sign-update.mjs
-      # GitHub sorts the attached files by name, the notes list them in this order.
-      # The _ in the names of the update files puts those last.
-      - name: List the downloads
-        run: |
-          url=https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME
-          {
-            echo 'Unpack it anywhere and run Zero.exe on Windows, Zero on Linux. ARM64 is for Snapdragon and other ARM computers. The 7z has the same content as the zip and is smaller.'
-            for system in Windows Linux macOS; do
-              title="### $system"
-              [ $system != macOS ] || title="$title"$'\n\nOpen Zero.app. It is not signed by Apple: after unpacking, run `xattr -dr com.apple.quarantine` with the path of the folder once.'
-              for file in Zero-$system-{x64,ARM64}-Portable.{zip,7z,tar.gz}; do
-                [ -f "dist/$file" ] || continue
-                [ -z "$title" ] || printf '\n%s\n\n' "$title"
-                title=
-                echo "- [$file]($url/$file) ($(du -m "dist/$file" | cut -f1) MB, [SHA-256]($url/$file.sha256))"
-              done
-            done
-          } > notes.md
-      - name: Publish release
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          $tag, $repo = $env:GITHUB_REF_NAME, $env:GITHUB_REPOSITORY
-          $files = (Get-Item dist/Zero-*, dist/Zero_update*.json).FullName
-          gh release view $tag --repo $repo *> $null
-          if ($LASTEXITCODE) {
-            gh release create $tag $files --repo $repo --title $tag --notes-file notes.md
-          } else {
-            # The same version again, with newer files
-            gh release upload $tag $files --repo $repo --clobber
-            if ($LASTEXITCODE) { exit $LASTEXITCODE }
-            gh release edit $tag --repo $repo --notes-file notes.md
-            if ($LASTEXITCODE) { exit $LASTEXITCODE }
-            # Files whose names are no longer used
-            gh release view $tag --repo $repo --json assets --jq '.assets[].name' |
-              Where-Object { $_ -notin (Split-Path $files -Leaf) } |
-              ForEach-Object { gh release delete-asset $tag $_ --repo $repo --yes }
-          }

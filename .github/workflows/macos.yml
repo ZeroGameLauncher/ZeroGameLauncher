@@ -5,8 +5,20 @@ name: macOS (optional)
 on:
   push:
     branches: [main]
-    tags: ['v*']
-    paths-ignore: ['docs/**', '*.md']
+    # What does not change these builds. publish.yml reads this list too.
+    paths-ignore:
+      - 'docs/**'
+      - '*.md'
+      - '**/__tests__/**'
+      - 'import-from-heroic_windows.bat'
+      - 'meta/starter.cs'
+      - '.github/workflows/publish.yml'
+      - '.github/workflows/release.yml'
+      - '.github/scripts/*.ps1'
+      - '.github/scripts/find-builds.sh'
+      - '.github/scripts/profile.mjs'
+      - '.github/scripts/report-*.mjs'
+      - '.github/scripts/sign-update.mjs'
   workflow_dispatch:
 
 permissions:
