@@ -2,6 +2,7 @@ import { createHash } from 'crypto'
 import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
+import axios from 'axios'
 
 jest.mock('../constants/paths', () => ({
   get appFolder() {
@@ -40,4 +41,26 @@ describe('images cache', () => {
     expect(readdirSync(join(images, `${period}`))).toEqual([name])
     expect(readdirSync(join(images, `${period - 1}`))).toEqual([])
   })
+
+  it.each([
+    [404, 1],
+    [503, 2],
+    [undefined, 2]
+  ])(
+    'asks again unless the image does not exist (%s)',
+    async (status, requests) => {
+      const { getImageFromCache } = await import('../images_cache')
+      const request = jest.spyOn(axios, 'request').mockRejectedValue(
+        Object.assign(new axios.AxiosError('failed'), {
+          response: status && { status }
+        })
+      )
+      const url = `imagecache://${encodeURIComponent(`https://example.com/${status}.png`)}`
+      for (let i = 0; i < 2; i++) {
+        expect((await getImageFromCache(url)).status).toBe(404)
+      }
+      expect(request).toHaveBeenCalledTimes(requests)
+      request.mockRestore()
+    }
+  )
 })

@@ -1,10 +1,6 @@
 import { portableRoot } from './constants/portable'
 import './cli_version'
-import {
-  initImagesCache,
-  clearImagesCache,
-  removeImageFromCache
-} from './images_cache'
+import { initImagesCache, clearImagesCache } from './images_cache'
 import { fetchLatestReleases } from './community_data'
 import { getControllerBatteries } from './utils/controller_battery'
 import {
@@ -739,10 +735,6 @@ addHandler('clearImagesCache', () => {
   clearImagesCache()
   logInfo('Image cache was cleared', LogPrefix.Backend)
 })
-
-addHandler('removeImageFromCache', (event, url: string) =>
-  removeImageFromCache(url)
-)
 
 addListener('resetApp', () => resetApp())
 

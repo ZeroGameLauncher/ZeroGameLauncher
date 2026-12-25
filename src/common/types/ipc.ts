@@ -176,7 +176,6 @@ export interface SyncIPCFunctions {
 export interface AsyncIPCFunctions {
   kill: (appName: string, runner: Runner) => Promise<void>
   clearImagesCache: () => Promise<void>
-  removeImageFromCache: (url: string) => Promise<void>
   checkDiskSpace: (folder: string) => Promise<DiskSpaceData>
   callTool: (args: Tools) => Promise<void>
   runWineCommand: (

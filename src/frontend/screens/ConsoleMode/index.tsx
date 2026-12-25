@@ -123,6 +123,7 @@ const ConsoleCard = memo(function ConsoleCard({
     >
       <CachedImage
         src={getImageFormatting(game.art_square, game.runner)}
+        fallback={game.art_cover}
         alt={game.title}
         className="consoleCardArt"
         loading="lazy"

@@ -100,7 +100,8 @@ async function acquireSlot(): Promise<void> {
 }
 
 function releaseSlot(): void {
-  const next = waitQueue.shift()
+  // The newest first, since that is what is on screen now
+  const next = waitQueue.pop()
   if (next) next()
   else activeDownloads--
 }
@@ -125,7 +126,7 @@ async function downloadImage(
     // small spacing to avoid bursts on the CDN
     await new Promise((r) => setTimeout(r, DOWNLOAD_SPACING_MS))
 
-    const response = await axios({
+    const response = await axios.request({
       method: 'get',
       url: realUrl,
       responseType: 'stream',
@@ -137,9 +138,14 @@ async function downloadImage(
     await rename(partPath, cachePath)
     rmSync(failedMarker(cachePath), { force: true })
     return true
-  } catch {
-    // Negative-cache this failure, best effort
-    await writeFile(failedMarker(cachePath), '').catch(() => undefined)
+  } catch (error) {
+    // Only remember images which do not exist, not a slow or busy server
+    if (
+      axios.isAxiosError(error) &&
+      [403, 404, 410].includes(error.response?.status ?? 0)
+    ) {
+      await writeFile(failedMarker(cachePath), '').catch(() => undefined)
+    }
     return false
   } finally {
     releaseSlot()
@@ -191,12 +197,4 @@ export function clearImagesCache(): void {
     // ignore
   }
   pending.clear()
-}
-
-// Purge one cached image
-export function removeImageFromCache(url: string): void {
-  for (const cachePath of [cachePathOf(url), cachePathOf(url, 1)]) {
-    rmSync(cachePath, { force: true })
-    rmSync(failedMarker(cachePath), { force: true })
-  }
 }

@@ -48,6 +48,7 @@ import {
   Tooltip
 } from 'frontend/components/UI'
 import ContextMenu, { Item } from '../ContextMenu'
+import { useSteamCover } from './useSteamCover'
 
 import classNames from 'classnames'
 import { CloudSyncStatus } from 'frontend/components/UI/CloudSyncStatus'
@@ -55,7 +56,6 @@ import UninstallModal from 'frontend/components/UI/UninstallModal'
 import { useProgress } from 'frontend/state/InstallProgress'
 import { useGameStatus } from 'frontend/hooks/game'
 import { useIsNearViewport } from 'frontend/hooks'
-import fallBackImage from 'frontend/assets/fallback_card.png'
 import { formatSize } from 'common/format'
 import { useDisplayUnits } from 'frontend/state/DisplayUnits'
 import useGlobalState from 'frontend/state/GlobalStateV2'
@@ -124,11 +124,6 @@ const FullGameCard = ({
 }: Card) => {
   const [showUninstallModal, setShowUninstallModal] = useState(false)
   const [isLaunching, setIsLaunching] = useState(false)
-  // A cover fetched from the store API to replace a missing/unreachable Steam
-  // library image (see handleCoverError).
-  const [steamCover, setSteamCover] = useState<string>()
-  const triedSteamCover = useRef(false)
-  const coverErrorCount = useRef(0)
 
   const { t } = useTranslation('gamepage')
   const { t: t2 } = useTranslation()
@@ -160,31 +155,7 @@ const FullGameCard = ({
   const art_cover = gameInfo.overrides?.art_cover || gameInfo.art_cover
   const cover = gameInfo.overrides?.art_square || gameInfo.art_square
 
-  // Steam's library_600x900 portrait is often missing
-  // only after its real CDN URL fails fetch a wiki portrait.
-  const handleCoverError = (): void => {
-    if (runner !== 'steam' || triedSteamCover.current) return
-    coverErrorCount.current += 1
-    if (coverErrorCount.current < 2) return
-    triedSteamCover.current = true
-    if (cover?.startsWith('http')) {
-      void window.api.removeImageFromCache(cover)
-    }
-    window.api
-      .getWikiGameInfo(appName, runner)
-      .then((info) => {
-        // No art anywhere: Zero's card
-        setSteamCover(info?.pcgamingwiki?.cover || fallBackImage)
-      })
-      .catch(() => setSteamCover(fallBackImage))
-  }
-
-  // No art anywhere: Zero's card
-  const handleCoverGone = (): void => {
-    if (runner === 'steam' && steamCover !== fallBackImage) {
-      setSteamCover(fallBackImage)
-    }
-  }
+  const steamCover = useSteamCover(gameInfo, cover, art_cover)
 
   const isInstallable = gameInfo.installable ?? true
 
@@ -553,14 +524,14 @@ const FullGameCard = ({
             <CachedImage
               src={
                 grid
-                  ? steamCover || getImageFormatting(cover, runner)
+                  ? steamCover.replacement || getImageFormatting(cover, runner)
                   : art_cover || getImageFormatting(cover, runner)
               }
               fallback={art_cover}
               className={classNames('gameImg', { installed: isInstalled })}
               alt={title}
-              onError={handleCoverError}
-              onFinalError={handleCoverGone}
+              onError={grid ? steamCover.onError : undefined}
+              onFinalError={grid ? steamCover.onFinalError : undefined}
             />
             {grid && logo && runner !== 'nile' && (
               <CachedImage

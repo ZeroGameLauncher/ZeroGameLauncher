@@ -10,7 +10,6 @@ export default {
   clearCache: makeListenerCaller('clearCache'),
   clearAchievementCache: makeListenerCaller('clearAchievementCache'),
   clearImagesCache: makeHandlerInvoker('clearImagesCache'),
-  removeImageFromCache: makeHandlerInvoker('removeImageFromCache'),
   releaseImages: () => webFrame.clearCache(),
   resetApp: makeListenerCaller('resetApp'),
   changeLanguage: makeListenerCaller('changeLanguage'),
