@@ -24,8 +24,8 @@ Please test it and report any issue you find. Updates come at least every two we
 
 | | Heroic, where we started | Zero, now | |
 |---|---|---|---|
-| Files | 1,652 | **638** | **61% fewer** |
-| Lines of code | 163,634 | **119,190** | **27% fewer** |
+| Files | 1,652 | **639** | **61% fewer** |
+| Lines of code | 163,634 | **119,418** | **27% fewer** |
 | Source size | 26.6 MB | **8.1 MB** | **69% smaller** |
 | Dependencies | 111 | **66** | **41% fewer** |
 

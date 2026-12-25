@@ -95,7 +95,7 @@ footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 0.95r
     </ul>
     <h3>Library and stores</h3>
     <ul>
-      <li><b>Free games</b><span>A list of what Epic, GOG, Humble and Steam give away right now. Notifications are optional, and the sidebar shows how many are new.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/e180f8c7">e180f8c</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/e1bc8931">e1bc893</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/7ba62a8f">7ba62a8</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/508629e9">508629e</a></small></li>
+      <li><b>Free games</b><span>A list of what Epic, GOG, Humble and Steam give away right now. Notifications are optional, and the sidebar shows how many are new.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/e180f8c7">e180f8c</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/e1bc8931">e1bc893</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/7ba62a8f">7ba62a8</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/508629e9">508629e</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/ed93fb26">ed93fb2</a></small></li>
       <li><b>itch.io collections</b><span>Choose which ones are shown in the library.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/a5a193a8">a5a193a</a></small></li>
       <li><b>Recently played fills the row</b><span>As many games as fit the width. The setting for their number is gone.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/3cd01748">3cd0174</a></small></li>
     </ul>
@@ -120,6 +120,7 @@ footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 0.95r
     <h3>Starting and stopping games</h3>
     <ul>
       <li><b><code>.bat</code> games start</b><span>They stopped working in Heroic 2.22.2 (<a href="https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/issues/5926">#5926</a>).</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/064e8f33">064e8f3</a></small></li>
+      <li><b>A missing save folder no longer stops the game</b><span>It starts, and only the save sync is skipped.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/46b664b9">46b664b</a></small></li>
       <li><b>Stop ends the game</b><span>On Windows, Heroic often ended only the program that started it, and the game kept running.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/292df608">292df60</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/6f4fa776">6f4fa77</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/9eacdf0e">9eacdf0</a></small></li>
       <li><b>Environment variables work on Windows</b><span>Heroic ignored them for GOG, Amazon and Zoom games.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/67bc99dc">67bc99d</a></small></li>
       <li><b>Paths and options with quotes or spaces</b><span>They now reach the game the way you typed them.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/9eacdf0e">9eacdf0</a></small></li>
@@ -145,6 +146,7 @@ footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 0.95r
       <li><b>A paused GOG or Epic update is not finished</b><span>Heroic reported it as finished. Canceling one also no longer offers to delete the game.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/e1d0397f">e1d0397</a></small></li>
       <li><b>GOG games stay on your beta branch</b><span>Heroic forgot it after an update. You can also go back to the main one.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/e1d0397f">e1d0397</a></small></li>
       <li><b>GOG versions follow the branch and platform</b><span>A version you picked is cleared when you change either, as it may not exist there.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/71a0d1c2">71a0d1c</a></small></li>
+      <li><b>One failed GOG check hides no updates</b><span>The other games still show theirs.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/052f4381">052f438</a></small></li>
       <li><b>The GOG Modify window says when it cannot load</b><span>Before, it kept loading forever.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/7fefb8bf">7fefb8b</a></small></li>
       <li><b>Quitting pauses the running download</b><span>It continues at the next start.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/286dc4fb">286dc4f</a></small></li>
       <li><b>Quitting Zero leaves Heroic alone</b><span>Only downloads of Zero itself are ended.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/a0dfb828">a0dfb82</a></small></li>
@@ -159,6 +161,7 @@ footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 0.95r
       <li><b>A failed uninstall is not reported as done</b><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/67bc99dc">67bc99d</a></small></li>
       <li><b>No more warnings about Steam running</b><span>They came up for games that were never added to Steam.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/67bc99dc">67bc99d</a></small></li>
       <li><b>Shortcuts go with an added game</b><span>Removing the game also removes its shortcuts.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/67bc99dc">67bc99d</a></small></li>
+      <li><b>Shortcuts without an icon</b><span>On Windows, GOG games whose icon is unknown get their shortcut too.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/84b1faf6">84b1faf</a></small></li>
       <li><b>"Add to Steam" repairs old shortcuts</b><span>Those that still start Heroic, or Zero from another folder.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/a5194b33">a5194b3</a></small></li>
     </ul>
     <h3>Settings, backups and saves</h3>
@@ -170,6 +173,7 @@ footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 0.95r
       <li><b>The reason for missing cloud saves is shown</b><span>It was there, but not visible.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/4fe29f92">4fe29f9</a></small></li>
       <li><b>Pasted variables keep their full value</b><span><code>NAME=a=b</code> lost everything after the second equals sign.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/a203c611">a203c61</a></small></li>
       <li><b>Names in other languages are right</b><span>In over 25 languages the field for the Steam helper was labelled as the one for Epic or Amazon. Some login hints named the wrong store.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/9dbd1b4a">9dbd1b4</a></small></li>
+      <li><b>Translations</b><span>Wrong, copied and outdated texts are corrected in 42 languages.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/8492155f">8492155</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/4ac19948">4ac1994</a></small></li>
       <li><b>Descriptions match the settings</b><span>Several described something else.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/a2e679e2">a2e679e</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/965ddd1f">965ddd1</a></small></li>
       <li><b>The path of another store program is checked</b><span>Zero shows the version of the program you picked. If you change the path meanwhile, it shows the right one.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/ce9c13cf">ce9c13c</a></small></li>
       <li><b>Logs keep their order</b><span>Messages no longer overtake each other. Steam logs show the name of the game.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/a97d993a">a97d993</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/b31b14a1">b31b14a</a></small></li>
@@ -178,10 +182,15 @@ footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 0.95r
     <ul>
       <li><b>Search works in any alphabet</b><span>With or without accents. Suggestions also find games you renamed.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/21ea883b">21ea883</a></small></li>
       <li><b>Humble and itch.io games stay</b><span>They no longer disappear when the store cannot be reached for a moment.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/e1d0397f">e1d0397</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/a5a193a8">a5a193a</a></small></li>
+      <li><b>Humble and Steam stay signed in</b><span>Also when Zero starts offline or the Steam helper does not answer.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/908f6914">908f691</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/f496f2b2">f496f2b</a></small></li>
+      <li><b>Installed games keep their page</b><span>You can play them when the store does not answer.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/89daf1fa">89daf1f</a></small></li>
+      <li><b>A refresh finds missing games of every store</b><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/c855cb8e">c855cb8</a></small></li>
+      <li><b>A game without a title</b><span>It no longer breaks console mode or the log settings.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/9e91fe52">9e91fe5</a></small></li>
       <li><b>Hiding the A to Z bar removes its filter</b><span>Games stayed hidden with no visible reason.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/71a0d1c2">71a0d1c</a></small></li>
       <li><b>Categories with the same name</b><span>Adding one again no longer empties it. Renaming one to an existing name joins both.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/9eacdf0e">9eacdf0</a></small></li>
       <li><b>Two status changes at once</b><span>One of them could get lost, so a game showed the wrong status.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/21ea883b">21ea883</a></small></li>
       <li><b>Store pages open logged in</b><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/a97d993a">a97d993</a></small></li>
+      <li><b>Deals and store links open inside the launcher</b><span>Those of Humble and Green Man Gaming opened the web browser.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/336da9b8">336da9b</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/59ca44f6">59ca44f</a></small></li>
       <li><b>The Epic overlay shows when its install is done</b><span>It stayed on "Installing" if you left the page meanwhile.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/a81832a7">a81832a</a></small></li>
       <li><b>Failed requests no longer leave dialogs stuck</b><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/f352f848">f352f84</a></small></li>
       <li><b>SteamGridDB and Zoom requests end</b><span>They could hang forever.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/15a95d25">15a95d2</a></small></li>
@@ -254,6 +263,8 @@ footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 0.95r
       <li><b>Own Steam helper</b><span>Zero and Heroic can be open at the same time.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/51419006">5141900</a></small></li>
       <li><b>Affiliate links are named</b><span>The deals page still has those of Heroic to Humble and Green Man Gaming, and says so.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/50a71958">50a7195</a></small></li>
       <li><b>Own version numbers</b><span>They start at 0.5.0.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/4972f5c3">4972f5c</a></small></li>
+      <li><b>Release notes only after an update</b><span>A freshly unpacked copy no longer shows them.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/4a80b066">4a80b06</a></small></li>
+      <li><b>Clear names for the downloads</b><span>System, processor and type, such as <code>Zero-Windows-x64-Portable</code>.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/7b82b139">7b82b13</a></small></li>
     </ul>
   </section>
   <section class="band" id="removed">
@@ -272,7 +283,7 @@ footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 0.95r
   <section class="band" id="commits">
     <h2>Every commit</h2>
     <details>
-      <summary>All 276 commits, oldest first</summary>
+      <summary>All 300 commits, oldest first</summary>
       <ul>
         <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/888c00fe">888c00f</a> Replace with a portable native Windows launcher</li>
         <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/6899369b">6899369</a> Revert "Replace with a portable native Windows launcher"</li>
@@ -550,6 +561,30 @@ footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 0.95r
         <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/daf88502">daf8850</a> Test: close the search of Windows, report what the interface shows</li>
         <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/0bb13b81">0bb13b8</a> Website: close the gap above the memory section</li>
         <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/9dbd1b4a">9dbd1b4</a> Correct wrong names and outdated texts in every language, find Proton shortcuts, no repeated Winetricks lines</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/192ae2d2">192ae2d</a> Linux test: own debug port for the updated copy, changelog page with the latest fixes</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/46e45de5">46e45de</a> Readme: say clearly what the menu on the left does</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/8492155f">8492155</a> Translations: read every text in all 42 languages, fix wrong, copied and outdated ones, add missing plural forms</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/17b4dd53">17b4dd5</a> Test: expect the corrected Spanish sentence</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/46b664b9">46b664b</a> Launch: a save folder that cannot be found no longer stops the game</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/4b6eafda">4b6eafd</a> Prefix: only a leading ~ is the home folder</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/1739c8b8">1739c8b</a> Wiki info: drop an unused argument</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/052f4381">052f438</a> GOG: one failed check no longer hides the updates of the other games</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/84b1faf6">84b1faf</a> Shortcuts: add them on Windows when the icon of a GOG game is unknown</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/908f6914">908f691</a> Humble: stay signed in when Zero starts offline</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/4b043dce">4b043dc</a> itch.io: simpler cache loading</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/f496f2b2">f496f2b</a> Steam: stay signed in when Aurelia does not answer</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/d769e6f9">d769e6f</a> Discord: one line in the log when it is not running</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/c855cb8e">c855cb8</a> Library: a refresh looks again for missing games of every store</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/b945d293">b945d29</a> Web pages updates</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/7b82b139">7b82b13</a> Name every download Zero-System-Arch-Type</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/ed93fb26">ed93fb2</a> Free games always open inside Zero, from the notification too</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/4a80b066">4a80b06</a> Show the release notes after an update only, not in a new copy</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/f21c00f1">f21c00f</a> Changelog page: same background as the main page</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/336da9b8">336da9b</a> Deals, store badges and itch.io pages open inside Zero</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/89daf1fa">89daf1f</a> Installed games keep their page when the store does not answer</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/59ca44f6">59ca44f</a> Pages of shops without a login get their own storage name</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/9e91fe52">9e91fe5</a> Console mode and logs also open when a game has no title</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/4ac19948">4ac1994</a> Log upload message: no longer points to Discord</li>
       </ul>
     </details>
   </section>
