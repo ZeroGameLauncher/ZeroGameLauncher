@@ -2,7 +2,7 @@
 
 From hero to Zero: the launcher that aims to take nothing from your games.
 
-A portable game launcher for Windows and Linux that gets out of the way when you play.
+A portable game launcher for Windows, Linux and macOS that gets out of the way when you play.
 
 It started as a fork of
 [Heroic Games Launcher](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher)
@@ -16,7 +16,8 @@ Less memory in use while you play, TRULY portable with nothing to install and ex
 
 **[Download the latest release](https://github.com/HattDroid/ZeroGameLauncher/releases/latest)** | **[Visit the website](https://hattdroid.github.io/ZeroGameLauncher/)**
 
-Please test it and report any issue you find. Updates come at least every two weeks.
+Please test it and report any issue you find. The full code is maintained at least every two weeks.
+A new version comes out only when there is something to fix or improve.
 
 ## Towards Zero!
 
@@ -310,18 +311,19 @@ the games that are new since you last looked and not in your library yet.
 	| Windows on ARM, such as Snapdragon | `Zero-Windows-ARM64-Portable` |
 	| Linux | `Zero-Linux-x64-Portable` |
 	| Linux on ARM | `Zero-Linux-ARM64-Portable` |
-
-	macOS will follow.
+	| macOS on Apple Silicon | `Zero-macOS-ARM64-Portable` |
+	| macOS on Intel | `Zero-macOS-x64-Portable` |
 
 2. Unpack it into a folder of its own, anywhere writable, a USB drive included. On Linux
 	the drive needs a Linux file system such as ext4, for the games that run with Wine.
 	Epic and GOG need Python 3 there, and Steam and GOG Galaxy need Ubuntu 24.04 or a
 	system that is as new (glibc 2.39).
-3. Start Zero from that folder, with `Zero.exe` on Windows and `Zero` on Linux. It is
-	not signed, so Windows may show a warning the first time.
+3. Start Zero from that folder, with `Zero.exe` on Windows, `Zero` on Linux and `Zero.app`
+	on macOS. It is not signed, so Windows may show a warning the first time. On macOS,
+	first run `xattr -dr com.apple.quarantine` with the path of the folder, once.
 
-The ARM builds are new. They pass the automatic tests, but nobody has played real games
-with them yet.
+The ARM and macOS builds are new. They pass the automatic tests, but nobody has played
+real games with them yet.
 
 </dd></dl>
 
@@ -387,8 +389,6 @@ the `zero_files` folder:
 | Windows | `import-from-heroic_windows.bat` | Double-click it | `%APPDATA%\heroic` |
 | Linux | `import-from-heroic_linux_macos.sh` | `sh import-from-heroic_linux_macos.sh` | `~/.config/heroic`, or the Flatpak's folder |
 | macOS | `import-from-heroic_macos.command` | Double-click it | `~/Library/Application Support/heroic` |
-
-The macOS part is ready for when Zero is available there.
 
 It copies your Heroic logins, settings, library and playtime into Zero's `data` folder,
 and corrects the saved paths. It shows what it copies, from where and to where.
