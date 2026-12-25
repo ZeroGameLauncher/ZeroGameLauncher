@@ -33,7 +33,13 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: ./.github/actions/install-deps
-      - run: pnpm dist
+      # The end of the output is shown as a note, which is readable without a login
+      - name: Build
+        run: |
+          pnpm dist > dist.log 2>&1 && exit
+          tail -40 dist.log
+          echo "::error::$(tail -40 dist.log | cut -c1-300 | perl -pe 's/%/%25/g; s/\e\[[0-9;]*m//g; s/\n/%0A/')"
+          exit 1
       # A tar file keeps what may be run, the artifacts of GitHub do not
       - name: Put the program files in their own folder and package them
         env:
