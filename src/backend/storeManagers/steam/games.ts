@@ -1055,7 +1055,9 @@ export default class SteamGame implements Game {
       return { status: 'abort' }
     }
     try {
-      onResult?.(parseAureliaJson(res))
+      // Throws on a failed command, so it must run without `onResult` too
+      const parsed = parseAureliaJson(res)
+      onResult?.(parsed)
     } catch (error) {
       // Paused or stopped, not failed.
       if (
