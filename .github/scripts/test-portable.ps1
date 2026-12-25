@@ -280,10 +280,11 @@ if ($Part -eq 'update') {
   Note 'notice' 'ok  Zero.exe takes the icon from the settings and still starts'
 
   # 8. A downloaded version is put in place, but not while Zero runs
-  $ready = "$data\update\ready"
+  $ready = "$root\zero_update\ready"
   Start-Process $exe
   if (-not (WaitFor 60 { (Renderers) -ge 1 })) { Fail 'Zero does not start before the update' }
-  New-Item -ItemType Directory -Force $ready | Out-Null
+  # Earlier versions left the second one behind
+  New-Item -ItemType Directory -Force $ready, "$data\update\old" | Out-Null
   Copy-Item -Recurse "$App\*" $ready
   Set-Content "$ready\zero_files\updated.txt" ''
   Start-Process $exe
@@ -295,7 +296,7 @@ if ($Part -eq 'update') {
   if (-not (WaitFor 30 { (Test-Path "$root\zero_files\updated.txt") -and -not (Test-Path $ready) })) { Fail 'the update was not put in place' }
   if (-not (WaitFor 60 { (Renderers) -ge 1 })) { Fail 'Zero does not start after the update' }
   if (-not (Test-Path $settings)) { Fail 'the update lost the settings' }
-  if (-not (WaitFor 20 { -not ((Test-Path "$data\update") -or (Test-Path "$data\Zero.exe.old")) })) { Fail 'the old version stayed in the data folder' }
+  if (-not (WaitFor 20 { -not (@("$root\zero_update", "$data\update", "$root\zero_files\Zero.exe.old") | Where-Object { Test-Path $_ }) })) { Fail 'the old version was not removed' }
   Stop-Zero
   Note 'notice' 'ok  an update waits for Zero to end, replaces the program and keeps the data'
 }

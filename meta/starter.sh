@@ -3,8 +3,8 @@
 # that an update only replaces two things and never touches the data folder.
 root=$(dirname "$(readlink -f "$0")")
 cd "$root" || exit 1
-next=data/update/ready
-old=data/update/old
+next=zero_update/ready
+old=zero_update/old
 
 # Zero needs links there, and ends without a word when it cannot make them
 if ! { mkdir -p data/heroic && ln -sfn . data/heroic/test && rm data/heroic/test; } 2>/dev/null; then

@@ -49,7 +49,6 @@ export const portableData = portableRoot ? join(portableRoot, 'data') : null
 const skippedFolders = new Set([
   'images-cache',
   'tools',
-  'update',
   'Cache',
   'Code Cache',
   'GPUCache',

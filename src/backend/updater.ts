@@ -11,7 +11,7 @@ import { built } from 'common/build'
 import { REPO_URL } from 'common/utils'
 import { GlobalConfig } from './config'
 import { isMac, isWindows } from './constants/environment'
-import { portableData, zeroExe } from './constants/portable'
+import { portableData, portableRoot, zeroExe } from './constants/portable'
 import { showDialogBoxModalAuto } from './dialog'
 import { addHandler, addListener, sendFrontendMessage } from './ipc'
 import { logError, logInfo, LogPrefix, logWarning } from './logger'
@@ -174,8 +174,9 @@ addHandler('getAppUpdate', () => update)
 addHandler('checkForAppUpdate', async () => check(1))
 
 export function initUpdater() {
-  if (!portableData || !built) return
-  const folder = join(portableData, 'update')
+  if (!portableRoot || !portableData || !built) return
+  // Next to the program, where the starter looks for it
+  const folder = join(portableRoot, 'zero_update')
 
   addListener('installAppUpdate', () => {
     if (update?.status === 'available') void download(folder)
@@ -194,10 +195,16 @@ export function initUpdater() {
 
   // Files that were in use are put in place at another start
   if (existsSync(join(folder, 'ready'))) return setUpdate({ status: 'ready' })
-  // The version before this one
-  removeAll(folder).catch((error) =>
-    logWarning(['Could not remove the last version:', error], LogPrefix.Backend)
-  )
+  // The version before this one. Until 0.5.0 it was in the data folder.
+  for (const path of [
+    folder,
+    join(portableData, 'update'),
+    join(portableData, 'Zero.exe.old')
+  ]) {
+    removeAll(path).catch((error) =>
+      logWarning([`Could not remove ${path}:`, error], LogPrefix.Backend)
+    )
+  }
   checkInBackground()
   setInterval(checkInBackground, CHECK_MS)
 }

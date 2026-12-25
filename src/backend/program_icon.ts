@@ -15,7 +15,7 @@ import { GlobalConfig } from './config'
 import { appId, isMac, isWindows } from './constants/environment'
 import { configStore } from './constants/key_value_stores'
 import { appFolder, windowIcon } from './constants/paths'
-import { portableData, zeroExe } from './constants/portable'
+import { portableData, portableRoot, zeroExe } from './constants/portable'
 import { logInfo, LogPrefix, logWarning } from './logger'
 import { removeAll } from './utils/filesystem'
 
@@ -141,14 +141,15 @@ export function replaceIcons(program: Buffer, images: Buffer[]) {
  */
 function colorStarter(images: Buffer[]) {
   const starter = zeroExe()
-  if (!portableData || starter === app.getPath('exe')) return
-  const next = join(portableData, 'Zero.exe.new')
-  const last = join(portableData, 'Zero.exe.old')
+  const program = app.getPath('exe')
+  if (!portableRoot || starter === program) return
+  const next = `${program}.new`
+  const last = `${program}.old`
   try {
     rmSync(last, { force: true })
-    const program = readFileSync(starter)
-    const changed = replaceIcons(program, images)
-    if (!changed || changed.equals(program)) return
+    const current = readFileSync(starter)
+    const changed = replaceIcons(current, images)
+    if (!changed || changed.equals(current)) return
 
     writeFileSync(next, changed)
     renameSync(starter, last)

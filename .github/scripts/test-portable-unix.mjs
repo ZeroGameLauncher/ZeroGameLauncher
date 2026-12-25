@@ -258,7 +258,8 @@ await showsGames('after the game')
 note('notice', 'ok  interface ends before the game and comes back after it')
 
 // 5. A downloaded version is put in place, but not while Zero runs
-const ready = join(data, 'update', 'ready')
+const temporary = join(root, 'zero_update')
+const ready = join(temporary, 'ready')
 mkdirSync(ready, { recursive: true })
 execFileSync('tar', ['-xf', packed, '-C', ready])
 const mark = isMac ? 'Zero.app/updated.txt' : 'zero_files/updated.txt'
@@ -288,8 +289,8 @@ if (isMac) {
 }
 await waitFor(
   20,
-  'the old version stayed in the data folder',
-  () => !existsSync(join(data, 'update'))
+  'the old version was not removed',
+  () => !existsSync(temporary)
 )
 await stop()
 note('notice', 'ok  an update waits for Zero to end and keeps the data')

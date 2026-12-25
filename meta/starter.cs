@@ -44,8 +44,8 @@ static class Starter
     // stay for another start then.
     static void Update(string root, bool wait)
     {
-        string next = Path.Combine(root, "data", "update", "ready");
-        string old = Path.Combine(root, "data", "update", "old");
+        string next = Path.Combine(root, "zero_update", "ready");
+        string old = Path.Combine(root, "zero_update", "old");
         // The computer was turned off in between
         if (!Directory.Exists(Path.Combine(root, "zero_files")) && Directory.Exists(Path.Combine(old, "zero_files")))
             Directory.Move(Path.Combine(old, "zero_files"), Path.Combine(root, "zero_files"));
