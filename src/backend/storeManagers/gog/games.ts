@@ -62,10 +62,11 @@ import { sendFrontendMessage } from '../../ipc'
 import { getGogScreenshots } from '../storeManagerCommon/screenshots'
 import { Game, InstallResult, RemoveArgs } from 'common/types/game_manager'
 import { getWineFlagsArray } from 'backend/utils/compatibility_layers'
+import { removeAll } from 'backend/utils/filesystem'
 import { summarizeError } from 'backend/utils/text'
 import type { AxiosResponse } from 'axios'
 import { isOnline, runOnceWhenOnline } from 'backend/online_monitor'
-import { readdir, readFile, rm } from 'fs/promises'
+import { readdir, readFile } from 'fs/promises'
 import ini from 'ini'
 import { getRequiredRedistList, updateRedist } from './redist'
 import { spawn } from 'child_process'
@@ -790,7 +791,7 @@ export default class GOGGame implements Game {
       join(gogdlConfigPath, 'manifests', this.id),
       join(gogSupportPath, this.id)
     ]) {
-      await rm(path, { recursive: true, force: true, maxRetries: 5 })
+      await removeAll(path)
     }
     this.saveInstalled()
     await removeShortcuts(this)

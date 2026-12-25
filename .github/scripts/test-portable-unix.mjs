@@ -286,6 +286,11 @@ if (isMac) {
 } else {
   await showsGames('after the update')
 }
+await waitFor(
+  20,
+  'the old version stayed in the data folder',
+  () => !existsSync(join(data, 'update'))
+)
 await stop()
 note('notice', 'ok  an update waits for Zero to end and keeps the data')
 

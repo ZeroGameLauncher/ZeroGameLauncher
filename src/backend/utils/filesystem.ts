@@ -1,5 +1,6 @@
 import { access, mkdtemp, rmdir, stat, statfs } from 'fs/promises'
 import { closeSync, openSync, readSync } from 'graceful-fs'
+import { promises as originalFs } from 'original-fs'
 import { dirname, join } from 'path'
 import type { Path } from 'backend/schemas'
 import { logError } from 'backend/logger'
@@ -27,6 +28,13 @@ export function readBytes(path: string, position: number, length: number) {
     if (descriptor !== undefined) closeSync(descriptor)
   }
 }
+
+/**
+ * Removes a file, or a folder with everything in it. For Electron's own `rm` an
+ * .asar file is a folder, so it stays, and all folders around it as well.
+ */
+export const removeAll = async (path: string) =>
+  originalFs.rm(path, { recursive: true, force: true, maxRetries: 5 })
 
 export interface DiskInfo {
   freeSpace: number

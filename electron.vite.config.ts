@@ -34,6 +34,7 @@ export default defineConfig(({ mode }) => ({
     build: {
       rollupOptions: {
         input: 'src/backend/main.ts',
+        external: ['original-fs'],
         output: {
           chunkFileNames: `chunks/[name].js`,
           assetFileNames: `chunks/[name].[ext]`

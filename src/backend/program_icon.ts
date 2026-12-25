@@ -17,6 +17,7 @@ import { configStore } from './constants/key_value_stores'
 import { appFolder, windowIcon } from './constants/paths'
 import { portableData, zeroExe } from './constants/portable'
 import { logInfo, LogPrefix, logWarning } from './logger'
+import { removeAll } from './utils/filesystem'
 
 /** Blue, green, red and opacity, the order icon files use */
 type Pixel = number[]
@@ -157,6 +158,8 @@ function colorStarter(images: Buffer[]) {
       renameSync(last, starter)
       throw error
     }
+    // Still runs after a start with arguments, the next start removes it then
+    removeAll(last).catch(() => undefined)
     logInfo('Zero.exe has the icon from the settings now', LogPrefix.Backend)
   } catch (error) {
     logWarning(['Zero.exe keeps its icon:', error], LogPrefix.Backend)

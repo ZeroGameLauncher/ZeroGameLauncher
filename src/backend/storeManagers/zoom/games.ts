@@ -13,6 +13,7 @@ import {
   createAbortController,
   deleteAbortController
 } from '../../utils/aborthandler'
+import { removeAll } from 'backend/utils/filesystem'
 import { join, relative, dirname, basename, isAbsolute, sep } from 'node:path'
 import axios from 'axios'
 import { pipeline } from 'node:stream/promises'
@@ -476,7 +477,7 @@ export default class ZoomGame implements Game {
 
     this.library.saveInstalledFileIds(this.id, installPlatform, selectedFileIds)
 
-    await rm(downloadRoot, { recursive: true, force: true })
+    await removeAll(downloadRoot)
     if (!finalExecutable) {
       logError(['Could not find executable for', this.id], LogPrefix.Zoom)
       showDialogBoxModalAuto({
@@ -716,11 +717,7 @@ export default class ZoomGame implements Game {
     logInfo(['Removing', install.install_path], LogPrefix.Zoom)
 
     if (install.install_path) {
-      await rm(install.install_path, {
-        recursive: true,
-        force: true,
-        maxRetries: 5
-      })
+      await removeAll(install.install_path)
     }
     await removeShortcuts(this)
     await removeNonSteamGame(this)

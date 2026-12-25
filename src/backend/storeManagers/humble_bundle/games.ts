@@ -33,6 +33,7 @@ import {
 import { removeShortcuts } from '../../shortcuts/shortcuts'
 import { removeNonSteamGame } from 'backend/shortcuts/nonesteamgame/nonesteamgame'
 import { removeRecentGame } from 'backend/recent_games'
+import { removeAll } from 'backend/utils/filesystem'
 import { removePrefix } from 'backend/utils/uninstaller'
 import { sendFrontendMessage } from 'backend/ipc'
 import { showDialogBoxModalAuto } from 'backend/dialog'
@@ -49,7 +50,6 @@ import { getSteamScreenshotsByTitle } from '../storeManagerCommon/steam_storefro
 import {
   cleanDownloadDir,
   downloadToFile,
-  removeFiles,
   replaceInstall,
   runInstaller
 } from './installers'
@@ -414,7 +414,7 @@ export default class HumbleBundleGame implements Game {
     const { install_path } = installed
     if (install_path && install_path !== '/') {
       await attempt(`remove install folder ${install_path}`, () =>
-        removeFiles(install_path)
+        removeAll(install_path)
       )
     }
 

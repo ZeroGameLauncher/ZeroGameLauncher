@@ -5,9 +5,10 @@ import { GameConfig } from 'backend/game_config'
 import { getLogFilePath, logError, logInfo, LogPrefix } from 'backend/logger'
 import { libraryManagerMap } from 'backend/storeManagers'
 import { sendGameStatusUpdate } from 'backend/utils'
+import { removeAll } from 'backend/utils/filesystem'
 import { Runner } from 'common/types'
 import { Event } from 'electron'
-import { readdir, rm } from 'fs/promises'
+import { readdir } from 'fs/promises'
 import { existsSync } from 'graceful-fs'
 import i18next from 'i18next'
 import { dirname } from 'path'
@@ -48,16 +49,13 @@ export const removePrefix = async (appName: string, runner: Runner) => {
   }
 
   // if we got here, we are safe to delete this folder
-  await rm(winePrefix, { recursive: true, maxRetries: 5 })
+  await removeAll(winePrefix)
 }
 
 const removeSettingsAndLogs = async (appName: string, runner: Runner) => {
   logInfo(`Removing settings and logs of ${appName}`, LogPrefix.Backend)
   GameConfig.remove(appName)
-  await rm(dirname(getLogFilePath({ appName, runner })), {
-    recursive: true,
-    force: true
-  })
+  await removeAll(dirname(getLogFilePath({ appName, runner })))
 }
 
 export const uninstallGameCallback = async (

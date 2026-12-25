@@ -2,7 +2,7 @@ import { isAxiosError } from 'axios'
 import { createHash, verify } from 'crypto'
 import { app } from 'electron'
 import { existsSync, mkdirSync, renameSync } from 'graceful-fs'
-import { readFile, rm } from 'fs/promises'
+import { readFile } from 'fs/promises'
 import i18next from 'i18next'
 import { dirname, join } from 'path'
 
@@ -16,6 +16,7 @@ import { showDialogBoxModalAuto } from './dialog'
 import { addHandler, addListener, sendFrontendMessage } from './ipc'
 import { logError, logInfo, LogPrefix, logWarning } from './logger'
 import { axiosClient, downloadFile, handleExit, spawnAsync } from './utils'
+import { removeAll } from './utils/filesystem'
 
 /** Only builds signed with the private part of this key are installed */
 const PUBLIC_KEY = `-----BEGIN PUBLIC KEY-----
@@ -125,7 +126,7 @@ async function download(folder: string) {
   try {
     const latest = await fetchNewerBuild()
     if (!latest) throw new Error('The new version is gone')
-    await rm(folder, { recursive: true, force: true })
+    await removeAll(folder)
     mkdirSync(unpacked, { recursive: true })
     await keepTrying(() =>
       downloadFile({
@@ -150,7 +151,7 @@ async function download(folder: string) {
       { windowsHide: true }
     )
     if (code) throw new Error(stderr)
-    await rm(packed)
+    await removeAll(packed)
     renameSync(unpacked, join(folder, 'ready'))
     logInfo(
       `Zero ${latest.version} is ready to be installed`,
@@ -194,7 +195,9 @@ export function initUpdater() {
   // Files that were in use are put in place at another start
   if (existsSync(join(folder, 'ready'))) return setUpdate({ status: 'ready' })
   // The version before this one
-  rm(folder, { recursive: true, force: true }).catch(() => undefined)
+  removeAll(folder).catch((error) =>
+    logWarning(['Could not remove the last version:', error], LogPrefix.Backend)
+  )
   checkInBackground()
   setInterval(checkInBackground, CHECK_MS)
 }

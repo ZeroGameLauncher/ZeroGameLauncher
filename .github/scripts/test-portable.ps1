@@ -295,6 +295,7 @@ if ($Part -eq 'update') {
   if (-not (WaitFor 30 { (Test-Path "$root\zero_files\updated.txt") -and -not (Test-Path $ready) })) { Fail 'the update was not put in place' }
   if (-not (WaitFor 60 { (Renderers) -ge 1 })) { Fail 'Zero does not start after the update' }
   if (-not (Test-Path $settings)) { Fail 'the update lost the settings' }
+  if (-not (WaitFor 20 { -not ((Test-Path "$data\update") -or (Test-Path "$data\Zero.exe.old")) })) { Fail 'the old version stayed in the data folder' }
   Stop-Zero
   Note 'notice' 'ok  an update waits for Zero to end, replaces the program and keeps the data'
 }

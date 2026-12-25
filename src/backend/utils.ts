@@ -85,11 +85,12 @@ import {
   updateWineVersionInfos,
   wineDownloaderInfoStore
 } from './wine/manager'
-import { readdir, lstat, rename, rm } from 'fs/promises'
+import { readdir, lstat, rename } from 'fs/promises'
 import { backendEvents } from './backend_events'
 import { wikiGameInfoStore } from './wiki_game_info/electronStore'
 import { clearImagesCache } from './images_cache'
 import { cleanStorePages } from './store_pages'
+import { removeAll } from './utils/filesystem'
 import { withTimeout } from './utils/with_timeout'
 import EasyDl from 'easydl'
 
@@ -1022,7 +1023,7 @@ export function removeFolder(path: string, folderName: string) {
       : path
   const folder = join(unquotePath(parent), folderName)
   setTimeout(() => {
-    rm(folder, { recursive: true, force: true, maxRetries: 5 }).catch((error) =>
+    removeAll(folder).catch((error) =>
       logError([`Failed to remove ${folder}:`, error], LogPrefix.Backend)
     )
   }, 2000)

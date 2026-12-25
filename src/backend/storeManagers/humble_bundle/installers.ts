@@ -12,13 +12,14 @@ import {
   rmSync,
   statSync
 } from 'graceful-fs'
-import { cp, rm } from 'fs/promises'
+import { cp } from 'fs/promises'
 import { basename, extname, join } from 'path'
 import { pipeline } from 'stream/promises'
 import { LogPrefix, logError, logInfo, logWarning } from 'backend/logger'
 import { isMac, isWindows } from 'backend/constants/environment'
 import { runWineCommand } from 'backend/launcher'
 import { spawnAsync, startWindowsProcess } from 'backend/utils'
+import { removeAll } from 'backend/utils/filesystem'
 import { GameSettings } from 'common/types'
 import { HumbleInstallPlatform } from 'common/types/humble_bundle'
 import { pickGameInstallDir } from './executable'
@@ -121,9 +122,6 @@ export function cleanDownloadDir(basePath: string) {
   }
 }
 
-export const removeFiles = async (folder: string) =>
-  rm(folder, { recursive: true, force: true, maxRetries: 5 })
-
 /**
  * Installs a game anew in its folder. What only the old folder has, like saves,
  * is kept, and the old folder comes back when the installation fails.
@@ -151,7 +149,7 @@ export async function replaceInstall<T>(
   // Zero was closed in the middle of the last time
   if (existsSync(old)) {
     await keepOldFiles()
-    await removeFiles(old)
+    await removeAll(old)
   }
   if (!existsSync(folder)) return install()
 
@@ -161,11 +159,11 @@ export async function replaceInstall<T>(
     result = await install()
     await keepOldFiles()
   } catch (error) {
-    await removeFiles(folder)
+    await removeAll(folder)
     renameSync(old, folder)
     throw error
   }
-  await removeFiles(old).catch((error) =>
+  await removeAll(old).catch((error) =>
     logWarning([`Could not remove ${old}:`, error], LogPrefix.HumbleBundle)
   )
   return result

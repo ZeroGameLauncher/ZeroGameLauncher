@@ -64,6 +64,8 @@ export default tseslint.config(
       }
     },
     settings: {
+      // Part of Electron
+      'import-x/core-modules': ['original-fs'],
       react: {
         version: 'detect'
       }
