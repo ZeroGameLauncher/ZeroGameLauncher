@@ -152,6 +152,7 @@ footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 0.95r
       <li><b>Quitting Zero leaves Heroic alone</b><span>Only downloads of Zero itself are ended.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/a0dfb828">a0dfb82</a></small></li>
       <li><b>Store installers ask for administrator rights</b><span>Some Epic games come with an installer that failed without them. A canceled one no longer counts as installed.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/243217c5">243217c</a></small></li>
       <li><b>Installers in folders with spaces</b><span>They start now.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/292df608">292df60</a></small></li>
+      <li><b>A locked file no longer stops the download queue</b><span>The next game in the list is installed.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/9a7137ba">9a7137b</a></small></li>
       <li><b>Older Zoom games can be moved offline</b><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/71a0d1c2">71a0d1c</a></small></li>
       <li><b>Importing a GOG game you do not own</b><span>It no longer stops halfway with an error.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/15a95d25">15a95d2</a></small></li>
     </ul>
@@ -219,6 +220,9 @@ footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 0.95r
       <li><b>Shared Wine folders are kept</b><span>They could be deleted with a game. Failed Wine downloads keep the version you have.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/292df608">292df60</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/a97d993a">a97d993</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/a0ffc1c3">a0ffc1c</a></small></li>
       <li><b>Zero says why it cannot start</b><span>If the folder is read-only or on a drive without support for links. Left over files of another computer no longer stop it.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/9fc85f5f">9fc85f5</a></small></li>
       <li><b>The Steam helper works from long folder paths</b><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/265d5abe">265d5ab</a></small></li>
+      <li><b>macOS shortcuts do not need an icon</b><span>Without a usable one, no shortcut was made.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/8bc4e1f6">8bc4e1f</a></small></li>
+      <li><b>Steam games can go back to their Windows version</b><span>On macOS, the setting was gone once the Mac version was installed.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/8bc4e1f6">8bc4e1f</a></small></li>
+      <li><b>Zoom games in DOSBox on macOS</b><span>They were saved as Linux games.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/8bc4e1f6">8bc4e1f</a></small></li>
       <li><b>Programs found after an install start</b><span>With Proton, Zero looked for them in the wrong folder.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/9dbd1b4a">9dbd1b4</a></small></li>
       <li><b>Winetricks lines appear once</b><span>The install log repeated them.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/9dbd1b4a">9dbd1b4</a></small></li>
     </ul>
@@ -232,6 +236,7 @@ footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 0.95r
       <li><b>Screens load when you open them</b><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/a36fc979">a36fc97</a></small></li>
       <li><b>Store files are no longer read again for every card</b><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/a36fc979">a36fc97</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/e28ff0b5">e28ff0b</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/a7536a64">a7536a6</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/21cd923b">21cd923</a></small></li>
       <li><b>GOG refreshes faster</b><span>8 games at a time.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/a0ffc1c3">a0ffc1c</a></small></li>
+      <li><b>Moving a game within one disk takes a moment</b><span>Its folder is renamed instead of copied.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/8bc4e1f6">8bc4e1f</a></small></li>
       <li><b>No PowerShell for store commands and disk checks</b><span>Heroic started it for each of them.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/9eacdf0e">9eacdf0</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/a97d993a">a97d993</a></small></li>
       <li><b>No Steam or GOG helper without a login</b><span>Heroic started them for everyone.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/8bc280db">8bc280d</a></small></li>
       <li><b>The library stays visible while the stores refresh</b><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/90d09e29">90d09e2</a></small></li>
@@ -261,6 +266,7 @@ footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 0.95r
       <li><b>New shortcuts start <code>Zero.exe</code></b><span>They no longer need <code>heroic://</code>.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/064e8f33">064e8f3</a></small></li>
       <li><b>Accessibility is a tab of the settings</b><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/1f4e0ce5">1f4e0ce</a></small></li>
       <li><b>Own Steam helper</b><span>Zero and Heroic can be open at the same time.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/51419006">5141900</a></small></li>
+      <li><b>Store pages keep only your logins</b><span>Everything else they stored is removed when Zero quits.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/ec5a62bf">ec5a62b</a></small></li>
       <li><b>Affiliate links are named</b><span>The deals page still has those of Heroic to Humble and Green Man Gaming, and says so.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/50a71958">50a7195</a></small></li>
       <li><b>Own version numbers</b><span>They start at 0.5.0.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/4972f5c3">4972f5c</a></small></li>
       <li><b>Release notes only after an update</b><span>A freshly unpacked copy no longer shows them.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/4a80b066">4a80b06</a></small></li>
@@ -283,7 +289,7 @@ footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 0.95r
   <section class="band" id="commits">
     <h2>Every commit</h2>
     <details>
-      <summary>All 304 commits, oldest first</summary>
+      <summary>All 314 commits, oldest first</summary>
       <ul>
         <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/888c00fe">888c00f</a> Replace with a portable native Windows launcher</li>
         <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/6899369b">6899369</a> Revert "Replace with a portable native Windows launcher"</li>
@@ -589,6 +595,16 @@ footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 0.95r
         <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/839519e0">839519e</a> Release page: downloads listed for Windows, Linux, then macOS</li>
         <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/0429cf0a">0429cf0</a> macOS builds on its own and never holds up the others, the slowest test runs in two parts</li>
         <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/ce6025a1">ce6025a</a> Update files come last on the release page, links use the new download names</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/624cc407">624cc40</a> Changelog page: latest commits</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/ec5a62bf">ec5a62b</a> Quitting removes what the store pages stored, only the logins stay</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/3cdbf00e">3cdbf00</a> The store pages test no longer loads the real log</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/ee05c5c3">ee05c5c</a> Web page: one Windows download for x64</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/dc948fd1">dc948fd</a> Web page: portable note in place of the signing one</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/dda7bc93">dda7bc9</a> ReadMe Edit</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/fde0b5b8">fde0b5b</a> Web page typos, the macOS build shows why it failed</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/94720e68">94720e6</a> Name hooks as hooks, so the linter checks how they are used</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/9a7137ba">9a7137b</a> Let the macOS build be signed, and keep the download queue going when an old manifest is locked</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/8bc4e1f6">8bc4e1f</a> Moves within one disk are instant, macOS shortcuts, Zoom and Amazon games work, Steam versions can be switched on macOS</li>
       </ul>
     </details>
   </section>
