@@ -11,8 +11,12 @@
       "disable_smooth_scrolling": "Dezactivează derularea lină (necesită repornire)",
       "titles_always_visible": "Afișează întotdeauna titlurile în bibliotecă",
       "section": {
-        "library": "Bibliotecă"
-      }
+        "library": "Bibliotecă",
+        "appearance": "Aspect",
+        "motion": "Mișcare și interacțiune"
+      },
+      "subtitle": "Ajustează aspectul și comportamentul Zero",
+      "zoom": "Zoom"
     },
     "add_game": "Adaugă joc",
     "anticheat": {
@@ -21,7 +25,16 @@
       "source": "Sursă",
       "status": "Stare",
       "title": "Acest joc include software anti-trișare",
-      "multiplayer_may_not_work": "Funcțiile multiplayer s-ar putea să nu funcționeze din cauza suportului anti-trișare refuzat sau defect."
+      "multiplayer_may_not_work": "Funcțiile multiplayer s-ar putea să nu funcționeze din cauza suportului anti-trișare refuzat sau defect.",
+      "fortnite_linux": {
+        "body": "Epic a activat Easy Anti-Cheat pentru Linux în Fortnite. Fortnite rulează în Zero prin Proton pe sistemele care îndeplinesc cerințele Epic: Secure Boot (cu cheile distribuției tale), TPM 2.0 și IOMMU activat.",
+        "caveat": "Steam Deck și SteamOS nu sunt încă suportate pentru Fortnite.",
+        "continue_installation": "Continuă instalarea",
+        "guide": "Citește ghidul Epic pentru Linux",
+        "title": "Fortnite pe Linux (beta)",
+        "tracker_note": "AreWeAntiCheatYet poate afișa încă Fortnite ca nesuportat."
+      },
+      "removed": "Anticheat eliminat"
     },
     "app-update": {
       "available": "Actualizează Zero",
@@ -72,7 +85,8 @@
         },
         "title": "Eroare",
         "uncaught-exception": {
-          "title": "A avut loc o excepție neprinsă!"
+          "title": "A avut loc o excepție neprinsă!",
+          "message": "A apărut o excepție neprevăzută:{{newLine}}{{error}}{{newLine}}{{newLine}} Raportează excepția în depozitul nostru GitHub."
         },
         "winetricks": {
           "message": "Winetricks a returnat următoarea eroare în timpul execuției:{{newLine}}{{error}}",
@@ -80,14 +94,36 @@
         },
         "moving": "Eroare la mutarea jocului {{error}}",
         "legendary": {
-          "generic": "A avut loc o eroare! Încercați să vă deconectați și să vă autentificați pe contul dvs. Epic. {{newline}} {{error}}"
+          "generic": "A avut loc o eroare! Încercați să vă deconectați și să vă autentificați pe contul dvs. Epic. {{newline}} {{error}}",
+          "unreachable": "Serverele Epic nu pot fi contactate. Verifică conexiunea la internet și încearcă din nou mai târziu. Detaliile sunt în jurnal."
         },
         "executableNotFound": "Executabilul nu a fost găsit",
         "executableNotFoundMessage": "Zero nu a putut găsi un executabil pentru acest joc. Te rugăm să îl setezi manual în setările jocului.",
         "dxmt": {
           "message": "Eroare la descărcarea DXMT! Verificați conexiunea!",
           "title": "Eroare de descărcare DXMT"
-        }
+        },
+        "steam": {
+          "exe-not-found": "Executabilul jocului nu a fost găsit la {{path}}",
+          "language-change": "Limba jocului {{game}} nu a putut fi schimbată",
+          "language-change-unknown": "Aurelia nu a indicat un motiv. Jurnalul Steam conține detalii.",
+          "no-windows-build": "Acest joc Steam nu are o opțiune de lansare pentru Windows.",
+          "wine-not-ready": "Wine nu este configurat corect pentru acest joc.",
+          "running": "Steam rulează. Închide Steam și încearcă din nou sau repornește Steam o dată, ca Zero să poată gestiona scurtăturile cât timp Steam rulează.",
+          "running-gamemode": "Este necesară o singură repornire a Steam înainte ca Zero să poată gestiona scurtăturile Steam pe acest dispozitiv. Repornește Steam și încearcă din nou."
+        },
+        "steam-move-no-library": "Alege un dosar de bibliotecă Steam în care să fie mutat jocul.",
+        "steam-platform-switch": {
+          "title": "Versiunea jocului nu a putut fi schimbată"
+        },
+        "steam-running": "Steam rulează. Închide Steam, apoi încearcă din nou.",
+        "remove": {
+          "steam": {
+            "body": "Eliminarea {{game}} din Steam a eșuat cu:{{newLine}} {{error}}",
+            "title": "Eroare la eliminarea jocului din Steam"
+          }
+        },
+        "launchAborted": "Lansare întreruptă"
       },
       "no": "NU",
       "ok": "O.K",
@@ -117,7 +153,9 @@
       "shortcuts": {
         "message": "Scurtăturile au fost create pe Desktop și pe meniul Start",
         "message-remove": "Comenzile rapide au fost eliminate din Desktop și din meniul Start",
-        "title": "Scurtături"
+        "title": "Scurtături",
+        "message-mac": "Scurtăturile au fost create în dosarul de aplicații",
+        "message-remove-mac": "Scurtăturile au fost eliminate din dosarul de aplicații"
       },
       "sync": {
         "error": "Cale Nevalidă",
@@ -152,15 +190,54 @@
         "rosetta": {
           "message": "Zero are nevoie de Rosetta pentru a rula corect pe macOS cu chip-urile Apple Silicon. Te rugăm să-l instalezi din terminalul macOS folosing următoarea comandă : \"softwareupdate --install-rosetta\"  și repornește Zero.",
           "title": "Rosetta nu a fost găsit"
+        },
+        "itchio": {
+          "installer": {
+            "message": "Zero a detectat că executabilul pentru \"{{title}}\" este un program de instalare ({{exe}}).\n\nZero va încerca să îl ruleze silențios și să instaleze jocul în:\n{{path}}\n\nDacă jocul nu pornește după aceea, deschide setările jocului > avansat > EXE alternativ și alege executabilul real al jocului.\n\nContinui lansarea?",
+            "title": "Program de instalare detectat"
+          }
+        },
+        "steam": {
+          "dlcChangeFailed": "Steam nu a putut aplica modificarea DLC pentru {{ids}} după {{attempts}} încercări. Comută din nou DLC-ul pentru a reîncerca."
         }
       },
       "wineprefix": "Selectați folderul WinePrefix",
       "yes": "DA",
-      "dontShowAgain": "Nu mai arăta"
+      "dontShowAgain": "Nu mai arăta",
+      "apply": "Aplică",
+      "choose-aurelia-binary": "Selectează executabilul Aurelia",
+      "move": {
+        "steam-destination": "Destinație (biblioteca Steam)"
+      },
+      "saveConflict": {
+        "detail": "Folosirea salvărilor de pe acest PC va înlocui definitiv copia din cloud. Salvările din cloud nu sunt incluse în copiile de rezervă locale.",
+        "keepCloud": "Folosește salvările din cloud",
+        "keepLocal": "Folosește salvările de pe acest PC",
+        "message": "Salvările din cloud și cele locale pentru {{game}} diferă. Alege copia pe care o păstrezi.",
+        "title": "Conflict de salvări",
+        "cancel": "Anulare"
+      },
+      "steam": {
+        "cloudConflict": {
+          "keepCloud": "Folosește salvarea din cloud",
+          "keepLocal": "Folosește salvarea locală",
+          "message": "Salvările din cloud și cele locale pentru {{game}} diferă, alege copia pe care o păstrezi:\n\n{{files}}",
+          "title": "Conflict de salvări Steam Cloud"
+        },
+        "cloudIncomplete": {
+          "message": "Nu toate salvările din cloud pentru {{game}} au putut fi descărcate, deci salvările de pe acest PC sunt incomplete. Dacă joci acum, progresul care lipsește poate fi suprascris în cloud.\n\n{{details}}",
+          "title": "Salvări Steam Cloud incomplete"
+        }
+      },
+      "windowsSteamPrefix": "Selectează dosarul prefix pentru Windows Steam",
+      "choose-nile-binary": "Selectează executabilul Nile",
+      "cancel": "Anulare"
     },
     "button": {
       "continue": "Continua",
-      "close": "Închide"
+      "close": "Închide",
+      "backToLibrary": "Înapoi la bibliotecă",
+      "cancel": "Anulare"
     },
     "controller": {
       "hints": {
@@ -180,12 +257,48 @@
         "move_focus": "Mută focalizarea",
         "next_page": "Pagina următoare",
         "previous_page": "Pagina anterioară",
-        "search": "Caută"
+        "search": "Caută",
+        "backspace": "Backspace",
+        "options": "Opțiuni",
+        "switch_tab": "Schimbă fila",
+        "toggle": "Comută",
+        "url_bar": "Bară de adrese",
+        "close_options": "Închide opțiunile",
+        "select": "Selectează"
       }
     },
     "download-manager": {
       "queue": {
-        "status": "Stare"
+        "status": "Stare",
+        "move-down": "Mută în jos",
+        "move-up": "Mută în sus",
+        "type": "Tip",
+        "end-time": "Terminat la",
+        "queue-time": "Adăugat la"
+      },
+      "empty": {
+        "current": "Jocurile pe care le instalezi sau le actualizezi își arată progresul aici.",
+        "queue": {
+          "description": "Descărcările pornite în timp ce rulează alta așteaptă aici.",
+          "title": "Coada este goală"
+        }
+      },
+      "label": {
+        "disk-write": "Scriere pe disc",
+        "speed": "Descarcă"
+      },
+      "limit": {
+        "label": "Limită de descărcare",
+        "short": "Limită {{value}}",
+        "tooltip": "Limită de descărcare: {{limit}} (≈ {{speed}})",
+        "unlimited": "Nelimitat"
+      },
+      "link": "Descărcări",
+      "pageSubtitle": "Ce se instalează acum, ce urmează și ce este deja gata",
+      "title": "Descărcări",
+      "install-type": {
+        "install": "Instalează",
+        "update": "Actualizează"
       }
     },
     "epic": {
@@ -193,27 +306,102 @@
       "offline-notification-title": "deconectat"
     },
     "error": {
-      "unknown-error": "Eroare Necunoscută"
+      "unknown-error": "Eroare Necunoscută",
+      "boundary": {
+        "subtitle": "Zero nu a putut încărca complet acest ecran. Reîncărcarea rezolvă de obicei problema.",
+        "title": "Ceva nu a mers bine"
+      },
+      "context": {
+        "runner": "Runner",
+        "game": "Joc",
+        "store": "Magazin",
+        "error": "Eroare"
+      },
+      "copy-failed": "Copierea nu a reușit. Încearcă din nou sau deschide dosarul cu jurnale.",
+      "copy-report": "Copiază raportul de eroare",
+      "download-report": "Descarcă raportul de eroare",
+      "install-info": {
+        "description": "Zero nu a putut încărca informațiile de instalare pentru {{game}} din {{store}}.",
+        "still-unavailable": "Încă indisponibil. Încearcă să reîmprospătezi biblioteca sau să golești memoria cache din meniul Mai multe.",
+        "title": "Informații de instalare indisponibile",
+        "try-again": "Încearcă din nou",
+        "trying-again": "Se încearcă din nou…"
+      },
+      "more-actions": "Mai multe acțiuni",
+      "open-log-folder": "Deschide dosarul cu jurnale",
+      "page": {
+        "subtitle": "Restul aplicației Zero funcționează. Întoarce-te la bibliotecă sau încearcă din nou această pagină.",
+        "title": "Această pagină nu a putut fi încărcată"
+      },
+      "preparing-report": "Se pregătește…",
+      "recovery": "Reîmprospătarea bibliotecii rezolvă de obicei problema. Dacă nu, golește memoria cache sau resetează Zero.",
+      "reload": "Reîncarcă Zero",
+      "report-copied": "Raportul de eroare a fost copiat. Lipește-l în raportarea ta de pe GitHub.",
+      "report-copied-no-log": "Raportul de eroare a fost copiat, fără jurnalul Zero (nu a fost găsit).",
+      "report-download-failed": "Raportul nu a putut fi descărcat. Încearcă din nou.",
+      "report-downloaded": "Raportul de eroare a fost descărcat. Atașează-l la raportarea ta de pe GitHub.",
+      "report-issue": "Raportează pe GitHub",
+      "reset-app": {
+        "message": "Resetarea șterge setările Zero și configurațiile fiecărui joc, apoi repornește aplicația. Jocurile instalate, prefixurile, fișierele descărcate și autentificările în magazine se păstrează."
+      },
+      "retry-page": "Încearcă din nou această pagină",
+      "show-full-message": "Arată mesajul complet",
+      "technical-details": "Detalii tehnice",
+      "back-to-library": "Înapoi la bibliotecă"
     },
     "favourites": "Favorite",
     "game": {
       "store": "Magazin",
       "title": "Titlul jocului",
-      "modify": "Modifică Instalarea"
+      "modify": "Modifică Instalarea",
+      "drm": {
+        "none": "Niciun DRM găsit",
+        "noneHint": "Nu s-a găsit DRM Steam sau o mențiune despre DRM terț. Acest lucru nu garantează că jocul rulează fără Steam.",
+        "noSteam": "Fără DRM Steam",
+        "noSteamHint": "Nu s-a găsit DRM Steam. DRM-ul terț nu a fost verificat.",
+        "steam": "DRM Steam",
+        "steamHint": "DRM Steam detectat. Acest joc are nevoie de clientul Steam.",
+        "steamworks": "Necesită Steam",
+        "steamworksHint": "API Steamworks detectat. Acest joc ar putea avea nevoie de clientul Steam.",
+        "thirdParty": "DRM terț"
+      },
+      "settings": "Setările jocului"
     },
     "generic": {
       "library": {
         "refresh": "Actualizează biblioteca"
       },
       "abort": "Întrerupe",
-      "uninstall": "Dezinstalează"
+      "uninstall": "Dezinstalează",
+      "install": "Instalează"
     },
     "globalSettings": "Setări Globale",
     "header": {
       "show_favourites_only": "Afișați numai Favoritele",
       "filters": "Filtru",
       "categories": "Categorii",
-      "platforms": "Platforme"
+      "platforms": "Platforme",
+      "categories_selected_one": "{{count}} categorie selectată",
+      "categories_selected_few": "{{count}} categorii selectate",
+      "categories_selected_other": "{{count}} de categorii selectate",
+      "display": "Afișare",
+      "filters_applied_one": "{{count}} filtru aplicat",
+      "filters_applied_few": "{{count}} filtre aplicate",
+      "filters_applied_other": "{{count}} de filtre aplicate",
+      "hidden": "Ascunse",
+      "non_available": "Indisponibile",
+      "show_bundles_only": "Din pachete",
+      "show_itchio_software_only": "Programe și resurse itch.io",
+      "show_steam_owned_only": "Arată doar jocurile deținute pe Steam",
+      "reset": "Resetează",
+      "show_free_only": "Gratuit",
+      "show_updates_only": "Arată doar jocurile cu actualizări",
+      "no_categories": "Nicio categorie personalizată. Adaugă categorii din meniul fiecărui joc.",
+      "only": "doar",
+      "select_all": "Selectează tot",
+      "show_installed_only": "Arată doar cele instalate",
+      "show_support_offline_only": "Arată doar cele care merg fără conexiune",
+      "show_third_party_managed_only": "Arată doar cele gestionate de terți"
     },
     "help": {
       "amdfsr": "FSR de la AMD ajută la creșterea ratei de cadre prin creșterea rezoluțiilor mai mici în modul Ecran complet. Calitatea imaginii crește de la 5 la 1 cu prețul unei ușoare atingeri de performanță. Activarea poate îmbunătăți performanța.",
@@ -249,7 +437,9 @@
       "title": {
         "login": "Autentificare",
         "settings": "Setări",
-        "library": "Bibliotecă"
+        "library": "Bibliotecă",
+        "downloadManager": "Manager de descărcări",
+        "wineManager": "Manager Wine"
       },
       "advertiseAvxForRosetta": "Activează suportul de instrucțiuni AVX când rulezi jocuri Windows prin Rosetta pe chip-uri Apple Silicon. Acestea ar putea fi necesare pentru unele jocuri precum Death Stranding care necesită suport AVX.",
       "button": {
@@ -272,10 +462,41 @@
         "additionalOptions": "Flag-uri din linia de comandă adiționale de pasat în gamescope.",
         "forceGrabCursor": "Folosiți întotdeauna modul de mouse relativ în loc de comutarea în funcție de vizibilitatea cursorului. (Util atunci când aplicațiile își pierd focalizarea)",
         "fpsLimiter": "Numărul de cadre la care gamescope ar trebui să limiteze. De ex. 60",
-        "fpsLimiterNoFocus": "Limita de cadre pe secundă la care gamescope ar trebui să se limiteze dacă jocul nu este focalizat."
+        "fpsLimiterNoFocus": "Limita de cadre pe secundă la care gamescope ar trebui să se limiteze dacă jocul nu este focalizat.",
+        "adaptiveSync": "Activează rata de reîmprospătare variabilă pentru fereastra jocului când ecranul o suportă.",
+        "hdr": "Cere ca gamescope să activeze ieșirea HDR. Ecranul, compozitorul și jocul trebuie să suporte HDR.",
+        "windowType": "Cum afișează gamescope fereastra jocului.",
+        "gameHeight": "Înălțimea rezoluției folosite de joc. Gamescope presupune un raport de aspect 16:9.",
+        "gameWidth": "Lățimea rezoluției folosite de joc. Gamescope presupune un raport de aspect 16:9.",
+        "upscaleHeight": "Înălțimea rezoluției folosite de gamescope. Se presupune un raport de aspect 16:9.",
+        "upscaleMethod": "Metoda de mărire pe care o folosește gamescope.",
+        "upscaleWidth": "Lățimea rezoluției folosite de gamescope. Se presupune un raport de aspect 16:9."
       },
       "nvidiaprime": {
-        "details": "Utilizați placa grafică dedicată pentru a reda jocul pe sisteme multi-GPU. Este necesar doar pe laptop-uri sau desktop-uri de jocuri care utilizează un GPU separat pentru randare (NVIDIA Optimus, AMD Dynamic Switchable Graphics)"
+        "details": "Utilizați placa grafică dedicată pentru a reda jocul pe sisteme multi-GPU. Este necesar doar pe laptop-uri sau desktop-uri de jocuri care utilizează un GPU separat pentru randare (NVIDIA Optimus, AMD Dynamic Switchable Graphics)",
+        "link": "Vezi mai multe detalii în wiki"
+      },
+      "aureliaLinuxRuntime": "Aurelia rulează jocurile Steam în containerul pe care l-ar folosi Steam. Alege alt mediu de rulare sau niciunul pentru a rula jocul direct pe sistem. Se aplică la următoarea lansare.",
+      "backupSaves": "Copiile de rezervă sunt incrementale și se păstrează în dosarul Saves_Backup din calea implicită de instalare",
+      "custom_themes_path": "Nu folosi fișiere CSS din surse nesigure.",
+      "disableNTSync": "NTSync este activat automat pe nucleele 6.14 și mai noi. Dezactivarea este utilă doar pentru a depana anumite jocuri.",
+      "disableProtonFixes": "Folosește această opțiune când o corecție Proton strică jocul. Afectează doar corecțiile aplicate de umu, nu Proton în sine.",
+      "dlssUpgrade": "Necesită GE-Proton sau Proton-CachyOS și o placă video NVIDIA RTX. Proton de la Valve ignoră aceste variabile.",
+      "fsr4Upgrade": "Necesită GE-Proton, Proton-CachyOS sau umu-protonfixes. Proton de la Valve poate include deja DLL-ul actualizat.",
+      "fsync": "Fsync este folosit doar ca rezervă când NTSync nu este disponibil, de exemplu pe nuclee mai vechi de 6.14 sau când lipsește /dev/ntsync.",
+      "hdrMode": "Automat lasă jocul și compozitorul să negocieze HDR. Forțat este util pentru compozitoarele care nu raportează spațiul HDR (de exemplu KDE Plasma sau Hyprland). Oprit dezactivează HDR pentru jocurile cu imagine decolorată sau defectă.",
+      "msync": "Msync reduce încărcarea wineserver în jocurile care solicită mult procesorul. Activarea poate îmbunătăți performanța.",
+      "nvapiMode": "Proton activează NVAPI implicit. Oprește-l dacă un joc se blochează pe o placă video care nu este NVIDIA sau forțează-l pentru jocurile care nu activează singure DLSS.",
+      "steamruntime": "Rulează jocurile Linux într-un container Steam Linux Runtime. Setarea generală se aplică jocurilor fără o alegere proprie. Jocurile Proton pornesc automat prin umu.",
+      "umuGameId": "UMU folosește GAMEID pentru a aplica corecții Proton și date despre magazin. Setează-l doar când jocul lipsește din baza de date UMU sau se aplică corecții greșite.",
+      "useOptiScaler": "Necesită GE-Proton, Proton-CachyOS sau umu-protonfixes. Util pe plăcile video AMD pentru a rula FSR 4 în jocuri care oferă doar DLSS.",
+      "hide-window-on-protocol-launch": "Păstrează fereastra Zero ascunsă când un joc este pornit dintr-o scurtătură externă, ca la „Adaugă în Steam”.",
+      "wine-wayland": "Driverul Wine-Wayland permite jocurilor să ruleze nativ sub protocolul Wayland. Este încă experimental și poate strica unele jocuri. Pe GE-Proton și Proton-CachyOS se folosește PROTON_ENABLE_WAYLAND; Proton de la Valve îl poate ignora.",
+      "WoW64": "Noul mod WoW64 rulează jocuri Windows pe 32 de biți într-un prefix Wine pe 64 de biți, fără biblioteci de sistem pe 32 de biți. Este suportat complet în Wine 11, dar încă opțional în Proton.",
+      "custom_themes_wiki": "Consultă wiki pentru detalii despre temele personalizate. Apasă aici.",
+      "dxfpslimit": "Stabilește o limită de cadre pentru jocurile DirectX (9-12)",
+      "steam_path": {
+        "info": "Această cale îi permite aplicației Zero să afle ce versiune Proton folosește Steam, pentru a adăuga jocuri din afara Steam."
       }
     },
     "info": {
@@ -283,7 +504,10 @@
         "version": "Versiune Zero"
       },
       "settings": "Setările sunt salvate automat",
-      "version": "Versiune Wine"
+      "version": "Versiune Wine",
+      "save-sync": {
+        "searching": "Se încearcă detectarea dosarului corect cu salvări (apasă pentru a anula)"
+      }
     },
     "infobox": {
       "help": "Ajutor",
@@ -292,11 +516,17 @@
         "message": "Wine folosește ceea ce se numește WINEPREFIX pentru a încapsula aplicațiile Windows. Acest prefix conține fișierele de configurare Wine și o reproducere a ierarhiei fișierelor C: (discul principal pe un sistem de operare Windows). În această reproducere a unității C:, sunt stocate fișierele de salvare a jocului și dependențele instalate prin winetricks."
       },
       "wine-path-invalid": "Calea Wine nu este validă, selectați alta.",
-      "wine-path-none-found": "Nu a fost găsită nicio versiune Wine, descărcați una din Wine Manager"
+      "wine-path-none-found": "Nu a fost găsită nicio versiune Wine, descărcați una din Wine Manager",
+      "steam-wineprefix": "Proton păstrează prefixul într-un dosar pfx din acest dosar. Lasă gol pentru a folosi dosarul pe care Steam îl folosește pentru acest joc, în biblioteca Steam în care este instalat."
     },
     "install": {
       "anticheat": {
-        "details": "Detalii"
+        "details": "Detalii",
+        "hideDetails": "Ascunde detaliile"
+      },
+      "dlc": {
+        "selectAllDescription": "Selectează toate DLC-urile disponibile pentru acest joc.",
+        "title": "Selectează pentru instalare"
       }
     },
     "library": {
@@ -306,7 +536,14 @@
       "toggleLayout": {
         "grid": "Comutați la un aspect al grilei",
         "list": "Comutați la un aspect de listă"
-      }
+      },
+      "alphabetFilter": "Filtrează după prima literă",
+      "backToTop": "Înapoi sus",
+      "gamesCount_one": "{{count}} joc",
+      "gamesCount_few": "{{count}} jocuri",
+      "gamesCount_other": "{{count}} de jocuri",
+      "hideAlphabetFilter": "Ascunde filtrul alfabetic",
+      "showAlphabetFilter": "Arată filtrul alfabetic"
     },
     "Library": "Bibliotecă",
     "loading": {
@@ -318,7 +555,23 @@
       "logout_confirm": {
         "message": "Sigur doriți să vă deconectați de la {{store}}?",
         "title": "Deconectare"
-      }
+      },
+      "browse_store": "Răsfoiește magazinul",
+      "description_amazon": "Revendică și joacă jocuri cu Amazon Prime Gaming.",
+      "description_epic": "Cumpără și joacă jocuri din Epic Games Store.",
+      "description_gog": "Cumpără și joacă jocuri fără DRM de pe GOG.com.",
+      "description_humble_bundle": "Joacă jocurile din biblioteca ta Humble Bundle.",
+      "description_itchio": "Descoperă și joacă jocuri independente de pe itch.io.",
+      "description_steam": "Cumpără și joacă jocuri de pe Steam.",
+      "description_zoom": "Cumpără și joacă jocuri fără DRM de pe Zoom Platform.",
+      "status": {
+        "connected": "Conectat",
+        "connected_as": "Conectat ca {{user}}",
+        "not_connected": "Neconectat"
+      },
+      "alternative_method": "Autentificare alternativă",
+      "message": "Autentifică-te în orice magazin în care ai un cont activ pentru a-ți vedea toate jocurile în bibliotecă. Poți fi autentificat în toate în același timp.",
+      "old-mac": "Versiunea ta de macOS este {{version}}. Este necesar macOS 12 sau mai nou pentru autentificare."
     },
     "message": {
       "sync": "Sincronizare Completă",
@@ -327,21 +580,25 @@
     "notify": {
       "error": {
         "move": "Eroare la mutarea jocului",
-        "reparing": "Eroare la reparare"
+        "reparing": "Eroare la reparare",
+        "uninstall": "Eroare la dezinstalare"
       },
       "finished": {
         "add": {
           "steam": {
             "corrupt": "{{game}} nu a putut fi adăugat la toți utilizatorii Steam găsiți. Consultați jurnalele pentru mai multe informații. Este necesară repornirea Steam, modificările vor intra în vigoare.",
             "success": "{{game}} a fost adăugat cu succes la Steam. Este necesară repornirea Steam, modificările vor intra în vigoare.",
-            "title": "Adăugat la Steam"
+            "title": "Adăugat la Steam",
+            "already": "{{game}} este deja adăugat în Steam.",
+            "success-no-restart": "{{game}} a fost adăugat în Steam."
           }
         },
         "remove": {
           "steam": {
             "corrupt": "{{game}} nu a putut fi eliminat de la toți utilizatorii Steam găsiți. Consultați jurnalele pentru mai multe informații. Este necesară repornirea Steam, modificările vor intra în vigoare.",
             "success": "{{game}} a fost eliminat cu succes din Steam. Este necesară repornirea Steam, modificările vor intra în vigoare.",
-            "title": "Eliminat din Steam"
+            "title": "Eliminat din Steam",
+            "success-no-restart": "{{game}} a fost eliminat din Steam."
           }
         },
         "reparing": "Reparație Terminată"
@@ -367,6 +624,10 @@
         "started": "Actualizarea a început",
         "failed": "Actualizare eșuată",
         "paused": "Actualizare întreruptă"
+      },
+      "free-game": "Gratuit acum și rămâne al tău. Apasă pentru a deschide pagina magazinului.",
+      "import": {
+        "failed": "Importul a eșuat"
       }
     },
     "options": {
@@ -374,20 +635,30 @@
         "key": "Nume variabilă",
         "placeHolderKey": "NUME",
         "title": "Variabile de mediu",
-        "value": "Valoare"
+        "value": "Valoare",
+        "placeHolderV": "VALOARE"
       },
       "env_variables": {
         "error": {
           "empty_key": "Numele variabilelor nu pot fi goale",
           "equal_sign_in_key": "Numele variabilelor nu pot conține semnul „=\"",
-          "space_in_key": "Numele variabilelor nu pot conține spații"
+          "space_in_key": "Numele variabilelor nu pot conține spații",
+          "duplicate_key": "Există deja o variabilă cu acest nume"
         },
         "example": "NU includeți semnul „=\", de exemplu: pentru o setare precum „MY_FLAG=123”, setați MY_FLAG în NUME și 123 în VALUE.",
-        "info": "Setați variabilele de mediu pentru a le adăuga la comandă."
+        "info": "Setați variabilele de mediu pentru a le adăuga la comandă.",
+        "add_new": "Adaugă o variabilă nouă",
+        "bulk_edit": "Editare în bloc",
+        "bulk_edit_error": "Unele variabile sunt incorecte. Verifică dacă toate liniile respectă formatul KEY=VALUE.",
+        "clear_all_confirm": "Sigur vrei să ștergi toate variabilele de mediu?"
       },
       "gameargs": {
         "placeholder": "Pune aici Argumentele Lansatorului",
-        "title": "Argumente de joc (Pentru a rula după comandă):"
+        "title": "Argumente de joc (Pentru a rula după comandă):",
+        "error": {
+          "command": "Sintaxa %command% din Steam nu este validă ca argument de joc.",
+          "env": "Variabilele de mediu trebuie configurate în tabelul de mai jos."
+        }
       },
       "quote-args-with-spaces": "Avertisment: puneți între ghilimele argumentele cu spații! De exemplu: „cale/cu spații/”",
       "wrapper": {
@@ -397,12 +668,31 @@
         "placeHolderKey": "Noul Wrapper",
         "placeHolderValue": "Argumentele Wrapper",
         "title": "Comanda Wrapper:"
+      },
+      "gamescope": {
+        "monitorResolution": "Monitor",
+        "upscaleMethod": "Metodă de mărire",
+        "windowType": "Tip de fereastră",
+        "nis": "Scalarea imaginii NVIDIA (NIS)",
+        "additionalOptions": "Opțiuni suplimentare",
+        "borderless": "Fără margini",
+        "fpsLimiter": "Limitator FPS",
+        "fpsLimiterNoFocus": "Limitator FPS (fără focalizare)",
+        "fullscreen": "Tot ecranul",
+        "gameHeight": "Înălțimea jocului",
+        "gameWidth": "Lățimea jocului",
+        "interger": "Mărire cu număr întreg",
+        "stretch": "Întinde imaginea",
+        "upscaleHeight": "Înălțime după mărire",
+        "upscaleWidth": "Lățime după mărire",
+        "windowed": "În fereastră"
       }
     },
     "other": {
       "gogdl-version": "Versiunea GOGDL: ",
       "legendary-version": "Versiune Legendary: ",
-      "nile-version": "Versiunea Nile: "
+      "nile-version": "Versiunea Nile: ",
+      "aurelia-version": "Versiune Aurelia: "
     },
     "placeholder": {
       "alt-gogdl-bin": "Se utilizează binarul GOGDL încorporat...",
@@ -410,7 +700,10 @@
       "egs-prefix": "Prefixul unde este instalat EGS",
       "prefered_language": "Cod de 2 caractere (adică: „en” sau „fr”)",
       "alt-nile-bin": "Folosind binarul Nile încorporat...",
-      "alt-aurelia-bin": "Folosind binarul Aurelia încorporat..."
+      "alt-aurelia-bin": "Folosind binarul Aurelia încorporat...",
+      "umuGameId": "Lasă gol pentru a folosi valoarea din baza de date UMU",
+      "custom_themes_path": "Selectează calea în care se caută fișiere CSS personalizate",
+      "dxvkfpsvalue": "Număr întreg pozitiv (de ex. 30, 60, ...)"
     },
     "platforms": {
       "linux": "Linux",
@@ -458,7 +751,8 @@
         "removeConfirm": "Sigur doriți să dezinstalați EOS Overlay?",
         "removeConfirmTitle": "Confirmați eliminarea suprapunerii",
         "updateNow": "Actualizează",
-        "updating": "Se actualizează..."
+        "updating": "Se actualizează...",
+        "description": "Suprapunerea Epic din joc, necesară unor jocuri Epic pentru prieteni și realizări"
       },
       "esync": "Activați Esync",
       "exit-to-tray": "Ieșiți în System Tray",
@@ -480,9 +774,48 @@
         "upload": {
           "actions": "Action",
           "uploading": {
-            "title": "Se încarcă"
-          }
-        }
+            "title": "Se încarcă",
+            "content": "Se încarcă fișierul jurnal..."
+          },
+          "error": {
+            "manual_upload": "Apasă butonul care arată fișierul jurnal în dosar și încarcă manual fișierul „launch.log” pe orice serviciu de partajare a fișierelor.",
+            "content": "Încărcarea jurnalului a eșuat. Verifică jurnalul general Zero pentru detalii",
+            "title": "Încărcarea a eșuat"
+          },
+          "button": "Încarcă fișierul jurnal",
+          "confirm": {
+            "content": "Sigur vrei să încarci „{{name}}”?",
+            "title": "Încarci fișierul jurnal?"
+          },
+          "done": {
+            "content": "Încărcat la {{url}} (adresa a fost copiată în clipboard)",
+            "title": "Încărcare finalizată"
+          },
+          "header": "Jurnale încărcate",
+          "hours-ago": "Încărcat {{hoursAgo, relativetime(hours)}}",
+          "minutes-ago": "Încărcat {{minutesAgo, relativetime(minutes)}}",
+          "no-files": "Niciun jurnal încărcat",
+          "open": "Deschide jurnalul încărcat",
+          "title": "Titlul jurnalului",
+          "upload-date": "Data încărcării"
+        },
+        "descriptiveNames": {
+          "humble": "Jurnal Humble Bundle",
+          "itchio": "Jurnal itch.io",
+          "steam": "Jurnal Steam / Aurelia",
+          "nile": "Jurnal Amazon / Nile",
+          "zoom": "Jurnal Zoom",
+          "app": "Jurnal general Zero",
+          "game-log": "Jurnalul jocului {{gameTitle}}",
+          "gog": "Jurnal GOG",
+          "legendary": "Jurnal Epic Games / Legendary"
+        },
+        "instructions": "Deschide o raportare pe GitHub, descrie ce s-a întâmplat și ce te așteptai să se întâmple și atașează jurnalul jocului sau al lansatorului.",
+        "jump-to-end": "Mergi la sfârșitul jurnalului",
+        "jump-to-start": "Mergi la începutul jurnalului",
+        "wrap-lines": "Încadrează liniile lungi",
+        "error": "Eroare internă la citirea fișierului jurnal",
+        "show-uploads": "Arată jurnalele încărcate"
       },
       "mangohud": "Activați Mangohud (Mangohud trebuie instalat)",
       "manualsync": {
@@ -500,10 +833,16 @@
       "prefered_language": "Limba preferată (Codul de limbă)",
       "preferSystemLibs": "Preferați bibliotecile de sistem",
       "runexe": {
-        "title": "Rulați EXE pe Prefix"
+        "title": "Rulați EXE pe Prefix",
+        "description": "Rulează orice program în acest prefix, de exemplu un program de instalare"
       },
       "savefolder": {
-        "placeholder": "Selectați folderul exact de salvare a jocurilor"
+        "placeholder": "Selectați folderul exact de salvare a jocurilor",
+        "detect-failed": "Dosarul cu salvări nu a putut fi detectat automat. Selectează-l mai jos sau verifică jurnalul Zero pentru detalii.",
+        "retry": "Detectează din nou",
+        "title": "Dosar cu salvări",
+        "not-found": "Dosarul cu salvări nu a fost găsit, selectează-l manual",
+        "warning": "Verifică încă o dată dacă această cale este corectă"
       },
       "select_theme": "Selectează tema",
       "showfps": "Afișați FPS (DX9, 10 și 11)",
@@ -518,13 +857,318 @@
       "autodxvknvapi": "Instalare/Actualizare automată DXVK-NVAPI în Prefix",
       "msync": "Activați Msync",
       "tools": {
-        "selectExe": "Selectați EXE"
+        "selectExe": "Selectați EXE",
+        "running": "Rulează...",
+        "open": "Deschide"
       },
-      "aurelia-idle-timeout-never": "Niciodată"
+      "aurelia-idle-timeout-never": "Niciodată",
+      "adddesktopshortcuts-description": "Creează o scurtătură pe desktop de fiecare dată când se instalează un joc.",
+      "addgamestoapplications-description": "Creează o scurtătură de aplicație de fiecare dată când se instalează un joc.",
+      "addgamestosteam-real-description": "Adaugă fiecare joc instalat în biblioteca Steam ca scurtătură.",
+      "advertiseAvxForRosetta-description": "Anunță jocurile că AVX este disponibil, necesar pentru unele titluri sub Rosetta",
+      "allow-broken-anticheat": {
+        "description": "Instalează jocurile chiar dacă se știe că anticheatul lor nu funcționează pe acest sistem"
+      },
+      "aurelia-idle-timeout": "Oprește serviciul Steam din fundal după",
+      "aurelia-idle-timeout-description": "Serviciul din fundal al Aurelia păstrează sesiunea Steam pregătită și se închide după atâta timp de inactivitate. Nu se oprește niciodată în mijlocul unei descărcări sau mutări. Un serviciu activ aplică schimbarea într-un minut. Cu „închiderea Zero” se oprește odată cu Zero.",
+      "aurelia-idle-timeout-app": "închiderea Zero",
+      "aurelia-idle-timeout-minutes_one": "{{count}} minut",
+      "aurelia-idle-timeout-minutes_few": "{{count}} minute",
+      "aurelia-idle-timeout-minutes_other": "{{count}} de minute",
+      "aureliaLinuxRuntime": {
+        "auto": "Automat",
+        "autoNative": "Automat ({{name}})",
+        "host": "fără container",
+        "none": "Niciunul (rulează direct pe sistem)"
+      },
+      "autodxvk-description": "Traduce apelurile DirectX 9, 10 și 11 în Vulkan pentru performanță mai bună",
+      "autodxvknvapi-description": "Oferă funcții NVIDIA precum DLSS jocurilor care rulează prin DXVK",
+      "autoUpdateGames-description": "Descarcă actualizările jocurilor imediat ce apar",
+      "autovkd3d-description": "Traduce apelurile DirectX 12 în Vulkan",
+      "backups": "Copii de rezervă ale salvărilor",
+      "backups-already-current-body": "Această copie este identică cu salvările tale curente",
+      "backups-already-current-title": "Salvările sunt deja la zi",
+      "backups-current": "Identică cu salvările tale curente",
+      "backups-empty": "Nu există încă copii ale salvărilor",
+      "backups-error-failed": "Nu s-a putut crea o copie de siguranță înainte de restaurare",
+      "backups-error-incomplete": "Această copie este incompletă și nu poate fi restaurată",
+      "backups-error-location": "Locația salvărilor s-a schimbat de când a fost făcută această copie",
+      "backups-error-removed": "Această copie a fost ștearsă din cauza limitei de dimensiune",
+      "backups-open-folder": "Deschide dosarul cu copii de rezervă",
+      "backups-restore": "Restaurează copia salvărilor",
+      "backups-restore-button": "Restaurează",
+      "backups-restore-confirm": "Restaurezi fișierele salvate din {{date}}?",
+      "backups-restore-failed": "Copia de rezervă nu a putut fi restaurată",
+      "backups-restored-body": "Fișierele salvate au fost restaurate din copia selectată",
+      "backups-restored-title": "Salvări restaurate",
+      "backups-summary": "{{changed}} modificate, {{deleted}} șterse",
+      "backupSaves": "Copiază salvările la fiecare sincronizare",
+      "backupSaves-description": "Păstrează o copie a fișierelor salvate modificate la fiecare sincronizare",
+      "check-for-app-updates": "Caută versiuni noi de Zero",
+      "check-for-app-updates-description": "Întreabă GitHub la pornire. Nu se descarcă nimic înainte să apeși „Actualizează Zero” în bara laterală.",
+      "custom_css": {
+        "warning": "Atenție: se aplică întregii interfețe. Un stil greșit poate face Zero inutilizabil. La nevoie, setarea poate fi schimbată manual în `config.json`. NU copia stiluri din surse în care nu ai încredere."
+      },
+      "disable-gog-presence": {
+        "description": "Nu mai arăta prietenilor ce joc GOG joci"
+      },
+      "disable_guide_button": "Dezactivează scurtătura pentru modul consolă",
+      "disableController": {
+        "description": "Oprește Zero să răspundă la controler"
+      },
+      "disableDiscounts": "Dezactivează pagina „Jocuri gratuite și oferte”",
+      "disableGuideButton": {
+        "description": "Împiedică butonul Guide/PS să deschidă modul consolă. Poți intra în continuare din bibliotecă."
+      },
+      "disableNTSync": "Dezactivează NTSync (depanare)",
+      "disableNTSync-description": "Revino la fsync/wineserver când un joc se blochează sau sacadează cu NTSync",
+      "disableProtonFixes": "Dezactivează corecțiile UMU pentru jocuri",
+      "disableProtonFixes-description": "Omite umu-protonfixes pentru acest joc",
+      "disableUMU-description": "Lansează Proton direct, nu prin umu",
+      "discordRPC-description": "Arată jocul pe care îl joci pe profilul tău Discord",
+      "dlssUpgrade": "Actualizează DLSS / Streamline",
+      "dlssUpgrade-description": "Folosește DLL-uri DLSS și Streamline mai noi, inclusiv generarea mai multor cadre",
+      "download-no-https-description": "Descarcă fișierele jocurilor fără HTTPS, util cu o memorie cache CDN locală",
+      "dxfpslimit-description": "Limitează rata cadrelor în jocurile DirectX pentru a reduce căldura și consumul",
+      "enable-controller-in-console-mode": "Activează mereu controlerul în modul consolă",
+      "enableFSRHack-description": "Mărire veche pe tot ecranul pentru jocuri DirectX (doar X11)",
+      "esync-description": "Sincronizare eventfd veche, folosită doar de versiuni Proton/Wine mai vechi",
+      "exit-to-tray-description": "Păstrează Zero activ în zona de notificare în loc să se închidă",
+      "experimental_features": {
+        "steamExperimentalSupport": "Integrare Steam (experimentală)",
+        "cometSupport": "Suport Comet",
+        "enableHelp": "Componentă de ajutor"
+      },
+      "experimental_features_description": {
+        "cometSupport": "Activează funcții GOG Galaxy precum realizările și multiplayerul",
+        "enableHelp": "Arată un panou de ajutor care explică setarea de sub cursor",
+        "steamExperimentalSupport": "Activează integrarea Steam pe macOS și Flatpak. Este încă instabilă și s-ar putea să nu funcționeze corect."
+      },
+      "framelessWindow": {
+        "description": "Ascunde bara de titlu a sistemului și folosește butoanele Zero"
+      },
+      "fsr4Upgrade": "Actualizează FSR 3.1 la FSR 4",
+      "fsr4Upgrade-description": "Înlocuiește DLL-ul FSR 3.1 al jocului cu FSR 4 când este suportat",
+      "fsync-description": "Folosește fsync doar când NTSync nu este disponibil",
+      "gamemode-description": "Cere sistemului să dea prioritate jocului cât timp rulează",
+      "gamepad-deadzone": "Zona moartă a stickurilor",
+      "gamepad-initial-repeat-delay": "Întârziere inițială la repetarea comenzilor controlerului",
+      "gamepad-repeat-frequency": "Frecvența repetării comenzilor controlerului",
+      "gamescope": {
+        "additionalOptionsDocs": "Consultă documentația gamescope",
+        "additionalOptionsWarning": "Opțiunile sunt transmise către gamescope ca atare. Opțiunile nevalide pot împiedica lansarea jocului.",
+        "enableAdaptiveSync": "Activează sincronizarea adaptivă (VRR)",
+        "enableLimiter-description": "Limitează rata cadrelor prin gamescope",
+        "enableUpscaling-description": "Rulează jocul sub rezoluția nativă și mărește-l",
+        "enableForceGrabCursor": "Forțează capturarea cursorului",
+        "enableHDR": "Activează HDR",
+        "warningFlatpak": "Nu s-a găsit o versiune compatibilă de gamescope. Instalează pachetul flatpak gamescope cu mediul {{runtimeVersion}} și repornește Zero.",
+        "enableLimiter": "Activează limitatorul FPS",
+        "enableUpscaling": "Activează mărirea",
+        "missingMsg": "Gamescope nu a fost găsit în PATH. Instalează-l sau adaugă-l în PATH."
+      },
+      "hdrMode": {
+        "auto": "Automat (recomandat)",
+        "force": "Forțat",
+        "off": "Oprit"
+      },
+      "hideChangelogsOnStartup-description": "Omite notele de versiune afișate după actualizarea Zero",
+      "ignoreGameUpdates-description": "Nu actualiza niciodată acest joc, chiar dacă apare o versiune nouă",
+      "itchio-collections": {
+        "default": "Automat: „zero”, „heroic” și „lutris”",
+        "description": "Jocurile lor apar lângă cele pe care le deții. Jocurile gratuite adăugate în Zero intră în prima.",
+        "empty": "Autentifică-te în itch.io și reîmprospătează biblioteca pentru a-ți vedea colecțiile",
+        "label": "Colecții itch.io de afișat"
+      },
+      "launch-delay": {
+        "description": "Îi oferă aplicației Zero mai mult timp să elibereze memoria video. Mărește valoarea dacă un joc alege setări mici pentru că verifică memoria prea devreme.",
+        "general": "La fel ca setarea generală",
+        "label": "Așteaptă înainte de a porni un joc (secunde)"
+      },
+      "legendary-api-timeout": "Timp limită pentru API-ul Epic (secunde)",
+      "legendary-api-timeout-description": "Cât așteaptă Legendary serverele Epic înainte să renunțe. Mărește valoarea dacă încărcarea bibliotecii Epic eșuează din cauza timpului limită, lucru posibil la bibliotecile mari.",
+      "logo": {
+        "clean": "Curat",
+        "cut": "Tăiat",
+        "title": "Siglă",
+        "worn": "Uzat"
+      },
+      "mangohud-description": "Arată o suprapunere cu rata cadrelor, temperaturile și încărcarea sistemului",
+      "maxSaveBackupSize": "Limita de dimensiune a copiilor",
+      "maxworkers-description": "Mai multe procese descarcă mai repede, dar folosesc mai mult procesor și bandă. Maximul folosește toate nucleele.",
+      "minimizeOnLaunch": {
+        "description": "Trimite Zero în fundal după pornirea unui joc"
+      },
+      "msync-description": "Accelerează jocurile cu mai multe fire folosind sincronizarea macOS",
+      "nvidiaPrime": {
+        "description": "Rulează jocul pe placa video NVIDIA dedicată în locul celei integrate"
+      },
+      "offlinemode-description": "Lansează acest joc fără conectare la magazin",
+      "preferSystemLibs-description": "Folosește bibliotecile instalate în sistem în locul celor incluse",
+      "remember-console-mode": "Ține minte modul consolă",
+      "remember-console-mode-description": "Pornește în modul consolă dacă era deschis când ai ieșit din Zero",
+      "showfps-description": "Afișează un contor de cadre peste joc",
+      "start-in-console-mode-description": "Deschide Zero în interfața mare creată pentru controlere",
+      "steam_linux_runtime": {
+        "auto-install": "Descarcă mediile Steam Linux Runtime lipsă înainte de lansare",
+        "auto-install-description": "Când este oprit, un joc căruia îi lipsește mediul de rulare pornește fără el.",
+        "enabled": "Rulează jocurile Steam în Steam Linux Runtime",
+        "enabled-description": "Ca în Steam: jocurile Linux folosesc mediul ales de Steam, iar Proton îl folosește pe cel de care are nevoie. Fiecare joc poate schimba asta în setările sale."
+      },
+      "steamLaunchTarget": {
+        "automatic": "Automat",
+        "fallback": "Până atunci, „Joacă” folosește",
+        "host": "Steam din sistem",
+        "info": {
+          "host": "Steam din sistem: pornește silențios în fundal clientul Steam instalat. Necesar pentru jocul online, multiplayer și DRM.",
+          "none": "Fără Steam: pornește jocul fără Steam. Funcțiile online și jocurile protejate cu DRM s-ar putea să nu funcționeze.",
+          "runtime": "Windows Steam: rulează un client Steam separat în Wine, pentru când Steam nu este instalat în sistem."
+        },
+        "installDone": "Windows Steam este instalat. Autentifică-te în el înainte de lansare.",
+        "installRuntime": "Instalează Windows Steam",
+        "native": "Versiunea Linux",
+        "none": "Fără Steam",
+        "opening": "Se deschide Windows Steam…",
+        "openingFailed": "Windows Steam nu s-a deschis. Verifică jurnalul și încearcă din nou.",
+        "platformSwitchNote": "La schimbarea platformei, aceasta se descarcă la următoarea lansare.",
+        "platformSwitchNoteNow": "La schimbarea platformei, aceasta se descarcă după ce închizi setările.",
+        "signIn": "Autentificare în Windows Steam",
+        "signInOpened": "Autentifică-te în fereastra Windows Steam. Această pagină se va actualiza automat.",
+        "steamRunning": "Windows Steam este deschis. Autentifică-te în acea fereastră.",
+        "title": "Versiunea de joc de lansat",
+        "downloadBuild": "Descarcă"
+      },
+      "steamPlatformSwitchInstall": "Descarcă versiunile jocurilor Steam la schimbare",
+      "steamPlatformSwitchInstall-description": "Pornește descărcarea când închizi setările jocului după ce ai ales versiunea Linux sau Windows a unui joc Steam, nu la următoarea lansare",
+      "steamRuntime": {
+        "defaultLabel": "Mediu Steam implicit (jocuri Linux)",
+        "label": "Mediu Steam (jocuri Linux)",
+        "noRuntimeOption": "Niciunul (rulează direct pe sistem)"
+      },
+      "umuGameId": "Suprascriere UMU GAMEID",
+      "units": "Unități de dimensiune și viteză",
+      "units-description": "Cum sunt afișate dimensiunile și vitezele.",
+      "units-info": "1 {{mib}} = 1.048.576 de octeți; 1 {{mb}} = 1.000.000 de octeți, deci aceeași dimensiune sau viteză apare cu aproximativ 5% mai mare în {{mb}}.",
+      "units-option-mb": "{{unit}} (zecimal)",
+      "units-option-mib": "{{unit}} (binar)",
+      "useOptiScaler": "Activează OptiScaler",
+      "useOptiScaler-description": "Introdu OptiScaler pentru a redirecționa DLSS, FSR și XeSS",
+      "verboseLogs": {
+        "hint": "Înregistrează un jurnal detaliat la fiecare lansare, util pentru raportarea problemelor",
+        "description": "Activează jurnalele detaliate"
+      },
+      "windowsSteamPrefix": "Prefix Windows Steam",
+      "windowsSteamRuntime": {
+        "blackWindow": "Dacă fereastra Steam rămâne neagră, oprește Windows Steam și încearcă din nou.",
+        "checking": "Se verifică…",
+        "notInstalled": "Windows Steam nu este instalat. Instalează-l pentru a juca pe macOS jocuri Windows cu DRM Steam.",
+        "notSignedIn": "Windows Steam este instalat, dar nu ești autentificat.",
+        "openFailed": "Windows Steam nu a putut fi deschis.",
+        "prefix": "Prefix: {{path}}",
+        "ready": "Windows Steam este pregătit.",
+        "runnerMissing": "Alege o versiune Wine pentru Windows Steam.",
+        "runnerSaved": "Versiunea Wine a fost salvată.",
+        "stop": "Oprește Windows Steam",
+        "stopped": "Windows Steam a fost oprit.",
+        "unsupported": "Această versiune Aurelia nu suportă Windows Steam.",
+        "wineVersion": "Versiunea Wine pentru Windows Steam",
+        "wineVersionAutomatic": "Automat (recomandat)",
+        "wineVersionDescription": "Versiunea Wine folosită pentru a instala și rula clientul Windows Steam.",
+        "wineVersionInstalled": "Dacă schimbi asta după instalarea Windows Steam, ar putea fi necesară reinstalarea lui.",
+        "install": "Instalează Windows Steam",
+        "installDone": "Windows Steam este instalat. Autentifică-te în el înainte de lansare.",
+        "loginOpened": "Autentifică-te în fereastra Windows Steam. Această pagină se va actualiza automat.",
+        "opening": "Se deschide Windows Steam…",
+        "openingFailed": "Windows Steam nu s-a deschis. Verifică jurnalul și încearcă din nou.",
+        "running": "Windows Steam este deschis. Autentifică-te în acea fereastră.",
+        "signIn": "Autentificare în Windows Steam"
+      },
+      "winecfg": {
+        "description": "Deschide panoul de configurare Wine pentru acest prefix"
+      },
+      "winecrossoverbottle": "Sticlă CrossOver",
+      "wineprefix-save-warning": "Schimbarea prefixului Wine sau a versiunii Wine/Proton poate face ca Zero să piardă locația salvărilor acestui joc. Verifică fila cu salvări în cloud înainte de lansare.",
+      "winetricks": {
+        "description": "Instalează biblioteci și componente Windows în acest prefix"
+      },
+      "wineWayland-description": "Rulează jocul prin driverul experimental Wine-Wayland",
+      "wow64": {
+        "description": "Rulează jocuri pe 32 de biți într-un prefix pe 64 de biți, fără prefix separat"
+      },
+      "program-icon": {
+        "description": "Pentru fereastră, bara de activități, pictograma de lângă ceas și Zero.exe. Dacă Zero este deja fixat în bara de activități, anulează fixarea și fixează-l din nou.",
+        "description-linux": "Pentru fereastră, bara de activități și pictograma de lângă ceas.",
+        "light": "Fundal deschis pentru pictograma programului",
+        "reset": "Înapoi la roșu",
+        "restart": "Repornește Zero pentru ca Zero.exe să primească pictograma nouă. Fereastra și bara de activități o au deja.",
+        "title": "Pictograma programului"
+      },
+      "game-program": {
+        "info": "Zero găsește singur jocul care rulează, chiar dacă îl pornește un link, un script sau un lansator. Dacă așteaptă programul greșit sau niciunul, introdu numele afișat în fila Detalii din Manager activități.",
+        "label": "Programul jocului"
+      },
+      "free-games": {
+        "title": "Anunță-mă despre jocuri gratuite noi pe"
+      },
+      "advertiseAvxForRosetta": "Anunță AVX pentru Rosetta",
+      "alt-aurelia-bin": "Alege alt executabil Aurelia",
+      "disable_gog_presence": "Dezactivează actualizările de prezență GOG",
+      "disableUMU": "Dezactivează umu",
+      "download-proton-steam": "Descarcă GE-Proton în dosarul Steam",
+      "dxfpslimit": "Limitează FPS în jocurile DirectX",
+      "hide-window-on-protocol-launch": "Ascunde Zero când o scurtătură pornește un joc",
+      "no-tray-icon": "Ascunde pictograma din zona de notificare (necesită repornire)",
+      "nvidiaprime": {
+        "description": "Randare PRIME (NVIDIA Optimus / grafică comutabilă AMD)"
+      },
+      "scripts": "Scripturi",
+      "show_valve_proton": {
+        "confirmation": {
+          "dont_show": "Nu le arăta",
+          "message": "Recomandăm versiuni Proton personalizate (GE-Proton, Proton-CachyOS etc.) cu Zero, deoarece versiunilor Proton de la Valve le lipsesc winetricks și protonfixes. Le poți folosi totuși dacă vrei.",
+          "show": "Am înțeles, arată-le",
+          "title": "Ești sigur?"
+        },
+        "info_label": "Versiunile Valve Proton sunt ignorate",
+        "label": "Permite folosirea versiunilor Valve Proton pentru jocuri",
+        "wine_selector_warning": "Versiunile Proton de la Valve sunt ignorate implicit, activează-le în setările generale avansate"
+      },
+      "start-in-console-mode": "Pornește în modul consolă",
+      "wineWayland": "Forțează Wine-Wayland (experimental)",
+      "WoW64": "Forțează noul mod WoW64",
+      "addgamestosteam": "Adaugă automat jocurile în Steam",
+      "after-launch-script-path": "Selectează un script de rulat după închiderea jocului",
+      "allow_installation_broken_anticheat": {
+        "confirmation": {
+          "message": "Jocurile cu anticheat defect sau refuzat pot rula, dar funcțiile multiplayer nu vor merge. Nu cere ajutor dacă le instalezi știind acest lucru.",
+          "title": "Ești sigur?",
+          "understand": "Am înțeles"
+        },
+        "label": "Permite instalarea jocurilor cu anticheat defect sau refuzat"
+      },
+      "alt-nile-bin": "Alege alt executabil Nile",
+      "before-launch-script-path": "Selectează un script de rulat înainte de lansarea jocului",
+      "custom_themes_path": "Cale pentru teme personalizate",
+      "disablePlaytimeSync": "Dezactivează sincronizarea timpului de joc",
+      "frameless-window": {
+        "confirmation": {
+          "message": "Această funcție este încă experimentală. Te rugăm să raportezi problemele pe GitHub.",
+          "title": "Urmează o funcție experimentală"
+        },
+        "description": "Folosește fereastră fără cadru (necesită repornire)"
+      },
+      "hideChangelogsOnStartup": "Nu arăta lista de modificări la pornire",
+      "nvapiMode": {
+        "auto": "Automat (recomandat)",
+        "force": "Forțat",
+        "off": "Oprit"
+      }
     },
     "settings": {
       "battlEyeRuntime": {
-        "installing": "Se instalează BattlEye Runtime..."
+        "installing": "Se instalează BattlEye Runtime...",
+        "hint": "Mediu vechi pentru jocuri protejate cu BattlEye",
+        "name": "Mediu BattlEye AntiCheat (vechi)"
       },
       "clear-cache": "Goliți memoria cache Zero",
       "copiedToClipboard": "Copiat în Clipboard!",
@@ -534,7 +1178,9 @@
           "message": "GameMode este necesar pentru ca EAC runtime să funcționeze pe Flatpak. Doriți să-l activați acum?",
           "title": "GameMode necesar"
         },
-        "installing": "Se instalează EAC Runtime..."
+        "installing": "Se instalează EAC Runtime...",
+        "hint": "Mediu vechi pentru jocuri protejate cu EasyAntiCheat",
+        "name": "Mediu EasyAntiCheat (vechi)"
       },
       "gameMode": {
         "eacRuntimeEnabled": {
@@ -550,28 +1196,174 @@
         "log": "Jurnal",
         "other": "Altele",
         "sync": "Sincronizarea salvărilor în cloud",
-        "categories": "Categorii"
+        "categories": "Categorii",
+        "gamepad": "Gamepad",
+        "importExport": "Import / Export",
+        "runners": "Runnere",
+        "tabs": "Secțiuni de setări",
+        "legacy": "Vechi",
+        "games_settings_defaults": "Valori implicite pentru jocuri",
+        "about": "Despre",
+        "general": "General"
       },
       "open-config-file": "Deschideți fișierul de configurare",
       "reset-app": "Resetează Zero",
       "advanced": {
         "clearCache": {
-          "help8": "Jocuri instalate"
+          "help8": "Jocuri instalate",
+          "description": "Șterge datele din cache ale jocurilor, magazinelor și browserului, ca Zero să le preia din nou. Jocurile, autentificările și setările tale se păstrează.",
+          "help1": "Această acțiune va goli următoarele date din cache:",
+          "help10": "Configurația Zero",
+          "help2": "Informații despre jocuri de la terți (scoruri, compatibilitate Steam, howlongtobeat, pcgamingwiki, applegamingwiki)",
+          "help3": "Informații din biblioteca Legendary (lista de jocuri, fereastra de instalare, informații despre jocuri)",
+          "help4": "Informații din biblioteca GOG (lista de jocuri, fereastra de instalare, informații API precum cerințele)",
+          "help5": "Informații din biblioteca Amazon (lista de jocuri, fereastra de instalare)",
+          "help6": "NU se vor șterge:",
+          "help7": "Autentificarea în magazine",
+          "help9": "Setările jocurilor"
         },
         "resetApp": {
-          "help": "Aceasta va elimina toate setările și memoria cache, dar nu și jocurile instalate sau autentificările în magazine. Apoi Zero repornește."
+          "help": "Aceasta va elimina toate setările și memoria cache, dar nu și jocurile instalate sau autentificările în magazine. Apoi Zero repornește.",
+          "description": "Readuce Zero la valorile implicite. Jocurile instalate și autentificările în magazine se păstrează."
+        },
+        "clearImagesCache": {
+          "description": "Șterge doar coperțile descărcate, care se vor descărca din nou treptat."
+        },
+        "title": {
+          "clearImagesCache": "Golește memoria cache a imaginilor",
+          "clearCache": "Golește memoria cache",
+          "resetApp": "Resetează Zero"
         }
       },
       "launchOptions": "Opțiuni de lansare",
       "section": {
-        "launch": "Opțiuni de lansare"
+        "launch": "Opțiuni de lansare",
+        "anticheat": "Medii anticheat",
+        "behaviour": "Comportament",
+        "controller": "Controler",
+        "environment": "Wrapper și mediu",
+        "eosOverlay": "Suprapunere EOS",
+        "gameplay": "Joc",
+        "gamescopeLimiter": "Limitator de cadre",
+        "gamescopeUpscaling": "Mărire",
+        "graphics": "Grafică și traducere",
+        "integrations": "Integrări",
+        "language": "Limbă și regiune",
+        "legacyGraphics": "Grafică",
+        "legacySync": "Sincronizare",
+        "locations": "Locații",
+        "maintenance": "Personalizare și întreținere",
+        "performance": "Performanță și suprapuneri",
+        "privacy": "Confidențialitate",
+        "runtimes": "Medii de rulare",
+        "system": "Sistem",
+        "winePerformance": "Performanță",
+        "wineTools": "Instrumente",
+        "experimental": "Funcții experimentale",
+        "appearance": "Aspect",
+        "downloads": "Descărcări",
+        "gamescopeDisplay": "Afișare",
+        "gamescopeAdditionalOptions": "Opțiuni suplimentare"
       },
       "gamepad": {
         "button": {
           "back": "Înapoi",
-          "reset": "Resetează la setările implicite"
+          "reset": "Resetează la setările implicite",
+          "alt": "Joacă / instalează jocul",
+          "context": "Meniu de opțiuni",
+          "enter": "Trimite / deschide tastatura",
+          "main": "Confirmă / selectează",
+          "nextPage": "Pagină în jos",
+          "nextTab": "Fila următoare",
+          "prevPage": "Pagină în sus",
+          "prevTab": "Fila anterioară",
+          "unbound": "Nealocat",
+          "guide": "Mod consolă"
+        },
+        "buttonMapping": {
+          "description": "Alege ce buton declanșează fiecare acțiune",
+          "title": "Alocarea butoanelor"
+        },
+        "description": "Navigare, viteză de repetare și sensibilitatea stickurilor",
+        "detected": {
+          "copy": "Copiază detaliile",
+          "custom": "Personalizat",
+          "description": "Ce raportează sistemul pentru fiecare controler conectat. Util pentru controlere de la alți producători cu alocare greșită.",
+          "device": "Dispozitiv",
+          "empty": "Niciun controler detectat. Apasă un buton de pe el ca sistemul să îl raporteze.",
+          "id": "ID de sistem",
+          "index": "Poziție",
+          "layout": "Aranjament Zero",
+          "mapping": "Alocarea browserului",
+          "title": "Controler detectat",
+          "vendor": "Producător / produs"
         }
-      }
+      },
+      "about": {
+        "built": "Compilat",
+        "commit": "Commit",
+        "license": "Licență",
+        "source": "Cod sursă",
+        "tools": "Instrumente folosite de Zero"
+      },
+      "copySettings": {
+        "button": "Copiază",
+        "description": "Copiază configurația curentă Zero ca JSON în clipboard."
+      },
+      "pageSubtitle": {
+        "advanced": "Comportament, funcții experimentale și întreținere",
+        "gamepad": "Navigare cu controlerul, zonă moartă și alocarea butoanelor",
+        "games_settings_defaults": "Valori implicite pentru jocurile nou instalate",
+        "general": "Configurează preferințele lansatorului",
+        "importExport": "Salvează sau restaurează configurația Zero",
+        "log": "Citește și distribuie jurnalele Zero",
+        "runners": "Integrări cu magazine și opțiuni pentru runnere",
+        "systeminfo": "Această versiune Zero, instrumentele folosite și hardware-ul tău"
+      },
+      "search": {
+        "noResults": "Nicio setare găsită",
+        "placeholder": "Caută setări",
+        "results": "Rezultate setări"
+      },
+      "systemInformation": {
+        "cpuCores": "{{numOfCores}} nuclee",
+        "memoryPercent": "{{percentUsed}}% folosit",
+        "memoryUsage": "{{usedGib}} din {{totalGib}}",
+        "osVersion": "Versiunea {{versionNumber}}",
+        "gpuDriver": "Driver: {{driverVersion}}",
+        "osNameFlatpak": "{{osName}} (în Flatpak)",
+        "copyToClipboard": "Copiază în clipboard",
+        "memory": "Memorie",
+        "os": "Sistem de operare",
+        "systemModel": "Modelul sistemului"
+      },
+      "custom_css": {
+        "title": "Stil CSS personalizat"
+      },
+      "legacy_warning": "Atenție: aceste setări sunt învechite sau se aplică doar versiunilor Proton/Wine mai vechi. Sunt păstrate pentru depanare.",
+      "open-game-settings-file-hint": "Apasă pentru a deschide fișierul de setări al jocului",
+      "saves": {
+        "gog_linux_native_warning": "Jocurile native Linux nu suportă salvările în cloud GOG. Folosește versiunea Windows.",
+        "not_supported": "Acest joc nu suportă salvări în cloud."
+      },
+      "steamgriddb": {
+        "apikey": {
+          "placeholder": "Introdu aici cheia ta API SteamGridDB",
+          "placeholder_saved": "Cheie salvată. Scrie pentru a o înlocui, golește pentru a o elimina",
+          "title": "Cheie API SteamGridDB"
+        },
+        "help": {
+          "description": "Introdu propria cheie API SteamGridDB pentru a căuta coperți. Cheia este stocată criptat dacă sistemul tău o permite. Poți obține una la {{url}}"
+        }
+      },
+      "default_hint": "Modificările din această secțiune se aplică doar ca valori implicite la instalarea jocurilor. Pentru un joc deja instalat, folosește butonul de setări din pagina jocului.",
+      "gamescope": {
+        "searchMsg": "Se caută executabilul gamescope."
+      },
+      "offline": {
+        "warning": "Acest joc nu permite explicit modul fără conexiune, activează pe propria răspundere. Jocul s-ar putea să nu funcționeze."
+      },
+      "clear-images-cache": "Golește memoria cache a imaginilor"
     },
     "Settings": "Setări",
     "status": {
@@ -579,7 +1371,8 @@
       "logging": "Se autentifică...",
       "processing": "Se procesează fișierele, așteptați",
       "preparing_login": "Se pregătește autentificarea...",
-      "installed": "Instalat"
+      "installed": "Instalat",
+      "preparing": "Se pregătește…"
     },
     "stores": "Magazine",
     "title": {
@@ -602,19 +1395,26 @@
     },
     "two_col_table": {
       "save_hint": "Modificările din acest tabel nu sunt salvate automat. Faceți clic pe butonul +",
-      "add": "Adaugă"
+      "add": "Adaugă",
+      "edit": "Editează",
+      "remove": "Elimină"
     },
     "userselector": {
       "logout": "Deconectare",
       "quit": "Părăsește",
-      "quitMessage": "Sigur vrei să ieși?"
+      "quitMessage": "Sigur vrei să ieși?",
+      "logging_out": "Se deconectează",
+      "cancel": "Anulare"
     },
     "webview": {
       "controls": {
         "back": "Înapoi",
         "forward": "Înainte",
         "openInBrowser": "Deschide în browser",
-        "reload": "Reîncarcă pagina"
+        "reload": "Reîncarcă pagina",
+        "disableGameInput": "Dezactivează comenzile jocului și revino la navigarea Zero",
+        "enableGameInput": "Activează tastatura și controlerul pentru pagină",
+        "home": "Mergi la pagina principală a magazinului"
       }
     },
     "wine": {
@@ -623,31 +1423,77 @@
         "link": "Manager Wine",
         "title": "Manager Wine",
         "unzipping": "Se dezarhivează",
-        "settings": "Setări"
+        "settings": "Setări",
+        "subtitle": "Descarcă și gestionează versiunile Wine, Proton și CrossOver pe care le poate folosi Zero",
+        "no-results": "Nicio versiune Wine nu corespunde căutării.",
+        "open_folder": "Deschide dosarul",
+        "search": "Caută versiuni...",
+        "not-found": "Nu s-au găsit versiuni Wine. Apasă pictograma de reîmprospătare pentru a încerca din nou.",
+        "update": "Actualizează"
       },
       "release": "Data de lansare",
-      "size": "Mărime"
+      "size": "Mărime",
+      "notes": "Note"
     },
     "dlc": {
       "actions": "Acțiuni",
       "installDlcs": "Instalați toate DLC-urile",
       "noDlcFound": "Nu s-au găsit DLC",
-      "size": "Mărime"
+      "size": "Mărime",
+      "title": "Titlu"
     },
     "category-settings": {
       "add-new-category": "Adaugă o categorie nouă",
       "remove-category": "Șterge categoria",
       "delete-question": "Continuarea va șterge permanent această categorie și o va elimina de la toate jocurile. Doriți să continuați?",
-      "new-category": "Categorie nouă"
+      "new-category": "Categorie nouă",
+      "cancel": "Anulare",
+      "warning": "Avertizare"
     },
     "window": {
-      "close": "Închide"
+      "close": "Închide",
+      "maximize": "Maximizează fereastra",
+      "minimize": "Minimizează fereastra",
+      "restore": "Restaurează fereastra"
     },
     "tour": {
       "back": "Înapoi",
       "library": {
-        "searchTitle": "Caută"
-      }
+        "searchTitle": "Caută",
+        "actions": "Această bară comută între grilă și listă, sortează de la A la Z, pune primele jocurile instalate, activează bara alfabetică, reîmprospătează biblioteca și reia acest tur.",
+        "actionsTitle": "Acțiuni pentru bibliotecă",
+        "empty": "Biblioteca ta este goală acum. Folosește „Magazine” din bara laterală pentru autentificare, „Adaugă joc” pentru a adăuga orice vrei sau restaurează o copie de rezervă Zero din Setări.",
+        "emptyTitle": "Hai să o umplem",
+        "endTitle": "Distracție plăcută!",
+        "filterControls": "Categoriile și filtrele sunt aici. Categoriile au casete de bifat și arată câte sunt selectate. Filtrele acoperă magazine, platforme și afișare și arată câte sunt active.",
+        "filterControlsTitle": "Categorii și filtre",
+        "gameCardTitle": "Cardul jocului tău",
+        "sectionActions": "Modul consolă deschide interfața pe tot ecranul pentru controler, iar „Adaugă joc” deschide asistentul pentru a adăuga o aplicație, un executabil, un script sau o adresă web.",
+        "sectionActionsTitle": "Modul consolă și Adaugă joc",
+        "welcomeTitle": "Biblioteca ta",
+        "end": {
+          "intro": "Asta e tot! Biblioteca ta este pregătită. Distracție plăcută!"
+        },
+        "gameCard": "Apasă pe un card pentru a deschide pagina jocului, unde îl poți instala, juca și configura. Clic dreapta deschide un meniu rapid cu instalare, editare, favorite, ascundere și altele.",
+        "search": "Căutarea filtrează biblioteca pe măsură ce scrii și sugerează jocuri după nume. Apasă / oriunde în bibliotecă pentru a ajunge la câmp și Esc pentru a ieși.",
+        "welcome": {
+          "intro": "Biblioteca ta reunește toate magazinele conectate. Iată comenzile pe care le vei folosi cel mai des."
+        }
+      },
+      "sidebar": {
+        "general": "În secțiunea „General” găsești biblioteca, magazinele (inclusiv autentificarea), jocurile gratuite și ofertele, descărcările și setările Zero, cu „Părăsește” în partea de jos.",
+        "versionTitle": "Versiune și ajutor",
+        "version": "Apasă pe versiune pentru a citi lista de modificări; butonul cu semnul întrebării de lângă ea reia acest tur.",
+        "welcome": {
+          "intro": "Bun venit în Zero! Această bară laterală este navigarea ta principală pe fiecare ecran."
+        },
+        "welcomeTitle": "Bun venit în Zero",
+        "generalTitle": "General"
+      },
+      "skip": "Omite",
+      "startTour": "Începe turul",
+      "done": "Gata",
+      "next": "Înainte"
     },
     "categories-manager": {
       "add": "Adaugă",
@@ -665,19 +1511,128 @@
       "options": "Opțiuni de Lansare..."
     },
     "emptyLibrary": {
-      "noResultsTitle": "Nu s-au găsit jocuri"
+      "noResultsTitle": "Nu s-au găsit jocuri",
+      "backupHint": "Ai o copie de rezervă Zero? <2>Restaureaz-o și continuă de unde ai rămas</2>.",
+      "description": "<0>Autentifică-te</0> cu conturile tale Epic, GOG.com, Amazon, itch.io sau Zoom și jocurile tale vor apărea aici. Poți adăuga manual și jocuri din alte surse.",
+      "title": "Biblioteca ta este goală.",
+      "noResults": "Filtrele curente nu au dat niciun rezultat."
     },
     "discounts": {
       "filters": {
-        "ageRatingAll": "Toate"
+        "ageRatingAll": "Toate",
+        "genres": "Genuri",
+        "platformAny": "Orice platformă",
+        "showMature": "Arată conținut pentru adulți",
+        "ageRating": "Potrivit pentru vârsta",
+        "ageRatingOption": "PEGI {{age}} sau mai puțin",
+        "features": "Funcții",
+        "featuresPlaceholder": "Orice funcție",
+        "genresPlaceholder": "Orice gen",
+        "hideDlcs": "Ascunde DLC-urile",
+        "hideOwned": "Ascunde jocurile deținute",
+        "pageSize": "Pe pagină",
+        "price": "Preț",
+        "rating": "Evaluare",
+        "releaseYear": "Anul lansării",
+        "sort": "Sortează după",
+        "wishlistOnly": "Doar lista de dorințe",
+        "platform": "Platformă"
       },
       "sidebar": "Jocuri gratuite și oferte",
-      "titleMulti": "Jocuri gratuite și oferte"
+      "titleMulti": "Jocuri gratuite și oferte",
+      "affiliate": {
+        "message": "Această listă provine de la Heroic. Linkurile către Green Man Gaming și Humble sunt linkuri afiliate ale Heroic: cumpărăturile prin ele plătesc Heroic, nu Zero.",
+        "title": "Linkuri afiliate"
+      },
+      "aria": {
+        "pagination": "Paginare",
+        "rating": "Evaluare {{rating}} din 10"
+      },
+      "region": {
+        "auto": "Automat ({{code}})",
+        "countries": {
+          "CA": "Canada",
+          "CN": "China",
+          "FR": "Franța",
+          "IL": "Israel",
+          "JP": "Japonia",
+          "PT": "Portugalia",
+          "TW": "Taiwan",
+          "UA": "Ucraina",
+          "AU": "Australia",
+          "BR": "Brazilia",
+          "CH": "Elveția",
+          "CZ": "Cehia",
+          "DE": "Germania",
+          "DK": "Danemarca",
+          "ES": "Spania",
+          "FI": "Finlanda",
+          "GB": "Regatul Unit",
+          "GR": "Grecia",
+          "HU": "Ungaria",
+          "IT": "Italia",
+          "KR": "Coreea de Sud",
+          "NL": "Țările de Jos",
+          "NO": "Norvegia",
+          "PL": "Polonia",
+          "RO": "România",
+          "RU": "Rusia",
+          "SE": "Suedia",
+          "TR": "Turcia",
+          "US": "Statele Unite",
+          "ZA": "Africa de Sud"
+        },
+        "label": "Regiunea magazinului"
+      },
+      "tabs": {
+        "free": "Jocuri gratuite",
+        "all": "Toate magazinele",
+        "label": "Magazin"
+      },
+      "free": {
+        "empty": "Nu există jocuri gratuite în acest moment.",
+        "error": "Jocurile gratuite nu au putut fi încărcate. Încearcă din nou mai târziu.",
+        "loading": "Se încarcă jocurile gratuite...",
+        "source": "Jocuri gratuite găsite de GamerPower.com",
+        "until": "Gratuit până la {{date}}"
+      },
+      "currency": {
+        "label": "Monedă"
+      },
+      "empty": "Nu există jocuri reduse în acest moment.",
+      "error": "Reducerile nu au putut fi încărcate. Încearcă din nou mai târziu.",
+      "loading": "Se încarcă jocurile reduse...",
+      "noMatches": "Niciun joc nu corespunde filtrelor curente.",
+      "pagination": {
+        "prev": "Anterior"
+      },
+      "sort": {
+        "discount": "Cea mai mare reducere",
+        "priceAsc": "Preț: de la mic la mare",
+        "priceDesc": "Preț: de la mare la mic",
+        "ratingAsc": "Evaluare: de la mică la mare",
+        "ratingDesc": "Evaluare: de la mare la mică",
+        "releaseAsc": "Lansare: de la vechi la nou",
+        "releaseDesc": "Lansare: de la nou la vechi",
+        "trending": "Populare"
+      },
+      "storeBadge": {
+        "gmgDrmHint": "Green Man Gaming: cheie {{drm}}, activată în afara Zero",
+        "gmgHint": "Green Man Gaming: cheie pentru un magazin extern, nu se poate instala prin Zero",
+        "humbleHint": "Humble Bundle: cheie pentru un magazin extern, nu se poate instala prin Zero"
+      }
     },
     "steamgriddb": {
       "error": {
         "no-games": "Nu s-au găsit jocuri",
-        "no-grids": "Nu s-au găsit coperți pentru acest joc."
+        "no-grids": "Nu s-au găsit coperți pentru acest joc.",
+        "grids": "Preluarea imaginilor a eșuat",
+        "search": "Căutarea jocurilor a eșuat, verifică cheia API SteamGridDB și încearcă din nou"
+      },
+      "picker": {
+        "title": "Coperți SteamGridDB",
+        "select-game": "Selectează un joc:",
+        "search": "Caută un joc"
       }
     },
     "console": {
@@ -690,14 +1645,18 @@
         "launch": "Lansează",
         "sort": "Sortează",
         "navigate": "Navigați",
-        "change_store": "Schimbați magazinul"
+        "change_store": "Schimbați magazinul",
+        "change_page": "Schimbă pagina",
+        "hold_quit": "Ține apăsat pentru a ieși",
+        "toggle_installed": "Comută cele instalate"
       },
       "launching": "Se lansează",
       "card": {
         "needsUpdate": "Necesită actualizare"
       },
       "filter": {
-        "all": "Toate"
+        "all": "Toate",
+        "sideload": "Altele"
       },
       "empty": "Nu există jocuri instalate de afișat. Instalează mai întâi un joc.",
       "games": "Jocuri instalate",
@@ -707,10 +1666,12 @@
         "wineLoading": "Se încarcă…",
         "path": "Instalează în",
         "title": "Instalează jocul",
-        "wineMissing": "Neselectat"
+        "wineMissing": "Neselectat",
+        "platform": "Platformă"
       },
       "cancelInstall": {
-        "title": "Anulezi instalarea?"
+        "title": "Anulezi instalarea?",
+        "message": "Acest joc se instalează acum. Anulezi instalarea?"
       },
       "cancelUpdate": {
         "message": "Acest joc se descarcă în prezent. Anulezi actualizarea în curs?",
@@ -718,51 +1679,357 @@
       },
       "removeFromQueue": {
         "message": "Acest joc se află în coada de descărcare. Îl elimini din coadă?"
+      },
+      "close": {
+        "hintSuffix": "3s pentru a închide jocul"
+      },
+      "confirm": {
+        "enter": "Intră în modul consolă",
+        "message": "Modul consolă este o interfață pe tot ecranul, potrivită pentru controler. Bara laterală și butoanele ferestrei vor fi ascunse.",
+        "remember": "Ține minte alegerea mea",
+        "title": "Intri în modul consolă?"
+      },
+      "launchError": "Lansarea jocului a eșuat. Verifică jurnalele pentru detalii.",
+      "launchErrorNotLoggedIn": "Lansarea jocului a eșuat. Trebuie să te autentifici mai întâi în Steam.",
+      "launchErrorPrefix": "Lansarea jocului a eșuat:",
+      "quitHold": {
+        "hintSuffix": "3s pentru a ieși"
+      },
+      "quitting": "Se iese din modul consolă",
+      "cancel": {
+        "hintPrefix": "Ține apăsat",
+        "hintSuffix": "3s pentru a anula"
       }
     },
     "common": {
-      "add": "Adaugă"
+      "add": "Adaugă",
+      "clear_all": "Șterge tot",
+      "confirm": "Confirmă",
+      "duplicate": "Duplică",
+      "edit": "Editează",
+      "remove": "Elimină",
+      "save": "Salvează",
+      "cancel": "Anulare",
+      "warning": "Avertizare"
     },
     "cloudSync": {
       "back": "Înapoi",
       "button": {
         "sync": "Sincronizare",
-        "upload": "Încărcați"
+        "upload": "Încărcați",
+        "keep": "Păstrează",
+        "view": "Vezi",
+        "download": "Descarcă"
       },
       "column": {
         "file": "Fișier",
-        "size": "Mărime"
+        "size": "Mărime",
+        "modified": "Modificat"
       },
-      "never": "Niciodată"
+      "never": "Niciodată",
+      "noFiles": "Nu există fișiere în Steam Cloud pentru acest joc.",
+      "pull": "Descarcă salvările din cloud",
+      "push": "Încarcă salvările locale în cloud",
+      "section": {
+        "actions": "Acțiuni de sincronizare",
+        "files": "Fișiere în cloud"
+      },
+      "state": {
+        "conflicts": "Salvările Steam Cloud sunt în conflict cu acest PC",
+        "failed": "Sincronizarea Steam Cloud a eșuat",
+        "incomplete": "Sincronizare Steam Cloud incompletă",
+        "ok": "Salvările Steam Cloud sunt la zi",
+        "syncing": "Se sincronizează salvările Steam Cloud…",
+        "unknown": "Salvări Steam Cloud: nesincronizate încă"
+      },
+      "sync": "Sincronizează acum (în ambele sensuri)",
+      "syncing": "Se sincronizează… te rugăm să aștepți.",
+      "viewFiles": "Vezi fișierele salvate în cloud",
+      "count": {
+        "conflicts_one": "{{count}} în conflict",
+        "conflicts_few": "{{count}} în conflict",
+        "conflicts_other": "{{count}} în conflict",
+        "failed_one": "{{count}} eșuat",
+        "failed_few": "{{count}} eșuate",
+        "failed_other": "{{count}} eșuate",
+        "skipped_one": "{{count}} omis",
+        "skipped_few": "{{count}} omise",
+        "skipped_other": "{{count}} omise"
+      },
+      "genericIssue": "Ultima sincronizare a avut o problemă.",
+      "hint": {
+        "checking": "Se verifică Steam Cloud…",
+        "cloudCopy": "Copie din cloud de la {{when}}",
+        "cloudEmpty": "Nu există încă nimic în Steam Cloud",
+        "discardCloud": "Renunță la copia din cloud de la {{when}}",
+        "fileCount_one": "{{count}} fișier · {{size}}",
+        "fileCount_few": "{{count}} fișiere · {{size}}",
+        "fileCount_other": "{{count}} de fișiere · {{size}}",
+        "firstUpload": "Creează prima copie în cloud",
+        "lastSync": "Ultima sincronizare {{when}}",
+        "neverSynced": "Nesincronizat încă din Zero",
+        "replaceCloud": "Înlocuiește copia din cloud de la {{when}}"
+      },
+      "keepCloud": "Rezolvă: păstrează salvările Steam Cloud",
+      "keepLocal": "Rezolvă: păstrează salvările de pe acest PC",
+      "lastSync": "Ultima sincronizare: {{when}}"
     },
     "import-export": {
       "back": "Înapoi",
       "close": "Închide",
       "installed-games": "Jocuri instalate",
       "stage": {
-        "globalSettings": "Setări Globale"
+        "globalSettings": "Setări Globale",
+        "libraryCache": "Jocuri instalate și bibliotecă",
+        "playtime": "Timp de joc și istoric",
+        "sideloadLibrary": "Jocuri adăugate manual",
+        "wineMetadata": "Versiuni Wine / Proton",
+        "credentials": "Autentificări în magazine",
+        "categories": "Categorii personalizate",
+        "perGameSettings": "Setări per joc"
       },
       "step3": {
-        "title": "Setări Globale"
+        "title": "Setări Globale",
+        "categories_one": "Importă categoriile personalizate ({{count}})",
+        "categories_few": "Importă categoriile personalizate ({{count}})",
+        "categories_other": "Importă categoriile personalizate ({{count}})",
+        "categoriesHint": "Înlocuiește categoriile personalizate curente cu cele din copia de rezervă.",
+        "none": "Această copie de rezervă nu conține setări generale.",
+        "overwrite": "Suprascrie setările generale curente",
+        "overwriteBody": "Oprit implicit. Activează pentru a înlocui setările Zero curente cu cele din copia de rezervă.",
+        "playtime_one": "Importă timpul de joc și istoricul ({{count}} joc)",
+        "playtime_few": "Importă timpul de joc și istoricul ({{count}} jocuri)",
+        "playtime_other": "Importă timpul de joc și istoricul ({{count}} de jocuri)",
+        "playtimeHint": "Actualizează istoricul local cu datele din copia de rezervă. Celelalte jocuri rămân neschimbate.",
+        "toggle": "Importă setările generale"
       },
       "step6": {
         "prefixPath": "Prefix Wine",
-        "wine-downloadable": "Se poate descărca"
+        "wine-downloadable": "Se poate descărca",
+        "allGood": "Toate căile de instalare și versiunile Wine există pe acest sistem.",
+        "downloadMissing": "Descarcă din nou jocurile lipsă selectate după import",
+        "installedOKHint": "Aceste jocuri erau instalate pe sistemul sursă, iar dosarele lor există încă pe acest calculator. Vor fi înregistrate din nou așa cum sunt.",
+        "installedOKSummary_one": "Jocuri găsite și pregătite ({{count}})",
+        "installedOKSummary_few": "Jocuri găsite și pregătite ({{count}})",
+        "installedOKSummary_other": "Jocuri găsite și pregătite ({{count}})",
+        "installPathsHint": "Dosarele de instalare ale acestor jocuri nu sunt pe acest sistem. Descarcă din nou jocurile dorite. Cele nebifate rămân în listă cu calea originală (nevalidă).",
+        "installPathsSummary_one": "Jocuri fără cale de instalare ({{count}})",
+        "installPathsSummary_few": "Jocuri fără cale de instalare ({{count}})",
+        "installPathsSummary_other": "Jocuri fără cale de instalare ({{count}})",
+        "prefixPathsHint": "Alege ce se întâmplă cu fiecare prefix. Trecerea la prefixul implicit este de obicei cea mai simplă soluție.",
+        "prefixPathsSummary_one": "Jocuri fără prefix Wine ({{count}})",
+        "prefixPathsSummary_few": "Jocuri fără prefix Wine ({{count}})",
+        "prefixPathsSummary_other": "Jocuri fără prefix Wine ({{count}})",
+        "title": "Bibliotecă și sistem",
+        "wineHint": "Aceste versiuni erau instalate pe sistemul sursă, dar lipsesc aici. Alege ce descarci. Versiunile care nu mai sunt disponibile sunt dezactivate.",
+        "wineSummary_one": "Versiuni Wine / Proton lipsă ({{count}})",
+        "wineSummary_few": "Versiuni Wine / Proton lipsă ({{count}})",
+        "wineSummary_other": "Versiuni Wine / Proton lipsă ({{count}})",
+        "wine-unavailable": "Indisponibil"
       },
       "steps": {
-        "global-settings": "Setări Globale"
+        "global-settings": "Setări Globale",
+        "library-system": "Bibliotecă și sistem",
+        "pick-file": "Alege o copie de rezervă",
+        "summary": "Rezumat",
+        "done": "Gata",
+        "per-game": "Setări per joc",
+        "credentials": "Autentificări în magazine"
       },
-      "wine-versions": "Versiuni Wine"
+      "wine-versions": "Versiuni Wine",
+      "action": {
+        "browse": "Răsfoiește",
+        "defaultPrefix": "Folosește prefixul implicit",
+        "ignore": "Păstrează"
+      },
+      "apply": "Aplică copia de rezervă",
+      "applying": "Se aplică...",
+      "categories": "Categorii personalizate",
+      "created": "Creat",
+      "different-platform": "diferit de cel curent ({{current}})",
+      "export": {
+        "done": "Salvat în",
+        "failed": "Exportul a eșuat",
+        "filename": "Nume de fișier",
+        "hint": "Adună setările, autentificările și biblioteca Zero într-un singur fișier zip pe care îl poți restaura mai târziu sau muta pe alt calculator.",
+        "output": "Dosar de ieșire",
+        "output-placeholder": "Alege un dosar...",
+        "pickDir": "Alege unde se salvează copia de rezervă",
+        "run": "Exportă",
+        "running": "Se exportă...",
+        "summary_one": "{{count}} din {{total}} inclus",
+        "summary_few": "{{count}} din {{total}} incluse",
+        "summary_other": "{{count}} din {{total}} incluse",
+        "title": "Exportă Zero"
+      },
+      "import": {
+        "hint": "Pornește un asistent pas cu pas pentru a previzualiza și aplica o copie de rezervă Zero exportată anterior.",
+        "open": "Deschide asistentul de import",
+        "row": "Restaurează dintr-o copie de rezervă",
+        "title": "Importă o copie de rezervă Zero"
+      },
+      "invalid-backup": "Acest fișier nu este o copie de rezervă Zero validă.",
+      "pick-backup": "Alege o arhivă de rezervă Zero",
+      "platform-limitations": {
+        "paths": "Căile de instalare din alt sistem de operare nu sunt de obicei valide, așa că jocurile importate ar putea necesita reinstalare sau corectarea căii la pașii următori.",
+        "settings": "Setările generale pot face referire la instrumente și dosare care nu există aici. Verifică-le înainte de a suprascrie setările curente.",
+        "title": "Importul între platforme are limitări",
+        "wine": "Versiunile Wine/Proton, prefixurile și setările aferente se aplică doar pe Linux și macOS. Pe Windows sunt omise.",
+        "works": "Autentificările în magazine, biblioteca, jocurile adăugate manual și categoriile personalizate funcționează pe orice platformă."
+      },
+      "rollback": {
+        "confirm-message": "Aceasta anulează modificările de setări, autentificări și bibliotecă făcute de ultimul import. Acțiunea nu poate fi anulată.",
+        "confirm-title": "Anulezi ultimul import?",
+        "done": "Import anulat. Repornește Zero pentru a aplica toate modificările.",
+        "failed": "Anularea a eșuat",
+        "hint": "Starea anterioară a fost salvată la ultimul import. Folosește acest buton pentru a reveni la ea.",
+        "run": "Anulează ultimul import",
+        "running": "Se anulează...",
+        "saved": "Salvat"
+      },
+      "step1": {
+        "found": "Copii de rezervă găsite în {{folder}}",
+        "hint": "Alege o arhivă de rezervă (.zip) exportată din Zero. Copiile din dosarul implicit sunt listate mai jos.",
+        "none": "Nu s-au găsit copii de rezervă Zero în acest dosar. Poți căuta în altă parte.",
+        "placeholder": "Nicio copie de rezervă selectată",
+        "title": "Selectează o copie de rezervă de importat"
+      },
+      "step2": {
+        "title": "Rezumatul copiei de rezervă"
+      },
+      "step4": {
+        "deselectAll": "Deselectează tot",
+        "filter": "Filtrează jocurile",
+        "selectAllGames": "Selectează toate jocurile",
+        "selected": "{{selected}} din {{total}} selectate",
+        "title": "Setări per joc de importat",
+        "none": "Niciun joc nu corespunde filtrului.",
+        "selectAll": "Selectează tot"
+      },
+      "step5": {
+        "found": "Găsit în copia de rezervă",
+        "hint": "Datele de autentificare se importă ca atare. Dacă au expirat, ți se va cere să te autentifici din nou când deschizi magazinul.",
+        "include": "Include",
+        "missing": "Nu este în copia de rezervă",
+        "title": "Autentificări în magazine"
+      },
+      "step7": {
+        "failure": "Unii pași nu au putut fi finalizați",
+        "queued_one": "{{count}} joc a fost adăugat în coada de descărcare.",
+        "queued_few": "{{count}} jocuri au fost adăugate în coada de descărcare.",
+        "queued_other": "{{count}} de jocuri au fost adăugate în coada de descărcare.",
+        "restart-body": "Unele setări sunt păstrate în memorie și intră în vigoare doar după repornire.",
+        "restart-btn": "Repornește acum",
+        "restart-title": "Repornește Zero pentru a aplica toate modificările",
+        "rollback-hint": "Starea anterioară a fost salvată. Poți anula acest import mai târziu din Setări > Import/Export.",
+        "success": "Copie de rezervă aplicată",
+        "wine-busy-hint": "Așteaptă finalizarea instalării Wine / Proton",
+        "wine-progress-body": "Te rugăm să aștepți. Repornirea și închiderea sunt dezactivate până când se instalează toate versiunile selectate.",
+        "wine-progress-title": "Se instalează versiunea Wine / Proton ({{current}}/{{total}})"
+      },
+      "summaryProperty": "Proprietate",
+      "validating": "Se verifică...",
+      "wizard-title": "Importă copia de rezervă Zero",
+      "next": "Înainte",
+      "per-game": "Setări per joc",
+      "platform": "Platformă",
+      "summaryValue": "Valoare",
+      "version": "Versiune Zero"
     },
     "zoom": {
       "collections": {
-        "close": "Închide"
+        "close": "Închide",
+        "changePlatform": "Schimbă platforma",
+        "description": "Acest produs include mai multe fișiere. Alege ce vrei să instalezi.",
+        "loadError": "Fișierele nu au putut fi încărcate.",
+        "loading": "Se încarcă fișierele…",
+        "noBuild": "Nu există fișiere de joc pentru această platformă.",
+        "noBuildHint": "Alege altă platformă pentru a-i vedea fișierele.",
+        "noFiles": "Acest produs nu are fișiere de instalat.",
+        "selectedTotal": "Selectat: {{size}}",
+        "selectOne": "Selectează cel puțin un fișier de joc pentru a continua.",
+        "title": "Selectează fișierele de instalat",
+        "extrasGroup": "Extra",
+        "extrasSummary_one": "{{count}} fișier · {{size}}",
+        "extrasSummary_few": "{{count}} fișiere · {{size}}",
+        "extrasSummary_other": "{{count}} de fișiere · {{size}}",
+        "gameGroup": "Fișierele jocului",
+        "retry": "Încearcă din nou"
       }
     },
     "carousel": {
       "next": "Imaginea următoare",
-      "previous": "Imaginea anterioară"
-    }
+      "previous": "Imaginea anterioară",
+      "close": "Închide vizualizarea pe tot ecranul",
+      "expand": "Vezi imaginea pe tot ecranul",
+      "loading": "Se încarcă imaginea",
+      "pause": "Pune prezentarea pe pauză",
+      "play": "Pornește prezentarea",
+      "position": "{{index}} din {{total}}",
+      "roleDescription": "carusel",
+      "show": "Arată imaginea {{index}}",
+      "slide": "diapozitiv"
+    },
+    "humble": {
+      "no_executable": "Zero nu a găsit un executabil pentru acest joc Humble. Setează-l în setările jocului.",
+      "thirty_two_bit": "Acest joc este o versiune Intel pe 32 de biți și nu poate rula pe această versiune de macOS. Poți încerca versiunea Windows cu Wine din fereastra de instalare."
+    },
+    "offline-message": {
+      "hint-label": "Detalii despre verificarea conexiunii",
+      "ignore": "Ignoră",
+      "offline": "Deconectat",
+      "hint": "Verificăm conexiunea la:{{newline}}github.com,{{newline}}gog.com,{{newline}}store.epicgames.com și{{newline}}cloudflare-dns.com",
+      "offline-retry-in": "Fără conexiune. Se reîncearcă în {{seconds}} secunde.",
+      "retrying": "Se reîncearcă"
+    },
+    "queue": {
+      "label": {
+        "downloaded": "Descărcat",
+        "failed": "Eșuat",
+        "paused": "În pauză",
+        "preparing": "Se pregătește",
+        "updated": "Actualizat",
+        "clear": "Golește lista",
+        "downloading": "Se descarcă",
+        "empty": "Nimic de descărcat",
+        "finished": "Finalizat",
+        "queued": "În coadă"
+      }
+    },
+    "sidebar": {
+      "pin": "Fixează bara laterală deschisă",
+      "unpin": "Anulează fixarea barei laterale",
+      "console": "Mod consolă"
+    },
+    "changelog": {
+      "view_full": "Vezi toate modificările pe GitHub"
+    },
+    "General": "General",
+    "wineExplanation": {
+      "gpt": "Game Porting Toolkit este dezvoltat de Apple și recomandat pentru Mac-uri Apple Silicon (M1 și mai noi). Funcționează cel mai bine cu jocuri noi care folosesc DX12.",
+      "proton-cachyos": "Proton-CachyOS este o variantă Proton întreținută de echipa CachyOS. Include instrumente suplimentare precum DXVK-Sarek și D7VK.",
+      "proton-ge": "GE-Proton este o variantă Proton creată de Glorious Eggroll. Este gândită pentru folosire împreună cu umu (implicit în Zero).",
+      "wine-crossover": "Wine-Crossover se bazează pe proiectul Wine open source al CrossOver și este recomandat pentru Mac-uri Intel și pentru jocuri DX11 sau mai vechi.",
+      "wine-staging-macos": "Wine-Staging-macOS se bazează pe proiectul Wine principal și este recomandat pentru Mac-uri Intel și pentru jocuri DX11 sau mai vechi, mai ales împreună cu DXMT."
+    },
+    "winetricks": {
+      "loading-available": "Se încarcă componentele disponibile ...",
+      "no-components": "Nicio componentă disponibilă",
+      "installed": "Componente instalate:",
+      "installing": "Instalare în curs: {{component}}",
+      "nothingYet": "Winetricks nu a instalat încă nimic",
+      "openGUI": "Deschide interfața winetricks",
+      "search": "Caută fonturi sau componente",
+      "install": "Instalează",
+      "loading": "Se încarcă"
+    },
+    "label": {
+      "loading": "Se încarcă"
+    },
+    "please-wait": "Te rugăm să aștepți...",
+    "uncategorized": "Fără categorie",
+    "next": "Înainte",
+    "Other": "Altele"
   },
   "gamepage": {
     "box": {
@@ -776,7 +2043,19 @@
       "move": {
         "message": "Acest lucru poate dura mult timp, ești sigur?",
         "path": "Alege unde dorești să muți",
-        "title": "Mută instalarea jocului"
+        "title": "Mută instalarea jocului",
+        "steam-close": "Închide Steam dacă rulează. Repornește doar dacă rula înainte.",
+        "steam-destination": "Destinație",
+        "steam-no-destination": "Nu există alt dosar de bibliotecă Steam în care să fie mutat jocul. Adaugă mai întâi o unitate în Steam.",
+        "steam-confirm": "Mută",
+        "steam-duplicate": {
+          "keep-destination": "Păstrează copia de la destinație",
+          "keep-source": "Păstrează copia curentă",
+          "message": "{{game}} este deja instalat în biblioteca de destinație:\n{{destination}}\n\nCe copie vrei să păstrezi? Cealaltă va fi ștearsă.",
+          "title": "Joc deja instalat"
+        },
+        "steam-source": "Locația curentă",
+        "steam-warning": "Reține că poate dura mult. Steam trebuie să fie închis în timpul mutării."
       },
       "no": "NU",
       "repair": {
@@ -791,14 +2070,18 @@
         "image": "Selectează Imagine"
       },
       "sideload": {
-        "exe": "Selectare Executabil"
+        "exe": "Selectare Executabil",
+        "launcher-exe": "Selectează executabilul lansatorului"
       },
       "stopInstall": {
         "keepInstalling": "Continuați să instalați",
         "message": "Doriți să PĂSTRAȚI fișierele descărcate?",
         "title": "Opriți instalarea?",
         "removeFromQueue": "Elimină din coadă",
-        "titleQueued": "Eliminați din coadă?"
+        "titleQueued": "Eliminați din coadă?",
+        "messageQueued": "Nu s-a descărcat încă nimic, deci eliminarea din coadă nu șterge nimic.",
+        "stopDeleteFiles": "Oprește și șterge fișierele",
+        "stopKeepFiles": "Oprește și păstrează fișierele"
       },
       "uninstall": {
         "checkbox": "Eliminarea prefixului: {{prefix}}{{newLine}}Notă: Acest lucru nu poate fi anulat și se vor șterge fișierele de salvare fără backup.",
@@ -808,7 +2091,9 @@
         "prefix_warning": "Prefixul Wine pentru acest joc este prefixul implicit. Dacă vrei cu adevărat să-l ștergi, trebuie să o faci manual.",
         "dlc": "Doriți să dezinstalați „{{title}}” (DLC)?",
         "cannotUninstallEpic": "Jocurile Epic nu pot fi dezinstalate în timp ce alt joc Epic este în curs de instalare.",
-        "gameIsRunning": "{{title}} rulează. Inchide jocul pentru a-l dezinstala."
+        "gameIsRunning": "{{title}} rulează. Inchide jocul pentru a-l dezinstala.",
+        "steam_restart": "Steam se închide cât timp jocul este eliminat și repornește dacă rula înainte.",
+        "shared_prefix_warning": "Acest joc folosește prefixul lansatorului, care poate fi folosit și de alte jocuri scanate. Elimină lansatorul pentru a șterge acel prefix."
       },
       "update": {
         "message": "Acest joc are o actualizare, vrei să actualizezi acum?",
@@ -820,7 +2105,8 @@
       "ok": "OK",
       "offline_warning": {
         "playAnyway": "Joacă oricum",
-        "title": "Avertisment offline"
+        "title": "Avertisment offline",
+        "message": "Acest joc s-ar putea să nu funcționeze corect fără conexiune. Vrei să joci oricum?"
       },
       "selectLaunchOption": {
         "title": "Selectați opțiunea de lansare ({{seconds}}s)",
@@ -829,6 +2115,10 @@
       "sync": {
         "force_download_warning": "Salvările locale vor fi șterse. Doriți să continuați?",
         "force_upload_warning": "Salvările din cloud vor fi suprascrise. Doriți să continuați?"
+      },
+      "cancel": "Anulare",
+      "warning": {
+        "title": "Avertizare"
       }
     },
     "button": {
@@ -860,7 +2150,21 @@
       "changelog": "Arată Jurnalul modificărilor",
       "play": "Joacă",
       "edit-game": "Editează jocul",
-      "back": "Înapoi"
+      "back": "Înapoi",
+      "backToLibrary": "Înapoi la bibliotecă",
+      "run-installer": {
+        "subtitle": "Jocul vine cu un program de instalare pe care trebuie să îl rulez înainte de a juca",
+        "title": "Rulează instalarea"
+      },
+      "skip-installer": {
+        "subtitle": "Am deja un executabil cu care pot juca jocul",
+        "title": "Omite"
+      },
+      "skip-waiting": "Omite așteptarea",
+      "steamStore": "Deschide pagina Steam",
+      "favourite": "Adaugă la Favorite",
+      "unfavourite": "Elimină din Favorite",
+      "next": "Înainte"
     },
     "cloud_save_unsupported": "Neacceptat",
     "disabled": "Dezactivat",
@@ -893,7 +2197,22 @@
       "achievements": "Realizări",
       "about": "Despre",
       "detailsSection": "Detalii",
-      "installation": "Instalare"
+      "installation": "Instalare",
+      "appLogoAlt": "Sigla Zero Game Launcher",
+      "backgroundAlt": "Imagini pentru {{title}}",
+      "coverAlt": "Coperta pentru {{title}}",
+      "hiddenAchievement": "Realizare ascunsă",
+      "info": "Informații",
+      "logoAlt": "Sigla {{title}}",
+      "openStorePage": "Deschide pagina jocului",
+      "screenshots": "Capturi de ecran",
+      "showLess": "Arată mai puțin",
+      "hoursPlayedShort": "{{hours}} ore",
+      "screenshotAlt": "Captura de ecran {{index}} din {{title}}",
+      "showMore": "Arată mai mult",
+      "tabs": "Informații despre joc",
+      "getting-download-size": "Se obține dimensiunea descărcării",
+      "getting-install-size": "Se obține dimensiunea instalării"
     },
     "gamecard": {
       "moving": "Se mută",
@@ -914,7 +2233,20 @@
       "game-scores": "Scoruri de joc",
       "protondb-compatibility-info": "Nivelul de compatibilitate cu Proton",
       "steamdeck-compatibility-info": "Compatibilitate cu SteamDeck",
-      "third-party-app": "Manager Third-Party"
+      "third-party-app": "Manager Third-Party",
+      "developer": "Dezvoltator",
+      "dlc": {
+        "disabled": "Dezactivat. Apasă pentru activare",
+        "enabled": "Activat. Apasă pentru dezactivare",
+        "notBought": "Nu îl deții"
+      },
+      "steamdeck": {
+        "playable": "Jucabil",
+        "unknown": "Necunoscut",
+        "verified": "Verificat",
+        "unsupported": "Neacceptat"
+      },
+      "scoreNotAvailable": "Indisponibil"
     },
     "install": {
       "disk-space-left": "Spațiu disponibil",
@@ -928,28 +2260,66 @@
         "disabled_installation": "Acest joc folosește software anticheat care nu este compatibil cu sistemul tău de operare sau suportul nu a fost activat de dezvoltatorii jocului. Asta înseamnă că funcțiile multiplayer nu vor funcționa, iar tu (sau echipa Zero) nu puteți face nimic în privința asta. <br /><br /> Pentru a instala acest joc și a-l încerca oricum, mergi la Setări, Avansat și bifează opțiunea de a permite instalarea jocurilor cu anticheat defect sau refuzat. <br /><br />Reține că nu există nicio soluție pentru asta și vei risca să fii restricționat (Ban Permanent) în joc.",
         "install_anyway": "Da (Ințeleg că funcțiile multiplayer nu vor funcționa)",
         "multiplayer_message": "Suportul pentru anti-cheat este defect sau refuzat. Jocul se poate deschide, dar funcțiile multiplayer nu vor funcționa. Doriți să îl instalați oricum?",
-        "title": "Anti-cheat defect/refuzat"
+        "title": "Anti-cheat defect/refuzat",
+        "ok": "OK"
       },
       "tabs": {
         "dlcs": "DLC-uri",
-        "installation": "Instalare"
+        "installation": "Instalare",
+        "ariaLabel": "Secțiuni de instalare",
+        "components": "Componente"
       },
       "steam": {
-        "install-steam": "Instalează Steam"
-      }
+        "install-steam": "Instalează Steam",
+        "checking-windows-steam": "Se verifică Windows Steam…",
+        "open-settings": "Deschide setările Steam",
+        "open-windows-steam": "Deschide Windows Steam",
+        "windows-installed": "Windows Steam este instalat. Autentifică-te în el înainte de instalare.",
+        "windows-not-installed": "Windows Steam nu este instalat. Instalează-l pentru a juca jocuri Steam pe macOS.",
+        "windows-not-signed-in": "Autentifică-te în Windows Steam pentru a-i găsi dosarele de bibliotecă.",
+        "windows-sign-in-opened": "Autentifică-te în fereastra Windows Steam.",
+        "windows-signed-in": "Ești autentificat în Windows Steam.",
+        "windows-unsupported": "Această versiune Aurelia nu poate rula Windows Steam.",
+        "install-windows-steam": "Instalează Windows Steam",
+        "sign-in-windows-steam": "Autentificare în Windows Steam",
+        "windows-steam-open": "Windows Steam este deschis. Autentifică-te în acea fereastră."
+      },
+      "free": "gratuit",
+      "humble-windows-warning": {
+        "continue": "Continuă",
+        "continue-no-again": "Continuă și nu mai arăta",
+        "intro": "Programele de instalare Humble Bundle pot afișa propriul asistent sau pot ignora calea de instalare aleasă în Zero.",
+        "pick_folder": "Dacă programul de instalare cere un dosar, alege exact această cale ca Zero să găsească jocul după aceea:",
+        "title": "Urmează instalarea unui joc Humble Bundle"
+      },
+      "components": {
+        "required": "Obligatoriu"
+      },
+      "linux-arm-native-warning": "Jocurile native Linux sunt făcute pentru x86_64 și au nevoie de un emulator precum FEX pentru a rula pe ARM. Se recomandă instalarea versiunii Windows.",
+      "steam-no-libraries": "Nu s-au găsit dosare de bibliotecă Steam. Adaugă mai întâi o unitate în Steam.",
+      "steam-path": "Cale De Instalare (biblioteca Steam)",
+      "steam-single-library": "Acest joc va fi instalat în biblioteca ta Steam",
+      "flatpak-path-not-writtable": "Eroare: accesul sandbox la această cale nu este permis, se vor pierde date."
     },
     "label": {
       "game": {
-        "not-installable-game": "Jocul NU este instalabil"
+        "not-installable-game": "Jocul NU este instalabil",
+        "third-party-game": "Joc terț NESUPORTAT"
       },
       "playing": {
         "start": "Joacă Acum",
-        "stop": "În joc (Oprește)"
+        "stop": "În joc (Oprește)",
+        "start_with_logs_hint": "Lansează jocul și înregistrează un jurnal detaliat, util când trebuie să raportezi o problemă",
+        "start_with_logs": "Joacă cu jurnal"
       },
       "saves": {
         "syncing": "Se sincronizează salvările"
       },
-      "launching": "Se lansează"
+      "launching": "Se lansează",
+      "steam-family-share": "Partajare în familie Steam",
+      "redist": "Se instalează pachetele redistribuibile",
+      "winetricks": "Se instalează pachetele Winetricks",
+      "releaseDate": "Data de lansare"
     },
     "report_problem": "Raportați o problemă la rularea acestui joc",
     "sdl": {
@@ -957,35 +2327,166 @@
     },
     "sideload": {
       "info": {
-        "broser": "URL-ul browserului"
+        "broser": "URL-ul browserului",
+        "game-executable": "Executabilul jocului",
+        "launcher-exe": "Zero a identificat executabilele din acest prefix, dar această intrare trebuie să pornească lansatorul ({{title}}). Nu selecta aici executabilul unui joc. Jocurile instalate pot fi adăugate mai târziu cu „Scanează jocurile” pe pagina lansatorului.",
+        "launcher-exe-label": "Executabilul lansatorului",
+        "launcher-shortcuts-hint": "Zero a găsit executabilele de mai jos. Păstrează selectat lansatorul ({{title}}). Jocurile se adaugă mai târziu cu „Scanează jocurile”.",
+        "launcher-shortcuts-title": "Programe detectate: alege lansatorul",
+        "no-proton-shortcuts": {
+          "subtitle": "Zero nu a detectat programe instalate. Selectează manual executabilul.",
+          "title": "Nicio scurtătură găsită"
+        },
+        "proton-shortcuts": "Programe detectate",
+        "store-app": "Sau o aplicație Microsoft Store instalată",
+        "target": "Ce să pornească: un program, script, scurtătură sau link",
+        "cover-hint": "Copertă/banner (apasă pe imagine pentru a căuta pe SteamGridDB)",
+        "image-hint": "Copertă pătrată (apasă pe imagine pentru a căuta pe SteamGridDB)",
+        "fullscreen": "Lansează pe tot ecranul (F11 pentru ieșire)",
+        "title": "Titlul jocului/aplicației",
+        "useragent": "User agent personalizat",
+        "launcher-exe-placeholder": "Executabilul lansatorului",
+        "exe": "Selectare Executabil"
       },
       "placeholder": {
         "image": "Lipește adresa URL a unei imagini sau selectează una de pe computer",
-        "url": "Lipiți adresa URL a jocului aici"
+        "url": "Lipiți adresa URL a jocului aici",
+        "store-app": "Alege o aplicație",
+        "target": "C:\\Games\\game.exe sau uplay://launch/16232/1",
+        "title": "Adaugă un titlu pentru joc/aplicație",
+        "useragent": "Scrie aici un user agent personalizat pentru această aplicație sau acest joc de browser"
       },
       "step": {
         "compat": "Compatibilitate",
         "finish": "Finalizare",
-        "install": "Instalare"
+        "install": "Instalare",
+        "compat-desc": "Configurare Wine / Proton",
+        "finish-desc": "Executabil și opțiuni",
+        "images": "Imagini",
+        "images-desc": "Copertă și banner",
+        "install-desc": "Rulează programul de instalare",
+        "meta": "Metadate",
+        "meta-desc": "Nume și platformă"
       },
       "presets": {
         "step": {
-          "install": "Instalare"
+          "install": "Instalare",
+          "install-desc": "Descarcă și rulează programul de instalare",
+          "install-options": "Opțiuni de instalare",
+          "options-desc": "Executabil și opțiuni de lansare",
+          "setup": "Configurare",
+          "setup-desc": "Prefix și versiune Wine",
+          "install-options-desc": "Instalare silențioasă",
+          "options": "Opțiuni"
         },
         "closing": {
-          "cancel": "Continuă instalarea"
+          "cancel": "Continuă instalarea",
+          "continue": "Închide oricum",
+          "message": "Programul de instalare încă rulează. Închizi oricum fereastra? Poate continua în fundal.",
+          "title": "Instalarea este încă în curs"
         },
         "installed": "Instalat",
         "add": "Adaugă",
-        "badge-launcher": "Lansator"
+        "badge-launcher": "Lansator",
+        "add-again": "Adaugă din nou",
+        "badge-web": "Aplicație web",
+        "battlenet": {
+          "description": "Lansatorul Blizzard pentru World of Warcraft, Diablo, Overwatch și altele."
+        },
+        "check-again": "Verifică din nou",
+        "continue": "Continuă oricum",
+        "custom": {
+          "description": "Folosește orice executabil, script sau adresă web.",
+          "store-hint": "Jocurile Epic, GOG și Amazon se importă din bibliotecă după autentificare, nu se adaugă aici.",
+          "title": "Adaugă o aplicație, un joc sau un script propriu",
+          "action": "Personalizat"
+        },
+        "detecting": "Se caută aplicația instalată…",
+        "disclaimer-short": "Șabloanele descarcă programul oficial de instalare direct de la producător. Nu sunt incluse programe terțe.",
+        "done": "Executabil găsit, poți finaliza configurarea.",
+        "downloading": "Se descarcă programul de instalare…",
+        "downloading-hint": "Zero descarcă {{title}} direct de pe serverul oficial al producătorului. Nimic nu este inclus în aplicație.",
+        "ea-app": {
+          "description": "Lansatorul Electronic Arts pentru jocurile EA.",
+          "note": "Aplicația EA are nevoie de o versiune Wine recentă. Dacă instalarea eșuează, încearcă altă versiune Wine sau Proton la pasul de configurare."
+        },
+        "error": {
+          "description": "Zero nu a putut finaliza configurarea pentru {{title}}. Încearcă din nou sau selectează manual executabilul.",
+          "title": "Ceva nu a mers bine"
+        },
+        "installed-warning": {
+          "message": "Dacă continui, șablonul rulează din nou și poate reinstala sau suprascrie fișiere în {{prefix}}. Poți schimba prefixul la pasul următor.",
+          "no-prefix-message": "Dacă continui, șablonul rulează din nou. Poți ajusta configurarea la pasul următor.",
+          "title": "{{title}} este deja instalat"
+        },
+        "macos-installer-notice": "macOS: la final, programul de instalare pornește {{title}}. Fereastra poate rămâne goală, deoarece nu folosește setările grafice Zero. Închide-o, finalizează configurarea și pornește {{title}} din Zero.",
+        "macos-requires-crossover": "macOS: acest lansator are nevoie de versiunea comercială CrossOver. Versiunile Wine gratuite îl pot instala, dar fereastra lui nu se deschide.",
+        "next-steps": "Deschide {{title}}, autentifică-te, instalează acolo un joc, apoi revino la această pagină și folosește „Scanează jocurile” pentru a-l adăuga în Zero.",
+        "not-found": {
+          "description": "Instalarea s-a încheiat, dar Zero nu a găsit {{title}} în prefixul Wine. Încearcă din nou sau selectează manual executabilul.",
+          "title": "Aplicația instalată nu a fost găsită"
+        },
+        "or-use-presets": "Sau folosește unul dintre șabloanele noastre",
+        "prefix-warning": {
+          "message": "Zero a găsit un prefix existent la {{prefix}}. Dacă continui, va fi refolosit. Îl poți schimba la pasul următor.",
+          "title": "Există deja un prefix Wine"
+        },
+        "preparing": "Se pregătește programul de instalare…",
+        "retry-interactive": "Rulează instalarea cu fereastră",
+        "running": {
+          "description": "Finalizează instalarea în fereastra care tocmai s-a deschis. Dacă la final pornește {{title}}, închide-l ca Zero să poată continua. Poți continua și acum și alege manual executabilul.",
+          "title": "Finalizează instalarea {{title}}",
+          "waiting-log": "Se așteaptă mesaje de la programul de instalare…"
+        },
+        "scan-platform-note": "Scanarea jocurilor instalate este disponibilă momentan doar pe Linux și macOS. Pe Windows, adaugă deocamdată jocurile manual.",
+        "select-manually": "Selectează manual executabilul",
+        "silent-install": {
+          "description": "Rulează instalarea fără a-i arăta fereastra. Dezactivează dacă instalarea silențioasă eșuează.",
+          "title": "Instalare silențioasă"
+        },
+        "subtitle": "Începe de la un șablon sau adaugă propriul executabil ori o adresă web.",
+        "title": "Adaugă un joc sau o aplicație",
+        "ubisoft-connect": {
+          "description": "Lansatorul Ubisoft pentru Assassin's Creed, Far Cry și altele.",
+          "note": "Ubisoft Connect nu funcționează cu orice versiune Wine. Dacă nu pornește, încearcă altă versiune."
+        },
+        "xbox-cloud": {
+          "description": "Joacă jocuri Xbox din cloud într-o fereastră dedicată pe tot ecranul.",
+          "note": "Xbox Cloud Gaming este suportat oficial în Edge și Chrome pe Windows și macOS. Pe Linux, Microsoft poate bloca transmisia, iar suportul pentru controler depinde de sistemul tău."
+        },
+        "retry": "Încearcă din nou",
+        "warning": {
+          "continue": "Continuă oricum",
+          "cancel": "Anulare"
+        },
+        "cancel": "Anulare"
       },
       "advanced": {
-        "title": "Avansat"
+        "title": "Avansat",
+        "hint": "Opțional. Configurează dependențele Wine, UMU GAMEID și variabilele de mediu înainte de instalare.",
+        "umu-info": "UMU folosește GAMEID pentru a aplica corecții Proton și date despre magazin. Setează-l când jocul sau lansatorul lipsește din baza de date UMU.",
+        "umu-placeholder": "Lasă gol pentru valoarea implicită",
+        "winetricks": "Rulează winetricks",
+        "winetricks-description": "Instalează dependențe Wine în prefixul selectat. Sunt folosite de programul de instalare și apoi de aplicație."
+      },
+      "images": {
+        "heading": "Alege coperta jocului",
+        "preview": "Previzualizare",
+        "subheading": "Alege o copertă pătrată și un banner sau caută pe SteamGridDB"
+      },
+      "install": {
+        "installing": "Se instalează {{title}}…",
+        "waiting-log": "Se așteaptă mesaje de la programul de instalare…"
+      },
+      "field": {
+        "title": "Titlu"
       }
     },
     "specs": {
       "minimum": "Minim",
-      "recommended": "Recomandat"
+      "recommended": "Recomandat",
+      "notes": "Note",
+      "other": "Altele"
     },
     "status": {
       "hasUpdates": "Versiune nouă disponibilă!",
@@ -1004,7 +2505,21 @@
       "gog-goodie": "Acest joc nu pare a fi instalabil. Verificați conținutul descărcabil pe https://gog.com/account",
       "goodie": "Nu se poate instala",
       "importing": "Se importă",
-      "moving-short": "Se mută"
+      "moving-short": "Se mută",
+      "delisted": "Retras de la vânzare",
+      "removed": "Eliminat",
+      "gameNotAvailable": "Joc indisponibil",
+      "notSupported": "Nesuportat",
+      "notSupportedGame": "Nesuportat",
+      "redist": "Se instalează pachetele redistribuibile ({{redist}})",
+      "this-game-uses-third-party": "Acest joc folosește un lansator terț care nu este încă suportat",
+      "uninstalling": "Se dezinstalează",
+      "winetricks": "Se aplică corecțiile Winetricks",
+      "moving-preparing": "Se pregătește",
+      "paused": "În pauză",
+      "downloading": "Se descarcă",
+      "queued": "În coadă",
+      "unavailable": "Indisponibil"
     },
     "submenu": {
       "addShortcut": "Adaugă comandă rapidă",
@@ -1020,7 +2535,8 @@
       "store": "Pagina magazinului",
       "verify": "Verificați și Reparați",
       "logs": "Jurnale",
-      "categories": "Categorii"
+      "categories": "Categorii",
+      "options": "Opțiuni"
     },
     "help": {
       "cloud_save_unsupported": "Acest joc nu acceptă salvări în cloud. Aceste informații sunt furnizate de dezvoltatorii jocului. Unele jocuri implementează propriul sistem de salvare în cloud.",
@@ -1032,7 +2548,25 @@
       }
     },
     "modifyInstall": {
-      "dlcsCollapsible": "DLC-uri"
+      "dlcsCollapsible": "DLC-uri",
+      "redMod": {
+        "move": "Mută {{mod}}",
+        "help": {
+          "detected": "Lista de mai jos conține toate modurile detectate de REDmod.",
+          "enable": "„Activează modurile” decide dacă jocul pornește cu moduri. Jurnalul aplicării modurilor face parte din jurnalul jocului.",
+          "one": "Trebuie să fie activat cel puțin un mod.",
+          "order": "Modurile pot fi reordonate, ceea ce schimbă ordinea de încărcare. Dacă două moduri modifică același fișier, câștigă cel aflat mai jos în listă."
+        },
+        "collapsible": "Integrare REDmod",
+        "enable": "Activează modurile"
+      },
+      "steam": {
+        "noInfo": "Aurelia nu a putut lista limbile acestui joc. Verifică dacă ești autentificat în Steam.",
+        "noLanguages": "Schimbarea limbii unui joc Steam necesită o versiune mai nouă de Aurelia.",
+        "oneLanguage": "Acest joc este disponibil într-o singură limbă."
+      },
+      "nodlcs": "Niciun DLC disponibil",
+      "versionCollapsable": "Versiunea jocului"
     },
     "third-party-managed": {
       "header": "Acest joc este gestionat de o aplicație terță",
@@ -1062,13 +2596,131 @@
       "data": {
         "achievements": "Realizări",
         "dlc": "DLC-uri",
-        "installInfo": "Dimensiune descărcare"
+        "installInfo": "Dimensiune descărcare",
+        "launchOptions": "opțiuni de lansare",
+        "storeInfo": "informații din magazin"
+      },
+      "loggedOut": {
+        "failed": "Preluarea {{data}} a eșuat.",
+        "message": "Funcțiile online s-ar putea să nu funcționeze.",
+        "title": "Contul Steam nu este autentificat în Zero"
       }
     },
     "scan-games": {
       "button": "Caută jocuri instalate",
-      "title": "Caută jocuri instalate"
-    }
+      "title": "Caută jocuri instalate",
+      "add-selected": "Adaugă selecția",
+      "adding": "Se adaugă…",
+      "empty": "Nu s-au găsit jocuri instalate. Instalează un joc prin {{launcher}}, apoi scanează din nou.",
+      "error": {
+        "add": "Jocurile selectate nu au putut fi adăugate: {{error}}",
+        "generic": "Prefixul lansatorului nu a putut fi scanat: {{error}}",
+        "prefix-not-found": "Prefixul Wine folosit de {{launcher}} nu a fost găsit.",
+        "registry-not-found": "Registrul Wine al acestui prefix nu a putut fi citit.",
+        "title": "Jocurile nu au putut fi adăugate",
+        "unsupported-platform": "Scanarea jocurilor instalate este disponibilă doar pentru prefixuri Wine/Proton."
+      },
+      "launch-direct": "Executabil direct",
+      "launch-via": "Pornește prin {{launcher}}",
+      "loading": "Se scanează prefixul…",
+      "missing": {
+        "banner": "Încă în biblioteca ta Zero, dar nu mai sunt instalate de {{launcher}}:",
+        "confirm-message": "Aceste jocuri au fost eliminate din {{launcher}}, dar sunt încă în biblioteca ta Zero:",
+        "confirm-title": "Elimini din Zero?",
+        "failed": "Jocurile nu au putut fi eliminate din Zero: {{error}}",
+        "remove": "Elimină din Zero",
+        "removing": "Se elimină…",
+        "title": "Jocuri care nu mai sunt instalate"
+      },
+      "rescan": "Scanează din nou",
+      "select": "Selectează {{title}}",
+      "subtitle": "Jocuri instalate de {{launcher}} în acest prefix:",
+      "success": {
+        "message_one": "Jocul a fost adăugat în biblioteca ta.",
+        "message_few": "{{count}} jocuri au fost adăugate în biblioteca ta.",
+        "message_other": "{{count}} de jocuri au fost adăugate în biblioteca ta.",
+        "none": "Nu s-au adăugat jocuri noi, sunt deja în biblioteca ta.",
+        "title": "Adăugat în biblioteca ta"
+      },
+      "added": "Adăugat",
+      "button-short": "Scanează jocurile",
+      "cancel": "Anulare"
+    },
+    "add-games": {
+      "add_one": "Adaugă {{count}} joc",
+      "add_few": "Adaugă {{count}} jocuri",
+      "add_other": "Adaugă {{count}} de jocuri",
+      "added": "Deja în biblioteca ta:",
+      "files": "Alege fișiere",
+      "hint": "Trage scurtături, programe sau scripturi oriunde în Zero sau alege-le aici. Zero caută coperțile.",
+      "title": "Adaugă mai multe jocuri"
+    },
+    "itchio": {
+      "catalog": {
+        "added": {
+          "title": "Adăugat în catalogul tău",
+          "message": "Jocul a fost adăugat în colecția ta de pe itch.io."
+        },
+        "failed": {
+          "title": "Nu s-a putut adăuga în catalogul tău"
+        }
+      },
+      "import": {
+        "warning": "Dosarele instalate de aplicația itch.io sunt importate complet, inclusiv actualizările. Pentru orice alt dosar, Zero nu poate căuta actualizări, iar dezinstalarea nu va șterge fișierele jocului."
+      },
+      "locked": {
+        "add": "Adaugă în catalog",
+        "message": "Zero nu poate instala acest joc pentru că nu îl deții și nu este gratuit pe itch.io. Îl poți adăuga în catalogul tău itch.io ca să rămână în această bibliotecă.",
+        "open": "Deschide pe itch.io",
+        "title": "Indisponibil în Zero"
+      },
+      "status": {
+        "bundle": "Pachet",
+        "free": "Gratuit",
+        "unowned": "Nu îl deții"
+      }
+    },
+    "not_logged_in": {
+      "humble-bundle": "Nu ești autentificat cu un cont Humble Bundle în Zero. Nu folosi pagina magazinului pentru autentificare, apasă în schimb acest buton:",
+      "amazon": "Nu ești autentificat cu un cont Amazon în Zero. Nu folosi pagina magazinului pentru autentificare, apasă în schimb acest buton:",
+      "epic": "Nu ești autentificat cu un cont Epic în Zero. Nu folosi pagina magazinului pentru autentificare, apasă în schimb acest buton:",
+      "gog": "Nu ești autentificat cu un cont GOG în Zero. Nu folosi pagina magazinului pentru autentificare, apasă în schimb acest buton:",
+      "title": "NU ești autentificat",
+      "zoom": "Nu ești autentificat cu un cont Zoom în Zero. Nu folosi pagina magazinului pentru autentificare, apasă în schimb acest buton:",
+      "login": "Autentificare"
+    },
+    "setting": {
+      "winecrossoverbottle": "Sticlă CrossOver",
+      "use-shared-wine-config": "Folosește un prefix Wine comun",
+      "show-wine-settings": "Arată setările Wine",
+      "warn-use-shared-wine-config": "Folosește această opțiune doar dacă știi ce faci.<br />Folosirea aceluiași prefix pentru mai multe jocuri poate crea probleme dacă dependențele lor sunt incompatibile."
+    },
+    "store_status_warning": {
+      "agree": "Sunt de acord",
+      "delisted": "{{title}} a fost retras de la vânzare pe Steam.\n\nAr trebui să ruleze în continuare, dar s-ar putea să nu mai primească actualizări.",
+      "removed": "{{title}} a fost eliminat din Steam.\n\nFuncțiile online s-ar putea să nu funcționeze și nici jocul în sine.",
+      "title": "Atenție",
+      "cancel": "Anulare"
+    },
+    "launch": {
+      "default": "Implicit"
+    },
+    "open-saves-folder": "Deschide dosarul cu salvări",
+    "queue": {
+      "label": {
+        "resume": "Reia descărcarea",
+        "canceled": "Anulat",
+        "pause": "Pune descărcarea pe pauză",
+        "remove": "Elimină din descărcări"
+      }
+    },
+    "how-long-to-beat": {
+      "completionist": "Tot conținutul",
+      "main-plus-extras": "Principal + extra",
+      "main-story": "Povestea principală"
+    },
+    "howLongToBeat": "Cât durează",
+    "Open": "Deschide"
   },
   "login": {
     "button": {
@@ -1077,14 +2729,59 @@
       "copy": "Copiază",
       "copied": "Copiat!",
       "error": "Eroare, încercați un alt cod",
-      "close": "Închide"
+      "close": "Închide",
+      "itchio_error": "Eroare, încearcă altă cheie API",
+      "loading": "Se încarcă"
     },
     "message": {
       "part2": "Deschide",
       "part3": "Epic Store aici",
       "part5": "codul de autorizare",
-      "part7": "codul de autorizare"
+      "part7": "codul de autorizare",
+      "part1": "Pentru a te autentifica și a-ți instala jocurile, urmează mai întâi pașii de mai jos:",
+      "part4": ", autentifică-te în contul tău și copiază",
+      "part6": "Lipește",
+      "part8": "în câmpul de mai jos și apasă butonul de autentificare."
     },
-    "welcome": "Bun venit!"
+    "welcome": "Bun venit!",
+    "itchio": {
+      "instructions": "Dacă autentificarea obișnuită itch.io nu funcționează, te poți conecta cu o cheie API personală. Deschide pagina cu chei API din itch.io, generează o cheie și lipește-o mai jos.",
+      "paste_and_login": "Lipește din clipboard și autentifică-te",
+      "api_key_placeholder": "Lipește cheia ta API"
+    },
+    "sid": {
+      "placeholder": "Lipește codul SID aici",
+      "paste_and_login": "Lipește din clipboard și autentifică-te"
+    },
+    "steam": {
+      "accountName": "Autentificare cu numele contului",
+      "error": "Autentificarea a eșuat. Verifică datele și codul Steam Guard.",
+      "guard": {
+        "device": "Introdu codul Steam Guard",
+        "deviceConfirmation": "Aprobă această autentificare în aplicația Steam de pe telefon.",
+        "email": "Introdu codul trimis pe e-mail",
+        "placeholder": "Cod Steam Guard"
+      },
+      "loadingLibrary": "Autentificat, se încarcă biblioteca…",
+      "notice": {
+        "text": "Clientul Steam trebuie să fie instalat pentru a folosi această funcție.\n\nSuportul pentru Steam este nou, deci unele jocuri s-ar putea să nu pornească, inclusiv cele făcute de Valve, precum Half-Life 2.\n\nJocurile online pot avea nevoie de clientul Steam pornit, iar jocurile cu anticheat probabil nu vor funcționa.\n\nTe rugăm să raportezi problemele pe GitHub.",
+        "agree": "Sunt de acord",
+        "title": "Atenție"
+      },
+      "qr": {
+        "caption": "Folosește aplicația Steam de pe telefon pentru autentificare prin QR",
+        "denied": "Autentificarea a fost refuzată în aplicația Steam de pe telefon.",
+        "error": "Autentificarea prin QR a eșuat. Încearcă din nou.",
+        "expired": "Codul QR a expirat înainte de aprobare. Încearcă din nou.",
+        "offline": "Steam nu a putut fi contactat. Verifică conexiunea la internet.",
+        "scanned": "Scanat. Aprobă autentificarea în aplicația Steam de pe telefon.",
+        "title": "Sau autentifică-te prin QR"
+      },
+      "username": "Nume de utilizator",
+      "welcome": "Autentificare în Steam",
+      "password": "Parolă",
+      "signingIn": "Se autentifică…",
+      "submitCode": "Trimite codul"
+    }
   }
 }

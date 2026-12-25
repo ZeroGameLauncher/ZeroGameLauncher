@@ -17,7 +17,8 @@
       "no": "לא",
       "select": {
         "button": "בחרו",
-        "exe": "בחרו EXE"
+        "exe": "בחרו EXE",
+        "script": "בחירת סקריפט ..."
       },
       "choose": "בחרו",
       "error": {
@@ -41,7 +42,8 @@
         "moving": "שגיאה בהזזת המשחק {{error}}",
         "launchAborted": "הפעלה הופסקה",
         "legendary": {
-          "generic": "שגיאה ארעה! נסו לצאת ולהכנס שוב לחשבון הEpic שלכם. {{newline}}  {{error}}"
+          "generic": "שגיאה ארעה! נסו לצאת ולהכנס שוב לחשבון הEpic שלכם. {{newline}}  {{error}}",
+          "unreachable": "אין גישה לשרתים של אפיק. יש לבדוק את החיבור לאינטרנט ולנסות שוב מאוחר יותר. הפרטים נמצאים בלוג."
         },
         "title": "שגיאה",
         "uncaught-exception": {
@@ -57,9 +59,30 @@
         },
         "remove": {
           "steam": {
-            "body": "הסרת {{game}} מ-Steam נכשלה:{{newLine}} {{error}}"
+            "body": "הסרת {{game}} מ-Steam נכשלה:{{newLine}} {{error}}",
+            "title": "שגיאה בהסרת המשחק מ-Steam"
           }
-        }
+        },
+        "steam": {
+          "exe-not-found": "קובץ ההפעלה של המשחק לא נמצא ב-{{path}}",
+          "language-change": "לא ניתן לשנות את השפה של {{game}}",
+          "language-change-unknown": "Aurelia לא ציין סיבה. הפרטים נמצאים בלוג של Steam.",
+          "no-windows-build": "למשחק Steam זה אין אפשרות הפעלה ל-Windows.",
+          "wine-not-ready": "Wine לא מוגדר כראוי עבור משחק זה.",
+          "running": "Steam פועל. יש לסגור את Steam ולנסות שוב, או להפעיל מחדש את Steam פעם אחת כדי ש-Zero יוכל לנהל קיצורי דרך בזמן ש-Steam פועל.",
+          "running-gamemode": "נדרשת הפעלה מחדש חד-פעמית של Steam לפני ש-Zero יוכל לנהל קיצורי דרך של Steam במכשיר זה. יש להפעיל מחדש את Steam ולנסות שוב."
+        },
+        "steam-move-no-library": "יש לבחור תיקיית ספריית Steam להעברת המשחק.",
+        "steam-platform-switch": {
+          "title": "לא ניתן להחליף את גרסת המשחק"
+        },
+        "steam-running": "Steam פועל. יש לסגור את Steam ולנסות שוב.",
+        "dxmt": {
+          "message": "שגיאה בהורדת DXMT! יש לבדוק את החיבור!",
+          "title": "שגיאה בהורדת DXMT"
+        },
+        "executableNotFound": "קובץ ההפעלה לא נמצא",
+        "executableNotFoundMessage": "Zero לא מצא את קובץ ההפעלה של משחק זה. יש להגדיר אותו ידנית בהגדרות המשחק."
       },
       "runexe": {
         "title": "בחרו קובץ EXE להפעיל"
@@ -85,7 +108,20 @@
             "title": "אתה בטוח שאתה רוצה לסגור את התוכנה?"
           }
         },
-        "title": "אזהרה"
+        "title": "אזהרה",
+        "itchio": {
+          "installer": {
+            "message": "Zero זיהה שקובץ ההפעלה של \"{{title}}\" הוא תוכנית התקנה ({{exe}}).\n\nZero ינסה להריץ אותה בשקט ולהתקין את המשחק אל:\n{{path}}\n\nאם המשחק לא יופעל לאחר מכן, יש לפתוח את הגדרות המשחק > מתקדם > EXE חלופי ולבחור את קובץ ההפעלה האמיתי של המשחק.\n\nלהמשיך בהפעלה?",
+            "title": "זוהתה תוכנית התקנה"
+          }
+        },
+        "steam": {
+          "dlcChangeFailed": "Steam לא הצליח להחיל את שינוי ה-DLC עבור {{ids}} לאחר {{attempts}} ניסיונות. יש להחליף שוב את מצב ה-DLC כדי לנסות מחדש."
+        },
+        "rosetta": {
+          "message": "Zero דורש את Rosetta כדי לפעול כראוי ב-macOS עם שבבי Apple Silicon. יש להתקין אותו ממסוף macOS באמצעות הפקודה: \"softwareupdate --install-rosetta\" ולהפעיל מחדש את Zero.",
+          "title": "Rosetta לא נמצא"
+        }
       },
       "wineprefix": "בחר תיקיית WinePrefix",
       "default-steam-path": "מיקום Steam.",
@@ -135,8 +171,31 @@
       },
       "cancel": "בטל",
       "saveConflict": {
-        "cancel": "בטל"
-      }
+        "cancel": "בטל",
+        "detail": "שימוש בשמירות של מחשב זה יחליף לצמיתות את העותק בענן. שמירות ענן אינן כלולות בגיבויים המקומיים.",
+        "keepCloud": "שימוש בשמירות הענן",
+        "keepLocal": "שימוש בשמירות של מחשב זה",
+        "message": "שמירות הענן והשמירות המקומיות של {{game}} שונות זו מזו. יש לבחור איזה עותק לשמור.",
+        "title": "התנגשות שמירות"
+      },
+      "apply": "החל",
+      "choose-aurelia-binary": "בחירת קובץ ההפעלה של Aurelia",
+      "move": {
+        "steam-destination": "יעד (ספריית Steam)"
+      },
+      "steam": {
+        "cloudConflict": {
+          "keepCloud": "שימוש בשמירת הענן",
+          "keepLocal": "שימוש בשמירה המקומית",
+          "message": "שמירות הענן והשמירות המקומיות של {{game}} שונות זו מזו, יש לבחור איזה עותק לשמור:\n\n{{files}}",
+          "title": "התנגשות שמירות Steam Cloud"
+        },
+        "cloudIncomplete": {
+          "message": "לא ניתן היה להוריד את כל שמירות הענן של {{game}}, ולכן השמירות במחשב זה חלקיות. משחק כעת עלול לדרוס את ההתקדמות החסרה בענן.\n\n{{details}}",
+          "title": "שמירות Steam Cloud חלקיות"
+        }
+      },
+      "windowsSteamPrefix": "בחירת תיקיית ה-prefix של Windows Steam"
     },
     "wine": {
       "size": "גודל",
@@ -147,14 +206,20 @@
         "unzipping": "מחלץ",
         "title": "מנהל גרסאות Wine",
         "update": "עדכן",
-        "settings": "הגדרות"
+        "settings": "הגדרות",
+        "subtitle": "הורדה וניהול של גרסאות Wine, Proton ו-CrossOver ש-Zero יכול להשתמש בהן",
+        "no-results": "אין גרסאות Wine שתואמות לחיפוש.",
+        "open_folder": "פתיחת תיקייה",
+        "search": "חיפוש גרסאות..."
       },
-      "release": "תאריך יציאה"
+      "release": "תאריך יציאה",
+      "notes": "הערות"
     },
     "button": {
       "cancel": "ביטול",
       "continue": "המשך",
-      "close": "לסגור"
+      "close": "לסגור",
+      "backToLibrary": "חזרה לספריה"
     },
     "controller": {
       "hints": {
@@ -174,7 +239,14 @@
         "play_game": "שחק משחק",
         "open_virtual_keyboard": "פתח מקלדת וירטואלית",
         "scroll": "גללו",
-        "exit": "יציאה"
+        "exit": "יציאה",
+        "switch_tab": "החלפת לשונית",
+        "toggle": "החלפה",
+        "move_focus": "העברת מיקוד",
+        "next_page": "העמוד הבא",
+        "previous_page": "העמוד הקודם",
+        "search": "חיפוש",
+        "url_bar": "שורת כתובת"
       }
     },
     "dlc": {
@@ -190,16 +262,33 @@
         "update": "עדכן"
       },
       "label": {
-        "speed": "הורדה"
+        "speed": "הורדה",
+        "disk-write": "כתיבה לדיסק"
       },
       "link": "הורדות",
       "queue": {
         "end-time": "הסתיים בשעה",
         "queue-time": "התווסף בשעה",
         "type": "סוג",
-        "status": "סטטוס"
+        "status": "סטטוס",
+        "move-down": "העברה למטה",
+        "move-up": "העברה למעלה"
       },
-      "title": "הורדות"
+      "title": "הורדות",
+      "empty": {
+        "current": "ההתקדמות של משחקים בהתקנה או בעדכון מוצגת כאן.",
+        "queue": {
+          "description": "הורדות שהתחילו בזמן שהורדה אחרת פועלת ממתינות כאן.",
+          "title": "התור ריק"
+        }
+      },
+      "limit": {
+        "label": "מגבלת הורדה",
+        "short": "מגבלה {{value}}",
+        "tooltip": "מגבלת הורדה: {{limit}} (≈ {{speed}})",
+        "unlimited": "ללא הגבלה"
+      },
+      "pageSubtitle": "מה מותקן כעת, מה הבא בתור ומה כבר הסתיים"
     },
     "info": {
       "version": "גרסת Wine",
@@ -218,7 +307,8 @@
       "wine-path-none-found": "לא נמצאה גרסת Wine, הורד אחת ממנהל גרסאות ה־Wine",
       "wine-repfix": {
         "message": "Wine משתמש במה שמכונה WINEPREFIX כדי למסגר את יישומי Windows. בprefix הזה יש קבצי הגדרות Wine ושכפול של היררכית הקבצים בC: (הדיסק הראשי על מערכת ההפעלה Windows). בשכפול זה של כונן C:, קבצי השמירה של המשחק שלכם והספריות הנדרשים שהותקנו על ידי winetricks משומרים."
-      }
+      },
+      "steam-wineprefix": "Proton שומר את ה-prefix בתיקיית pfx בתוך תיקייה זו. השארה ריקה תשתמש בתיקייה של Steam עבור משחק זה, בספריית Steam שבה הוא מותקן."
     },
     "label": {
       "loading": "טוען"
@@ -234,14 +324,17 @@
           "steam": {
             "title": "התווסף לSteam",
             "corrupt": "לא היה ניתן להוסיף את {{game}} לכל משתמשי הSteam שנמצאו. הסתכלו בלוג למידע נוסף. אתחול של Steam נדרש כדי שהשינויים יכנסו לתוקף.",
-            "success": "{{game}} התווסף בהצלחה לSteam. אתחול של Steam נדרש כדי שהשינויים יכנסו לתוקף."
+            "success": "{{game}} התווסף בהצלחה לSteam. אתחול של Steam נדרש כדי שהשינויים יכנסו לתוקף.",
+            "already": "{{game}} כבר נוסף ל-Steam.",
+            "success-no-restart": "{{game}} נוסף ל-Steam בהצלחה."
           }
         },
         "remove": {
           "steam": {
             "corrupt": "לא היה ניתן להסיר את {{game}} מכל משתמשי הSteam שנמצאו. הסתכלו בלוג למידע נוסף. אתחול של Steam נדרש כדי שהשינויים יכנסו לתוקף.",
             "success": "{{game}} הוסר בהצלחה מSteam. אתחול של Steam נדרש כדי שהשינויים יכנסו לתוקף.",
-            "title": "הוסר מSteam"
+            "title": "הוסר מSteam",
+            "success-no-restart": "{{game}} הוסר מ-Steam בהצלחה."
           }
         },
         "reparing": "התיקון הסתיים"
@@ -264,12 +357,17 @@
       },
       "error": {
         "move": "שגיאה בהזזת המשחק",
-        "reparing": "שגיאה בתיקון"
+        "reparing": "שגיאה בתיקון",
+        "uninstall": "שגיאה בהסרת ההתקנה"
       },
       "moved": "המעבר הסתיים",
       "moving": "מזיז את המשחק",
       "refresh": {
         "error": "לא ניתן היה למצוא את רשימת הגרסאות ממעלה הזרם, אולי בגלל הגבלות של ה- Github API! נסו שוב מאוחר יותר."
+      },
+      "free-game": "חינם כעת ונשאר שלך. לחיצה תפתח את עמוד החנות.",
+      "import": {
+        "failed": "הייבוא נכשל"
       }
     },
     "queue": {
@@ -278,7 +376,12 @@
         "clear": "מחק רשימה",
         "empty": "אין מה להוריד",
         "finished": "הושלם",
-        "queued": "בתור"
+        "queued": "בתור",
+        "downloaded": "הורד",
+        "failed": "נכשל",
+        "paused": "מושהה",
+        "preparing": "בהכנה",
+        "updated": "עודכן"
       }
     },
     "setting": {
@@ -300,7 +403,8 @@
         "notInstalledTitle": "שכבת העל לא מותקנת",
         "removeConfirm": "אתם בטוחים שאתם רוצים להסיר את ההתקנה של שכבת העל EOS?",
         "removeConfirmTitle": "אשר הורדת שכבת העל",
-        "updating": "מעדכן..."
+        "updating": "מעדכן...",
+        "description": "שכבת-העל של אפיק בתוך המשחק, נדרשת במשחקי Epic מסוימים עבור חברים והישגים"
       },
       "library_top_option": {
         "disabled": "מושבת",
@@ -336,9 +440,48 @@
         "upload": {
           "actions": "פעולות",
           "uploading": {
-            "title": "מעלה"
-          }
-        }
+            "title": "מעלה",
+            "content": "מעלה קובץ לוג..."
+          },
+          "error": {
+            "manual_upload": "יש ללחוץ על הלחצן להצגת קובץ הלוג בתיקייה ולהעלות ידנית את הקובץ \"launch.log\" לשירות שיתוף קבצים.",
+            "content": "העלאת קובץ הלוג נכשלה. הפרטים נמצאים בלוג הכללי של Zero",
+            "title": "ההעלאה נכשלה"
+          },
+          "button": "העלאת קובץ לוג",
+          "confirm": {
+            "content": "להעלות את \"{{name}}\"?",
+            "title": "להעלות את קובץ הלוג?"
+          },
+          "done": {
+            "content": "הועלה אל {{url}} (הכתובת הועתקה ללוח)",
+            "title": "ההעלאה הושלמה"
+          },
+          "header": "קובצי לוג שהועלו",
+          "hours-ago": "הועלה {{hoursAgo, relativetime(hours)}}",
+          "minutes-ago": "הועלה {{minutesAgo, relativetime(minutes)}}",
+          "no-files": "לא הועלו קובצי לוג",
+          "open": "פתיחת קובץ הלוג שהועלה",
+          "title": "כותרת הלוג",
+          "upload-date": "תאריך העלאה"
+        },
+        "descriptiveNames": {
+          "humble": "לוג Humble Bundle",
+          "itchio": "לוג itch.io",
+          "steam": "לוג Steam / Aurelia",
+          "nile": "לוג Amazon / Nile",
+          "zoom": "לוג Zoom",
+          "app": "לוג כללי של Zero",
+          "game-log": "לוג המשחק של {{gameTitle}}",
+          "gog": "לוג GOG",
+          "legendary": "לוג Epic Games / Legendary"
+        },
+        "instructions": "יש לפתוח דיווח ב-GitHub, לתאר מה קרה ומה היה צפוי, ולצרף את הלוג של המשחק או של המשגר.",
+        "jump-to-end": "מעבר לסוף הלוג",
+        "jump-to-start": "מעבר לתחילת הלוג",
+        "wrap-lines": "גלישת שורות ארוכות",
+        "error": "שגיאה פנימית בקריאת קובץ הלוג",
+        "show-uploads": "הצגת קובצי לוג שהועלו"
       },
       "mangohud": "הפעל Mangohud (צריכה להיות התקנה של Mangohud)",
       "manualsync": {
@@ -355,12 +498,16 @@
       "prefered_language": "שפה מועדפת (Language Code)",
       "preferSystemLibs": "העדף ספריות מערכת",
       "runexe": {
-        "title": "הפעל EXE על Prefix"
+        "title": "הפעל EXE על Prefix",
+        "description": "הרצת כל תוכנית בתוך prefix זה, למשל תוכנית התקנה"
       },
       "savefolder": {
         "not-found": "תיקיית שמירות לא נמצאה, נא לבחור אותה ידנית (לחצו על מנת לנסות מחדש)",
         "placeholder": "בחרו את תיקיית המשחקים המדויקת",
-        "warning": "נא לבדוק שוב אם הנתיב נכון (לחצו כדי לנסות שוב)"
+        "warning": "נא לבדוק שוב אם הנתיב נכון (לחצו כדי לנסות שוב)",
+        "detect-failed": "לא ניתן לזהות אוטומטית את תיקיית השמירות. יש לבחור אותה למטה או לבדוק את הלוג של Zero לפרטים.",
+        "retry": "זיהוי מחדש",
+        "title": "תיקיית שמירות"
       },
       "select_theme": "בחרו ערכת נושא",
       "showMetalOverlay": "הצג סטטיסטיקות מעל המסך",
@@ -385,28 +532,315 @@
       "msync": "הפעל Msync",
       "frameless-window": {
         "confirmation": {
-          "title": "תכונות ניסיוניות"
-        }
+          "title": "תכונות ניסיוניות",
+          "message": "תכונה זו עדיין ניסיונית. נא לדווח על תקלות ב-GitHub."
+        },
+        "description": "שימוש בחלון ללא מסגרת (דורש הפעלה מחדש)"
       },
       "steamRuntime": {
-        "label": "השתמש בSteam Runtime"
+        "label": "השתמש בSteam Runtime",
+        "defaultLabel": "סביבת ריצה של Steam כברירת מחדל (משחקי Linux)",
+        "noRuntimeOption": "ללא (הרצה ישירות במערכת)"
       },
       "tools": {
         "open": "פתח",
-        "selectExe": "בחרו EXE"
+        "selectExe": "בחרו EXE",
+        "running": "פועל..."
       },
       "alt-aurelia-bin": "בחרו Aurelia Binary אלטרנטיבי",
       "steamLaunchTarget": {
-        "downloadBuild": "הורד"
+        "downloadBuild": "הורד",
+        "automatic": "אוטומטי",
+        "fallback": "עד אז, \"שחק\" משתמש ב",
+        "host": "Steam של המערכת",
+        "info": {
+          "host": "Steam של המערכת: מפעיל בשקט ברקע את תוכנת Steam המותקנת. נדרש למשחק מקוון, למרובה משתתפים ול-DRM.",
+          "none": "ללא Steam: מפעיל את המשחק ללא Steam. ייתכן שתכונות מקוונות ומשחקים מוגני DRM לא יפעלו.",
+          "runtime": "Windows Steam: מריץ תוכנת Steam נפרדת בתוך Wine, למקרה ש-Steam אינו מותקן במערכת."
+        },
+        "installDone": "Windows Steam הותקן. יש להתחבר אליו לפני ההפעלה.",
+        "installRuntime": "התקנת Windows Steam",
+        "native": "גרסת Linux",
+        "none": "ללא Steam",
+        "opening": "פותח את Windows Steam…",
+        "openingFailed": "Windows Steam לא נפתח. יש לבדוק את הלוג ולנסות שוב.",
+        "platformSwitchNote": "החלפת פלטפורמה מורידה אותה בהפעלה הבאה.",
+        "platformSwitchNoteNow": "החלפת פלטפורמה מורידה אותה עם סגירת ההגדרות.",
+        "signIn": "התחברות ל-Windows Steam",
+        "signInOpened": "יש להתחבר בחלון של Windows Steam. עמוד זה יתעדכן אוטומטית.",
+        "steamRunning": "Windows Steam פתוח. יש להתחבר בחלון ההוא.",
+        "title": "גרסת המשחק להפעלה"
       },
-      "aurelia-idle-timeout-never": "לעולם לא"
+      "aurelia-idle-timeout-never": "לעולם לא",
+      "adddesktopshortcuts-description": "יצירת קיצור דרך בשולחן העבודה בכל התקנת משחק.",
+      "addgamestoapplications-description": "יצירת קיצור דרך לאפליקציה בכל התקנת משחק.",
+      "addgamestosteam-real-description": "הוספת כל משחק מותקן לספריית Steam כקיצור דרך.",
+      "advertiseAvxForRosetta-description": "דיווח למשחקים ש-AVX זמין, נדרש במשחקים מסוימים תחת Rosetta",
+      "allow-broken-anticheat": {
+        "description": "התקנת משחקים גם כשידוע שהאנטי-צ'יט שלהם אינו פועל במערכת זו"
+      },
+      "aurelia-idle-timeout": "עצירת שירות הרקע של Steam לאחר",
+      "aurelia-idle-timeout-description": "שירות הרקע של Aurelia שומר על חיבור Steam מוכן ונסגר לאחר חוסר פעילות של זמן זה. הוא לעולם אינו נעצר באמצע הורדה או העברה. שירות פעיל מאמץ שינוי תוך דקה. עם \"סגירת Zero\" הוא נעצר כאשר Zero נסגר.",
+      "aurelia-idle-timeout-app": "סגירת Zero",
+      "aurelia-idle-timeout-minutes_one": "דקה אחת",
+      "aurelia-idle-timeout-minutes_two": "{{count}} דקות",
+      "aurelia-idle-timeout-minutes_other": "{{count}} דקות",
+      "aureliaLinuxRuntime": {
+        "auto": "אוטומטי",
+        "autoNative": "אוטומטי ({{name}})",
+        "host": "ללא מכולה",
+        "none": "ללא (הרצה ישירות במערכת)"
+      },
+      "autodxvk-description": "תרגום קריאות DirectX 9, 10 ו-11 ל-Vulkan לשיפור הביצועים",
+      "autodxvknvapi-description": "חשיפת תכונות NVIDIA כמו DLSS למשחקים שפועלים דרך DXVK",
+      "autoUpdateGames-description": "הורדת עדכוני משחקים מיד עם יציאתם",
+      "autovkd3d-description": "תרגום קריאות DirectX 12 ל-Vulkan",
+      "backups": "גיבויי שמירות",
+      "backups-already-current-body": "גיבוי זה זהה לשמירות הנוכחיות שלך",
+      "backups-already-current-title": "השמירות כבר מעודכנות",
+      "backups-current": "זהה לשמירות הנוכחיות שלך",
+      "backups-empty": "אין עדיין גיבויי שמירות",
+      "backups-error-failed": "לא ניתן ליצור גיבוי ביטחון לפני השחזור",
+      "backups-error-incomplete": "גיבוי זה חלקי ולא ניתן לשחזר אותו",
+      "backups-error-location": "מיקום השמירות השתנה מאז שנוצר גיבוי זה",
+      "backups-error-removed": "גיבוי זה הוסר עקב מגבלת הגודל",
+      "backups-open-folder": "פתיחת תיקיית הגיבויים",
+      "backups-restore": "שחזור גיבוי שמירות",
+      "backups-restore-button": "שחזור",
+      "backups-restore-confirm": "לשחזר את קובצי השמירה מ-{{date}}?",
+      "backups-restore-failed": "לא ניתן לשחזר את הגיבוי",
+      "backups-restored-body": "קובצי השמירה שוחזרו מהגיבוי שנבחר",
+      "backups-restored-title": "השמירות שוחזרו",
+      "backups-summary": "{{changed}} שונו, {{deleted}} נמחקו",
+      "backupSaves": "גיבוי שמירות בכל סנכרון",
+      "backupSaves-description": "שמירת גיבוי של קובצי שמירה שהשתנו בכל סנכרון",
+      "check-for-app-updates": "בדיקת גרסאות חדשות של Zero",
+      "check-for-app-updates-description": "פונה ל-GitHub בהפעלה. דבר אינו מורד לפני לחיצה על \"עדכון Zero\" בסרגל הצד.",
+      "custom_css": {
+        "warning": "אזהרה: חל על כל הממשק. סגנון שגוי עלול להפוך את Zero ללא שמיש. במידת הצורך ניתן לשנות את ההגדרה ידנית ב-`config.json`. אין להעתיק סגנונות ממקורות לא מהימנים."
+      },
+      "disable-gog-presence": {
+        "description": "הפסקת השיתוף עם חברים של משחק ה-GOG הפעיל"
+      },
+      "disable_guide_button": "השבתת קיצור הדרך למצב קונסולה",
+      "disableController": {
+        "description": "מניעת תגובה של Zero לבקר המשחק"
+      },
+      "disableDiscounts": "השבתת העמוד \"משחקים חינם ומבצעים\"",
+      "disableGuideButton": {
+        "description": "מניעת פתיחת מצב קונסולה בלחצן Guide/PS. עדיין ניתן להיכנס אליו מהספריה."
+      },
+      "disableNTSync": "השבתת NTSync (פתרון תקלות)",
+      "disableNTSync-description": "חזרה ל-fsync/wineserver כאשר משחק נתקע או מגמגם עם NTSync",
+      "disableProtonFixes": "השבתת תיקוני משחק של UMU",
+      "disableProtonFixes-description": "דילוג על umu-protonfixes במשחק זה",
+      "disableUMU-description": "הפעלת Proton ישירות ולא דרך umu",
+      "discordRPC-description": "הצגת המשחק הפעיל בפרופיל Discord שלך",
+      "dlssUpgrade": "שדרוג DLSS / Streamline",
+      "dlssUpgrade-description": "שימוש ב-DLL חדשים יותר של DLSS ו-Streamline, כולל יצירת פריימים מרובים",
+      "download-no-https-description": "הורדת קובצי משחק ללא HTTPS, מועיל עם מטמון CDN מקומי",
+      "dxfpslimit-description": "הגבלת קצב הפריימים במשחקי DirectX להפחתת חום וצריכת חשמל",
+      "enable-controller-in-console-mode": "הפעלת בקר תמיד במצב קונסולה",
+      "enableFSRHack-description": "הגדלת מסך מלא ישנה למשחקי DirectX (X11 בלבד)",
+      "esync-description": "סנכרון eventfd ישן, בשימוש רק בגרסאות Proton/Wine ישנות",
+      "exit-to-tray-description": "השארת Zero פועל במגש המערכת במקום לצאת",
+      "experimental_features": {
+        "steamExperimentalSupport": "שילוב Steam (ניסיוני)",
+        "cometSupport": "תמיכה ב-Comet",
+        "enableHelp": "רכיב עזרה"
+      },
+      "experimental_features_description": {
+        "cometSupport": "הפעלת תכונות GOG Galaxy כמו הישגים ומשחק מרובה משתתפים",
+        "enableHelp": "הצגת חלונית עזרה שמסבירה את ההגדרה שמתחת לסמן",
+        "steamExperimentalSupport": "הפעלת שילוב Steam ב-macOS וב-Flatpak. עדיין לא יציב וייתכן שלא יפעל כראוי."
+      },
+      "framelessWindow": {
+        "description": "הסתרת שורת הכותרת של המערכת ושימוש בלחצני החלון של Zero"
+      },
+      "fsr4Upgrade": "שדרוג FSR 3.1 ל-FSR 4",
+      "fsr4Upgrade-description": "החלפת ה-DLL של FSR 3.1 במשחק ב-FSR 4 כאשר נתמך",
+      "fsync-description": "שימוש ב-fsync רק כאשר NTSync אינו זמין",
+      "gamemode-description": "בקשה מהמערכת לתת עדיפות למשחק בזמן שהוא פועל",
+      "gamepad-deadzone": "אזור מת של הסטיקים",
+      "gamepad-initial-repeat-delay": "השהיה ראשונית לחזרת קלט הבקר",
+      "gamepad-repeat-frequency": "תדירות חזרת קלט הבקר",
+      "gamescope": {
+        "additionalOptionsDocs": "עיון בתיעוד של gamescope",
+        "additionalOptionsWarning": "האפשרויות מועברות ל-gamescope כמות שהן. אפשרויות לא תקינות עלולות למנוע את הפעלת המשחק.",
+        "enableAdaptiveSync": "הפעלת סנכרון מסתגל (VRR)",
+        "enableLimiter-description": "הגבלת קצב הפריימים דרך gamescope",
+        "enableUpscaling-description": "הרצת המשחק ברזולוציה נמוכה מהמקורית והגדלתו",
+        "enableForceGrabCursor": "כפיית לכידת הסמן",
+        "enableHDR": "הפעלת HDR",
+        "warningFlatpak": "לא נמצאה גרסה תואמת של gamescope. יש להתקין את חבילת ה-flatpak של gamescope עם סביבת ריצה {{runtimeVersion}} ולהפעיל מחדש את Zero.",
+        "enableLimiter": "הפעלת מגביל FPS",
+        "enableUpscaling": "הפעלת הגדלה",
+        "missingMsg": "gamescope לא נמצא ב-PATH. יש להתקין אותו או להוסיף אותו ל-PATH."
+      },
+      "hdrMode": {
+        "auto": "אוטומטי (מומלץ)",
+        "force": "כפייה",
+        "off": "כבוי"
+      },
+      "hideChangelogsOnStartup-description": "דילוג על הערות הגרסה שמוצגות לאחר עדכון Zero",
+      "ignoreGameUpdates-description": "לעולם לא לעדכן משחק זה, גם כאשר גרסה חדשה זמינה",
+      "itchio-collections": {
+        "default": "אוטומטי: \"zero\", \"heroic\" ו-\"lutris\"",
+        "description": "המשחקים שבהם מוצגים לצד המשחקים שבבעלותך. משחקים חינם שנוספו ב-Zero נכנסים לראשון.",
+        "empty": "יש להתחבר ל-itch.io ולרענן את הספריה כדי לראות את האוספים שלך",
+        "label": "אוספי itch.io להצגה"
+      },
+      "launch-delay": {
+        "description": "נותן ל-Zero יותר זמן לשחרר את הזיכרון הגרפי. כדאי להגדיל אם משחק בוחר הגדרות נמוכות כי הוא בודק את הזיכרון מוקדם מדי.",
+        "general": "זהה להגדרה הכללית",
+        "label": "המתנה לפני הפעלת משחק (שניות)"
+      },
+      "legendary-api-timeout": "זמן קצוב ל-Epic API (שניות)",
+      "legendary-api-timeout-description": "כמה זמן Legendary ממתין לשרתי אפיק לפני שהוא מוותר. כדאי להגדיל אם טעינת ספריית Epic נכשלת בגלל זמן קצוב, דבר שעלול לקרות בספריות גדולות.",
+      "logo": {
+        "clean": "נקי",
+        "cut": "חתוך",
+        "title": "לוגו",
+        "worn": "שחוק"
+      },
+      "mangohud-description": "הצגת שכבת-על עם קצב פריימים, טמפרטורות ועומס מערכת",
+      "maxSaveBackupSize": "מגבלת גודל לגיבויים",
+      "maxworkers-description": "יותר תהליכים מורידים מהר יותר אך משתמשים ביותר מעבד ורוחב פס. המקסימום משתמש בכל הליבות.",
+      "minimizeOnLaunch": {
+        "description": "העברת Zero לרקע כאשר משחק מתחיל"
+      },
+      "msync-description": "האצת משחקים מרובי תהליכונים באמצעות הסנכרון של macOS",
+      "nvidiaPrime": {
+        "description": "הרצת המשחק בכרטיס NVIDIA הייעודי במקום המשולב"
+      },
+      "offlinemode-description": "הפעלת משחק זה ללא חיבור לחנות",
+      "preferSystemLibs-description": "שימוש בספריות המותקנות במערכת במקום אלה המצורפות",
+      "remember-console-mode": "זכירת מצב קונסולה",
+      "remember-console-mode-description": "התחלה במצב קונסולה אם היה פתוח ביציאה מ-Zero",
+      "showfps-description": "הצגת מונה פריימים מעל המשחק",
+      "start-in-console-mode-description": "פתיחת Zero בממשק הגדול שנבנה עבור בקרים",
+      "steam_linux_runtime": {
+        "auto-install": "הורדת Steam Linux Runtime חסרים לפני ההפעלה",
+        "auto-install-description": "כאשר כבוי, משחק שסביבת הריצה שלו חסרה פועל בלעדיה.",
+        "enabled": "הרצת משחקי Steam בתוך Steam Linux Runtime",
+        "enabled-description": "כמו ב-Steam: משחקי Linux משתמשים בסביבת הריצה ש-Steam בוחר עבורם, ו-Proton בזו שהוא דורש. כל משחק יכול לשנות זאת בהגדרותיו."
+      },
+      "steamPlatformSwitchInstall": "הורדת גרסאות של משחקי Steam בעת החלפה",
+      "steamPlatformSwitchInstall-description": "התחלת ההורדה עם סגירת הגדרות המשחק לאחר בחירת גרסת Linux או Windows של משחק Steam, במקום בהפעלה הבאה",
+      "umuGameId": "עקיפת UMU GAMEID",
+      "units": "יחידות גודל ומהירות",
+      "units-description": "האופן שבו מוצגים גדלים ומהירויות.",
+      "units-info": "1 {{mib}} = 1,048,576 בתים; 1 {{mb}} = 1,000,000 בתים, ולכן אותו גודל או מהירות נראים גבוהים בכ-5% ב-{{mb}}.",
+      "units-option-mb": "{{unit}} (עשרוני)",
+      "units-option-mib": "{{unit}} (בינארי)",
+      "useOptiScaler": "הפעלת OptiScaler",
+      "useOptiScaler-description": "הזרקת OptiScaler לניתוב מחדש של DLSS, FSR ו-XeSS",
+      "verboseLogs": {
+        "hint": "רישום לוג מפורט בכל הפעלה, מועיל לדיווח על תקלות",
+        "description": "הפעלת לוגים מפורטים"
+      },
+      "windowsSteamPrefix": "Prefix של Windows Steam",
+      "windowsSteamRuntime": {
+        "blackWindow": "אם חלון Steam נשאר שחור, יש לעצור את Windows Steam ולנסות שוב.",
+        "checking": "בודק…",
+        "notInstalled": "Windows Steam אינו מותקן. יש להתקין אותו כדי לשחק במשחקי Windows עם DRM של Steam ב-macOS.",
+        "notSignedIn": "Windows Steam מותקן אך לא מחובר.",
+        "openFailed": "לא ניתן לפתוח את Windows Steam.",
+        "prefix": "Prefix: {{path}}",
+        "ready": "Windows Steam מוכן.",
+        "runnerMissing": "יש לבחור גרסת Wine עבור Windows Steam.",
+        "runnerSaved": "גרסת Wine נשמרה.",
+        "stop": "עצירת Windows Steam",
+        "stopped": "Windows Steam נעצר.",
+        "unsupported": "גרסת Aurelia זו אינה תומכת ב-Windows Steam.",
+        "wineVersion": "גרסת Wine עבור Windows Steam",
+        "wineVersionAutomatic": "אוטומטי (מומלץ)",
+        "wineVersionDescription": "גרסת Wine שמשמשת להתקנה ולהרצה של Windows Steam.",
+        "wineVersionInstalled": "שינוי לאחר התקנת Windows Steam עשוי לדרוש התקנה מחדש.",
+        "install": "התקנת Windows Steam",
+        "installDone": "Windows Steam הותקן. יש להתחבר אליו לפני ההפעלה.",
+        "loginOpened": "יש להתחבר בחלון של Windows Steam. עמוד זה יתעדכן אוטומטית.",
+        "opening": "פותח את Windows Steam…",
+        "openingFailed": "Windows Steam לא נפתח. יש לבדוק את הלוג ולנסות שוב.",
+        "running": "Windows Steam פתוח. יש להתחבר בחלון ההוא.",
+        "signIn": "התחברות ל-Windows Steam"
+      },
+      "winecfg": {
+        "description": "פתיחת חלונית ההגדרות של Wine עבור prefix זה"
+      },
+      "winecrossoverbottle": "בקבוק CrossOver",
+      "wineprefix-save-warning": "שינוי ה-Wine prefix או גרסת Wine/Proton עלול לגרום ל-Zero לאבד את מיקום השמירות של משחק זה. יש לבדוק את לשונית שמירות הענן לפני ההפעלה.",
+      "winetricks": {
+        "description": "התקנת ספריות ורכיבי Windows ב-prefix זה"
+      },
+      "wineWayland-description": "הרצת המשחק דרך מנהל ההתקן הניסיוני Wine-Wayland",
+      "wow64": {
+        "description": "הרצת משחקי 32 סיביות בתוך prefix של 64 סיביות, ללא prefix נפרד"
+      },
+      "program-icon": {
+        "description": "עבור החלון, שורת המשימות, הסמל ליד השעון ו-Zero.exe. אם Zero כבר מוצמד לשורת המשימות, יש לבטל את ההצמדה ולהצמיד שוב.",
+        "description-linux": "עבור החלון, שורת המשימות והסמל ליד השעון.",
+        "light": "רקע בהיר לסמל התוכנית",
+        "reset": "חזרה לאדום",
+        "restart": "יש להפעיל מחדש את Zero כדי ש-Zero.exe יקבל את הסמל החדש. לחלון ולשורת המשימות הוא כבר הוחל.",
+        "title": "סמל התוכנית"
+      },
+      "game-program": {
+        "info": "Zero מוצא בעצמו את המשחק הפועל, גם כאשר קישור, סקריפט או משגר מפעיל אותו. אם הוא ממתין לתוכנית הלא נכונה או לאף אחת, יש להזין את השם שמופיע בלשונית \"פרטים\" במנהל המשימות.",
+        "label": "תוכנית המשחק"
+      },
+      "free-games": {
+        "title": "הודעה על משחקים חינם חדשים ב"
+      },
+      "advertiseAvxForRosetta": "הצהרה על AVX עבור Rosetta",
+      "disable_gog_presence": "השבתת עדכוני נוכחות של GOG",
+      "disableUMU": "השבתת umu",
+      "download-proton-steam": "הורדת GE-Proton לתיקיית Steam",
+      "dxfpslimit": "הגבלת FPS במשחקי DirectX",
+      "hide-window-on-protocol-launch": "הסתרת Zero כאשר קיצור דרך מפעיל משחק",
+      "no-tray-icon": "הסתרת הסמל במגש המערכת (דורש הפעלה מחדש)",
+      "nvidiaprime": {
+        "description": "רינדור PRIME ‏(NVIDIA Optimus / גרפיקה מתחלפת של AMD)"
+      },
+      "scripts": "סקריפטים",
+      "show_valve_proton": {
+        "confirmation": {
+          "dont_show": "אל תציג אותן",
+          "message": "מומלץ להשתמש ב-Zero בגרסאות Proton מותאמות (GE-Proton, Proton-CachyOS ועוד), כי בגרסאות Proton של Valve חסרים winetricks ו-protonfixes. עדיין ניתן להשתמש בהן.",
+          "show": "הבנתי, הצג אותן",
+          "title": "להמשיך?"
+        },
+        "info_label": "מתעלם מגרסאות Valve Proton",
+        "label": "אפשור שימוש ב-Valve Proton להרצת משחקים",
+        "wine_selector_warning": "כברירת מחדל מתעלמים מגרסאות Proton של Valve, ניתן להפעיל אותן בהגדרות הכלליות המתקדמות"
+      },
+      "start-in-console-mode": "התחלה במצב קונסולה",
+      "wineWayland": "כפיית Wine-Wayland (ניסיוני)",
+      "WoW64": "כפיית מצב WoW64 החדש",
+      "after-launch-script-path": "בחירת סקריפט להרצה לאחר יציאה מהמשחק",
+      "allow_installation_broken_anticheat": {
+        "confirmation": {
+          "message": "משחקים עם אנטי-צ'יט שבור או חסום עשויים לפעול, אך המשחק המקוון לא יפעל. אין לבקש תמיכה לאחר התקנה מתוך ידיעה זו.",
+          "title": "להמשיך?",
+          "understand": "אני מבין"
+        },
+        "label": "אפשור התקנת משחקים עם אנטי-צ'יט שבור או חסום"
+      },
+      "before-launch-script-path": "בחירת סקריפט להרצה לפני הפעלת המשחק",
+      "disablePlaytimeSync": "השבתת סנכרון זמן המשחק",
+      "nvapiMode": {
+        "auto": "אוטומטי (מומלץ)",
+        "force": "כפייה",
+        "off": "כבוי"
+      }
     },
     "status": {
       "processing": "מעבד קבצים, נא לחכות",
       "installing": "מתקין",
       "logging": "נכנס...",
       "preparing_login": "מכין כניסה...",
-      "installed": "מותקן"
+      "installed": "מותקן",
+      "preparing": "מכין…"
     },
     "accessibility": {
       "zoom": "זום",
@@ -416,8 +850,15 @@
       "actions_font_family_default": "משפחת גופני פעולות (ברירת מחדל: {{fontFamily}})",
       "content_font_family_default": "משפחת גופני תוכן (ברירת מחדל: {{fontFamily}})",
       "section": {
-        "library": "ספריה"
-      }
+        "library": "ספריה",
+        "appearance": "מראה",
+        "motion": "תנועה ואינטראקציה"
+      },
+      "subtitle": "התאמת המראה וההתנהגות של Zero",
+      "disable_animations": "השבתת הנפשות בממשק",
+      "disable_smooth_scrolling": "השבתת גלילה חלקה (דורש הפעלה מחדש)",
+      "disable_dialog_backdrop_close": "השבתת סגירת חלונות בלחיצה מחוץ להם",
+      "titles_always_visible": "הצגת כותרות תמיד בספריה"
     },
     "epic": {
       "offline-notification-title": "לא מחובר לרשת",
@@ -429,8 +870,17 @@
       "title": "כותרת משחק",
       "settings": "הגדרות משחק",
       "drm": {
-        "none": "לא נמצא DRM"
-      }
+        "none": "לא נמצא DRM",
+        "noneHint": "לא נמצא DRM של Steam או הודעה על DRM של צד שלישי. אין בכך ערובה שהמשחק יפעל ללא Steam.",
+        "noSteam": "ללא DRM של Steam",
+        "noSteamHint": "לא נמצא DRM של Steam. DRM של צד שלישי לא נבדק.",
+        "steam": "DRM של Steam",
+        "steamHint": "זוהה DRM של Steam. משחק זה זקוק לתוכנת Steam.",
+        "steamworks": "זקוק ל-Steam",
+        "steamworksHint": "זוהה Steamworks API. ייתכן שמשחק זה זקוק לתוכנת Steam.",
+        "thirdParty": "DRM של צד שלישי"
+      },
+      "modify": "שינוי התקנה"
     },
     "generic": {
       "library": {
@@ -444,7 +894,28 @@
       "show_favourites_only": "הצג מועדפים בלבד",
       "reset": "איפוס",
       "select_all": "בחר הכל",
-      "platforms": "פלטפורמות"
+      "platforms": "פלטפורמות",
+      "categories_selected_one": "נבחרה קטגוריה אחת",
+      "categories_selected_two": "נבחרו {{count}} קטגוריות",
+      "categories_selected_other": "נבחרו {{count}} קטגוריות",
+      "display": "תצוגה",
+      "filters_applied_one": "מסנן אחד פעיל",
+      "filters_applied_two": "{{count}} מסננים פעילים",
+      "filters_applied_other": "{{count}} מסננים פעילים",
+      "hidden": "מוסתרים",
+      "non_available": "לא זמינים",
+      "show_bundles_only": "מחבילות",
+      "show_itchio_software_only": "תוכנות ונכסים של itch.io",
+      "show_steam_owned_only": "הצגת משחקים בבעלות ב-Steam בלבד",
+      "show_free_only": "חינם",
+      "show_updates_only": "הצגת משחקים עם עדכונים בלבד",
+      "categories": "קטגוריות",
+      "filters": "מסננים",
+      "no_categories": "אין קטגוריות מותאמות אישית. ניתן להוסיף קטגוריות דרך התפריט של כל משחק.",
+      "only": "רק",
+      "show_installed_only": "הצגת מותקנים בלבד",
+      "show_support_offline_only": "הצגת תומכי מצב לא מקוון בלבד",
+      "show_third_party_managed_only": "הצגת מנוהלים על ידי צד שלישי בלבד"
     },
     "help": {
       "disable_logs": "הדליקו תיבת סימון זו על מנת לבטל את רוב הכתיבה לקבצי לוג (מידע קריטי תמיד נכתב). וודאו לכבות הגדרה הזאת לפני דיווח על בעיה.",
@@ -486,16 +957,61 @@
         "settings": "הגדרות",
         "wineManager": "מנהל גרסאות Wine",
         "library": "ספריה",
-        "login": "היכנס"
+        "login": "היכנס",
+        "downloadManager": "מנהל הורדות"
       },
       "msync": "מטרת Msync היא להפחית את העומס של wineserver במשחקים הקשים על המעבד. הדלקה יכולה לשפר את הביצועים.",
       "dxfpslimit": "קובע מגבלת קצב פריימים עבור משחקי DirectX (9-12)",
       "button": {
-        "open": "פתח עזרה"
+        "open": "פתח עזרה",
+        "close": "סגירת העזרה"
       },
       "nvidiaprime": {
-        "details": "השתמשו בכרטיס גרפי (מאיץ גרפי) ייעודי כדי לרנדר את המשחק במערכות עם כמה כרטיסים גרפיים. נחוץ רק במחשבים ניידים למשחקים או במחשבים שולחניים המשתמשים ב-GPU נפרד לעיבוד (NVIDIA Optimus, AMD Dynamic Switchable Graphics)"
-      }
+        "details": "השתמשו בכרטיס גרפי (מאיץ גרפי) ייעודי כדי לרנדר את המשחק במערכות עם כמה כרטיסים גרפיים. נחוץ רק במחשבים ניידים למשחקים או במחשבים שולחניים המשתמשים ב-GPU נפרד לעיבוד (NVIDIA Optimus, AMD Dynamic Switchable Graphics)",
+        "link": "פרטים נוספים בוויקי שלנו"
+      },
+      "aureliaLinuxRuntime": "Aurelia מריץ משחקי Steam במכולה ש-Steam היה משתמש בה. ניתן לבחור סביבת ריצה אחרת, או ללא, כדי להריץ את המשחק ישירות במערכת. חל בהפעלה הבאה.",
+      "backupSaves": "הגיבויים מצטברים ונשמרים בתיקייה Saves_Backup במיקום ההתקנה המוגדר כברירת מחדל",
+      "custom_themes_path": "אין להשתמש בקובצי CSS ממקורות לא מהימנים.",
+      "disableNTSync": "NTSync מופעל אוטומטית בליבות 6.14 ומעלה. השבתתו מועילה רק לאיתור תקלות במשחקים מסוימים.",
+      "disableProtonFixes": "לשימוש כאשר תיקון של Proton משבש את המשחק. משפיע רק על תיקונים של umu, לא על Proton עצמו.",
+      "dlssUpgrade": "דורש GE-Proton או Proton-CachyOS וכרטיס מסך NVIDIA RTX. ה-Proton של Valve מתעלם ממשתנים אלה.",
+      "fsr4Upgrade": "דורש GE-Proton, Proton-CachyOS או umu-protonfixes. ייתכן שה-Proton של Valve כבר כולל את ה-DLL המעודכן.",
+      "fsync": "Fsync משמש רק כחלופה כאשר NTSync אינו זמין, למשל בליבות ישנות מ-6.14 או כאשר /dev/ntsync חסר.",
+      "gamescope": {
+        "adaptiveSync": "הפעלת קצב רענון משתנה עבור חלון המשחק כאשר המסך תומך בכך.",
+        "hdr": "בקשה מ-gamescope להפעיל פלט HDR. המסך, מנהל התצוגה והמשחק חייבים לתמוך ב-HDR.",
+        "windowType": "האופן שבו gamescope מציג את חלון המשחק.",
+        "forceGrabCursor": "שימוש תמידי במצב עכבר יחסי במקום החלפה לפי נראות הסמן. (מועיל כאשר אפליקציות מאבדות מיקוד)",
+        "additionalOptions": "דגלי שורת פקודה נוספים להעברה ל-gamescope.",
+        "fpsLimiter": "מספר הפריימים ש-gamescope יגביל אליו. לדוגמה 60",
+        "fpsLimiterNoFocus": "מגבלת הפריימים לשנייה של gamescope כאשר המשחק אינו במיקוד.",
+        "gameHeight": "רזולוציית הגובה של המשחק. gamescope מניח יחס 16:9.",
+        "gameWidth": "רזולוציית הרוחב של המשחק. gamescope מניח יחס 16:9.",
+        "upscaleHeight": "רזולוציית הגובה של gamescope. מונח יחס 16:9.",
+        "upscaleMethod": "שיטת ההגדלה שבה gamescope ישתמש.",
+        "upscaleWidth": "רזולוציית הרוחב של gamescope. מונח יחס 16:9."
+      },
+      "hdrMode": "אוטומטי מאפשר למשחק ולמנהל התצוגה לתאם HDR. כפייה מועילה במנהלי תצוגה שאינם מדווחים על מרווח HDR (למשל KDE Plasma או Hyprland). כבוי משבית HDR במשחקים עם תמונה דהויה או פגומה.",
+      "nvapiMode": "Proton מפעיל את NVAPI כברירת מחדל. יש לכבות אם משחק קורס או קופא בכרטיס מסך שאינו של NVIDIA, או לכפות במשחקים שאינם מפעילים DLSS בעצמם.",
+      "steamruntime": "הרצת משחקי Linux בתוך מכולה של Steam Linux Runtime. ברירת המחדל הכללית חלה על משחקים ללא בחירה משלהם. משחקי Proton מופעלים אוטומטית דרך umu.",
+      "umuGameId": "UMU משתמש ב-GAMEID כדי להחיל תיקוני Proton ונתוני חנות. יש להגדיר רק כאשר המשחק חסר במאגר UMU או שמוחלים תיקונים שגויים.",
+      "useOptiScaler": "דורש GE-Proton, Proton-CachyOS או umu-protonfixes. מועיל בכרטיסי AMD להפעלת FSR 4 במשחקים שמציעים רק DLSS.",
+      "advertiseAvxForRosetta": "מפעיל תמיכה בהוראות AVX בהרצת משחקי Windows דרך Rosetta ב-Mac עם Apple Silicon. ייתכן שנדרש למשחקים מסוימים כמו Death Stranding.",
+      "download_proton_steam": "כאשר מופעל, GE-Proton יורד ישירות לתיקיית כלי התאימות של Steam במקום למיקום ברירת המחדל של Zero. ייעשה שימוש במיקום שהוגדר למעלה ב\"מיקום ברירת המחדל של Steam\".",
+      "hide-window-on-protocol-launch": "משאיר את חלון Zero מוסתר כאשר משחק מופעל מקיצור דרך חיצוני, כמו \"הוספה ל-Steam\".",
+      "wine-wayland": "מנהל ההתקן Wine-Wayland מאפשר למשחקים לפעול ישירות תחת פרוטוקול Wayland. הוא עדיין ניסיוני ועלול לשבש משחקים מסוימים. ב-GE-Proton וב-Proton-CachyOS נעשה שימוש ב-PROTON_ENABLE_WAYLAND; ה-Proton של Valve עשוי להתעלם ממנו.",
+      "WoW64": "מצב WoW64 החדש מריץ משחקי Windows של 32 סיביות ב-Wine prefix של 64 סיביות ללא ספריות 32 סיביות במערכת. הוא נתמך במלואו ב-Wine 11, אך עדיין אופציונלי ב-Proton.",
+      "content": {
+        "customThemesPath": "עיון בוויקי שלנו.",
+        "defaultInstallPath": "זהו מיקום ברירת המחדל שנבחר מראש בהתקנת משחקים.",
+        "downloadManager": "מציג הורדות נוכחיות וקודמות.",
+        "library": "מציג את כל המשחקים שבבעלותך.",
+        "login": "התחברות לחנויות השונות.",
+        "settingsDefault": "מציג את כל ההגדרות של Zero ואת ברירות המחדל למשחקים.",
+        "wineManager": "התקנת גרסאות שונות של Wine, Proton, Crossover ועוד."
+      },
+      "disablePlaytimeSync": "משבית את סנכרון זמן המשחק עם שרתי החנות"
     },
     "Library": "ספריה",
     "message": {
@@ -507,20 +1023,30 @@
         "value": "ערך",
         "key": "שם משתנה",
         "placeHolderKey": "שם",
-        "title": "משתני הסביבה"
+        "title": "משתני הסביבה",
+        "placeHolderV": "ערך"
       },
       "env_variables": {
         "error": {
           "empty_key": "שמות משתנים לא יכולים להיות ריקים",
           "equal_sign_in_key": "שמות משתנים אינם יכולים להכיל את הסימן \"=\"",
-          "space_in_key": "שמות משתנים אינם יכולים להכיל רווחים"
+          "space_in_key": "שמות משתנים אינם יכולים להכיל רווחים",
+          "duplicate_key": "כבר קיים משתנה בשם זה"
         },
         "example": "אל תכללו את סימן ה\"=\", למשל: להגדרה כגון \"MY_FLAG=123\", שימו את MY_FLAG בתוך NAME(שם) ואת 123 בתוך VALUE(ערך).",
-        "info": "בחרו משתני סביבה להוסיף לפקודה."
+        "info": "בחרו משתני סביבה להוסיף לפקודה.",
+        "add_new": "הוספת משתנה חדש",
+        "bulk_edit": "עריכה מרוכזת",
+        "bulk_edit_error": "חלק מהמשתנים שגויים. יש לוודא שכל השורות בתבנית KEY=VALUE.",
+        "clear_all_confirm": "האם לנקות את כל משתני הסביבה?"
       },
       "gameargs": {
         "placeholder": "שימו פה ארגומנטים של הלאוונצר",
-        "title": "ארגומנטי משחק (להפעיל לאחר הפקודה):"
+        "title": "ארגומנטי משחק (להפעיל לאחר הפקודה):",
+        "error": {
+          "command": "התחביר %command% של Steam אינו תקף כארגומנטים של משחק.",
+          "env": "יש להגדיר משתני סביבה בטבלה למטה."
+        }
       },
       "quote-args-with-spaces": "אזהרה: הקפידו לשים במירכאות ארגומנטים עם רווחים! למשל \"path/with spaces/\"",
       "wrapper": {
@@ -532,13 +1058,29 @@
         "arguments_example": "דוגמה לארגומנטים: --arg; --extra-file=\"file-path/ with/spaces\""
       },
       "gamescope": {
-        "windowed": "בחלון"
+        "windowed": "בחלון",
+        "monitorResolution": "צג",
+        "upscaleMethod": "שיטת הגדלה",
+        "windowType": "סוג חלון",
+        "nis": "הגדלת תמונה של NVIDIA ‏(NIS)",
+        "additionalOptions": "אפשרויות נוספות",
+        "borderless": "ללא מסגרת",
+        "fpsLimiter": "מגביל FPS",
+        "fpsLimiterNoFocus": "מגביל FPS (ללא מיקוד)",
+        "fullscreen": "מסך מלא",
+        "gameHeight": "גובה המשחק",
+        "gameWidth": "רוחב המשחק",
+        "interger": "הגדלה בכפולות שלמות",
+        "stretch": "מתיחת התמונה",
+        "upscaleHeight": "גובה לאחר הגדלה",
+        "upscaleWidth": "רוחב לאחר הגדלה"
       }
     },
     "other": {
       "gogdl-version": "גרסת GOGDL: ",
       "legendary-version": "גרסת Legendary: ",
-      "nile-version": "גרסת Nile: "
+      "nile-version": "גרסת Nile: ",
+      "aurelia-version": "גרסת Aurelia: "
     },
     "placeholder": {
       "alt-gogdl-bin": "משתמש בגרסה המובנה של GOGDL...",
@@ -548,7 +1090,8 @@
       "dxvkfpsvalue": "ערך שלם חיובי (למשל 30, 60,...)",
       "egs-prefix": "הPrefix שבו מותקן EGS",
       "prefered_language": "קוד דו-תווי (כגון: \"en\" או \"fr\")",
-      "alt-aurelia-bin": "משתמש בגרסה המובנית של Aurelia..."
+      "alt-aurelia-bin": "משתמש בגרסה המובנית של Aurelia...",
+      "umuGameId": "השארה ריקה תשתמש בערך ממאגר UMU"
     },
     "progress": "התקדמות",
     "search": "חיפוש משחקים",
@@ -561,7 +1104,9 @@
           "message": "GameMode נדרש בשביל להפעיל את EAC על Flatpak. אתם רוצים להפעיל את זה עכשיו?",
           "title": "GameMode נדרש"
         },
-        "installing": "מתקין EAC Runtime..."
+        "installing": "מתקין EAC Runtime...",
+        "hint": "סביבת ריצה ישנה למשחקים מוגני EasyAntiCheat",
+        "name": "סביבת ריצה של EasyAntiCheat (ישן)"
       },
       "gameMode": {
         "eacRuntimeEnabled": {
@@ -578,12 +1123,21 @@
         "general": "כללי",
         "log": "לוג",
         "other": "אחר",
-        "sync": "סנכרון שמירות ענן"
+        "sync": "סנכרון שמירות ענן",
+        "gamepad": "בקר משחק",
+        "importExport": "ייבוא / ייצוא",
+        "runners": "מריצים",
+        "tabs": "אזורי הגדרות",
+        "legacy": "ישן",
+        "about": "אודות",
+        "categories": "קטגוריות"
       },
       "open-config-file": "פתח את קובץ התצורה",
       "reset-app": "אפס את Zero",
       "battlEyeRuntime": {
-        "installing": "מתקין BattlEye Runtime..."
+        "installing": "מתקין BattlEye Runtime...",
+        "hint": "סביבת ריצה ישנה למשחקים מוגני BattlEye",
+        "name": "סביבת ריצה של BattlEye AntiCheat (ישן)"
       },
       "copiedToClipboard": "הועתק!",
       "systemInformation": {
@@ -596,34 +1150,154 @@
         "osNameFlatpak": "{{osName}} (בתוך Flatpak)",
         "systemModel": "מודל מערכת",
         "memory": "זיכרון",
-        "copyToClipboard": "העתק ללוח הגזירים"
+        "copyToClipboard": "העתק ללוח הגזירים",
+        "cpuCores": "{{numOfCores}} ליבות",
+        "memoryPercent": "{{percentUsed}}% בשימוש",
+        "memoryUsage": "{{usedGib}} מתוך {{totalGib}}"
       },
       "advanced": {
         "title": {
-          "resetApp": "אפס את Zero"
+          "resetApp": "אפס את Zero",
+          "clearImagesCache": "ניקוי מטמון התמונות",
+          "clearCache": "ניקוי מטמון"
         },
         "clearCache": {
           "help9": "הגדרות המשחקים",
-          "help8": "משחקים מותקנים"
+          "help8": "משחקים מותקנים",
+          "description": "מוחק את נתוני המטמון של משחקים, חנויות ודפדפן כדי ש-Zero יביא אותם שוב. המשחקים, ההתחברויות וההגדרות שלך נשמרים.",
+          "help1": "פעולה זו תנקה את המטמונים הבאים:",
+          "help10": "הגדרות Zero",
+          "help2": "מידע על משחקים מצד שלישי (ציונים, תאימות ל-Steam, howlongtobeat, pcgamingwiki, applegamingwiki)",
+          "help3": "מידע על ספריית Legendary (רשימת משחקים, פרטי חלון ההתקנה, מידע על משחקים)",
+          "help4": "מידע על ספריית GOG (רשימת משחקים, פרטי חלון ההתקנה, מידע API כמו דרישות)",
+          "help5": "מידע על ספריית Amazon (רשימת משחקים, פרטי חלון ההתקנה)",
+          "help6": "פעולה זו לא תמחק:",
+          "help7": "התחברות לחנות"
         },
         "resetApp": {
-          "help": "פעולה זו תסיר את כל ההגדרות והמטמון, אך לא את המשחקים המותקנים או את ההתחברויות לחנויות. לאחר מכן Zero יופעל מחדש."
+          "help": "פעולה זו תסיר את כל ההגדרות והמטמון, אך לא את המשחקים המותקנים או את ההתחברויות לחנויות. לאחר מכן Zero יופעל מחדש.",
+          "description": "מחזיר את Zero לברירות המחדל. משחקים מותקנים והתחברויות לחנויות נשמרים."
+        },
+        "clearImagesCache": {
+          "description": "מוחק רק את תמונות העטיפה שהורדו, והן יורדו מחדש בהדרגה."
         }
       },
       "launchOptions": "אפשרויות הפעלה",
       "section": {
         "downloads": "הורדות",
         "experimental": "תכונות ניסיוניות",
-        "launch": "אפשרויות הפעלה"
+        "launch": "אפשרויות הפעלה",
+        "anticheat": "סביבות ריצה לאנטי-צ'יט",
+        "behaviour": "התנהגות",
+        "controller": "בקר",
+        "environment": "עוטף וסביבה",
+        "eosOverlay": "שכבת-על של EOS",
+        "gameplay": "משחקיות",
+        "gamescopeLimiter": "מגביל פריימים",
+        "gamescopeUpscaling": "הגדלה",
+        "graphics": "גרפיקה ותרגום",
+        "integrations": "שילובים",
+        "language": "שפה ואזור",
+        "legacyGraphics": "גרפיקה",
+        "legacySync": "סנכרון",
+        "locations": "מיקומים",
+        "maintenance": "התאמה אישית ותחזוקה",
+        "performance": "ביצועים ושכבות-על",
+        "privacy": "פרטיות",
+        "runtimes": "סביבות ריצה",
+        "system": "מערכת",
+        "winePerformance": "ביצועים",
+        "wineTools": "כלים",
+        "appearance": "מראה",
+        "gamescopeDisplay": "תצוגה",
+        "gamescopeAdditionalOptions": "אפשרויות נוספות"
       },
       "copySettings": {
-        "button": "העתק"
+        "button": "העתק",
+        "description": "העתקת ההגדרות הנוכחיות של Zero כ-JSON ללוח."
       },
       "gamepad": {
         "button": {
-          "back": "חזור"
+          "back": "חזור",
+          "alt": "משחק / התקנת משחק",
+          "context": "תפריט אפשרויות",
+          "enter": "שליחה / פתיחת מקלדת",
+          "main": "אישור / בחירה",
+          "nextPage": "עמוד למטה",
+          "nextTab": "הלשונית הבאה",
+          "prevPage": "עמוד למעלה",
+          "prevTab": "הלשונית הקודמת",
+          "unbound": "לא מוקצה",
+          "guide": "מצב קונסולה",
+          "reset": "איפוס לברירות המחדל"
+        },
+        "buttonMapping": {
+          "description": "בחירת הלחצן הפיזי לכל פעולה",
+          "title": "מיפוי לחצנים"
+        },
+        "description": "ניווט, מהירות חזרה ורגישות הסטיקים",
+        "detected": {
+          "copy": "העתקת פרטים",
+          "custom": "מותאם אישית",
+          "description": "מה שהמערכת מדווחת על כל בקר מחובר. שימושי לבקרים של יצרנים אחרים שממופים באופן שגוי.",
+          "device": "התקן",
+          "empty": "לא זוהה בקר. יש ללחוץ על לחצן בבקר כדי שהמערכת תזהה אותו.",
+          "id": "מזהה מערכת",
+          "index": "חריץ",
+          "layout": "פריסת Zero",
+          "mapping": "מיפוי דפדפן",
+          "title": "בקר שזוהה",
+          "vendor": "יצרן / מוצר"
         }
-      }
+      },
+      "about": {
+        "built": "נבנה",
+        "commit": "Commit",
+        "license": "רישיון",
+        "source": "קוד מקור",
+        "tools": "כלים ש-Zero משתמש בהם"
+      },
+      "pageSubtitle": {
+        "advanced": "התנהגות, תכונות ניסיוניות ותחזוקה",
+        "gamepad": "ניווט עם בקר, אזור מת ומיפוי לחצנים",
+        "games_settings_defaults": "ברירות מחדל למשחקים חדשים שמותקנים",
+        "general": "הגדרת העדפות המשגר",
+        "importExport": "גיבוי או שחזור של הגדרות Zero",
+        "log": "קריאה ושיתוף של לוגים של Zero",
+        "runners": "שילובי חנויות ואפשרויות לפי מריץ",
+        "systeminfo": "גרסת Zero זו, הכלים שהיא משתמשת בהם והחומרה שלך"
+      },
+      "search": {
+        "noResults": "לא נמצאו הגדרות",
+        "placeholder": "חיפוש הגדרות",
+        "results": "תוצאות הגדרות"
+      },
+      "custom_css": {
+        "title": "סגנון CSS מותאם אישית"
+      },
+      "legacy_warning": "אזהרה: הגדרות אלה מיושנות או חלות רק על גרסאות Proton/Wine ישנות. הן נשמרות לפתרון תקלות.",
+      "open-game-settings-file-hint": "לחיצה תפתח את קובץ הגדרות המשחק",
+      "saves": {
+        "gog_linux_native_warning": "משחקי Linux אינם תומכים בשמירות הענן של GOG. יש להשתמש בגרסת Windows במקום.",
+        "not_supported": "משחק זה אינו תומך בשמירות ענן."
+      },
+      "steamgriddb": {
+        "apikey": {
+          "placeholder": "הזנת מפתח ה-API של SteamGridDB כאן",
+          "placeholder_saved": "המפתח נשמר. הקלדה תחליף אותו, ריקון יסיר אותו",
+          "title": "מפתח API של SteamGridDB"
+        },
+        "help": {
+          "description": "הזנת מפתח API משלך של SteamGridDB מאפשרת חיפוש עטיפות. המפתח נשמר מוצפן כאשר המערכת תומכת בכך. ניתן לקבל מפתח ב-{{url}}"
+        }
+      },
+      "gamescope": {
+        "searchMsg": "מחפש את קובץ ההפעלה של gamescope."
+      },
+      "offline": {
+        "warning": "משחק זה אינו מתיר במפורש מצב לא מקוון, ההפעלה על אחריותך. ייתכן שהמשחק לא יפעל."
+      },
+      "clear-images-cache": "ניקוי מטמון התמונות"
     },
     "Settings": "הגדרות",
     "stores": "חנויות",
@@ -646,7 +1320,10 @@
       "quit": "יציאה"
     },
     "two_col_table": {
-      "save_hint": "שינויים בטבלה זו אינם נשמרים באופן אוטומטי. לחץ על כפתור +"
+      "save_hint": "שינויים בטבלה זו אינם נשמרים באופן אוטומטי. לחץ על כפתור +",
+      "edit": "עריכה",
+      "remove": "הסר",
+      "add": "הוסף"
     },
     "userselector": {
       "cancel": "בטל",
@@ -660,7 +1337,10 @@
         "back": "חזור",
         "forward": "התקדם קדימה",
         "openInBrowser": "פתח בדפדפן",
-        "reload": "טען עמוד מחדש"
+        "reload": "טען עמוד מחדש",
+        "disableGameInput": "השבתת קלט המשחק וחזרה לניווט ב-Zero",
+        "enableGameInput": "הפעלת מקלדת ובקר עבור העמוד",
+        "home": "מעבר לעמוד הבית של החנות"
       }
     },
     "add_game": "הוסף משחק",
@@ -670,14 +1350,60 @@
       "reference": "רפרנס",
       "source": "מקור",
       "title": "המשחק הזה כולל תוכנת אנטיציט",
-      "multiplayer_may_not_work": "זה עלול לא לעבוד בשל חוסר תמיכה באנטיציט."
+      "multiplayer_may_not_work": "זה עלול לא לעבוד בשל חוסר תמיכה באנטיציט.",
+      "fortnite_linux": {
+        "body": "אפיק הפעילה את Easy Anti-Cheat ל-Linux ב-Fortnite. המשחק פועל ב-Zero דרך Proton במערכות שעומדות בדרישות של אפיק: Secure Boot (עם המפתחות של ההפצה), TPM 2.0 ו-IOMMU מופעל.",
+        "caveat": "Steam Deck ו-SteamOS עדיין לא נתמכים ב-Fortnite.",
+        "continue_installation": "המשך התקנה",
+        "guide": "קריאת מדריך ה-Linux של אפיק",
+        "title": "Fortnite ב-Linux (בטא)",
+        "tracker_note": "ייתכן ש-AreWeAntiCheatYet עדיין מציג את Fortnite כלא נתמך."
+      },
+      "removed": "האנטי-צ'יט הוסר"
     },
     "error": {
       "context": {
         "error": "שגיאה",
-        "store": "חנות"
+        "store": "חנות",
+        "runner": "מריץ",
+        "game": "משחק"
       },
-      "unknown-error": "שגיאה לא ידועה"
+      "unknown-error": "שגיאה לא ידועה",
+      "boundary": {
+        "subtitle": "Zero לא הצליח לטעון את המסך הזה עד הסוף. טעינה מחדש פותרת זאת בדרך כלל.",
+        "title": "משהו השתבש"
+      },
+      "copy-failed": "לא ניתן להעתיק. יש לנסות שוב או לפתוח את תיקיית הלוגים.",
+      "copy-report": "העתקת דוח שגיאה",
+      "download-report": "הורדת דוח שגיאה",
+      "install-info": {
+        "description": "Zero לא הצליח לטעון את פרטי ההתקנה של {{game}} מ-{{store}}.",
+        "still-unavailable": "עדיין לא זמין. אפשר לנסות לרענן את הספריה או לנקות את המטמון מהתפריט \"עוד\".",
+        "title": "פרטי ההתקנה אינם זמינים",
+        "try-again": "נסה שוב",
+        "trying-again": "מנסה שוב…"
+      },
+      "more-actions": "פעולות נוספות",
+      "open-log-folder": "פתיחת תיקיית הלוגים",
+      "page": {
+        "subtitle": "שאר החלקים של Zero עדיין פועלים. אפשר לחזור לספריה או לנסות שוב את העמוד הזה.",
+        "title": "לא ניתן לטעון את העמוד"
+      },
+      "preparing-report": "מכין…",
+      "recovery": "רענון הספריה פותר זאת בדרך כלל. אם לא, אפשר לנקות את המטמון או לאפס את Zero.",
+      "reload": "טעינה מחדש של Zero",
+      "report-copied": "דוח השגיאה הועתק. יש להדביק אותו בדיווח שלך ב-GitHub.",
+      "report-copied-no-log": "דוח השגיאה הועתק, ללא הלוג של Zero (לא נמצא).",
+      "report-download-failed": "לא ניתן להוריד את הדוח. יש לנסות שוב.",
+      "report-downloaded": "דוח השגיאה הורד. יש לצרף אותו לדיווח שלך ב-GitHub.",
+      "report-issue": "דיווח ב-GitHub",
+      "reset-app": {
+        "message": "האיפוס מסיר את ההגדרות של Zero ואת ההגדרות של כל משחק, ולאחר מכן מפעיל מחדש את האפליקציה. משחקים מותקנים, קובצי prefix, קבצים שהורדו והתחברויות לחנויות נשמרים."
+      },
+      "retry-page": "נסה שוב את העמוד",
+      "show-full-message": "הצגת ההודעה המלאה",
+      "technical-details": "פרטים טכניים",
+      "back-to-library": "חזרה לספריה"
     },
     "globalSettings": "הגדרות גלובליות",
     "login": {
@@ -688,6 +1414,19 @@
       "logout_confirm": {
         "message": "אתם בטוחים שאתם רוצים להתנתק מ־{{store}}?",
         "title": "התנתק"
+      },
+      "browse_store": "עיון בחנות",
+      "description_amazon": "קבלת משחקים ומשחק בהם עם Amazon Prime Gaming.",
+      "description_epic": "קנייה ומשחק במשחקים מ-Epic Games Store.",
+      "description_gog": "קנייה ומשחק במשחקים ללא DRM מ-GOG.com.",
+      "description_humble_bundle": "משחק במשחקים מספריית Humble Bundle שלך.",
+      "description_itchio": "גילוי ומשחק במשחקי אינדי מ-itch.io.",
+      "description_steam": "קנייה ומשחק במשחקים מ-Steam.",
+      "description_zoom": "קנייה ומשחק במשחקים ללא DRM מ-Zoom Platform.",
+      "status": {
+        "connected": "מחובר",
+        "connected_as": "מחובר בשם {{user}}",
+        "not_connected": "לא מחובר"
       }
     },
     "library": {
@@ -697,14 +1436,22 @@
       "toggleLayout": {
         "grid": "מעבר לתצוגת רשת",
         "list": "מעבר לתצוגת רשימה"
-      }
+      },
+      "alphabetFilter": "סינון לפי אות ראשונה",
+      "backToTop": "חזרה למעלה",
+      "gamesCount_one": "משחק אחד",
+      "gamesCount_two": "{{count}} משחקים",
+      "gamesCount_other": "{{count}} משחקים",
+      "hideAlphabetFilter": "הסתרת מסנן האותיות",
+      "showAlphabetFilter": "הצגת מסנן האותיות"
     },
     "offline-message": {
       "offline": "לא מחובר לרשת",
       "hint": "אנו בודקים את החיבור ל-:{{newline}}github.com{{newline}}gog.com{{newline}}store.epicgames.com {{newline}}cloudflare-dns.com",
       "ignore": "התעלם",
       "offline-retry-in": "לא מחובר לרשת. מנסה שוב בעוד {{seconds}} שניות.",
-      "retrying": "מנסה מחדש"
+      "retrying": "מנסה מחדש",
+      "hint-label": "פרטי בדיקת החיבור"
     },
     "Other": "אחר",
     "platforms": {
@@ -717,24 +1464,79 @@
     "please-wait": "נא לחכות...",
     "winetricks": {
       "install": "התקן",
-      "loading": "טוען"
+      "loading": "טוען",
+      "loading-available": "טוען רכיבים זמינים ...",
+      "no-components": "אין רכיבים זמינים",
+      "installed": "רכיבים מותקנים:",
+      "installing": "התקנה מתבצעת: {{component}}",
+      "nothingYet": "עדיין לא הותקן דבר על ידי winetricks",
+      "openGUI": "פתיחת הממשק הגרפי של winetricks",
+      "search": "חיפוש גופנים או רכיבים"
     },
     "category-settings": {
       "cancel": "בטל",
-      "warning": "אזהרה"
+      "warning": "אזהרה",
+      "delete-question": "המשך יסיר לצמיתות קטגוריה זו ויבטל את שיוכה לכל המשחקים. להמשיך?",
+      "new-category": "קטגוריה חדשה",
+      "remove-category": "הסרת קטגוריה",
+      "add-new-category": "הוספת קטגוריה חדשה"
     },
     "window": {
-      "close": "סגור"
+      "close": "סגור",
+      "maximize": "הגדלת החלון",
+      "minimize": "מזעור החלון",
+      "restore": "שחזור החלון"
     },
     "tour": {
       "back": "חזור",
       "skip": "דלג",
       "sidebar": {
-        "generalTitle": "כללי"
-      }
+        "generalTitle": "כללי",
+        "general": "תחת \"כללי\" נמצאים הספריה, החנויות (כולל התחברות), משחקים חינם ומבצעים, הורדות והגדרות Zero, עם \"יציאה\" בתחתית.",
+        "versionTitle": "גרסה ועזרה",
+        "version": "לחיצה על הגרסה מציגה את יומן השינויים; לחצן סימן השאלה לידה מציג שוב סיור זה.",
+        "welcome": {
+          "intro": "ברוכים הבאים ל-Zero! סרגל צד זה הוא הניווט הראשי שלך בכל מסך."
+        },
+        "welcomeTitle": "ברוכים הבאים ל-Zero"
+      },
+      "library": {
+        "actions": "סרגל זה מחליף בין רשת לרשימה, ממיין מ-A עד Z, מציג תחילה משחקים מותקנים, מפעיל את סרגל האותיות, מרענן את הספריה ומציג שוב סיור זה.",
+        "actionsTitle": "פעולות ספריה",
+        "empty": "הספריה שלך ריקה כרגע. אפשר להתחבר דרך \"חנויות\" בסרגל הצד, להוסיף כל דבר עם \"הוסף משחק\", או לשחזר גיבוי של Zero מההגדרות.",
+        "emptyTitle": "בואו נמלא אותה",
+        "endTitle": "תיהנו!",
+        "filterControls": "הקטגוריות והמסננים נמצאים כאן. לקטגוריות יש תיבות סימון והן מציגות כמה נבחרו. המסננים כוללים חנויות, פלטפורמות ותצוגה ומציגים כמה פעילים.",
+        "filterControlsTitle": "קטגוריות ומסננים",
+        "gameCardTitle": "כרטיס המשחק שלך",
+        "sectionActions": "מצב קונסולה פותח את ממשק המסך המלא לבקר, ו\"הוסף משחק\" פותח את האשף להוספת אפליקציה, קובץ הפעלה, סקריפט או כתובת אינטרנט.",
+        "sectionActionsTitle": "מצב קונסולה והוסף משחק",
+        "welcomeTitle": "הספריה שלך",
+        "end": {
+          "intro": "זה הכל! הספריה שלך מוכנה. משחק מהנה!"
+        },
+        "gameCard": "לחיצה על כרטיס פותחת את עמוד המשחק, שבו ניתן להתקין, לשחק ולשנות הגדרות. לחיצה ימנית פותחת תפריט מהיר עם התקנה, עריכה, מועדפים, הסתרה ועוד.",
+        "search": "החיפוש מסנן את הספריה תוך כדי הקלדה ומציע משחקים לפי שם. לחיצה על / בכל מקום בספריה עוברת לשדה, ו-Esc יוצא ממנו.",
+        "welcome": {
+          "intro": "הספריה מאחדת את כל החנויות המחוברות. אלה הפקדים שישמשו אותך הכי הרבה."
+        },
+        "searchTitle": "חיפוש"
+      },
+      "startTour": "התחלת סיור",
+      "done": "סיום",
+      "next": "הבא"
     },
     "categories-manager": {
-      "add": "הוסף"
+      "add": "הוסף",
+      "add-placeholder": "הוספת קטגוריה חדשה",
+      "cancel-remove": "ביטול ההסרה של \"{{name}}\"",
+      "cancel-rename": "ביטול שינוי השם של \"{{name}}\"",
+      "confirm-remove": "אישור ההסרה של \"{{name}}\"",
+      "confirm-rename": "אישור שינוי השם של \"{{oldName}}\" ל-\"{{newName}}\"",
+      "no-categories": "אין עדיין קטגוריות.",
+      "remove": "הסרת \"{{name}}\"",
+      "rename": "שינוי השם של \"{{name}}\"",
+      "title": "ניהול קטגוריות"
     },
     "launch": {
       "options": "אפשרויות הפעלה..."
@@ -742,25 +1544,134 @@
     "discounts": {
       "filters": {
         "ageRatingAll": "הכל",
-        "platform": "פלטפורמה"
+        "platform": "פלטפורמה",
+        "genres": "ז'אנרים",
+        "platformAny": "כל פלטפורמה",
+        "showMature": "הצגת תוכן למבוגרים",
+        "ageRating": "מתאים לגיל",
+        "ageRatingOption": "PEGI {{age}} ומטה",
+        "features": "תכונות",
+        "featuresPlaceholder": "כל תכונה",
+        "genresPlaceholder": "כל ז'אנר",
+        "hideDlcs": "הסתרת DLC",
+        "hideOwned": "הסתרת משחקים בבעלות",
+        "pageSize": "לעמוד",
+        "price": "מחיר",
+        "rating": "דירוג",
+        "releaseYear": "שנת יציאה",
+        "sort": "מיון לפי",
+        "wishlistOnly": "רשימת משאלות בלבד"
       },
       "sidebar": "משחקים חינם ומבצעים",
       "tabs": {
-        "label": "חנות"
+        "label": "חנות",
+        "free": "משחקים חינם",
+        "all": "כל החנויות"
       },
-      "titleMulti": "משחקים חינם ומבצעים"
+      "titleMulti": "משחקים חינם ומבצעים",
+      "affiliate": {
+        "message": "רשימה זו מגיעה מ-Heroic. הקישורים בה ל-Green Man Gaming ול-Humble הם קישורי שותפים של Heroic: קנייה דרכם משלמת ל-Heroic, לא ל-Zero.",
+        "title": "קישורי שותפים"
+      },
+      "aria": {
+        "pagination": "עימוד",
+        "rating": "דירוג {{rating}} מתוך 10"
+      },
+      "region": {
+        "auto": "אוטומטי ({{code}})",
+        "countries": {
+          "CA": "קנדה",
+          "CN": "סין",
+          "FR": "צרפת",
+          "IL": "ישראל",
+          "JP": "יפן",
+          "PT": "פורטוגל",
+          "TW": "טאיוואן",
+          "UA": "אוקראינה",
+          "AU": "אוסטרליה",
+          "BR": "ברזיל",
+          "CH": "שווייץ",
+          "CZ": "צ'כיה",
+          "DE": "גרמניה",
+          "DK": "דנמרק",
+          "ES": "ספרד",
+          "FI": "פינלנד",
+          "GB": "בריטניה",
+          "GR": "יוון",
+          "HU": "הונגריה",
+          "IT": "איטליה",
+          "KR": "דרום קוריאה",
+          "NL": "הולנד",
+          "NO": "נורווגיה",
+          "PL": "פולין",
+          "RO": "רומניה",
+          "RU": "רוסיה",
+          "SE": "שוודיה",
+          "TR": "טורקיה",
+          "US": "ארצות הברית",
+          "ZA": "דרום אפריקה"
+        },
+        "label": "אזור החנות"
+      },
+      "free": {
+        "empty": "אין כרגע משחקים חינם.",
+        "error": "לא ניתן לטעון את המשחקים החינמיים. נא לנסות שוב מאוחר יותר.",
+        "loading": "טוען משחקים חינם...",
+        "source": "המשחקים החינמיים נמצאו על ידי GamerPower.com",
+        "until": "חינם עד {{date}}"
+      },
+      "currency": {
+        "label": "מטבע"
+      },
+      "empty": "אין כרגע משחקים בהנחה.",
+      "error": "לא ניתן לטעון את המבצעים. נא לנסות שוב מאוחר יותר.",
+      "loading": "טוען משחקים בהנחה...",
+      "noMatches": "אין משחקים שתואמים למסננים הנוכחיים.",
+      "pagination": {
+        "prev": "הקודם"
+      },
+      "sort": {
+        "discount": "ההנחה הגדולה ביותר",
+        "priceAsc": "מחיר: מהנמוך לגבוה",
+        "priceDesc": "מחיר: מהגבוה לנמוך",
+        "ratingAsc": "דירוג: מהנמוך לגבוה",
+        "ratingDesc": "דירוג: מהגבוה לנמוך",
+        "releaseAsc": "תאריך יציאה: מהישן לחדש",
+        "releaseDesc": "תאריך יציאה: מהחדש לישן",
+        "trending": "פופולרי"
+      },
+      "storeBadge": {
+        "gmgDrmHint": "Green Man Gaming: מפתח {{drm}}, למימוש מחוץ ל-Zero",
+        "gmgHint": "Green Man Gaming: מפתח לחנות חיצונית, לא ניתן להתקנה דרך Zero",
+        "humbleHint": "Humble Bundle: מפתח לחנות חיצונית, לא ניתן להתקנה דרך Zero"
+      }
     },
     "steamgriddb": {
       "picker": {
-        "search": "חיפוש משחקים"
+        "search": "חיפוש משחקים",
+        "title": "עטיפות SteamGridDB",
+        "select-game": "בחירת משחק:"
+      },
+      "error": {
+        "grids": "אחזור התמונות נכשל",
+        "search": "חיפוש המשחקים נכשל, יש לבדוק את מפתח ה-API של SteamGridDB ולנסות שוב",
+        "no-games": "לא נמצאו משחקים.",
+        "no-grids": "לא נמצאו עטיפות למשחק זה."
       }
     },
     "console": {
       "sort": {
-        "last_played": "נפתח לאחרונה"
+        "last_played": "נפתח לאחרונה",
+        "label": "מיון"
       },
       "hints": {
-        "launch": "הפעל"
+        "launch": "הפעל",
+        "change_page": "החלפת עמוד",
+        "hold_quit": "לחיצה ממושכת ליציאה",
+        "toggle_installed": "הצגת מותקנים",
+        "change_store": "החלפת חנות",
+        "navigate": "ניווט",
+        "sort": "מיון"
       },
       "launching": "מפעיל",
       "filter": {
@@ -774,11 +1685,56 @@
         "wineLoading": "טוען",
         "path": "התקן",
         "wineMissing": "לא נבחר"
+      },
+      "close": {
+        "hintSuffix": "למשך 3 שניות כדי לסגור את המשחק"
+      },
+      "confirm": {
+        "enter": "כניסה למצב קונסולה",
+        "message": "מצב קונסולה הוא ממשק במסך מלא שמתאים לבקר. סרגל הצד ולחצני החלון יוסתרו.",
+        "remember": "זכור את הבחירה שלי",
+        "title": "להיכנס למצב קונסולה?"
+      },
+      "launchError": "הפעלת המשחק נכשלה. הפרטים נמצאים בלוגים.",
+      "launchErrorNotLoggedIn": "הפעלת המשחק נכשלה. יש להתחבר תחילה ל-Steam.",
+      "launchErrorPrefix": "הפעלת המשחק נכשלה:",
+      "quitHold": {
+        "hintSuffix": "למשך 3 שניות כדי לצאת"
+      },
+      "quitting": "יוצא ממצב קונסולה",
+      "cancel": {
+        "hintPrefix": "לחיצה ממושכת",
+        "hintSuffix": "למשך 3 שניות לביטול"
+      },
+      "cancelInstall": {
+        "message": "משחק זה מותקן כעת. לבטל את ההתקנה?",
+        "title": "לבטל את ההתקנה?"
+      },
+      "cancelUpdate": {
+        "message": "משחק זה מורד כעת. לבטל את העדכון?",
+        "title": "לבטל את העדכון?"
+      },
+      "card": {
+        "needsUpdate": "דרוש עדכון"
+      },
+      "empty": "אין משחקים מותקנים להצגה. יש להתקין משהו תחילה.",
+      "loading": "טוען את הספריה שלך…",
+      "quit": "יציאה ממצב קונסולה",
+      "quitApp": "יציאה מהאפליקציה",
+      "removeFromQueue": {
+        "message": "משחק זה ממתין בתור ההורדות. להסיר אותו מהתור?"
       }
     },
     "common": {
       "cancel": "בטל",
-      "warning": "אזהרה"
+      "warning": "אזהרה",
+      "clear_all": "נקה הכל",
+      "confirm": "אישור",
+      "duplicate": "שכפול",
+      "edit": "עריכה",
+      "remove": "הסר",
+      "save": "שמור",
+      "add": "הוסף"
     },
     "General": "כללי",
     "cloudSync": {
@@ -786,16 +1742,68 @@
       "button": {
         "download": "הורד",
         "sync": "סנכרן",
-        "upload": "העלה"
+        "upload": "העלה",
+        "keep": "השאר",
+        "view": "הצג"
       },
       "column": {
-        "size": "גודל"
+        "size": "גודל",
+        "modified": "שונה",
+        "file": "קובץ"
       },
-      "never": "מעולם לא"
+      "never": "מעולם לא",
+      "noFiles": "אין קבצים ב-Steam Cloud עבור משחק זה.",
+      "pull": "הורדת שמירות מהענן",
+      "push": "העלאת שמירות מקומיות לענן",
+      "section": {
+        "actions": "פעולות סנכרון",
+        "files": "קבצים בענן"
+      },
+      "state": {
+        "conflicts": "שמירות Steam Cloud מתנגשות עם מחשב זה",
+        "failed": "סנכרון Steam Cloud נכשל",
+        "incomplete": "סנכרון Steam Cloud חלקי",
+        "ok": "שמירות Steam Cloud מעודכנות",
+        "syncing": "מסנכרן שמירות Steam Cloud…",
+        "unknown": "שמירות Steam Cloud: טרם סונכרנו"
+      },
+      "sync": "סנכרון כעת (בשני הכיוונים)",
+      "syncing": "מסנכרן… נא להמתין.",
+      "viewFiles": "הצגת קובצי השמירה בענן",
+      "count": {
+        "conflicts_one": "אחד מתנגש",
+        "conflicts_two": "{{count}} מתנגשים",
+        "conflicts_other": "{{count}} מתנגשים",
+        "failed_one": "אחד נכשל",
+        "failed_two": "{{count}} נכשלו",
+        "failed_other": "{{count}} נכשלו",
+        "skipped_one": "אחד דולג",
+        "skipped_two": "{{count}} דולגו",
+        "skipped_other": "{{count}} דולגו"
+      },
+      "genericIssue": "בסנכרון האחרון הייתה תקלה.",
+      "hint": {
+        "checking": "בודק את Steam Cloud…",
+        "cloudCopy": "עותק בענן מ-{{when}}",
+        "cloudEmpty": "אין עדיין דבר ב-Steam Cloud",
+        "discardCloud": "משליך את העותק בענן מ-{{when}}",
+        "fileCount_one": "קובץ אחד · {{size}}",
+        "fileCount_two": "{{count}} קבצים · {{size}}",
+        "fileCount_other": "{{count}} קבצים · {{size}}",
+        "firstUpload": "יוצר את העותק הראשון בענן",
+        "lastSync": "סונכרן לאחרונה {{when}}",
+        "neverSynced": "טרם סונכרן מ-Zero",
+        "replaceCloud": "מחליף את העותק בענן מ-{{when}}"
+      },
+      "keepCloud": "פתרון: השארת שמירות Steam Cloud",
+      "keepLocal": "פתרון: השארת השמירות של מחשב זה",
+      "lastSync": "סנכרון אחרון: {{when}}"
     },
     "import-export": {
       "action": {
-        "browse": "עיון"
+        "browse": "עיון",
+        "defaultPrefix": "שימוש ב-prefix ברירת המחדל",
+        "ignore": "השאר"
       },
       "back": "חזור",
       "close": "סגור",
@@ -804,34 +1812,227 @@
       "platform": "פלטפורמה",
       "stage": {
         "globalSettings": "הגדרות גלובליות",
-        "perGameSettings": "הגדרות משחק"
+        "perGameSettings": "הגדרות משחק",
+        "libraryCache": "משחקים מותקנים וספריה",
+        "playtime": "זמן משחק והיסטוריית משחק",
+        "sideloadLibrary": "משחקים שנוספו ידנית",
+        "wineMetadata": "גרסאות Wine / Proton",
+        "credentials": "התחברויות לחנויות",
+        "categories": "קטגוריות מותאמות אישית"
       },
       "step3": {
-        "title": "הגדרות גלובליות"
+        "title": "הגדרות גלובליות",
+        "categories_one": "ייבוא קטגוריות מותאמות אישית ({{count}})",
+        "categories_two": "ייבוא קטגוריות מותאמות אישית ({{count}})",
+        "categories_other": "ייבוא קטגוריות מותאמות אישית ({{count}})",
+        "categoriesHint": "מחליף את הקטגוריות המותאמות הנוכחיות באלה שבגיבוי.",
+        "none": "גיבוי זה אינו כולל הגדרות כלליות.",
+        "overwrite": "דריסת ההגדרות הכלליות הנוכחיות",
+        "overwriteBody": "כבוי כברירת מחדל. יש להפעיל כדי להחליף את הגדרות Zero הנוכחיות באלה שבגיבוי.",
+        "playtime_one": "ייבוא זמן משחק והיסטוריה (משחק אחד)",
+        "playtime_two": "ייבוא זמן משחק והיסטוריה ({{count}} משחקים)",
+        "playtime_other": "ייבוא זמן משחק והיסטוריה ({{count}} משחקים)",
+        "playtimeHint": "מעדכן את היסטוריית המשחק המקומית בנתונים שבגיבוי. משחקים אחרים אינם משתנים.",
+        "toggle": "ייבוא הגדרות כלליות"
       },
       "step6": {
         "prefixPath": "prefix של Wine",
-        "wine-downloadable": "ניתן להורדה"
+        "wine-downloadable": "ניתן להורדה",
+        "allGood": "כל מיקומי ההתקנה וגרסאות Wine קיימים במערכת זו.",
+        "downloadMissing": "הורדה מחדש של המשחקים החסרים שנבחרו לאחר הייבוא",
+        "installedOKHint": "משחקים אלה הותקנו במערכת המקור והתיקיות שלהם עדיין קיימות במחשב זה. הם יירשמו מחדש כמות שהם.",
+        "installedOKSummary_one": "משחקים שנמצאו ומוכנים ({{count}})",
+        "installedOKSummary_two": "משחקים שנמצאו ומוכנים ({{count}})",
+        "installedOKSummary_other": "משחקים שנמצאו ומוכנים ({{count}})",
+        "installPathsHint": "תיקיות ההתקנה של משחקים אלה אינן במערכת זו. ניתן להוריד מחדש את הרצויים. משחקים שלא סומנו יישארו ברשימה עם המיקום המקורי (הלא תקין).",
+        "installPathsSummary_one": "משחקים ללא מיקום התקנה ({{count}})",
+        "installPathsSummary_two": "משחקים ללא מיקום התקנה ({{count}})",
+        "installPathsSummary_other": "משחקים ללא מיקום התקנה ({{count}})",
+        "prefixPathsHint": "יש לבחור מה לעשות עם כל prefix. מעבר ל-prefix ברירת המחדל הוא בדרך כלל הפתרון הפשוט ביותר.",
+        "prefixPathsSummary_one": "משחקים ללא Wine prefix ({{count}})",
+        "prefixPathsSummary_two": "משחקים ללא Wine prefix ({{count}})",
+        "prefixPathsSummary_other": "משחקים ללא Wine prefix ({{count}})",
+        "title": "ספריה ומערכת",
+        "wineHint": "גרסאות אלה הותקנו במערכת המקור אך חסרות כאן. יש לבחור אילו להוריד. גרסאות שאינן זמינות עוד מושבתות.",
+        "wineSummary_one": "גרסאות Wine / Proton חסרות ({{count}})",
+        "wineSummary_two": "גרסאות Wine / Proton חסרות ({{count}})",
+        "wineSummary_other": "גרסאות Wine / Proton חסרות ({{count}})",
+        "wine-unavailable": "לא זמין"
       },
       "steps": {
         "global-settings": "הגדרות גלובליות",
-        "per-game": "הגדרות משחק"
+        "per-game": "הגדרות משחק",
+        "library-system": "ספריה ומערכת",
+        "pick-file": "בחירת קובץ גיבוי",
+        "summary": "סיכום",
+        "done": "סיום",
+        "credentials": "התחברויות לחנויות"
       },
       "summaryValue": "ערך",
       "version": "גרסת Zero",
-      "wine-versions": "גרסאות Wine"
+      "wine-versions": "גרסאות Wine",
+      "apply": "החלת גיבוי",
+      "applying": "מחיל...",
+      "categories": "קטגוריות מותאמות אישית",
+      "created": "נוצר",
+      "different-platform": "שונה מהנוכחי ({{current}})",
+      "export": {
+        "done": "נשמר אל",
+        "failed": "הייצוא נכשל",
+        "filename": "שם קובץ",
+        "hint": "איגוד ההגדרות, ההתחברויות והספריה של Zero לקובץ zip אחד, שניתן לשחזר מאוחר יותר או להעביר למחשב אחר.",
+        "output": "תיקיית יעד",
+        "output-placeholder": "בחירת תיקייה...",
+        "pickDir": "בחירת מיקום לשמירת הגיבוי",
+        "run": "ייצוא",
+        "running": "מייצא...",
+        "summary_one": "{{count}} מתוך {{total}} נכללים",
+        "summary_two": "{{count}} מתוך {{total}} נכללים",
+        "summary_other": "{{count}} מתוך {{total}} נכללים",
+        "title": "ייצוא Zero"
+      },
+      "import": {
+        "hint": "הפעלת אשף מודרך להצגה ולהחלה של גיבוי Zero שיוצא בעבר.",
+        "open": "פתיחת אשף הייבוא",
+        "row": "שחזור מקובץ גיבוי",
+        "title": "ייבוא גיבוי של Zero"
+      },
+      "invalid-backup": "קובץ זה אינו גיבוי תקין של Zero.",
+      "pick-backup": "בחירת קובץ גיבוי של Zero",
+      "platform-limitations": {
+        "paths": "מיקומי התקנה ממערכת הפעלה אחרת בדרך כלל אינם תקינים, ולכן ייתכן שיהיה צורך להתקין מחדש משחקים מיובאים או לתקן את מיקומם בשלבים הבאים.",
+        "settings": "הגדרות כלליות עשויות להפנות לכלים ולתיקיות שאינם קיימים כאן. כדאי לבדוק אותן לפני דריסת ההגדרות הנוכחיות.",
+        "title": "לייבוא בין פלטפורמות יש מגבלות",
+        "wine": "גרסאות Wine/Proton, קובצי prefix והגדרות קשורות חלים רק ב-Linux וב-macOS. ב-Windows מדלגים עליהם.",
+        "works": "התחברויות לחנויות, ספריית המשחקים, משחקים שנוספו ידנית וקטגוריות מותאמות אישית פועלים בכל פלטפורמה."
+      },
+      "rollback": {
+        "confirm-message": "פעולה זו תחזיר לאחור את השינויים בהגדרות, בהתחברויות ובספריה מהייבוא האחרון. לא ניתן לבטל אותה.",
+        "confirm-title": "לבטל את הייבוא האחרון?",
+        "done": "הייבוא בוטל. יש להפעיל מחדש את Zero כדי להחיל את כל השינויים.",
+        "failed": "ביטול הייבוא נכשל",
+        "hint": "המצב הקודם נשמר במהלך הייבוא האחרון. לחצן זה מחזיר למצב ההוא.",
+        "run": "ביטול הייבוא האחרון",
+        "running": "מבטל...",
+        "saved": "נשמר"
+      },
+      "step1": {
+        "found": "גיבויים שנמצאו ב-{{folder}}",
+        "hint": "יש לבחור קובץ גיבוי (‎.zip) שיוצא מ-Zero. הגיבויים בתיקיית ברירת המחדל מופיעים למטה.",
+        "none": "לא נמצאו גיבויים של Zero בתיקייה זו. עדיין ניתן לחפש במקום אחר.",
+        "placeholder": "לא נבחר קובץ גיבוי",
+        "title": "יש לבחור קובץ גיבוי לייבוא"
+      },
+      "step2": {
+        "title": "סיכום הגיבוי"
+      },
+      "step4": {
+        "deselectAll": "ביטול בחירת הכל",
+        "filter": "סינון משחקים",
+        "selectAllGames": "בחירת כל המשחקים",
+        "selected": "נבחרו {{selected}} מתוך {{total}}",
+        "title": "הגדרות לפי משחק לייבוא",
+        "none": "אין משחקים שתואמים למסנן.",
+        "selectAll": "בחר הכל"
+      },
+      "step5": {
+        "found": "נמצא בגיבוי",
+        "hint": "פרטי ההתחברות מיובאים כמות שהם. אם פג תוקפם, תתבקש התחברות מחדש בפתיחה הבאה של החנות.",
+        "include": "כלול",
+        "missing": "לא בגיבוי",
+        "title": "התחברויות לחנויות"
+      },
+      "step7": {
+        "failure": "חלק מהשלבים לא הושלמו",
+        "queued_one": "משחק אחד נוסף לתור ההורדות.",
+        "queued_two": "{{count}} משחקים נוספו לתור ההורדות.",
+        "queued_other": "{{count}} משחקים נוספו לתור ההורדות.",
+        "restart-body": "חלק מההגדרות נשמרות בזיכרון ונכנסות לתוקף רק לאחר הפעלה מחדש.",
+        "restart-btn": "הפעלה מחדש כעת",
+        "restart-title": "יש להפעיל מחדש את Zero כדי להחיל את כל השינויים",
+        "rollback-hint": "המצב הקודם נשמר. ניתן לבטל את הייבוא מאוחר יותר דרך הגדרות > ייבוא/ייצוא.",
+        "success": "הגיבוי הוחל",
+        "wine-busy-hint": "יש להמתין לסיום ההתקנה של Wine / Proton",
+        "wine-progress-body": "נא להמתין. הפעלה מחדש וסגירה מושבתות עד לסיום ההתקנה של כל הגרסאות שנבחרו.",
+        "wine-progress-title": "מתקין גרסת Wine / Proton ({{current}}/{{total}})"
+      },
+      "summaryProperty": "מאפיין",
+      "validating": "בודק...",
+      "wizard-title": "ייבוא גיבוי של Zero",
+      "next": "הבא"
     },
     "zoom": {
       "collections": {
         "gameGroup": "קובצי המשחק",
-        "close": "סגור"
+        "close": "סגור",
+        "changePlatform": "החלפת פלטפורמה",
+        "description": "מוצר זה כולל יותר מקובץ אחד. יש לבחור מה להתקין.",
+        "loadError": "לא ניתן לטעון את הקבצים.",
+        "loading": "טוען קבצים…",
+        "noBuild": "אין קובצי משחק זמינים לפלטפורמה זו.",
+        "noBuildHint": "יש לבחור פלטפורמה אחרת כדי לראות את הקבצים שלה.",
+        "noFiles": "למוצר זה אין קבצים להתקנה.",
+        "selectedTotal": "נבחר: {{size}}",
+        "selectOne": "יש לבחור לפחות קובץ משחק אחד כדי להמשיך.",
+        "title": "בחירת קבצים להתקנה",
+        "extrasGroup": "תוספות",
+        "extrasSummary_one": "קובץ אחד · {{size}}",
+        "extrasSummary_two": "{{count}} קבצים · {{size}}",
+        "extrasSummary_other": "{{count}} קבצים · {{size}}",
+        "retry": "נסה שוב"
       }
     },
     "install": {
       "anticheat": {
-        "details": "פרטים"
+        "details": "פרטים",
+        "hideDetails": "הסתרת פרטים"
+      },
+      "dlc": {
+        "selectAllDescription": "בחירת כל ה-DLC הזמינים למשחק זה.",
+        "title": "בחירה להתקנה"
       }
-    }
+    },
+    "carousel": {
+      "close": "סגירת מסך מלא",
+      "expand": "הצגת תמונה במסך מלא",
+      "loading": "טוען תמונה",
+      "pause": "השהיית מצגת",
+      "play": "הפעלת מצגת",
+      "position": "{{index}} מתוך {{total}}",
+      "roleDescription": "קרוסלה",
+      "show": "הצגת תמונה {{index}}",
+      "slide": "שקופית",
+      "next": "התמונה הבאה",
+      "previous": "התמונה הקודמת"
+    },
+    "emptyLibrary": {
+      "backupHint": "יש לך גיבוי של Zero? <2>אפשר לשחזר ממנו ולהמשיך מאותה נקודה</2>.",
+      "description": "<0>התחברות</0> עם חשבונות Epic, GOG.com, Amazon, itch.io או Zoom תציג כאן את המשחקים שלך. ניתן גם להוסיף משחקים ממקורות אחרים באופן ידני.",
+      "title": "הספריה שלך ריקה.",
+      "noResults": "המסננים הנוכחיים לא הניבו תוצאות.",
+      "noResultsTitle": "לא נמצאו משחקים"
+    },
+    "humble": {
+      "no_executable": "Zero לא מצא קובץ הפעלה למשחק Humble זה. יש להגדיר אותו בהגדרות המשחק.",
+      "thirty_two_bit": "משחק זה הוא גרסת Intel של 32 סיביות ואינו יכול לפעול בגרסת macOS זו. ניתן לנסות את גרסת Windows עם Wine מחלון ההתקנה."
+    },
+    "sidebar": {
+      "pin": "הצמדת סרגל הצד במצב פתוח",
+      "unpin": "ביטול הצמדת סרגל הצד",
+      "console": "מצב קונסולה"
+    },
+    "changelog": {
+      "view_full": "הצגת יומן השינויים המלא ב-GitHub"
+    },
+    "wineExplanation": {
+      "gpt": "Game Porting Toolkit פותח על ידי Apple ומומלץ ל-Mac עם Apple Silicon ‏(M1 ומעלה). הוא פועל הכי טוב עם משחקים חדשים שמשתמשים ב-DX12.",
+      "proton-cachyos": "Proton-CachyOS היא גרסת Proton של צוות CachyOS. היא כוללת כלים נוספים כמו DXVK-Sarek ו-D7VK.",
+      "proton-ge": "GE-Proton היא גרסת Proton שיצר Glorious Eggroll. היא מיועדת לשימוש עם umu (ברירת המחדל ב-Zero).",
+      "wine-crossover": "Wine-Crossover מבוסס על פרויקט Wine בקוד פתוח של CrossOver ומומלץ ל-Mac עם Intel ולמשחקי DX11 או ישנים יותר.",
+      "wine-staging-macos": "Wine-Staging-macOS מבוסס על פרויקט Wine הראשי ומומלץ ל-Mac עם Intel ולמשחקי DX11 או ישנים יותר, במיוחד בשילוב DXMT."
+    },
+    "uncategorized": "ללא קטגוריה",
+    "next": "הבא"
   },
   "gamepage": {
     "box": {
@@ -842,7 +2043,10 @@
         "checkbox": "הסר prefix:{{prefix}}{{newLine}}שימו לב: פעולה זאת אינה ניתנת לביטול והיא גם תסיר קבצי שמירה שלא גובו.",
         "message": "אתם רוצים להסיר את {{title}}?",
         "settingcheckbox": "מחק הגדרות ומחק לוג{{newLine}}שימו לב: פעולה זאת לא ניתנת לביטול. כל הגדרות ששונו יישכחו והלוג יימחק.",
-        "gameIsRunning": "{{title}} עדיין רץ. צריך לסגור אותו קודם לפני שניתן יהיה להסירו."
+        "gameIsRunning": "{{title}} עדיין רץ. צריך לסגור אותו קודם לפני שניתן יהיה להסירו.",
+        "steam_restart": "Steam נסגר בזמן הסרת המשחק ומופעל שוב אם היה פעיל.",
+        "shared_prefix_warning": "משחק זה משתמש ב-prefix של המשגר, שעשוי להיות משותף למשחקים סרוקים אחרים. יש להסיר את המשגר עצמו כדי למחוק את ה-prefix.",
+        "cannotUninstallEpic": "לא ניתן להסיר משחקי Epic בזמן שמשחק Epic אחר מותקן."
       },
       "change": {
         "message": "‌זה ישנה את מיקום ההתקנה של המשחק הזה, אתם בטוחים?",
@@ -854,7 +2058,19 @@
       "move": {
         "path": "בחרו לאיפה אתם רוצים להזיז",
         "title": "הזז מיקום התקנה של המשחק",
-        "message": "זה עלול לקחת זמן רב, אתם בטוחים?"
+        "message": "זה עלול לקחת זמן רב, אתם בטוחים?",
+        "steam-close": "יש לסגור את Steam אם הוא פועל. הוא יופעל שוב רק אם היה פעיל.",
+        "steam-destination": "יעד",
+        "steam-no-destination": "אין תיקיית ספריית Steam נוספת להעברת המשחק. יש להוסיף תחילה כונן ב-Steam.",
+        "steam-confirm": "העבר",
+        "steam-duplicate": {
+          "keep-destination": "השארת העותק ביעד",
+          "keep-source": "השארת העותק הנוכחי",
+          "message": "{{game}} כבר מותקן בספריית היעד:\n{{destination}}\n\nאיזה עותק להשאיר? האחר יימחק.",
+          "title": "המשחק כבר מותקן"
+        },
+        "steam-source": "מיקום נוכחי",
+        "steam-warning": "פעולה זו עלולה להימשך זמן רב. Steam חייב להיות סגור במהלך ההעברה."
       },
       "no": "לא",
       "repair": {
@@ -866,16 +2082,21 @@
         "message": "אתם מעוניינים לשמר את הקבצים שירדו?",
         "title": "להפסיק את ההתקנה?",
         "removeFromQueue": "הסר מהתור",
-        "titleQueued": "להסיר מהתור?"
+        "titleQueued": "להסיר מהתור?",
+        "messageQueued": "עדיין לא הורד דבר, ולכן הסרה מהתור לא תמחק דבר.",
+        "stopDeleteFiles": "עצירה ומחיקת הקבצים",
+        "stopKeepFiles": "עצירה ושמירת הקבצים"
       },
       "select": {
-        "button": "בחרו"
+        "button": "בחרו",
+        "image": "בחירת תמונה"
       },
       "runexe": {
         "title": "בחרו קובץ EXE להפעיל"
       },
       "sideload": {
-        "exe": "בחרו קובץ הרצה"
+        "exe": "בחרו קובץ הרצה",
+        "launcher-exe": "בחירת קובץ ההפעלה של המשגר"
       },
       "update": {
         "message": "למשחק זה יש עדכון, החל עדכון עכשיו?",
@@ -894,10 +2115,12 @@
         "title": "אזהרת מצב לא מקוון"
       },
       "selectLaunchOption": {
-        "body": "אנא בחר אפשרות הרצה למשחק זה (ניתן שינוי מאוחר יותר בהגדרות המשחק):"
+        "body": "אנא בחר אפשרות הרצה למשחק זה (ניתן שינוי מאוחר יותר בהגדרות המשחק):",
+        "title": "בחירת אפשרות הפעלה ({{seconds}} ש')"
       },
       "sync": {
-        "force_download_warning": "קובצי השמירה המקומיים יימחקו. להמשיך?"
+        "force_download_warning": "קובצי השמירה המקומיים יימחקו. להמשיך?",
+        "force_upload_warning": "שמירות הענן יידרסו. להמשיך?"
       },
       "cancel": "בטל"
     },
@@ -929,7 +2152,22 @@
       "edit-game": "ערוך משחק",
       "favourite": "הוסף למועדפים",
       "unfavourite": "הסר ממועדפים",
-      "back": "חזור"
+      "back": "חזור",
+      "backToLibrary": "חזרה לספריה",
+      "browse_files": "עיון בקבצים",
+      "browse_wine_prefix": "עיון ב-Wine prefix",
+      "play": "שחק",
+      "run-installer": {
+        "subtitle": "למשחק מצורפת תוכנית התקנה שעליי להריץ לפני המשחק",
+        "title": "הרצת תוכנית התקנה"
+      },
+      "skip-installer": {
+        "subtitle": "כבר יש לי קובץ הפעלה שאיתו ניתן לשחק",
+        "title": "דלג"
+      },
+      "skip-waiting": "דילוג על ההמתנה",
+      "steamStore": "פתיחת עמוד Steam",
+      "next": "הבא"
     },
     "gamecard": {
       "repairing": "מתקן",
@@ -947,19 +2185,50 @@
       "syncsaves": "סנכרון שמירות",
       "protondb-compatibility-info": "רמת תאימות Proton",
       "steamdeck": {
-        "unsupported": "לא נתמך"
-      }
+        "unsupported": "לא נתמך",
+        "playable": "ניתן לשחק",
+        "unknown": "לא ידוע",
+        "verified": "מאומת"
+      },
+      "developer": "מפתח",
+      "dlc": {
+        "disabled": "מושבת. לחיצה תפעיל",
+        "enabled": "מופעל. לחיצה תשבית",
+        "notBought": "לא בבעלות"
+      },
+      "third-party-app": "מנהל של צד שלישי",
+      "scoreNotAvailable": "לא זמין"
     },
     "sideload": {
       "info": {
         "broser": "כתובת URL לדפדפן",
         "exe": "בחרו קובץ הרצה",
-        "title": "כותרת אפליקציה/משחק"
+        "title": "כותרת אפליקציה/משחק",
+        "game-executable": "קובץ ההפעלה של המשחק",
+        "launcher-exe": "Zero זיהה את קובצי ההפעלה ב-prefix זה, אך פריט זה חייב להפעיל את המשגר עצמו ({{title}}). אין לבחור כאן קובץ הפעלה של משחק. ניתן להוסיף משחקים מותקנים מאוחר יותר עם \"סריקת משחקים\" בעמוד המשגר.",
+        "launcher-exe-label": "קובץ ההפעלה של המשגר",
+        "launcher-shortcuts-hint": "Zero מצא את קובצי ההפעלה הבאים. יש להשאיר את המשגר ({{title}}) מסומן. משחקים נוספים מאוחר יותר עם \"סריקת משחקים\".",
+        "launcher-shortcuts-title": "תוכנות שזוהו: יש לבחור את המשגר",
+        "no-proton-shortcuts": {
+          "subtitle": "Zero לא זיהה תוכנות מותקנות. יש לבחור את קובץ ההפעלה ידנית.",
+          "title": "לא נמצאו קיצורי דרך"
+        },
+        "proton-shortcuts": "תוכנות שזוהו",
+        "store-app": "או אפליקציה מותקנת מ-Microsoft Store",
+        "target": "מה להפעיל: תוכנית, סקריפט, קיצור דרך או קישור",
+        "cover-hint": "עטיפה/באנר (לחיצה על התמונה תחפש ב-SteamGridDB)",
+        "image-hint": "עטיפה ריבועית (לחיצה על התמונה תחפש ב-SteamGridDB)",
+        "fullscreen": "הפעלה במסך מלא (F11 ליציאה)",
+        "useragent": "User Agent מותאם אישית",
+        "launcher-exe-placeholder": "קובץ ההפעלה של המשגר"
       },
       "placeholder": {
         "title": "הוסיפו כותרת למשחק/אפליקציה שלכם",
         "image": "הדבק כתובת URL של תמונה או בחר תמונה מהמחשב",
-        "url": "הדביקו את קישור המשחק פה"
+        "url": "הדביקו את קישור המשחק פה",
+        "store-app": "בחירת אפליקציה",
+        "target": "C:\\Games\\game.exe או uplay://launch/16232/1",
+        "useragent": "כאן ניתן לכתוב User Agent מותאם אישית לאפליקציית הדפדפן או למשחק"
       },
       "field": {
         "title": "כותרת"
@@ -967,24 +2236,124 @@
       "step": {
         "compat": "תאימות",
         "finish": "סיים",
-        "install": "התקנה"
+        "install": "התקנה",
+        "compat-desc": "הגדרת Wine / Proton",
+        "finish-desc": "קובץ הפעלה ואפשרויות",
+        "images": "תמונות",
+        "images-desc": "עטיפה ובאנר",
+        "install-desc": "הרצת תוכנית ההתקנה",
+        "meta": "מטא-נתונים",
+        "meta-desc": "שם ופלטפורמה"
       },
       "advanced": {
-        "title": "מתקדם"
+        "title": "מתקדם",
+        "hint": "אופציונלי. הגדרת תלויות Wine, ה-UMU GAMEID ומשתני סביבה לפני ההתקנה.",
+        "umu-info": "UMU משתמש ב-GAMEID כדי להחיל תיקוני Proton ונתוני חנות. יש להגדיר כאשר המשחק או המשגר חסרים במאגר UMU.",
+        "umu-placeholder": "השארה ריקה תשתמש בברירת המחדל",
+        "winetricks": "הרצת winetricks",
+        "winetricks-description": "מתקין תלויות Wine ב-prefix שנבחר. הן משמשות את תוכנית ההתקנה ולאחר מכן את האפליקציה."
       },
       "presets": {
         "cancel": "ביטול",
         "closing": {
-          "cancel": "המשך התקנה"
+          "cancel": "המשך התקנה",
+          "continue": "סגור בכל זאת",
+          "message": "תוכנית ההתקנה עדיין פועלת. לסגור את החלון בכל זאת? ייתכן שהיא תמשיך לפעול ברקע.",
+          "title": "ההתקנה עדיין פועלת"
         },
         "installed": "מותקן",
         "step": {
           "install": "התקנה",
-          "options": "אפשרויות"
+          "options": "אפשרויות",
+          "install-desc": "הורדה והרצה של תוכנית ההתקנה",
+          "install-options": "אפשרויות התקנה",
+          "options-desc": "קובץ הפעלה ואפשרויות הפעלה",
+          "setup": "הגדרה",
+          "setup-desc": "Wine prefix וגרסה",
+          "install-options-desc": "התקנה שקטה"
         },
         "warning": {
-          "cancel": "ביטול"
-        }
+          "cancel": "ביטול",
+          "continue": "המשך בכל זאת"
+        },
+        "add-again": "הוספה חוזרת",
+        "badge-web": "אפליקציית אינטרנט",
+        "battlenet": {
+          "description": "המשגר של Blizzard עבור World of Warcraft, Diablo, Overwatch ועוד."
+        },
+        "check-again": "בדיקה חוזרת",
+        "continue": "המשך בכל זאת",
+        "custom": {
+          "description": "שימוש בכל קובץ הפעלה, סקריפט או כתובת אינטרנט.",
+          "store-hint": "משחקי Epic, GOG ו-Amazon מיובאים מהספריה לאחר ההתחברות, ולא נוספים כאן.",
+          "title": "הוספת אפליקציה, משחק או סקריפט משלך",
+          "action": "מותאם אישית"
+        },
+        "detecting": "מחפש את האפליקציה המותקנת…",
+        "disclaimer-short": "התבניות מורידות את תוכנית ההתקנה הרשמית ישירות מהיצרן. לא מצורפת תוכנה של צד שלישי.",
+        "done": "קובץ ההפעלה נמצא, ניתן לסיים את ההגדרה.",
+        "downloading": "מוריד את תוכנית ההתקנה…",
+        "downloading-hint": "Zero מוריד את {{title}} ישירות מהשרת הרשמי של היצרן. דבר אינו מצורף לאפליקציה.",
+        "ea-app": {
+          "description": "המשגר של Electronic Arts למשחקי EA.",
+          "note": "אפליקציית EA זקוקה לגרסת Wine עדכנית. אם ההתקנה נכשלת, כדאי לנסות גרסת Wine או Proton אחרת בשלב ההגדרה."
+        },
+        "error": {
+          "description": "Zero לא הצליח לסיים את ההגדרה של {{title}}. ניתן לנסות שוב או לבחור את קובץ ההפעלה ידנית.",
+          "title": "משהו השתבש"
+        },
+        "installed-warning": {
+          "message": "המשך יריץ שוב את התבנית ועלול להתקין מחדש או לדרוס קבצים ב-{{prefix}}. ניתן לשנות את ה-prefix בשלב הבא.",
+          "no-prefix-message": "המשך יריץ שוב את התבנית. ניתן להתאים את ההגדרה בשלב הבא.",
+          "title": "{{title}} כבר מותקן"
+        },
+        "macos-installer-notice": "macOS: בסיום תוכנית ההתקנה מפעילה את {{title}}. החלון עלול להישאר ריק כי תוכנית ההתקנה אינה משתמשת בהגדרות הגרפיקה של Zero. יש לסגור אותו, לסיים את ההגדרה ולהפעיל את {{title}} מתוך Zero.",
+        "macos-requires-crossover": "macOS: משגר זה זקוק לגרסה המסחרית של CrossOver. גרסאות Wine חינמיות יכולות להתקין אותו, אך החלון שלו אינו נפתח.",
+        "next-steps": "יש לפתוח את {{title}}, להתחבר, להתקין שם משחק, לחזור לעמוד זה ולהשתמש ב\"סריקת משחקים\" כדי להוסיף אותו ל-Zero.",
+        "not-found": {
+          "description": "ההתקנה הסתיימה, אך Zero לא מצא את {{title}} ב-Wine prefix. ניתן לנסות שוב או לבחור את קובץ ההפעלה ידנית.",
+          "title": "האפליקציה המותקנת לא נמצאה"
+        },
+        "or-use-presets": "או שימוש באחת התבניות שלנו",
+        "prefix-warning": {
+          "message": "Zero מצא prefix קיים ב-{{prefix}}. המשך ישתמש בו שוב. ניתן לשנות זאת בשלב הבא.",
+          "title": "כבר קיים Wine prefix"
+        },
+        "preparing": "מכין את תוכנית ההתקנה…",
+        "retry-interactive": "הרצת תוכנית ההתקנה עם חלון",
+        "running": {
+          "description": "יש לסיים את ההתקנה בחלון שנפתח כעת. אם בסיום תוכנית ההתקנה מפעילה את {{title}}, יש לסגור אותו כדי ש-Zero יוכל להמשיך. ניתן גם להמשיך כעת ולבחור את קובץ ההפעלה ידנית.",
+          "title": "השלמת ההתקנה של {{title}}",
+          "waiting-log": "ממתין לפלט של תוכנית ההתקנה…"
+        },
+        "scan-platform-note": "סריקת משחקים מותקנים זמינה כרגע רק ב-Linux וב-macOS. ב-Windows יש להוסיף בינתיים משחקים ידנית.",
+        "select-manually": "בחירה ידנית של קובץ הפעלה",
+        "silent-install": {
+          "description": "הרצת תוכנית ההתקנה ללא הצגת החלון שלה. יש לכבות אם ההתקנה השקטה נכשלת.",
+          "title": "התקנה שקטה"
+        },
+        "subtitle": "אפשר להתחיל מתבנית, או להוסיף קובץ הפעלה או כתובת אינטרנט משלך.",
+        "title": "הוספת משחק או אפליקציה",
+        "ubisoft-connect": {
+          "description": "המשגר של Ubisoft עבור Assassin's Creed, Far Cry ועוד.",
+          "note": "Ubisoft Connect אינו פועל עם כל גרסאות Wine. אם הוא לא מופעל, כדאי לנסות גרסה אחרת."
+        },
+        "xbox-cloud": {
+          "description": "הזרמת משחקי Xbox מהענן בחלון ייעודי במסך מלא.",
+          "note": "Xbox Cloud Gaming נתמך רשמית ב-Edge וב-Chrome ב-Windows וב-macOS. ב-Linux ייתכן ש-Microsoft תחסום את ההזרמה, והתמיכה בבקר תלויה במערכת שלך."
+        },
+        "badge-launcher": "משגר",
+        "retry": "נסה שוב",
+        "add": "הוסף"
+      },
+      "images": {
+        "heading": "בחירת עטיפה למשחק",
+        "preview": "תצוגה מקדימה",
+        "subheading": "יש לבחור עטיפה ריבועית ובאנר, או לחפש ב-SteamGridDB"
+      },
+      "install": {
+        "installing": "מתקין את {{title}}…",
+        "waiting-log": "ממתין לפלט של תוכנית ההתקנה…"
       }
     },
     "status": {
@@ -1011,7 +2380,14 @@
       "updating": "מעדכן משחק",
       "uninstalling": "מסיר התקנה",
       "importing": "מייבא",
-      "moving-short": "מזיז"
+      "moving-short": "מזיז",
+      "delisted": "הוסר מהמכירה",
+      "removed": "הוסר",
+      "redist": "מתקין חבילות Redistributable ‏({{redist}})",
+      "winetricks": "מחיל תיקוני Winetricks",
+      "moving-preparing": "בהכנה",
+      "paused": "מושהה",
+      "unavailable": "לא זמין"
     },
     "submenu": {
       "settings": "הגדרות",
@@ -1027,7 +2403,8 @@
       "addShortcut": "הוסף קיצור דרך",
       "addToSteam": "הוסף ל-Steam",
       "verify": "אימות ותיקון",
-      "options": "אפשרויות"
+      "options": "אפשרויות",
+      "categories": "קטגוריות"
     },
     "cloud_save_unsupported": "לא נתמך",
     "enabled": "מופעל",
@@ -1047,16 +2424,35 @@
       "totalPlayed": "זמן במשחק",
       "branch": {
         "disabled": "מושבת",
-        "select": "בחר ערוץ בטא"
+        "select": "בחר ערוץ בטא",
+        "password": "הגדרת סיסמה לערוץ פרטי",
+        "setPrivateBranchPassword": "הגדרת סיסמה לערוץ פרטי"
       },
       "builds": {
         "version": "גרסה",
-        "buildsSelector": "בחר גרסת משחק"
+        "buildsSelector": "בחר גרסת משחק",
+        "toggle": "השארת המשחק בגרסה מסוימת"
       },
       "about": "אודות",
       "detailsSection": "פרטים",
       "appLogoAlt": "לאוונצ'ר המשחקים Zero",
-      "installation": "התקנה"
+      "installation": "התקנה",
+      "backgroundAlt": "תמונות של {{title}}",
+      "coverAlt": "עטיפה של {{title}}",
+      "hiddenAchievement": "הישג נסתר",
+      "info": "מידע",
+      "logoAlt": "לוגו של {{title}}",
+      "openStorePage": "פתיחת עמוד המשחק",
+      "screenshots": "צילומי מסך",
+      "showLess": "הצג פחות",
+      "achievements": "הישגים",
+      "hoursPlayedShort": "{{hours}} שעות",
+      "screenshotAlt": "צילום מסך {{index}} של {{title}}",
+      "showMore": "הצג עוד",
+      "tabs": "מידע על המשחק",
+      "changelogFor": "יומן שינויים של {{gameTitle}}",
+      "extra_info": "תוספות",
+      "modify": "שינוי התקנה"
     },
     "how-long-to-beat": {
       "main-plus-extras": "ראשי + תוספות",
@@ -1067,7 +2463,13 @@
       "noDescription": "אין תיאור זמין"
     },
     "help": {
-      "cloud_save_unsupported": "המשחק הזה לא תומך בשמירה בענן. מידע זה מסופק על ידי מפתחי המשחק. לחלק מהמשחקים יש מערכת שמירת ענן משלהם"
+      "cloud_save_unsupported": "המשחק הזה לא תומך בשמירה בענן. מידע זה מסופק על ידי מפתחי המשחק. לחלק מהמשחקים יש מערכת שמירת ענן משלהם",
+      "content": {
+        "gamePage": "הצגת כל הפרטים והפעולות של המשחק. אפשרויות נוספות בתפריט שלוש הנקודות."
+      },
+      "title": {
+        "gamePage": "עמוד המשחק"
+      }
     },
     "hours": "שעות",
     "howLongToBeat": "כמה זמן לסיים",
@@ -1079,12 +2481,17 @@
       },
       "playing": {
         "stop": "משחק (עצור)",
-        "start": "שחקו עכשיו"
+        "start": "שחקו עכשיו",
+        "start_with_logs_hint": "מפעיל את המשחק תוך רישום לוג מפורט, מועיל לדיווח על תקלה",
+        "start_with_logs": "משחק עם לוגים"
       },
       "saves": {
         "syncing": "מסנכרן שמירות"
       },
-      "releaseDate": "תאריך יציאה"
+      "releaseDate": "תאריך יציאה",
+      "steam-family-share": "שיתוף משפחתי ב-Steam",
+      "redist": "מתקין חבילות Redistributable",
+      "winetricks": "מתקין חבילות Winetricks"
     },
     "install": {
       "wineversion": "גרסת Wine",
@@ -1096,12 +2503,48 @@
       "anticheat-warning": {
         "cancel": "לא",
         "title": "מערכת נגד רמאות מקולקלת/לא מתאפשרת",
-        "multiplayer_message": "התמיכה במערכת נגד רמאות מקולקלת או לא מתאפשרת. ייתכן שהמשחק ייפתח, אבל האפשרויות מרובות המשתתפים לא יעבדו. האם אתה עדיין רוצה להתקין אותו?"
+        "multiplayer_message": "התמיכה במערכת נגד רמאות מקולקלת או לא מתאפשרת. ייתכן שהמשחק ייפתח, אבל האפשרויות מרובות המשתתפים לא יעבדו. האם אתה עדיין רוצה להתקין אותו?",
+        "ok": "אישור",
+        "disabled_installation": "משחק זה משתמש בתוכנת אנטי-צ'יט שאינה תואמת למערכת ההפעלה שלך, או שהמפתחים לא הפעילו את התמיכה. משמעות הדבר היא שהמשחק המקוון לא יפעל, ואין דבר שניתן לעשות בנידון, גם לא מצד צוות Zero.<br /><br />כדי להתקין את המשחק ולנסות בכל זאת, יש לעבור להגדרות, מתקדם, ולסמן את האפשרות להתיר התקנת משחקים עם אנטי-צ'יט שבור או חסום.<br /><br />אין לכך פתרון, וקיים סיכון לחסימה מהמשחק.",
+        "install_anyway": "כן (ידוע לי שהמשחק המקוון לא יפעל)"
       },
       "tabs": {
         "dlcs": "DLCים",
-        "installation": "התקנה"
-      }
+        "installation": "התקנה",
+        "ariaLabel": "חלקי התקנה",
+        "components": "רכיבים"
+      },
+      "free": "חינם",
+      "humble-windows-warning": {
+        "continue": "המשך",
+        "continue-no-again": "המשך ואל תציג שוב",
+        "intro": "ייתכן שתוכניות התקנה של Humble Bundle יציגו אשף משלהן או יתעלמו ממיקום ההתקנה שנבחר ב-Zero.",
+        "pick_folder": "אם תוכנית ההתקנה מבקשת תיקייה, יש לבחור בדיוק מיקום זה כדי ש-Zero ימצא את המשחק לאחר מכן:",
+        "title": "עומד להתקין משחק Humble Bundle"
+      },
+      "steam": {
+        "checking-windows-steam": "בודק את Windows Steam…",
+        "install-steam": "התקנת Steam",
+        "open-settings": "פתיחת הגדרות Steam",
+        "open-windows-steam": "פתיחת Windows Steam",
+        "windows-installed": "Windows Steam הותקן. יש להתחבר אליו לפני ההתקנה.",
+        "windows-not-installed": "Windows Steam אינו מותקן. יש להתקין אותו כדי לשחק במשחקי Steam ב-macOS.",
+        "windows-not-signed-in": "יש להתחבר ל-Windows Steam כדי למצוא את תיקיות הספריה שלו.",
+        "windows-sign-in-opened": "יש להתחבר בחלון של Windows Steam.",
+        "windows-signed-in": "Windows Steam מחובר.",
+        "windows-unsupported": "גרסת Aurelia זו אינה יכולה להריץ את Windows Steam.",
+        "install-windows-steam": "התקנת Windows Steam",
+        "sign-in-windows-steam": "התחברות ל-Windows Steam",
+        "windows-steam-open": "Windows Steam פתוח. יש להתחבר בחלון ההוא."
+      },
+      "components": {
+        "required": "נדרש"
+      },
+      "linux-arm-native-warning": "משחקי Linux נבנים עבור x86_64 וזקוקים לאמולטור כמו FEX כדי לפעול ב-ARM. מומלץ להתקין את גרסת Windows.",
+      "steam-no-libraries": "לא נמצאו תיקיות ספריית Steam. יש להוסיף תחילה כונן ב-Steam.",
+      "steam-path": "מיקום התקנה (ספריית Steam)",
+      "steam-single-library": "משחק זה יותקן בספריית Steam שלך",
+      "flatpak-path-not-writtable": "שגיאה: לא ניתנה גישת ארגז חול למיקום זה, יתרחש אובדן נתונים."
     },
     "not_logged_in": {
       "amazon": "אתה לא מחובר לחשבון Amazon בZero. אל תשתמש בדף החנות כדי להתחבר, לחץ על הכפתור הבא במקום:",
@@ -1109,7 +2552,8 @@
       "epic": "אתה לא מחובר עם חשבון Epic בZero. אל תשתמש בדף החנות כדי להתחבר, לחץ על הכפתור הבא במקום:",
       "gog": "אתה לא מחובר לחשבון GOG בZero. אל תשתמש בדף החנות כדי להתחבר, לחץ על הכפתור הבא במקום:",
       "login": "היכנס",
-      "zoom": "אתה לא מחובר לחשבון Zoom בZero. אל תשתמש בדף החנות כדי להתחבר, לחץ על הכפתור הבא במקום:"
+      "zoom": "אתה לא מחובר לחשבון Zoom בZero. אל תשתמש בדף החנות כדי להתחבר, לחץ על הכפתור הבא במקום:",
+      "humble-bundle": "לא קיימת התחברות עם חשבון Humble Bundle ב-Zero. אין להתחבר דרך עמוד החנות, יש ללחוץ על הלחצן הבא:"
     },
     "report_problem": "דיווח על בעיה בהפעלת המשחק",
     "sdl": {
@@ -1118,7 +2562,8 @@
     "specs": {
       "minimum": "מינימום",
       "recommended": "מומלצים",
-      "other": "אחר"
+      "other": "אחר",
+      "notes": "הערות"
     },
     "Open": "פתח",
     "queue": {
@@ -1130,27 +2575,154 @@
       }
     },
     "modifyInstall": {
-      "dlcsCollapsible": "DLCים"
+      "dlcsCollapsible": "DLCים",
+      "redMod": {
+        "move": "העברת {{mod}}",
+        "help": {
+          "detected": "הרשימה למטה כוללת את כל המודים ש-REDmod זיהה.",
+          "enable": "\"הפעל מודים\" קובע אם המשחק יופעל עם מודים. הלוג של פריסת המודים הוא חלק מלוג המשחק.",
+          "one": "לפחות מוד אחד חייב להיות מופעל.",
+          "order": "ניתן לשנות את סדר המודים, וכך גם את סדר הטעינה. אם שני מודים משנים אותו קובץ, הנמוך יותר ברשימה גובר."
+        },
+        "collapsible": "שילוב REDmod",
+        "enable": "הפעל מודים"
+      },
+      "steam": {
+        "noInfo": "Aurelia לא הצליח להציג את השפות של משחק זה. יש לוודא שקיימת התחברות ל-Steam.",
+        "noLanguages": "שינוי השפה של משחק Steam דורש Aurelia חדש יותר.",
+        "oneLanguage": "משחק זה זמין בשפה אחת בלבד."
+      },
+      "nodlcs": "אין DLC זמינים",
+      "versionCollapsable": "גרסת המשחק"
     },
     "edit-game": {
       "advanced": "מתקדם",
       "placeholder": {
         "image": "הדבק כתובת URL של תמונה"
       },
-      "title": "ערוך משחק"
+      "title": "ערוך משחק",
+      "cover": "עטיפה",
+      "info": {
+        "cover": "תמונת עטיפה",
+        "square": "תמונה ריבועית"
+      },
+      "reset": "איפוס לברירת המחדל",
+      "sgdb": {
+        "no-key-link": "הגדרות → מתקדם",
+        "no-key-prefix": "כדי לחפש עטיפות ב-SteamGridDB, יש להוסיף מפתח API תחת"
+      },
+      "square": "עטיפה ריבועית"
     },
     "steam": {
       "data": {
         "dlc": "DLCים",
         "installInfo": "גודל הורדה",
-        "storeInfo": "מידע מהחנות"
+        "storeInfo": "מידע מהחנות",
+        "achievements": "הישגים",
+        "launchOptions": "אפשרויות הפעלה"
+      },
+      "loggedOut": {
+        "failed": "אחזור {{data}} נכשל.",
+        "message": "ייתכן שתכונות מקוונות לא יפעלו.",
+        "title": "חשבון Steam אינו מחובר ב-Zero"
       }
     },
     "store_status_warning": {
-      "cancel": "ביטול"
+      "cancel": "ביטול",
+      "agree": "אני מסכים",
+      "delisted": "{{title}} הוסר מהמכירה ב-Steam.\n\nהוא אמור עדיין לפעול, אך ייתכן שלא יקבל עוד עדכונים.",
+      "removed": "{{title}} הוסר מ-Steam.\n\nייתכן שתכונות מקוונות לא יפעלו, וייתכן שגם המשחק עצמו לא יפעל.",
+      "title": "שים לב"
     },
     "scan-games": {
-      "cancel": "ביטול"
+      "cancel": "ביטול",
+      "add-selected": "הוספת הנבחרים",
+      "adding": "מוסיף…",
+      "empty": "לא נמצאו משחקים מותקנים. יש להתקין משחק דרך {{launcher}} ולסרוק מחדש.",
+      "error": {
+        "add": "לא ניתן להוסיף את המשחקים שנבחרו: {{error}}",
+        "generic": "לא ניתן לסרוק את ה-prefix של המשגר: {{error}}",
+        "prefix-not-found": "לא נמצא ה-Wine prefix של {{launcher}}.",
+        "registry-not-found": "לא ניתן לקרוא את הרישום של Wine עבור prefix זה.",
+        "title": "לא ניתן להוסיף משחקים",
+        "unsupported-platform": "סריקת משחקים מותקנים זמינה רק עבור prefix של Wine/Proton."
+      },
+      "launch-direct": "קובץ הפעלה ישיר",
+      "launch-via": "מופעל דרך {{launcher}}",
+      "loading": "סורק את ה-prefix…",
+      "missing": {
+        "banner": "עדיין בספריית Zero שלך, אך אינם מותקנים עוד על ידי {{launcher}}:",
+        "confirm-message": "משחקים אלה הוסרו מ-{{launcher}} אך עדיין נמצאים בספריית Zero שלך:",
+        "confirm-title": "להסיר מ-Zero?",
+        "failed": "לא ניתן להסיר את המשחקים מ-Zero: {{error}}",
+        "remove": "הסרה מ-Zero",
+        "removing": "מסיר…",
+        "title": "משחקים שאינם מותקנים עוד"
+      },
+      "rescan": "סריקה מחדש",
+      "select": "בחירת {{title}}",
+      "subtitle": "משחקים שהותקנו על ידי {{launcher}} ב-prefix זה:",
+      "success": {
+        "message_one": "המשחק נוסף לספריה שלך.",
+        "message_two": "{{count}} משחקים נוספו לספריה שלך.",
+        "message_other": "{{count}} משחקים נוספו לספריה שלך.",
+        "none": "לא נוספו משחקים חדשים, הם כבר בספריה שלך.",
+        "title": "נוסף לספריה שלך"
+      },
+      "added": "נוסף",
+      "button": "סריקת משחקים מותקנים",
+      "button-short": "סריקת משחקים",
+      "title": "סריקת משחקים מותקנים"
+    },
+    "add-games": {
+      "add_one": "הוספת משחק אחד",
+      "add_two": "הוספת {{count}} משחקים",
+      "add_other": "הוספת {{count}} משחקים",
+      "added": "כבר בספריה שלך:",
+      "files": "בחירת קבצים",
+      "hint": "אפשר לגרור קיצורי דרך, תוכניות או סקריפטים לכל מקום ב-Zero, או לבחור אותם כאן. Zero מחפש את העטיפות.",
+      "title": "הוספת כמה משחקים"
+    },
+    "itchio": {
+      "catalog": {
+        "added": {
+          "title": "נוסף לקטלוג שלך",
+          "message": "המשחק נוסף לאוסף שלך ב-itch.io."
+        },
+        "failed": {
+          "title": "לא ניתן להוסיף לקטלוג שלך"
+        }
+      },
+      "import": {
+        "warning": "תיקיות שהותקנו על ידי אפליקציית itch.io מיובאות במלואן, כולל עדכונים. בכל תיקייה אחרת Zero אינו יכול לבדוק עדכונים, והסרת ההתקנה לא תמחק את קובצי המשחק."
+      },
+      "locked": {
+        "add": "הוספה לקטלוג",
+        "message": "Zero לא יכול להתקין משחק זה כי הוא אינו בבעלותך ואינו חינמי ב-itch.io. ניתן להוסיף אותו לקטלוג itch.io כדי לשמור אותו בספריה זו.",
+        "open": "פתיחה ב-itch.io",
+        "title": "לא זמין ב-Zero"
+      },
+      "status": {
+        "bundle": "חבילה",
+        "free": "חינם",
+        "unowned": "לא בבעלות"
+      }
+    },
+    "setting": {
+      "winecrossoverbottle": "בקבוק CrossOver",
+      "use-shared-wine-config": "שימוש ב-Wine prefix משותף",
+      "show-wine-settings": "הצגת הגדרות Wine",
+      "warn-use-shared-wine-config": "יש להשתמש באפשרות זו רק מתוך הבנה של משמעותה.<br />שיתוף אותו prefix בין כמה משחקים עלול ליצור תקלות אם התלויות שלהם אינן תואמות."
+    },
+    "launch": {
+      "default": "ברירת מחדל"
+    },
+    "open-saves-folder": "פתיחת תיקיית השמירות",
+    "wikiLink": "מידע חשוב על משחק זה, כדאי לקרוא:&nbsp;<1>פתיחת העמוד</1>",
+    "third-party-managed": {
+      "header": "משחק זה מנוהל על ידי אפליקציה של צד שלישי",
+      "notice1": "משחק זה מנוהל על ידי אפליקציה של צד שלישי: \"{{application_name}}\"",
+      "notice2": "לאחר לחיצה על \"התקן\", Zero יריץ את האפליקציה כדי להשלים את תהליך ההתקנה"
     }
   },
   "login": {
@@ -1174,6 +2746,45 @@
       "part7": "קוד ההרשאה",
       "part8": "בתיבה למטה ולחצו על כפתור הכניסה."
     },
-    "welcome": "ברוכים הבאים!"
+    "welcome": "ברוכים הבאים!",
+    "itchio": {
+      "instructions": "אם ההתחברות הרגילה ל-itch.io אינה פועלת, ניתן להתחבר עם מפתח API אישי. יש לפתוח את עמוד מפתחות ה-API ב-itch.io, ליצור מפתח ולהדביק אותו למטה.",
+      "paste_and_login": "הדבקה מהלוח והתחברות",
+      "api_key_placeholder": "הדבקת מפתח ה-API שלך"
+    },
+    "sid": {
+      "placeholder": "הדבקת קוד SID כאן",
+      "paste_and_login": "הדבקה מהלוח והתחברות"
+    },
+    "steam": {
+      "accountName": "התחברות עם שם חשבון",
+      "error": "ההתחברות נכשלה. יש לבדוק את הפרטים ואת קוד Steam Guard.",
+      "guard": {
+        "device": "הזנת קוד Steam Guard",
+        "deviceConfirmation": "יש לאשר את ההתחברות באפליקציית Steam בנייד.",
+        "email": "הזנת הקוד שנשלח לדוא\"ל שלך",
+        "placeholder": "קוד Steam Guard"
+      },
+      "loadingLibrary": "מחובר, טוען את הספריה שלך…",
+      "notice": {
+        "text": "תוכנת Steam חייבת להיות מותקנת כדי להשתמש בתכונה זו.\n\nהתמיכה ב-Steam חדשה, ולכן ייתכן שחלק מהמשחקים לא יופעלו, כולל משחקים של Valve כמו Half-Life 2.\n\nמשחקים מקוונים עשויים לדרוש ש-Steam יפעל, ומשחקים עם אנטי-צ'יט כנראה לא יפעלו.\n\nנא לדווח על תקלות ב-GitHub.",
+        "agree": "אני מסכים",
+        "title": "שים לב"
+      },
+      "qr": {
+        "caption": "שימוש באפליקציית Steam בנייד להתחברות באמצעות QR",
+        "denied": "ההתחברות נדחתה באפליקציית Steam בנייד.",
+        "error": "ההתחברות באמצעות QR נכשלה. נא לנסות שוב.",
+        "expired": "תוקף קוד ה-QR פג לפני האישור. נא לנסות שוב.",
+        "offline": "אין גישה ל-Steam. יש לבדוק את החיבור לאינטרנט.",
+        "scanned": "נסרק. יש לאשר את ההתחברות באפליקציית Steam בנייד.",
+        "title": "או התחברות באמצעות QR"
+      },
+      "username": "שם משתמש",
+      "welcome": "התחברות ל-Steam",
+      "password": "סיסמה",
+      "signingIn": "מתחבר…",
+      "submitCode": "שליחת קוד"
+    }
   }
 }
