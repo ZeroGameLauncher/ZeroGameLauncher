@@ -216,6 +216,8 @@ const AppVersion = React.memo(function AppVersion() {
         window.api.logInfo('Updated to a new version, cleaning up the cache.')
         window.api.clearCache(false, true)
       }
+      // Only an update has news, a new copy of Zero does not
+      if (!lastVersion) setLastChangelogShown(version)
       storage.setItem('last_version', JSON.stringify(version))
       setAppVersion(version)
     })
