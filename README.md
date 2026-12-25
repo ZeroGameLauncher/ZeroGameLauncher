@@ -14,7 +14,7 @@ Less memory in use while you play, TRULY portable with nothing to install and ex
 
 <img src="docs/screenshot.jpg" alt="The library of Zero Game Launcher">
 
-**[Download the latest release](https://github.com/HattDroid/ZeroGameLauncher/releases/latest)** | **[Visit the website](https://hattdroid.github.io/ZeroGameLauncher/)**
+**[Download the latest release](https://github.com/ZeroGameLauncher/ZeroGameLauncher/releases/latest)** | **[Visit the website](https://zerogamelauncher.github.io/ZeroGameLauncher/)**
 
 Please test it and report any issue you find. The full code is maintained at least every two weeks.
 A new version comes out only when there is something to fix or improve.
@@ -204,7 +204,7 @@ the games that are new since you last looked and not in your library yet.
 
 <dl><dd>
 
-**[Every change since Heroic, with links to the commits](https://hattdroid.github.io/ZeroGameLauncher/changelog.html)**
+**[Every change since Heroic, with links to the commits](https://zerogamelauncher.github.io/ZeroGameLauncher/changelog.html)**
 
 <details>
 	<summary><b>Fixes: .bat games, the Stop button, moving games and more</b></summary>
@@ -303,7 +303,7 @@ the games that are new since you last looked and not in your library yet.
 <dl><dd>
 
 1. Download the file for your system from the
-	[releases page](https://github.com/HattDroid/ZeroGameLauncher/releases):
+	[releases page](https://github.com/ZeroGameLauncher/ZeroGameLauncher/releases):
 
 	| System | File |
 	|---|---|
@@ -355,7 +355,7 @@ and library. Delete it and they are gone.
 | `Games` | Your installed games | **Keep** |
 
 1. Download the new version from the
-	[releases page](https://github.com/HattDroid/ZeroGameLauncher/releases).
+	[releases page](https://github.com/ZeroGameLauncher/ZeroGameLauncher/releases).
 2. Quit the launcher from the tray icon.
 3. Delete the items marked "Replace" above.
 4. Unpack the new version into the same folder. It only has those items in it.

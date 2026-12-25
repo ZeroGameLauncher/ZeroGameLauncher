@@ -108,7 +108,7 @@ footer p { margin-bottom: 8px; }
   <a href="#new">What's new</a>
   <a href="#heroic">Coming from Heroic</a>
   <a href="changelog.html">Changelog</a>
-  <a href="https://github.com/HattDroid/ZeroGameLauncher">GitHub</a>
+  <a href="https://github.com/ZeroGameLauncher/ZeroGameLauncher">GitHub</a>
 </nav>
 
 <main id="top">
@@ -118,7 +118,7 @@ footer p { margin-bottom: 8px; }
       <h1>From hero to Zero</h1>
       <p>The launcher that aims to take nothing from your games.</p>
       <a class="button" href="#download">Download</a>
-      <a class="button quiet" href="https://github.com/HattDroid/ZeroGameLauncher">See the code</a>
+      <a class="button quiet" href="https://github.com/ZeroGameLauncher/ZeroGameLauncher">See the code</a>
     </div>
   </header>
 
@@ -235,18 +235,18 @@ footer p { margin-bottom: 8px; }
     <h2>Download</h2>
     <p class="lead">
     <span id="release"></span>
-    The full code is maintained at least every two weeks. A new version comes out only <a href="https://github.com/HattDroid/ZeroGameLauncher/issues">when there is something to fix or improve.</a></p> 
+    The full code is maintained at least every two weeks. A new version comes out only <a href="https://github.com/ZeroGameLauncher/ZeroGameLauncher/issues">when there is something to fix or improve.</a></p> 
 
     <div>
       <span id="files" hidden>
-        <a class="button" style="background:#fff;color:#8d0f14" href="https://github.com/HattDroid/ZeroGameLauncher/releases/latest/download/Zero-Windows-x64-Portable.zip">Windows</a>
-        <a class="button" style="background:#fff;color:#8d0f14" href="https://github.com/HattDroid/ZeroGameLauncher/releases/latest/download/Zero-Windows-ARM64-Portable.zip">Windows on ARM</a>
-        <a class="button" style="background:#fff;color:#8d0f14" href="https://github.com/HattDroid/ZeroGameLauncher/releases/latest/download/Zero-Linux-x64-Portable.tar.gz">Linux</a>
-        <a class="button" style="background:#fff;color:#8d0f14" href="https://github.com/HattDroid/ZeroGameLauncher/releases/latest/download/Zero-Linux-ARM64-Portable.tar.gz">Linux on ARM</a>
-        <a class="button" style="background:#fff;color:#8d0f14" href="https://github.com/HattDroid/ZeroGameLauncher/releases/latest/download/Zero-macOS-ARM64-Portable.tar.gz">macOS</a>
-        <a class="button" style="background:#fff;color:#8d0f14" href="https://github.com/HattDroid/ZeroGameLauncher/releases/latest/download/Zero-macOS-x64-Portable.tar.gz">macOS on Intel</a>
+        <a class="button" style="background:#fff;color:#8d0f14" href="https://github.com/ZeroGameLauncher/ZeroGameLauncher/releases/latest/download/Zero-Windows-x64-Portable.zip">Windows</a>
+        <a class="button" style="background:#fff;color:#8d0f14" href="https://github.com/ZeroGameLauncher/ZeroGameLauncher/releases/latest/download/Zero-Windows-ARM64-Portable.zip">Windows on ARM</a>
+        <a class="button" style="background:#fff;color:#8d0f14" href="https://github.com/ZeroGameLauncher/ZeroGameLauncher/releases/latest/download/Zero-Linux-x64-Portable.tar.gz">Linux</a>
+        <a class="button" style="background:#fff;color:#8d0f14" href="https://github.com/ZeroGameLauncher/ZeroGameLauncher/releases/latest/download/Zero-Linux-ARM64-Portable.tar.gz">Linux on ARM</a>
+        <a class="button" style="background:#fff;color:#8d0f14" href="https://github.com/ZeroGameLauncher/ZeroGameLauncher/releases/latest/download/Zero-macOS-ARM64-Portable.tar.gz">macOS</a>
+        <a class="button" style="background:#fff;color:#8d0f14" href="https://github.com/ZeroGameLauncher/ZeroGameLauncher/releases/latest/download/Zero-macOS-x64-Portable.tar.gz">macOS on Intel</a>
       </span>
-      <a class="button quiet" style="box-shadow:inset 0 0 0 2px #fff" href="https://github.com/HattDroid/ZeroGameLauncher/releases">All releases</a>
+      <a class="button quiet" style="box-shadow:inset 0 0 0 2px #fff" href="https://github.com/ZeroGameLauncher/ZeroGameLauncher/releases">All releases</a>
       <p>Unpack it into its own folder. Run <code>Zero.exe</code> on Windows, <code>Zero</code> on Linux or <code>Zero.app</code> on macOS.</p>
       <p>Zero focuses on portable builds, there is nothing to install.</p>
     </div>
@@ -259,7 +259,7 @@ footer p { margin-bottom: 8px; }
 
 <script>
 // Shows the downloads as soon as there is a release
-fetch('https://api.github.com/repos/HattDroid/ZeroGameLauncher/releases/latest')
+fetch('https://api.github.com/repos/ZeroGameLauncher/ZeroGameLauncher/releases/latest')
   .then((response) => (response.ok ? response.json() : Promise.reject(new Error(response.status))))
   .then(({ tag_name: tag, published_at: date, assets }) => {
     const day = new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
