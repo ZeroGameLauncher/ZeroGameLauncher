@@ -605,7 +605,7 @@
           "error": {
             "content": "No s'ha pogut pujar el fitxer de registre. Comprova el registre general del Zero per a obtenir més detalls.",
             "title": "La pujada ha fallat",
-            "manual_upload": "Fes clic al botó «OBRE LA CARPETA DEL REGISTRE» i puja el fitxer «launch.log» de manera manual a Discord o a altre servei de compartició de fitxers."
+            "manual_upload": "Fes clic al botó «OBRE LA CARPETA DEL REGISTRE» i puja el fitxer «launch.log» de manera manual a un servei de compartició de fitxers."
           },
           "header": "Fitxers de registre pujats",
           "hours-ago": "S'ha pujat {{hoursAgo, relativetime(hours)}}",

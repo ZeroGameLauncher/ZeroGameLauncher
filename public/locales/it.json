@@ -567,7 +567,7 @@
           "error": {
             "content": "Caricamento log fallito. Controlla il log generale di Zero per dettagli",
             "title": "Caricamento fallito",
-            "manual_upload": "Fai clic sul pulsante \"MOSTRA IL FILE DI LOG NELLA CARTELLA\" e carica manualmente il file \"launch.log\" su Discord o su un servizio di condivisione file online."
+            "manual_upload": "Fai clic sul pulsante \"MOSTRA IL FILE DI LOG NELLA CARTELLA\" e carica manualmente il file \"launch.log\" su un servizio di condivisione file online."
           },
           "header": "File di log caricati",
           "hours-ago": "Caricato {{hoursAgo, relativetime(hours)}}",
