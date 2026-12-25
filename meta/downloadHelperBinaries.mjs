@@ -21,7 +21,9 @@ const aurelia = 'v0.5.8'
 const epicIntegration = 'v0.4'
 const butler = '15.32.0'
 
-const { platform, arch } = process
+const { platform } = process
+// An Intel Mac also builds for Apple Silicon
+const arch = process.env.BUILD_ARCH ?? process.arch
 const end = platform === 'win32' ? '.exe' : ''
 const ownFolder = `${arch}/${platform}`
 

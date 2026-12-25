@@ -17,18 +17,19 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # Builds and tests on the same Mac, to wait for one only once
+  # An Intel Mac builds both, since GitHub rarely has a free Apple Silicon one
   macos:
-    runs-on: ${{ matrix.machine }}
+    runs-on: macos-15-intel
     timeout-minutes: 15
     continue-on-error: true
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { machine: macos-latest, system: macOS-ARM64 }
-          - { machine: macos-15-intel, system: macOS-x64 }
+          - { arch: x64, system: macOS-x64, artifact: Zero-macOS-x64-tar.gz }
+          - { arch: arm64, system: macOS-ARM64, artifact: untested-ARM64 }
     env:
+      BUILD_ARCH: ${{ matrix.arch }}
       FILE: Zero-${{ matrix.system }}-Portable.tar.gz
     steps:
       - uses: actions/checkout@v6
@@ -36,7 +37,7 @@ jobs:
       # The end of the output is shown as a note, which is readable without a login
       - name: Build
         run: |
-          pnpm dist > dist.log 2>&1 && exit
+          pnpm dist --$BUILD_ARCH > dist.log 2>&1 && exit
           tail -40 dist.log
           echo "::error::$(tail -40 dist.log | cut -c1-300 | perl -pe 's/%/%25/g; s/\e\[[0-9;]*m//g; s/\n/%0A/')"
           exit 1
@@ -46,14 +47,36 @@ jobs:
           COPYFILE_DISABLE: '1'
         run: |
           .github/scripts/layout.sh dist dist/Zero
+          echo "::notice::Built for $(lipo -archs dist/Zero/Zero.app/Contents/MacOS/Zero)"
           tar -C dist/Zero -c $(ls dist/Zero) -f - | gzip > $FILE
           shasum -a 256 $FILE > $FILE.sha256
           echo "::notice::$(du -m $FILE | cut -f1) MB $FILE"
       - name: Test the packaged app
+        if: matrix.arch == 'x64'
         run: node .github/scripts/test-portable-unix.mjs $FILE
       - uses: actions/upload-artifact@v6
         with:
-          name: Zero-${{ matrix.system }}-tar.gz
+          name: ${{ matrix.artifact }}
+          path: Zero-*-Portable.*
+          compression-level: 0
+          if-no-files-found: error
+
+  # Only gets the name a release looks for once it has passed
+  test-arm:
+    needs: macos
+    runs-on: macos-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
+        with:
+          name: untested-ARM64
+      - name: Test the packaged app
+        run: node .github/scripts/test-portable-unix.mjs Zero-macOS-ARM64-Portable.tar.gz
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Zero-macOS-ARM64-tar.gz
           path: Zero-*-Portable.*
           compression-level: 0
           if-no-files-found: error
