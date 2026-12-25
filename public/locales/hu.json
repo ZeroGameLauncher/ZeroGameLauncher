@@ -95,7 +95,8 @@
         },
         "moving": "Hiba történt a játék áthelyezésekor: {{error}}",
         "legendary": {
-          "generic": "Hiba történt! Próbálj meg kijelentkezni, majd újra bejelentkezni az Epic-fiókodba. {{newline}}  {{error}}"
+          "generic": "Hiba történt! Próbálj meg kijelentkezni, majd újra bejelentkezni az Epic-fiókodba. {{newline}}  {{error}}",
+          "unreachable": "Az Epic szerverei nem érhetők el. Ellenőrizd az internetkapcsolatot, és próbáld újra később. A részletek a naplóban vannak."
         },
         "steam": {
           "running": "A Steam fut. Zárd be és próbáld újra, vagy indítsd újra egyszer, hogy a Zero futás közben is kezelni tudja a parancsikonokat.",
@@ -225,7 +226,12 @@
         "detail": "A számítógépen található mentések használata véglegesen felülírja a felhőbeli másolatot. A felhőmentések nem szerepelnek a helyi biztonsági mentésekben.",
         "cancel": "Mégse"
       },
-      "windowsSteamPrefix": "Válaszd ki a windowsos Steam környezetmappáját"
+      "windowsSteamPrefix": "Válaszd ki a windowsos Steam környezetmappáját",
+      "apply": "Alkalmaz",
+      "move": {
+        "steam-destination": "Cél (Steam-könyvtár)"
+      },
+      "ok": "OK"
     },
     "button": {
       "cancel": "Mégse",
@@ -257,7 +263,8 @@
         "url_bar": "URL-sáv",
         "move_focus": "Fókusz mozgatása",
         "switch_tab": "Lapváltás",
-        "toggle": "Átváltás"
+        "toggle": "Átváltás",
+        "backspace": "Törlés"
       }
     },
     "download-manager": {
@@ -274,7 +281,9 @@
         "end-time": "Befejezve",
         "queue-time": "Hozzáadva",
         "type": "Típus",
-        "status": "Állapot"
+        "status": "Állapot",
+        "move-down": "Mozgatás lefelé",
+        "move-up": "Mozgatás felfelé"
       },
       "title": "Letöltések",
       "empty": {
@@ -293,7 +302,8 @@
       }
     },
     "epic": {
-      "offline-notification-body": "Az online szolgáltatások lehet, hogy nem működnek teljesen, mert az Epic Games kiszolgálói nem működnek."
+      "offline-notification-body": "Az online szolgáltatások lehet, hogy nem működnek teljesen, mert az Epic Games kiszolgálói nem működnek.",
+      "offline-notification-title": "offline"
     },
     "error": {
       "recovery": "A könyvtár frissítése általában megoldja a problémát. Ha mégsem, a gyorsítótár törlése vagy a Zero alaphelyzetbe állítása a következő lépés.",
@@ -353,7 +363,8 @@
         "steamworks": "Steam szükséges",
         "steamHint": "Steam DRM-csomagoló észlelve. Ehhez a játékhoz szükséges a Steam kliens.",
         "noSteam": "Nincs Steam DRM",
-        "noneHint": "Nem található Steam DRM-re vagy külső fél DRM-jére utaló figyelmeztetés. Ez nem garantálja, hogy a játék Steam nélkül is elindul."
+        "noneHint": "Nem található Steam DRM-re vagy külső fél DRM-jére utaló figyelmeztetés. Ez nem garantálja, hogy a játék Steam nélkül is elindul.",
+        "steam": "Steam DRM"
       }
     },
     "generic": {
@@ -387,7 +398,8 @@
       "categories_selected_one": "{{count}} kategória kiválasztva",
       "filters_applied_one": "{{count}} szűrő alkalmazva",
       "show_bundles_only": "Csomagokból",
-      "show_free_only": "Ingyenes"
+      "show_free_only": "Ingyenes",
+      "show_itchio_software_only": "Itch.io szoftverek és anyagok"
     },
     "help": {
       "amdfsr": "Az AMD FSR 1.0 teljes képernyős módosítása csak GE-Proton és TKG verziókkal működik X11 alatt. Nem érhető el a Valve Protonban vagy a hivatalos Wine-ban, és nem kompatibilis a Wine-Waylanddel.",
@@ -481,7 +493,9 @@
       "umuGameId": "Az UMU a GAMEID azonosítót használja a Proton-javítások alkalmazásához és a metaadatok tárolásához. Csak akkor állítsd be ezt, ha a játék hiányzik az UMU adatbázisából, vagy rossz javítások kerülnek alkalmazásra.",
       "disableNTSync": "Az NTSync automatikusan engedélyezve van a 6.14-es és újabb kerneleken. A kikapcsolása csak az egyes játékokban jelentkező hibák elhárításához hasznos.",
       "hdrMode": "Az „Automatikus” beállítás hagyja, hogy a játék és a kompozitor egyeztesse a HDR-t. A „Kényszerítés” beállítás azoknál a kompozitoroknál hasznos, amelyek nem jelzik a HDR-tartalékot (például a KDE Plasma vagy a Hyprland). A „Ki” beállítás letiltja a HDR-t a kifakult vagy hibás képet adó játékoknál.",
-      "aureliaLinuxRuntime": "Az Aurelia a Steam által használt tárolóban futtatja a steames játékokat. Válassz egy másik futtatókörnyezetet, vagy válaszd a „Nincs” lehetőséget, ha a játékot közvetlenül a gazdarendszeren szeretnéd futtatni. A módosítás a következő indításkor lép életbe."
+      "aureliaLinuxRuntime": "Az Aurelia a Steam által használt tárolóban futtatja a steames játékokat. Válassz egy másik futtatókörnyezetet, vagy válaszd a „Nincs” lehetőséget, ha a játékot közvetlenül a gazdarendszeren szeretnéd futtatni. A módosítás a következő indításkor lép életbe.",
+      "custom_themes_path": "Ne használj megbízhatatlan forrásból származó CSS-fájlokat.",
+      "msync": "Az Msync célja a wineserver terhelésének csökkentése a processzorigényes játékokban. Bekapcsolása javíthatja a teljesítményt."
     },
     "info": {
       "app": {
@@ -556,7 +570,8 @@
         "connected": "Csatlakozva",
         "connected_as": "Csatlakozva mint {{user}}",
         "not_connected": "Nincs csatlakozva"
-      }
+      },
+      "description_humble_bundle": "Játssz a Humble Bundle-könyvtárad játékaival."
     },
     "message": {
       "sync": "Szinkronizálás befejezve",
@@ -565,7 +580,8 @@
     "notify": {
       "error": {
         "move": "Hiba a játék áthelyezése során",
-        "reparing": "Hiba a javítás során"
+        "reparing": "Hiba a javítás során",
+        "uninstall": "Hiba az eltávolításkor"
       },
       "finished": {
         "add": {
@@ -611,14 +627,16 @@
       },
       "import": {
         "failed": "Importálás sikertelen"
-      }
+      },
+      "free-game": "Most ingyenes, és örökre a tiéd. Kattints az áruházi oldal megnyitásához."
     },
     "offline-message": {
       "hint": "Ellenőrizzük a kapcsolatot a következő szolgáltatókkal:{{newline}}github.com,{{newline}}gog.com, {{newline}}store.epicgames.com és{{newline}}cloudflare-dns.com",
       "ignore": "Figyelmen kívül hagyás",
       "offline-retry-in": "Offline. Újrapróbálkozás {{seconds}} másodperc múlva.",
       "retrying": "Újrapróbálkozás",
-      "hint-label": "Kapcsolat-ellenőrzés részletei"
+      "hint-label": "Kapcsolat-ellenőrzés részletei",
+      "offline": "Offline"
     },
     "options": {
       "advanced": {
@@ -674,7 +692,8 @@
         "windowed": "Ablakos mód",
         "additionalOptions": "További kapcsolók",
         "upscaleMethod": "Felskálázási mód",
-        "windowType": "Ablaktípus"
+        "windowType": "Ablaktípus",
+        "monitorResolution": "Monitor"
       }
     },
     "other": {
@@ -710,7 +729,11 @@
         "empty": "Nincs mit letölteni",
         "finished": "Befejezve",
         "queued": "Sorbaállítva",
-        "paused": "Szüneteltetve"
+        "paused": "Szüneteltetve",
+        "downloaded": "Letöltve",
+        "failed": "Sikertelen",
+        "preparing": "Előkészítés",
+        "updated": "Frissítve"
       }
     },
     "Recent": "Nemrég játszott",
@@ -811,12 +834,15 @@
           "nile": "Amazon- / Nile-napló",
           "zoom": "Zoom-napló",
           "itchio": "itch.io-napló",
-          "steam": "Steam- / Aurelia-napló"
+          "steam": "Steam- / Aurelia-napló",
+          "humble": "Humble Bundle-napló"
         },
         "show-uploads": "Feltöltött naplófájlok megjelenítése",
         "error": "Belső hiba a naplófájl olvasása közben",
         "jump-to-end": "Ugrás a napló végére",
-        "jump-to-start": "Ugrás a napló elejére"
+        "jump-to-start": "Ugrás a napló elejére",
+        "instructions": "Nyiss egy hibajegyet a GitHubon, írd le, mi történt és mit vártál, majd csatold a játék vagy az indító naplóját.",
+        "wrap-lines": "Hosszú sorok tördelése"
       },
       "mangohud": "Mangohud engedélyezése (a Mangohudnak telepítve kell lennie)",
       "manualsync": {
@@ -881,7 +907,8 @@
       "disablePlaytimeSync": "Játékidő-szinkronizálás letiltása",
       "experimental_features": {
         "enableHelp": "Súgó összetevő",
-        "cometSupport": "Comet támogatás"
+        "cometSupport": "Comet támogatás",
+        "steamExperimentalSupport": "Steam-integráció (kísérleti)"
       },
       "msync": "Az Msync engedélyezése",
       "allow_installation_broken_anticheat": {
@@ -944,7 +971,8 @@
       "disableDiscounts": "Az „Ingyenes játékok és akciók” oldal letiltása",
       "experimental_features_description": {
         "cometSupport": "GOG Galaxy-funkciók, például az eredmények és a többjátékos mód engedélyezése",
-        "enableHelp": "Az éppen fölé vitt beállítást ismertető súgópanel megjelenítése az alkalmazásban"
+        "enableHelp": "Az éppen fölé vitt beállítást ismertető súgópanel megjelenítése az alkalmazásban",
+        "steamExperimentalSupport": "Steam-integráció bekapcsolása macOS-en és Flatpakban. Még nem stabil, és lehet, hogy nem működik megfelelően."
       },
       "framelessWindow": {
         "description": "A natív címsor elrejtése és a Zero saját ablakvezérlőinek használata"
@@ -1098,12 +1126,67 @@
         "ready": "A windowsos Steam készen áll.",
         "unsupported": "Ez az Aurelia-verzió nem támogatja a windowsos Steamet.",
         "openingFailed": "A windowsos Steam nem nyílt meg. Ellenőrizd a naplót, és próbáld újra.",
-        "installDone": "A windowsos Steam telepítve van. Jelentkezz be, mielőtt elindítanád."
+        "installDone": "A windowsos Steam telepítve van. Jelentkezz be, mielőtt elindítanád.",
+        "blackWindow": "Ha a Steam ablaka fekete marad, állítsd le a Windows Steamet, és próbáld újra.",
+        "prefix": "Prefix: {{path}}",
+        "runnerMissing": "Válassz Wine-verziót a Windows Steamhez.",
+        "runnerSaved": "Wine-verzió mentve.",
+        "stop": "Windows Steam leállítása",
+        "stopped": "A Windows Steam leállt.",
+        "wineVersion": "Wine-verzió a Windows Steamhez",
+        "wineVersionAutomatic": "Automatikus (ajánlott)",
+        "wineVersionDescription": "A Windows Steam kliens telepítéséhez és futtatásához használt Wine-verzió.",
+        "wineVersionInstalled": "Ha a Windows Steam telepítése után módosítod, lehet, hogy újra kell telepíteni."
       },
       "steamPlatformSwitchInstall-description": "A letöltés elindítása a játékbeállítások bezárásakor, miután kiválasztottad egy steames játék linuxos vagy windowsos verzióját, a következő indítás helyett",
       "windowsSteamPrefix": "Windowsos Steam-környezet",
       "steamPlatformSwitchInstall": "Steames játékverziók letöltése váltáskor",
-      "aurelia-idle-timeout-never": "Soha"
+      "aurelia-idle-timeout-never": "Soha",
+      "adddesktopshortcuts-description": "Asztali parancsikon létrehozása minden játék telepítésekor.",
+      "aurelia-idle-timeout": "A Steam háttérszolgáltatás leállítása ennyi idő után:",
+      "aurelia-idle-timeout-description": "Az Aurelia háttérszolgáltatása készenlétben tartja a Steam-munkamenetedet, és ennyi tétlenség után kilép. Letöltés vagy áthelyezés közben sosem áll le. A futó szolgáltatás egy percen belül átveszi a változást. A „Zero bezárásakor” beállítással a Zeróval együtt áll le.",
+      "aurelia-idle-timeout-app": "Zero bezárásakor",
+      "aurelia-idle-timeout-minutes_one": "{{count}} perc",
+      "aurelia-idle-timeout-minutes_other": "{{count}} perc",
+      "check-for-app-updates": "A Zero új verzióinak keresése",
+      "check-for-app-updates-description": "Induláskor lekérdezi a GitHubot. Semmi sem töltődik le, amíg az oldalsávon rá nem kattintasz „A Zero frissítése” gombra.",
+      "custom_css": {
+        "warning": "Figyelem: ez a teljes felületre érvényes. Egy hibás stílus használhatatlanná teheti a Zerót. Szükség esetén a beállítás kézzel módosítható a `config.json` fájlban. NE másolj stílusokat olyan forrásból, amelyben nem bízol."
+      },
+      "itchio-collections": {
+        "default": "Automatikus: „zero”, „heroic” és „lutris”",
+        "description": "A bennük lévő játékok a saját játékaid mellett jelennek meg. A Zeróban hozzáadott ingyenes játékok az elsőbe kerülnek.",
+        "empty": "Jelentkezz be az itch.io-ra, és frissítsd a könyvtárat a gyűjteményeid megtekintéséhez",
+        "label": "Megjelenített itch.io-gyűjtemények"
+      },
+      "launch-delay": {
+        "description": "Több időt ad a Zerónak a videomemória felszabadítására. Növeld, ha egy játék alacsony beállításokat választ, mert túl korán ellenőrzi a memóriát.",
+        "general": "Az általános beállítás szerint",
+        "label": "Várakozás játékindítás előtt (másodperc)"
+      },
+      "logo": {
+        "clean": "Sima",
+        "cut": "Vágott",
+        "title": "Logó",
+        "worn": "Kopott"
+      },
+      "remember-console-mode": "Konzol mód megjegyzése",
+      "remember-console-mode-description": "Indítás konzol módban, ha az volt megnyitva a Zero bezárásakor",
+      "program-icon": {
+        "description": "Az ablakhoz, a tálcához, az óra melletti ikonhoz és a Zero.exe fájlhoz. Ha a Zero már rögzítve van a tálcán, oldd fel, majd rögzítsd újra.",
+        "description-linux": "Az ablakhoz, a tálcához és az óra melletti ikonhoz.",
+        "light": "Világos háttér a programikonhoz",
+        "reset": "Vissza pirosra",
+        "restart": "Indítsd újra a Zerót, hogy a Zero.exe megkapja az új ikont. Az ablakon és a tálcán már ez látható.",
+        "title": "Programikon"
+      },
+      "game-program": {
+        "info": "A Zero magától megtalálja a futó játékot, akkor is, ha link, szkript vagy indító nyitja meg. Ha rossz programra vagy semmire sem vár, írd be a Feladatkezelő Részletek lapján látható nevet.",
+        "label": "A játék programja"
+      },
+      "free-games": {
+        "title": "Értesítés az új ingyenes játékokról itt:"
+      }
     },
     "settings": {
       "battlEyeRuntime": {
@@ -1145,7 +1228,9 @@
         "tabs": "Beállítási kategóriák",
         "runners": "Futtatók",
         "gamepad": "Játékvezérlő",
-        "importExport": "Importálás / Exportálás"
+        "importExport": "Importálás / Exportálás",
+        "about": "Névjegy",
+        "gamescope": "Gamescope"
       },
       "open-config-file": "Beállítófájl megnyitása",
       "reset-app": "A Zero visszaállítása",
@@ -1164,7 +1249,9 @@
         "copyToClipboard": "Vágólapra másolás",
         "cpuCores": "{{numOfCores}} processzormag",
         "memoryPercent": "{{percentUsed}}% használatban",
-        "memoryUsage": "{{usedGib}} / {{totalGib}}"
+        "memoryUsage": "{{usedGib}} / {{totalGib}}",
+        "cpu": "Processzor",
+        "gpu": "Grafikus kártya"
       },
       "gamescope": {
         "searchMsg": "A gamescope indítófájljának keresése."
@@ -1251,7 +1338,8 @@
         "log": "A Zero naplóinak megtekintése és megosztása",
         "gamepad": "Kontrolleres navigáció, holtzóna és gombkiosztás",
         "importExport": "A Zero-beállítások biztonsági mentése vagy visszaállítása",
-        "runners": "Áruházintegrációk és futtatóspecifikus beállítások"
+        "runners": "Áruházintegrációk és futtatóspecifikus beállítások",
+        "systeminfo": "A Zero ezen verziója, a használt eszközök és a hardvered"
       },
       "clear-images-cache": "Képek gyorsítótárának törlése",
       "gamepad": {
@@ -1296,11 +1384,20 @@
       "copySettings": {
         "description": "A jelenlegi Zero-beállítás mentése JSON formátumban a vágólapra.",
         "button": "Másolás"
+      },
+      "about": {
+        "built": "Összeállítva",
+        "commit": "Commit",
+        "license": "Licenc",
+        "source": "Forráskód",
+        "tools": "A Zero által használt eszközök"
       }
     },
     "Settings": "Beállítások",
     "sidebar": {
-      "console": "Konzol mód"
+      "console": "Konzol mód",
+      "pin": "Oldalsáv rögzítése nyitva",
+      "unpin": "Oldalsáv rögzítésének feloldása"
     },
     "status": {
       "installing": "Telepítés",
@@ -1414,7 +1511,8 @@
       "gpt": "A Game Porting Toolkitet az Apple fejleszti, és Apple Silicon (M1 vagy újabb) chipekkel rendelkező Maceken ajánlott. Legjobban az újabb, DX12-t használó játékokkal működik.",
       "wine-crossover": "A Wine-Crossover a Crossover nyílt forráskódú Wine-projektjén alapul, és Intel Maceken, valamint DX11 vagy régebbi játékokhoz ajánlott.",
       "wine-staging-macos": "A Wine-Staging-macOS a fő Wine-projekten alapul, és Intel Maceken, valamint DX11 vagy régebbi játékokhoz ajánlott, különösen a DXMT eszközzel együtt használva.",
-      "proton-cachyos": "A Proton-CachyOS a Proton egy olyan változata, amelyet a CachyOS csapata tart karban. Olyan extra eszközöket tartalmaz, mint a DXVK-Sarek és a D7VK."
+      "proton-cachyos": "A Proton-CachyOS a Proton egy olyan változata, amelyet a CachyOS csapata tart karban. Olyan extra eszközöket tartalmaz, mint a DXVK-Sarek és a D7VK.",
+      "proton-ge": "A GE-Proton a Proton Glorious Eggroll által készített változata. Az umu indítóval való használatra készült (ez az alapértelmezett a Zeróban)."
     },
     "categories-manager": {
       "add-placeholder": "Új kategória hozzáadása",
@@ -1524,7 +1622,8 @@
         "hideOwned": "Meglévők elrejtése",
         "wishlistOnly": "Csak kívánságlistás",
         "platformAny": "Bármely platform",
-        "showMature": "Felnőtt tartalmak megjelenítése"
+        "showMature": "Felnőtt tartalmak megjelenítése",
+        "platform": "Platform"
       },
       "sidebar": "Ingyenes játékok és akciók",
       "sort": {
@@ -1550,7 +1649,8 @@
       },
       "tabs": {
         "label": "Áruház",
-        "all": "Minden áruház"
+        "all": "Minden áruház",
+        "free": "Ingyenes játékok"
       },
       "titleMulti": "Ingyenes játékok és akciók",
       "currency": {
@@ -1560,6 +1660,17 @@
         "gmgDrmHint": "Green Man Gaming: {{drm}}-kulcs, a Zerón kívül beváltva",
         "gmgHint": "Green Man Gaming: külső áruházhoz tartozó kulcs, nem telepíthető a Zerón keresztül",
         "humbleHint": "Humble Bundle: külső áruházhoz tartozó kulcs, nem telepíthető a Zerón keresztül"
+      },
+      "affiliate": {
+        "message": "Ez a lista a Heroictól származik. A Green Man Gaming és a Humble linkjei a Heroic partnerlinkjei: az ezeken át történő vásárlás a Heroicnak hoz bevételt, nem a Zerónak.",
+        "title": "Partnerlinkek"
+      },
+      "free": {
+        "empty": "Jelenleg nincsenek ingyenes játékok.",
+        "error": "Nem sikerült betölteni az ingyenes játékokat. Próbáld újra később.",
+        "loading": "Ingyenes játékok betöltése...",
+        "source": "Az ingyenes játékokat a GamerPower.com találta",
+        "until": "Ingyenes eddig: {{date}}"
       }
     },
     "steamgriddb": {
@@ -1591,7 +1702,8 @@
         "navigate": "Navigálás",
         "change_store": "Áruház váltása",
         "hold_quit": "Tartsd nyomva a kilépéshez",
-        "toggle_installed": "Telepítettek be/ki"
+        "toggle_installed": "Telepítettek be/ki",
+        "change_page": "Lapváltás"
       },
       "launching": "Indítás",
       "card": {
@@ -1617,7 +1729,8 @@
         "title": "Játék telepítése",
         "wineLoading": "Betöltés…",
         "path": "Telepítési hely",
-        "wineMissing": "Nincs kiválasztva"
+        "wineMissing": "Nincs kiválasztva",
+        "platform": "Platform"
       },
       "removeFromQueue": {
         "message": "Ez a játék letöltési sorban van. Eltávolítod a sorból?"
@@ -1625,7 +1738,8 @@
       "confirm": {
         "enter": "Belépés konzol módba",
         "message": "A konzol mód egy teljes képernyős, kontrollerbarát felület. Az oldalsáv és az ablakvezérlők el lesznek rejtve.",
-        "title": "Belépsz a konzol módba?"
+        "title": "Belépsz a konzol módba?",
+        "remember": "Jegyezze meg a választásomat"
       },
       "launchErrorNotLoggedIn": "Nem sikerült elindítani a játékot. Először be kell jelentkezned a Steambe.",
       "launchError": "Nem sikerült elindítani a játékot. A részletekért nézd meg a naplófájlokat.",
@@ -1863,7 +1977,8 @@
         "title": "Biztonsági mentés összefoglalója"
       },
       "pick-backup": "Válassz egy Zero-biztonságimentés-archívumot",
-      "different-platform": "eltér a jelenlegitől ({{current}})"
+      "different-platform": "eltér a jelenlegitől ({{current}})",
+      "platform": "Platform"
     },
     "carousel": {
       "pause": "Diavetítés szüneteltetése",
@@ -1873,7 +1988,10 @@
       "show": "{{index}}. kép megjelenítése",
       "slide": "dia",
       "next": "Következő kép",
-      "previous": "Előző kép"
+      "previous": "Előző kép",
+      "close": "Teljes képernyős nézet bezárása",
+      "expand": "Kép megtekintése teljes képernyőn",
+      "loading": "Kép betöltése"
     },
     "uncategorized": "Kategorizálatlan",
     "zoom": {
@@ -1895,6 +2013,10 @@
         "retry": "Újrapróbálkozás",
         "description": "Ez a termék több fájlt is tartalmaz. Válaszd ki, mit szeretnél telepíteni."
       }
+    },
+    "humble": {
+      "no_executable": "A Zero nem találta meg ennek a Humble-játéknak a futtatható fájlját. Add meg a játék beállításaiban.",
+      "thirty_two_bit": "Ez a játék 32 bites Intel-verzió, és nem fut a macOS ezen verzióján. A telepítési ablakban kipróbálhatod a windowsos verziót Wine-nal."
     }
   },
   "gamepage": {
@@ -1909,7 +2031,19 @@
       "move": {
         "message": "Ez eltarthat egy ideig, biztos vagy benne?",
         "path": "Válaszd ki az áthelyezés célját",
-        "title": "Játéktelepítés áthelyezése"
+        "title": "Játéktelepítés áthelyezése",
+        "steam-close": "Bezárja a Steamet, ha fut. Csak akkor indul újra, ha futott.",
+        "steam-destination": "Cél",
+        "steam-no-destination": "Nincs másik Steam-könyvtármappa, ahová a játék áthelyezhető. Előbb adj hozzá egy meghajtót a Steamben.",
+        "steam-confirm": "Áthelyezés",
+        "steam-duplicate": {
+          "keep-destination": "A célhelyen lévő példány megtartása",
+          "keep-source": "A jelenlegi példány megtartása",
+          "message": "A(z) {{game}} már telepítve van a célkönyvtárban:\n{{destination}}\n\nMelyik példányt szeretnéd megtartani? A másik törlődik.",
+          "title": "A játék már telepítve van"
+        },
+        "steam-source": "Jelenlegi hely",
+        "steam-warning": "Ez sokáig tarthat. Az áthelyezés alatt a Steamnek bezárva kell lennie."
       },
       "no": "NEM",
       "repair": {
@@ -1924,7 +2058,8 @@
         "image": "Kép kiválasztása"
       },
       "sideload": {
-        "exe": "Futtatható fájl kiválasztása"
+        "exe": "Futtatható fájl kiválasztása",
+        "launcher-exe": "Válaszd ki az indító futtatható fájlját"
       },
       "stopInstall": {
         "keepInstalling": "Telepítés folytatása",
@@ -1944,7 +2079,9 @@
         "prefix_warning": "A játék Wine-környezete az alapértelmezett környezet. Ha valóban törölnéd, akkor kézileg kell azt megtenned.",
         "dlc": "Eltávolítod a(z) „{{title}}” DLC-t?",
         "cannotUninstallEpic": "Az Epic-játékok nem távolíthatók el, amíg egy másik Epic-játék telepítése folyik.",
-        "gameIsRunning": "A(z) {{title}} játék fut. Az eltávolításához zárd be."
+        "gameIsRunning": "A(z) {{title}} játék fut. Az eltávolításához zárd be.",
+        "steam_restart": "A Steam bezárul a játék eltávolításának idejére, és újraindul, ha futott.",
+        "shared_prefix_warning": "Ez a játék az indító prefixét használja, amelyen más megtalált játékok is osztozhatnak. A prefix törléséhez magát az indítót távolítsd el."
       },
       "update": {
         "message": "Frissítés érhető el ehhez a játékhoz, alkalmazod most?",
@@ -1969,7 +2106,8 @@
         "playAnyway": "Indítás így is",
         "title": "Offline figyelmeztetés"
       },
-      "cancel": "Mégse"
+      "cancel": "Mégse",
+      "ok": "OK"
     },
     "button": {
       "add_to_favourites": "Hozzáadás a kedvencekhez",
@@ -2057,7 +2195,12 @@
       "coverAlt": "{{title}} borítója",
       "logoAlt": "{{title}} logója",
       "screenshotAlt": "{{title}} {{index}}. képernyőképe",
-      "screenshots": "Képernyőképek"
+      "screenshots": "Képernyőképek",
+      "hiddenAchievement": "Rejtett teljesítmény",
+      "info": "Információ",
+      "openStorePage": "Játék oldalának megnyitása",
+      "showLess": "Kevesebb megjelenítése",
+      "showMore": "Több megjelenítése"
     },
     "gamecard": {
       "moving": "Áthelyezés",
@@ -2112,7 +2255,8 @@
         "title": "A csalás elleni védelem hibás vagy tiltásra került",
         "install_anyway": "Igen (Megértettem, hogy a többjátékos funkciók nem fognak működni)",
         "multiplayer_message": "A csalás elleni szoftver támogatása hibás vagy tiltásra került. A játékot lehet, hogy meg lehet nyitni, de a többjátékos funkciók nem fognak működni. Mindenképp telepíted?",
-        "disabled_installation": "A játék olyan csalás elleni szoftvert használ, amely nem kompatibilis az operációs rendszereddel, vagy a támogatást a játék fejlesztői nem engedélyezték. Ez azt jelenti, hogy a többjátékos funkciók nem fognak működni, és ez ellen semmit sem tehetsz (ahogy a Zero csapata sem).<br /><br />A játék telepítéséhez, és hogy mégis megpróbáld, kattints a Beállítások, Speciális menüpontra, és kapcsold be a hibás vagy letiltott csalás elleni szoftverrel rendelkező játékok telepítésének engedélyezését.<br /><br />Vedd figyelembe, hogy erre nincs megoldás, és azt kockáztatod, hogy kitiltsanak a játékból."
+        "disabled_installation": "A játék olyan csalás elleni szoftvert használ, amely nem kompatibilis az operációs rendszereddel, vagy a támogatást a játék fejlesztői nem engedélyezték. Ez azt jelenti, hogy a többjátékos funkciók nem fognak működni, és ez ellen semmit sem tehetsz (ahogy a Zero csapata sem).<br /><br />A játék telepítéséhez, és hogy mégis megpróbáld, kattints a Beállítások, Speciális menüpontra, és kapcsold be a hibás vagy letiltott csalás elleni szoftverrel rendelkező játékok telepítésének engedélyezését.<br /><br />Vedd figyelembe, hogy erre nincs megoldás, és azt kockáztatod, hogy kitiltsanak a játékból.",
+        "ok": "OK"
       },
       "flatpak-path-not-writtable": "Hiba: a homokozónak nincs hozzáférése ehhez az elérési úthoz, adatvesztés fog történni.",
       "free": "szabad",
@@ -2121,8 +2265,37 @@
       "linux-arm-native-warning": "A natív Linux-játékok x86_64 architektúrára készülnek, ezért ARM rendszeren egy FEX-hez hasonló emulátorra van szükség a futtatásukhoz. A windowsos verzió telepítése ajánlott.",
       "tabs": {
         "dlcs": "DLC-k",
-        "installation": "Telepítés"
-      }
+        "installation": "Telepítés",
+        "ariaLabel": "Telepítés szakaszai",
+        "components": "Összetevők"
+      },
+      "humble-windows-warning": {
+        "continue": "Folytatás",
+        "continue-no-again": "Folytatás, és ne jelenjen meg többé",
+        "intro": "A Humble Bundle telepítői saját varázslót mutathatnak, vagy figyelmen kívül hagyhatják a Zeróban választott telepítési útvonalat.",
+        "pick_folder": "Ha a telepítő mappát kér, pontosan ezt az útvonalat válaszd, hogy a Zero utána megtalálja a játékot:",
+        "title": "Humble Bundle-játék telepítése következik"
+      },
+      "steam": {
+        "checking-windows-steam": "Windows Steam ellenőrzése…",
+        "install-steam": "Steam telepítése",
+        "install-windows-steam": "Windows Steam telepítése",
+        "open-settings": "Steam-beállítások megnyitása",
+        "open-windows-steam": "Windows Steam megnyitása",
+        "sign-in-windows-steam": "Bejelentkezés a Windows Steambe",
+        "windows-installed": "A Windows Steam telepítve van. Telepítés előtt jelentkezz be.",
+        "windows-not-installed": "A Windows Steam nincs telepítve. Telepítsd, hogy Steam-játékokkal játszhass macOS-en.",
+        "windows-not-signed-in": "Jelentkezz be a Windows Steambe a könyvtármappái megkereséséhez.",
+        "windows-sign-in-opened": "Jelentkezz be a Windows Steam ablakában.",
+        "windows-signed-in": "Be vagy jelentkezve a Windows Steambe.",
+        "windows-steam-open": "A Windows Steam meg van nyitva. Jelentkezz be az ablakában.",
+        "windows-unsupported": "Az Aurelia ezen verziója nem tudja futtatni a Windows Steamet."
+      },
+      "steam-windows-library": "Windows Steam",
+      "components": {
+        "required": "Kötelező"
+      },
+      "steam-single-library": "Ez a játék a Steam-könyvtáradba lesz telepítve"
     },
     "label": {
       "game": {
@@ -2153,7 +2326,8 @@
       "login": "Bejelentkezés",
       "title": "Nem vagy bejelentkezve",
       "amazon": "Nem vagy Amazon-fiókkal bejelentkezve a Zeróban. Ne az áruházi oldalon jelentkezz be, kattints helyette erre a gombra:",
-      "zoom": "Nem vagy Zoom-fiókkal bejelentkezve a Zeróban. Ne az áruházi oldalon jelentkezz be, kattints helyette erre a gombra:"
+      "zoom": "Nem vagy Zoom-fiókkal bejelentkezve a Zeróban. Ne az áruházi oldalon jelentkezz be, kattints helyette erre a gombra:",
+      "humble-bundle": "Nem vagy bejelentkezve Humble Bundle-fiókkal a Zeróban. Ne az áruház oldalán jelentkezz be, hanem kattints erre a gombra:"
     },
     "report_problem": "Játék futtatásával kapcsolatos hiba jelentése",
     "sdl": {
@@ -2181,13 +2355,23 @@
         "no-proton-shortcuts": {
           "title": "Nem találhatók parancsikonok",
           "subtitle": "A Zero nem talált telepített programot. Válaszd ki helyette manuálisan a futtatható fájlt."
-        }
+        },
+        "game-executable": "A játék futtatható fájlja",
+        "launcher-exe": "A Zero megtalálta a prefix futtatható fájljait, de ennek a bejegyzésnek magát az indítót ({{title}}) kell elindítania. Ne egy játék fájlját válaszd ki. A telepített játékok később a „Játékok keresése” gombbal adhatók hozzá az indító oldalán.",
+        "launcher-exe-label": "Az indító futtatható fájlja",
+        "launcher-exe-placeholder": "Az indító futtatható fájlja",
+        "launcher-shortcuts-hint": "A Zero az alábbi futtatható fájlokat találta. Hagyd kijelölve az indítót ({{title}}). A játékok később adhatók hozzá a „Játékok keresése” gombbal.",
+        "launcher-shortcuts-title": "Észlelt szoftverek: válaszd ki az indítót",
+        "store-app": "Vagy egy telepített Microsoft Store-alkalmazás",
+        "target": "Mit indítson: program, szkript, parancsikon vagy link"
       },
       "placeholder": {
         "image": "Ide illeszd be a kép webcímét, vagy válassz egyet a számítógépedről",
         "title": "Adj nevet a játéknak/alkalmazásnak",
         "url": "Ide illeszd be a játék webcímét",
-        "useragent": "Írj ide egy egyéni User Agentet, amelyet ez a böngészős alkalmazás/játék használ"
+        "useragent": "Írj ide egy egyéni User Agentet, amelyet ez a böngészős alkalmazás/játék használ",
+        "store-app": "Válassz alkalmazást",
+        "target": "C:\\Játékok\\játék.exe vagy uplay://launch/16232/1"
       },
       "images": {
         "preview": "Előnézet",
@@ -2211,43 +2395,113 @@
         "waiting-log": "Várakozás a telepítő kimenetére…"
       },
       "advanced": {
-        "title": "Speciális"
+        "title": "Speciális",
+        "hint": "Nem kötelező. Telepítés előtt állítsd be a Wine-függőségeket, az UMU GAMEID-t és a környezeti változókat.",
+        "umu-id": "UMU GAMEID",
+        "umu-info": "Az UMU a GAMEID alapján alkalmazza a Proton-javításokat és az áruházi adatokat. Add meg, ha a játék vagy az indító hiányzik az UMU adatbázisából.",
+        "umu-placeholder": "Hagyd üresen az alapértelmezett használatához",
+        "winetricks": "Winetricks futtatása",
+        "winetricks-description": "Wine-függőségek telepítése a kiválasztott prefixbe. A telepítő, majd a hozzáadott alkalmazás is használja őket."
       },
       "presets": {
         "add": "Hozzáadás",
         "badge-launcher": "Indító",
         "cancel": "Mégse",
         "closing": {
-          "cancel": "Telepítés folytatása"
+          "cancel": "Telepítés folytatása",
+          "continue": "Bezárás mindenképp",
+          "message": "A telepítő még fut. Mindenképp bezárod az ablakot? A telepítő a háttérben tovább futhat.",
+          "title": "A telepítés még folyamatban van"
         },
         "custom": {
-          "action": "Egyéni"
+          "action": "Egyéni",
+          "description": "Bármilyen futtatható fájl, szkript vagy webcím használata.",
+          "store-hint": "Az Epic, a GOG és az Amazon játékait bejelentkezés után a könyvtárból importáld, ne itt add hozzá.",
+          "title": "Egyéni alkalmazás, játék vagy szkript hozzáadása"
         },
         "error": {
-          "title": "Hiba történt"
+          "title": "Hiba történt",
+          "description": "A Zero nem tudta befejezni a(z) {{title}} beállítását. Próbáld újra, vagy válaszd ki kézzel a futtatható fájlt."
         },
         "installed": "Telepítve",
         "running": {
-          "waiting-log": "Várakozás a telepítő kimenetére…"
+          "waiting-log": "Várakozás a telepítő kimenetére…",
+          "description": "Fejezd be a telepítést a most megnyílt ablakban. Ha a telepítő a végén elindítja ezt: {{title}}, zárd be, hogy a Zero folytathassa. Most is továbbléphetsz, és kiválaszthatod kézzel a futtatható fájlt.",
+          "title": "Fejezd be a(z) {{title}} telepítését"
         },
         "step": {
           "install": "Telepítés",
           "options": "Opciók",
           "options-desc": "Futtatható fájl és indítási opciók",
           "setup-desc": "Wine-környzezet és verzió",
-          "setup": "Beállítás"
+          "setup": "Beállítás",
+          "install-desc": "A telepítő letöltése és futtatása",
+          "install-options": "Telepítési beállítások",
+          "install-options-desc": "Csendes telepítés"
         },
         "warning": {
-          "cancel": "Mégse"
+          "cancel": "Mégse",
+          "continue": "Folytatás mindenképp"
         },
         "retry": "Újra",
-        "badge-web": "Webes alkalmazás"
+        "badge-web": "Webes alkalmazás",
+        "add-again": "Hozzáadás újra",
+        "battlenet": {
+          "description": "A Blizzard indítója a World of Warcraft, a Diablo, az Overwatch és más játékokhoz."
+        },
+        "check-again": "Ellenőrzés újra",
+        "continue": "Folytatás mindenképp",
+        "detecting": "A telepített alkalmazás keresése…",
+        "disclaimer-short": "A sablonok a hivatalos telepítőt közvetlenül a gyártótól töltik le. Harmadik féltől származó szoftver nincs mellékelve.",
+        "done": "Megvan a futtatható fájl, befejezheted a beállítást.",
+        "downloading": "Telepítő letöltése…",
+        "downloading-hint": "A Zero közvetlenül a gyártó hivatalos szerveréről tölti le: {{title}}. Az alkalmazáshoz semmi sincs mellékelve.",
+        "ea-app": {
+          "description": "Az Electronic Arts indítója az EA játékaihoz.",
+          "note": "Az EA appnak friss Wine-verzió kell. Ha a telepítő hibázik, próbálj másik Wine- vagy Proton-verziót a beállítási lépésnél."
+        },
+        "installed-warning": {
+          "message": "A folytatás újra lefuttatja a sablont, és újratelepíthet vagy felülírhat fájlokat itt: {{prefix}}. A prefixet a következő lépésben módosíthatod.",
+          "no-prefix-message": "A folytatás újra lefuttatja a sablont. A beállítást a következő lépésben módosíthatod.",
+          "title": "A(z) {{title}} már telepítve van"
+        },
+        "macos-installer-notice": "macOS: a telepítő a végén elindítja ezt: {{title}}. Az az ablak üres maradhat, mert a telepítő nem használja a Zero grafikai beállításait. Zárd be, fejezd be a beállítást, majd indítsd el a Zeróból: {{title}}.",
+        "macos-requires-crossover": "macOS: ehhez az indítóhoz a fizetős CrossOver kell. Az ingyenes Wine-verziók telepíteni tudják, de az ablaka nem nyílik meg.",
+        "next-steps": "Nyisd meg: {{title}}, jelentkezz be, telepíts ott egy játékot, majd térj vissza erre az oldalra, és a „Játékok keresése” gombbal add hozzá a Zeróhoz.",
+        "not-found": {
+          "description": "A telepítő befejeződött, de a Zero nem találta a Wine-prefixben ezt: {{title}}. Próbáld újra, vagy válaszd ki kézzel a futtatható fájlt.",
+          "title": "Nem található a telepített alkalmazás"
+        },
+        "or-use-presets": "Vagy használd valamelyik sablonunkat",
+        "prefix-warning": {
+          "message": "A Zero meglévő prefixet talált itt: {{prefix}}. Folytatáskor ezt használja újra. A következő lépésben módosíthatod.",
+          "title": "Már létezik Wine-prefix"
+        },
+        "preparing": "Telepítő előkészítése…",
+        "retry-interactive": "Telepítő futtatása ablakkal",
+        "scan-platform-note": "A telepített játékok keresése jelenleg csak Linuxon és macOS-en érhető el. Windowson egyelőre kézzel add hozzá a játékokat.",
+        "select-manually": "Futtatható fájl kiválasztása kézzel",
+        "silent-install": {
+          "description": "A telepítő futtatása ablak nélkül. Kapcsold ki, ha a csendes telepítés nem sikerül.",
+          "title": "Csendes telepítés"
+        },
+        "subtitle": "Indulj egy sablonból, vagy add hozzá a saját futtatható fájlodat vagy webcímedet.",
+        "title": "Játék vagy alkalmazás hozzáadása",
+        "ubisoft-connect": {
+          "description": "A Ubisoft indítója az Assassin's Creed, a Far Cry és más játékokhoz.",
+          "note": "A Ubisoft Connect nem működik minden Wine-verzióval. Ha nem indul el, próbálj másikat."
+        },
+        "xbox-cloud": {
+          "description": "Xbox-játékok streamelése a felhőből külön teljes képernyős ablakban.",
+          "note": "Az Xbox Cloud Gaming hivatalosan Edge-ben és Chrome-ban támogatott Windowson és macOS-en. Linuxon a Microsoft letilthatja a streamelést, a gamepadek támogatása pedig a rendszeredtől függ."
+        }
       }
     },
     "specs": {
       "recommended": "Ajánlott",
       "notes": "Megjegyzések",
-      "other": "Egyéb"
+      "other": "Egyéb",
+      "minimum": "Minimum"
     },
     "status": {
       "gameNotAvailable": "A játék nem érhető el",
@@ -2311,7 +2565,14 @@
     "modifyInstall": {
       "redMod": {
         "enable": "Modok engedélyezése",
-        "collapsible": "REDmod integráció"
+        "collapsible": "REDmod integráció",
+        "move": "{{mod}} áthelyezése",
+        "help": {
+          "detected": "Az alábbi lista a REDmod által észlelt összes modot tartalmazza.",
+          "enable": "A „Modok engedélyezése” dönti el, hogy a játék modokkal induljon-e. A modok telepítésének naplója a játék naplójának része.",
+          "one": "Legalább egy modnak engedélyezve kell lennie.",
+          "order": "A modok átrendezhetők, ezzel változik a betöltési sorrend. Ha két mod ugyanazt a fájlt módosítja, a listában lejjebb lévő érvényesül."
+        }
       },
       "nodlcs": "Nem érhető el DLC",
       "versionCollapsable": "Játékverzió",
@@ -2363,6 +2624,21 @@
         "bundle": "Csomag",
         "unowned": "Nincs megvásárolva",
         "free": "Ingyenes"
+      },
+      "catalog": {
+        "added": {
+          "title": "Hozzáadva a katalógusodhoz",
+          "message": "A játék bekerült az itch.io-gyűjteményedbe."
+        },
+        "failed": {
+          "title": "Nem sikerült hozzáadni a katalógusodhoz"
+        }
+      },
+      "locked": {
+        "add": "Hozzáadás a katalógushoz",
+        "message": "A Zero nem tudja telepíteni ezt a játékot, mert nem a tiéd, és nem ingyenes az itch.io-n. Hozzáadhatod az itch.io-katalógusodhoz, hogy megmaradjon ebben a könyvtárban.",
+        "open": "Megnyitás az itch.io-n",
+        "title": "Nem érhető el a Zeróban"
       }
     },
     "steam": {
@@ -2388,7 +2664,49 @@
     "scan-games": {
       "button": "Telepített játékok keresése",
       "cancel": "Mégse",
-      "title": "Telepített játékok keresése"
+      "title": "Telepített játékok keresése",
+      "add-selected": "Kijelöltek hozzáadása",
+      "adding": "Hozzáadás…",
+      "empty": "Nem található telepített játék. Telepíts egyet a(z) {{launcher}} segítségével, majd keress újra.",
+      "error": {
+        "add": "Nem sikerült hozzáadni a kijelölt játékokat: {{error}}",
+        "generic": "Nem sikerült átvizsgálni az indító prefixét: {{error}}",
+        "prefix-not-found": "A(z) {{launcher}} által használt Wine-prefix nem található.",
+        "registry-not-found": "Nem sikerült beolvasni a prefix Wine-beállításjegyzékét.",
+        "title": "Nem sikerült hozzáadni a játékokat",
+        "unsupported-platform": "A telepített játékok keresése csak Wine/Proton-prefixekhez érhető el."
+      },
+      "launch-direct": "Közvetlen futtatható fájl",
+      "launch-via": "Indítás ezzel: {{launcher}}",
+      "loading": "Prefix átvizsgálása…",
+      "missing": {
+        "banner": "Még a Zero-könyvtáradban vannak, de a(z) {{launcher}} már nem telepíti őket:",
+        "confirm-message": "Ezeket a játékokat eltávolították innen: {{launcher}}, de még a Zero-könyvtáradban vannak:",
+        "confirm-title": "Eltávolítod a Zeróból?",
+        "failed": "Nem sikerült eltávolítani a játékokat a Zeróból: {{error}}",
+        "remove": "Eltávolítás a Zeróból",
+        "removing": "Eltávolítás…",
+        "title": "Már nem telepített játékok"
+      },
+      "rescan": "Újbóli keresés",
+      "select": "{{title}} kijelölése",
+      "subtitle": "A(z) {{launcher}} által ebbe a prefixbe telepített játékok:",
+      "success": {
+        "message_one": "A játék bekerült a könyvtáradba.",
+        "message_other": "{{count}} játék bekerült a könyvtáradba.",
+        "none": "Nem került be új játék, már a könyvtáradban vannak.",
+        "title": "Hozzáadva a könyvtáradhoz"
+      },
+      "added": "Hozzáadva",
+      "button-short": "Játékok keresése"
+    },
+    "add-games": {
+      "add_one": "{{count}} játék hozzáadása",
+      "add_other": "{{count}} játék hozzáadása",
+      "added": "Már a könyvtáradban van:",
+      "files": "Fájlok kiválasztása",
+      "hint": "Húzz parancsikonokat, programokat vagy szkripteket bárhová a Zeróra, vagy válaszd ki őket itt. A borítókat a Zero keresi meg.",
+      "title": "Több játék hozzáadása"
     }
   },
   "login": {
@@ -2449,7 +2767,8 @@
       "accountName": "Bejelentkezés fióknévvel",
       "signingIn": "Bejelentkezés…",
       "password": "Jelszó",
-      "welcome": "Bejelentkezés a Steambe"
+      "welcome": "Bejelentkezés a Steambe",
+      "loadingLibrary": "Bejelentkezve, könyvtár betöltése…"
     }
   }
 }
