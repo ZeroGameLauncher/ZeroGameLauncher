@@ -1,6 +1,6 @@
 # Runs the packaged app the way a user would, from a copy that was "moved".
 # The parts don't depend on each other and run on different machines:
-# start, play, launch and update.
+# move, start, play, launch and update.
 param([Parameter(Mandatory)][string]$App, [Parameter(Mandatory)][string]$Part)
 $ErrorActionPreference = 'Stop'
 
@@ -99,7 +99,7 @@ function Stop-Zero {
 }
 function Memory { '{0:N0} MB' -f ((Get-Process Zero | Measure-Object PrivateMemorySize64 -Sum).Sum / 1MB) }
 
-if ($Part -eq 'start') {
+if ($Part -eq 'move') {
   # 1. Launch without interface: works after a move, then exits by itself.
   # After a game shorter than a minute Zero would look for another program.
   Set-Content "$game\long" ''
@@ -141,7 +141,7 @@ function WaitForInterface($what, $staysFor = 0) {
 }
 $modes = @()
 
-if ($Part -ne 'update') {
+if ($Part -notin 'move', 'update') {
   Start-Process $exe '--remote-debugging-port=9333'
   WaitForInterface 'first start' 5
 }

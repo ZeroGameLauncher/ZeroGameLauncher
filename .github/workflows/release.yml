@@ -73,8 +73,7 @@ jobs:
           path: dist/Zero
           if-no-files-found: error
 
-  # The oldest Ubuntu, for the widest range of systems. The scripts also work on
-  # macOS: add macos-latest as macOS-ARM64 and macos-15-intel as macOS-x64.
+  # The oldest Ubuntu, for the widest range of systems. macOS is in macos.yml.
   unix:
     runs-on: ${{ matrix.machine }}
     timeout-minutes: 20
@@ -90,13 +89,10 @@ jobs:
       - run: pnpm dist
       # A tar file keeps what may be run, the artifacts of GitHub do not
       - name: Put the program files in their own folder and package them
-        env:
-          COPYFILE_DISABLE: '1'
         run: |
           .github/scripts/layout.sh dist dist/Zero
           file=Zero-${{ matrix.system }}-Portable.tar.gz
-          [ "$(uname)" = Darwin ] || owner='--owner=0 --group=0'
-          tar -C dist/Zero $owner -c $(ls dist/Zero) -f - | gzip -9 > $file
+          tar -C dist/Zero --owner=0 --group=0 -c $(ls dist/Zero) -f - | gzip -9 > $file
           shasum -a 256 $file > $file.sha256
           echo "::notice::$(du -m $file | cut -f1) MB $file"
       - uses: actions/upload-artifact@v6
@@ -141,7 +137,7 @@ jobs:
         windows:
           - { machine: windows-2025, system: Windows-x64 }
           - { machine: windows-11-arm, system: Windows-ARM64 }
-        part: [start, play, launch, update]
+        part: [move, start, play, launch, update]
     steps:
       - uses: actions/checkout@v6
       - uses: actions/download-artifact@v7
@@ -208,6 +204,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: release
+    permissions:
+      contents: write
+      actions: read
     steps:
       - uses: actions/checkout@v6
       - uses: actions/download-artifact@v7
@@ -215,6 +214,16 @@ jobs:
           pattern: Zero-*-{zip,7z,tar.gz}
           path: dist
           merge-multiple: true
+      - name: Add the macOS builds that are ready
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir mac
+          for run in $(gh run list --workflow macos.yml --commit $GITHUB_SHA --json databaseId --jq '.[].databaseId'); do
+            gh run download $run --pattern 'Zero-macOS-*' --dir mac/$run || true
+          done
+          find mac -type f -name 'Zero-macOS-*' -exec mv {} dist/ \;
       - name: Sign for the updater
         env:
           UPDATE_KEY: ${{ secrets.UPDATE_KEY }}
@@ -227,6 +236,7 @@ jobs:
             echo 'Unpack it anywhere and run Zero.exe on Windows, Zero on Linux. ARM64 is for Snapdragon and other ARM computers. The 7z has the same content as the zip and is smaller.'
             for system in Windows Linux macOS; do
               title="### $system"
+              [ $system != macOS ] || title="$title"$'\n\nOpen Zero.app. It is not signed by Apple: after unpacking, run `xattr -dr com.apple.quarantine` with the path of the folder once.'
               for file in Zero-$system-{x64,ARM64}-Portable.{zip,7z,tar.gz}; do
                 [ -f "dist/$file" ] || continue
                 [ -z "$title" ] || printf '\n%s\n\n' "$title"

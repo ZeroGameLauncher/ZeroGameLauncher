@@ -1,0 +1,53 @@
+name: macOS (optional)
+
+# On its own, since GitHub often has no free Mac: nothing waits for it, and a
+# release takes these builds only if they are ready.
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+    paths-ignore: ['docs/**', '*.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Builds and tests on the same Mac, to wait for one only once
+  macos:
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: 15
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { machine: macos-latest, system: macOS-ARM64 }
+          - { machine: macos-15-intel, system: macOS-x64 }
+    env:
+      FILE: Zero-${{ matrix.system }}-Portable.tar.gz
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/install-deps
+      - run: pnpm dist
+      # A tar file keeps what may be run, the artifacts of GitHub do not
+      - name: Put the program files in their own folder and package them
+        env:
+          COPYFILE_DISABLE: '1'
+        run: |
+          .github/scripts/layout.sh dist dist/Zero
+          tar -C dist/Zero -c $(ls dist/Zero) -f - | gzip -9 > $FILE
+          shasum -a 256 $FILE > $FILE.sha256
+          echo "::notice::$(du -m $FILE | cut -f1) MB $FILE"
+      - name: Test the packaged app
+        run: node .github/scripts/test-portable-unix.mjs $FILE
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Zero-${{ matrix.system }}-tar.gz
+          path: Zero-*-Portable.*
+          compression-level: 0
+          if-no-files-found: error
