@@ -319,8 +319,8 @@ the games that are new since you last looked and not in your library yet.
 	Epic and GOG need Python 3 there, and Steam and GOG Galaxy need Ubuntu 24.04 or a
 	system that is as new (glibc 2.39).
 3. Start Zero from that folder, with `Zero.exe` on Windows, `Zero` on Linux and `Zero.app`
-	on macOS. It is not signed, so Windows may show a warning the first time. On macOS,
-	first run `xattr -dr com.apple.quarantine` with the path of the folder, once.
+	on macOS. On macOS, first run `xattr -dr com.apple.quarantine` with the path of the
+	folder, once.
 
 The ARM and macOS builds are new. They pass the automatic tests, but nobody has played
 real games with them yet.
