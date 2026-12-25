@@ -1,14 +1,19 @@
 import axios from 'axios'
-import { app, shell } from 'electron'
+import { app } from 'electron'
 import i18next from 'i18next'
 
 import { backendEvents } from 'backend/backend_events'
 import CacheStore from 'backend/cache'
 import { GlobalConfig } from 'backend/config'
 import { notify } from 'backend/dialog'
-import { addHandler } from 'backend/ipc'
+import { addHandler, sendFrontendMessage } from 'backend/ipc'
 import { logWarning, LogPrefix } from 'backend/logger'
-import { FREE_GAME_STORES, type FreeGame } from 'common/types/discounts'
+import { getMainWindow } from 'backend/main_window'
+import {
+  FREE_GAME_STORES,
+  freeGamePage,
+  type FreeGame
+} from 'common/types/discounts'
 
 // The official list for programs, https://www.gamerpower.com/api-read
 const LIST_URL =
@@ -94,10 +99,12 @@ async function checkFreeGames(isSilent = false) {
     const games = await getFreeGames()
     const seen = seenStore.get('ids')
     if (seen && !isSilent) {
-      for (const { id, store, title, url } of games) {
+      for (const game of games) {
+        const { id, store, title } = game
         if (seen.includes(id) || !stores.includes(store)) continue
         notify({ title, body: i18next.t('notify.free-game') }, () => {
-          void shell.openExternal(url)
+          getMainWindow()?.show()
+          sendFrontendMessage('openScreen', freeGamePage(game))
         })
       }
     }

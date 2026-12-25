@@ -442,11 +442,15 @@ export default function WebView() {
     )
   }
 
-  // The page of a game uses the login of its store
+  // The page of a game uses the login of its store. The links of free games can
+  // lead there through another site, so they name the store.
+  const linkStore = new URLSearchParams(search).get('store')
   const partition =
     store ??
     (runner === 'legendary' ? 'epic' : runner === 'nile' ? 'amazon' : runner) ??
-    Object.keys(STORE_DOMAINS).find((name) => isStoreUrl(startUrl, name))
+    Object.keys(STORE_DOMAINS).find((name) =>
+      linkStore ? name.startsWith(linkStore) : isStoreUrl(startUrl, name)
+    )
   const isItchioPage =
     store === 'itchio' ||
     (pathname.includes('store-page') && startUrl.includes('itch.io'))

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 
-import type { FreeGame } from 'common/types/discounts'
+import { freeGamePage, type FreeGame } from 'common/types/discounts'
 import fallbackImage from 'frontend/assets/fallback_card.png'
 import EpicLogo from 'frontend/assets/epic-logo.svg?react'
 import GOGLogo from 'frontend/assets/gog-logo.svg?react'
@@ -12,9 +12,6 @@ import { CachedImage, UpdateComponent } from 'frontend/components/UI'
 import { markFreeGamesSeen } from 'frontend/state/FreeGames'
 
 const SOURCE = 'https://www.gamerpower.com'
-// Zero keeps the logins of these stores. Keys can come from any other site.
-const OPENS_IN_ZERO =
-  /^https:\/\/([\w-]+\.)*(epicgames|gog|steampowered)\.com\//
 const LOGOS = {
   epic: EpicLogo,
   gog: GOGLogo,
@@ -25,22 +22,14 @@ const LOGOS = {
 function FreeGameCard({ game }: { game: FreeGame }) {
   const { t, i18n } = useTranslation()
   const navigate = useNavigate()
-  const { title, image, store, until, url } = game
+  const { title, image, store, until } = game
   const Logo = LOGOS[store]
-
-  const open = () => {
-    if (OPENS_IN_ZERO.test(url)) {
-      void navigate(`/store-page?store-url=${encodeURIComponent(url)}`)
-    } else {
-      window.api.openExternalUrl(url)
-    }
-  }
 
   return (
     <button
       type="button"
       className="discountCard discountCard--landscape"
-      onClick={open}
+      onClick={() => void navigate(freeGamePage(game))}
       title={title}
     >
       <div className="discountCard__cover">

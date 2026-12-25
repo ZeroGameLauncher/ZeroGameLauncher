@@ -48,6 +48,10 @@ export interface FreeGame {
   until: string
 }
 
+/** The store page inside Zero, with the login of that store */
+export const freeGamePage = ({ url, store }: FreeGame) =>
+  `/store-page?store-url=${encodeURIComponent(url)}&store=${store}`
+
 export interface CatalogProduct {
   id: string
   title: string
