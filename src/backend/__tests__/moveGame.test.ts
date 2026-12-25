@@ -1,6 +1,7 @@
 import { exec, spawn } from 'child_process'
 import { existsSync, realpathSync } from 'graceful-fs'
 import { EventEmitter } from 'events'
+import { lstat, rename } from 'fs/promises'
 import { moveGame } from '../utils'
 
 jest.mock('child_process', () => ({ spawn: jest.fn(), exec: jest.fn() }))
@@ -10,6 +11,12 @@ jest.mock('backend/logger', () => ({
   logWarning: jest.fn(),
   logError: jest.fn(),
   logDebug: jest.fn()
+}))
+jest.mock('backend/constants/environment', () => ({ isLinux: true }))
+jest.mock('fs/promises', () => ({
+  ...jest.requireActual('fs/promises'),
+  lstat: jest.fn(),
+  rename: jest.fn()
 }))
 jest.mock('graceful-fs', () => ({
   ...jest.requireActual('graceful-fs'),
@@ -44,6 +51,8 @@ const gameInfo = {
 
 describe('moveGame', () => {
   beforeEach(() => {
+    ;(lstat as jest.Mock).mockResolvedValue({ isSymbolicLink: () => false })
+    ;(rename as jest.Mock).mockRejectedValue(new Error('EXDEV'))
     ;(exec as unknown as jest.Mock).mockImplementation(
       (_command: string, callback: (err: null, out: string) => void) =>
         callback(null, '/usr/bin/rsync')
@@ -82,6 +91,16 @@ describe('moveGame', () => {
     expect(result.status).toBe('error')
     expect(spawnCalls().some(([command]) => command === 'rm')).toBe(false)
     expect(spawnCalls().some(([command]) => command === 'rsync')).toBe(false)
+  })
+
+  it('only renames the folder within one disk', async () => {
+    ;(rename as jest.Mock).mockResolvedValue(undefined)
+
+    const result = await moveGame('/new-place', gameInfo)
+
+    expect(result.status).toBe('done')
+    expect(rename).toHaveBeenCalledWith('/games/Test', '/new-place/Test')
+    expect(spawnCalls()).toEqual([])
   })
 
   it('does not delete the install when the copy fails', async () => {

@@ -20,7 +20,8 @@ type ModalTone = 'default' | 'destructive' | 'error'
 
 interface ModalProps {
   children: ReactNode
-  onClose: () => void
+  /** The dialog stays open if this returns false */
+  onClose: () => unknown
   size?: ModalSize
   tone?: ModalTone
   fullHeight?: boolean
@@ -58,8 +59,7 @@ export const Modal: React.FC<ModalProps> = ({
   }, [])
 
   const close = () => {
-    setOpen(false)
-    onClose()
+    if (onClose() !== false) setOpen(false)
   }
 
   const onKeyDown = (event: KeyboardEvent) => {

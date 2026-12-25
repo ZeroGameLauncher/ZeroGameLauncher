@@ -1,6 +1,5 @@
 import { GameInfo } from 'common/types'
-import { readdirSync } from 'graceful-fs'
-import { dirname, join } from 'path'
+import { dirname } from 'path'
 import { libraryStore, sideloadLibraryPath } from './electronStores'
 import { logWarning, LogPrefix } from 'backend/logger'
 import { addShortcuts } from 'backend/shortcuts/shortcuts'
@@ -9,6 +8,7 @@ import { isMac } from 'backend/constants/environment'
 import { LibraryManager, RunnerBackupPaths } from 'common/types/game_manager'
 import { BACKUP_PATHS, countInFile } from 'backend/importExport/constants'
 import SideloadGame from './games'
+import { resolveAppBundleExecutable } from '../itchio/executables'
 
 export default class SideloadLibraryManager implements LibraryManager {
   init = () => Promise.resolve()
@@ -63,8 +63,8 @@ export default class SideloadLibraryManager implements LibraryManager {
     }
 
     if (isMac && executable?.endsWith('.app')) {
-      const folder = join(executable, 'Contents', 'MacOS')
-      game.install.executable = join(folder, readdirSync(folder)[0])
+      game.install.executable =
+        resolveAppBundleExecutable(executable)?.path ?? executable
     }
 
     const current = libraryStore.get('games', [])

@@ -324,6 +324,7 @@ export const hasActiveFilters = (
   filters.selectedOS.length > 0 ||
   filters.sortBy !== 'trending' ||
   filters.searchQuery.trim() !== '' ||
+  filters.showMature ||
   (tab.hasOneCurrency && isNarrowed(filters.priceRange, [0, tab.maxPrice])) ||
   (tab.isGogOnly &&
     (filters.selectedGenres.length > 0 ||
@@ -331,7 +332,6 @@ export const hasActiveFilters = (
       isNarrowed(filters.releaseYearRange, tab.years) ||
       filters.maxPegiAge !== null ||
       filters.hideDlcs ||
-      filters.showMature ||
       (isLoggedIn && (filters.hideOwned || filters.wishlistOnly))))
 
 // What each order compares. Games for which it's unknown (NaN) come last in

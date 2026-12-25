@@ -43,7 +43,14 @@ export default function AddGamesDialog() {
       new Set(
         allGames
           .filter(({ runner }) => runner === 'sideload')
-          .map(({ install, launchUrl }) => install.executable || launchUrl)
+          .map(
+            ({ install, launchUrl }) =>
+              // Apps for macOS are saved with the program inside of them
+              install.executable?.replace(
+                /(\.app)\/Contents\/MacOS\/.*$/,
+                '$1'
+              ) || launchUrl
+          )
       ),
     [allGames]
   )

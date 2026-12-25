@@ -197,7 +197,7 @@ function Wizard({ onClose }: Pick<Props, 'onClose'>) {
     <Modal
       className="ImportExportWizard"
       size="lg"
-      onClose={() => !isBusy && onClose()}
+      onClose={() => (isBusy ? false : onClose())}
       showCloseButton={!isBusy}
       disableBackdropClose
     >

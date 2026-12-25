@@ -5,6 +5,7 @@ import { fileURLToPath } from 'url'
 import { libraryManagerMap } from '../storeManagers'
 import { downloadFile } from 'backend/utils'
 import { logWarning, LogPrefix } from 'backend/logger'
+import { isMac } from 'backend/constants/environment'
 import { shortcutIconsFolder as iconsFolder } from 'backend/constants/paths'
 
 export function createImage(
@@ -51,7 +52,8 @@ export async function getIcon(appName: string, gameInfo: GameInfo) {
   if (gameInfo.runner === 'gog') {
     const ownIcon = [`goggame-${appName}.ico`, join('support', 'icon.png')]
       .map((file) => join(gameInfo.install.install_path!, file))
-      .find((file) => existsSync(file))
+      // macOS cannot convert .ico files
+      .find((file) => existsSync(file) && !(isMac && file.endsWith('.ico')))
     if (ownIcon) return ownIcon
 
     const productApiData = await libraryManagerMap['gog'].getProductApi(appName)

@@ -86,8 +86,7 @@ import {
   updateWineVersionInfos,
   wineDownloaderInfoStore
 } from './wine/manager'
-import { readdir, lstat, rm } from 'fs/promises'
-import { getSystemInfo } from './utils/systeminfo'
+import { readdir, lstat, rename, rm } from 'fs/promises'
 import { backendEvents } from './backend_events'
 import { wikiGameInfoStore } from './wiki_game_info/electronStore'
 import { clearImagesCache } from './images_cache'
@@ -757,7 +756,7 @@ export async function downloadDefaultWine() {
   await updateWineVersionInfos(true)
   // get list of wines on wineDownloaderInfoStore
   const availableWine = wineDownloaderInfoStore.get('wine-releases', [])
-  const isMacOSUpToDate = await isMacSonomaOrHigher()
+  const isMacOSUpToDate = isMacSonomaOrHigher()
   const wantedType = isLinux
     ? 'Proton-CachyOS'
     : isIntelMac || !isMacOSUpToDate
@@ -882,17 +881,19 @@ export async function moveGame(
   const destination = join(newInstallPath, basename(install_path))
   const problem =
     findMoveProblem(install_path, destination) ??
-    (await (isWindows ? moveOnWindows : moveOnUnix)(
-      install_path,
-      destination,
-      (progress) =>
-        sendFrontendMessage('progressUpdate', {
-          appName: gameInfo.app_name,
-          runner: gameInfo.runner,
-          status: 'moving',
-          progress
-        })
-    ))
+    ((await renameFolder(install_path, destination))
+      ? undefined
+      : await (isWindows ? moveOnWindows : moveOnUnix)(
+          install_path,
+          destination,
+          (progress) =>
+            sendFrontendMessage('progressUpdate', {
+              appName: gameInfo.app_name,
+              runner: gameInfo.runner,
+              status: 'moving',
+              progress
+            })
+        ))
   if (problem) {
     logError([`Error moving ${gameInfo.title}:`, problem], LogPrefix.Backend)
     return { status: 'error', error: problem }
@@ -914,6 +915,17 @@ export async function moveStoreGame(
     result.installPath
   )
   return { status: 'done' }
+}
+
+/** Instant, but only possible within one disk and to a folder that is new */
+async function renameFolder(source: string, destination: string) {
+  try {
+    if ((await lstat(source)).isSymbolicLink()) return false
+    await rename(source, destination)
+    return true
+  } catch {
+    return false
+  }
 }
 
 type MoveFunction = (
@@ -944,12 +956,17 @@ const moveOnWindows: MoveFunction = async (source, destination, onProgress) => {
 }
 
 const moveOnUnix: MoveFunction = async (source, destination, onProgress) => {
-  const hasRsync = await execAsync('which rsync').then(
-    () => true,
-    () => false
-  )
+  // The one of macOS can't tell its progress this way
+  const hasRsync =
+    !isMac &&
+    (await execAsync('which rsync').then(
+      () => true,
+      () => false
+    ))
   if (!hasRsync) {
-    const { code, stderr } = await spawnAsync('mv', ['-f', source, destination])
+    // With the name of the game it would end up inside of a folder that exists
+    const parent = join(dirname(destination), sep)
+    const { code, stderr } = await spawnAsync('mv', ['-f', source, parent])
     return code === 0 && existsSync(destination)
       ? undefined
       : stderr || `mv exited with ${code ?? 'a signal'}`
@@ -1065,18 +1082,8 @@ export async function checkRosettaInstall() {
   }
 }
 
-export async function isMacSonomaOrHigher() {
-  if (!isMac) return false
-  logInfo('Checking if macOS is Sonoma or higher', LogPrefix.Backend)
-
-  const release = (await getSystemInfo(true)).OS.version
-  const [major] = release.split('.').map(Number)
-  logInfo(
-    `macOS is ${major >= 14 ? '' : 'not '}Sonoma or higher`,
-    LogPrefix.Backend
-  )
-  return major >= 14
-}
+export const isMacSonomaOrHigher = () =>
+  isMac && parseInt(process.getSystemVersion()) >= 14
 
 export function sendGameStatusUpdate(payload: GameStatus) {
   sendFrontendMessage('gameStatusUpdate', payload)
@@ -1181,8 +1188,8 @@ export async function downloadFile({
     abortSignal?.addEventListener('abort', () => dl.destroy())
 
     dl.on('error', (error) => logError(error, LogPrefix.Backend))
-    dl.on('retry', (retry) =>
-      logInfo(`Retrying download: ${retry}`, LogPrefix.Backend)
+    dl.on('retry', ({ attempt, error }) =>
+      logInfo([`Retrying download (${attempt}):`, error], LogPrefix.Backend)
     )
     dl.on('progress', ({ total }) => {
       const { bytes = 0, speed = 0, percentage = 0 } = total

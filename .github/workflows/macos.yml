@@ -46,7 +46,7 @@ jobs:
           COPYFILE_DISABLE: '1'
         run: |
           .github/scripts/layout.sh dist dist/Zero
-          tar -C dist/Zero -c $(ls dist/Zero) -f - | gzip -9 > $FILE
+          tar -C dist/Zero -c $(ls dist/Zero) -f - | gzip > $FILE
           shasum -a 256 $FILE > $FILE.sha256
           echo "::notice::$(du -m $FILE | cut -f1) MB $FILE"
       - name: Test the packaged app

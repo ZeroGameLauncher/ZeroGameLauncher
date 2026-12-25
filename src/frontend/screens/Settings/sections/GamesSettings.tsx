@@ -151,7 +151,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
   const showPreferredLanguage = !isSideloaded && gameInfo?.runner !== 'steam'
 
   const showWineTab = !isWin && !isNative && !isBrowserGame
-  const showOtherTab = isLinux || (isMac && !isNative)
+  const showOtherTab = isLinux || (isMac && !isNative) || showSteamCard
 
   const localStorageKey = gameInfo
     ? `${gameInfo.app_name}-setting_tab`

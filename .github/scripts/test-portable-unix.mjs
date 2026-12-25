@@ -296,7 +296,7 @@ writeFileSync(
   join(store, 'config.json'),
   JSON.stringify({ icon: `${home}/${heroic}/icons/a.png` })
 )
-const copy = join(tmpdir(), 'import (1)')
+const copy = join(realpathSync(tmpdir()), 'import (1)')
 mkdirSync(copy)
 mkdirSync(join(copy, isMac ? 'Zero.app' : 'Zero'))
 mkdirSync(join(copy, 'zero_files'))

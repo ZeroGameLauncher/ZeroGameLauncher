@@ -29,7 +29,7 @@ import { addShortcuts, removeShortcuts } from '../../shortcuts/shortcuts'
 import { removeNonSteamGame } from 'backend/shortcuts/nonesteamgame/nonesteamgame'
 import { sendFrontendMessage } from '../../ipc'
 import setup from './setup'
-import { isLinux, isWindows } from 'backend/constants/environment'
+import { isWindows } from 'backend/constants/environment'
 
 import {
   DownloadProgress,
@@ -282,7 +282,7 @@ export default class NileGameManager implements Game {
   async stop(stopWine = true) {
     // On Windows, aborting the command already ended everything it started.
     // Nile may be busy with another game, so it can't be ended by name.
-    if (!isWindows) killPattern(isLinux ? this.id : 'nile')
+    if (!isWindows) killPattern(this.id)
 
     if (stopWine && !this.isNative()) {
       await shutdownWine(await this.getSettings())

@@ -358,6 +358,7 @@ export default function SideloadDialog({
       return
     }
 
+    const runId = presetRunId.current
     setPresetPhase('detecting')
     const executable = await window.api
       .detectSideloadPresetExecutable(preset.id)
@@ -365,6 +366,8 @@ export default function SideloadDialog({
         window.api.logError(`Could not look for the launcher: ${error}`)
         return undefined
       })
+    // Cancelled in the meantime
+    if (presetRunId.current !== runId) return
 
     if (executable) {
       setSelectedExe(executable)

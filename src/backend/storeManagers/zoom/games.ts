@@ -23,6 +23,7 @@ import {
   ExecResult,
   InstallArgs,
   InstalledInfo,
+  InstallPlatform,
   LaunchOption,
   CloudSyncResult
 } from 'common/types'
@@ -153,7 +154,7 @@ export default class ZoomGame implements Game {
 
     const installPlatform =
       platformToInstall.toLowerCase() as ZoomInstallPlatform
-    let finalInstallPlatform = installPlatform
+    let finalInstallPlatform: InstallPlatform = installPlatform
 
     let files: ZoomFileGroups
     try {
@@ -407,7 +408,7 @@ export default class ZoomGame implements Game {
             finalExecutable = relative(installPath, dosboxExePath)
           } else {
             finalExecutable = 'dosbox'
-            finalInstallPlatform = 'linux'
+            finalInstallPlatform = isMac ? 'osx' : 'linux'
             if (gameDirectory !== installPath) {
               logInfo(
                 `Copying DOSBox game files from ${gameDirectory} to ${installPath}`,
