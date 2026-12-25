@@ -14,11 +14,7 @@ import {
   getPresetSearchRoots,
   getPresetWinePrefix
 } from 'backend/storeManagers/sideload/presets'
-import {
-  macRootOf,
-  replacePathPrefix,
-  rootOf
-} from '../constants/portable'
+import { macRootOf, replacePathPrefix, rootOf } from '../constants/portable'
 import {
   httpStatus,
   summarizeError,

@@ -106,10 +106,7 @@ function releaseSlot(): void {
 }
 
 const cachePathOf = (url: string, periodsAgo = 0) =>
-  join(
-    periodFolder(periodsAgo),
-    createHash('sha256').update(url).digest('hex')
-  )
+  join(periodFolder(periodsAgo), createHash('sha256').update(url).digest('hex'))
 
 const failedMarker = (cachePath: string) => `${cachePath}.err`
 

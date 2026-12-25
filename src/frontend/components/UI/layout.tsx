@@ -254,11 +254,7 @@ interface DetailListProps {
   className?: string
 }
 
-export function DetailList({
-  items,
-  columns = 1,
-  className
-}: DetailListProps) {
+export function DetailList({ items, columns = 1, className }: DetailListProps) {
   if (!items.length) {
     return null
   }

@@ -46,8 +46,7 @@ export default class SideloadLibraryManager implements LibraryManager {
         install_path
       },
       folder_name:
-        providedFolderName ??
-        (executable ? dirname(executable) : undefined),
+        providedFolderName ?? (executable ? dirname(executable) : undefined),
       art_cover,
       is_installed,
       art_square,

@@ -6,7 +6,10 @@ import { readdirSync, readFileSync, writeFileSync } from 'fs'
 
 const { UPDATE_KEY } = process.env
 if (UPDATE_KEY) {
-  const key = createPublicKey(UPDATE_KEY).export({ type: 'spki', format: 'pem' })
+  const key = createPublicKey(UPDATE_KEY).export({
+    type: 'spki',
+    format: 'pem'
+  })
   if (!readFileSync('src/backend/updater.ts', 'utf-8').includes(key)) {
     throw new Error('UPDATE_KEY does not belong to the key in updater.ts')
   }

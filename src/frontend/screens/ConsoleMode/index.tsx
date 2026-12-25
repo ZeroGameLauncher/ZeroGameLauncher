@@ -26,8 +26,8 @@ import { getProgress, sendKill, shortStoreNames } from 'frontend/helpers'
 import { timestampStore } from 'frontend/helpers/electronStores'
 import { getImageFormatting, isGameHidden } from 'frontend/helpers/games'
 import { updateGame } from 'frontend/helpers/library'
-import { hasProgress } from 'frontend/state/InstallProgress'
-import { hasStatus } from 'frontend/hooks/game'
+import { useProgress } from 'frontend/state/InstallProgress'
+import { useGameStatus } from 'frontend/hooks/game'
 import { useControllerBattery } from 'frontend/hooks'
 import ContextProvider from 'frontend/state/ContextProvider'
 
@@ -97,8 +97,8 @@ const ConsoleCard = memo(function ConsoleCard({
   onActivate
 }: CardProps) {
   const { t } = useTranslation()
-  const { status, label } = hasStatus(game)
-  const progress = hasProgress(game.app_name, game.runner)
+  const { status, label } = useGameStatus(game)
+  const progress = useProgress(game.app_name, game.runner)
   const isAbove = useRef(false)
 
   const isProgressing = status === 'installing' || status === 'updating'

@@ -6,7 +6,7 @@ import { installVersion } from '../downloader'
 jest.mock('backend/logger')
 
 const originalArch = Object.getOwnPropertyDescriptor(process, 'arch')!
-const useArch = (value: string) =>
+const pretendArch = (value: string) =>
   Object.defineProperty(process, 'arch', { value })
 const asset = (name: string) => ({
   name,
@@ -53,7 +53,7 @@ test.each([
     })
 
     for (const [arch, suffix] of Object.entries(suffixes)) {
-      useArch(arch)
+      pretendArch(arch)
       const file = `https://example.invalid/${stem}-${suffix}`
       const entry = {
         download: `${file}.${extension}`,
@@ -65,7 +65,7 @@ test.each([
 )
 
 test('x64 still accepts older GE archives without an architecture suffix', async () => {
-  useArch('x64')
+  pretendArch('x64')
   jest.spyOn(axiosClient, 'get').mockResolvedValue({
     data: [
       release('GE-Proton9-1', ['GE-Proton9-1.tar.gz', 'GE-Proton9-1.sha512sum'])
@@ -79,7 +79,7 @@ test('x64 still accepts older GE archives without an architecture suffix', async
 test.each(['GE-Proton', 'Proton-CachyOS'] as const)(
   'ARM64 omits %s releases without native assets',
   async (type) => {
-    useArch('arm64')
+    pretendArch('arm64')
     jest.spyOn(axiosClient, 'get').mockResolvedValue({
       data: [
         release('1.0', [
@@ -99,7 +99,7 @@ test('an empty release response produces an empty catalog', async () => {
 })
 
 test('the latest alias skips newer releases without an ARM64 artifact', async () => {
-  useArch('arm64')
+  pretendArch('arm64')
   jest.spyOn(axiosClient, 'get').mockResolvedValue({
     data: [
       release('GE-Proton11-7', ['GE-Proton11-7-x86_64.tar.gz']),
@@ -131,7 +131,7 @@ test('missing download metadata is rejected before checksum retrieval', async ()
 })
 
 test('ARM64 rejects an incompatible cached download before doing any I/O', async () => {
-  useArch('arm64')
+  pretendArch('arm64')
   const get = jest
     .spyOn(axiosClient, 'get')
     .mockRejectedValue(new Error('unexpected request'))

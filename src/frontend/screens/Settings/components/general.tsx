@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { useSetting, hasHelp } from 'frontend/hooks'
+import { useSetting, useHelp } from 'frontend/hooks'
 import {
   PathSelectionBox,
   SelectField,
@@ -38,7 +38,7 @@ import { Brush, Trash2 } from 'lucide-react'
 export const DefaultInstallPath = () => {
   const { t } = useTranslation()
 
-  hasHelp(
+  useHelp(
     'defaultInstallPath',
     t('setting.default-install-path'),
     <p>{t('help.content.defaultInstallPath')}</p>

@@ -8,7 +8,7 @@ import {
 } from 'frontend/components/UI/Modal'
 import Button from 'frontend/components/UI/Button'
 import { install } from 'frontend/helpers/library'
-import { hasAnticheatInfo } from 'frontend/hooks/game'
+import { useAnticheatInfo } from 'frontend/hooks/game'
 import { useTranslation } from 'react-i18next'
 
 export default function ThirdPartyDialog({
@@ -24,7 +24,7 @@ export default function ThirdPartyDialog({
   platformToInstall
 }: GameDialogProps) {
   const { t } = useTranslation('gamepage')
-  const anticheatInfo = hasAnticheatInfo(gameInfo)
+  const anticheatInfo = useAnticheatInfo(gameInfo)
 
   const handleInstall = async () => {
     await saveWineSettings(appName, {

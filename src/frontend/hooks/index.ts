@@ -184,7 +184,7 @@ export const useControllerBattery = (enabled: boolean) => {
   return batteries
 }
 
-export const hasHelp = (
+export const useHelp = (
   helpItemId: string,
   title: string,
   content: JSX.Element

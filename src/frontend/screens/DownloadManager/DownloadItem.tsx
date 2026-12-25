@@ -34,7 +34,7 @@ import { openStopInstallationDialog } from 'frontend/helpers/stopInstallation'
 import { pressable } from 'frontend/helpers/pressable'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { useDisplayUnits } from 'frontend/state/DisplayUnits'
-import { hasProgress, useInstallProgress } from 'frontend/state/InstallProgress'
+import { useProgress, useInstallProgress } from 'frontend/state/InstallProgress'
 import { getProgressSummary, rowAmountUnits } from './format'
 
 interface Props {
@@ -87,7 +87,7 @@ export default function DownloadItem({
 
   const { params, addToQueueTime, endTime, type, startTime, status } = element
   const { appName, runner, path, size, sizeBytes, platformToInstall } = params
-  const progress = hasProgress(appName, runner)
+  const progress = useProgress(appName, runner)
   const hasStarted = useInstallProgress((state) => {
     const live = state[`${appName}_${runner}`]
     return !!live?.downSpeed || !!live?.percent

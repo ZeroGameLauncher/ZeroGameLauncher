@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { SelectField, PathSelectionBox } from '.'
 import { DEFAULT_THEME, defaultThemes } from 'frontend/helpers/themes'
-import { hasHelp, useSetting } from 'frontend/hooks'
+import { useHelp, useSetting } from 'frontend/hooks'
 
 export function LanguageSelector() {
   const { t, i18n } = useTranslation()
@@ -48,7 +48,7 @@ export const ThemeSelector = () => {
     themeLabel(a).localeCompare(themeLabel(b))
   )
 
-  hasHelp(
+  useHelp(
     'customThemesPath',
     t('setting.custom_themes_path'),
     <p>{t('help.content.customThemesPath')}</p>

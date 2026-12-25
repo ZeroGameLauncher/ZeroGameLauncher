@@ -52,8 +52,8 @@ import ContextMenu, { Item } from '../ContextMenu'
 import classNames from 'classnames'
 import { CloudSyncStatus } from 'frontend/components/UI/CloudSyncStatus'
 import UninstallModal from 'frontend/components/UI/UninstallModal'
-import { hasProgress } from 'frontend/state/InstallProgress'
-import { hasStatus } from 'frontend/hooks/game'
+import { useProgress } from 'frontend/state/InstallProgress'
+import { useGameStatus } from 'frontend/hooks/game'
 import { useIsNearViewport } from 'frontend/hooks'
 import fallBackImage from 'frontend/assets/fallback_card.png'
 import { formatSize } from 'common/format'
@@ -195,7 +195,7 @@ const FullGameCard = ({
     (itchioStatus === 'free' || itchioStatus === 'unowned')
   const itchioLocked = itchioStatus === 'unowned' && !isInstalled
 
-  const progress = hasProgress(appName, runner)
+  const progress = useProgress(appName, runner)
   const units = useDisplayUnits((state) => state.units)
   const installSizeBytes = gameInstallInfo?.install_size_bytes
   const size =
@@ -203,7 +203,7 @@ const FullGameCard = ({
       ? formatSize(installSizeBytes, units)
       : (gameInstallInfo?.install_size ?? '0')
 
-  const { status, folder, label } = hasStatus(gameInfo, size)
+  const { status, folder, label } = useGameStatus(gameInfo, size)
 
   const isBrowserGame = gameInfo.install.platform === 'Browser'
 

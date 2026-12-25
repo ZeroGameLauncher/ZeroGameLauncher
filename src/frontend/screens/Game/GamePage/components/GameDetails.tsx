@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { GameInfo } from 'common/types'
 import { formatRelative } from 'common/format'
 import { type DetailItem } from 'frontend/components/UI/layout'
-import { hasPlaytime } from 'frontend/hooks/game'
+import { usePlaytime } from 'frontend/hooks/game'
 import { toIntlLocale } from 'common/utils'
 import { useContext } from 'react'
 import { DetailList } from 'frontend/components/UI'
@@ -14,7 +14,7 @@ function usePlayStats(
   achievementPercentage?: number
 ): DetailItem[] {
   const { t, i18n } = useTranslation('gamepage')
-  const { totalPlayed, firstPlayed, lastPlayed } = hasPlaytime(gameInfo)
+  const { totalPlayed, firstPlayed, lastPlayed } = usePlaytime(gameInfo)
   const locale = toIntlLocale(i18n.language)
 
   const hours = totalPlayed ? Math.round((totalPlayed / 60) * 10) / 10 : 0

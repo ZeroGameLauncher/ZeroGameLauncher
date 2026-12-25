@@ -36,7 +36,7 @@ import {
   UpdateComponent
 } from 'frontend/components/UI'
 import type { TabItem } from 'frontend/components/UI/Tabs'
-import { useMediaQuery, hasHelp } from 'frontend/hooks'
+import { useMediaQuery, useHelp } from 'frontend/hooks'
 import { useSettingsContext } from 'frontend/hooks/useSettingsContext'
 import { enterSettingsWithGamepad } from 'frontend/helpers/settingsFocus'
 import { isGamepadConnected } from 'frontend/helpers/gamepad'
@@ -178,7 +178,7 @@ function Settings() {
     return () => window.clearTimeout(timeout)
   }, [searchTarget, type, t])
 
-  hasHelp(
+  useHelp(
     'settings',
     t('help.title.settings'),
     <p>{t('help.content.settingsDefault')}</p>

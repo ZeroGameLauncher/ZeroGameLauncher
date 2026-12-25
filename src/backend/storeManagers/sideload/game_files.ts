@@ -35,10 +35,8 @@ async function readTarget(path: string): Promise<string> {
 /** What the files that can start a game start. Leaves out all others. */
 export const readGameFiles = async (paths: string[]): Promise<GameTarget[]> =>
   Promise.all(
-    paths
-      .filter(isGameFile)
-      .map(async (path) => ({
-        target: await readTarget(path),
-        title: basename(path, extname(path)).replace(/ - Shortcut$/, '')
-      }))
+    paths.filter(isGameFile).map(async (path) => ({
+      target: await readTarget(path),
+      title: basename(path, extname(path)).replace(/ - Shortcut$/, '')
+    }))
   )

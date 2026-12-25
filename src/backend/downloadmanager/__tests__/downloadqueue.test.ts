@@ -320,8 +320,7 @@ describe('a download a backend runs itself', () => {
   })
 
   it('keeps a cancelled one out of the history', async () => {
-    const { callAbortController } =
-      await import('backend/utils/aborthandler')
+    const { callAbortController } = await import('backend/utils/aborthandler')
     await dm.addToQueue(element('other'))
     await flush()
     const finish = dm.trackExternalDownload(element('factorio'))!

@@ -22,7 +22,7 @@ import {
 import { getGameInfo, handleQuit } from 'frontend/helpers'
 import { pressable } from 'frontend/helpers/pressable'
 import { useNewFreeGames } from 'frontend/state/FreeGames'
-import { hasProgress, useInstallProgress } from 'frontend/state/InstallProgress'
+import { useProgress, useInstallProgress } from 'frontend/state/InstallProgress'
 import type {
   AppUpdate,
   DownloadManagerState,
@@ -99,7 +99,7 @@ const CurrentDownload = React.memo(function CurrentDownload({
   state,
   moving = false
 }: Props) {
-  const progress = hasProgress(appName, runner)
+  const progress = useProgress(appName, runner)
   const liveProgress = useInstallProgress((s) => s[`${appName}_${runner}`])
   const isPaused = state ? ['idle', 'paused'].includes(state) : false
   const hasStarted =

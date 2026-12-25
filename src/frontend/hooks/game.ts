@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import type { AntiCheatInfo, GameInfo, Runner, Status } from 'common/types'
 import { timestampStore } from 'frontend/helpers/electronStores'
 import ContextProvider from 'frontend/state/ContextProvider'
-import { hasProgress } from 'frontend/state/InstallProgress'
+import { useProgress } from 'frontend/state/InstallProgress'
 import {
   getStatusLabel,
   handleNonAvailableGames,
@@ -11,11 +11,11 @@ import {
 } from './constants'
 import { useAwaited } from '.'
 
-export function hasStatus(gameInfo: GameInfo, gameSize?: string) {
+export function useGameStatus(gameInfo: GameInfo, gameSize?: string) {
   const { app_name: appName, runner, is_installed } = gameInfo
   const { thirdPartyManagedApp, isEAManaged, isUbisoftManaged } = gameInfo
   const { libraryStatus, allGames } = useContext(ContextProvider)
-  const { percent } = hasProgress(appName, runner)
+  const { percent } = useProgress(appName, runner)
   const { t } = useTranslation('gamepage')
   const [isAvailable, setIsAvailable] = useState(
     () => !isKnownAsNonAvailable(appName)
@@ -64,10 +64,10 @@ export function hasStatus(gameInfo: GameInfo, gameSize?: string) {
   }
 }
 
-export function hasPlaytime(gameInfo: GameInfo) {
+export function usePlaytime(gameInfo: GameInfo) {
   const { app_name: appName, runner } = gameInfo
   const [tsInfo, setTsInfo] = useState(timestampStore.get_nodefault(appName))
-  const { status } = hasStatus(gameInfo)
+  const { status } = useGameStatus(gameInfo)
 
   useEffect(() => {
     const storedInfo = timestampStore.get_nodefault(appName)
@@ -97,7 +97,7 @@ export function hasPlaytime(gameInfo: GameInfo) {
   }
 }
 
-export const hasAnticheatInfo = (gameInfo: GameInfo) => {
+export const useAnticheatInfo = (gameInfo: GameInfo) => {
   const [anticheatInfo, setAnticheatInfo] = useState<AntiCheatInfo | null>(null)
 
   useEffect(() => {

@@ -26,8 +26,7 @@ export default memo(function RecentlyPlayed({
   const [names, setNames] = useState(getRecentNames)
 
   useEffect(
-    () =>
-      window.api.handleRecentGamesChanged(() => setNames(getRecentNames())),
+    () => window.api.handleRecentGamesChanged(() => setNames(getRecentNames())),
     []
   )
 

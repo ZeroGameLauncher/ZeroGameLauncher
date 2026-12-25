@@ -883,9 +883,8 @@ addHandler('getAlternativeWine', async () =>
 )
 
 addHandler('requestAppSettings', () => GlobalConfig.get().getSettings())
-addHandler(
-  'requestGameSettings',
-  async (_e, appName) => GameConfig.get(appName).getSettings()
+addHandler('requestGameSettings', async (_e, appName) =>
+  GameConfig.get(appName).getSettings()
 )
 
 const toggleTool =

@@ -60,10 +60,7 @@ async function downloadIfChanged(
       await writeFile(path, Buffer.from(data))
       logInfo(`${name} data downloaded`, LogPrefix.Backend)
     } catch (error) {
-      logWarning(
-        `Failed download of ${name} data: ${error}`,
-        LogPrefix.Backend
-      )
+      logWarning(`Failed download of ${name} data: ${error}`, LogPrefix.Backend)
     }
   })
 }

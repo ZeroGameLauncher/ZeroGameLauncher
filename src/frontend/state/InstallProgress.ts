@@ -51,7 +51,7 @@ export const useInstallProgress = <T>(
 const NO_PROGRESS: InstallProgress = { eta: '00:00:00', percent: 0 }
 
 /** The last known progress of an install, which stays while it is paused */
-export function hasProgress(appName: string, runner: Runner): InstallProgress {
+export function useProgress(appName: string, runner: Runner): InstallProgress {
   const live = useInstallProgress((state) => state[storeKey(appName, runner)])
   const last = useRef(NO_PROGRESS)
   if (live) last.current = live

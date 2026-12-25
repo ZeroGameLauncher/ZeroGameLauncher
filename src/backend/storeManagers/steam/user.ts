@@ -258,10 +258,7 @@ export class SteamUser {
     try {
       await runAurelia(['logout'])
     } catch (error) {
-      logWarning(
-        ['Steam logout failed', describeError(error)],
-        LogPrefix.Steam
-      )
+      logWarning(['Steam logout failed', describeError(error)], LogPrefix.Steam)
     }
     clearCache('steam')
     forgetAccount()

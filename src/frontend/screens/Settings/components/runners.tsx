@@ -13,7 +13,7 @@ import {
   SelectField,
   Button
 } from 'frontend/components/UI'
-import { useSetting, hasHelp } from 'frontend/hooks'
+import { useSetting, useHelp } from 'frontend/hooks'
 import { MultiSelectField, SliderField } from 'frontend/components/UI/fields'
 import { itchioConfigStore } from 'frontend/helpers/electronStores'
 import ContextProvider from 'frontend/state/ContextProvider'
@@ -220,15 +220,15 @@ export const DefaultSteamPath = () => {
     ''
   )
 
-  if (!isDefault) return <></>
-
   const helpContent = t('help.steam_path.info')
 
-  hasHelp(
+  useHelp(
     'defaultSteamPath',
     t('setting.default-steam-path'),
     <p>{helpContent}</p>
   )
+
+  if (!isDefault) return <></>
 
   return (
     <PathSelectionBox

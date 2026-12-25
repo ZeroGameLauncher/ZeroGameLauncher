@@ -16,7 +16,7 @@ import {
   UpdateComponent
 } from 'frontend/components/UI'
 import { downloadManagerStore } from 'frontend/helpers/electronStores'
-import { hasHelp } from 'frontend/hooks'
+import { useHelp } from 'frontend/hooks'
 import type { DMQueue } from 'frontend/types'
 import DownloadItem from './DownloadItem'
 import DownloadLimit from './DownloadLimit'
@@ -59,7 +59,7 @@ export default function DownloadManager() {
   // also read by the drag events which come before the next render
   const dragged = useRef<string>()
 
-  hasHelp(
+  useHelp(
     'downloadManager',
     t('help.title.downloadManager'),
     <p>{t('help.content.downloadManager')}</p>

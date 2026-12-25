@@ -72,9 +72,7 @@ interface Props extends WithTranslation {
 
 // The fields of a store, without its actions
 type Fields<T> = {
-  [K in keyof T as T[K] extends (...args: never[]) => unknown
-    ? never
-    : K]: T[K]
+  [K in keyof T as T[K] extends (...args: never[]) => unknown ? never : K]: T[K]
 }
 
 type StateProps = { [K in StoreKey]: Fields<ContextType[K]> } & Pick<
@@ -450,8 +448,7 @@ class GlobalState extends PureComponent<Props> {
     configStore.set('games.favourites', newFavouriteGames)
   }
 
-  getCustomCategories = () =>
-    Object.keys(this.state.customCategories).sort()
+  getCustomCategories = () => Object.keys(this.state.customCategories).sort()
 
   private storeCustomCategories = (categories: Record<string, string[]>) => {
     this.setState({ customCategories: categories })

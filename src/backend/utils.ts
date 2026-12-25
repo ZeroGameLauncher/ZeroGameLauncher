@@ -517,8 +517,7 @@ export function constructAndUpdateRPC(gameInfo: GameInfo): RpcClient {
 
   client.login().then(
     () => logInfo('Started Discord Rich Presence', LogPrefix.Backend),
-    (error) =>
-      logWarning(['Discord did not answer:', error], LogPrefix.Backend)
+    (error) => logWarning(['Discord did not answer:', error], LogPrefix.Backend)
   )
   return client
 }
@@ -813,7 +812,7 @@ export async function checkWineBeforeLaunch(
     ])
   }
 
-  const useWine = (wine: WineInstallation) => {
+  const changeTo = (wine: WineInstallation) => {
     logInfo(`Changing wine version to ${wine.name}`)
     if (gameSettings.verboseLogs) {
       void logWriter.logInfo(['Changing wine version to', wine.name, '\n'])
@@ -829,11 +828,11 @@ export async function checkWineBeforeLaunch(
     found = (await GlobalConfig.get().getAlternativeWine()).at(0)
     if (!found || !(await validWine(found))) {
       const downloaded = await downloadDefaultWine()
-      return downloaded ? useWine(downloaded) : false
+      return downloaded ? changeTo(downloaded) : false
     }
   }
   return (await askToUseOtherWine(selected.name, found.name))
-    ? useWine(found)
+    ? changeTo(found)
     : false
 }
 

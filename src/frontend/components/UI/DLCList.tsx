@@ -7,7 +7,7 @@ import { install } from 'frontend/helpers/library'
 import { GameInfo, Runner } from 'common/types'
 import UninstallModal from 'frontend/components/UI/UninstallModal'
 import ContextProvider from 'frontend/state/ContextProvider'
-import { hasProgress } from 'frontend/state/InstallProgress'
+import { useProgress } from 'frontend/state/InstallProgress'
 import { SvgButton } from './basics'
 
 type DLCProps = {
@@ -25,7 +25,7 @@ const DLC = ({ dlc, runner, mainAppInfo, onClose }: DLCProps) => {
   const [dlcInfo, setDlcInfo] = useState<GameInfo | null>(null)
   const [dlcSize, setDlcSize] = useState<number>(0)
   const [refreshing, setRefreshing] = useState(true)
-  const progress = hasProgress(dlc.app_name, runner)
+  const progress = useProgress(dlc.app_name, runner)
 
   const isInstalled = dlcInfo?.is_installed
 

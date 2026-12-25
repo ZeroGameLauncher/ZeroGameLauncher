@@ -118,13 +118,15 @@
 
   &:hover.active,
   &:focus-visible.active {
-    border: 1px solid color-mix(in srgb, var(--text-title, var(--on-panel)) 90%, transparent);
+    border: 1px solid
+      color-mix(in srgb, var(--text-title, var(--on-panel)) 90%, transparent);
     background: color-mix(in srgb, var(--accent) 60%, transparent);
     outline: none;
   }
 
   &.active {
-    border: 1px solid color-mix(in srgb, var(--text-title, var(--on-panel)) 70%, transparent);
+    border: 1px solid
+      color-mix(in srgb, var(--text-title, var(--on-panel)) 70%, transparent);
     background: color-mix(in srgb, var(--accent) 30%, transparent);
     color: var(--text-title, var(--on-panel));
   }
@@ -134,7 +136,8 @@
   height: 60%;
   margin-left: 0.2rem;
   margin-right: 0.2rem;
-  border: 1px solid color-mix(in srgb, var(--text-title, var(--on-panel)) 30%, transparent);
+  border: 1px solid
+    color-mix(in srgb, var(--text-title, var(--on-panel)) 30%, transparent);
 }
 
 .consoleQuitButton {

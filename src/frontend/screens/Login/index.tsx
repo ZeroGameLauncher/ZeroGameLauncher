@@ -3,7 +3,7 @@ import './index.scss'
 import { useContext, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { hasHelp, useAwaited } from 'frontend/hooks'
+import { useHelp, useAwaited } from 'frontend/hooks'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { EpicKeyLogin, ItchioKeyLogin } from './KeyLogin'
 import SteamLogin from './SteamLogin'
@@ -14,7 +14,7 @@ export default function Login() {
     useContext(ContextProvider)
   const { t } = useTranslation()
 
-  hasHelp('login', t('help.title.login'), <p>{t('help.content.login')}</p>)
+  useHelp('login', t('help.title.login'), <p>{t('help.content.login')}</p>)
 
   const [dialog, setDialog] = useState<'epic' | 'itchio' | 'steam' | null>(null)
   const closeDialog = () => setDialog(null)

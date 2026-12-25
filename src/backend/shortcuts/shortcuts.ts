@@ -62,7 +62,9 @@ export async function addShortcuts(game: Game, fromMenu?: boolean) {
       const icon = await getIcon(gameInfo.app_name, gameInfo)
       // No protocol registration needed on this computer
       const opener = portableRoot
-        ? `"${zeroExe().replace(/["`$\\]/g, '\\\\$&').replaceAll('%', '%%')}"`
+        ? `"${zeroExe()
+            .replace(/["`$\\]/g, '\\\\$&')
+            .replaceAll('%', '%%')}"`
         : 'xdg-open'
       const shortcut = `[Desktop Entry]
 Name=${gameInfo.title}

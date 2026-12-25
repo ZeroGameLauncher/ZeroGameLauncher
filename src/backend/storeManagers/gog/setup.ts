@@ -189,13 +189,10 @@ async function setup(
     } else if (existsSync(isiPath)) {
       // Run scriptinterpreter for every installed product
       for (const { productId } of products) {
-        await runInstallScript(
-          isiPath,
-          productId,
-          lang,
-          install.buildId,
-          [langCode, `/supportDir=${gameSupportDir}`]
-        )
+        await runInstallScript(isiPath, productId, lang, install.buildId, [
+          langCode,
+          `/supportDir=${gameSupportDir}`
+        ])
       }
     } else {
       logError(

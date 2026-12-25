@@ -26,7 +26,7 @@ import { DownloadProtonToSteam } from 'frontend/screens/Settings/components/togg
 import { CustomWineProton } from 'frontend/screens/Settings/components/wine'
 import SettingsContext from 'frontend/screens/Settings/SettingsContext'
 import { useSettingsContext } from 'frontend/hooks/useSettingsContext'
-import { hasHelp } from 'frontend/hooks'
+import { useHelp } from 'frontend/hooks'
 import useGlobalState from 'frontend/state/GlobalStateV2'
 
 const getReleases = () => wineDownloaderInfoStore.get('wine-releases', [])
@@ -54,7 +54,7 @@ function SettingsDialog({ onClose }: { onClose: () => void }) {
 export default function WineManager() {
   const { t, i18n } = useTranslation()
 
-  hasHelp(
+  useHelp(
     'wineManager',
     t('help.title.wineManager'),
     <p>{t('help.content.wineManager')}</p>

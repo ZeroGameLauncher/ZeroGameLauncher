@@ -19,9 +19,6 @@ export default tseslint.config(
   {
     files: ['**/*.ts', '**/*.tsx', '**/*.mts'],
     rules: {
-      // React hooks rules
-      'react-hooks/rules-of-hooks': 'warn',
-
       'import-x/no-duplicates': 'error',
 
       // FIXME: All of these rules should be errors instead

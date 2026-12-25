@@ -100,8 +100,7 @@ function EosOverlay() {
       : t('setting.eosOverlay.notInstalled')
   }
 
-  const canUpdate =
-    !!latestVersion && version !== latestVersion && !isChecking
+  const canUpdate = !!latestVersion && version !== latestVersion && !isChecking
 
   return (
     <SettingsCard

@@ -92,7 +92,7 @@ import {
   SteamInstallLibrary,
   SteamWindowsRuntimeStatus
 } from 'common/types/steam'
-import { hasAnticheatInfo } from 'frontend/hooks/game'
+import { useAnticheatInfo } from 'frontend/hooks/game'
 import { anticheatConfirmationFor } from 'frontend/helpers/games'
 import ZoomCollections, { type ZoomCollectionsStatus } from './ZoomCollections'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
@@ -148,7 +148,7 @@ export default function DownloadDialog({
   const isSteam = runner === 'steam'
   const isZoom = runner === 'zoom'
   const needsWindowsSteam = isSteam && isMac && platformToInstall === 'Windows'
-  const anticheatInfo = hasAnticheatInfo(gameInfo)
+  const anticheatInfo = useAnticheatInfo(gameInfo)
 
   const [previousProgress] = useState(
     () => JSON.parse(storage.getItem(appName) || '{}') as InstallProgress

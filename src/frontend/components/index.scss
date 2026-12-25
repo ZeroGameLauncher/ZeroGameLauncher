@@ -112,9 +112,7 @@
     margin: 2px var(--space-sm);
     /* The icons are in the middle of the collapsed sidebar */
     padding: 0;
-    padding-inline: calc(
-        var(--sidebar-rail-width) / 2 - 10px - var(--space-sm)
-      )
+    padding-inline: calc(var(--sidebar-rail-width) / 2 - 10px - var(--space-sm))
       var(--space-sm);
     border: none;
     background: none;

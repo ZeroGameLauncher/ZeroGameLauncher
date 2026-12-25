@@ -46,10 +46,10 @@ describe('mergeProgress', () => {
   })
 })
 
-describe('hasProgress', () => {
+describe('useProgress', () => {
   it('only goes back once the progress was cleared', async () => {
-    const { hasProgress, clearInstallProgress } = await load()
-    const { result } = renderHook(() => hasProgress('game-1', 'legendary'))
+    const { useProgress, clearInstallProgress } = await load()
+    const { result } = renderHook(() => useProgress('game-1', 'legendary'))
 
     for (const [sent, shown] of [
       [50, 50],

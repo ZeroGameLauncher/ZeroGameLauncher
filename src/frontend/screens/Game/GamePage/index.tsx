@@ -53,8 +53,12 @@ import AppErrorPanel, {
 } from 'frontend/components/UI/AppErrorPanel'
 import { ArrowLeft, Brush, RefreshCw, Trash2 } from 'lucide-react'
 
-import { hasProgress } from 'frontend/state/InstallProgress'
-import { hasAnticheatInfo, hasStatus, useKnownFixes } from 'frontend/hooks/game'
+import { useProgress } from 'frontend/state/InstallProgress'
+import {
+  useAnticheatInfo,
+  useGameStatus,
+  useKnownFixes
+} from 'frontend/hooks/game'
 import { isGoodieInstallInfo } from './installInfo'
 import GameContext from '../GameContext'
 import { GameContextType } from 'frontend/types'
@@ -79,7 +83,7 @@ import GameRequirements from '../GameRequirements'
 import SteamLoginBanner, {
   useSteamDataFailures
 } from './components/SteamLoginBanner'
-import { hasHelp } from 'frontend/hooks'
+import { useHelp } from 'frontend/hooks'
 import { useSettingsContext } from 'frontend/hooks/useSettingsContext'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
 import SettingsContext from 'frontend/screens/Settings/SettingsContext'
@@ -147,7 +151,7 @@ function GamePageContent({
 
   const { settingsModalProps } = useGlobalState.keys('settingsModalProps')
 
-  hasHelp(
+  useHelp(
     'gamePage',
     t('help.title.gamePage'),
     <p>{t('help.content.gamePage')}</p>
@@ -156,9 +160,9 @@ function GamePageContent({
   const [gameInfo, setGameInfo] = useState(initialInfo)
   const [gameSettings, setGameSettings] = useState<GameSettings | null>(null)
 
-  const { status, folder, statusContext } = hasStatus(gameInfo)
+  const { status, folder, statusContext } = useGameStatus(gameInfo)
 
-  const progress = hasProgress(appName, runner)
+  const progress = useProgress(appName, runner)
   const steamFailures = useSteamDataFailures(appName, runner)
 
   const [extraInfo, setExtraInfo] = useState<ExtraInfo | null>(
@@ -185,7 +189,7 @@ function GamePageContent({
   const [error, setError] = useState<string>()
   const [playClicked, setPlayClicked] = useState(false)
 
-  const anticheatInfo = hasAnticheatInfo(gameInfo)
+  const anticheatInfo = useAnticheatInfo(gameInfo)
 
   const knownFixes = useKnownFixes(appName, runner)
 
@@ -334,13 +338,7 @@ function GamePageContent({
         window.api.logError(`${error}`)
         setError(`${error}`)
       })
-  }, [
-    status,
-    allGames,
-    gameInfo,
-    settingsModalProps.isOpen,
-    isOffline
-  ])
+  }, [status, allGames, gameInfo, settingsModalProps.isOpen, isOffline])
 
   useEffect(() => {
     const loadWikiInfo = async () => {

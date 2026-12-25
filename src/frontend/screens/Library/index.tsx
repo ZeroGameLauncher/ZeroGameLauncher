@@ -28,7 +28,7 @@ import type {
   PlatformsFilters,
   StoresFilters
 } from 'frontend/types'
-import { hasHelp } from 'frontend/hooks'
+import { useHelp } from 'frontend/hooks'
 import { isKnownAsNonAvailable } from 'frontend/hooks/constants'
 import EmptyLibraryMessage from './components/EmptyLibrary'
 import CategoriesManager from './components/CategoriesManager'
@@ -151,7 +151,7 @@ export default React.memo(function Library(): JSX.Element {
     gameUpdates
   } = useContext(ContextProvider)
 
-  hasHelp(
+  useHelp(
     'library',
     t('help.title.library'),
     <p>{t('help.content.library')}</p>
