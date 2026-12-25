@@ -16,13 +16,11 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import fallbackImage from 'frontend/assets/fallback_card.png'
 import classNames from 'classnames'
-import type { TFunction } from 'i18next'
-import type { ContextType } from 'frontend/types'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
 
 type Props = {
   gameInfo: GameInfo
-  backdropClick: () => void
+  onClose: () => void
 }
 
 type SgdbTarget = 'cover' | 'square' | null
@@ -48,7 +46,7 @@ export function SgdbKeyHint({ onLeave }: { onLeave: () => void }) {
   )
 }
 
-function EditGameDialog({ gameInfo, backdropClick }: Props) {
+function EditDetails({ gameInfo, onClose }: Props) {
   const { t } = useTranslation('gamepage')
   const [title, setTitle] = useState(
     gameInfo.overrides?.title || gameInfo.title
@@ -76,7 +74,7 @@ function EditGameDialog({ gameInfo, backdropClick }: Props) {
       art_cover: artCover === gameInfo.art_cover ? '' : artCover,
       art_square: artSquare === gameInfo.art_square ? '' : artSquare
     })
-    backdropClick()
+    onClose()
   }
 
   const handleReset = () => {
@@ -116,7 +114,7 @@ function EditGameDialog({ gameInfo, backdropClick }: Props) {
   ]
 
   return (
-    <div className="EditGameDialog">
+    <div className="EditGame">
       <div className="editGameGrid">
         <div className="editGameForm">
           <TextInputField
@@ -144,7 +142,7 @@ function EditGameDialog({ gameInfo, backdropClick }: Props) {
               />
             ))}
           </details>
-          {!hasSgdbKey && <SgdbKeyHint onLeave={backdropClick} />}
+          {!hasSgdbKey && <SgdbKeyHint onLeave={onClose} />}
           {sgdbTarget && (
             <SteamGridDBPicker
               initialTitle={title}
@@ -194,26 +192,22 @@ function EditGameDialog({ gameInfo, backdropClick }: Props) {
   )
 }
 
-/** Sideloaded games are edited where they were added, the others in a dialog */
-export function openEditGame(
-  gameInfo: GameInfo,
-  showDialogModal: ContextType['showDialogModal'],
-  t: TFunction<'gamepage'>
-) {
+/** Name and covers. Sideloaded games are edited where they were added. */
+export default function EditGame({ gameInfo, onClose }: Props) {
+  const { t } = useTranslation('gamepage')
   const { app_name: appName, runner } = gameInfo
-  if (runner === 'sideload') {
-    openInstallGameModal({ appName, runner, gameInfo })
-    return
+  if (runner !== 'sideload') {
+    return <EditDetails gameInfo={gameInfo} onClose={onClose} />
   }
 
-  showDialogModal({
-    showDialog: true,
-    title: t('edit-game.title'),
-    message: (
-      <EditGameDialog
-        gameInfo={gameInfo}
-        backdropClick={() => showDialogModal({ showDialog: false })}
-      />
-    )
-  })
+  return (
+    <Button
+      onClick={() => {
+        onClose()
+        void openInstallGameModal({ appName, runner, gameInfo })
+      }}
+    >
+      {t('button.sideload.edit')}
+    </Button>
+  )
 }

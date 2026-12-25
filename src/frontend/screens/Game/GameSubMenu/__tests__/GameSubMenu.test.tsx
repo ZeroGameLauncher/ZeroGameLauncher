@@ -9,17 +9,6 @@ import ContextProvider from 'frontend/state/ContextProvider'
 import GameContext from '../../GameContext'
 import GamesSubmenu from '../index'
 
-jest.mock('frontend/state/GlobalStateV2', () => ({
-  __esModule: true,
-  default: {
-    keys: () => ({ openGameCategoriesModal: jest.fn() })
-  }
-}))
-
-jest.mock('frontend/state/InstallGameModal', () => ({
-  openInstallGameModal: jest.fn()
-}))
-
 jest.mock('frontend/helpers', () => ({
   createNewWindow: jest.fn()
 }))
@@ -32,7 +21,6 @@ jest.mock('common/steamPrefix', () => ({
   steamCompatdataPrefix: jest.fn(() => '/tmp/prefix')
 }))
 
-jest.mock('frontend/components/UI/EditGameDialog', () => () => null)
 jest.mock('frontend/components/UI/UninstallModal', () => () => null)
 jest.mock('../SteamMoveModal', () => () => null)
 

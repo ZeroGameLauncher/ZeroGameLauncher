@@ -489,14 +489,7 @@ a {
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
-  width: 100vw;
-  max-width: 900px;
-}
-
-@media screen and (max-width: 1024px) {
-  .logs-wrapper.game-log {
-    width: calc(80vw - 24px);
-  }
+  height: 50vh;
 }
 
 .log-buttons.log-choosen,

@@ -19,10 +19,8 @@ import {
   FileText,
   Heart,
   HeartOff,
-  List,
   ListX,
   MoreVertical,
-  Pencil,
   Play,
   Settings,
   Trash2,
@@ -59,7 +57,6 @@ import { useIsNearViewport } from 'frontend/hooks'
 import { formatSize } from 'common/format'
 import { useDisplayUnits } from 'frontend/state/DisplayUnits'
 import useGlobalState from 'frontend/state/GlobalStateV2'
-import { openEditGame } from 'frontend/components/UI/EditGameDialog'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
 
 interface Card {
@@ -137,12 +134,7 @@ const FullGameCard = ({
     activeController,
     connectivity
   } = useContext(ContextProvider)
-  const { openGameSettingsModal, openGameLogsModal, openGameCategoriesModal } =
-    useGlobalState.keys(
-      'openGameSettingsModal',
-      'openGameLogsModal',
-      'openGameCategoriesModal'
-    )
+  const { openGameSettingsModal } = useGlobalState.keys('openGameSettingsModal')
 
   const {
     art_logo: logo = undefined,
@@ -328,8 +320,6 @@ const FullGameCard = ({
     (game) => game.appName === appName
   )
 
-  const isSideloaded = runner === 'sideload'
-
   const getItems = (): Item[] => [
     {
       // remove from install queue
@@ -384,20 +374,14 @@ const FullGameCard = ({
       // settings
       label: t('submenu.settings'),
       onclick: () => openGameSettingsModal(gameInfo),
-      show: isInstalled && !isUninstalling && !isBrowserGame,
+      show: !isUninstalling,
       icon: <Icon glyph={Settings} size="md" />
     },
     {
       label: t('submenu.logs'),
-      onclick: () => openGameLogsModal(gameInfo),
+      onclick: () => openGameSettingsModal(gameInfo, 'log'),
       show: isInstalled && !isUninstalling && !isBrowserGame,
       icon: <Icon glyph={FileText} size="md" />
-    },
-    {
-      label: isSideloaded ? t('button.sideload.edit') : t('edit-game.title'),
-      onclick: () => openEditGame(gameInfo, showDialogModal, t),
-      show: true,
-      icon: <Icon glyph={Pencil} size="md" />
     },
     {
       // hide
@@ -422,12 +406,6 @@ const FullGameCard = ({
       onclick: () => favouriteGames.add(appName, title),
       show: !isFavouriteGame,
       icon: <Icon glyph={Heart} size="md" />
-    },
-    {
-      label: t('submenu.categories'),
-      onclick: () => openGameCategoriesModal(gameInfo),
-      show: true,
-      icon: <Icon glyph={List} size="md" />
     },
     {
       label: t('button.remove_from_favourites'),

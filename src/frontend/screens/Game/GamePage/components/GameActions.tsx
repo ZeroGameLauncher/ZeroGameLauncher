@@ -29,10 +29,6 @@ const SettingsButton = ({ gameInfo }: SettingsButtonProps) => {
   const { t } = useTranslation()
   const { openGameSettingsModal } = useGlobalState.keys('openGameSettingsModal')
 
-  if (!gameInfo.is_installed) {
-    return null
-  }
-
   const label = t('game.settings')
 
   return (
@@ -171,7 +167,6 @@ const GameActions = ({
     [favouriteGames, appName]
   )
 
-  const isBrowserGame = gameInfo.install.platform === 'Browser'
   const preset =
     (gameInfo.presetId ? getSideloadPreset(gameInfo.presetId) : undefined) ??
     SIDELOAD_PRESETS.find(
@@ -200,7 +195,7 @@ const GameActions = ({
         <ScanGamesButton presetId={preset.id} launcherTitle={preset.title} />
       )}
 
-      {!isBrowserGame && <SettingsButton gameInfo={gameInfo} />}
+      <SettingsButton gameInfo={gameInfo} />
 
       <Tooltip
         content={isFavourite ? t('button.unfavourite') : t('button.favourite')}

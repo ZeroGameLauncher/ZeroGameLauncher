@@ -1,4 +1,4 @@
-import { SgdbKeyHint } from 'frontend/components/UI/EditGameDialog'
+import { SgdbKeyHint } from 'frontend/components/UI/EditGame'
 import { useEffect, useRef, useState } from 'react'
 import classNames from 'classnames'
 import {

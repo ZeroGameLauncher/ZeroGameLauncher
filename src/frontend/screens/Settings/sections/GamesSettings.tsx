@@ -75,21 +75,13 @@ import SettingsContext from '../SettingsContext'
 import { useSetting } from 'frontend/hooks'
 import { useSteamLaunchTargets } from 'frontend/hooks/launchOptions'
 import { defaultWineVersion } from '../util'
+import EditGame from 'frontend/components/UI/EditGame'
+import useGlobalState from 'frontend/state/GlobalStateV2'
+import CategorySettings from './CategorySettings'
+import LogSettings from './LogSettings'
 import SyncSaves from './SyncSaves'
 import { FooterInfo } from '.'
-import { GameInfo } from 'common/types'
 import { focusFirstSettingsControl } from 'frontend/helpers/settingsFocus'
-
-function getStartingTab(platform: string, gameInfo?: GameInfo | null): string {
-  if (platform === 'win32') return 'advanced'
-  if (
-    !gameInfo ||
-    ['Win32', 'Windows', 'windows'].includes(gameInfo.install.platform || '')
-  ) {
-    return 'wine'
-  }
-  return platform === 'darwin' ? 'advanced' : 'other'
-}
 
 interface Props {
   // Overrides the remembered tab
@@ -100,6 +92,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
   const { t } = useTranslation()
   const { platform } = useContext(ContextProvider)
   const { isDefault, appName, gameInfo } = useContext(SettingsContext)
+  const { closeSettingsModal } = useGlobalState.keys('closeSettingsModal')
   const [wineVersion] = useSetting('wineVersion', defaultWineVersion)
   const [disableUMU] = useSetting('disableUMU', false)
   const [nativeFromApi, setIsNative] = useState(false)
@@ -150,6 +143,8 @@ export default function GamesSettings({ initialTab }: Props = {}) {
   // Steam uses Modify installation instead
   const showPreferredLanguage = !isSideloaded && gameInfo?.runner !== 'steam'
 
+  // The others only have details and categories
+  const hasSettings = isDefault || (!!gameInfo?.is_installed && !isBrowserGame)
   const showWineTab = !isWin && !isNative && !isBrowserGame
   const showOtherTab = isLinux || (isMac && !isNative) || showSteamCard
 
@@ -159,7 +154,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
   const latestTab =
     initialTab ||
     localStorage.getItem(localStorageKey) ||
-    getStartingTab(platform, gameInfo)
+    (!isDefault ? 'details' : isWin ? 'advanced' : 'wine')
   const [value, setValue] = useState(latestTab)
 
   const handleChange = (tab: string) => {
@@ -178,7 +173,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
       .then(setIsNative)
   }, [gameInfo])
 
-  const tabs: (TabItem<string> & { show?: boolean })[] = [
+  const settings: (TabItem<string> & { show?: boolean })[] = [
     {
       value: 'wine',
       label: t('settings.section.wineVersion'),
@@ -204,9 +199,21 @@ export default function GamesSettings({ initialTab }: Props = {}) {
       value: 'legacy',
       label: t('settings.navbar.legacy'),
       show: isLinux && !isNative
+    },
+    {
+      value: 'log',
+      label: t('settings.navbar.log'),
+      show: !isDefault
     }
   ]
-  const settingsTabs = tabs.filter(({ show = true }) => show)
+  const about = [
+    { value: 'details', label: t('button.details', { ns: 'gamepage' }) },
+    { value: 'categories', label: t('settings.navbar.categories') }
+  ]
+  const settingsTabs = [
+    ...(isDefault ? [] : about),
+    ...(hasSettings ? settings.filter(({ show = true }) => show) : [])
+  ]
   const activeTab = settingsTabs.some((tab) => tab.value === value)
     ? value
     : settingsTabs[0].value
@@ -226,6 +233,30 @@ export default function GamesSettings({ initialTab }: Props = {}) {
 
       {isDefault && (
         <Alert variant="warning">{t('settings.default_hint')}</Alert>
+      )}
+
+      {!isDefault && gameInfo && (
+        <>
+          {/* Keeps what was typed while another tab is open */}
+          <TabPanel
+            value={activeTab}
+            idPrefix="settings-games"
+            index="details"
+            keepMounted
+          >
+            <EditGame gameInfo={gameInfo} onClose={closeSettingsModal} />
+          </TabPanel>
+          <TabPanel
+            value={activeTab}
+            idPrefix="settings-games"
+            index="categories"
+          >
+            <CategorySettings />
+          </TabPanel>
+          <TabPanel value={activeTab} idPrefix="settings-games" index="log">
+            <LogSettings />
+          </TabPanel>
+        </>
       )}
 
       <TabPanel value={activeTab} idPrefix="settings-games" index="wine">
@@ -388,7 +419,9 @@ export default function GamesSettings({ initialTab }: Props = {}) {
         </TabPanel>
       )}
 
-      {!isDefault && <FooterInfo />}
+      {!isDefault && !['details', 'categories', 'log'].includes(activeTab) && (
+        <FooterInfo />
+      )}
     </>
   )
 }

@@ -13,8 +13,6 @@ import UninstallModal from 'frontend/components/UI/UninstallModal'
 import SteamMoveModal from './SteamMoveModal'
 import { steamCompatdataPrefix } from 'common/steamPrefix'
 import GameContext from '../GameContext'
-import useGlobalState from 'frontend/state/GlobalStateV2'
-import { openEditGame } from 'frontend/components/UI/EditGameDialog'
 
 import {
   ArrowUpCircle,
@@ -24,10 +22,8 @@ import {
   FolderOpen,
   HardDriveDownload,
   Info,
-  List,
   LoaderCircle,
   MonitorX,
-  Pencil,
   PictureInPicture,
   ShoppingCart,
   Trash2,
@@ -66,9 +62,6 @@ export default function GamesSubmenu({
 }: Props) {
   const { refreshLibrary, platform, libraryStatus, showDialogModal } =
     useContext(ContextProvider)
-  const { openGameCategoriesModal } = useGlobalState.keys(
-    'openGameCategoriesModal'
-  )
   const { is, gameSettings } = useContext(GameContext)
   const isLinux = platform === 'linux'
 
@@ -293,12 +286,6 @@ export default function GamesSubmenu({
       <div className="submenu">
         {isInstalled && (
           <>
-            <MenuItem
-              glyph={Pencil}
-              onClick={() => openEditGame(gameInfo, showDialogModal, t)}
-            >
-              {isSideloaded ? t('button.sideload.edit') : t('button.edit-game')}
-            </MenuItem>
             <MenuItem glyph={ExternalLink} onClick={handleShortcuts}>
               {hasShortcuts
                 ? t('submenu.removeShortcut')
@@ -362,12 +349,6 @@ export default function GamesSubmenu({
                 : t('submenu.addToSteam')}
             </MenuItem>
           ))}
-        <MenuItem
-          glyph={List}
-          onClick={() => openGameCategoriesModal(gameInfo)}
-        >
-          {t('submenu.categories')}
-        </MenuItem>
         {!isSideloaded && storeUrl && (
           <NavLink
             className="MenuItem"

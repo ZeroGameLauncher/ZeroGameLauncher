@@ -4,20 +4,15 @@ import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
 import GamesSettings from '../sections/GamesSettings'
 import SettingsContext from '../SettingsContext'
 import { useSettingsContext } from 'frontend/hooks/useSettingsContext'
-import LogSettings from '../sections/LogSettings'
 import { useTranslation } from 'react-i18next'
-import CategorySettings from '../sections/CategorySettings'
 import useGlobalState from 'frontend/state/GlobalStateV2'
-
-export type GameSettingsModalType = 'settings' | 'log' | 'category'
 
 type Props = {
   gameInfo: GameInfo
-  type: GameSettingsModalType
   tab?: string
 }
 
-function SettingsModal({ gameInfo, type, tab }: Props) {
+function SettingsModal({ gameInfo, tab }: Props) {
   const { t } = useTranslation()
   const { closeSettingsModal } = useGlobalState.keys('closeSettingsModal')
 
@@ -29,34 +24,21 @@ function SettingsModal({ gameInfo, type, tab }: Props) {
     runner
   })
 
-  const titles = {
-    settings: t('game.settings'),
-    log: t('settings.navbar.log'),
-    category: t('settings.navbar.categories')
-  }
-
   if (!contextValues) {
     return null
   }
 
   return (
-    <Modal
-      onClose={closeSettingsModal}
-      showCloseButton
-      size="lg"
-      fullHeight={type === 'settings'}
-    >
+    <Modal onClose={closeSettingsModal} showCloseButton size="lg" fullHeight>
       <ModalHeader>
-        <span className="settingsModal__title">{titles[type]}</span>
+        <span className="settingsModal__title">{t('game.settings')}</span>
         <span className="settingsModal__subtitle">
           {overrides?.title || title}
         </span>
       </ModalHeader>
       <ModalContent className="settingsDialogContent">
         <SettingsContext.Provider value={contextValues}>
-          {type === 'settings' && <GamesSettings initialTab={tab} />}
-          {type === 'log' && <LogSettings />}
-          {type === 'category' && <CategorySettings />}
+          <GamesSettings initialTab={tab} />
         </SettingsContext.Provider>
       </ModalContent>
     </Modal>

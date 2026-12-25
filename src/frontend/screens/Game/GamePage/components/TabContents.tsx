@@ -364,7 +364,7 @@ interface ReportIssueProps {
 
 export const ReportIssue = ({ gameInfo }: ReportIssueProps) => {
   const { t } = useTranslation('gamepage')
-  const { openGameLogsModal } = useGlobalState.keys('openGameLogsModal')
+  const { openGameSettingsModal } = useGlobalState.keys('openGameSettingsModal')
 
   if (!gameInfo.is_installed || gameInfo.install.platform === 'Browser') {
     return null
@@ -374,7 +374,7 @@ export const ReportIssue = ({ gameInfo }: ReportIssueProps) => {
     <Button
       variant="ghost"
       className="reportProblem"
-      onClick={() => openGameLogsModal(gameInfo)}
+      onClick={() => openGameSettingsModal(gameInfo, 'log')}
       icon={<Icon glyph={TriangleAlert} size="md" />}
     >
       {t('report_problem')}
