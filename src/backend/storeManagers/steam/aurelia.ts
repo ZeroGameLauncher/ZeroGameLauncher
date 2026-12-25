@@ -135,9 +135,16 @@ export function aureliaBinaryStamp(): string {
   }
 }
 
+// Aurelia ends at once if this asks for something the CPU can't do. Values which
+// only turn features off (~) are fine, some games need them.
+const cpuFeatures = process.env.OPENSSL_ia32cap
+const badCpuFeatures =
+  !!cpuFeatures && !/^(~[^:]*)?(:(~.*)?)?$/.test(cpuFeatures)
+
 const aureliaEnv = {
   AURELIA_CONFIG_DIR: aureliaConfigDir,
-  AURELIA_DAEMON_SOCKET: aureliaDaemonSocket
+  AURELIA_DAEMON_SOCKET: aureliaDaemonSocket,
+  ...(badCpuFeatures && { OPENSSL_ia32cap: undefined })
 }
 
 function isProcessAlive(pid: number): boolean {
