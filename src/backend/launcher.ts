@@ -91,7 +91,6 @@ import {
   isMac,
   isSteamDeckGameMode,
   isWindows,
-  isIntelMac,
   isSteamDeck,
   isFlatpak,
   flatpakRuntimeVersion
@@ -1389,7 +1388,7 @@ export async function validWine(
   const { bin, wineserver, type } = wineVersion
   const necessary = type === 'wine' ? [bin, wineserver] : [bin]
 
-  if (isMac && type === 'toolkit' && (isIntelMac || !isMacSonomaOrHigher())) {
+  if (isMac && type === 'toolkit' && !isMacSonomaOrHigher()) {
     return false
   }
 

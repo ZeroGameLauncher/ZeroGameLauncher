@@ -83,7 +83,44 @@ jobs:
           path: dist/Zero
           if-no-files-found: error
 
-  # The oldest Ubuntu, for the widest range of systems. macOS is in macos.yml.
+  # On Linux, since GitHub often has no free Mac. macos.yml tests it on one.
+  mac:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    continue-on-error: true
+    env:
+      BUILD_PLATFORM: darwin
+      BUILD_ARCH: arm64
+      FILE: Zero-macOS-ARM64-Portable.tar.gz
+      SIGNER: https://github.com/indygreg/apple-platform-rs/releases/download/apple-codesign/0.29.0/apple-codesign-0.29.0-x86_64-unknown-linux-musl.tar.gz
+      SIGNER_SHA256: dbe85cedd8ee4217b64e9a0e4c2aef92ab8bcaaa41f20bde99781ff02e600002
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/install-deps
+      - run: pnpm dist --mac --arm64
+      - run: .github/scripts/layout.sh dist dist/Zero
+      # Without a certificate, Apple Silicon only asks for a signature. The store
+      # programs keep the one they came with.
+      - name: Sign
+        run: |
+          curl -sfL --retry 3 -o signer.tar.gz $SIGNER
+          echo "$SIGNER_SHA256  signer.tar.gz" | sha256sum -c
+          mkdir signer
+          tar -xf signer.tar.gz -C signer --strip-components=1
+          signer/rcodesign sign --exclude '**/app.asar.unpacked/**' dist/Zero/Zero.app
+      - name: Package
+        run: |
+          tar -C dist/Zero --owner=0 --group=0 -c $(ls dist/Zero) -f - | gzip -9 > $FILE
+          shasum -a 256 $FILE > $FILE.sha256
+          echo "::notice::$(du -m $FILE | cut -f1) MB $FILE"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Zero-macOS-ARM64-tar.gz
+          path: Zero-*-Portable.*
+          compression-level: 0
+          if-no-files-found: error
+
+  # The oldest Ubuntu, for the widest range of systems
   unix:
     runs-on: ${{ matrix.machine }}
     timeout-minutes: 20

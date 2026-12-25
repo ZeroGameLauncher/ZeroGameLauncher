@@ -312,7 +312,6 @@ the games that are new since you last looked and not in your library yet.
 	| Linux | `Zero-Linux-x64-Portable` |
 	| Linux on ARM | `Zero-Linux-ARM64-Portable` |
 	| macOS on Apple Silicon | `Zero-macOS-ARM64-Portable` |
-	| macOS on Intel | `Zero-macOS-x64-Portable` |
 
 2. Unpack it into a folder of its own, anywhere writable, a USB drive included. On Linux
 	the drive needs a Linux file system such as ext4, for the games that run with Wine.

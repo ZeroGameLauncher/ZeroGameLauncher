@@ -8,6 +8,7 @@ on:
 permissions:
   contents: read
   actions: read
+  statuses: read
 
 concurrency:
   group: ${{ github.workflow }}
@@ -19,13 +20,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     outputs:
-      runs: ${{ steps.find.outputs.runs }}
+      run: ${{ steps.find.outputs.run }}
+      commit: ${{ steps.find.outputs.commit }}
+      mac: ${{ steps.find.outputs.mac }}
     steps:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 200
           filter: 'blob:none'
-      - name: Find the builds of this version
+      - name: Find the build of this version
         id: find
         env:
           GH_TOKEN: ${{ github.token }}
@@ -49,18 +52,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           UPDATE_KEY: ${{ secrets.UPDATE_KEY }}
-          RUNS: ${{ needs.find.outputs.runs }}
+          RUN: ${{ needs.find.outputs.run }}
+          COMMIT: ${{ needs.find.outputs.commit }}
+          MAC: ${{ needs.find.outputs.mac }}
         run: |
           mkdir dist
-          for build in $RUNS; do
-            run=${build%:*} commit=${build#*:}
-            gh run download $run --dir new/$run -p 'Zero-*-zip' -p 'Zero-*-7z' -p 'Zero-*-tar.gz'
-            mkdir files
-            find new/$run -type f -exec mv {} files/ \;
-            node .github/scripts/sign-update.mjs files $commit
-            mv files/* dist/
-            rmdir files
-          done
+          gh run download $RUN --dir new -p 'Zero-*-zip' -p 'Zero-*-7z' -p 'Zero-*-tar.gz'
+          find new -type f -exec mv {} dist/ \;
+          [ "$MAC" != failure ] || rm -f dist/Zero-macOS-*
+          node .github/scripts/sign-update.mjs dist $COMMIT
       # GitHub sorts the attached files by name, the notes list them in this order.
       # The _ in the names of the update files puts those last.
       - name: List the downloads

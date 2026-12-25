@@ -34,7 +34,6 @@ export interface ContextType {
   libraryTopSection: string
   handleLibraryTopSection: (value: LibraryTopSectionOptions) => void
   platform: NodeJS.Platform
-  isIntelMac: boolean
   isLinuxArm: boolean
   refreshLibrary: (options: RefreshOptions) => Promise<void>
   refreshing: boolean

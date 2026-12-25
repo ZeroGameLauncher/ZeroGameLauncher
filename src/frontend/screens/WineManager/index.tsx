@@ -60,7 +60,7 @@ export default function WineManager() {
     <p>{t('help.content.wineManager')}</p>
   )
 
-  const { platform, isIntelMac } = useContext(ContextProvider)
+  const { platform } = useContext(ContextProvider)
   const isLinux = platform === 'linux'
   const { refreshingWineVersions, refreshWineVersions } = useGlobalState.keys(
     'refreshingWineVersions',
@@ -78,9 +78,7 @@ export default function WineManager() {
         ['Wine-Staging-macOS', t('wineExplanation.wine-staging-macos')]
       ]
 
-  const [repository, setRepository] = useState<string>(
-    repositories[!isLinux && isIntelMac ? 1 : 0][0]
-  )
+  const [repository, setRepository] = useState<string>(repositories[0][0])
   const [releases, setReleases] = useState(getReleases)
   const [search, setSearch] = useState('')
   const [showSettingsModal, setShowSettingsModal] = useState(false)

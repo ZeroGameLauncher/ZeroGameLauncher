@@ -10,12 +10,7 @@ import { dirname } from 'path'
 import { backendEvents } from 'backend/backend_events'
 import { addHandler, addListener, sendFrontendMessage } from 'backend/ipc'
 import { gameAnticheatInfo, getKnownFixesFor } from './community_data'
-import {
-  isMac,
-  isWindows,
-  isIntelMac,
-  isLinuxArm
-} from 'backend/constants/environment'
+import { isMac, isWindows, isLinuxArm } from 'backend/constants/environment'
 import { LogPrefix, logError, logInfo } from 'backend/logger'
 import { removeRecentGame } from './recent_games'
 import { getWikiGameInfo } from './wiki_game_info/wiki_game_info'
@@ -291,7 +286,6 @@ addListener('copySystemInfoToClipboard', async () => {
 addHandler('hasExecutable', async (event, executable) =>
   hasExecutable(executable)
 )
-addHandler('isIntelMac', () => isIntelMac)
 addHandler('isLinuxArm', () => isLinuxArm)
 
 addHandler('getProtonShortcuts', (e, prefix) =>

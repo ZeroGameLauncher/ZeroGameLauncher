@@ -80,7 +80,6 @@ export default {
   getUploadedLogFiles: makeHandlerInvoker('getUploadedLogFiles'),
   uploadLogFile: makeHandlerInvoker('uploadLogFile'),
   logFileUploadedSlot: frontendListenerSlot('logFileUploaded'),
-  isIntelMac: makeHandlerInvoker('isIntelMac'),
   isLinuxArm: makeHandlerInvoker('isLinuxArm'),
   getProtonShortcuts: makeHandlerInvoker('getProtonShortcuts'),
   steamgriddb: {

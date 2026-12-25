@@ -161,7 +161,6 @@ import {
   isCLIConsoleMode,
   isCLIFullscreen,
   isCLINoGui,
-  isIntelMac,
   isLinux,
   isMac,
   isSteamDeckGameMode,
@@ -212,9 +211,7 @@ async function initializeWindow(): Promise<BrowserWindow> {
       const availableWine = await GlobalConfig.get().getAlternativeWine()
       const shouldDownloadWine =
         !availableWine.length ||
-        (isMac &&
-          !isIntelMac &&
-          !availableWine.some(({ type }) => type === 'toolkit'))
+        (isMac && !availableWine.some(({ type }) => type === 'toolkit'))
 
       const settings = GlobalConfig.get().getSettings()
 

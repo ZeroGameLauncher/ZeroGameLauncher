@@ -1,5 +1,4 @@
 import { env } from 'process'
-import { cpus } from 'os'
 import { readFileSync } from 'graceful-fs'
 
 interface Manifest {
@@ -38,7 +37,6 @@ function readFlatpakRuntimeVersion() {
 export const appId = 'Zero Game Launcher'
 
 export const isMac = process.platform === 'darwin'
-export const isIntelMac = isMac && cpus()[0].model.includes('Intel') // so we can have different behavior for Intel Mac
 export const isWindows = process.platform === 'win32'
 export const isLinux = process.platform === 'linux'
 export const isLinuxArm = isLinux && process.arch === 'arm64'

@@ -441,7 +441,6 @@ export interface AsyncIPCFunctions {
   ) => Promise<false | [string, UploadedLogData]>
   getUploadedLogFiles: () => Promise<Record<string, UploadedLogData>>
   getCustomCSS: () => Promise<string>
-  isIntelMac: () => boolean
   isLinuxArm: () => boolean
   getSteamUsers: () => Promise<SteamAccount[]>
   getGogDealsRegion: () => Promise<GogDealsRegion | null>
