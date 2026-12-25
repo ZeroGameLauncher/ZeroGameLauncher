@@ -12,9 +12,9 @@ Same interface, same stores, same cloud save, cover art and Galaxy code.
 
 Less memory in use while you play, TRULY portable with nothing to install and extra fixes.
 
-<img src="docs/screenshot.jpg" alt="The library of Zero Game Launcher">
+<img src="https://zerogamelauncher.github.io/screenshot.jpg" alt="The library of Zero Game Launcher">
 
-**[Download the latest release](https://github.com/ZeroGameLauncher/ZeroGameLauncher/releases/latest)** | **[Visit the website](https://zerogamelauncher.github.io/ZeroGameLauncher/)**
+**[Download the latest release](https://github.com/ZeroGameLauncher/ZeroGameLauncher/releases/latest)** | **[Visit the website](https://zerogamelauncher.github.io/)**
 
 Please test it and report any issue you find. The full code is maintained at least every two weeks.
 A new version comes out only when there is something to fix or improve.
@@ -204,7 +204,7 @@ the games that are new since you last looked and not in your library yet.
 
 <dl><dd>
 
-**[Every change since Heroic, with links to the commits](https://zerogamelauncher.github.io/ZeroGameLauncher/changelog.html)**
+**[Every change since Heroic, with links to the commits](https://zerogamelauncher.github.io/changelog.html)**
 
 <details>
 	<summary><b>Fixes: .bat games, the Stop button, moving games and more</b></summary>
