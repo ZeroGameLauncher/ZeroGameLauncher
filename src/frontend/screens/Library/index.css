@@ -221,9 +221,6 @@ body:has(.libraryStickyTop) {
   max-width: calc(100% - 64px);
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.gameCard > .gameCardStatus--store {
   transition: transform 180ms ease;
 }
 
@@ -312,7 +309,7 @@ body:has(.libraryStickyTop) {
 
 .gameCard .StoreBadge {
   position: absolute;
-  right: 10px;
+  left: 10px;
   top: 10px;
   z-index: 2;
   width: 32px;
@@ -386,7 +383,7 @@ body:has(.libraryStickyTop) {
 
 .gameCard > .icons > .settingsIcon {
   top: 10px;
-  left: 10px;
+  right: 10px;
   width: 36px;
   height: 36px;
   background: var(--card-button-surface);
@@ -495,15 +492,15 @@ body:has(.libraryStickyTop) {
   }
 }
 
-/* Makes room for the store icon */
-.gameCardWrapper:hover .gameCard > .gameCardStatus--store,
-.gameCard:focus-within > .gameCardStatus--store {
-  transform: translateX(calc(-32px - var(--space-xs-fixed)));
+/* Makes room for the menu button */
+.gameCardWrapper:hover .gameCard:not(.gamepad) > .gameCardStatus,
+.gameCard:not(.gamepad):focus-within > .gameCardStatus {
+  transform: translateX(calc(-36px - var(--space-xs-fixed)));
 }
 
 @media (hover: none) {
-  .gameCard > .gameCardStatus--store {
-    transform: translateX(calc(-32px - var(--space-xs-fixed)));
+  .gameCard:not(.gamepad) > .gameCardStatus {
+    transform: translateX(calc(-36px - var(--space-xs-fixed)));
   }
 }
 
