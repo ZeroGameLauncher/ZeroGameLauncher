@@ -31,17 +31,17 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # An Intel Mac builds both, since GitHub rarely has a free Apple Silicon one
+  # Both on Apple Silicon, since GitHub has few Intel Macs and ends them in 2027
   macos:
-    runs-on: macos-15-intel
+    runs-on: macos-latest
     timeout-minutes: 15
     continue-on-error: true
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { arch: x64, system: macOS-x64, artifact: Zero-macOS-x64-tar.gz }
-          - { arch: arm64, system: macOS-ARM64, artifact: untested-ARM64 }
+          - { arch: arm64, system: macOS-ARM64 }
+          - { arch: x64, system: macOS-x64 }
     env:
       BUILD_ARCH: ${{ matrix.arch }}
       FILE: Zero-${{ matrix.system }}-Portable.tar.gz
@@ -65,32 +65,14 @@ jobs:
           tar -C dist/Zero -c $(ls dist/Zero) -f - | gzip > $FILE
           shasum -a 256 $FILE > $FILE.sha256
           echo "::notice::$(du -m $FILE | cut -f1) MB $FILE"
-      - name: Test the packaged app
+      - name: Install Rosetta, which runs Intel programs
         if: matrix.arch == 'x64'
+        run: softwareupdate --install-rosetta --agree-to-license
+      - name: Test the packaged app
         run: node .github/scripts/test-portable-unix.mjs $FILE
       - uses: actions/upload-artifact@v6
         with:
-          name: ${{ matrix.artifact }}
-          path: Zero-*-Portable.*
-          compression-level: 0
-          if-no-files-found: error
-
-  # Only gets the name a release looks for once it has passed
-  test-arm:
-    needs: macos
-    runs-on: macos-latest
-    timeout-minutes: 10
-    continue-on-error: true
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/download-artifact@v7
-        with:
-          name: untested-ARM64
-      - name: Test the packaged app
-        run: node .github/scripts/test-portable-unix.mjs Zero-macOS-ARM64-Portable.tar.gz
-      - uses: actions/upload-artifact@v6
-        with:
-          name: Zero-macOS-ARM64-tar.gz
+          name: Zero-${{ matrix.system }}-tar.gz
           path: Zero-*-Portable.*
           compression-level: 0
           if-no-files-found: error

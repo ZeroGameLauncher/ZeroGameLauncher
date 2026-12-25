@@ -215,7 +215,7 @@ const tools = join(
   root,
   isMac ? 'Zero.app/Contents/Resources' : 'zero_files/resources',
   'app.asar.unpacked/build/bin',
-  process.arch,
+  process.env.BUILD_ARCH ?? process.arch,
   process.platform
 )
 const names = ['legendary', 'gogdl', 'nile', 'comet', 'aurelia', 'butler']
