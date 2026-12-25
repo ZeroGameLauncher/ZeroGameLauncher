@@ -38,8 +38,8 @@ let currentElement: DMQueueElement | null = null
 let autoPaused = false
 // Running loop stops overlapping runs.
 let queueLoop: Promise<void> | null = null
-// Failed updates; auto-update skips them.
-const failedUpdates = new Set<string>()
+// Updates started already; auto-update skips them.
+const triedUpdates = new Set<string>()
 const updateKey = (appName: string, runner: string) => `${runner}:${appName}`
 const keyOf = ({ params }: DMQueueElement) =>
   updateKey(params.appName, params.runner)
@@ -220,6 +220,7 @@ async function runQueue() {
     currentElement = element
     queueState = 'running'
     setQueue(queuedElements)
+    if (element.type === 'update') triedUpdates.add(keyOf(element))
 
     const external = externalDownloads.get(keyOf(element))
     if (external) external.claimed = true
@@ -230,11 +231,6 @@ async function runQueue() {
           : await updateQueueElement(element.params)
         ).status
     element.endTime = Date.now()
-
-    if (element.type === 'update') {
-      if (status === 'error') failedUpdates.add(keyOf(element))
-      else if (status === 'done') failedUpdates.delete(keyOf(element))
-    }
 
     processNotification(element, status)
 
@@ -256,9 +252,18 @@ async function runQueue() {
   }
 }
 
-/** Whether this session's update failed. */
-export function hasFailedUpdate(appName: string, runner: string): boolean {
-  return failedUpdates.has(updateKey(appName, runner))
+/**
+ * The updates which did not start yet. Stores may list one again right after it
+ * ended, it only counts as new once they stopped listing it.
+ */
+export function newUpdates(runner: string, listed: string[]): string[] {
+  const keys = new Set(listed.map((appName) => updateKey(appName, runner)))
+  for (const key of triedUpdates) {
+    if (key.startsWith(`${runner}:`) && !keys.has(key)) triedUpdates.delete(key)
+  }
+  return listed.filter(
+    (appName) => !triedUpdates.has(updateKey(appName, runner))
+  )
 }
 
 /**
@@ -288,9 +293,6 @@ export async function addToQueue(
   }
 
   sendStatus(element, 'queued')
-
-  // Manual retry clears the failure.
-  if (userStarted) failedUpdates.delete(keyOf(element))
 
   // Let a pausing run wind down.
   if (isPaused()) await queueLoop

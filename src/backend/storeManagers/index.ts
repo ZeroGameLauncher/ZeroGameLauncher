@@ -8,10 +8,7 @@ import SteamLibraryManager from 'backend/storeManagers/steam/library'
 import HumbleBundleLibraryManager from 'backend/storeManagers/humble_bundle/library'
 
 import { logError, logInfo, RunnerToLogPrefixMap } from 'backend/logger'
-import {
-  addToQueue,
-  hasFailedUpdate
-} from 'backend/downloadmanager/downloadqueue'
+import { addToQueue, newUpdates } from 'backend/downloadmanager/downloadqueue'
 
 import type { Runner } from 'common/types'
 import type { LibraryManager } from 'common/types/game_manager'
@@ -34,12 +31,13 @@ export const libraryManagerMap = {
 export async function autoUpdate(runner: Runner, gamesToUpdate: string[]) {
   const logPrefix = RunnerToLogPrefixMap[runner]
   const left: string[] = []
+  const untried = newUpdates(runner, gamesToUpdate)
   for (const appName of gamesToUpdate) {
     const game = libraryManagerMap[runner].getGame(appName)
     const gameInfo = game.getGameInfo()
-    // Trying a failed one again would never end
+    // Trying one again would never end
     if (
-      hasFailedUpdate(appName, runner) ||
+      !untried.includes(appName) ||
       (await game.getSettings()).ignoreGameUpdates ||
       !(await game.isGameAvailable())
     ) {

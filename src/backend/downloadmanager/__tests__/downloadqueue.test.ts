@@ -221,16 +221,21 @@ describe('auto-updates', () => {
     ).toEqual([false, true, false])
   })
 
-  it('remember a failed update until the user retries', async () => {
+  it('start once, until the store no longer lists them', async () => {
     await dm.addToQueue(element('rust', 'update'))
     await flush()
-    pending.get('rust')!('error')
+    expect(dm.newUpdates('steam', ['rust', 'other'])).toEqual(['other'])
+
+    pending.get('rust')!('done')
     await flush()
+    expect(dm.newUpdates('steam', ['rust'])).toEqual([])
 
-    expect(dm.hasFailedUpdate('rust', 'steam')).toBe(true)
+    // The lists of other stores say nothing about it
+    expect(dm.newUpdates('gog', [])).toEqual([])
+    expect(dm.newUpdates('steam', ['rust'])).toEqual([])
 
-    await dm.addToQueue(element('rust', 'update'), { userStarted: true })
-    expect(dm.hasFailedUpdate('rust', 'steam')).toBe(false)
+    expect(dm.newUpdates('steam', [])).toEqual([])
+    expect(dm.newUpdates('steam', ['rust'])).toEqual(['rust'])
   })
 })
 
