@@ -49,7 +49,7 @@ const STATES: Record<
   failed: { variant: 'error', glyph: CloudOff }
 }
 
-/** Whether the state needs the attention dot */
+/** Whether the state needs attention */
 const hasIssue = (state: SteamCloudSyncState) =>
   ['error', 'warning'].includes(STATES[state].variant)
 
@@ -392,9 +392,7 @@ interface CloudSyncStatusProps {
   className?: string
 }
 
-/**
- * Steam Cloud sync indicator
- */
+/** Shown when the last Steam Cloud sync of an installed game had an issue */
 export function CloudSyncStatus(props: CloudSyncStatusProps) {
   const { runner, is_installed } = props.gameInfo
   // Every card of the library has one, so do nothing for the other stores
@@ -445,7 +443,7 @@ function SteamCloudBadge({ gameInfo, className }: CloudSyncStatusProps) {
     [openGameSettingsModal, gameInfo]
   )
 
-  if (!status) return null
+  if (!status || !hasIssue(status.state)) return null
 
   const { glyph: Glyph, variant } = STATES[status.state]
   const label = getStateLabel(t, status.state)
@@ -462,13 +460,11 @@ function SteamCloudBadge({ gameInfo, className }: CloudSyncStatusProps) {
         onClick={openSettings}
       >
         <Glyph />
-        {hasIssue(status.state) && (
-          <span
-            className={classNames('cloudSyncStatusDot', {
-              warning: variant === 'warning'
-            })}
-          />
-        )}
+        <span
+          className={classNames('cloudSyncStatusDot', {
+            warning: variant === 'warning'
+          })}
+        />
       </button>
     </Tooltip>
   )

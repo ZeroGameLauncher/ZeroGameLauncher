@@ -4384,14 +4384,6 @@ body.high-contrast .AppError__icon {
   color: var(--warning, #ffcc00);
 }
 
-.cloudSyncStatusButton.state-ok {
-  color: var(--success, #07c5ef);
-}
-
-.cloudSyncStatusButton.state-syncing > svg {
-  animation: lucide-spin 1.4s linear infinite;
-}
-
 .cloudSyncStatusDot {
   position: absolute;
   top: 0;
