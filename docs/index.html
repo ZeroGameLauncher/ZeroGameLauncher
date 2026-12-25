@@ -233,7 +233,10 @@ footer p { margin-bottom: 8px; }
 
   <section class="band red" id="download">
     <h2>Download</h2>
-    <p class="lead"><span id="release">The first release is not out yet. It will appear here and on GitHub.</span> <a href="https://github.com/HattDroid/ZeroGameLauncher/issues">Report a bug</a></p>
+    <p class="lead">
+    <span id="release"></span>
+    The full code is maintained at least every two weeks. A new version comes out only <a href="https://github.com/HattDroid/ZeroGameLauncher/issues">when there is something to fix or improve.</a></p> 
+
     <div>
       <span id="files" hidden>
         <a class="button" style="background:#fff;color:#8d0f14" href="https://github.com/HattDroid/ZeroGameLauncher/releases/latest/download/Zero-Windows-x64-Portable.zip">Windows</a>
@@ -251,8 +254,7 @@ footer p { margin-bottom: 8px; }
 </main>
 
 <footer>
-  <p>Zero is an independent project that started from <a href="https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher">Heroic Games Launcher</a>. Credit for the original code goes to Heroic's contributors. Changes since December 2026: Copyright (C) 2026 HattDroid.</p>
-  <p>Licensed under GPL-3.0. Game covers belong to their owners.</p>
+  <p>Zero is an independent project that started from <a href="https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher">Heroic Games Launcher</a>. Credit for the original code goes to Heroic's contributors, changes since are copyrighted to HattDroid. Licensed under GPL-3.0. Game covers belong to their owners.</p>
 </footer>
 
 <script>
@@ -261,7 +263,7 @@ fetch('https://api.github.com/repos/HattDroid/ZeroGameLauncher/releases/latest')
   .then((response) => (response.ok ? response.json() : Promise.reject(new Error(response.status))))
   .then(({ tag_name: tag, published_at: date, assets }) => {
     const day = new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
-    document.getElementById('release').textContent = `Latest version: ${tag}, ${day}. The full code is maintained at least every two weeks. A new version comes out only when there is something to fix or improve.`
+    document.getElementById('release').textContent = `Latest version: ${tag}, ${day}.`
     const files = document.getElementById('files')
     for (const link of files.children) link.hidden = !assets.some(({ name }) => link.href.endsWith('/' + name))
     files.hidden = false
