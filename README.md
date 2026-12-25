@@ -413,8 +413,6 @@ and corrects the saved paths. It shows what it copies, from where and to where.
 
 GPL-3.0, see [COPYING](COPYING). Zero is an independent project that started
 from Heroic Games Launcher. Credit for the original code goes to Heroic's contributors.
-
-Original code: Copyright (C) Heroic Games Launcher contributors.\
-Changes since the fork in December 2026: Copyright (C) 2026 HattDroid.
+Changes since December 2026: Copyright (C) 2026 HattDroid.
 
 </dd></dl>
