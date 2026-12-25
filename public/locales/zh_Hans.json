@@ -29,7 +29,11 @@
       "removed": "反作弊组件已被移除",
       "fortnite_linux": {
         "continue_installation": "继续安装",
-        "guide": "阅读 Linux 平台上的 Epic 安装指南"
+        "guide": "阅读 Linux 平台上的 Epic 安装指南",
+        "body": "Epic 已在 Fortnite 中启用 Linux 版 Easy Anti-Cheat。在满足 Epic 要求的系统上，Fortnite 可在 Zero 中通过 Proton 运行：Secure Boot（使用发行版的密钥）、TPM 2.0 并启用 IOMMU。",
+        "caveat": "Fortnite 尚不支持 Steam Deck 和 SteamOS。",
+        "title": "Linux 上的 Fortnite（测试版）",
+        "tracker_note": "AreWeAntiCheatYet 可能仍将 Fortnite 标记为不支持。"
       }
     },
     "app-update": {
@@ -91,7 +95,8 @@
         },
         "moving": "迁移游戏时出错 {{error}}",
         "legendary": {
-          "generic": "遇到了某些错误！请尝试退出并重新登录你的 Epic 账号。 {{newline}} {{error}}"
+          "generic": "遇到了某些错误！请尝试退出并重新登录你的 Epic 账号。 {{newline}} {{error}}",
+          "unreachable": "无法连接 Epic 服务器。请检查网络连接，稍后再试。详细信息见日志。"
         },
         "steam": {
           "running": "Steam 正在运行。请退出 Steam 后重试，或者重启一次 Steam，以便 Zero 在 Steam 运行时管理游戏快捷方式。",
@@ -99,7 +104,8 @@
           "exe-not-found": "当前路径 {{path}} 未找到游戏可执行文件",
           "no-windows-build": "未找到启动该 Steam 游戏的任何 Windows 条目。",
           "language-change": "无法更改游戏 {{game}} 的语言设置",
-          "wine-not-ready": "Wine 的配置与此游戏不兼容。"
+          "wine-not-ready": "Wine 的配置与此游戏不兼容。",
+          "language-change-unknown": "Aurelia 未给出原因。详细信息见 Steam 日志。"
         },
         "executableNotFound": "未找到可执行文件",
         "executableNotFoundMessage": "Zero 未找到这款游戏的可执行文件。请在游戏设置中手动设置。",
@@ -221,7 +227,11 @@
         "message": "游戏 {{game}} 的云端存档与本地存档发生冲突。请选择要保留的存档副本。",
         "detail": "若使用本地存档，云端存档将被永久性覆盖。云端存档并没有本地备份。"
       },
-      "windowsSteamPrefix": "选择 Windows Steam 前缀文件夹"
+      "windowsSteamPrefix": "选择 Windows Steam 前缀文件夹",
+      "apply": "应用",
+      "move": {
+        "steam-destination": "目标位置（Steam 库）"
+      }
     },
     "button": {
       "cancel": "取消",
@@ -253,7 +263,8 @@
         "search": "搜索",
         "url_bar": "地址栏",
         "switch_tab": "切换标签页",
-        "toggle": "勾选"
+        "toggle": "勾选",
+        "backspace": "退格"
       }
     },
     "download-manager": {
@@ -299,7 +310,8 @@
       "context": {
         "error": "错误",
         "game": "游戏",
-        "store": "商店"
+        "store": "商店",
+        "runner": "运行器"
       },
       "unknown-error": "未知错误",
       "install-info": {
@@ -332,7 +344,10 @@
       "show-full-message": "显示完整消息",
       "back-to-library": "返回游戏库",
       "report-issue": "前往 GitHub 反馈",
-      "preparing-report": "准备中……"
+      "preparing-report": "准备中……",
+      "copy-failed": "无法复制。请重试，或打开日志文件夹。",
+      "copy-report": "复制错误报告",
+      "download-report": "下载错误报告"
     },
     "favourites": "您的收藏",
     "game": {
@@ -348,7 +363,8 @@
         "steamworks": "需要 Steam",
         "steamHint": "检测到 Steam DRM 封装。此游戏需要 Steam 客户端才能运行。",
         "noSteam": "未发现 Steam DRM",
-        "noneHint": "未收到 Steam DRM 或第三方 DRM 通知。但这并不保证游戏可以在没有 Steam 的情况下运行。"
+        "noneHint": "未收到 Steam DRM 或第三方 DRM 通知。但这并不保证游戏可以在没有 Steam 的情况下运行。",
+        "steam": "Steam DRM"
       }
     },
     "generic": {
@@ -381,7 +397,9 @@
       "filters_applied_other": "{{count}} 条过滤规则已应用",
       "categories_selected_one": "{{count}} 个分类已选中",
       "filters_applied_one": "{{count}} 条过滤规则已应用",
-      "show_free_only": "免费"
+      "show_free_only": "免费",
+      "show_bundles_only": "来自捆绑包",
+      "show_itchio_software_only": "Itch.io 软件与素材"
     },
     "help": {
       "amdfsr": "AMD FSR 1.0 全屏破解仅适用于 X11 下的 GE-Proton/TKG 版本。该功能不适用于 Valve 版 Proton 或上游 Wine 版本，并且不兼容 Wine-Wayland。",
@@ -473,7 +491,11 @@
       "backupSaves": "存档采用增量备份，保存到默认安装路径下的 Saves_Backup 文件夹中",
       "disableNTSync": "NTSync 在 6.14 及更高版本的内核中会自动启用。禁用它仅对排查特定游戏中出现的回归问题有帮助。",
       "hdrMode": "“自动”模式允许游戏与合成器协商 HDR 设置。“强制开启”模式适用于那些不报告 HDR 动态余量的合成器（例如 KDE Plasma 或 Hyprland）。“关闭”模式会禁用 HDR，以解决游戏画面色彩失真或输出异常的问题。",
-      "aureliaLinuxRuntime": "Aurelia 会在 Steam 所用的容器中运行 Steam 游戏。您可以选择其他运行时环境，或者选择“无”以在主机运行游戏。该设置将在下次启动时生效。"
+      "aureliaLinuxRuntime": "Aurelia 会在 Steam 所用的容器中运行 Steam 游戏。您可以选择其他运行时环境，或者选择“无”以在主机运行游戏。该设置将在下次启动时生效。",
+      "custom_themes_path": "请勿使用来源不可信的 CSS 文件。",
+      "msync": "Msync 旨在降低 CPU 密集型游戏中 wineserver 的开销。启用后可能提升性能。",
+      "umuGameId": "UMU 使用 GAMEID 来应用 Proton 修复和商店元数据。仅当 UMU 数据库中没有该游戏或应用了错误的修复时才需设置。",
+      "useOptiScaler": "需要 GE-Proton、Proton-CachyOS 或 umu-protonfixes。适用于 AMD 显卡，可在仅提供 DLSS 的游戏中运行 FSR 4。"
     },
     "info": {
       "app": {
@@ -549,7 +571,8 @@
         "connected": "已关联",
         "connected_as": "账户 {{user}} 已关联",
         "not_connected": "未关联"
-      }
+      },
+      "description_humble_bundle": "畅玩您 Humble Bundle 库中的游戏。"
     },
     "message": {
       "sync": "同步成功",
@@ -558,7 +581,8 @@
     "notify": {
       "error": {
         "move": "迁移游戏时出错",
-        "reparing": "修复时出错"
+        "reparing": "修复时出错",
+        "uninstall": "卸载时出错"
       },
       "finished": {
         "add": {
@@ -604,7 +628,8 @@
       },
       "import": {
         "failed": "导入失败"
-      }
+      },
+      "free-game": "现在免费领取，永久保留。点击打开商店页面。"
     },
     "offline-message": {
       "hint": "正在测试与下列域名的连通性：{{newline}}github.com{{newline}}gog.com{{newline}}store.epicgames.com{{newline}}cloudflare-dns.com",
@@ -626,11 +651,15 @@
         "error": {
           "empty_key": "变量名不能为空",
           "equal_sign_in_key": "变量名不能包含“=”符号",
-          "space_in_key": "变量名不能包含空格"
+          "space_in_key": "变量名不能包含空格",
+          "duplicate_key": "已存在同名变量"
         },
         "example": "不要包含“=”符号，例如：对于像“MY_FLAG=123”这样的设置，在“名称”中设置 MY_FLAG，在“值”中设置 123。",
         "info": "设置要附加到命令的环境变量。",
-        "clear_all_confirm": "确认清除所有环境变量？"
+        "clear_all_confirm": "确认清除所有环境变量？",
+        "add_new": "添加新变量",
+        "bulk_edit": "批量编辑",
+        "bulk_edit_error": "部分变量不正确。请检查每一行是否都符合 KEY=VALUE 格式。"
       },
       "gameargs": {
         "placeholder": "将启动器参数放在这里",
@@ -683,7 +712,8 @@
       "egs-prefix": "Epic 游戏商城的安装前缀",
       "prefered_language": "双字符或四字符代码 (如: \"fr\" 或 \"pt-BR\")",
       "alt-nile-bin": "使用内置 Nile 二进制文件……",
-      "alt-aurelia-bin": "使用内置 Aurelia 二进制文件……"
+      "alt-aurelia-bin": "使用内置 Aurelia 二进制文件……",
+      "umuGameId": "留空则使用 UMU 数据库中的值"
     },
     "platforms": {
       "linux": "Linux",
@@ -697,7 +727,12 @@
         "downloading": "下载中",
         "empty": "没有下载任务",
         "finished": "已完成",
-        "queued": "已加入队列"
+        "queued": "已加入队列",
+        "downloaded": "已下载",
+        "failed": "失败",
+        "paused": "已暂停",
+        "preparing": "准备中",
+        "updated": "已更新"
       }
     },
     "Recent": "最近玩过",
@@ -798,12 +833,15 @@
           "nile": "Amazon / Nile 日志",
           "zoom": "Zoom 日志",
           "itchio": "itch.io 日志",
-          "steam": "Steam / Aurelia 日志"
+          "steam": "Steam / Aurelia 日志",
+          "humble": "Humble Bundle 日志"
         },
         "show-uploads": "显示已上传的日志文件",
         "error": "读取日志文件时发生内部错误",
         "jump-to-start": "跳转到日志开头",
-        "jump-to-end": "跳转到日志结尾"
+        "jump-to-end": "跳转到日志结尾",
+        "instructions": "在 GitHub 上提交问题，描述发生了什么以及您期望的结果，并附上游戏或启动器的日志。",
+        "wrap-lines": "长行自动换行"
       },
       "mangohud": "启用 MangoHud（需要已安装 Mangohud）",
       "manualsync": {
@@ -847,7 +885,8 @@
       "autodxvknvapi": "自动在前缀中安装并更新 DXVK-NVAPI",
       "experimental_features": {
         "enableHelp": "帮助组件",
-        "cometSupport": "Comet 支持"
+        "cometSupport": "Comet 支持",
+        "steamExperimentalSupport": "Steam 集成（实验性）"
       },
       "disablePlaytimeSync": "停用游戏时长同步",
       "gamescope": {
@@ -859,7 +898,9 @@
         "enableHDR": "启用 HDR",
         "enableLimiter-description": "通过 Gamescope 限制游戏帧率",
         "enableAdaptiveSync": "启用 Adaptive Sync (VRR)",
-        "enableUpscaling-description": "将游戏画面缩小到低于原生分辨率后进行采样，然后用算法渲染出高分辨率画面后进行放大还原"
+        "enableUpscaling-description": "将游戏画面缩小到低于原生分辨率后进行采样，然后用算法渲染出高分辨率画面后进行放大还原",
+        "additionalOptionsDocs": "查看 gamescope 文档",
+        "additionalOptionsWarning": "选项会原样传递给 gamescope。无效或不支持的参数可能导致游戏无法启动。"
       },
       "frameless-window": {
         "confirmation": {
@@ -931,7 +972,8 @@
       },
       "experimental_features_description": {
         "enableHelp": "显示应用内帮助面板，实时说明鼠标悬停处的设置",
-        "cometSupport": "启用 GOG Galaxy 功能，例如成就、多人游戏等"
+        "cometSupport": "启用 GOG Galaxy 功能，例如成就、多人游戏等",
+        "steamExperimentalSupport": "在 macOS 和 Flatpak 上启用 Steam 集成。该功能仍不稳定，可能无法正常工作。"
       },
       "autoUpdateGames-description": "及时下载游戏更新",
       "nvidiaPrime": {
@@ -1037,7 +1079,17 @@
         "ready": "Windows Steam 已准备就绪。",
         "unsupported": "当前版本的 Aurelia 不支持 Windows Steam。",
         "openingFailed": "Windows Steam 启动失败。请查看日志并重试。",
-        "installDone": "Windows Steam 已安装。启动前请先登录。"
+        "installDone": "Windows Steam 已安装。启动前请先登录。",
+        "blackWindow": "如果 Steam 窗口一直是黑色，请停止 Windows Steam 后重试。",
+        "prefix": "前缀：{{path}}",
+        "runnerMissing": "请为 Windows Steam 选择一个 Wine 版本。",
+        "runnerSaved": "Wine 版本已保存。",
+        "stop": "停止 Windows Steam",
+        "stopped": "Windows Steam 已停止。",
+        "wineVersion": "Windows Steam 使用的 Wine 版本",
+        "wineVersionAutomatic": "自动（推荐）",
+        "wineVersionDescription": "用于安装和运行 Windows Steam 客户端的 Wine 版本。",
+        "wineVersionInstalled": "安装 Windows Steam 后更改此项，可能需要重新安装它。"
       },
       "units": "单位",
       "steamPlatformSwitchInstall-description": "若您已指定 Steam 游戏的 Linux 或 Windows 版本，游戏将在您关闭游戏设置时自动开始下载，而不用推迟到下次启动时进行",
@@ -1045,7 +1097,9 @@
       "windowsSteamPrefix": "Windows Steam 前缀",
       "aureliaLinuxRuntime": {
         "none": "无（在主机运行）",
-        "host": "无容器"
+        "host": "无容器",
+        "auto": "自动",
+        "autoNative": "自动（{{name}}）"
       },
       "legendary-api-timeout": "Epic API 超时时间（秒）",
       "units-option-mb": "{{unit}}（十进制）",
@@ -1053,12 +1107,90 @@
       "units-option-mib": "{{unit}}（二进制）",
       "units-info": "1 {{mib}} = 1,048,576 字节，而 1 {{mb}} = 1,000,000 字节。因此在相同大小或速度下，以 {{mb}} 显示的数值会高出约 5%。",
       "steamPlatformSwitchInstall": "平台切换时，立即下载 Steam 游戏版本",
-      "aurelia-idle-timeout-never": "从不"
+      "aurelia-idle-timeout-never": "从不",
+      "adddesktopshortcuts-description": "每次安装游戏时创建桌面快捷方式。",
+      "addgamestoapplications-description": "每次安装游戏时创建应用快捷方式。",
+      "addgamestosteam-real-description": "将每个已安装的游戏作为快捷方式添加到 Steam 库。",
+      "advertiseAvxForRosetta-description": "告知游戏 AVX 可用，部分游戏在 Rosetta 下需要此项",
+      "allow-broken-anticheat": {
+        "description": "即使已知反作弊在此系统上无法工作，也允许安装游戏"
+      },
+      "aurelia-idle-timeout": "停止 Steam 后台服务的时机",
+      "aurelia-idle-timeout-description": "Aurelia 的后台服务让您的 Steam 会话保持就绪，空闲达到此时长后退出。它绝不会在下载或移动过程中停止。正在运行的服务会在一分钟内应用更改。选择“Zero 关闭时”，它会随 Zero 一起停止。",
+      "aurelia-idle-timeout-app": "Zero 关闭时",
+      "aurelia-idle-timeout-minutes_one": "{{count}} 分钟后",
+      "aurelia-idle-timeout-minutes_other": "{{count}} 分钟后",
+      "autodxvk-description": "将 DirectX 9、10 和 11 调用转换为 Vulkan 以提升性能",
+      "autodxvknvapi-description": "让通过 DXVK 运行的游戏可以使用 DLSS 等 NVIDIA 功能",
+      "autovkd3d-description": "将 DirectX 12 调用转换为 Vulkan",
+      "backups": "存档备份",
+      "backups-already-current-body": "此备份与当前存档一致",
+      "backups-already-current-title": "存档已是最新",
+      "backups-current": "与当前存档一致",
+      "backups-empty": "尚无存档备份",
+      "backups-error-failed": "无法在恢复前创建安全备份",
+      "backups-error-incomplete": "此备份不完整，无法恢复",
+      "backups-error-location": "创建此备份后，存档位置已更改",
+      "backups-open-folder": "打开备份文件夹",
+      "backups-restore": "恢复存档备份",
+      "backups-restore-button": "恢复",
+      "backups-restore-confirm": "要恢复 {{date}} 的存档吗？",
+      "backups-restore-failed": "无法恢复备份",
+      "backups-restored-body": "已从所选备份恢复存档",
+      "backups-restored-title": "存档已恢复",
+      "backups-summary": "{{changed}} 个已更改，{{deleted}} 个已删除",
+      "check-for-app-updates": "检查 Zero 新版本",
+      "check-for-app-updates-description": "启动时向 GitHub 查询。在您点击侧边栏的“更新 Zero”之前，不会下载任何内容。",
+      "custom_css": {
+        "warning": "警告：此设置作用于整个界面，错误的样式可能导致 Zero 无法使用。必要时可在 `config.json` 中手动更改该设置。请勿复制来源不可信的样式。"
+      },
+      "dlssUpgrade": "升级 DLSS / Streamline",
+      "dlssUpgrade-description": "使用更新的 DLSS 和 Streamline DLL，包括多帧生成",
+      "esync-description": "旧式 eventfd 同步，仅供较旧的 Proton/Wine 版本使用",
+      "exit-to-tray-description": "让 Zero 留在系统托盘中继续运行，而不是退出",
+      "ignoreGameUpdates-description": "即使有新版本，也不更新此游戏",
+      "itchio-collections": {
+        "default": "自动：“zero”、“heroic”和“lutris”",
+        "description": "其中的游戏会与您拥有的游戏一起显示。在 Zero 中添加的免费游戏会放入第一个收藏夹。",
+        "empty": "登录 itch.io 并刷新游戏库以查看您的收藏夹",
+        "label": "要显示的 itch.io 收藏夹"
+      },
+      "launch-delay": {
+        "description": "让 Zero 有更多时间释放显存。如果游戏因过早检测显存而选择了低画质，请调高此值。",
+        "general": "与常规设置相同",
+        "label": "启动游戏前等待（秒）"
+      },
+      "logo": {
+        "clean": "平整",
+        "cut": "切割",
+        "title": "标志",
+        "worn": "磨损"
+      },
+      "mangohud-description": "显示包含帧率、温度和系统负载的叠加层",
+      "remember-console-mode": "记住全屏模式",
+      "remember-console-mode-description": "如果退出 Zero 时处于全屏模式，则启动时进入全屏模式",
+      "umuGameId": "覆盖 UMU GAMEID",
+      "program-icon": {
+        "description": "用于窗口、任务栏、时钟旁的图标以及 Zero.exe。如果 Zero 已固定到任务栏，请取消固定后重新固定。",
+        "description-linux": "用于窗口、任务栏和时钟旁的图标。",
+        "light": "程序图标使用浅色背景",
+        "reset": "恢复为红色",
+        "restart": "重启 Zero 后，Zero.exe 才会使用新图标。窗口和任务栏已经更新。",
+        "title": "程序图标"
+      },
+      "game-program": {
+        "info": "即使游戏由链接、脚本或启动器启动，Zero 也会自动找到正在运行的游戏。如果它等待了错误的程序或没有等待任何程序，请输入任务管理器“详细信息”选项卡中显示的名称。",
+        "label": "游戏程序"
+      },
+      "free-games": {
+        "title": "在以下平台有新的免费游戏时通知我"
+      }
     },
     "settings": {
       "battlEyeRuntime": {
         "installing": "安装 BattlEye 运行时中...",
-        "name": "BattlEye 反作弊运行时库（旧版）"
+        "name": "BattlEye 反作弊运行时库（旧版）",
+        "hint": "用于受 BattlEye 保护的游戏的旧版运行时"
       },
       "clear-cache": "清理 Zero 缓存",
       "copiedToClipboard": "已复制到剪贴板！",
@@ -1070,7 +1202,8 @@
           "title": "必须启用 GameMode"
         },
         "installing": "安装 EAC 运行时中...",
-        "name": "EasyAntiCheat 运行时库（旧版）"
+        "name": "EasyAntiCheat 运行时库（旧版）",
+        "hint": "用于受 EasyAntiCheat 保护的游戏的旧版运行时"
       },
       "gameMode": {
         "eacRuntimeEnabled": {
@@ -1091,7 +1224,10 @@
         "legacy": "旧版",
         "categories": "分类",
         "gamepad": "游戏手柄",
-        "importExport": "导入 / 导出"
+        "importExport": "导入 / 导出",
+        "about": "关于",
+        "runners": "运行器",
+        "tabs": "设置分区"
       },
       "open-config-file": "打开配置文件",
       "reset-app": "重置 Zero",
@@ -1108,7 +1244,11 @@
         "osVersion": "版本 {{versionNumber}}",
         "systemModel": "系统型号",
         "memory": "内存",
-        "copyToClipboard": "复制到剪贴板"
+        "copyToClipboard": "复制到剪贴板",
+        "cpuCores": "{{numOfCores}} 核",
+        "memoryPercent": "已使用 {{percentUsed}}%",
+        "memoryUsage": "{{usedGib}} / {{totalGib}}",
+        "osNameFlatpak": "{{osName}}（在 Flatpak 中）"
       },
       "gamescope": {
         "searchMsg": "搜索 Gamescope 可执行文件。"
@@ -1151,7 +1291,8 @@
       "steamgriddb": {
         "apikey": {
           "title": "SteamGridDB API 密钥",
-          "placeholder": "在此输入您的 SteamGridDB API 密钥"
+          "placeholder": "在此输入您的 SteamGridDB API 密钥",
+          "placeholder_saved": "密钥已保存。输入新密钥可替换，清空可移除"
         },
         "help": {
           "description": "提供您自己的 SteamGridDB API 密钥，以启用游戏封面搜索。如果系统支持，密钥将被加密存储。您可以在此获取密钥：{{url}}"
@@ -1179,11 +1320,22 @@
         "anticheat": "反作弊运行时库",
         "gamescopeUpscaling": "超采样",
         "gamescopeLimiter": "帧率限制",
-        "legacySync": "同步"
+        "legacySync": "同步",
+        "environment": "包装器与环境",
+        "eosOverlay": "EOS 叠加层",
+        "graphics": "图形与转换",
+        "runtimes": "运行时",
+        "winePerformance": "性能"
       },
       "pageSubtitle": {
         "advanced": "应用行为、实验性功能与维护",
-        "gamepad": "控制器导航、死区和按键映射"
+        "gamepad": "控制器导航、死区和按键映射",
+        "games_settings_defaults": "应用于新安装游戏的默认设置",
+        "general": "配置启动器偏好设置",
+        "importExport": "备份或恢复您的 Zero 配置",
+        "log": "查看和分享 Zero 日志",
+        "runners": "商店集成与运行器专属选项",
+        "systeminfo": "此 Zero 版本、所用工具以及您的硬件"
       },
       "clear-images-cache": "清理图片缓存",
       "gamepad": {
@@ -1198,17 +1350,27 @@
           "context": "选项菜单",
           "nextPage": "下一页",
           "nextTab": "下一标签页",
-          "prevTab": "上一标签页"
+          "prevTab": "上一标签页",
+          "unbound": "未绑定"
         },
         "detected": {
           "empty": "未检测到控制器。请按下控制器上的按钮，以便系统报告控制器状态。",
           "description": "系统对每个已连接控制器的报告信息。这对于映射错误的第三方手柄非常有用。",
-          "title": "检测到的控制器"
+          "title": "检测到的控制器",
+          "copy": "复制详细信息",
+          "custom": "自定义",
+          "device": "设备",
+          "id": "系统 ID",
+          "index": "插槽",
+          "layout": "Zero 布局",
+          "mapping": "浏览器映射",
+          "vendor": "供应商 / 产品"
         },
         "buttonMapping": {
           "title": "按键映射",
           "description": "选择触发每项操作的物理按键"
-        }
+        },
+        "description": "导航、重复速度以及摇杆的容差"
       },
       "search": {
         "placeholder": "搜索设置",
@@ -1216,12 +1378,23 @@
         "results": "找到的设置项"
       },
       "copySettings": {
-        "button": "复制"
-      }
+        "button": "复制",
+        "description": "将当前的 Zero 配置以 JSON 格式复制到剪贴板。"
+      },
+      "about": {
+        "built": "构建时间",
+        "commit": "提交",
+        "license": "许可证",
+        "source": "源代码",
+        "tools": "Zero 使用的工具"
+      },
+      "open-game-settings-file-hint": "点击打开游戏设置文件"
     },
     "Settings": "设置",
     "sidebar": {
-      "console": "全屏模式"
+      "console": "全屏模式",
+      "pin": "固定展开侧边栏",
+      "unpin": "取消固定侧边栏"
     },
     "status": {
       "installing": "安装中",
@@ -1269,7 +1442,9 @@
         "forward": "前进",
         "openInBrowser": "在浏览器中打开",
         "reload": "刷新页面",
-        "home": "前往商店主页"
+        "home": "前往商店主页",
+        "disableGameInput": "停用游戏输入并返回 Zero 导航",
+        "enableGameInput": "为页面启用键盘和控制器输入"
       }
     },
     "wine": {
@@ -1326,7 +1501,8 @@
       "gpt": "Game Porting Toolkit 由苹果公司开发，推荐用于搭载 M1+ 芯片的 Apple Silicon Mac，且对于使用 DX12 的新游戏效果最佳。",
       "wine-crossover": "Wine-Crossover 基于 Crossover 开源 Wine 项目，推荐用于 Intel Mac 以及 DX11 或更早版本的游戏。",
       "wine-staging-macos": "Wine-Staging-macOS 基于主线 Wine 项目，推荐用于 Intel Mac 以及 DX11 或更早版本的游戏，尤其是与 DXMT 工具配合使用时效果更佳。",
-      "proton-cachyos": "Proton-CachyOS 是由 CachyOS 团队维护的 Proton 变体，包含 DXVK-Sarek、D7VK 等额外工具。"
+      "proton-cachyos": "Proton-CachyOS 是由 CachyOS 团队维护的 Proton 变体，包含 DXVK-Sarek、D7VK 等额外工具。",
+      "proton-ge": "GE-Proton 是由 Glorious Eggroll 制作的 Proton 变体，需配合 umu 启动器使用（Zero 默认使用）。"
     },
     "emptyLibrary": {
       "noResults": "使用当前筛选器找不到结果。",
@@ -1365,7 +1541,11 @@
         "sectionActions": "选择“全屏模式”会进入全屏界面（支持游戏控制器）。选择“添加游戏”会启动向导，可以添加应用程序、可执行文件、脚本文件或网页 URL。",
         "actions": "该功能区可以：切换游戏库布局（网格/列表），切换首字母排序，优先显示已安装的游戏，启用首字母筛选，刷新你的游戏库，以及重新开始入门指南。",
         "empty": "您的游戏库目前为空。请使用侧边栏的“商店”进行登录，或者使用“添加游戏”加载任何您想读取的本地游戏，或者从“设置”里恢复 Zero 备份数据。",
-        "emptyTitle": "让我们把游戏库填满"
+        "emptyTitle": "让我们把游戏库填满",
+        "actionsTitle": "游戏库操作",
+        "filterControls": "类别和筛选都在这里。类别使用复选框，并显示已选数量。筛选涵盖商店、平台和显示选项，并显示已启用的数量。",
+        "filterControlsTitle": "类别与筛选",
+        "gameCardTitle": "您的游戏卡片"
       },
       "sidebar": {
         "version": "点击版本号查看更新日志；点击旁边的问号按钮可以重新访问此入门指南。",
@@ -1454,7 +1634,8 @@
         "discount": "最大折扣"
       },
       "aria": {
-        "rating": "评分 {{rating}}（满分10分）"
+        "rating": "评分 {{rating}}（满分10分）",
+        "pagination": "分页"
       },
       "error": "无法获取优惠信息，请稍后再试。",
       "empty": "目前没有游戏打折。",
@@ -1463,7 +1644,8 @@
       },
       "tabs": {
         "label": "商店",
-        "all": "所有商店"
+        "all": "所有商店",
+        "free": "免费游戏"
       },
       "titleMulti": "免费游戏与优惠",
       "currency": {
@@ -1473,7 +1655,20 @@
         "gmgDrmHint": "Green Man Gaming —— {{drm}} 激活码，无法在 Zero 内兑换",
         "gmgHint": "Green Man Gaming —— 用于外部商店的激活码，无法通过 Zero 激活安装",
         "humbleHint": "Humble Bundle —— 用于外部商店的激活码，无法通过 Zero 激活安装"
-      }
+      },
+      "affiliate": {
+        "message": "此列表来自 Heroic。其中指向 Green Man Gaming 和 Humble 的链接是 Heroic 的推广链接：通过它们购买，收益归 Heroic，而不是 Zero。",
+        "title": "推广链接"
+      },
+      "free": {
+        "empty": "目前没有免费游戏。",
+        "error": "无法加载免费游戏，请稍后再试。",
+        "loading": "正在加载免费游戏……",
+        "source": "免费游戏信息来自 GamerPower.com",
+        "until": "免费至 {{date}}"
+      },
+      "loading": "正在加载打折游戏……",
+      "noMatches": "没有符合当前筛选条件的游戏。"
     },
     "steamgriddb": {
       "error": {
@@ -1504,7 +1699,8 @@
         "navigate": "导航",
         "change_store": "切换商店",
         "hold_quit": "长按退出",
-        "toggle_installed": "勾选已安装"
+        "toggle_installed": "勾选已安装",
+        "change_page": "切换页面"
       },
       "launching": "启动中",
       "card": {
@@ -1539,7 +1735,8 @@
       "confirm": {
         "enter": "进入全屏模式",
         "message": "全屏模式是一套支持控制器操作的全屏界面。侧边栏与窗口边框将被隐藏。",
-        "title": "确认进入全屏模式？"
+        "title": "确认进入全屏模式？",
+        "remember": "记住我的选择"
       },
       "launchErrorNotLoggedIn": "游戏启动失败。您必须先登录 Steam。",
       "launchError": "游戏启动失败。请查询日志以了解详情。",
@@ -1650,20 +1847,52 @@
       },
       "step3": {
         "title": "全局设置",
-        "toggle": "导入全局设置"
+        "toggle": "导入全局设置",
+        "categories_one": "导入自定义类别（{{count}}）",
+        "categories_other": "导入自定义类别（{{count}}）",
+        "categoriesHint": "用备份中的自定义类别替换当前的类别。",
+        "none": "此备份不包含全局设置。",
+        "overwrite": "覆盖当前全局设置",
+        "overwriteBody": "默认关闭。启用后，会用备份中的设置替换当前的 Zero 设置。",
+        "playtime_one": "导入游戏时长和游戏记录（{{count}} 款游戏）",
+        "playtime_other": "导入游戏时长和游戏记录（{{count}} 款游戏）",
+        "playtimeHint": "用备份中的数据更新本地游戏记录，其他游戏保持不变。"
       },
       "step4": {
         "selectAll": "全选",
-        "selectAllGames": "选择所有游戏"
+        "selectAllGames": "选择所有游戏",
+        "deselectAll": "取消全选",
+        "filter": "筛选游戏",
+        "selected": "已选择 {{selected}} / {{total}}",
+        "title": "要导入的单个游戏设置",
+        "none": "没有符合筛选条件的游戏。"
       },
       "step5": {
-        "title": "商店登录信息"
+        "title": "商店登录信息",
+        "found": "备份中有",
+        "hint": "登录凭据会原样导入。如果登录已过期，下次打开商店时需要重新登录。",
+        "include": "包含",
+        "missing": "备份中没有"
       },
       "step6": {
         "prefixPath": "Wine 前缀",
         "wine-downloadable": "可下载",
         "wine-unavailable": "不可用",
-        "title": "库与系统"
+        "title": "库与系统",
+        "allGood": "所有安装路径和 Wine 版本在此系统上均存在。",
+        "downloadMissing": "导入后重新下载所选的缺失游戏",
+        "installedOKHint": "这些游戏曾安装在原系统上，其文件夹在本机上仍然存在。它们将按原样重新登记。",
+        "installedOKSummary_one": "已找到且可用的游戏（{{count}}）",
+        "installedOKSummary_other": "已找到且可用的游戏（{{count}}）",
+        "installPathsHint": "此系统上没有这些游戏的安装文件夹。请重新下载您需要的游戏。未勾选的游戏会以原来的（失效）路径保留在列表中。",
+        "installPathsSummary_one": "缺少安装路径的游戏（{{count}}）",
+        "installPathsSummary_other": "缺少安装路径的游戏（{{count}}）",
+        "prefixPathsHint": "选择如何处理每个前缀。改用默认前缀通常最简单。",
+        "prefixPathsSummary_one": "缺少 Wine 前缀的游戏（{{count}}）",
+        "prefixPathsSummary_other": "缺少 Wine 前缀的游戏（{{count}}）",
+        "wineHint": "这些版本曾安装在原系统上，但本机没有。请选择要下载的版本。已不再提供的版本无法选择。",
+        "wineSummary_one": "缺少的 Wine / Proton 版本（{{count}}）",
+        "wineSummary_other": "缺少的 Wine / Proton 版本（{{count}}）"
       },
       "steps": {
         "credentials": "商店登录信息",
@@ -1701,7 +1930,9 @@
         "hint": "将 Zero 设置、登录信息和游戏库打包为一个压缩文件，以便后续恢复数据，或迁移数据到另一台设备。",
         "done": "保存到",
         "failed": "导出失败",
-        "pickDir": "选择保存备份文件的位置"
+        "pickDir": "选择保存备份文件的位置",
+        "summary_one": "已包含 {{count}} / {{total}}",
+        "summary_other": "已包含 {{count}} / {{total}}"
       },
       "categories": "自定义分类",
       "import": {
@@ -1733,7 +1964,18 @@
       "validating": "正在验证……",
       "wizard-title": "导入 Zero 备份",
       "pick-backup": "选择一份 Zero 备份存档",
-      "different-platform": "与当前平台（{{current}}）不一致"
+      "different-platform": "与当前平台（{{current}}）不一致",
+      "created": "创建时间",
+      "step1": {
+        "found": "在 {{folder}} 中找到的备份",
+        "hint": "选择之前从 Zero 导出的备份压缩包（.zip）。默认文件夹中的备份列在下方。",
+        "none": "此文件夹中没有 Zero 备份。您仍可浏览其他位置。",
+        "placeholder": "未选择备份文件",
+        "title": "选择要导入的备份文件"
+      },
+      "step2": {
+        "title": "备份摘要"
+      }
     },
     "uncategorized": "未分类",
     "zoom": {
@@ -1765,8 +2007,15 @@
       "previous": "上一张",
       "loading": "正在加载图片",
       "expand": "全屏",
-      "close": "退出全屏"
-    }
+      "close": "退出全屏",
+      "roleDescription": "图片轮播",
+      "slide": "幻灯片"
+    },
+    "humble": {
+      "no_executable": "Zero 未找到这款 Humble 游戏的可执行文件。请在游戏设置中指定。",
+      "thirty_two_bit": "这款游戏是 32 位 Intel 版本，无法在此版本的 macOS 上运行。您可以在安装窗口中尝试通过 Wine 使用 Windows 版本。"
+    },
+    "progress": "进度"
   },
   "gamepage": {
     "box": {
@@ -1780,7 +2029,19 @@
       "move": {
         "message": "这可能需要很长的时间，你确定吗？",
         "path": "选择要移动的位置",
-        "title": "移动游戏安装"
+        "title": "移动游戏安装",
+        "steam-close": "如果 Steam 正在运行，会将其关闭。只有原本在运行时才会重新启动。",
+        "steam-destination": "目标位置",
+        "steam-no-destination": "没有其他 Steam 库文件夹可供移动此游戏。请先在 Steam 中添加驱动器。",
+        "steam-confirm": "移动",
+        "steam-duplicate": {
+          "keep-destination": "保留目标位置的副本",
+          "keep-source": "保留当前副本",
+          "message": "{{game}} 已安装在目标库中：\n{{destination}}\n\n您想保留哪个副本？另一个将被删除。",
+          "title": "游戏已安装"
+        },
+        "steam-source": "当前位置",
+        "steam-warning": "请注意，这可能需要很长时间。移动期间必须关闭 Steam。"
       },
       "no": "否",
       "repair": {
@@ -1795,7 +2056,8 @@
         "image": "选择图片"
       },
       "sideload": {
-        "exe": "选择可执行文件"
+        "exe": "选择可执行文件",
+        "launcher-exe": "选择启动器的可执行文件"
       },
       "stopInstall": {
         "keepInstalling": "继续安装",
@@ -1815,7 +2077,9 @@
         "prefix_warning": "此游戏的 Wine 前缀是默认前缀。如果你真的想删除它，你必须手动进行。",
         "dlc": "你要卸载此 \"{{title}}\" (DLC) 吗？",
         "cannotUninstallEpic": "安装 Epic 游戏时不能卸载其他 Epic 游戏。",
-        "gameIsRunning": "{{title}} 运行中。关闭此游戏来卸载它。"
+        "gameIsRunning": "{{title}} 运行中。关闭此游戏来卸载它。",
+        "steam_restart": "移除游戏时 Steam 会关闭，如果之前在运行则会重新启动。",
+        "shared_prefix_warning": "此游戏使用启动器的前缀，其他扫描到的游戏可能也在共用。要删除该前缀，请移除启动器本身。"
       },
       "update": {
         "message": "该游戏有更新，你想要现在更新吗？",
@@ -1884,7 +2148,9 @@
       "run-installer": {
         "subtitle": "这款游戏附带了一个安装程序，我需要先运行它才能开始玩游戏",
         "title": "运行安装程序"
-      }
+      },
+      "skip-waiting": "跳过等待",
+      "steamStore": "打开 Steam 页面"
     },
     "cloud_save_unsupported": "不支持",
     "disabled": "已禁用",
@@ -1921,7 +2187,18 @@
       "detailsSection": "详情",
       "appLogoAlt": "Zero 游戏启动器",
       "info": "信息",
-      "installation": "安装"
+      "installation": "安装",
+      "backgroundAlt": "{{title}} 图片",
+      "coverAlt": "{{title}} 封面",
+      "hiddenAchievement": "隐藏成就",
+      "logoAlt": "{{title}} 标志",
+      "openStorePage": "打开游戏页面",
+      "screenshots": "截图",
+      "showLess": "收起",
+      "hoursPlayedShort": "{{hours}} 小时",
+      "screenshotAlt": "{{title}} 截图 {{index}}",
+      "showMore": "显示更多",
+      "tabs": "游戏信息"
     },
     "gamecard": {
       "moving": "移动中",
@@ -1950,9 +2227,18 @@
       "steamdeck-compatibility-info": "SteamDeck 兼容性",
       "third-party-app": "第三方管理器",
       "steamdeck": {
-        "unsupported": "不支持"
+        "unsupported": "不支持",
+        "playable": "可玩",
+        "unknown": "未知",
+        "verified": "已验证"
       },
-      "scoreNotAvailable": "不可用"
+      "scoreNotAvailable": "不可用",
+      "developer": "开发商",
+      "dlc": {
+        "disabled": "已停用。点击启用",
+        "enabled": "已启用。点击停用",
+        "notBought": "未拥有"
+      }
     },
     "install": {
       "disk-space-left": "可用空间",
@@ -1972,8 +2258,42 @@
       "flatpak-path-not-writtable": "错误：沙盒无权访问此路径，将发生数据丢失。",
       "tabs": {
         "dlcs": "DLC",
-        "installation": "安装"
-      }
+        "installation": "安装",
+        "ariaLabel": "安装分区",
+        "components": "组件"
+      },
+      "free": "免费",
+      "humble-windows-warning": {
+        "continue": "继续",
+        "continue-no-again": "继续且不再显示",
+        "intro": "Humble Bundle 安装程序可能会显示自己的安装向导，或忽略在 Zero 中选择的安装路径。",
+        "pick_folder": "如果安装程序询问文件夹，请选择以下确切路径，以便 Zero 之后能找到游戏：",
+        "title": "即将安装 Humble Bundle 游戏"
+      },
+      "steam": {
+        "checking-windows-steam": "正在检查 Windows Steam……",
+        "install-steam": "安装 Steam",
+        "install-windows-steam": "安装 Windows Steam",
+        "open-settings": "打开 Steam 设置",
+        "open-windows-steam": "打开 Windows Steam",
+        "sign-in-windows-steam": "登录 Windows Steam",
+        "windows-installed": "Windows Steam 已安装。请先登录再安装游戏。",
+        "windows-not-installed": "未安装 Windows Steam。安装后即可在 macOS 上玩 Steam 游戏。",
+        "windows-not-signed-in": "登录 Windows Steam 以查找其库文件夹。",
+        "windows-sign-in-opened": "请在 Windows Steam 窗口中登录。",
+        "windows-signed-in": "已登录 Windows Steam。",
+        "windows-steam-open": "Windows Steam 已打开。请在该窗口中登录。",
+        "windows-unsupported": "此 Aurelia 版本无法运行 Windows Steam。"
+      },
+      "steam-windows-library": "Windows Steam",
+      "components": {
+        "required": "必需"
+      },
+      "linux-arm-native-warning": "原生 Linux 游戏是为 x86_64 构建的，在 ARM 上运行需要 FEX 等模拟器。建议安装 Windows 版本。",
+      "steam-no-libraries": "未找到 Steam 库文件夹。请先在 Steam 中添加驱动器。",
+      "steam-path": "安装路径（Steam 库）",
+      "steam-single-library": "此游戏将安装到您的 Steam 库中",
+      "wineprefix": "Wine 前缀"
     },
     "label": {
       "game": {
@@ -1983,7 +2303,8 @@
       "playing": {
         "start": "开始游戏",
         "stop": "游戏中（停止）",
-        "start_with_logs": "开始游戏（带日志）"
+        "start_with_logs": "开始游戏（带日志）",
+        "start_with_logs_hint": "启动游戏并记录详细日志，便于报告问题"
       },
       "saves": {
         "syncing": "存档同步中"
@@ -1991,7 +2312,8 @@
       "launching": "启动中",
       "winetricks": "正在安装 Winetricks 包",
       "redist": "正在安装可再发行组件",
-      "releaseDate": "发行日期"
+      "releaseDate": "发行日期",
+      "steam-family-share": "Steam 家庭共享"
     },
     "launch": {
       "default": "默认"
@@ -2002,7 +2324,8 @@
       "login": "登录",
       "title": "你未登录",
       "amazon": "你在 Zero 中未登录 Amazon 账号。不要使用商店页面进行登录，请点击下面的按钮：",
-      "zoom": "您在 Zero 中没有用 Zoom 账户登录。别用商店页面登录，请单击下面的按钮："
+      "zoom": "您在 Zero 中没有用 Zoom 账户登录。别用商店页面登录，请单击下面的按钮：",
+      "humble-bundle": "您尚未在 Zero 中登录 Humble Bundle 账户。请不要通过商店页面登录，请点击以下按钮："
     },
     "report_problem": "报告运行此游戏时出现的问题",
     "sdl": {
@@ -2023,40 +2346,152 @@
         "title": "游戏/应用标题",
         "broser": "浏览器网址",
         "useragent": "自定义 User Agent",
-        "fullscreen": "全屏启动（按 F11 退出）"
+        "fullscreen": "全屏启动（按 F11 退出）",
+        "game-executable": "游戏可执行文件",
+        "launcher-exe": "Zero 已识别此前缀中的可执行文件，但此条目必须启动启动器本身（{{title}}）。请勿在此选择游戏的可执行文件。之后可在启动器页面使用“扫描游戏”添加已安装的游戏。",
+        "launcher-exe-label": "启动器可执行文件",
+        "launcher-exe-placeholder": "启动器可执行文件",
+        "launcher-shortcuts-hint": "Zero 找到了以下可执行文件。请保持选中启动器（{{title}}）。之后可通过“扫描游戏”添加游戏。",
+        "launcher-shortcuts-title": "检测到的软件：请选择启动器",
+        "no-proton-shortcuts": {
+          "subtitle": "Zero 未检测到已安装的软件。请手动选择可执行文件。",
+          "title": "未找到快捷方式"
+        },
+        "proton-shortcuts": "检测到的软件",
+        "store-app": "或已安装的 Microsoft Store 应用",
+        "target": "要启动的内容：程序、脚本、快捷方式或链接",
+        "cover-hint": "封面/横幅图片（点击图片可在 SteamGridDB 上搜索）",
+        "image-hint": "方形图片（点击图片可在 SteamGridDB 上搜索）"
       },
       "placeholder": {
         "image": "粘贴图片 URL 或从计算机中选择一张",
         "title": "为你的游戏/应用添加标题",
         "url": "在此处粘贴游戏网址",
-        "useragent": "在这里写一个定制的 user agent，将用于此浏览器应用/游戏"
+        "useragent": "在这里写一个定制的 user agent，将用于此浏览器应用/游戏",
+        "store-app": "选择应用",
+        "target": "C:\\Games\\game.exe 或 uplay://launch/16232/1"
       },
       "step": {
         "compat": "兼容性",
         "finish": "完成",
         "images": "图片",
         "install": "安装",
-        "install-desc": "运行安装程序"
+        "install-desc": "运行安装程序",
+        "compat-desc": "Wine / Proton 设置",
+        "finish-desc": "可执行文件和选项",
+        "images-desc": "封面和横幅图片",
+        "meta": "元数据",
+        "meta-desc": "名称和平台"
       },
       "presets": {
         "step": {
           "install": "安装",
-          "options": "选项"
+          "options": "选项",
+          "install-desc": "下载并运行安装程序",
+          "install-options": "安装选项",
+          "install-options-desc": "静默安装",
+          "options-desc": "可执行文件和启动选项",
+          "setup": "设置",
+          "setup-desc": "Wine 前缀和版本"
         },
         "closing": {
-          "cancel": "继续安装"
+          "cancel": "继续安装",
+          "continue": "仍要关闭",
+          "message": "安装程序仍在运行。仍要关闭窗口吗？安装程序可能会继续在后台运行。",
+          "title": "安装仍在进行"
         },
         "retry": "重试",
         "badge-launcher": "启动器",
         "warning": {
-          "cancel": "取消"
+          "cancel": "取消",
+          "continue": "仍要继续"
         },
         "cancel": "取消",
         "installed": "已安装",
-        "add": "添加"
+        "add": "添加",
+        "add-again": "再次添加",
+        "badge-web": "网页应用",
+        "battlenet": {
+          "description": "暴雪的启动器，用于 World of Warcraft、Diablo、Overwatch 等游戏。"
+        },
+        "check-again": "再次检查",
+        "continue": "仍要继续",
+        "custom": {
+          "action": "自定义",
+          "description": "使用任意可执行文件、脚本或网址。",
+          "store-hint": "Epic、GOG 和 Amazon 游戏应在登录后从游戏库导入，而不是在此添加。",
+          "title": "添加自定义应用、游戏或脚本"
+        },
+        "detecting": "正在查找已安装的应用……",
+        "disclaimer-short": "预设会直接从厂商下载官方安装程序，不附带任何第三方软件。",
+        "done": "已找到可执行文件，您可以完成设置了。",
+        "downloading": "正在下载安装程序……",
+        "downloading-hint": "Zero 直接从厂商官方服务器下载 {{title}}，应用本身不附带任何内容。",
+        "ea-app": {
+          "description": "Electronic Arts 的 EA 游戏启动器。",
+          "note": "EA 应用需要较新的 Wine 版本。如果安装程序失败，请在设置步骤中尝试其他 Wine 或 Proton 版本。"
+        },
+        "error": {
+          "description": "Zero 无法完成 {{title}} 的设置。您可以重试或手动选择可执行文件。",
+          "title": "出错了"
+        },
+        "installed-warning": {
+          "message": "继续将再次运行预设，可能会重新安装或覆盖 {{prefix}} 中的文件。您可以在下一步更改前缀。",
+          "no-prefix-message": "继续将再次运行预设。您可以在下一步调整设置。",
+          "title": "{{title}} 已安装"
+        },
+        "macos-installer-notice": "macOS：安装程序最后会启动 {{title}}。由于安装程序不使用 Zero 的图形设置，该窗口可能一片空白。请将其关闭，完成设置，然后从 Zero 启动 {{title}}。",
+        "macos-requires-crossover": "macOS：此启动器需要商业版 CrossOver。免费的 Wine 版本可以安装它，但其窗口无法打开。",
+        "next-steps": "打开 {{title}}，登录并在其中安装游戏，然后返回此页面，使用“扫描游戏”将其添加到 Zero。",
+        "not-found": {
+          "description": "安装程序已完成，但 Zero 在 Wine 前缀中找不到 {{title}}。您可以重试或手动选择可执行文件。",
+          "title": "找不到已安装的应用"
+        },
+        "or-use-presets": "或使用我们的预设",
+        "prefix-warning": {
+          "message": "Zero 在 {{prefix}} 找到了现有前缀。继续将重复使用它。您可以在下一步更改。",
+          "title": "Wine 前缀已存在"
+        },
+        "preparing": "正在准备安装程序……",
+        "retry-interactive": "以交互方式运行安装程序",
+        "running": {
+          "description": "请在刚打开的窗口中完成安装。如果安装程序最后启动了 {{title}}，请将其关闭，以便 Zero 继续。您也可以现在继续并手动选择可执行文件。",
+          "title": "完成 {{title}} 的安装",
+          "waiting-log": "正在等待安装程序输出……"
+        },
+        "scan-platform-note": "目前仅支持在 Linux 和 macOS 上扫描已安装的游戏。在 Windows 上请暂时手动添加游戏。",
+        "select-manually": "手动选择可执行文件",
+        "silent-install": {
+          "description": "运行安装程序时不显示其窗口。如果静默安装失败，请关闭此选项。",
+          "title": "静默安装"
+        },
+        "subtitle": "从预设开始，或添加您自己的可执行文件或网址。",
+        "title": "添加游戏或应用",
+        "ubisoft-connect": {
+          "description": "育碧的启动器，用于 Assassin's Creed、Far Cry 等游戏。",
+          "note": "Ubisoft Connect 对 Wine 版本较为挑剔。如果无法启动，请尝试其他版本。"
+        },
+        "xbox-cloud": {
+          "description": "在专用的全屏窗口中从云端畅玩 Xbox 游戏。",
+          "note": "Xbox Cloud Gaming 官方支持 Windows 和 macOS 上的 Edge 与 Chrome。在 Linux 上，Microsoft 可能会阻止串流，手柄支持取决于您的系统。"
+        }
       },
       "advanced": {
-        "title": "高级"
+        "title": "高级",
+        "hint": "可选。安装前可配置 Wine 依赖项、UMU GAMEID 和环境变量。",
+        "umu-info": "UMU 使用 GAMEID 来应用 Proton 修复和商店元数据。当 UMU 数据库中没有该游戏或启动器时请设置。",
+        "umu-placeholder": "留空则使用默认值",
+        "winetricks": "运行 winetricks",
+        "winetricks-description": "在所选前缀中安装 Wine 依赖项。安装程序以及之后的应用都会使用它们。"
+      },
+      "images": {
+        "heading": "选择游戏封面",
+        "preview": "预览",
+        "subheading": "选择方形封面和横幅图片，或在 SteamGridDB 上搜索"
+      },
+      "install": {
+        "installing": "正在安装 {{title}}……",
+        "waiting-log": "正在等待安装程序输出……"
       }
     },
     "specs": {
@@ -2094,7 +2529,9 @@
       "unavailable": "不可用",
       "moving-preparing": "准备中",
       "moving-short": "移动中",
-      "removed": "已移除"
+      "removed": "已移除",
+      "delisted": "已下架",
+      "paused": "已暂停"
     },
     "submenu": {
       "addShortcut": "添加快捷方式",
@@ -2126,9 +2563,22 @@
       "nodlcs": "无 DLC 可用",
       "redMod": {
         "collapsible": "REDmod 集成",
-        "enable": "启用模组"
+        "enable": "启用模组",
+        "move": "移动 {{mod}}",
+        "help": {
+          "detected": "下方列表包含 REDmod 检测到的所有模组。",
+          "enable": "“启用模组”决定启动游戏时是否加载模组。模组部署日志包含在游戏日志中。",
+          "one": "至少需要启用一个模组。",
+          "order": "可以调整模组顺序，这会改变加载顺序。如果两个模组修改同一文件，以列表中靠下的为准。"
+        }
       },
-      "versionCollapsable": "游戏版本"
+      "versionCollapsable": "游戏版本",
+      "dlcsCollapsible": "DLC",
+      "steam": {
+        "noInfo": "Aurelia 无法列出此游戏的语言。请检查是否已登录 Steam。",
+        "noLanguages": "更改 Steam 游戏的语言需要更新版本的 Aurelia。",
+        "oneLanguage": "此游戏仅提供一种语言。"
+      }
     },
     "third-party-managed": {
       "header": "此游戏由第三方程序管理",
@@ -2166,7 +2616,27 @@
     },
     "itchio": {
       "status": {
-        "free": "免费"
+        "free": "免费",
+        "bundle": "捆绑包",
+        "unowned": "未拥有"
+      },
+      "catalog": {
+        "added": {
+          "title": "已添加到您的目录",
+          "message": "游戏已添加到您在 itch.io 上的收藏夹。"
+        },
+        "failed": {
+          "title": "无法添加到您的目录"
+        }
+      },
+      "import": {
+        "warning": "由 itch.io 应用安装的文件夹会完整导入，包括更新。对于其他文件夹，Zero 无法检查更新，卸载时也不会删除游戏文件。"
+      },
+      "locked": {
+        "add": "添加到目录",
+        "message": "Zero 无法安装此游戏，因为您尚未拥有它，且它在 itch.io 上不是免费的。您可以将其添加到 itch.io 目录，以便保留在此游戏库中。",
+        "open": "在 itch.io 上打开",
+        "title": "在 Zero 中不可用"
       }
     },
     "steam": {
@@ -2175,15 +2645,66 @@
         "installInfo": "下载大小",
         "launchOptions": "启动选项",
         "storeInfo": "商店信息"
+      },
+      "loggedOut": {
+        "failed": "获取 {{data}} 失败。",
+        "message": "在线功能可能无法使用。",
+        "title": "Zero 未登录 Steam 账户"
       }
     },
     "store_status_warning": {
-      "cancel": "取消"
+      "cancel": "取消",
+      "agree": "我同意",
+      "delisted": "{{title}} 已从 Steam 下架。\n\n它应该仍能运行，但可能不再获得更新。",
+      "removed": "{{title}} 已从 Steam 移除。\n\n在线功能可能无法使用，游戏本身也可能无法运行。",
+      "title": "注意"
     },
     "scan-games": {
       "button": "扫描已安装的游戏",
       "cancel": "取消",
-      "title": "扫描已安装的游戏"
+      "title": "扫描已安装的游戏",
+      "add-selected": "添加所选项",
+      "adding": "正在添加……",
+      "empty": "未找到已安装的游戏。请通过 {{launcher}} 安装游戏，然后重新扫描。",
+      "error": {
+        "add": "无法添加所选游戏：{{error}}",
+        "generic": "无法扫描启动器前缀：{{error}}",
+        "prefix-not-found": "未找到 {{launcher}} 使用的 Wine 前缀。",
+        "registry-not-found": "无法读取此前缀的 Wine 注册表。",
+        "title": "无法添加游戏",
+        "unsupported-platform": "仅支持在 Wine/Proton 前缀中扫描已安装的游戏。"
+      },
+      "launch-direct": "直接运行可执行文件",
+      "launch-via": "通过 {{launcher}} 启动",
+      "loading": "正在扫描前缀……",
+      "missing": {
+        "banner": "仍在您的 Zero 游戏库中，但已不再由 {{launcher}} 安装：",
+        "confirm-message": "这些游戏已从 {{launcher}} 中移除，但仍在您的 Zero 游戏库中：",
+        "confirm-title": "从 Zero 中移除？",
+        "failed": "无法从 Zero 中移除游戏：{{error}}",
+        "remove": "从 Zero 中移除",
+        "removing": "正在移除……",
+        "title": "已不再安装的游戏"
+      },
+      "rescan": "重新扫描",
+      "select": "选择 {{title}}",
+      "subtitle": "{{launcher}} 在此前缀中安装的游戏：",
+      "success": {
+        "message_one": "游戏已添加到您的游戏库。",
+        "message_other": "已将 {{count}} 款游戏添加到您的游戏库。",
+        "none": "没有添加新游戏，它们已在您的游戏库中。",
+        "title": "已添加到您的游戏库"
+      },
+      "added": "已添加",
+      "button-short": "扫描游戏"
+    },
+    "add-games": {
+      "add_one": "添加 {{count}} 款游戏",
+      "add_other": "添加 {{count}} 款游戏",
+      "added": "已在您的游戏库中：",
+      "files": "选择文件",
+      "hint": "将快捷方式、程序或脚本拖放到 Zero 的任意位置，或在此处选择。Zero 会自动查找封面。",
+      "title": "添加多款游戏"
     }
   },
   "login": {
@@ -2194,7 +2715,8 @@
       "copied": "已复制！",
       "error": "错误，请尝试其他代码",
       "loading": "加载中",
-      "close": "关闭"
+      "close": "关闭",
+      "itchio_error": "出错，请尝试其他 API 密钥"
     },
     "message": {
       "part1": "为了登录并安装游戏，你需要按以下步骤操作：",
@@ -2206,6 +2728,45 @@
       "part7": "授权码",
       "part8": "到下面的输入框中并单击登录按钮。"
     },
-    "welcome": "欢迎你！"
+    "welcome": "欢迎你！",
+    "itchio": {
+      "instructions": "如果常规的 itch.io 登录无效，可以改用个人 API 密钥。请访问 itch.io 的 API 密钥页面，生成密钥并粘贴到下方。",
+      "paste_and_login": "从剪贴板粘贴并登录",
+      "api_key_placeholder": "粘贴您的 API 密钥"
+    },
+    "sid": {
+      "paste_and_login": "从剪贴板粘贴并登录",
+      "placeholder": "在此粘贴 SID 代码"
+    },
+    "steam": {
+      "accountName": "使用账户名登录",
+      "error": "登录失败。请检查您的凭据和 Steam 令牌验证码。",
+      "guard": {
+        "device": "输入您的 Steam 令牌验证码",
+        "deviceConfirmation": "请在 Steam 手机应用中批准此次登录。",
+        "email": "输入发送到您邮箱的验证码",
+        "placeholder": "Steam 令牌验证码"
+      },
+      "loadingLibrary": "已登录，正在加载您的游戏库……",
+      "notice": {
+        "agree": "我同意",
+        "text": "使用此功能必须安装 Steam 客户端。\n\nSteam 支持是新功能，因此部分游戏可能无法启动，包括 Half-Life 2 等 Valve 制作的游戏。\n\n在线游戏可能需要运行 Steam 客户端，带有反作弊的游戏很可能无法使用。\n\n请在 GitHub 上报告问题。",
+        "title": "注意"
+      },
+      "qr": {
+        "caption": "使用 Steam 手机应用扫码登录",
+        "denied": "登录已在 Steam 手机应用中被拒绝。",
+        "error": "扫码登录失败，请重试。",
+        "expired": "二维码在批准前已过期，请重试。",
+        "offline": "无法连接 Steam。请检查您的网络连接。",
+        "scanned": "已扫描。请在 Steam 手机应用中批准登录。",
+        "title": "或扫码登录"
+      },
+      "username": "用户名",
+      "welcome": "登录 Steam",
+      "password": "密码",
+      "signingIn": "正在登录……",
+      "submitCode": "提交验证码"
+    }
   }
 }

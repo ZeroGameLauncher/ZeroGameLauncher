@@ -9,8 +9,14 @@
       "titles_always_visible": "라이브러리에 항상 제목 표시",
       "content_font_family_default": "콘텐츠 글꼴 패밀리 (기본값: {{fontFamily}})",
       "section": {
-        "library": "라이브러리"
-      }
+        "library": "라이브러리",
+        "appearance": "모양",
+        "motion": "움직임 및 상호작용"
+      },
+      "subtitle": "Zero의 모양과 동작을 조정합니다",
+      "actions_font_family_default": "작업 글꼴 모음(기본값: {{fontFamily}})",
+      "disable_animations": "UI 애니메이션 비활성화",
+      "disable_smooth_scrolling": "부드러운 스크롤 비활성화(다시 시작 필요)"
     },
     "add_game": "게임 추가",
     "anticheat": {
@@ -19,7 +25,16 @@
       "source": "출처",
       "status": "상태",
       "title": "안티치트 소프트웨어가 포함된 게임",
-      "multiplayer_may_not_work": "멀티플레이어 기능이 안티치트 지원이 거부되거나 중단되어 작동하지 않을 수 있습니다."
+      "multiplayer_may_not_work": "멀티플레이어 기능이 안티치트 지원이 거부되거나 중단되어 작동하지 않을 수 있습니다.",
+      "fortnite_linux": {
+        "body": "Epic이 Fortnite에서 Linux용 Easy Anti-Cheat를 활성화했습니다. Epic의 요구 사항을 충족하는 시스템에서는 Zero에서 Proton으로 Fortnite를 실행할 수 있습니다. 요구 사항은 Secure Boot(배포판의 키 사용), TPM 2.0, IOMMU 활성화입니다.",
+        "caveat": "Fortnite는 아직 Steam Deck과 SteamOS를 지원하지 않습니다.",
+        "continue_installation": "설치 계속",
+        "guide": "Epic의 Linux 설정 안내 읽기",
+        "title": "Linux에서 Fortnite 실행(베타)",
+        "tracker_note": "AreWeAntiCheatYet에는 Fortnite가 아직 지원되지 않는 것으로 표시될 수 있습니다."
+      },
+      "removed": "안티치트 제거됨"
     },
     "app-update": {
       "available": "Zero 업데이트",
@@ -80,7 +95,34 @@
         },
         "moving": "게임 이동 중 오류 {{error}}",
         "legendary": {
-          "generic": "오류가 발생했습니다! 에픽 계정에서 로그아웃하고 로그인해 보세요. {{newline}}  {{error}}"
+          "generic": "오류가 발생했습니다! 에픽 계정에서 로그아웃하고 로그인해 보세요. {{newline}}  {{error}}",
+          "unreachable": "Epic 서버에 연결할 수 없습니다. 인터넷 연결을 확인하고 나중에 다시 시도하세요. 자세한 내용은 로그에 있습니다."
+        },
+        "steam": {
+          "exe-not-found": "{{path}}에서 게임 실행 파일을 찾을 수 없습니다",
+          "language-change": "{{game}}의 언어를 변경할 수 없습니다",
+          "language-change-unknown": "Aurelia가 이유를 알려 주지 않았습니다. 자세한 내용은 Steam 로그에 있습니다.",
+          "no-windows-build": "이 Steam 게임에는 Windows용 실행 항목이 없습니다.",
+          "wine-not-ready": "이 게임의 Wine이 올바르게 구성되지 않았습니다.",
+          "running": "Steam이 실행 중입니다. Steam을 닫고 다시 시도하거나, Steam을 한 번 다시 시작하면 Steam 실행 중에도 Zero가 바로 가기를 관리할 수 있습니다.",
+          "running-gamemode": "이 기기에서 Zero가 Steam 바로 가기를 관리하려면 Steam을 한 번 다시 시작해야 합니다. Steam을 다시 시작한 후 다시 시도하세요."
+        },
+        "steam-move-no-library": "게임을 이동할 Steam 라이브러리 폴더를 선택하세요.",
+        "steam-platform-switch": {
+          "title": "게임 버전을 전환할 수 없습니다"
+        },
+        "steam-running": "Steam이 실행 중입니다. Steam을 닫고 다시 시도하세요.",
+        "dxmt": {
+          "message": "DXMT 다운로드 오류! 연결을 확인하세요!",
+          "title": "DXMT 다운로드 오류"
+        },
+        "executableNotFound": "실행 파일을 찾을 수 없음",
+        "executableNotFoundMessage": "이 게임의 실행 파일을 찾을 수 없습니다. 게임 설정에서 직접 지정하세요.",
+        "remove": {
+          "steam": {
+            "body": "Steam에서 {{game}}을(를) 제거하지 못했습니다:{{newLine}} {{error}}",
+            "title": "Steam에서 게임 제거 오류"
+          }
         }
       },
       "no": "아니오",
@@ -144,6 +186,19 @@
             "title": "정말 나가겠습니까?",
             "message": "저장되지 않은 진행 상황은 손실될 수 있음"
           }
+        },
+        "itchio": {
+          "installer": {
+            "message": "\"{{title}}\"의 실행 파일이 설치 프로그램으로 감지되었습니다({{exe}}).\n\nZero가 이를 자동으로 실행하여 다음 위치에 게임을 설치합니다:\n{{path}}\n\n이후 게임이 실행되지 않으면 게임 설정 > 고급 > 다른 EXE에서 실제 게임 실행 파일을 선택하세요.\n\n계속 실행할까요?",
+            "title": "설치 프로그램 감지됨"
+          }
+        },
+        "steam": {
+          "dlcChangeFailed": "Steam이 {{attempts}}번 시도했지만 {{ids}}의 DLC 변경을 적용하지 못했습니다. DLC를 다시 켜거나 꺼서 재시도하세요."
+        },
+        "rosetta": {
+          "message": "Apple Silicon 칩이 있는 macOS에서 Zero를 올바르게 실행하려면 Rosetta가 필요합니다. macOS 터미널에서 다음 명령으로 설치하세요: \"softwareupdate --install-rosetta\". 그런 다음 Zero를 다시 시작하세요.",
+          "title": "Rosetta를 찾을 수 없음"
         }
       },
       "wineprefix": "와인 설치 경로 폴더 선택",
@@ -152,13 +207,37 @@
       "choose-nile-binary": "나일 바이너리 선택",
       "cancel": "취소",
       "saveConflict": {
-        "cancel": "취소"
-      }
+        "cancel": "취소",
+        "detail": "이 PC의 저장 데이터를 사용하면 클라우드 사본이 영구적으로 대체됩니다. 클라우드 저장은 로컬 백업에 포함되지 않습니다.",
+        "keepCloud": "클라우드 저장 사용",
+        "keepLocal": "이 PC의 저장 사용",
+        "message": "{{game}}의 클라우드 저장과 로컬 저장이 서로 다릅니다. 유지할 사본을 선택하세요.",
+        "title": "저장 충돌"
+      },
+      "apply": "적용",
+      "choose-aurelia-binary": "Aurelia 바이너리 선택",
+      "move": {
+        "steam-destination": "대상 위치(Steam 라이브러리)"
+      },
+      "steam": {
+        "cloudConflict": {
+          "keepCloud": "클라우드 저장 사용",
+          "keepLocal": "로컬 저장 사용",
+          "message": "{{game}}의 클라우드 저장과 로컬 저장이 서로 다릅니다. 유지할 사본을 선택하세요:\n\n{{files}}",
+          "title": "Steam 클라우드 저장 충돌"
+        },
+        "cloudIncomplete": {
+          "message": "{{game}}의 클라우드 저장을 모두 다운로드하지 못해 이 PC의 저장이 불완전합니다. 지금 플레이하면 클라우드에 있는 누락된 진행 상황을 덮어쓸 수 있습니다.\n\n{{details}}",
+          "title": "Steam 클라우드 저장이 불완전함"
+        }
+      },
+      "windowsSteamPrefix": "Windows Steam 접두사 폴더 선택"
     },
     "button": {
       "cancel": "취소",
       "continue": "계속",
-      "close": "닫기"
+      "close": "닫기",
+      "backToLibrary": "라이브러리로 돌아가기"
     },
     "controller": {
       "hints": {
@@ -178,7 +257,14 @@
         "select": "선택",
         "space": "스페이스",
         "update_game": "게임 업데이트",
-        "exit": "나가기"
+        "exit": "나가기",
+        "switch_tab": "탭 전환",
+        "toggle": "전환",
+        "move_focus": "초점 이동",
+        "next_page": "다음 페이지",
+        "previous_page": "이전 페이지",
+        "search": "검색",
+        "url_bar": "주소창"
       }
     },
     "download-manager": {
@@ -187,16 +273,33 @@
         "update": "업데이트"
       },
       "label": {
-        "speed": "다운로드"
+        "speed": "다운로드",
+        "disk-write": "디스크 쓰기"
       },
       "link": "다운로드",
       "queue": {
         "end-time": "완료됨",
         "queue-time": "추가됨",
         "type": "유형",
-        "status": "상태"
+        "status": "상태",
+        "move-down": "아래로 이동",
+        "move-up": "위로 이동"
       },
-      "title": "다운로드"
+      "title": "다운로드",
+      "empty": {
+        "current": "설치하거나 업데이트하는 게임의 진행 상황이 여기에 표시됩니다.",
+        "queue": {
+          "description": "다른 다운로드가 진행되는 동안 시작한 다운로드는 여기에서 대기합니다.",
+          "title": "대기열이 비어 있습니다"
+        }
+      },
+      "limit": {
+        "label": "다운로드 제한",
+        "short": "제한 {{value}}",
+        "tooltip": "다운로드 제한: {{limit}} (≈ {{speed}})",
+        "unlimited": "무제한"
+      },
+      "pageSubtitle": "현재 설치 중인 항목, 다음 항목, 완료된 항목"
     },
     "epic": {
       "offline-notification-body": "에픽 게임즈 서버가 오프라인 상태이므로 온라인 서비스가 완전히 작동하지 않을 수 있습니다!",
@@ -204,9 +307,47 @@
     },
     "error": {
       "context": {
-        "game": "게임"
+        "game": "게임",
+        "runner": "실행기",
+        "store": "스토어",
+        "error": "오류"
       },
-      "unknown-error": "알수 없는 오류"
+      "unknown-error": "알수 없는 오류",
+      "back-to-library": "라이브러리로 돌아가기",
+      "boundary": {
+        "subtitle": "Zero가 이 화면을 끝까지 불러오지 못했습니다. 보통 다시 불러오면 해결됩니다.",
+        "title": "문제가 발생했습니다"
+      },
+      "copy-failed": "복사할 수 없습니다. 다시 시도하거나 로그 폴더를 여세요.",
+      "copy-report": "오류 보고서 복사",
+      "download-report": "오류 보고서 다운로드",
+      "install-info": {
+        "description": "{{store}}에서 {{game}}의 설치 정보를 불러올 수 없습니다.",
+        "still-unavailable": "아직 사용할 수 없습니다. '더 보기'에서 라이브러리 새로 고침이나 캐시 지우기를 시도하세요.",
+        "title": "설치 정보를 사용할 수 없음",
+        "try-again": "다시 시도",
+        "trying-again": "다시 시도하는 중…"
+      },
+      "more-actions": "추가 작업",
+      "open-log-folder": "로그 폴더 열기",
+      "page": {
+        "subtitle": "Zero의 나머지 부분은 정상적으로 작동합니다. 라이브러리로 돌아가거나 이 페이지를 다시 시도하세요.",
+        "title": "이 페이지를 불러올 수 없습니다"
+      },
+      "preparing-report": "준비 중…",
+      "recovery": "보통 라이브러리를 새로 고치면 해결됩니다. 해결되지 않으면 캐시를 지우거나 Zero를 초기화하세요.",
+      "reload": "Zero 다시 불러오기",
+      "report-copied": "오류 보고서를 복사했습니다. GitHub 이슈에 붙여넣으세요.",
+      "report-copied-no-log": "Zero 로그 없이 오류 보고서를 복사했습니다(로그를 찾을 수 없음).",
+      "report-download-failed": "보고서를 다운로드할 수 없습니다. 다시 시도하세요.",
+      "report-downloaded": "오류 보고서를 다운로드했습니다. GitHub 이슈에 첨부하세요.",
+      "report-issue": "GitHub에 신고",
+      "reset-app": {
+        "message": "Zero를 초기화하면 Zero 설정과 게임별 설정이 제거되고 앱이 다시 시작됩니다. 설치된 게임, 게임 접두사, 다운로드한 파일, 스토어 로그인은 유지됩니다."
+      },
+      "retry-page": "이 페이지 다시 시도",
+      "show-full-message": "전체 메시지 표시",
+      "technical-details": "기술 세부 정보"
     },
     "favourites": "즐겨찾기",
     "game": {
@@ -215,7 +356,15 @@
       "modify": "설치 수정",
       "settings": "게임 설정",
       "drm": {
-        "none": "DRM을 찾을 수 없음"
+        "none": "DRM을 찾을 수 없음",
+        "noneHint": "Steam DRM이나 타사 DRM 표시를 찾지 못했습니다. 그렇다고 Steam 없이 실행된다는 보장은 없습니다.",
+        "noSteam": "Steam DRM 없음",
+        "noSteamHint": "Steam DRM을 찾지 못했습니다. 타사 DRM은 확인하지 않았습니다.",
+        "steam": "Steam DRM",
+        "steamHint": "Steam DRM이 감지되었습니다. 이 게임에는 Steam 클라이언트가 필요합니다.",
+        "steamworks": "Steam 필요",
+        "steamworksHint": "Steamworks API가 감지되었습니다. 이 게임에는 Steam 클라이언트가 필요할 수 있습니다.",
+        "thirdParty": "타사 DRM"
       }
     },
     "generic": {
@@ -238,7 +387,17 @@
       "only": "전용",
       "show_third_party_managed_only": "타사 관리만 표시",
       "show_support_offline_only": "오프라인 지원만 표시",
-      "platforms": "플랫폼"
+      "platforms": "플랫폼",
+      "categories_selected_other": "카테고리 {{count}}개 선택됨",
+      "display": "표시",
+      "filters_applied_other": "필터 {{count}}개 적용됨",
+      "hidden": "숨김",
+      "non_available": "이용 불가",
+      "show_bundles_only": "번들 게임",
+      "show_itchio_software_only": "Itch.io 소프트웨어 및 에셋",
+      "show_steam_owned_only": "보유한 Steam 게임만 표시",
+      "show_free_only": "무료",
+      "show_updates_only": "업데이트가 있는 게임만 표시"
     },
     "help": {
       "amdfsr": "AMD의 FSR 기술은 전체화면 모드에서 저해상도를 업스케일링하여 프레임 향상에 도움을 줍니다. 약간의 성능을 잃으며 이미지 품질은 5에서 1로 갈수록 증가합니다. 사용하면 성능이 향상될 수도 있습니다.",
@@ -291,7 +450,11 @@
         "gameWidth": "게임에서 사용하는 너비 해상도입니다. gamescope는 16:9 화면비를 가정합니다.",
         "gameHeight": "게임에서 사용하는 높이 해상도입니다. gamescope는 16:9 화면비를 가정합니다.",
         "upscaleMethod": "gamescope가 사용해야 하는 업스케일링 방법입니다.",
-        "upscaleWidth": "gamescope에서 사용하는 폭 해상도입니다. 16:9 화면비가 가정됩니다."
+        "upscaleWidth": "gamescope에서 사용하는 폭 해상도입니다. 16:9 화면비가 가정됩니다.",
+        "adaptiveSync": "디스플레이가 지원하면 게임 창에 가변 주사율을 사용합니다.",
+        "hdr": "gamescope에 HDR 출력을 요청합니다. 디스플레이, 컴포지터, 게임이 모두 HDR을 지원해야 합니다.",
+        "windowType": "gamescope가 게임 창을 표시하는 방식입니다.",
+        "forceGrabCursor": "커서 표시 여부에 따라 바꾸지 않고 항상 상대 마우스 모드를 사용합니다. (프로그램이 계속 포커스를 잃을 때 유용)"
       },
       "content": {
         "customThemesPath": "위키를 확인해 보세요.",
@@ -310,8 +473,27 @@
       "dxvknvapi": "DXVK-NVAPI는 DXVK와 리눅스 기본 NVAPI를 기반으로 구축된 NVAPI 구현으로, Nvidia GPU에서 DLSS를 사용할 수 있도록 해줍니다.",
       "dxfpslimit": "DirectX 게임(9-12)의 프레임 속도 제한을 설정합니다",
       "nvidiaprime": {
-        "details": "전용 그래픽 카드를 사용하여 다중 GPU 시스템에서 게임을 렌더링합니다. 렌더링에 별도의 GPU를 사용하는 게임용 노트북이나 데스크탑에서만 필요(엔비디아 옵티머스, AMD 크로스파이어)"
-      }
+        "details": "전용 그래픽 카드를 사용하여 다중 GPU 시스템에서 게임을 렌더링합니다. 렌더링에 별도의 GPU를 사용하는 게임용 노트북이나 데스크탑에서만 필요(엔비디아 옵티머스, AMD 크로스파이어)",
+        "link": "위키에서 자세한 내용 보기"
+      },
+      "aureliaLinuxRuntime": "Aurelia는 Steam이 사용하는 것과 같은 컨테이너에서 Steam 게임을 실행합니다. 다른 런타임을 선택하거나, 시스템에서 직접 실행하려면 '없음'을 선택하세요. 다음 실행부터 적용됩니다.",
+      "backupSaves": "백업은 변경분만 저장되며 기본 설치 경로의 Saves_Backup 폴더에 보관됩니다",
+      "custom_themes_path": "신뢰할 수 없는 출처의 CSS 파일을 사용하지 마세요.",
+      "disableNTSync": "NTSync는 커널 6.14 이상에서 자동으로 활성화됩니다. 비활성화는 특정 게임의 문제를 해결할 때만 유용합니다.",
+      "disableProtonFixes": "Proton 수정 사항 때문에 게임이 작동하지 않을 때 사용하세요. umu가 적용하는 수정에만 영향을 주며 Proton 자체에는 영향이 없습니다.",
+      "dlssUpgrade": "GE-Proton 또는 Proton-CachyOS와 NVIDIA RTX GPU가 필요합니다. Valve Proton은 이 변수를 무시합니다.",
+      "fsr4Upgrade": "GE-Proton, Proton-CachyOS 또는 umu-protonfixes가 필요합니다. Valve Proton에는 업데이트된 DLL이 이미 포함되어 있을 수 있습니다.",
+      "fsync": "Fsync는 NTSync를 사용할 수 없을 때만 대신 사용됩니다. 예: 6.14보다 오래된 커널, /dev/ntsync를 사용할 수 없는 경우.",
+      "hdrMode": "'자동'은 게임과 컴포지터가 HDR을 조율합니다. '강제'는 HDR 여유 범위를 보고하지 않는 컴포지터(예: KDE Plasma, Hyprland)에서 유용합니다. '끄기'는 색이 바래거나 화면이 깨지는 게임에서 HDR을 비활성화합니다.",
+      "nvapiMode": "Proton은 기본적으로 NVAPI를 활성화합니다. NVIDIA가 아닌 GPU에서 게임이 충돌하거나 멈추면 끄고, DLSS를 자동으로 활성화하지 않는 게임에서는 강제로 켜세요.",
+      "steamruntime": "네이티브 Linux 게임을 Steam Linux Runtime 컨테이너에서 실행합니다. 전역 기본값은 따로 설정하지 않은 게임에 적용됩니다. Proton 게임은 자동으로 umu를 통해 실행됩니다.",
+      "umuGameId": "UMU는 GAMEID를 사용하여 Proton 수정 사항과 스토어 정보를 적용합니다. 게임이 UMU 데이터베이스에 없거나 잘못된 수정이 적용될 때만 설정하세요.",
+      "useOptiScaler": "GE-Proton, Proton-CachyOS 또는 umu-protonfixes가 필요합니다. AMD GPU에서 DLSS만 제공하는 게임에 FSR 4를 사용할 때 유용합니다.",
+      "advertiseAvxForRosetta": "Apple Silicon Mac에서 Rosetta로 Windows 게임을 실행할 때 AVX 명령어 집합 지원을 활성화합니다. Death Stranding처럼 AVX 지원이 필요한 일부 게임에 필요할 수 있습니다.",
+      "download_proton_steam": "활성화하면 GE-Proton을 Zero 기본 경로 대신 Steam 호환성 도구 폴더에 직접 다운로드합니다. 위의 '기본 Steam 경로' 설정에 지정된 경로를 사용합니다.",
+      "hide-window-on-protocol-launch": "'Steam에 추가' 같은 외부 바로 가기로 게임을 실행할 때 Zero 창을 숨긴 상태로 유지합니다.",
+      "wine-wayland": "Wine-Wayland 드라이버를 사용하면 게임이 Wayland 디스플레이 프로토콜에서 기본적으로 실행됩니다. 아직 실험적이며 일부 게임이 작동하지 않을 수 있습니다. GE-Proton과 Proton-CachyOS에서는 PROTON_ENABLE_WAYLAND를 사용하며, Valve Proton은 이를 무시할 수 있습니다.",
+      "WoW64": "새로운 WoW64 모드는 32비트 호스트 라이브러리 없이 64비트 Wine 접두사에서 32비트 Windows 게임을 실행합니다. Wine 11에서 완전히 지원되지만 Proton에서는 아직 직접 켜야 합니다."
     },
     "info": {
       "app": {
@@ -330,11 +512,17 @@
         "message": "와인은 WINEPREFIX라고 하는 것을 사용하여 윈도우즈 응용 프로그램을 캡슐화합니다. 이 설치 경로에는 와인 구성 파일과 C:(윈도우즈 OS의 주 디스크)의 파일 계층 구조가 재현되어 있습니다. C: 드라이브의 이 재현에는 와인트릭스를 통해 설치된 게임 저장 파일과 종속성이 저장됩니다."
       },
       "wine-path-invalid": "와인 경로가 잘못되었으므로, 다른 경로를 선택해 주세요.",
-      "wine-path-none-found": "와인 버전을 찾을 수 없으므로, 와인 관리자에서 다운로드"
+      "wine-path-none-found": "와인 버전을 찾을 수 없으므로, 와인 관리자에서 다운로드",
+      "steam-wineprefix": "Proton은 이 폴더 안의 pfx 폴더에 접두사를 보관합니다. 비워 두면 게임이 설치된 Steam 라이브러리에서 Steam이 이 게임에 사용하는 폴더를 사용합니다."
     },
     "install": {
       "anticheat": {
-        "details": "세부 사항"
+        "details": "세부 사항",
+        "hideDetails": "세부 정보 숨기기"
+      },
+      "dlc": {
+        "selectAllDescription": "이 게임에서 사용할 수 있는 모든 DLC를 선택합니다.",
+        "title": "설치할 항목 선택"
       }
     },
     "label": {
@@ -347,7 +535,12 @@
       "toggleLayout": {
         "grid": "격자 레이아웃으로 전환",
         "list": "목록 레이아웃으로 전환"
-      }
+      },
+      "alphabetFilter": "첫 글자로 필터링",
+      "backToTop": "맨 위로",
+      "gamesCount_other": "게임 {{count}}개",
+      "hideAlphabetFilter": "알파벳 필터 숨기기",
+      "showAlphabetFilter": "알파벳 필터 표시"
     },
     "Library": "라이브러리",
     "loading": {
@@ -363,7 +556,20 @@
         "message": "정말 {{store}}에서 로그아웃하시겠습니까?",
         "title": "로그아웃"
       },
-      "title_epic": "에픽 게임즈"
+      "title_epic": "에픽 게임즈",
+      "browse_store": "스토어 둘러보기",
+      "description_amazon": "Amazon Prime Gaming에서 게임을 받아 플레이하세요.",
+      "description_epic": "Epic Games Store에서 게임을 구매하고 플레이하세요.",
+      "description_gog": "GOG.com에서 DRM 없는 게임을 구매하고 플레이하세요.",
+      "description_humble_bundle": "Humble Bundle 라이브러리의 게임을 플레이하세요.",
+      "description_itchio": "itch.io에서 인디 게임을 찾아 플레이하세요.",
+      "description_steam": "Steam에서 게임을 구매하고 플레이하세요.",
+      "description_zoom": "Zoom Platform에서 DRM 없는 게임을 구매하고 플레이하세요.",
+      "status": {
+        "connected": "연결됨",
+        "connected_as": "{{user}}(으)로 연결됨",
+        "not_connected": "연결되지 않음"
+      }
     },
     "message": {
       "sync": "동기화 완료",
@@ -372,21 +578,25 @@
     "notify": {
       "error": {
         "move": "게임 이동 중 오류 발생",
-        "reparing": "복구 중 오류 발생"
+        "reparing": "복구 중 오류 발생",
+        "uninstall": "설치 제거 오류"
       },
       "finished": {
         "add": {
           "steam": {
             "corrupt": "{{game}}을(를) 찾은 모든 스팀 사용자에게 추가할 수 없습니다. 자세한 내용은 로그를 참조하세요. 변경 사항을 적용하려면 스팀을 다시 시작해야 합니다.",
             "success": "{{game}}이(가) 스팀에 성공적으로 추가되었습니다. 변경 사항을 적용하려면 스팀을 다시 시작해야 합니다.",
-            "title": "스팀에 추가됨"
+            "title": "스팀에 추가됨",
+            "already": "{{game}}은(는) 이미 Steam에 추가되어 있습니다.",
+            "success-no-restart": "{{game}}을(를) Steam에 추가했습니다."
           }
         },
         "remove": {
           "steam": {
             "corrupt": "{{game}}을(를) 모든 스팀 사용자에서 제거할 수 없습니다. 자세한 내용은 로그를 참조하세요. 변경 사항을 적용하려면 스팀을 다시 시작해야 합니다.",
             "success": "{{game}}이(가) 스팀에서 성공적으로 제거되었습니다. 변경 사항을 적용하려면 스팀을 다시 시작해야 합니다.",
-            "title": "스팀에서 제거됨"
+            "title": "스팀에서 제거됨",
+            "success-no-restart": "{{game}}을(를) Steam에서 제거했습니다."
           }
         },
         "reparing": "복구 완료"
@@ -412,6 +622,10 @@
         "started": "업데이트 시작됨",
         "failed": "업데이트가 실패함",
         "paused": "업데이트 일시 정지됨"
+      },
+      "free-game": "지금 무료로 받아 계속 소장할 수 있습니다. 클릭하면 스토어 페이지가 열립니다.",
+      "import": {
+        "failed": "가져오기 실패"
       }
     },
     "offline-message": {
@@ -419,23 +633,30 @@
       "ignore": "무시",
       "offline": "오프라인",
       "offline-retry-in": "오프라인입니다. {{seconds}} 초 후에 다시 시도합니다.",
-      "retrying": "재시도 중"
+      "retrying": "재시도 중",
+      "hint-label": "연결 확인 세부 정보"
     },
     "options": {
       "advanced": {
         "key": "변수 이름",
         "placeHolderKey": "이름",
         "title": "환경 변수",
-        "value": "값"
+        "value": "값",
+        "placeHolderV": "값"
       },
       "env_variables": {
         "error": {
           "empty_key": "변수 이름은 비어 있을 수 없음",
           "equal_sign_in_key": "변수 이름에는 \"=\" 기호를 포함할 수 없음",
-          "space_in_key": "변수 이름에는 공백을 포함할 수 없음"
+          "space_in_key": "변수 이름에는 공백을 포함할 수 없음",
+          "duplicate_key": "같은 이름의 변수가 이미 있습니다"
         },
         "example": "\"=\" 기호를 포함하지 마십시오. 예를 들어 \"MY_FLAG=123\"과 같은 설정의 경우 이름에 MY_FLAG를 설정하고 값에 123을 설정합니다.",
-        "info": "명령에 추가할 환경 변수를 설정합니다."
+        "info": "명령에 추가할 환경 변수를 설정합니다.",
+        "add_new": "새 변수 추가",
+        "bulk_edit": "일괄 편집",
+        "bulk_edit_error": "일부 변수가 올바르지 않습니다. 모든 줄이 KEY=VALUE 형식인지 확인하세요.",
+        "clear_all_confirm": "모든 환경 변수를 지울까요?"
       },
       "gameargs": {
         "placeholder": "여기에 런처 인자 넣기",
@@ -467,13 +688,17 @@
         "upscaleWidth": "업스케일 너비",
         "windowed": "창",
         "fpsLimiterNoFocus": "FPS 제한기 (초점 없음)",
-        "fpsLimiter": "FPS 제한기"
+        "fpsLimiter": "FPS 제한기",
+        "monitorResolution": "모니터",
+        "upscaleMethod": "업스케일 방식",
+        "windowType": "창 유형"
       }
     },
     "other": {
       "gogdl-version": "GOGDL 버전: ",
       "legendary-version": "레전더리 버전: ",
-      "nile-version": "나일 버전: "
+      "nile-version": "나일 버전: ",
+      "aurelia-version": "Aurelia 버전: "
     },
     "Other": "기타",
     "placeholder": {
@@ -483,7 +708,9 @@
       "dxvkfpsvalue": "양의 정수 값 (예: 30, 60, ...)",
       "egs-prefix": "에픽 게임즈 스토어 설치 경로",
       "prefered_language": "2 자리 코드 (예: \"en\" 또는 \"fr\")",
-      "alt-nile-bin": "내장 나일 바이너리 사용 중..."
+      "alt-nile-bin": "내장 나일 바이너리 사용 중...",
+      "umuGameId": "비워 두면 UMU 데이터베이스의 값을 사용합니다",
+      "alt-aurelia-bin": "내장 Aurelia 바이너리 사용 중..."
     },
     "platforms": {
       "linux": "리눅스",
@@ -499,7 +726,12 @@
         "downloading": "다운로드 중",
         "empty": "다운로드할 것이 없음",
         "finished": "완료됨",
-        "queued": "대기 중"
+        "queued": "대기 중",
+        "downloaded": "다운로드됨",
+        "failed": "실패",
+        "paused": "일시 정지됨",
+        "preparing": "준비 중",
+        "updated": "업데이트됨"
       }
     },
     "Recent": "최근 플레이한 게임",
@@ -543,7 +775,8 @@
         "removeConfirm": "EOS 오버레이를 제거하겠습니까?",
         "removeConfirmTitle": "오버레이 제거 확인",
         "updateNow": "업데이트",
-        "updating": "업데이트 중..."
+        "updating": "업데이트 중...",
+        "description": "Epic의 게임 내 오버레이. 일부 Epic 게임에서 친구와 도전 과제에 필요합니다"
       },
       "esync": "Esync 활성화",
       "exit-to-tray": "시스템 트레이로 나가기",
@@ -576,7 +809,8 @@
           },
           "error": {
             "content": "로그 파일을 업로드하지 못했습니다. 자세한 내용은 Zero의 일반 로그를 확인하세요",
-            "title": "업로드 실패함"
+            "title": "업로드 실패함",
+            "manual_upload": "\"폴더에 있는 로그 파일 표시\" 버튼을 클릭하고 \"launch.log\" 파일을 온라인 파일 공유 서비스에 직접 업로드하세요."
           },
           "header": "업로드된 로그 파일",
           "hours-ago": "{{hoursAgo, relativetime(hours)}} 업로드됨",
@@ -595,9 +829,18 @@
           "game-log": "{{gameTitle}}의 게임 로그",
           "gog": "GOG 로그",
           "legendary": "에픽 게임즈 / 레전더리 로그",
-          "nile": "아마존 / Nile 로그"
+          "nile": "아마존 / Nile 로그",
+          "humble": "Humble Bundle 로그",
+          "itchio": "itch.io 로그",
+          "steam": "Steam / Aurelia 로그",
+          "zoom": "Zoom 로그"
         },
-        "show-uploads": "업로드된 로그 파일 표시"
+        "show-uploads": "업로드된 로그 파일 표시",
+        "instructions": "GitHub에서 이슈를 열어 무슨 일이 있었고 무엇을 기대했는지 설명하고, 게임이나 런처의 로그를 첨부하세요.",
+        "jump-to-end": "로그 끝으로 이동",
+        "jump-to-start": "로그 처음으로 이동",
+        "wrap-lines": "긴 줄 자동 줄바꿈",
+        "error": "로그 파일을 읽는 중 내부 오류 발생"
       },
       "mangohud": "Mangohud 활성화 (Mangohud가 설치 되어있어야 함)",
       "manualsync": {
@@ -615,12 +858,16 @@
       "prefered_language": "선호 언어 (언어 코드)",
       "preferSystemLibs": "시스템 라이브러리를 선호",
       "runexe": {
-        "title": "설치 경로에서 EXE 실행"
+        "title": "설치 경로에서 EXE 실행",
+        "description": "설치 프로그램 등 원하는 실행 파일을 이 접두사 안에서 실행합니다"
       },
       "savefolder": {
         "not-found": "저장 폴더를 찾을 수 없으므로, 직접 선택해야 함 (클릭하여 재시도)",
         "placeholder": "정확한 게임 저장 폴더 선택",
-        "warning": "경로가 올바른지 두 번 확인 (클릭하여 재시도)"
+        "warning": "경로가 올바른지 두 번 확인 (클릭하여 재시도)",
+        "detect-failed": "저장 폴더를 자동으로 감지하지 못했습니다. 아래에서 직접 선택하거나 Zero 로그에서 자세한 내용을 확인하세요.",
+        "retry": "다시 감지",
+        "title": "저장 폴더"
       },
       "select_theme": "테마 선택",
       "showfps": "FPS 표시 (DX9, 10, 11)",
@@ -655,32 +902,297 @@
       "disablePlaytimeSync": "플레이타임 동기화 비활성화",
       "experimental_features": {
         "enableHelp": "도움말 구성 요소",
-        "cometSupport": "코멧 지원"
+        "cometSupport": "코멧 지원",
+        "steamExperimentalSupport": "Steam 통합(실험적)"
       },
       "gamescope": {
         "enableUpscaling": "업스케일링 활성화",
         "enableLimiter": "FPS 제한기 활성화",
-        "missingMsg": "PATH에서 gamescope를 찾을 수 없습니다. 설치하거나 PATH에 추가하세요."
+        "missingMsg": "PATH에서 gamescope를 찾을 수 없습니다. 설치하거나 PATH에 추가하세요.",
+        "additionalOptionsDocs": "gamescope 문서 보기",
+        "additionalOptionsWarning": "옵션은 gamescope에 그대로 전달됩니다. 잘못되었거나 지원되지 않는 옵션은 게임 실행을 막을 수 있습니다.",
+        "enableAdaptiveSync": "적응형 동기화(VRR) 활성화",
+        "enableLimiter-description": "gamescope로 프레임 속도를 제한합니다",
+        "enableUpscaling-description": "기본 해상도보다 낮게 게임을 렌더링한 후 업스케일합니다",
+        "enableForceGrabCursor": "커서 강제 고정 활성화",
+        "enableHDR": "HDR 활성화",
+        "warningFlatpak": "호환되는 gamescope 버전을 찾을 수 없습니다. 런타임 {{runtimeVersion}}용 gamescope Flatpak 패키지를 설치하고 Zero를 다시 시작하세요."
       },
       "after-launch-script-path": "게임을 나간 후 실행할 스크립트를 선택",
       "show_valve_proton": {
         "confirmation": {
-          "title": "확실합니까?"
-        }
+          "title": "확실합니까?",
+          "dont_show": "표시하지 않기",
+          "message": "Valve의 Proton 빌드에는 winetricks와 protofixes가 없으므로 Zero에서는 사용자 지정 Proton(GE-Proton, Proton-CachyOS 등)을 권장합니다. 원하면 계속 사용할 수 있습니다.",
+          "show": "이해했습니다. 표시하기"
+        },
+        "info_label": "Valve Proton 버전 무시됨",
+        "label": "게임 실행에 Valve Proton 빌드 사용 허용",
+        "wine_selector_warning": "Valve의 Proton 버전은 기본적으로 무시됩니다. 고급 전역 설정에서 활성화하세요"
       },
       "steamRuntime": {
-        "label": "스팀 런타임 사용"
+        "label": "스팀 런타임 사용",
+        "defaultLabel": "기본 Steam 런타임(네이티브 Linux 게임)",
+        "noRuntimeOption": "없음(시스템에서 직접 실행)"
       },
       "tools": {
         "open": "열기",
-        "selectExe": "EXE 파일 선택"
+        "selectExe": "EXE 파일 선택",
+        "running": "실행 중..."
       },
-      "aurelia-idle-timeout-never": "안 함"
+      "aurelia-idle-timeout-never": "안 함",
+      "adddesktopshortcuts-description": "게임을 설치할 때마다 바탕 화면 바로 가기를 만듭니다.",
+      "addgamestoapplications-description": "게임을 설치할 때마다 앱 바로 가기를 만듭니다.",
+      "addgamestosteam-real-description": "설치한 게임을 Steam 라이브러리에 바로 가기로 추가합니다.",
+      "advertiseAvxForRosetta-description": "게임에 AVX를 사용할 수 있다고 알립니다. Rosetta에서 일부 게임에 필요합니다",
+      "allow-broken-anticheat": {
+        "description": "안티치트가 이 시스템에서 작동하지 않는 것으로 알려진 게임도 설치합니다"
+      },
+      "aurelia-idle-timeout": "Steam 백그라운드 서비스 중지 시점",
+      "aurelia-idle-timeout-description": "Aurelia의 백그라운드 서비스는 Steam 세션을 준비 상태로 유지하고 이 시간 동안 사용하지 않으면 종료됩니다. 다운로드나 이동 중에는 절대 중지되지 않습니다. 실행 중인 서비스에는 1분 이내에 변경이 적용됩니다. 'Zero를 닫을 때'를 선택하면 Zero와 함께 중지됩니다.",
+      "aurelia-idle-timeout-app": "Zero를 닫을 때",
+      "aurelia-idle-timeout-minutes_other": "{{count}}분 후",
+      "aureliaLinuxRuntime": {
+        "auto": "자동",
+        "autoNative": "자동({{name}})",
+        "host": "컨테이너 없음",
+        "label": "Steam Linux Runtime",
+        "none": "없음(시스템에서 직접 실행)"
+      },
+      "autodxvk-description": "더 나은 성능을 위해 DirectX 9, 10, 11 호출을 Vulkan으로 변환합니다",
+      "autodxvknvapi-description": "DXVK로 실행되는 게임에서 DLSS 같은 NVIDIA 기능을 사용할 수 있게 합니다",
+      "autoUpdateGames-description": "게임 업데이트가 나오는 즉시 다운로드합니다",
+      "autovkd3d-description": "DirectX 12 호출을 Vulkan으로 변환합니다",
+      "backups": "저장 백업",
+      "backups-already-current-body": "이 백업은 현재 저장과 같습니다",
+      "backups-already-current-title": "저장이 이미 최신 상태입니다",
+      "backups-current": "현재 저장과 같음",
+      "backups-empty": "아직 저장 백업이 없습니다",
+      "backups-error-failed": "복원 전 안전 백업을 만들 수 없습니다",
+      "backups-error-incomplete": "이 백업은 불완전하여 복원할 수 없습니다",
+      "backups-error-location": "이 백업을 만든 후 저장 위치가 변경되었습니다",
+      "backups-error-removed": "이 백업은 크기 제한 때문에 제거되었습니다",
+      "backups-open-folder": "백업 폴더 열기",
+      "backups-restore": "저장 백업 복원",
+      "backups-restore-button": "복원",
+      "backups-restore-confirm": "{{date}}의 저장 파일을 복원할까요?",
+      "backups-restore-failed": "백업을 복원할 수 없습니다",
+      "backups-restored-body": "선택한 백업에서 저장 파일을 복원했습니다",
+      "backups-restored-title": "저장 복원됨",
+      "backups-summary": "{{changed}}개 변경됨, {{deleted}}개 삭제됨",
+      "backupSaves": "동기화할 때마다 저장 백업",
+      "backupSaves-description": "동기화할 때마다 변경된 저장 파일의 백업을 보관합니다",
+      "check-for-app-updates": "Zero 새 버전 확인",
+      "check-for-app-updates-description": "시작할 때 GitHub에 확인합니다. 사이드바에서 'Zero 업데이트'를 클릭하기 전에는 아무것도 다운로드하지 않습니다.",
+      "custom_css": {
+        "warning": "경고: 전체 화면에 적용됩니다. 잘못된 스타일을 사용하면 Zero를 쓸 수 없게 될 수 있습니다. 필요하면 `config.json`에서 설정을 직접 변경할 수 있습니다. 신뢰할 수 없는 출처의 스타일을 복사하지 마세요."
+      },
+      "disable-gog-presence": {
+        "description": "플레이 중인 GOG 게임을 친구에게 공유하지 않습니다"
+      },
+      "disable_guide_button": "콘솔 모드 바로 가기 비활성화",
+      "disableController": {
+        "description": "Zero가 게임패드 입력에 반응하지 않게 합니다"
+      },
+      "disableDiscounts": "무료 게임 및 할인 페이지 비활성화",
+      "disableGuideButton": {
+        "description": "Guide/PS 버튼으로 콘솔 모드가 열리지 않게 합니다. 라이브러리에서는 계속 열 수 있습니다."
+      },
+      "disableNTSync": "NTSync 비활성화(문제 해결용)",
+      "disableNTSync-description": "NTSync로 게임이 멈추거나 끊길 때 fsync/wineserver를 사용합니다",
+      "disableProtonFixes": "UMU 게임 수정 비활성화",
+      "disableProtonFixes-description": "이 게임에서 umu-protonfixes를 건너뜁니다",
+      "disableUMU-description": "umu 런처를 거치지 않고 Proton을 직접 실행합니다",
+      "discordRPC-description": "플레이 중인 게임을 Discord 프로필에 표시합니다",
+      "dlssUpgrade": "DLSS / Streamline 업그레이드",
+      "dlssUpgrade-description": "다중 프레임 생성을 포함한 최신 DLSS 및 Streamline DLL을 사용합니다",
+      "download-no-https-description": "게임 파일을 받을 때 HTTPS를 사용하지 않습니다. 로컬 CDN 캐시가 있을 때 유용합니다",
+      "dxfpslimit-description": "DirectX 게임의 프레임 속도를 제한하여 발열과 전력 소모를 줄입니다",
+      "enable-controller-in-console-mode": "콘솔 모드에서 항상 컨트롤러 활성화",
+      "enableFSRHack-description": "DirectX 게임용 구형 전체 화면 업스케일(X11 전용)",
+      "esync-description": "구형 eventfd 동기화. 오래된 Proton/Wine 빌드에서만 사용됩니다",
+      "exit-to-tray-description": "Zero를 종료하지 않고 시스템 트레이에서 계속 실행합니다",
+      "experimental_features_description": {
+        "cometSupport": "도전 과제와 멀티플레이 같은 GOG Galaxy 기능을 활성화합니다",
+        "enableHelp": "마우스를 올린 설정에 대한 도움말을 앱 안에 표시합니다",
+        "steamExperimentalSupport": "macOS와 Flatpak에서 Steam 통합을 활성화합니다. 아직 불안정하며 제대로 작동하지 않을 수 있습니다."
+      },
+      "framelessWindow": {
+        "description": "기본 제목 표시줄을 숨기고 Zero 자체 창 버튼을 사용합니다"
+      },
+      "fsr4Upgrade": "FSR 3.1을 FSR 4로 업그레이드",
+      "fsr4Upgrade-description": "지원되는 경우 게임의 FSR 3.1 DLL을 FSR 4로 교체합니다",
+      "fsync-description": "NTSync를 사용할 수 없을 때만 fsync를 사용합니다",
+      "gamemode-description": "실행 중인 게임에 우선순위를 주도록 시스템에 요청합니다",
+      "gamepad-deadzone": "스틱 데드존",
+      "gamepad-initial-repeat-delay": "게임패드 입력 첫 반복 지연",
+      "gamepad-repeat-frequency": "게임패드 입력 반복 빈도",
+      "hdrMode": {
+        "auto": "자동(권장)",
+        "force": "강제",
+        "label": "HDR",
+        "off": "끄기"
+      },
+      "hideChangelogsOnStartup-description": "Zero 업데이트 후 표시되는 변경 사항을 건너뜁니다",
+      "ignoreGameUpdates-description": "새 버전이 있어도 이 게임을 업데이트하지 않습니다",
+      "itchio-collections": {
+        "default": "자동: \"zero\", \"heroic\", \"lutris\"",
+        "description": "이 컬렉션의 게임은 보유한 게임과 함께 표시됩니다. Zero에서 추가한 무료 게임은 첫 번째 컬렉션에 들어갑니다.",
+        "empty": "컬렉션을 보려면 itch.io에 로그인하고 라이브러리를 새로 고치세요",
+        "label": "표시할 itch.io 컬렉션"
+      },
+      "launch-delay": {
+        "description": "Zero가 비디오 메모리를 비울 시간을 더 줍니다. 게임이 메모리를 너무 일찍 확인해 낮은 설정을 선택하면 값을 높이세요.",
+        "general": "일반 설정과 동일",
+        "label": "게임 시작 전 대기 시간(초)"
+      },
+      "legendary-api-timeout": "Epic API 제한 시간(초)",
+      "legendary-api-timeout-description": "Legendary가 포기하기 전까지 Epic 서버를 기다리는 시간입니다. Epic 라이브러리를 불러올 때 시간 초과 오류가 발생하면 늘리세요. 라이브러리가 클 때 발생할 수 있습니다.",
+      "logo": {
+        "clean": "매끈함",
+        "cut": "절단",
+        "title": "로고",
+        "worn": "낡음"
+      },
+      "mangohud-description": "프레임 속도, 온도, 시스템 부하를 오버레이로 표시합니다",
+      "maxSaveBackupSize": "백업 크기 제한",
+      "maxworkers-description": "작업자가 많을수록 다운로드가 빨라지지만 CPU와 대역폭을 더 사용합니다. '최대'는 모든 코어를 사용합니다.",
+      "minimizeOnLaunch": {
+        "description": "게임이 시작되면 Zero를 백그라운드로 보냅니다"
+      },
+      "msync-description": "macOS 동기화 기능을 사용하여 멀티스레드 게임의 속도를 높입니다",
+      "nvapiMode": {
+        "auto": "자동(권장)",
+        "force": "강제",
+        "label": "NVAPI / DLSS",
+        "off": "끄기"
+      },
+      "nvidiaPrime": {
+        "description": "내장 GPU 대신 전용 NVIDIA GPU에서 게임을 실행합니다"
+      },
+      "offlinemode-description": "스토어에 연결하지 않고 이 게임을 실행합니다",
+      "preferSystemLibs-description": "함께 제공되는 라이브러리 대신 시스템에 설치된 라이브러리를 사용합니다",
+      "remember-console-mode": "콘솔 모드 기억",
+      "remember-console-mode-description": "Zero를 종료할 때 콘솔 모드가 열려 있었다면 콘솔 모드로 시작합니다",
+      "showfps-description": "게임 위에 프레임 속도를 표시합니다",
+      "start-in-console-mode-description": "컨트롤러용 큰 화면 인터페이스로 Zero를 엽니다",
+      "steam_linux_runtime": {
+        "auto-install": "실행 전에 누락된 Steam Linux Runtime 다운로드",
+        "auto-install-description": "끄면 런타임이 없는 게임은 런타임 없이 실행됩니다.",
+        "enabled": "Steam Linux Runtime에서 Steam 게임 실행",
+        "enabled-description": "Steam과 마찬가지로 네이티브 게임은 Steam이 선택한 런타임을, Proton은 필요한 런타임을 사용합니다. 게임별 설정에서 변경할 수 있습니다."
+      },
+      "steamLaunchTarget": {
+        "automatic": "자동",
+        "downloadBuild": "다운로드",
+        "fallback": "그때까지 '플레이'에서 사용할 항목:",
+        "host": "호스트 Steam",
+        "info": {
+          "host": "호스트 Steam: 설치된 Steam 클라이언트를 백그라운드에서 조용히 시작합니다. 온라인 플레이, 멀티플레이, DRM에 필요합니다.",
+          "none": "Steam 없음: Steam 없이 게임을 시작합니다. 온라인 기능과 DRM으로 보호된 게임은 작동하지 않을 수 있습니다.",
+          "runtime": "Windows Steam: 시스템에 Steam이 설치되어 있지 않을 때 Wine 안에서 별도의 Steam 클라이언트를 실행합니다."
+        },
+        "installDone": "Windows Steam이 설치되었습니다. 실행하기 전에 로그인하세요.",
+        "installRuntime": "Windows Steam 설치",
+        "native": "네이티브",
+        "none": "Steam 없음",
+        "opening": "Windows Steam 여는 중…",
+        "openingFailed": "Windows Steam이 열리지 않았습니다. 로그를 확인하고 다시 시도하세요.",
+        "platformSwitchNote": "플랫폼을 전환하면 다음 실행 때 다운로드됩니다.",
+        "platformSwitchNoteNow": "플랫폼을 전환하면 설정을 닫을 때 다운로드됩니다.",
+        "runtime": "Windows Steam",
+        "signIn": "Windows Steam에 로그인",
+        "signInOpened": "Windows Steam 창에서 로그인하세요. 이 페이지는 자동으로 업데이트됩니다.",
+        "steamRunning": "Windows Steam이 열려 있습니다. 해당 창에서 로그인하세요.",
+        "title": "실행할 게임 버전"
+      },
+      "steamPlatformSwitchInstall": "전환할 때 Steam 게임 버전 다운로드",
+      "steamPlatformSwitchInstall-description": "Steam 게임의 Linux 또는 Windows 버전을 선택한 후 다음 실행 때가 아니라 게임 설정을 닫을 때 다운로드를 시작합니다",
+      "umuGameId": "UMU GAMEID 재정의",
+      "units": "크기 및 속도 단위",
+      "units-description": "크기와 속도를 표시하는 방식입니다.",
+      "units-info": "1 {{mib}} = 1,048,576바이트, 1 {{mb}} = 1,000,000바이트입니다. 따라서 같은 크기나 속도가 {{mb}}에서는 약 5% 더 높게 표시됩니다.",
+      "units-option-mb": "{{unit}}(십진)",
+      "units-option-mib": "{{unit}}(이진)",
+      "useOptiScaler": "OptiScaler 활성화",
+      "useOptiScaler-description": "OptiScaler를 삽입하여 DLSS, FSR, XeSS 업스케일러를 대체합니다",
+      "verboseLogs": {
+        "hint": "실행할 때마다 자세한 로그를 기록합니다. 문제를 신고할 때 유용합니다",
+        "description": "자세한 로그 활성화"
+      },
+      "windowsSteamPrefix": "Windows Steam 접두사",
+      "windowsSteamRuntime": {
+        "blackWindow": "Steam 창이 계속 검은색이면 Windows Steam을 중지하고 다시 시도하세요.",
+        "checking": "확인 중…",
+        "install": "Windows Steam 설치",
+        "installDone": "Windows Steam이 설치되었습니다. 실행하기 전에 로그인하세요.",
+        "loginOpened": "Windows Steam 창에서 로그인하세요. 이 페이지는 자동으로 업데이트됩니다.",
+        "notInstalled": "Windows Steam이 설치되어 있지 않습니다. macOS에서 Steam DRM이 있는 Windows 게임을 플레이하려면 설치하세요.",
+        "notSignedIn": "Windows Steam이 설치되어 있지만 로그인하지 않았습니다.",
+        "openFailed": "Windows Steam을 열 수 없습니다.",
+        "opening": "Windows Steam 여는 중…",
+        "openingFailed": "Windows Steam이 열리지 않았습니다. 로그를 확인하고 다시 시도하세요.",
+        "prefix": "접두사: {{path}}",
+        "ready": "Windows Steam이 준비되었습니다.",
+        "runnerMissing": "Windows Steam에 사용할 Wine 버전을 선택하세요.",
+        "runnerSaved": "Wine 버전이 저장되었습니다.",
+        "running": "Windows Steam이 열려 있습니다. 해당 창에서 로그인하세요.",
+        "signIn": "Windows Steam에 로그인",
+        "stop": "Windows Steam 중지",
+        "stopped": "Windows Steam이 중지되었습니다.",
+        "unsupported": "이 Aurelia 버전은 Windows Steam을 지원하지 않습니다.",
+        "wineVersion": "Windows Steam용 Wine 버전",
+        "wineVersionAutomatic": "자동(권장)",
+        "wineVersionDescription": "Windows Steam 클라이언트를 설치하고 실행하는 데 사용하는 Wine 버전입니다.",
+        "wineVersionInstalled": "Windows Steam을 설치한 후 변경하면 다시 설치해야 할 수 있습니다."
+      },
+      "winecfg": {
+        "description": "이 접두사의 Wine 구성 창을 엽니다"
+      },
+      "wineprefix-save-warning": "Wine 접두사나 Wine/Proton 버전을 변경하면 Zero가 이 게임의 저장 위치를 찾지 못할 수 있습니다. 게임을 실행하기 전에 클라우드 저장 탭을 확인하세요.",
+      "winetricks": {
+        "description": "이 접두사에 Windows 라이브러리와 구성 요소를 설치합니다"
+      },
+      "wineWayland-description": "실험적인 Wine-Wayland 드라이버로 게임을 실행합니다",
+      "wow64": {
+        "description": "32비트 게임을 64비트 접두사에서 실행합니다. 별도의 접두사가 필요 없습니다"
+      },
+      "program-icon": {
+        "description": "창, 작업 표시줄, 시계 옆 아이콘, Zero.exe에 사용됩니다. Zero가 이미 작업 표시줄에 고정되어 있다면 고정을 해제하고 다시 고정하세요.",
+        "description-linux": "창, 작업 표시줄, 시계 옆 아이콘에 사용됩니다.",
+        "light": "프로그램 아이콘에 밝은 배경 사용",
+        "reset": "빨간색으로 되돌리기",
+        "restart": "Zero.exe에 새 아이콘을 적용하려면 Zero를 다시 시작하세요. 창과 작업 표시줄에는 이미 적용되었습니다.",
+        "title": "프로그램 아이콘"
+      },
+      "game-program": {
+        "info": "링크, 스크립트, 런처로 시작한 경우에도 Zero가 실행 중인 게임을 스스로 찾습니다. 잘못된 프로그램을 기다리거나 아무것도 기다리지 않으면 작업 관리자의 '세부 정보' 탭에 표시된 이름을 입력하세요.",
+        "label": "게임의 프로그램"
+      },
+      "free-games": {
+        "title": "새 무료 게임 알림을 받을 스토어"
+      },
+      "advertiseAvxForRosetta": "Rosetta에 AVX 지원 알리기",
+      "alt-aurelia-bin": "다른 Aurelia 바이너리 선택",
+      "disable_gog_presence": "GOG 상태 업데이트 비활성화",
+      "disableUMU": "umu 비활성화",
+      "download-proton-steam": "GE-Proton을 Steam 폴더에 다운로드",
+      "dxfpslimit": "DirectX 게임 FPS 제한",
+      "hide-window-on-protocol-launch": "바로 가기로 게임을 시작하면 Zero 숨기기",
+      "no-tray-icon": "시스템 트레이 아이콘 숨기기(다시 시작 필요)",
+      "nvidiaprime": {
+        "description": "PRIME 렌더 오프로드(NVIDIA Optimus / AMD 전환 가능 그래픽)"
+      },
+      "scripts": "스크립트",
+      "start-in-console-mode": "콘솔 모드로 시작",
+      "wineWayland": "Wine-Wayland 강제 사용(실험적)",
+      "WoW64": "새 WoW64 모드 강제 사용"
     },
     "settings": {
       "battlEyeRuntime": {
         "installing": "BattlEye 런타임 설치 중...",
-        "name": "BattlEye 안티치트 런타임"
+        "name": "BattlEye 안티치트 런타임",
+        "hint": "BattlEye로 보호되는 게임용 구형 런타임"
       },
       "clear-cache": "Zero 캐시 지우기",
       "copiedToClipboard": "클립보드에 복사되었습니다!",
@@ -691,7 +1203,8 @@
           "title": "GameMode 필요함"
         },
         "installing": "EAC 런타임 설치 중...",
-        "name": "EasyAntiCheat 런타임"
+        "name": "EasyAntiCheat 런타임",
+        "hint": "EasyAntiCheat로 보호되는 게임용 구형 런타임"
       },
       "gameMode": {
         "eacRuntimeEnabled": {
@@ -709,7 +1222,14 @@
         "log": "로그",
         "other": "기타",
         "sync": "클라우드 저장 동기화",
-        "categories": "범주"
+        "categories": "범주",
+        "about": "정보",
+        "gamepad": "게임패드",
+        "gamescope": "Gamescope",
+        "importExport": "가져오기 / 내보내기",
+        "runners": "실행기",
+        "tabs": "설정 섹션",
+        "legacy": "구형"
       },
       "open-config-file": "구성 파일 열기",
       "reset-app": "Zero 재설정",
@@ -724,14 +1244,20 @@
           "help5": "아마존 라이브러리 정보 (게임 목록, 설치 대화 정보)",
           "help6": "삭제되지 않음:",
           "help3": "레전더리 라이브러리 정보 (게임 목록, 설치 대화 정보, 게임 정보)",
-          "help7": "스토어 로그인"
+          "help7": "스토어 로그인",
+          "description": "캐시된 게임, 스토어, 브라우저 데이터를 지워 Zero가 다시 가져오게 합니다. 게임, 로그인, 설정은 유지됩니다."
         },
         "title": {
           "resetApp": "Zero 재설정",
-          "clearCache": "캐시 지우기"
+          "clearCache": "캐시 지우기",
+          "clearImagesCache": "이미지 캐시 지우기"
         },
         "resetApp": {
-          "help": "모든 설정과 캐시가 제거되지만 설치된 게임이나 스토어 로그인은 제거되지 않습니다. 이후 Zero가 다시 시작됩니다."
+          "help": "모든 설정과 캐시가 제거되지만 설치된 게임이나 스토어 로그인은 제거되지 않습니다. 이후 Zero가 다시 시작됩니다.",
+          "description": "Zero를 기본값으로 되돌립니다. 설치된 게임과 스토어 로그인은 유지됩니다."
+        },
+        "clearImagesCache": {
+          "description": "다운로드한 표지 이미지만 지우고 천천히 다시 다운로드합니다."
         }
       },
       "systemInformation": {
@@ -744,7 +1270,11 @@
         "gpuDriver": "드라이버: {{driverVersion}}",
         "osNameFlatpak": "{{osName}} (Flatpak 내부)",
         "gpu": "GPU",
-        "systemModel": "시스템 모델"
+        "systemModel": "시스템 모델",
+        "cpuCores": "{{numOfCores}}코어",
+        "gpuWithNumber": "GPU {{number}}",
+        "memoryPercent": "{{percentUsed}}% 사용 중",
+        "memoryUsage": "{{usedGib}} / {{totalGib}}"
       },
       "offline": {
         "warning": "이 게임은 명시적으로 오프라인 모드를 허용하지 않으므로, 본인의 책임 하에 켜세요. 게임이 작동하지 않을 수 있습니다."
@@ -758,11 +1288,109 @@
         "experimental": "실험적 기능",
         "launch": "실행 옵션",
         "wineTools": "도구",
-        "gamescopeAdditionalOptions": "추가 옵션"
+        "gamescopeAdditionalOptions": "추가 옵션",
+        "anticheat": "안티치트 런타임",
+        "appearance": "모양",
+        "behaviour": "동작",
+        "controller": "컨트롤러",
+        "environment": "래퍼 및 환경",
+        "eosOverlay": "EOS 오버레이",
+        "gameplay": "게임플레이",
+        "gamescopeDisplay": "디스플레이",
+        "gamescopeLimiter": "프레임 제한",
+        "gamescopeUpscaling": "업스케일",
+        "graphics": "그래픽 및 변환",
+        "integrations": "통합",
+        "language": "언어 및 지역",
+        "legacyGraphics": "그래픽",
+        "legacySync": "동기화",
+        "locations": "위치",
+        "maintenance": "사용자 지정 및 유지 관리",
+        "performance": "성능 및 오버레이",
+        "privacy": "개인정보 보호",
+        "runtimes": "런타임",
+        "system": "시스템",
+        "winePerformance": "성능"
       },
       "gamepad": {
         "button": {
-          "back": "뒤로"
+          "back": "뒤로",
+          "alt": "게임 플레이 / 설치",
+          "context": "옵션 메뉴",
+          "enter": "제출 / 키보드 열기",
+          "main": "확인 / 선택",
+          "nextPage": "페이지 아래로",
+          "nextTab": "다음 탭",
+          "prevPage": "페이지 위로",
+          "prevTab": "이전 탭",
+          "unbound": "지정되지 않음",
+          "guide": "콘솔 모드",
+          "reset": "기본값으로 초기화"
+        },
+        "buttonMapping": {
+          "description": "각 동작을 실행할 실제 버튼을 선택합니다",
+          "title": "버튼 매핑"
+        },
+        "description": "탐색, 반복 속도, 스틱 허용 범위",
+        "detected": {
+          "copy": "세부 정보 복사",
+          "custom": "사용자 지정",
+          "description": "연결된 각 컨트롤러에 대해 시스템이 보고하는 내용입니다. 버튼이 잘못 매핑되는 타사 패드에 유용합니다.",
+          "device": "장치",
+          "empty": "컨트롤러가 감지되지 않았습니다. 시스템이 인식하도록 컨트롤러의 버튼을 누르세요.",
+          "id": "시스템 ID",
+          "index": "슬롯",
+          "layout": "Zero 배치",
+          "mapping": "브라우저 매핑",
+          "title": "감지된 컨트롤러",
+          "vendor": "제조사 / 제품"
+        }
+      },
+      "about": {
+        "built": "빌드 날짜",
+        "commit": "커밋",
+        "license": "라이선스",
+        "source": "소스 코드",
+        "tools": "Zero가 사용하는 도구"
+      },
+      "clear-images-cache": "이미지 캐시 지우기",
+      "copySettings": {
+        "button": "복사",
+        "description": "현재 Zero 구성을 JSON으로 클립보드에 복사합니다."
+      },
+      "pageSubtitle": {
+        "advanced": "동작, 실험적 기능, 유지 관리",
+        "gamepad": "컨트롤러 탐색, 데드존, 버튼 매핑",
+        "games_settings_defaults": "새로 설치하는 게임에 적용되는 기본값",
+        "general": "런처 환경설정을 구성합니다",
+        "importExport": "Zero 설정을 백업하거나 복원합니다",
+        "log": "Zero 로그 읽기 및 공유",
+        "runners": "스토어 통합 및 실행기별 옵션",
+        "systeminfo": "이 Zero 빌드, 사용하는 도구, 하드웨어"
+      },
+      "search": {
+        "noResults": "설정을 찾을 수 없음",
+        "placeholder": "설정 검색",
+        "results": "설정 검색 결과"
+      },
+      "copyToClipboard": "모든 설정을 클립보드에 복사",
+      "custom_css": {
+        "title": "사용자 지정 CSS 스타일"
+      },
+      "legacy_warning": "경고: 이 설정은 더 이상 권장되지 않거나 오래된 Proton/Wine 빌드에만 적용됩니다. 문제 해결을 위해 남겨 두었습니다.",
+      "open-game-settings-file-hint": "클릭하여 게임 설정 파일 열기",
+      "saves": {
+        "gog_linux_native_warning": "Linux 네이티브 게임은 GOG의 클라우드 저장 기능을 지원하지 않습니다. 대신 Windows 버전을 사용하세요.",
+        "not_supported": "이 게임은 클라우드 저장을 지원하지 않습니다."
+      },
+      "steamgriddb": {
+        "apikey": {
+          "placeholder": "SteamGridDB API 키를 입력하세요",
+          "placeholder_saved": "키가 저장되었습니다. 입력하면 바뀌고, 지우면 제거됩니다",
+          "title": "SteamGridDB API 키"
+        },
+        "help": {
+          "description": "게임 표지 검색을 사용하려면 본인의 SteamGridDB API 키를 입력하세요. 시스템이 지원하면 키가 암호화되어 저장됩니다. {{url}}에서 받을 수 있습니다"
         }
       }
     },
@@ -772,7 +1400,8 @@
       "logging": "로그인 중…",
       "processing": "파일 처리 중, 기다려 주세요",
       "preparing_login": "로그인 준비 중...",
-      "installed": "설치됨"
+      "installed": "설치됨",
+      "preparing": "준비 중…"
     },
     "stores": "스토어",
     "title": {
@@ -795,7 +1424,9 @@
     },
     "two_col_table": {
       "save_hint": "이 표의 변경 사항은 자동으로 저장되지 않습니다. + 버튼 클릭",
-      "add": "추가"
+      "add": "추가",
+      "edit": "편집",
+      "remove": "제거"
     },
     "userselector": {
       "logging_out": "로그아웃 중",
@@ -809,7 +1440,10 @@
         "back": "돌아가기",
         "forward": "앞으로",
         "openInBrowser": "브라우저에서 열기",
-        "reload": "페이지 다시 로드"
+        "reload": "페이지 다시 로드",
+        "disableGameInput": "게임 입력을 끄고 Zero 탐색으로 돌아가기",
+        "enableGameInput": "페이지에서 키보드 및 컨트롤러 입력 활성화",
+        "home": "스토어 홈으로 이동"
       }
     },
     "wine": {
@@ -820,10 +1454,15 @@
         "title": "Wine 관리자",
         "unzipping": "압축 푸는 중",
         "update": "업데이트",
-        "settings": "설정"
+        "settings": "설정",
+        "subtitle": "Zero가 사용할 수 있는 Wine, Proton, CrossOver 빌드를 다운로드하고 관리합니다",
+        "no-results": "검색과 일치하는 Wine 버전이 없습니다.",
+        "open_folder": "폴더 열기",
+        "search": "버전 검색..."
       },
       "release": "출시일",
-      "size": "크기"
+      "size": "크기",
+      "notes": "참고"
     },
     "dlc": {
       "actions": "작업",
@@ -839,7 +1478,9 @@
       "search": "글꼴 또는 구성 요소 검색",
       "nothingYet": "Winetricks로 아직 아무것도 설치하지 않았습니다",
       "installing": "설치 진행 중: {{component}}",
-      "installed": "설치된 구성 요소:"
+      "installed": "설치된 구성 요소:",
+      "loading-available": "사용 가능한 구성 요소 불러오는 중 ...",
+      "no-components": "사용 가능한 구성 요소 없음"
     },
     "category-settings": {
       "cancel": "취소",
@@ -869,69 +1510,302 @@
     },
     "emptyLibrary": {
       "noResults": "현재 필터로는 결과가 생성되지 않았습니다.",
-      "noResultsTitle": "게임이 발견되지 않았습니다"
+      "noResultsTitle": "게임이 발견되지 않았습니다",
+      "backupHint": "Zero 백업이 있나요? <2>백업을 복원하여 이어서 진행하세요</2>.",
+      "description": "Epic, GOG.com, Amazon, itch.io 또는 Zoom 계정으로 <0>로그인</0>하면 게임이 여기에 표시됩니다. 다른 곳의 게임을 직접 추가할 수도 있습니다.",
+      "title": "라이브러리가 비어 있습니다."
     },
     "tour": {
       "back": "뒤로",
       "sidebar": {
-        "generalTitle": "일반"
-      }
+        "generalTitle": "일반",
+        "general": "'일반'에서 라이브러리, 스토어(로그인 포함), 무료 게임 및 할인, 다운로드, Zero 설정에 접근할 수 있으며 맨 아래에 '나가기'가 있습니다.",
+        "versionTitle": "버전 및 도움말",
+        "version": "버전을 클릭하면 변경 기록을 읽을 수 있습니다. 옆의 물음표 버튼은 이 안내를 다시 보여 줍니다.",
+        "welcome": {
+          "intro": "Zero에 오신 것을 환영합니다! 이 사이드바는 모든 화면에서 사용하는 기본 탐색 메뉴입니다."
+        },
+        "welcomeTitle": "Zero에 오신 것을 환영합니다"
+      },
+      "library": {
+        "actions": "이 막대에서 그리드와 목록을 전환하고, A부터 Z까지 정렬하고, 설치된 게임을 먼저 표시하고, 알파벳 막대를 켜고 끄고, 라이브러리를 새로 고치고, 이 안내를 다시 볼 수 있습니다.",
+        "actionsTitle": "라이브러리 작업",
+        "empty": "현재 라이브러리가 비어 있습니다. 사이드바의 '스토어'에서 로그인하거나, '게임 추가'로 원하는 것을 추가하거나, 설정에서 Zero 백업을 복원하세요.",
+        "emptyTitle": "라이브러리를 채워 봅시다",
+        "endTitle": "즐거운 시간 되세요!",
+        "filterControls": "카테고리와 필터가 여기에 있습니다. 카테고리는 확인란으로 선택하며 선택한 개수가 표시됩니다. 필터는 스토어, 플랫폼, 표시 옵션을 다루며 활성화된 개수가 표시됩니다.",
+        "filterControlsTitle": "카테고리 및 필터",
+        "gameCardTitle": "게임 카드",
+        "sectionActions": "콘솔 모드는 전체 화면 컨트롤러 인터페이스를 엽니다. '게임 추가'는 앱, 실행 파일, 스크립트, 웹 주소를 추가하는 마법사를 엽니다.",
+        "sectionActionsTitle": "콘솔 모드 및 게임 추가",
+        "welcomeTitle": "내 라이브러리",
+        "end": {
+          "intro": "다 됐습니다! 라이브러리가 준비되었습니다. 게임을 즐기세요!"
+        },
+        "gameCard": "카드를 클릭하면 설치, 플레이, 설정 조정을 할 수 있는 게임 페이지가 열립니다. 마우스 오른쪽 버튼으로 클릭하면 설치, 편집, 즐겨찾기, 숨기기 등의 빠른 메뉴가 열립니다.",
+        "search": "검색은 입력하는 대로 라이브러리를 필터링하고 이름으로 게임을 제안합니다. 라이브러리 어디서나 /를 누르면 검색란으로 이동하고 Esc를 누르면 빠져나옵니다.",
+        "searchTitle": "검색",
+        "welcome": {
+          "intro": "라이브러리는 연결된 모든 스토어를 한곳에 모아 줍니다. 가장 많이 사용할 기능을 소개합니다."
+        }
+      },
+      "done": "완료",
+      "next": "다음",
+      "skip": "건너뛰기",
+      "startTour": "안내 시작"
     },
     "launch": {
       "options": "실행 옵션..."
     },
     "discounts": {
       "filters": {
-        "ageRatingAll": "모두"
+        "ageRatingAll": "모두",
+        "genres": "장르",
+        "platform": "플랫폼",
+        "platformAny": "모든 플랫폼",
+        "showMature": "성인용 콘텐츠 표시",
+        "ageRating": "이용 연령",
+        "ageRatingOption": "PEGI {{age}} 이하",
+        "features": "기능",
+        "featuresPlaceholder": "모든 기능",
+        "genresPlaceholder": "모든 장르",
+        "hideDlcs": "DLC 숨기기",
+        "hideOwned": "보유한 게임 숨기기",
+        "pageSize": "페이지당 개수",
+        "price": "가격",
+        "rating": "평점",
+        "releaseYear": "출시 연도",
+        "sort": "정렬 기준",
+        "wishlistOnly": "찜 목록만"
       },
       "sidebar": "무료 게임 및 할인",
-      "titleMulti": "무료 게임 및 할인"
+      "titleMulti": "무료 게임 및 할인",
+      "affiliate": {
+        "message": "이 목록은 Heroic에서 제공합니다. Green Man Gaming과 Humble 링크는 Heroic의 제휴 링크이며, 이를 통해 구매하면 수익은 Zero가 아닌 Heroic에 돌아갑니다.",
+        "title": "제휴 링크"
+      },
+      "aria": {
+        "pagination": "페이지 이동",
+        "rating": "평점 10점 만점에 {{rating}}점"
+      },
+      "region": {
+        "auto": "자동({{code}})",
+        "countries": {
+          "CA": "캐나다",
+          "CN": "중국",
+          "FR": "프랑스",
+          "IL": "이스라엘",
+          "JP": "일본",
+          "PT": "포르투갈",
+          "TW": "대만",
+          "UA": "우크라이나",
+          "AU": "호주",
+          "BR": "브라질",
+          "CH": "스위스",
+          "CZ": "체코",
+          "DE": "독일",
+          "DK": "덴마크",
+          "ES": "스페인",
+          "FI": "핀란드",
+          "GB": "영국",
+          "GR": "그리스",
+          "HU": "헝가리",
+          "IT": "이탈리아",
+          "KR": "대한민국",
+          "NL": "네덜란드",
+          "NO": "노르웨이",
+          "PL": "폴란드",
+          "RO": "루마니아",
+          "RU": "러시아",
+          "SE": "스웨덴",
+          "TR": "튀르키예",
+          "US": "미국",
+          "ZA": "남아프리카 공화국"
+        },
+        "label": "스토어 지역"
+      },
+      "tabs": {
+        "free": "무료 게임",
+        "label": "스토어",
+        "all": "모든 스토어"
+      },
+      "free": {
+        "empty": "현재 무료 게임이 없습니다.",
+        "error": "무료 게임을 불러올 수 없습니다. 나중에 다시 시도하세요.",
+        "loading": "무료 게임 불러오는 중...",
+        "source": "무료 게임 정보 제공: GamerPower.com",
+        "until": "{{date}}까지 무료"
+      },
+      "currency": {
+        "label": "통화"
+      },
+      "empty": "현재 할인 중인 게임이 없습니다.",
+      "error": "할인 정보를 불러올 수 없습니다. 나중에 다시 시도하세요.",
+      "loading": "할인 게임 불러오는 중...",
+      "noMatches": "현재 필터와 일치하는 게임이 없습니다.",
+      "pagination": {
+        "prev": "이전"
+      },
+      "sort": {
+        "discount": "할인율 높은 순",
+        "priceAsc": "가격: 낮은 순",
+        "priceDesc": "가격: 높은 순",
+        "ratingAsc": "평점: 낮은 순",
+        "ratingDesc": "평점: 높은 순",
+        "releaseAsc": "출시일: 오래된 순",
+        "releaseDesc": "출시일: 최신순",
+        "trending": "인기 상승"
+      },
+      "storeBadge": {
+        "gmgDrmHint": "Green Man Gaming: {{drm}} 키, Zero 밖에서 등록",
+        "gmgHint": "Green Man Gaming: 외부 스토어용 키, Zero에서 설치할 수 없음",
+        "humbleHint": "Humble Bundle: 외부 스토어용 키, Zero에서 설치할 수 없음"
+      }
     },
     "steamgriddb": {
       "error": {
         "no-games": "게임이 발견되지 않았습니다",
-        "no-grids": "이 게임의 커버를 찾을 수 없습니다."
+        "no-grids": "이 게임의 커버를 찾을 수 없습니다.",
+        "grids": "이미지를 가져오지 못했습니다",
+        "search": "게임을 검색하지 못했습니다. SteamGridDB API 키를 확인하고 다시 시도하세요"
       },
       "picker": {
-        "search": "게임 검색"
+        "search": "게임 검색",
+        "title": "SteamGridDB 표지",
+        "select-game": "게임 선택:"
       }
     },
     "console": {
       "sort": {
-        "last_played": "마지막 플레이"
+        "last_played": "마지막 플레이",
+        "label": "정렬"
       },
       "hints": {
-        "launch": "실행"
+        "launch": "실행",
+        "change_page": "페이지 변경",
+        "hold_quit": "길게 눌러 종료",
+        "toggle_installed": "설치된 게임 표시 전환",
+        "change_store": "스토어 변경",
+        "navigate": "탐색",
+        "sort": "정렬"
       },
       "launching": "실행 중",
       "filter": {
-        "all": "모두"
+        "all": "모두",
+        "sideload": "기타"
       },
       "games": "설치된 게임",
       "install": {
         "title": "게임 설치",
         "wineLoading": "불러오는 중…",
         "path": "설치 위치",
-        "wineMissing": "선택되지 않음"
+        "wineMissing": "선택되지 않음",
+        "platform": "플랫폼"
+      },
+      "close": {
+        "hintSuffix": "3초 후 게임 종료"
+      },
+      "confirm": {
+        "enter": "콘솔 모드 시작",
+        "message": "콘솔 모드는 컨트롤러에 맞춘 전체 화면 인터페이스입니다. 사이드바와 창 버튼은 숨겨집니다.",
+        "remember": "내 선택 기억",
+        "title": "콘솔 모드를 시작할까요?"
+      },
+      "launchError": "게임을 실행하지 못했습니다. 자세한 내용은 로그를 확인하세요.",
+      "launchErrorNotLoggedIn": "게임을 실행하지 못했습니다. 먼저 Steam에 로그인해야 합니다.",
+      "launchErrorPrefix": "게임을 실행하지 못했습니다:",
+      "quitHold": {
+        "hintSuffix": "3초 후 종료"
+      },
+      "quitting": "콘솔 모드 종료 중",
+      "cancel": {
+        "hintPrefix": "길게 누르기:",
+        "hintSuffix": "3초 후 취소"
+      },
+      "cancelInstall": {
+        "message": "이 게임을 설치하는 중입니다. 설치를 취소할까요?",
+        "title": "설치를 취소할까요?"
+      },
+      "cancelUpdate": {
+        "message": "이 게임을 다운로드하는 중입니다. 진행 중인 업데이트를 취소할까요?",
+        "title": "업데이트를 취소할까요?"
+      },
+      "card": {
+        "needsUpdate": "업데이트 필요"
+      },
+      "empty": "표시할 설치된 게임이 없습니다. 먼저 게임을 설치하세요.",
+      "loading": "라이브러리 불러오는 중…",
+      "quit": "콘솔 모드 종료",
+      "quitApp": "앱 종료",
+      "removeFromQueue": {
+        "message": "이 게임은 다운로드 대기열에 있습니다. 대기열에서 제거할까요?"
       }
     },
     "common": {
       "add": "추가",
       "cancel": "취소",
-      "warning": "경고"
+      "warning": "경고",
+      "clear_all": "모두 지우기",
+      "confirm": "확인",
+      "duplicate": "복제",
+      "edit": "편집",
+      "remove": "제거",
+      "save": "저장"
     },
     "General": "일반",
     "cloudSync": {
       "back": "뒤로",
       "button": {
         "sync": "동기화",
-        "upload": "업로드"
+        "upload": "업로드",
+        "download": "다운로드",
+        "keep": "유지",
+        "view": "보기"
       },
       "column": {
         "file": "파일",
-        "size": "크기"
+        "size": "크기",
+        "modified": "수정한 날짜"
       },
-      "never": "없음"
+      "never": "없음",
+      "noFiles": "Steam 클라우드에 이 게임의 파일이 없습니다.",
+      "pull": "클라우드에서 저장 다운로드",
+      "push": "로컬 저장을 클라우드에 업로드",
+      "section": {
+        "actions": "동기화 작업",
+        "files": "클라우드 파일"
+      },
+      "state": {
+        "conflicts": "Steam 클라우드 저장이 이 PC와 충돌합니다",
+        "failed": "Steam 클라우드 동기화 실패",
+        "incomplete": "Steam 클라우드 동기화가 불완전함",
+        "ok": "Steam 클라우드 저장이 최신 상태입니다",
+        "syncing": "Steam 클라우드 저장 동기화 중…",
+        "unknown": "Steam 클라우드 저장: 아직 동기화되지 않음"
+      },
+      "sync": "지금 동기화(양방향)",
+      "syncing": "동기화 중… 잠시 기다려 주세요.",
+      "viewFiles": "클라우드 저장 파일 보기",
+      "count": {
+        "conflicts_other": "충돌 {{count}}개",
+        "failed_other": "실패 {{count}}개",
+        "skipped_other": "건너뜀 {{count}}개"
+      },
+      "genericIssue": "마지막 동기화에서 문제가 발생했습니다.",
+      "hint": {
+        "checking": "Steam 클라우드 확인 중…",
+        "cloudCopy": "{{when}}의 클라우드 사본",
+        "cloudEmpty": "Steam 클라우드에 아직 아무것도 없음",
+        "discardCloud": "{{when}}의 클라우드 사본을 버립니다",
+        "fileCount_other": "파일 {{count}}개 · {{size}}",
+        "firstUpload": "첫 클라우드 사본을 만듭니다",
+        "lastSync": "마지막 동기화: {{when}}",
+        "neverSynced": "Zero에서 아직 동기화하지 않음",
+        "replaceCloud": "{{when}}의 클라우드 사본을 대체합니다"
+      },
+      "keepCloud": "해결: Steam 클라우드 저장 유지",
+      "keepLocal": "해결: 이 PC의 저장 유지",
+      "lastSync": "마지막 동기화: {{when}}"
     },
     "import-export": {
       "back": "뒤로",
@@ -941,37 +1815,196 @@
       "stage": {
         "credentials": "스토어 로그인",
         "globalSettings": "글로벌 설정",
-        "perGameSettings": "게임 설정"
+        "perGameSettings": "게임 설정",
+        "categories": "사용자 지정 카테고리",
+        "libraryCache": "설치된 게임 및 라이브러리",
+        "playtime": "플레이 시간 및 기록",
+        "sideloadLibrary": "직접 추가한 게임",
+        "wineMetadata": "Wine / Proton 버전"
       },
       "step3": {
-        "title": "글로벌 설정"
+        "title": "글로벌 설정",
+        "categories_other": "사용자 지정 카테고리 가져오기({{count}})",
+        "categoriesHint": "현재 사용자 지정 카테고리를 백업의 카테고리로 바꿉니다.",
+        "none": "이 백업에는 전역 설정이 없습니다.",
+        "overwrite": "현재 전역 설정 덮어쓰기",
+        "overwriteBody": "기본적으로 꺼져 있습니다. 켜면 현재 Zero 설정이 백업의 설정으로 바뀝니다.",
+        "playtime_other": "플레이 시간 및 기록 가져오기(게임 {{count}}개)",
+        "playtimeHint": "백업의 데이터로 로컬 플레이 기록을 업데이트합니다. 다른 게임은 변경되지 않습니다.",
+        "toggle": "전역 설정 가져오기"
       },
       "step4": {
-        "selectAll": "모두 선택"
+        "selectAll": "모두 선택",
+        "deselectAll": "모두 선택 해제",
+        "filter": "게임 필터링",
+        "selectAllGames": "모든 게임 선택",
+        "selected": "{{total}}개 중 {{selected}}개 선택됨",
+        "title": "가져올 게임별 설정",
+        "none": "필터와 일치하는 게임이 없습니다."
       },
       "step5": {
-        "title": "스토어 로그인"
+        "title": "스토어 로그인",
+        "found": "백업에 있음",
+        "hint": "로그인 정보는 그대로 가져옵니다. 만료된 경우 다음에 스토어를 열 때 다시 로그인해야 합니다.",
+        "include": "포함",
+        "missing": "백업에 없음"
       },
       "step6": {
         "prefixPath": "와인 접두사",
         "wine-downloadable": "다운로드 가능",
-        "wine-unavailable": "사용할 수 없음"
+        "wine-unavailable": "사용할 수 없음",
+        "allGood": "모든 설치 경로와 Wine 버전이 이 시스템에 있습니다.",
+        "downloadMissing": "가져온 후 선택한 누락 게임 다시 다운로드",
+        "installedOKHint": "이 게임들은 원래 시스템에 설치되어 있었으며 폴더가 이 컴퓨터에 그대로 있습니다. 그대로 다시 등록됩니다.",
+        "installedOKSummary_other": "찾았으며 준비된 게임({{count}})",
+        "installPathsHint": "이 게임들의 설치 폴더가 이 시스템에 없습니다. 원하는 게임을 다시 다운로드하세요. 선택하지 않은 게임은 원래의 (잘못된) 경로로 목록에 남습니다.",
+        "installPathsSummary_other": "설치 경로가 없는 게임({{count}})",
+        "prefixPathsHint": "각 접두사를 어떻게 처리할지 선택하세요. 보통 기본 접두사로 바꾸는 것이 가장 간단합니다.",
+        "prefixPathsSummary_other": "Wine 접두사가 없는 게임({{count}})",
+        "title": "라이브러리 및 시스템",
+        "wineHint": "이 버전들은 원래 시스템에 설치되어 있었지만 여기에는 없습니다. 다운로드할 버전을 선택하세요. 더 이상 제공되지 않는 버전은 선택할 수 없습니다.",
+        "wineSummary_other": "누락된 Wine / Proton 버전({{count}})"
       },
       "steps": {
         "credentials": "스토어 로그인",
         "global-settings": "글로벌 설정",
-        "per-game": "게임 설정"
+        "per-game": "게임 설정",
+        "library-system": "라이브러리 및 시스템",
+        "pick-file": "백업 파일 선택",
+        "summary": "요약",
+        "done": "완료"
       },
       "summaryValue": "값",
       "version": "Zero 버전",
-      "wine-versions": "와인 버전"
+      "wine-versions": "와인 버전",
+      "action": {
+        "browse": "찾아보기",
+        "defaultPrefix": "기본 접두사 사용",
+        "ignore": "유지"
+      },
+      "apply": "백업 적용",
+      "applying": "적용 중...",
+      "categories": "사용자 지정 카테고리",
+      "created": "생성 날짜",
+      "different-platform": "현재와 다름({{current}})",
+      "export": {
+        "done": "저장 위치",
+        "failed": "내보내기 실패",
+        "filename": "파일 이름",
+        "hint": "Zero 설정, 로그인, 라이브러리를 하나의 zip 파일로 묶어 나중에 복원하거나 다른 컴퓨터로 옮길 수 있습니다.",
+        "output": "출력 폴더",
+        "output-placeholder": "폴더 선택...",
+        "pickDir": "백업을 저장할 위치 선택",
+        "run": "내보내기",
+        "running": "내보내는 중...",
+        "summary_other": "{{total}}개 중 {{count}}개 포함됨",
+        "title": "Zero 내보내기"
+      },
+      "import": {
+        "hint": "이전에 내보낸 Zero 백업을 단계별로 미리 보고 적용하는 마법사를 시작합니다.",
+        "open": "가져오기 마법사 열기",
+        "row": "백업 파일에서 복원",
+        "title": "Zero 백업 가져오기"
+      },
+      "invalid-backup": "올바른 Zero 백업 파일이 아닙니다.",
+      "pick-backup": "Zero 백업 파일 선택",
+      "platform": "플랫폼",
+      "platform-limitations": {
+        "paths": "다른 운영 체제의 설치 경로는 보통 유효하지 않습니다. 따라서 가져온 게임을 다시 설치하거나 다음 단계에서 경로를 수정해야 할 수 있습니다.",
+        "settings": "전역 설정이 여기에 없는 도구나 폴더를 참조할 수 있습니다. 현재 설정을 덮어쓰기 전에 확인하세요.",
+        "title": "다른 플랫폼에서 가져오기에는 제한이 있습니다",
+        "wine": "Wine/Proton 버전, 접두사, 관련 설정은 Linux와 macOS에만 적용됩니다. Windows에서는 건너뜁니다.",
+        "works": "스토어 로그인, 게임 라이브러리, 직접 추가한 게임, 사용자 지정 카테고리는 모든 플랫폼에서 작동합니다."
+      },
+      "rollback": {
+        "confirm-message": "마지막 가져오기로 변경된 설정, 로그인, 라이브러리를 되돌립니다. 이 작업은 취소할 수 없습니다.",
+        "confirm-title": "마지막 가져오기를 되돌릴까요?",
+        "done": "되돌렸습니다. 모든 변경 사항을 적용하려면 Zero를 다시 시작하세요.",
+        "failed": "되돌리기 실패",
+        "hint": "마지막 가져오기 때 이전 상태가 저장되었습니다. 이 버튼으로 그 상태로 되돌릴 수 있습니다.",
+        "run": "마지막 가져오기 되돌리기",
+        "running": "되돌리는 중...",
+        "saved": "저장됨"
+      },
+      "step1": {
+        "found": "{{folder}}에서 찾은 백업",
+        "hint": "Zero에서 내보낸 백업 파일(.zip)을 선택하세요. 기본 폴더의 백업은 아래에 표시됩니다.",
+        "none": "이 폴더에 Zero 백업이 없습니다. 다른 위치에서 찾아볼 수 있습니다.",
+        "placeholder": "선택한 백업 파일 없음",
+        "title": "가져올 백업 파일 선택"
+      },
+      "step2": {
+        "title": "백업 요약"
+      },
+      "step7": {
+        "failure": "일부 단계를 완료하지 못했습니다",
+        "queued_other": "게임 {{count}}개를 다운로드 대기열에 추가했습니다.",
+        "restart-body": "일부 설정은 메모리에 보관되어 다시 시작한 후에만 적용됩니다.",
+        "restart-btn": "지금 다시 시작",
+        "restart-title": "모든 변경 사항을 적용하려면 Zero를 다시 시작하세요",
+        "rollback-hint": "이전 상태를 저장했습니다. 나중에 설정 > 가져오기/내보내기에서 이 가져오기를 되돌릴 수 있습니다.",
+        "success": "백업 적용됨",
+        "wine-busy-hint": "Wine / Proton 설치가 끝날 때까지 기다리세요",
+        "wine-progress-body": "잠시 기다려 주세요. 선택한 모든 버전의 설치가 끝날 때까지 다시 시작과 닫기를 사용할 수 없습니다.",
+        "wine-progress-title": "Wine / Proton 버전 설치 중({{current}}/{{total}})"
+      },
+      "summaryProperty": "속성",
+      "validating": "확인 중...",
+      "wizard-title": "Zero 백업 가져오기",
+      "next": "다음"
     },
     "uncategorized": "분류되지 않음",
     "zoom": {
       "collections": {
         "gameGroup": "게임 파일",
-        "close": "닫기"
+        "close": "닫기",
+        "changePlatform": "플랫폼 변경",
+        "description": "이 제품에는 파일이 여러 개 있습니다. 설치할 파일을 선택하세요.",
+        "loadError": "파일을 불러올 수 없습니다.",
+        "loading": "파일 불러오는 중…",
+        "noBuild": "이 플랫폼에서 사용할 수 있는 게임 파일이 없습니다.",
+        "noBuildHint": "다른 플랫폼을 선택하면 해당 파일을 볼 수 있습니다.",
+        "noFiles": "이 제품에는 설치할 파일이 없습니다.",
+        "retry": "다시 시도",
+        "selectedTotal": "선택됨: {{size}}",
+        "selectOne": "계속하려면 게임 파일을 하나 이상 선택하세요.",
+        "title": "설치할 파일 선택",
+        "extrasGroup": "추가 콘텐츠",
+        "extrasSummary_other": "파일 {{count}}개 · {{size}}"
       }
+    },
+    "carousel": {
+      "close": "전체 화면 보기 닫기",
+      "expand": "이미지를 전체 화면으로 보기",
+      "loading": "이미지 불러오는 중",
+      "pause": "슬라이드쇼 일시 정지",
+      "play": "슬라이드쇼 재생",
+      "position": "{{index}} / {{total}}",
+      "roleDescription": "이미지 슬라이드",
+      "show": "이미지 {{index}} 표시",
+      "slide": "슬라이드",
+      "next": "다음 이미지",
+      "previous": "이전 이미지"
+    },
+    "humble": {
+      "no_executable": "이 Humble 게임의 실행 파일을 찾을 수 없습니다. 게임 설정에서 지정하세요.",
+      "thirty_two_bit": "이 게임은 32비트 Intel 빌드이며 이 macOS 버전에서 실행할 수 없습니다. 설치 창에서 Wine으로 Windows 버전을 시도할 수 있습니다."
+    },
+    "sidebar": {
+      "pin": "사이드바 열린 상태로 고정",
+      "unpin": "사이드바 고정 해제",
+      "console": "콘솔 모드"
+    },
+    "changelog": {
+      "view_full": "GitHub에서 전체 변경 기록 보기"
+    },
+    "next": "다음",
+    "wineExplanation": {
+      "gpt": "Game Porting Toolkit은 Apple이 개발했으며 M1 이상 칩이 있는 Apple Silicon Mac에 권장되고 DX12를 사용하는 최신 게임에 가장 적합합니다.",
+      "proton-cachyos": "Proton-CachyOS는 CachyOS 팀이 관리하는 Proton 변형입니다. DXVK-Sarek과 D7VK 같은 추가 도구가 포함되어 있습니다.",
+      "proton-ge": "GE-Proton은 Glorious Eggroll이 만든 Proton 변형입니다. umu 런처(Zero 기본값)와 함께 사용하도록 만들어졌습니다.",
+      "wine-crossover": "Wine-Crossover는 Crossover 오픈 소스 Wine 프로젝트를 기반으로 하며 Intel Mac과 DX11 이하 게임에 권장됩니다.",
+      "wine-staging-macos": "Wine-Staging-macOS는 주 Wine 프로젝트를 기반으로 하며 Intel Mac과 DX11 이하 게임에 권장됩니다. DXMT 도구와 함께 사용할 때 특히 좋습니다."
     }
   },
   "gamepage": {
@@ -986,7 +2019,19 @@
       "move": {
         "message": "이 작업은 긴 시간이 소요될 수 있습니다, 계속하겠습니까?",
         "path": "이동할 위치 선택",
-        "title": "게임 설치 이동"
+        "title": "게임 설치 이동",
+        "steam-close": "Steam이 실행 중이면 닫습니다. 실행 중이었던 경우에만 다시 시작합니다.",
+        "steam-destination": "대상 위치",
+        "steam-no-destination": "이 게임을 옮길 다른 Steam 라이브러리 폴더가 없습니다. 먼저 Steam에서 드라이브를 추가하세요.",
+        "steam-confirm": "이동",
+        "steam-duplicate": {
+          "keep-destination": "대상 위치의 사본 유지",
+          "keep-source": "현재 사본 유지",
+          "message": "{{game}}이(가) 대상 라이브러리에 이미 설치되어 있습니다:\n{{destination}}\n\n어느 사본을 유지할까요? 다른 사본은 삭제됩니다.",
+          "title": "게임이 이미 설치됨"
+        },
+        "steam-source": "현재 위치",
+        "steam-warning": "시간이 오래 걸릴 수 있습니다. 이동하는 동안 Steam을 닫아야 합니다."
       },
       "no": "아니오",
       "repair": {
@@ -997,17 +2042,22 @@
         "title": "실행할 EXE 선택"
       },
       "select": {
-        "button": "선택"
+        "button": "선택",
+        "image": "이미지 선택"
       },
       "sideload": {
-        "exe": "실행 파일 선택"
+        "exe": "실행 파일 선택",
+        "launcher-exe": "런처 실행 파일 선택"
       },
       "stopInstall": {
         "keepInstalling": "계속 설치",
         "message": "다운로드한 파일을 유지하겠습니까?",
         "title": "설치를 중지할까요?",
         "removeFromQueue": "대기열에서 제거",
-        "titleQueued": "대기열에서 제거할까요?"
+        "titleQueued": "대기열에서 제거할까요?",
+        "messageQueued": "아직 다운로드한 것이 없으므로 대기열에서 제거해도 아무것도 삭제되지 않습니다.",
+        "stopDeleteFiles": "중지하고 파일 삭제",
+        "stopKeepFiles": "중지하고 파일 유지"
       },
       "uninstall": {
         "checkbox": "프리픽스 제거: {{prefix}}{{newLine}}참고: 이 작업은 실행 취소할 수 없으며 백업되지 않은 저장 파일도 제거됩니다.",
@@ -1017,7 +2067,9 @@
         "prefix_warning": "이 게임의 와인 설치 경로는 기본 설치 경로입니다. 정말로 삭제하고 싶다면 수동으로 삭제해야 합니다.",
         "dlc": "\"{{title}}\" (DLC)을(를) 제거하겠습니까?",
         "gameIsRunning": "{{title}}이(가) 실행 중입니다. 게임을 닫아서 설치 제거하세요.",
-        "cannotUninstallEpic": "다른 Epic 게임을 설치하는 동안에는 Epic 게임을 제거할 수 없습니다."
+        "cannotUninstallEpic": "다른 Epic 게임을 설치하는 동안에는 Epic 게임을 제거할 수 없습니다.",
+        "steam_restart": "게임을 제거하는 동안 Steam이 닫히며, 실행 중이었다면 다시 시작됩니다.",
+        "shared_prefix_warning": "이 게임은 다른 검색된 게임과 공유될 수 있는 런처 접두사를 사용합니다. 해당 접두사를 삭제하려면 런처 자체를 제거하세요."
       },
       "update": {
         "message": "이 게임에 업데이트 있음, 지금 업데이트를 적용하겠습니까?",
@@ -1030,7 +2082,20 @@
         "title": "경고"
       },
       "ok": "확인",
-      "cancel": "취소"
+      "cancel": "취소",
+      "offline_warning": {
+        "message": "이 게임은 오프라인에서 제대로 작동하지 않을 수 있습니다. 그래도 플레이할까요?",
+        "playAnyway": "그래도 플레이",
+        "title": "오프라인 경고"
+      },
+      "selectLaunchOption": {
+        "body": "이 게임의 실행 옵션을 선택하세요(나중에 게임 설정에서 변경할 수 있습니다):",
+        "title": "실행 옵션 선택({{seconds}}초)"
+      },
+      "sync": {
+        "force_download_warning": "로컬 저장이 지워집니다. 계속할까요?",
+        "force_upload_warning": "클라우드 저장을 덮어씁니다. 계속할까요?"
+      }
     },
     "button": {
       "add_to_favourites": "즐겨찾기에 추가",
@@ -1060,7 +2125,22 @@
       "edit-game": "게임 편집",
       "favourite": "즐겨찾기에 추가",
       "unfavourite": "즐겨찾기에서 제거",
-      "back": "뒤로"
+      "back": "뒤로",
+      "backToLibrary": "라이브러리로 돌아가기",
+      "browse_files": "파일 찾아보기",
+      "browse_wine_prefix": "Wine 접두사 찾아보기",
+      "next": "다음",
+      "play": "플레이",
+      "run-installer": {
+        "subtitle": "플레이하기 전에 실행해야 하는 설치 프로그램이 포함되어 있습니다",
+        "title": "설치 프로그램 실행"
+      },
+      "skip-installer": {
+        "subtitle": "플레이할 수 있는 게임 실행 파일이 이미 있습니다",
+        "title": "건너뛰기"
+      },
+      "skip-waiting": "기다리지 않기",
+      "steamStore": "Steam 페이지 열기"
     },
     "cloud_save_unsupported": "지원되지 않음",
     "disabled": "비활성화됨",
@@ -1094,7 +2174,21 @@
       "about": "정보",
       "detailsSection": "세부 사항",
       "appLogoAlt": "Zero 게임 실행기",
-      "installation": "설치"
+      "installation": "설치",
+      "backgroundAlt": "{{title}} 아트워크",
+      "coverAlt": "{{title}} 표지",
+      "dlcs": "DLC",
+      "hiddenAchievement": "숨겨진 도전 과제",
+      "info": "정보",
+      "logoAlt": "{{title}} 로고",
+      "openStorePage": "게임 페이지 열기",
+      "screenshots": "스크린샷",
+      "showLess": "간단히 보기",
+      "achievements": "도전 과제",
+      "hoursPlayedShort": "{{hours}}시간",
+      "screenshotAlt": "{{title}} 스크린샷 {{index}}",
+      "showMore": "더 보기",
+      "tabs": "게임 정보"
     },
     "gamecard": {
       "moving": "이동하는 중",
@@ -1123,9 +2217,18 @@
       "steamdeck-compatibility-info": "SteamDeck 호환성",
       "third-party-app": "타사 관리자",
       "steamdeck": {
-        "unsupported": "지원되지 않음"
+        "unsupported": "지원되지 않음",
+        "playable": "플레이 가능",
+        "unknown": "알 수 없음",
+        "verified": "확인됨"
       },
-      "scoreNotAvailable": "없음"
+      "scoreNotAvailable": "없음",
+      "developer": "개발사",
+      "dlc": {
+        "disabled": "비활성화됨. 클릭하여 활성화",
+        "enabled": "활성화됨. 클릭하여 비활성화",
+        "notBought": "보유하지 않음"
+      }
     },
     "install": {
       "disk-space-left": "사용 가능한 공간",
@@ -1139,12 +2242,48 @@
         "ok": "확인",
         "install_anyway": "예 (멀티플레이어 기능이 작동하지 않을 것임을 이해함)",
         "multiplayer_message": "안티치트 지원이 중단되었거나 거부되었습니다. 게임은 열릴 수 있지만 멀티플레이어 기능은 작동하지 않습니다. 그래도 설치하겠습니까?",
-        "title": "안티치트 손상됨/거부됨"
+        "title": "안티치트 손상됨/거부됨",
+        "disabled_installation": "이 게임은 사용 중인 운영 체제와 호환되지 않거나 개발사가 지원을 활성화하지 않은 안티치트 소프트웨어를 사용합니다. 따라서 멀티플레이 기능이 작동하지 않으며, 사용자나 Zero 팀이 할 수 있는 일은 없습니다.<br /><br />그래도 이 게임을 설치해 보려면 설정, 고급에서 안티치트가 작동하지 않거나 거부된 게임의 설치를 허용하는 옵션을 선택하세요.<br /><br />이 문제에는 해결책이 없으며 게임에서 차단될 위험이 있습니다."
       },
       "flatpak-path-not-writtable": "오류: 이 경로에 대한 샌드박스 접속이 허용되지 않아 데이터 손실이 발생합니다.",
       "tabs": {
-        "installation": "설치"
-      }
+        "installation": "설치",
+        "ariaLabel": "설치 섹션",
+        "components": "구성 요소",
+        "dlcs": "DLC"
+      },
+      "free": "무료",
+      "humble-windows-warning": {
+        "continue": "계속",
+        "continue-no-again": "계속하고 다시 표시하지 않기",
+        "intro": "Humble Bundle 설치 프로그램은 자체 설치 마법사를 표시하거나 Zero에서 선택한 설치 경로를 무시할 수 있습니다.",
+        "pick_folder": "설치 프로그램이 폴더를 물으면 나중에 Zero가 게임을 찾을 수 있도록 정확히 이 경로를 선택하세요:",
+        "title": "Humble Bundle 게임을 설치합니다"
+      },
+      "steam": {
+        "checking-windows-steam": "Windows Steam 확인 중…",
+        "install-steam": "Steam 설치",
+        "install-windows-steam": "Windows Steam 설치",
+        "open-settings": "Steam 설정 열기",
+        "open-windows-steam": "Windows Steam 열기",
+        "sign-in-windows-steam": "Windows Steam에 로그인",
+        "windows-installed": "Windows Steam이 설치되었습니다. 게임을 설치하기 전에 로그인하세요.",
+        "windows-not-installed": "Windows Steam이 설치되어 있지 않습니다. macOS에서 Steam 게임을 플레이하려면 설치하세요.",
+        "windows-not-signed-in": "라이브러리 폴더를 찾으려면 Windows Steam에 로그인하세요.",
+        "windows-sign-in-opened": "Windows Steam 창에서 로그인하세요.",
+        "windows-signed-in": "Windows Steam에 로그인되어 있습니다.",
+        "windows-steam-open": "Windows Steam이 열려 있습니다. 해당 창에서 로그인하세요.",
+        "windows-unsupported": "이 Aurelia 버전은 Windows Steam을 실행할 수 없습니다."
+      },
+      "steam-windows-library": "Windows Steam",
+      "components": {
+        "required": "필수"
+      },
+      "linux-arm-native-warning": "네이티브 Linux 게임은 x86_64용으로 만들어져 ARM에서 실행하려면 FEX 같은 에뮬레이터가 필요합니다. Windows 버전 설치를 권장합니다.",
+      "steam-no-libraries": "Steam 라이브러리 폴더를 찾을 수 없습니다. 먼저 Steam에서 드라이브를 추가하세요.",
+      "steam-path": "설치 경로(Steam 라이브러리)",
+      "steam-single-library": "이 게임은 Steam 라이브러리에 설치됩니다",
+      "wineprefix": "Wine 접두사"
     },
     "label": {
       "game": {
@@ -1153,7 +2292,9 @@
       },
       "playing": {
         "start": "플레이",
-        "stop": "플레이 중 (중지)"
+        "stop": "플레이 중 (중지)",
+        "start_with_logs_hint": "자세한 로그를 기록하면서 게임을 실행합니다. 문제를 신고할 때 유용합니다",
+        "start_with_logs": "로그를 기록하며 플레이"
       },
       "saves": {
         "syncing": "저장 동기화 중"
@@ -1161,7 +2302,8 @@
       "launching": "실행 중",
       "redist": "재배포 가능 패키지 설치",
       "winetricks": "Winetricks 패키지 설치 중",
-      "releaseDate": "출시일"
+      "releaseDate": "출시일",
+      "steam-family-share": "Steam 가족 공유"
     },
     "not_logged_in": {
       "epic": "Zero에서 Epic 계정으로 로그인하지 않았습니다. 스토어 페이지를 사용하여 로그인하지 말고 대신 다음 버튼을 클릭하세요:",
@@ -1169,7 +2311,8 @@
       "login": "로그인",
       "title": "로그인하지 않았음",
       "amazon": "Zero에서 Amazon 계정으로 로그인하지 않았습니다. 스토어 페이지를 사용하여 로그인하지 말고 대신 다음 버튼을 클릭하세요:",
-      "zoom": "Zero에서 Zoom 계정으로 로그인하지 않았습니다. 스토어 페이지를 사용하여 로그인하지 말고 대신 다음 버튼을 클릭하세요:"
+      "zoom": "Zero에서 Zoom 계정으로 로그인하지 않았습니다. 스토어 페이지를 사용하여 로그인하지 말고 대신 다음 버튼을 클릭하세요:",
+      "humble-bundle": "Zero에서 Humble Bundle 계정에 로그인하지 않았습니다. 스토어 페이지에서 로그인하지 말고 다음 버튼을 클릭하세요:"
     },
     "report_problem": "이 게임을 실행 중 문제 있음을 보고하기",
     "sdl": {
@@ -1178,7 +2321,8 @@
     "setting": {
       "winecrossoverbottle": "CrossOver 보틀",
       "warn-use-shared-wine-config": "무엇을 하는지 잘 아는 경우에만 이 옵션을 사용하세요. <br/>여러 게임에 동일한 프리픽스를 공유하면 종속성이 호환되지 않을 경우 문제가 발생할 수 있습니다.",
-      "show-wine-settings": "Wine 설정 표시"
+      "show-wine-settings": "Wine 설정 표시",
+      "use-shared-wine-config": "공유 Wine 접두사 사용"
     },
     "sideload": {
       "field": {
@@ -1189,41 +2333,160 @@
         "title": "게임/앱 제목",
         "broser": "브라우저 URL",
         "useragent": "커스텀 사용자 에이전트",
-        "fullscreen": "전체 화면 실행 (나가려면 F11)"
+        "fullscreen": "전체 화면 실행 (나가려면 F11)",
+        "game-executable": "게임 실행 파일",
+        "launcher-exe": "이 접두사의 실행 파일을 찾았지만, 이 항목은 런처 자체({{title}})를 실행해야 합니다. 여기에서 게임 실행 파일을 선택하지 마세요. 설치된 게임은 나중에 런처 페이지의 '게임 검색'으로 추가할 수 있습니다.",
+        "launcher-exe-label": "런처 실행 파일",
+        "launcher-exe-placeholder": "런처 실행 파일",
+        "launcher-shortcuts-hint": "아래 실행 파일을 찾았습니다. 런처({{title}})를 선택한 상태로 두세요. 게임은 나중에 '게임 검색'으로 추가합니다.",
+        "launcher-shortcuts-title": "감지된 소프트웨어: 런처 선택",
+        "no-proton-shortcuts": {
+          "subtitle": "설치된 소프트웨어를 감지하지 못했습니다. 실행 파일을 직접 선택하세요.",
+          "title": "바로 가기를 찾을 수 없음"
+        },
+        "proton-shortcuts": "감지된 소프트웨어",
+        "store-app": "또는 설치된 Microsoft Store 앱",
+        "target": "시작할 항목: 프로그램, 스크립트, 바로 가기 또는 링크",
+        "cover-hint": "표지/배너 이미지(이미지를 클릭하면 SteamGridDB에서 검색)",
+        "image-hint": "정사각형 이미지(이미지를 클릭하면 SteamGridDB에서 검색)"
       },
       "placeholder": {
         "image": "이미지 URL을 붙여넣거나 컴퓨터에서 선택",
         "title": "게임/앱에 제목 추가",
         "url": "여기에 게임 URL 붙여넣기",
-        "useragent": "이 브라우저 앱/게임에서 사용할 커스텀 사용자 에이전트를 여기에 작성"
+        "useragent": "이 브라우저 앱/게임에서 사용할 커스텀 사용자 에이전트를 여기에 작성",
+        "store-app": "앱 선택",
+        "target": "C:\\Games\\game.exe 또는 uplay://launch/16232/1"
       },
       "step": {
         "compat": "호환성",
         "finish": "완료",
-        "install": "설치"
+        "install": "설치",
+        "compat-desc": "Wine / Proton 설정",
+        "finish-desc": "실행 파일 및 옵션",
+        "images": "이미지",
+        "images-desc": "표지 및 배너",
+        "install-desc": "설치 프로그램 실행",
+        "meta": "메타데이터",
+        "meta-desc": "이름 및 플랫폼"
       },
       "presets": {
         "step": {
           "install": "설치",
-          "options": "옵션"
+          "options": "옵션",
+          "install-desc": "설치 프로그램 다운로드 및 실행",
+          "install-options": "설치 옵션",
+          "install-options-desc": "자동 설치",
+          "options-desc": "실행 파일 및 실행 옵션",
+          "setup": "설정",
+          "setup-desc": "Wine 접두사 및 버전"
         },
         "closing": {
-          "cancel": "계속 설치"
+          "cancel": "계속 설치",
+          "continue": "그래도 닫기",
+          "message": "설치 프로그램이 아직 실행 중입니다. 그래도 창을 닫을까요? 설치 프로그램이 백그라운드에서 계속 실행될 수 있습니다.",
+          "title": "설치가 아직 진행 중입니다"
         },
         "warning": {
-          "cancel": "취소"
+          "cancel": "취소",
+          "continue": "그래도 계속"
         },
         "cancel": "취소",
         "installed": "설치됨",
-        "add": "추가"
+        "add": "추가",
+        "add-again": "다시 추가",
+        "badge-web": "웹 앱",
+        "battlenet": {
+          "description": "World of Warcraft, Diablo, Overwatch 등을 위한 Blizzard 런처입니다."
+        },
+        "check-again": "다시 확인",
+        "continue": "그래도 계속",
+        "custom": {
+          "action": "사용자 지정",
+          "description": "원하는 실행 파일, 스크립트 또는 웹 주소를 사용합니다.",
+          "store-hint": "Epic, GOG, Amazon 게임은 여기에서 추가하지 말고 로그인한 후 라이브러리에서 가져오세요.",
+          "title": "사용자 지정 앱, 게임 또는 스크립트 추가"
+        },
+        "detecting": "설치된 애플리케이션을 찾는 중…",
+        "disclaimer-short": "프리셋은 공식 설치 프로그램을 제공업체에서 직접 다운로드합니다. 타사 소프트웨어는 포함되어 있지 않습니다.",
+        "done": "실행 파일을 찾았습니다. 설정을 완료할 수 있습니다.",
+        "downloading": "설치 프로그램 다운로드 중…",
+        "downloading-hint": "Zero는 제공업체의 공식 서버에서 {{title}}을(를) 직접 다운로드합니다. 앱에는 아무것도 포함되어 있지 않습니다.",
+        "ea-app": {
+          "description": "EA 게임을 위한 Electronic Arts 런처입니다.",
+          "note": "EA 앱에는 최신 Wine 버전이 필요합니다. 설치 프로그램이 실패하면 설정 단계에서 다른 Wine 또는 Proton 버전을 시도하세요."
+        },
+        "error": {
+          "description": "{{title}} 설정을 완료할 수 없습니다. 다시 시도하거나 실행 파일을 직접 선택하세요.",
+          "title": "문제가 발생했습니다"
+        },
+        "installed-warning": {
+          "message": "계속하면 프리셋이 다시 실행되어 {{prefix}}의 파일을 다시 설치하거나 덮어쓸 수 있습니다. 다음 단계에서 접두사를 변경할 수 있습니다.",
+          "no-prefix-message": "계속하면 프리셋이 다시 실행됩니다. 다음 단계에서 설정을 조정할 수 있습니다.",
+          "title": "{{title}}이(가) 이미 설치되어 있습니다"
+        },
+        "macos-installer-notice": "macOS: 설치 프로그램이 마지막에 {{title}}을(를) 시작합니다. 설치 프로그램이 Zero의 그래픽 설정을 사용하지 않아 해당 창이 비어 있을 수 있습니다. 창을 닫고 설정을 완료한 다음 Zero에서 {{title}}을(를) 시작하세요.",
+        "macos-requires-crossover": "macOS: 이 런처에는 상용 CrossOver 버전이 필요합니다. 무료 Wine 빌드로 설치할 수는 있지만 창이 열리지 않습니다.",
+        "next-steps": "{{title}}을(를) 열고 로그인하여 게임을 설치한 다음, 이 페이지로 돌아와 '게임 검색'으로 Zero에 추가하세요.",
+        "not-found": {
+          "description": "설치 프로그램이 끝났지만 Wine 접두사에서 {{title}}을(를) 찾을 수 없습니다. 다시 시도하거나 실행 파일을 직접 선택하세요.",
+          "title": "설치된 앱을 찾을 수 없습니다"
+        },
+        "or-use-presets": "또는 프리셋 사용",
+        "prefix-warning": {
+          "message": "{{prefix}}에서 기존 접두사를 찾았습니다. 계속하면 다시 사용합니다. 다음 단계에서 변경할 수 있습니다.",
+          "title": "Wine 접두사가 이미 있습니다"
+        },
+        "preparing": "설치 프로그램 준비 중…",
+        "retry": "다시 시도",
+        "retry-interactive": "설치 프로그램을 창으로 실행",
+        "running": {
+          "description": "방금 열린 창에서 설치를 완료하세요. 설치 프로그램이 마지막에 {{title}}을(를) 실행하면 Zero가 계속할 수 있도록 닫으세요. 지금 계속하고 실행 파일을 직접 선택할 수도 있습니다.",
+          "title": "{{title}} 설치 완료하기",
+          "waiting-log": "설치 프로그램 출력을 기다리는 중…"
+        },
+        "scan-platform-note": "설치된 게임 검색은 현재 Linux와 macOS에서만 사용할 수 있습니다. Windows에서는 당분간 게임을 직접 추가하세요.",
+        "select-manually": "실행 파일 직접 선택",
+        "silent-install": {
+          "description": "창을 표시하지 않고 설치 프로그램을 실행합니다. 자동 설치가 실패하면 끄세요.",
+          "title": "자동 설치"
+        },
+        "subtitle": "프리셋으로 시작하거나 직접 실행 파일 또는 웹 주소를 추가하세요.",
+        "title": "게임 또는 앱 추가",
+        "ubisoft-connect": {
+          "description": "Assassin's Creed, Far Cry 등을 위한 Ubisoft 런처입니다.",
+          "note": "Ubisoft Connect는 Wine 버전에 따라 작동하지 않을 수 있습니다. 시작되지 않으면 다른 버전을 시도하세요."
+        },
+        "xbox-cloud": {
+          "description": "전용 전체 화면 창에서 Xbox 게임을 클라우드로 스트리밍합니다.",
+          "note": "Xbox Cloud Gaming은 Windows와 macOS의 Edge 및 Chrome에서 공식 지원됩니다. Linux에서는 Microsoft가 스트리밍을 차단할 수 있으며, 게임패드 지원은 시스템에 따라 다릅니다."
+        },
+        "badge-launcher": "런처"
       },
       "advanced": {
-        "title": "고급"
+        "title": "고급",
+        "hint": "선택 사항입니다. 설치하기 전에 Wine 종속 항목, UMU GAMEID, 환경 변수를 구성합니다.",
+        "umu-id": "UMU GAMEID",
+        "umu-info": "UMU는 GAMEID를 사용하여 Proton 수정 사항과 스토어 정보를 적용합니다. 게임이나 런처가 UMU 데이터베이스에 없을 때 설정하세요.",
+        "umu-placeholder": "비워 두면 기본값을 사용합니다",
+        "winetricks": "winetricks 실행",
+        "winetricks-description": "선택한 접두사에 Wine 종속 항목을 설치합니다. 설치 프로그램과 추가된 앱이 사용합니다."
+      },
+      "images": {
+        "heading": "게임 표지 선택",
+        "preview": "미리 보기",
+        "subheading": "정사각형 표지와 배너를 선택하거나 SteamGridDB에서 검색하세요"
+      },
+      "install": {
+        "installing": "{{title}} 설치 중…",
+        "waiting-log": "설치 프로그램 출력을 기다리는 중…"
       }
     },
     "specs": {
       "minimum": "최소 사양",
-      "recommended": "권장 사양"
+      "recommended": "권장 사양",
+      "notes": "참고",
+      "other": "기타"
     },
     "status": {
       "gameNotAvailable": "게임을 사용할 수 없음",
@@ -1252,7 +2515,11 @@
       "winetricks": "Winetricks 수정 사항 적용 중",
       "importing": "가져오는 중",
       "unavailable": "없음",
-      "moving-short": "이동하는 중"
+      "moving-short": "이동하는 중",
+      "delisted": "판매 중단됨",
+      "moving-preparing": "준비 중",
+      "paused": "일시 정지됨",
+      "removed": "제거됨"
     },
     "submenu": {
       "addShortcut": "바로가기 추가",
@@ -1284,9 +2551,21 @@
       "nodlcs": "사용 가능한 DLC 없음",
       "redMod": {
         "collapsible": "REDmod 통합",
-        "enable": "모드 활성화"
+        "enable": "모드 활성화",
+        "move": "{{mod}} 이동",
+        "help": {
+          "detected": "아래 목록에는 REDmod가 감지한 모든 모드가 있습니다.",
+          "enable": "'모드 활성화'는 모드를 적용해 게임을 실행할지 결정합니다. 모드 배포 로그는 게임 로그에 포함됩니다.",
+          "one": "모드를 하나 이상 활성화해야 합니다.",
+          "order": "모드 순서를 바꾸면 불러오는 순서가 바뀝니다. 두 모드가 같은 파일을 변경하면 목록에서 아래쪽에 있는 모드가 적용됩니다."
+        }
       },
-      "versionCollapsable": "게임 버전"
+      "versionCollapsable": "게임 버전",
+      "steam": {
+        "noInfo": "Aurelia가 이 게임의 언어 목록을 가져올 수 없습니다. Steam에 로그인했는지 확인하세요.",
+        "noLanguages": "Steam 게임의 언어를 변경하려면 최신 Aurelia가 필요합니다.",
+        "oneLanguage": "이 게임은 한 가지 언어로만 제공됩니다."
+      }
     },
     "third-party-managed": {
       "header": "이 게임은 타사 애플리케이션에 의해 관리됨",
@@ -1298,7 +2577,8 @@
       "label": {
         "canceled": "취소됨",
         "pause": "다운로드 일시 정지",
-        "remove": "다운로드에서 제거"
+        "remove": "다운로드에서 제거",
+        "resume": "다운로드 재개"
       }
     },
     "edit-game": {
@@ -1306,23 +2586,114 @@
       "placeholder": {
         "image": "이미지 URL 붙여넣기"
       },
-      "title": "게임 편집"
+      "title": "게임 편집",
+      "cover": "표지",
+      "info": {
+        "cover": "표지 이미지",
+        "square": "정사각형 이미지"
+      },
+      "reset": "기본값으로 초기화",
+      "sgdb": {
+        "no-key-link": "설정 → 고급",
+        "no-key-prefix": "SteamGridDB에서 표지를 검색하려면 다음 위치에서 API 키를 추가하세요:"
+      },
+      "square": "정사각형 표지"
     },
     "steam": {
       "data": {
         "installInfo": "다운로드 크기",
         "launchOptions": "실행 옵션",
-        "storeInfo": "스토어 정보"
+        "storeInfo": "스토어 정보",
+        "achievements": "도전 과제"
+      },
+      "loggedOut": {
+        "failed": "{{data}} 가져오기 실패.",
+        "message": "온라인 기능이 작동하지 않을 수 있습니다.",
+        "title": "Zero에 Steam 계정으로 로그인하지 않음"
       }
     },
     "store_status_warning": {
-      "cancel": "취소"
+      "cancel": "취소",
+      "agree": "동의합니다",
+      "delisted": "{{title}}은(는) Steam에서 판매가 중단되었습니다.\n\n계속 실행되겠지만 더 이상 업데이트되지 않을 수 있습니다.",
+      "removed": "{{title}}이(가) Steam에서 제거되었습니다.\n\n온라인 기능이 작동하지 않을 수 있으며 게임 자체가 실행되지 않을 수도 있습니다.",
+      "title": "주의"
     },
     "scan-games": {
       "button": "설치된 게임 검색",
       "cancel": "취소",
-      "title": "설치된 게임 검색"
-    }
+      "title": "설치된 게임 검색",
+      "add-selected": "선택 항목 추가",
+      "adding": "추가 중…",
+      "empty": "설치된 게임을 찾지 못했습니다. {{launcher}}에서 게임을 설치한 후 다시 검색하세요.",
+      "error": {
+        "add": "선택한 게임을 추가할 수 없습니다: {{error}}",
+        "generic": "런처 접두사를 검색할 수 없습니다: {{error}}",
+        "prefix-not-found": "{{launcher}}에서 사용하는 Wine 접두사를 찾을 수 없습니다.",
+        "registry-not-found": "이 접두사의 Wine 레지스트리를 읽을 수 없습니다.",
+        "title": "게임을 추가할 수 없음",
+        "unsupported-platform": "설치된 게임 검색은 Wine/Proton 접두사에서만 사용할 수 있습니다."
+      },
+      "launch-direct": "직접 실행 파일",
+      "launch-via": "{{launcher}}(으)로 실행",
+      "loading": "접두사 검색 중…",
+      "missing": {
+        "banner": "Zero 라이브러리에 남아 있지만 더 이상 {{launcher}}에 설치되어 있지 않음:",
+        "confirm-message": "이 게임들은 {{launcher}}에서 제거되었지만 Zero 라이브러리에 남아 있습니다:",
+        "confirm-title": "Zero에서 제거할까요?",
+        "failed": "Zero에서 게임을 제거할 수 없습니다: {{error}}",
+        "remove": "Zero에서 제거",
+        "removing": "제거 중…",
+        "title": "더 이상 설치되어 있지 않은 게임"
+      },
+      "rescan": "다시 검색",
+      "select": "{{title}} 선택",
+      "subtitle": "이 접두사에 {{launcher}}(으)로 설치된 게임:",
+      "success": {
+        "message_other": "게임 {{count}}개를 라이브러리에 추가했습니다.",
+        "none": "새로 추가된 게임이 없습니다. 이미 라이브러리에 있습니다.",
+        "title": "라이브러리에 추가됨"
+      },
+      "added": "추가됨",
+      "button-short": "게임 검색"
+    },
+    "add-games": {
+      "add_other": "게임 {{count}}개 추가",
+      "added": "이미 라이브러리에 있음:",
+      "files": "파일 선택",
+      "hint": "바로 가기, 프로그램, 스크립트를 Zero 아무 곳에나 끌어다 놓거나 여기에서 선택하세요. 표지는 Zero가 찾습니다.",
+      "title": "여러 게임 추가"
+    },
+    "itchio": {
+      "catalog": {
+        "added": {
+          "title": "카탈로그에 추가됨",
+          "message": "게임을 itch.io 컬렉션에 추가했습니다."
+        },
+        "failed": {
+          "title": "카탈로그에 추가할 수 없음"
+        }
+      },
+      "import": {
+        "warning": "itch.io 앱으로 설치한 폴더는 업데이트를 포함해 완전히 가져옵니다. 그 밖의 폴더는 Zero가 업데이트를 확인할 수 없으며, 설치를 제거해도 게임 파일은 삭제되지 않습니다."
+      },
+      "locked": {
+        "add": "카탈로그에 추가",
+        "message": "보유하지 않은 게임이고 itch.io에서 무료도 아니어서 Zero가 설치할 수 없습니다. itch.io 카탈로그에 추가하면 이 라이브러리에 남겨 둘 수 있습니다.",
+        "open": "itch.io에서 열기",
+        "title": "Zero에서 사용할 수 없음"
+      },
+      "status": {
+        "bundle": "번들",
+        "free": "무료",
+        "unowned": "보유하지 않음"
+      }
+    },
+    "launch": {
+      "default": "기본값"
+    },
+    "open-saves-folder": "저장 폴더 열기",
+    "wikiLink": "이 게임에 대한 중요한 정보입니다. 읽어 보세요:&nbsp;<1>페이지 열기</1>"
   },
   "login": {
     "button": {
@@ -1345,6 +2716,45 @@
       "part7": "인증 코드를 붙여 넣고",
       "part8": "로그인 버튼을 누릅니다."
     },
-    "welcome": "환영합니다!"
+    "welcome": "환영합니다!",
+    "itchio": {
+      "instructions": "일반 itch.io 로그인이 되지 않으면 개인 API 키로 연결할 수 있습니다. itch.io의 API 키 페이지에서 키를 생성하여 아래에 붙여넣으세요.",
+      "paste_and_login": "클립보드에서 붙여넣고 로그인",
+      "api_key_placeholder": "API 키 붙여넣기"
+    },
+    "sid": {
+      "paste_and_login": "클립보드에서 붙여넣고 로그인",
+      "placeholder": "여기에 SID 코드 붙여넣기"
+    },
+    "steam": {
+      "accountName": "계정 이름으로 로그인",
+      "error": "로그인하지 못했습니다. 로그인 정보와 Steam Guard 코드를 확인하세요.",
+      "guard": {
+        "device": "Steam Guard 코드 입력",
+        "deviceConfirmation": "Steam 모바일 앱에서 이 로그인을 승인하세요.",
+        "email": "이메일로 받은 코드 입력",
+        "placeholder": "Steam Guard 코드"
+      },
+      "loadingLibrary": "로그인되었습니다. 라이브러리 불러오는 중…",
+      "notice": {
+        "agree": "동의합니다",
+        "text": "이 기능을 사용하려면 Steam 클라이언트가 설치되어 있어야 합니다.\n\nSteam 지원은 새로운 기능이므로 Half-Life 2 같은 Valve 게임을 포함해 일부 게임이 시작되지 않을 수 있습니다.\n\n온라인 게임은 Steam 클라이언트가 실행 중이어야 할 수 있으며, 안티치트가 있는 게임은 작동하지 않을 가능성이 높습니다.\n\n문제가 있으면 GitHub에 신고해 주세요.",
+        "title": "주의"
+      },
+      "qr": {
+        "caption": "Steam 모바일 앱으로 QR 코드 로그인",
+        "denied": "Steam 모바일 앱에서 로그인이 거부되었습니다.",
+        "error": "QR 로그인에 실패했습니다. 다시 시도하세요.",
+        "expired": "승인되기 전에 QR 코드가 만료되었습니다. 다시 시도하세요.",
+        "offline": "Steam에 연결할 수 없습니다. 인터넷 연결을 확인하세요.",
+        "scanned": "스캔했습니다. Steam 모바일 앱에서 로그인을 승인하세요.",
+        "title": "또는 QR 코드로 로그인"
+      },
+      "username": "사용자 이름",
+      "welcome": "Steam에 로그인",
+      "password": "비밀번호",
+      "signingIn": "로그인 중…",
+      "submitCode": "코드 제출"
+    }
   }
 }

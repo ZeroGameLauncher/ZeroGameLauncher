@@ -94,7 +94,8 @@
         },
         "moving": "Błąd przenoszenia gry {{error}}",
         "legendary": {
-          "generic": "Wystąpił błąd! Spróbuj się wylogować i zalogować na swoje konto Epic. {{newline}} {{error}}"
+          "generic": "Wystąpił błąd! Spróbuj się wylogować i zalogować na swoje konto Epic. {{newline}} {{error}}",
+          "unreachable": "Nie można połączyć się z serwerami Epic. Sprawdź połączenie z internetem i spróbuj ponownie później. Szczegóły znajdziesz w logu."
         },
         "steam": {
           "running": "Uruchomiono Steama. Zamknij go i spróbuj ponownie bądź zrestartuj Steama, aby pozwolić Zero na zarządzanie skrótami, gdy Steam jest uruchomiony.",
@@ -224,7 +225,11 @@
         "keepCloud": "Użyj zapisów z chmury",
         "message": "Zapisy w chmurze i na dysku dla gry {{game}} się różnią. Wybierz kopię, którą chcesz zachować."
       },
-      "windowsSteamPrefix": "Wybierz folder z prefiksem Steam dla Windowsa"
+      "windowsSteamPrefix": "Wybierz folder z prefiksem Steam dla Windowsa",
+      "apply": "Zastosuj",
+      "move": {
+        "steam-destination": "Miejsce docelowe (biblioteka Steam)"
+      }
     },
     "button": {
       "cancel": "Anuluj",
@@ -289,7 +294,8 @@
       "limit": {
         "label": "Limit pobierania",
         "unlimited": "Bez limitu",
-        "tooltip": "Limit pobierania: {{limit}} (≈ {{speed}})"
+        "tooltip": "Limit pobierania: {{limit}} (≈ {{speed}})",
+        "short": "Limit: {{value}}"
       }
     },
     "epic": {
@@ -488,7 +494,8 @@
       "umuGameId": "UMU używa GAMEID, aby zastosować poprawki Protona i metadane ze sklepu. Ustaw tę opcję, tylko gdy gry nie ma w bazie danych UMU lub zastosowane zostały złe poprawki.",
       "disableNTSync": "NTSync jest włączony automatycznie na jądrach w wersji 6.14 i nowszej. Jego wyłączenie jest przydatne tylko w przypadku rozwiązywania problemów z regresjami w konkretnych tytułach.",
       "hdrMode": "Opcja Automatycznie pozwala grze i menedżerowi okien negocjować ustawienia HDR. Opcja Wymuś jest przydatna w menedżerach okien, które nie zgłaszają przestrzeni HDR (np. KDE Plasma lub Hyprland). Opcja Wyłączone wyłącza HDR w grach z wyblakłym lub uszkodzonym sygnałem.",
-      "aureliaLinuxRuntime": "Aurelia uruchamia gry Steam w kontenerze, którego używałby Steam. Wybierz inne środowisko uruchomieniowe lub nie wybieraj nic - wtedy gra uruchomi się na hoście. Zmiany stosowane przy następnym uruchomieniu."
+      "aureliaLinuxRuntime": "Aurelia uruchamia gry Steam w kontenerze, którego używałby Steam. Wybierz inne środowisko uruchomieniowe lub nie wybieraj nic - wtedy gra uruchomi się na hoście. Zmiany stosowane przy następnym uruchomieniu.",
+      "custom_themes_path": "Nie używaj plików CSS z niezaufanych źródeł."
     },
     "info": {
       "app": {
@@ -565,7 +572,8 @@
         "connected": "Połączono",
         "connected_as": "Połączono jako {{user}}",
         "not_connected": "Nie połączono"
-      }
+      },
+      "description_humble_bundle": "Graj w gry ze swojej biblioteki Humble Bundle."
     },
     "message": {
       "sync": "Synchronizacja zakończona",
@@ -574,7 +582,8 @@
     "notify": {
       "error": {
         "move": "Błąd przenoszenia gry",
-        "reparing": "Błąd naprawy"
+        "reparing": "Błąd naprawy",
+        "uninstall": "Błąd podczas odinstalowywania"
       },
       "finished": {
         "add": {
@@ -620,7 +629,8 @@
       },
       "import": {
         "failed": "Błąd importowania"
-      }
+      },
+      "free-game": "Teraz za darmo i na zawsze. Kliknij, aby otworzyć stronę w sklepie."
     },
     "offline-message": {
       "hint": "Sprawdzamy łączność z:{{newline}}github.com,{{newline}}gog.com,{{newline}}store.epicgames.com oraz{{newline}}cloudflare-dns.com",
@@ -719,7 +729,11 @@
         "empty": "Nic do pobrania",
         "finished": "Ukończono",
         "queued": "W kolejce",
-        "paused": "Wstrzymano"
+        "paused": "Wstrzymano",
+        "downloaded": "Pobrano",
+        "failed": "Niepowodzenie",
+        "preparing": "Przygotowywanie",
+        "updated": "Zaktualizowano"
       }
     },
     "Recent": "Ostatnio uruchamiane",
@@ -820,12 +834,15 @@
           "nile": "Log Amazon / Nile",
           "zoom": "Log Zoom",
           "itchio": "Log itch.io",
-          "steam": "Log Steam / Aurelia"
+          "steam": "Log Steam / Aurelia",
+          "humble": "Log Humble Bundle"
         },
         "show-uploads": "Pokaż przesłane pliki logu",
         "error": "Błąd wewnętrzny przy odczytywaniu pliku logu",
         "jump-to-end": "Przeskocz na koniec logu",
-        "jump-to-start": "Przeskocz na początek logu"
+        "jump-to-start": "Przeskocz na początek logu",
+        "instructions": "Utwórz zgłoszenie na GitHubie, opisz, co się stało i czego się spodziewasz, oraz dołącz log gry lub launchera.",
+        "wrap-lines": "Zawijaj długie wiersze"
       },
       "mangohud": "Włącz Mangohud (wymagany zainstalowany Mangohud)",
       "manualsync": {
@@ -870,7 +887,8 @@
       "disablePlaytimeSync": "Wyłącz synchronizację czasu gry",
       "experimental_features": {
         "enableHelp": "Element pomocy",
-        "cometSupport": "Wsparcie Comet"
+        "cometSupport": "Wsparcie Comet",
+        "steamExperimentalSupport": "Integracja ze Steam (eksperymentalna)"
       },
       "frameless-window": {
         "confirmation": {
@@ -956,7 +974,8 @@
       "disableDiscounts": "Wyłącz stronę „Darmowe gry i promocje”",
       "experimental_features_description": {
         "cometSupport": "Włącz funkcje GOG Galaxy, takie jak osiągnięcia i gra wieloosobowa",
-        "enableHelp": "Pokaż panel pomocy wewnątrz aplikacji, wyjaśniający ustawienie, nad którym się znajdujesz"
+        "enableHelp": "Pokaż panel pomocy wewnątrz aplikacji, wyjaśniający ustawienie, nad którym się znajdujesz",
+        "steamExperimentalSupport": "Włącz integrację ze Steam na macOS i Flatpak. Jest wciąż niestabilna i może nie działać poprawnie."
       },
       "framelessWindow": {
         "description": "Ukryj natywny pasek tytułu i użyj kontroli okna od Zero"
@@ -1108,12 +1127,67 @@
         "unsupported": "Ta wersja Aurelia nie wspiera Steam z Windowsa.",
         "openingFailed": "Steam z Windowsa się nie włączył. Sprawdź log i spróbuj ponownie.",
         "installDone": "Zainstalowano Steam z Windowsa. Przed uruchomieniem zaloguj się do niego.",
-        "wineVersionAutomatic": "Automatycznie (zalecane)"
+        "wineVersionAutomatic": "Automatycznie (zalecane)",
+        "blackWindow": "Jeśli okno Steam pozostaje czarne, zatrzymaj Windows Steam i spróbuj ponownie.",
+        "prefix": "Prefiks: {{path}}",
+        "runnerMissing": "Wybierz wersję Wine dla Windows Steam.",
+        "runnerSaved": "Zapisano wersję Wine.",
+        "stop": "Zatrzymaj Windows Steam",
+        "stopped": "Zatrzymano Windows Steam.",
+        "wineVersion": "Wersja Wine dla Windows Steam",
+        "wineVersionDescription": "Wersja Wine używana do instalacji i uruchamiania klienta Windows Steam.",
+        "wineVersionInstalled": "Zmiana po zainstalowaniu Windows Steam może wymagać jego ponownej instalacji."
       },
       "steamPlatformSwitchInstall-description": "Rozpocznij pobieranie po wybraniu wersji gry ze Steam (pod Linuksa bądź pod Windowsa), gdy zamkniesz ustawienia gry, a nie przy jej następnym uruchomieniu",
       "windowsSteamPrefix": "Prefiks Steam z Windowsa",
       "steamPlatformSwitchInstall": "Pobieraj wersje gier Steam po przełączeniu",
-      "aurelia-idle-timeout-never": "Nigdy"
+      "aurelia-idle-timeout-never": "Nigdy",
+      "adddesktopshortcuts-description": "Twórz skrót na pulpicie przy każdej instalacji gry.",
+      "aurelia-idle-timeout": "Zatrzymaj usługę Steam w tle po",
+      "aurelia-idle-timeout-description": "Usługa Aurelia działająca w tle utrzymuje sesję Steam w gotowości i kończy działanie po takim czasie bezczynności. Nigdy nie zatrzymuje się w trakcie pobierania ani przenoszenia. Działająca usługa uwzględnia zmianę w ciągu minuty. Przy opcji „zamknięciu Zero” zatrzymuje się razem z Zero.",
+      "aurelia-idle-timeout-app": "zamknięciu Zero",
+      "aurelia-idle-timeout-minutes_one": "{{count}} minucie",
+      "aurelia-idle-timeout-minutes_few": "{{count}} minutach",
+      "aurelia-idle-timeout-minutes_many": "{{count}} minutach",
+      "aurelia-idle-timeout-minutes_other": "{{count}} minuty",
+      "check-for-app-updates": "Sprawdzaj, czy są nowe wersje Zero",
+      "check-for-app-updates-description": "Pyta GitHub przy uruchomieniu. Nic nie jest pobierane, dopóki nie klikniesz „Zaktualizuj Zero” na pasku bocznym.",
+      "custom_css": {
+        "warning": "Ostrzeżenie: dotyczy to całego interfejsu. Niewłaściwy styl może uniemożliwić korzystanie z Zero. W razie potrzeby ustawienie można zmienić ręcznie w `config.json`. NIE kopiuj stylów ze źródeł, którym nie ufasz."
+      },
+      "itchio-collections": {
+        "default": "Automatycznie: „zero”, „heroic” i „lutris”",
+        "description": "Gry z nich są wyświetlane obok gier, które posiadasz. Darmowe gry dodane w Zero trafiają do pierwszej z nich.",
+        "empty": "Zaloguj się do itch.io i odśwież bibliotekę, aby zobaczyć swoje kolekcje",
+        "label": "Wyświetlane kolekcje itch.io"
+      },
+      "launch-delay": {
+        "description": "Daje Zero więcej czasu na zwolnienie pamięci karty graficznej. Zwiększ tę wartość, jeśli gra wybiera niskie ustawienia, bo sprawdza pamięć zbyt wcześnie.",
+        "general": "Tak jak w ustawieniach ogólnych",
+        "label": "Odczekaj przed uruchomieniem gry (sekundy)"
+      },
+      "logo": {
+        "clean": "Gładkie",
+        "cut": "Nacięte",
+        "worn": "Zużyte"
+      },
+      "remember-console-mode": "Zapamiętaj tryb konsolowy",
+      "remember-console-mode-description": "Uruchamiaj w trybie konsolowym, jeśli był otwarty przy zamykaniu Zero",
+      "program-icon": {
+        "description": "Dla okna, paska zadań, ikony obok zegara i Zero.exe. Jeśli Zero jest już przypięte do paska zadań, odepnij je i przypnij ponownie.",
+        "description-linux": "Dla okna, paska zadań i ikony obok zegara.",
+        "light": "Jasne tło ikony programu",
+        "reset": "Wróć do czerwonego",
+        "restart": "Uruchom Zero ponownie, aby Zero.exe otrzymał nową ikonę. Okno i pasek zadań już ją mają.",
+        "title": "Ikona programu"
+      },
+      "game-program": {
+        "info": "Zero samo znajduje uruchomioną grę, także gdy uruchamia ją link, skrypt lub launcher. Jeśli czeka na niewłaściwy program lub na żaden, wpisz nazwę widoczną na karcie Szczegóły w Menedżerze zadań.",
+        "label": "Program gry"
+      },
+      "free-games": {
+        "title": "Powiadamiaj o nowych darmowych grach w"
+      }
     },
     "settings": {
       "battlEyeRuntime": {
@@ -1154,7 +1228,8 @@
         "tabs": "Sekcje ustawień",
         "importExport": "Import / Eksport",
         "runners": "Środowiska uruchomieniowe",
-        "gamepad": "Kontroler"
+        "gamepad": "Kontroler",
+        "about": "Informacje"
       },
       "open-config-file": "Otwórz plik konfiguracyjny",
       "reset-app": "Zresetuj Zero",
@@ -1261,7 +1336,8 @@
         "log": "Czytaj i udostępnij logi Zero",
         "importExport": "Skopiuj lub przywróć swoją konfigurację Zero",
         "runners": "Integracje ze sklepami i opcje dot. konkretnych środowisk",
-        "gamepad": "Nawigacja kontrolerem, martwa strefa i mapowanie przycisków"
+        "gamepad": "Nawigacja kontrolerem, martwa strefa i mapowanie przycisków",
+        "systeminfo": "Ta wersja Zero, używane przez nią narzędzia i Twój sprzęt"
       },
       "clear-images-cache": "Wyczyść pamięć podręczną obrazów",
       "copySettings": {
@@ -1298,18 +1374,27 @@
           "description": "Informacje, które przekazuje system w przypadku podłączonych kontrolerów. Przydatne dla padów firm trzecich, które pokazują się niepoprawnie.",
           "title": "Wykryty kontroler",
           "layout": "Układ Zero",
-          "id": "Identyfikator systemowy"
+          "id": "Identyfikator systemowy",
+          "index": "Gniazdo"
         },
         "description": "Nawigacja, prędkość powtarzania i tolerancja drążków",
         "buttonMapping": {
           "title": "Przypisanie przycisków",
           "description": "Wybierz przycisk, który wywoła daną akcję"
         }
+      },
+      "about": {
+        "built": "Skompilowano",
+        "license": "Licencja",
+        "source": "Kod źródłowy",
+        "tools": "Narzędzia używane przez Zero"
       }
     },
     "Settings": "Ustawienia",
     "sidebar": {
-      "console": "Tryb konsolowy"
+      "console": "Tryb konsolowy",
+      "pin": "Przypnij otwarty pasek boczny",
+      "unpin": "Odepnij pasek boczny"
     },
     "status": {
       "installing": "Instalowanie",
@@ -1560,7 +1645,8 @@
       },
       "tabs": {
         "label": "Sklep",
-        "all": "Wszystkie sklepy"
+        "all": "Wszystkie sklepy",
+        "free": "Darmowe gry"
       },
       "titleMulti": "Darmowe gry i promocje",
       "currency": {
@@ -1570,6 +1656,17 @@
         "gmgDrmHint": "Green Man Gaming: klucz {{drm}}, wykorzystany poza Zero",
         "gmgHint": "Green Man Gaming: klucz dla zewnętrznego sklepu, nie do zainstalowania przez Zero",
         "humbleHint": "Humble Bundle: klucz dla zewnętrznego sklepu, nie do zainstalowania przez Zero"
+      },
+      "affiliate": {
+        "message": "Ta lista pochodzi z Heroic. Jej linki do Green Man Gaming i Humble to linki partnerskie Heroic: zakupy przez nie przynoszą pieniądze Heroic, a nie Zero.",
+        "title": "Linki partnerskie"
+      },
+      "free": {
+        "empty": "Obecnie nie ma darmowych gier.",
+        "error": "Nie udało się wczytać darmowych gier. Spróbuj ponownie później.",
+        "loading": "Wczytywanie darmowych gier...",
+        "source": "Darmowe gry znalezione przez GamerPower.com",
+        "until": "Za darmo do {{date}}"
       }
     },
     "steamgriddb": {
@@ -1601,7 +1698,8 @@
         "navigate": "Nawiguj",
         "change_store": "Zmiana sklepu",
         "hold_quit": "Przytrzymaj, aby wyjść",
-        "toggle_installed": "Przełącznik Zainstalowane"
+        "toggle_installed": "Przełącznik Zainstalowane",
+        "change_page": "Zmień stronę"
       },
       "launching": "Uruchamianie",
       "card": {
@@ -1639,7 +1737,8 @@
       "confirm": {
         "enter": "Wejdź w tryb konsolowy",
         "message": "Tryb konsolowy to pełnoekranowy interfejs, stworzony z myślą o kontrolerach. Pasek boczny i przyciski kontroli okna zostaną ukryte.",
-        "title": "Wejść w tryb konsolowy?"
+        "title": "Wejść w tryb konsolowy?",
+        "remember": "Zapamiętaj mój wybór"
       },
       "quitting": "Wychodzenie z konsoli",
       "close": {
@@ -1936,6 +2035,10 @@
         "extrasSummary_many": "{{count}} plików · {{size}}",
         "extrasSummary_other": "{{count}} plików · {{size}}"
       }
+    },
+    "humble": {
+      "no_executable": "Zero nie znalazło pliku wykonywalnego tej gry z Humble. Wskaż go w ustawieniach gry.",
+      "thirty_two_bit": "Ta gra jest 32-bitową wersją dla procesorów Intel i nie działa na tej wersji macOS. W oknie instalacji możesz wypróbować wersję dla Windows z Wine."
     }
   },
   "gamepage": {
@@ -1999,7 +2102,8 @@
         "dlc": "Czy chcesz odinstalować DLC \"{{title}}\"?",
         "cannotUninstallEpic": "Gry pochodzące z Epic nie mogą być odinstalowane, podczas gdy inna gra ze sklepu Epic jest instalowana.",
         "gameIsRunning": "{{title}} jest uruchomiony. Zamknij grę, aby ją odinstalować.",
-        "shared_prefix_warning": "Ta gra używa prefiksu launchera, który może być współdzielony przez inne zeskanowane gry. Aby usunąć ten prefiks, usuń sam launcher."
+        "shared_prefix_warning": "Ta gra używa prefiksu launchera, który może być współdzielony przez inne zeskanowane gry. Aby usunąć ten prefiks, usuń sam launcher.",
+        "steam_restart": "Steam zamyka się na czas usuwania gry i uruchamia się ponownie, jeśli był włączony."
       },
       "update": {
         "message": "Ta gra ma dostępną aktualizację, czy chcesz ją teraz zaktualizować?",
@@ -2116,7 +2220,8 @@
       "screenshots": "Zrzuty ekranu",
       "openStorePage": "Otwórz stronę gry",
       "showLess": "Pokaż mniej",
-      "showMore": "Pokaż więcej"
+      "showMore": "Pokaż więcej",
+      "hiddenAchievement": "Ukryte osiągnięcie"
     },
     "gamecard": {
       "moving": "Przenoszenie",
@@ -2196,11 +2301,20 @@
         "open-windows-steam": "Otwórz Steam dla Windowsa",
         "sign-in-windows-steam": "Zaloguj się do Steam z Windowsa",
         "checking-windows-steam": "Sprawdzanie Steama dla Windowsa…",
-        "windows-installed": "Steam dla Windowsa jest zainstalowany. Zaloguj się do niego przed instalacją."
+        "windows-installed": "Steam dla Windowsa jest zainstalowany. Zaloguj się do niego przed instalacją.",
+        "open-settings": "Otwórz ustawienia Steam",
+        "windows-not-signed-in": "Zaloguj się do Windows Steam, aby znaleźć jego foldery bibliotek.",
+        "windows-sign-in-opened": "Zaloguj się w oknie Windows Steam.",
+        "windows-signed-in": "Zalogowano do Windows Steam.",
+        "windows-unsupported": "Ta wersja Aurelii nie może uruchomić Windows Steam."
       },
       "steam-windows-library": "Steam z Windowsa",
       "humble-windows-warning": {
-        "continue": "Kontynuuj"
+        "continue": "Kontynuuj",
+        "continue-no-again": "Kontynuuj i nie pokazuj ponownie",
+        "intro": "Instalatory Humble Bundle mogą wyświetlać własny kreator lub ignorować ścieżkę instalacji wybraną w Zero.",
+        "pick_folder": "Jeśli instalator zapyta o folder, wybierz dokładnie tę ścieżkę, aby Zero mogło potem znaleźć grę:",
+        "title": "Instalacja gry z Humble Bundle"
       }
     },
     "label": {
@@ -2267,13 +2381,17 @@
         "launcher-exe-label": "Plik wykonywalny launchera",
         "launcher-exe-placeholder": "Plik wykonywalny launchera",
         "launcher-shortcuts-hint": "Zero znalazł poniższe pliki wykonywalne. Nie odznaczaj launchera ({{title}}); pliki wykonywalne gry będą dodane później za pomocą opcji Skanuj gry.",
-        "launcher-shortcuts-title": "Wykryte oprogramowanie: wybierz launcher"
+        "launcher-shortcuts-title": "Wykryte oprogramowanie: wybierz launcher",
+        "store-app": "Lub zainstalowana aplikacja ze sklepu Microsoft Store",
+        "target": "Co uruchomić: program, skrypt, skrót lub link"
       },
       "placeholder": {
         "image": "Wklej adres URL obrazu lub wybierz jeden z komputera",
         "title": "Dodaj tytuł do swojej gry/aplikacji",
         "url": "Wklej adres URL gry",
-        "useragent": "Wpisz niestandardowy User Agent, który będzie używany w przeglądarkowej aplikacji/grze"
+        "useragent": "Wpisz niestandardowy User Agent, który będzie używany w przeglądarkowej aplikacji/grze",
+        "store-app": "Wybierz aplikację",
+        "target": "C:\\Gry\\gra.exe lub uplay://launch/16232/1"
       },
       "images": {
         "heading": "Wybierz okładkę gry",
@@ -2385,7 +2503,8 @@
         },
         "title": "Dodaj grę lub aplikację",
         "ubisoft-connect": {
-          "description": "Launcher Ubisoftu dla Assassin's Creed, Far Cry i innych gier."
+          "description": "Launcher Ubisoftu dla Assassin's Creed, Far Cry i innych gier.",
+          "note": "Ubisoft Connect nie działa z każdą wersją Wine. Jeśli się nie uruchamia, wypróbuj inną."
         },
         "xbox-cloud": {
           "description": "Strumieniuj gry Xbox z chmury w oddzielnym, pełnoekranowym oknie.",
@@ -2465,7 +2584,14 @@
       "nodlcs": "Brak dostępnych DLC",
       "redMod": {
         "collapsible": "Integracja REDmod",
-        "enable": "Włącz mody"
+        "enable": "Włącz mody",
+        "move": "Przenieś {{mod}}",
+        "help": {
+          "detected": "Poniższa lista zawiera wszystkie mody wykryte przez REDmod.",
+          "enable": "„Włącz mody” decyduje, czy gra uruchamia się z modami. Log wdrażania modów jest częścią logu gry.",
+          "one": "Co najmniej jeden mod musi być włączony.",
+          "order": "Kolejność modów można zmieniać, co zmienia kolejność ich wczytywania. Jeśli dwa mody zmieniają ten sam plik, wygrywa ten niżej na liście."
+        }
       },
       "versionCollapsable": "Wersja gry",
       "steam": {
@@ -2593,6 +2719,16 @@
         "message_many": "Do Twojej biblioteki dodano {{count}} gier.",
         "message_other": "Do Twojej biblioteki dodano {{count}} gier."
       }
+    },
+    "add-games": {
+      "add_one": "Dodaj {{count}} grę",
+      "add_few": "Dodaj {{count}} gry",
+      "add_many": "Dodaj {{count}} gier",
+      "add_other": "Dodaj {{count}} gry",
+      "added": "Już w Twojej bibliotece:",
+      "files": "Wybierz pliki",
+      "hint": "Upuść skróty, programy lub skrypty w dowolnym miejscu Zero albo wybierz je tutaj. Zero poszuka okładek.",
+      "title": "Dodaj kilka gier"
     }
   },
   "login": {
