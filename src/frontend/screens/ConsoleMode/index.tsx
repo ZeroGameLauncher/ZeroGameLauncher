@@ -292,7 +292,7 @@ export default function ConsoleMode() {
     return games.sort(
       (a, b) =>
         (lastPlayed.get(b) ?? '').localeCompare(lastPlayed.get(a) ?? '') ||
-        a.title.localeCompare(b.title) * direction
+        (a.title || '').localeCompare(b.title || '') * direction
     )
   }, [shownGames, onlyInstalled, activeStore, sortMode])
 

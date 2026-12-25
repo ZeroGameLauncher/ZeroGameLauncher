@@ -43,7 +43,7 @@ export default function LogSettings() {
     () =>
       allGames
         .filter((game) => game.is_installed && game.runner !== 'steam')
-        .sort((a, b) => a.title.localeCompare(b.title)),
+        .sort((a, b) => (a.title || '').localeCompare(b.title || '')),
     [allGames]
   )
 
