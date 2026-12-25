@@ -8,10 +8,12 @@ on:
     paths-ignore:
       - 'docs/**'
       - '*.md'
+      - '.github/workflows/data.yml'
       - '.github/workflows/macos.yml'
       - '.github/workflows/publish.yml'
       - '.github/scripts/find-builds.sh'
       - '.github/scripts/sign-update.mjs'
+      - '.github/scripts/update-data.mjs'
   workflow_dispatch:
 
 permissions:

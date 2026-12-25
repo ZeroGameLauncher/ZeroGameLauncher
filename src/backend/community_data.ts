@@ -25,7 +25,7 @@ export const fetchLatestReleases = () => {
   runOnceWhenOnline(async () => {
     try {
       const { data } = await axiosClient.get<ReleasesInfo>(
-        `${RAW_GITHUB}/Heroic-Games-Launcher/releases-info/refs/heads/main/release-data.json`
+        `${RAW_GITHUB}/HattDroid/ZeroGameLauncher/data/release-data.json`
       )
       backendEvents.emit('releasesInfoReady', data)
     } catch (error) {
@@ -76,8 +76,8 @@ backendEvents.on('releasesInfoReady', ({ knownFixesSha, anticheatFiles }) => {
   void downloadIfChanged(
     'AreWeAntiCheatYet',
     isMac
-      ? 'Heroic-Games-Launcher/MacAnticheatData/main/games.json'
-      : 'Starz0r/AreWeAntiCheatYet/HEAD/games.json',
+      ? 'HattDroid/ZeroGameLauncher/data/mac-anticheat.json'
+      : 'AreWeAntiCheatYet/AreWeAntiCheatYet/HEAD/games.json',
     anticheatDataPath,
     isMac ? anticheatFiles.shaMac : anticheatFiles.shaLinux
   )

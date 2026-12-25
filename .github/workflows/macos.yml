@@ -9,6 +9,7 @@ on:
     paths-ignore:
       - 'docs/**'
       - '*.md'
+      - '.github/workflows/data.yml'
       - '**/__tests__/**'
       - 'import-from-heroic_windows.bat'
       - 'meta/starter.cs'
@@ -19,6 +20,7 @@ on:
       - '.github/scripts/profile.mjs'
       - '.github/scripts/report-*.mjs'
       - '.github/scripts/sign-update.mjs'
+      - '.github/scripts/update-data.mjs'
   workflow_dispatch:
 
 permissions:

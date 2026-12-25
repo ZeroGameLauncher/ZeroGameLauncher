@@ -1,0 +1,34 @@
+name: Lists for Zero
+
+# Zero reads them from the branch `data`, which only ever has one commit
+on:
+  schedule:
+    - cron: '30 1 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/data.yml', '.github/scripts/update-data.mjs']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - name: Update the lists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir lists
+          node .github/scripts/update-data.mjs lists
+          git switch --quiet --orphan data
+          git add lists/*.json
+          git mv lists/*.json .
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit --quiet -m 'Update the lists'
+          git push --quiet --force origin data

@@ -70,7 +70,7 @@ jobs:
             echo 'Unpack it anywhere and run Zero.exe on Windows, Zero on Linux. ARM64 is for Snapdragon and other ARM computers. The 7z has the same content as the zip and is smaller.'
             for system in Windows Linux macOS; do
               title="### $system"
-              [ $system != macOS ] || title="$title"$'\n\nOpen Zero.app. It is not signed by Apple: after unpacking, run `xattr -dr com.apple.quarantine` with the path of the folder once.'
+              [ $system != macOS ] || title="$title"$'\n\nOpen Zero.app. After unpacking, run `xattr -dr com.apple.quarantine` with the path of the folder once.'
               for file in Zero-$system-{x64,ARM64}-Portable.{zip,7z,tar.gz}; do
                 [ -f "dist/$file" ] || continue
                 [ -z "$title" ] || printf '\n%s\n\n' "$title"
