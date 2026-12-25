@@ -411,7 +411,7 @@ and corrects the saved paths. It shows what it copies, from where and to where.
 
 <dl><dd>
 
-GPL-3.0, see [COPYING](COPYING). This is an unofficial project based on Heroic,
-not affiliated with the Heroic team. Credit for Heroic goes to its contributors.
+GPL-3.0, see [COPYING](COPYING). Zero is an independent project that started
+from Heroic Games Launcher. Credit for the original code goes to Heroic's contributors.
 
 </dd></dl>
