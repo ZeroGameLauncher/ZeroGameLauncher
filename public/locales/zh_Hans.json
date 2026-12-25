@@ -32,6 +32,19 @@
         "guide": "阅读 Linux 平台上的 Epic 安装指南"
       }
     },
+    "app-update": {
+      "available": "更新 Zero",
+      "check": "检查新版本",
+      "checking": "正在检查新版本...",
+      "downloading": "正在下载",
+      "failed": "无法更新 Zero",
+      "failed-message": "请检查网络连接，然后再次点击“更新 Zero”。Zero 仍可照常使用。详细信息请查看日志。",
+      "manual": "如何手动更新",
+      "new-version": "有新版本可用。点击侧边栏中的按钮即可安装。",
+      "restart": "重启以更新",
+      "unknown": "无法检查新版本。请检查网络连接。",
+      "up-to-date": "Zero 已是最新版本。"
+    },
     "box": {
       "cache-cleared": {
         "message": "Zero 缓存已清理。",

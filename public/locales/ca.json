@@ -24,6 +24,19 @@
       "title": "Aquest joc inclou programari antitrampes",
       "multiplayer_may_not_work": "Les funcions multijugador potser no funcionen perquè el suport antitrampes està trencat o s'ha denegat."
     },
+    "app-update": {
+      "available": "Actualitza Zero",
+      "check": "Comprova si hi ha una versió nova",
+      "checking": "S'està comprovant si hi ha una versió nova...",
+      "downloading": "S'està baixant",
+      "failed": "No s'ha pogut actualitzar Zero",
+      "failed-message": "Comproveu la connexió a Internet i torneu a fer clic a «Actualitza Zero». Zero continua funcionant com abans. Els detalls són al registre.",
+      "manual": "Com actualitzar manualment",
+      "new-version": "Hi ha una versió nova disponible. El botó de la barra lateral la instal·la.",
+      "restart": "Reinicia per actualitzar",
+      "unknown": "No s'ha pogut comprovar si hi ha una versió nova. Comproveu la connexió a Internet.",
+      "up-to-date": "Zero està actualitzat."
+    },
     "box": {
       "cache-cleared": {
         "message": "S'ha buidat la memòria cau del Zero.",

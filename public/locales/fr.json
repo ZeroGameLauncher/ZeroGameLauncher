@@ -23,6 +23,19 @@
       "title": "Ce jeu inclut un logiciel anti-triche",
       "multiplayer_may_not_work": "Les éléments multijoueur pourraient ne pas fonctionner en raison d'une incompatibilité (volontaire ou accidentelle) causée par un dispositif anti-triche."
     },
+    "app-update": {
+      "available": "Mettre à jour Zero",
+      "check": "Rechercher une nouvelle version",
+      "checking": "Recherche d'une nouvelle version...",
+      "downloading": "Téléchargement",
+      "failed": "Zero n'a pas pu être mis à jour",
+      "failed-message": "Vérifiez votre connexion Internet et cliquez de nouveau sur « Mettre à jour Zero ». Zero continue de fonctionner comme avant. Les détails sont dans le journal.",
+      "manual": "Comment mettre à jour à la main",
+      "new-version": "Une nouvelle version est disponible. Le bouton de la barre latérale l'installe.",
+      "restart": "Redémarrer pour mettre à jour",
+      "unknown": "Impossible de rechercher une nouvelle version. Vérifiez votre connexion Internet.",
+      "up-to-date": "Zero est à jour."
+    },
     "box": {
       "cache-cleared": {
         "message": "Le cache de Zero a été supprimé.",

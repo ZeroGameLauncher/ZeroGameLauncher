@@ -33,6 +33,19 @@
         "guide": "Přečtěte si průvodce nastavením pro Linux od Epicu"
       }
     },
+    "app-update": {
+      "available": "Aktualizovat Zero",
+      "check": "Zkontrolovat novou verzi",
+      "checking": "Kontroluje se nová verze...",
+      "downloading": "Stahování",
+      "failed": "Zero se nepodařilo aktualizovat",
+      "failed-message": "Zkontrolujte připojení k internetu a znovu klikněte na „Aktualizovat Zero“. Zero funguje dál jako předtím. Podrobnosti jsou v protokolu.",
+      "manual": "Jak aktualizovat ručně",
+      "new-version": "Je k dispozici nová verze. Nainstalujete ji tlačítkem v postranním panelu.",
+      "restart": "Restartovat a aktualizovat",
+      "unknown": "Novou verzi se nepodařilo zkontrolovat. Zkontrolujte připojení k internetu.",
+      "up-to-date": "Zero je aktuální."
+    },
     "box": {
       "cache-cleared": {
         "message": "Mezipaměť Zero vymazána.",

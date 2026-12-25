@@ -36,6 +36,19 @@
         "guide": "Olvasd el az Epic Linux-beállítási útmutatóját"
       }
     },
+    "app-update": {
+      "available": "A Zero frissítése",
+      "check": "Új verzió keresése",
+      "checking": "Új verzió keresése...",
+      "downloading": "Letöltés",
+      "failed": "A Zero frissítése nem sikerült",
+      "failed-message": "Ellenőrizd az internetkapcsolatot, majd kattints újra „A Zero frissítése” gombra. A Zero továbbra is úgy működik, mint eddig. A részletek a naplóban vannak.",
+      "manual": "Frissítés kézzel",
+      "new-version": "Új verzió érhető el. Az oldalsáv gombjával telepítheted.",
+      "restart": "Újraindítás a frissítéshez",
+      "unknown": "Nem sikerült új verziót keresni. Ellenőrizd az internetkapcsolatot.",
+      "up-to-date": "A Zero naprakész."
+    },
     "box": {
       "cache-cleared": {
         "message": "Zero gyorsítótár törölve.",

@@ -36,6 +36,19 @@
         "guide": "Lugege Epicu Linuxi ülesseadmisjuhendit"
       }
     },
+    "app-update": {
+      "available": "Uuenda Zerot",
+      "check": "Kontrolli uut versiooni",
+      "checking": "Uue versiooni kontrollimine...",
+      "downloading": "Allalaadimine",
+      "failed": "Zerot ei saanud uuendada",
+      "failed-message": "Kontrolli internetiühendust ja klõpsa uuesti nupul „Uuenda Zerot“. Zero töötab edasi nagu varem. Üksikasjad on logis.",
+      "manual": "Kuidas käsitsi uuendada",
+      "new-version": "Uus versioon on saadaval. Külgriba nupp paigaldab selle.",
+      "restart": "Taaskäivita uuendamiseks",
+      "unknown": "Uut versiooni ei saanud kontrollida. Kontrolli internetiühendust.",
+      "up-to-date": "Zero on ajakohane."
+    },
     "box": {
       "cache-cleared": {
         "message": "Zero vahemälu puhastati.",
