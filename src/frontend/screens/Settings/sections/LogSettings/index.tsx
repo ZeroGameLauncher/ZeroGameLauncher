@@ -35,7 +35,7 @@ export default function LogSettings() {
     !runner ? {} : { appName, runner }
   )
   const [refreshing, setRefreshing] = useState(true)
-  const [wrapLines, setWrapLines] = useState(false)
+  const [wrapLines, setWrapLines] = useState(true)
 
   const { allGames, zoom, itchio, steam } = useContext(ContextProvider)
 

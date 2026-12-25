@@ -46,14 +46,14 @@ describe('LogSettings', () => {
     const logBox = document.querySelector('.LogPanel__box')
     expect(toggle.parentElement?.querySelector('.LogPanel__box')).toBe(logBox)
 
-    for (const wrapped of [false, true, false]) {
+    for (const wrapped of [true, false, true]) {
       expect(toggle.getAttribute('aria-pressed')).toBe(`${wrapped}`)
       expect(logBox?.classList.contains('is-wrapped')).toBe(wrapped)
       fireEvent.click(toggle)
     }
   })
 
-  it('keeps wrapping when switching to another log', async () => {
+  it('keeps lines unwrapped when switching to another log', async () => {
     render(<LogSettings />)
 
     fireEvent.click(
@@ -69,10 +69,10 @@ describe('LogSettings', () => {
     await screen.findByText('gog log line')
     const toggle = screen.getByRole('button', { name: 'Wrap long lines' })
     expect(document.querySelector('.LogPanel__box')).not.toBe(previousLogBox)
-    expect(toggle.getAttribute('aria-pressed')).toBe('true')
+    expect(toggle.getAttribute('aria-pressed')).toBe('false')
     expect(
       document.querySelector('.LogPanel__box')?.classList.contains('is-wrapped')
-    ).toBe(true)
+    ).toBe(false)
   })
 
   it.each([
