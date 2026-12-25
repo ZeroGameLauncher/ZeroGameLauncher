@@ -12,8 +12,11 @@
       "disable_smooth_scrolling": "Désactiver le défilement doux (requiert un redémarrage)",
       "disable_animations": "Désactiver les animations de l'interface",
       "section": {
-        "library": "Bibliothèque"
-      }
+        "library": "Bibliothèque",
+        "appearance": "Apparence",
+        "motion": "Mouvement et interaction"
+      },
+      "subtitle": "Ajuster l'apparence et le comportement de Zero"
     },
     "add_game": "Ajouter un jeu",
     "anticheat": {
@@ -21,7 +24,16 @@
       "reference": "Référence",
       "status": "État",
       "title": "Ce jeu inclut un logiciel anti-triche",
-      "multiplayer_may_not_work": "Les éléments multijoueur pourraient ne pas fonctionner en raison d'une incompatibilité (volontaire ou accidentelle) causée par un dispositif anti-triche."
+      "multiplayer_may_not_work": "Les éléments multijoueur pourraient ne pas fonctionner en raison d'une incompatibilité (volontaire ou accidentelle) causée par un dispositif anti-triche.",
+      "fortnite_linux": {
+        "body": "Epic a activé Easy Anti-Cheat pour Linux dans Fortnite. Fortnite fonctionne dans Zero avec Proton sur les systèmes qui remplissent les conditions d'Epic : Secure Boot (avec les clés de votre distribution), TPM 2.0 et IOMMU activé.",
+        "caveat": "Le Steam Deck et SteamOS ne sont pas encore pris en charge pour Fortnite.",
+        "continue_installation": "Continuer l'installation",
+        "guide": "Lire le guide d'Epic pour Linux",
+        "title": "Fortnite sous Linux (bêta)",
+        "tracker_note": "AreWeAntiCheatYet peut encore indiquer que Fortnite n'est pas pris en charge."
+      },
+      "removed": "Anti-triche retiré"
     },
     "app-update": {
       "available": "Mettre à jour Zero",
@@ -82,11 +94,17 @@
         },
         "moving": "Erreur lors du déplacement du jeu {{error}}",
         "legendary": {
-          "generic": "Une erreur est survenue ! Essayez de vous déconnecter et de vous reconnecter à votre compte Epic. {{newline}} {{error}}"
+          "generic": "Une erreur est survenue ! Essayez de vous déconnecter et de vous reconnecter à votre compte Epic. {{newline}} {{error}}",
+          "unreachable": "Les serveurs d'Epic sont injoignables. Vérifiez votre connexion Internet et réessayez plus tard. Les détails sont dans le rapport."
         },
         "steam": {
           "running": "Steam est en fonctionnement. Fermer Steam et réessayer, ou relancer Steam pour permettre à Zero de gérer les raccourcis lorsque Steam fonctionne.",
-          "running-gamemode": "Un unique redémarrage de Steam est nécessaire pour que Zero puisse gérer les raccourcis Steam sur cet appareil. Redémarrer Steam et réessayez."
+          "running-gamemode": "Un unique redémarrage de Steam est nécessaire pour que Zero puisse gérer les raccourcis Steam sur cet appareil. Redémarrer Steam et réessayez.",
+          "exe-not-found": "L'exécutable du jeu est introuvable dans {{path}}",
+          "language-change": "Impossible de changer la langue de {{game}}",
+          "language-change-unknown": "Aurelia n'a donné aucune raison. Le rapport de Steam contient des détails.",
+          "no-windows-build": "Ce jeu Steam n'a aucune option de lancement pour Windows.",
+          "wine-not-ready": "Wine n'est pas configuré correctement pour ce jeu."
         },
         "executableNotFound": "Exécutable non trouvé",
         "executableNotFoundMessage": "Zero n'est pas parvenu à localiser l'exécutable de ce jeu. Veuillez le définir manuellement dans les paramètres du jeu.",
@@ -99,7 +117,12 @@
             "body": "Le retrait de {{game}} de Steam a échoué avec :{{newLine}} {{error}}",
             "title": "Erreur lors du retrait du jeu de Steam"
           }
-        }
+        },
+        "steam-move-no-library": "Choisissez un dossier de bibliothèque Steam où déplacer le jeu.",
+        "steam-platform-switch": {
+          "title": "Impossible de changer la version du jeu"
+        },
+        "steam-running": "Steam est en cours d'exécution. Fermez Steam, puis réessayez."
       },
       "no": "NON",
       "ok": "D'accord",
@@ -166,6 +189,15 @@
         "rosetta": {
           "title": "Rosetta n'a pas été trouvé",
           "message": "Zero requiert Rosetta pour s'exécuter correctement sur un appareil macOS comportant des puces Apple Silicon. Veuillez l'installer depuis le terminal macOS en utilisant la commande suivante : « softwareupdate --install-rosetta » et redémarrez Zero."
+        },
+        "itchio": {
+          "installer": {
+            "message": "Zero a détecté que l'exécutable de « {{title}} » est un programme d'installation ({{exe}}).\n\nZero va essayer de l'exécuter en silence et d'installer le jeu dans :\n{{path}}\n\nSi le jeu ne se lance pas ensuite, ouvrez les paramètres du jeu > avancé > autre exe et choisissez l'exécutable du jeu.\n\nContinuer le lancement ?",
+            "title": "Programme d'installation détecté"
+          }
+        },
+        "steam": {
+          "dlcChangeFailed": "Steam n'a pas pu appliquer le changement de DLC pour {{ids}} après {{attempts}} tentatives. Cochez ou décochez à nouveau le DLC pour réessayer."
         }
       },
       "wineprefix": "Sélectionner le répertoire du préfixe Wine",
@@ -174,13 +206,37 @@
       "choose-nile-binary": "Sélectionner un exécutable pour Nile",
       "cancel": "Annuler",
       "saveConflict": {
-        "cancel": "Annuler"
-      }
+        "cancel": "Annuler",
+        "detail": "Utiliser les sauvegardes de ce PC remplacera définitivement la copie dans le cloud. Les sauvegardes cloud ne sont pas incluses dans les copies locales.",
+        "keepCloud": "Utiliser les sauvegardes cloud",
+        "keepLocal": "Utiliser les sauvegardes de ce PC",
+        "message": "Les sauvegardes cloud et locales de {{game}} sont différentes. Choisissez la copie à garder.",
+        "title": "Conflit de sauvegardes"
+      },
+      "apply": "Appliquer",
+      "choose-aurelia-binary": "Sélectionner l'exécutable d'Aurelia",
+      "move": {
+        "steam-destination": "Destination (bibliothèque Steam)"
+      },
+      "steam": {
+        "cloudConflict": {
+          "keepCloud": "Utiliser la sauvegarde cloud",
+          "keepLocal": "Utiliser la sauvegarde locale",
+          "message": "Les sauvegardes cloud et locales de {{game}} sont différentes, choisissez la copie à garder :\n\n{{files}}",
+          "title": "Conflit de sauvegardes Steam Cloud"
+        },
+        "cloudIncomplete": {
+          "message": "Les sauvegardes cloud de {{game}} n'ont pas toutes pu être téléchargées, celles de ce PC sont donc incomplètes. Jouer maintenant pourrait écraser la progression manquante dans le cloud.\n\n{{details}}",
+          "title": "Sauvegardes Steam Cloud incomplètes"
+        }
+      },
+      "windowsSteamPrefix": "Sélectionner le dossier du préfixe de Steam Windows"
     },
     "button": {
       "cancel": "Annuler",
       "continue": "Continuer",
-      "close": "Fermer"
+      "close": "Fermer",
+      "backToLibrary": "Retour à la bibliothèque"
     },
     "controller": {
       "hints": {
@@ -203,7 +259,10 @@
         "previous_page": "Page précédente",
         "search": "Rechercher",
         "url_bar": "Barre d'adresse",
-        "move_focus": "Changer le focus"
+        "move_focus": "Changer le focus",
+        "backspace": "Effacer",
+        "switch_tab": "Changer d'onglet",
+        "toggle": "Activer/désactiver"
       }
     },
     "download-manager": {
@@ -212,15 +271,32 @@
         "update": "Mise à jour"
       },
       "label": {
-        "speed": "Téléchargement"
+        "speed": "Téléchargement",
+        "disk-write": "Écriture sur le disque"
       },
       "link": "Téléchargements",
       "queue": {
         "end-time": "Achevé à",
         "queue-time": "Ajouté à",
-        "status": "État"
+        "status": "État",
+        "move-down": "Descendre",
+        "move-up": "Monter"
       },
-      "title": "Téléchargements"
+      "title": "Téléchargements",
+      "empty": {
+        "current": "La progression des jeux que vous installez ou mettez à jour s'affiche ici.",
+        "queue": {
+          "description": "Les téléchargements que vous lancez pendant qu'un autre est en cours attendent ici.",
+          "title": "La file d'attente est vide"
+        }
+      },
+      "limit": {
+        "label": "Limite de téléchargement",
+        "short": "Limite {{value}}",
+        "tooltip": "Limite de téléchargement : {{limit}} (≈ {{speed}})",
+        "unlimited": "Illimité"
+      },
+      "pageSubtitle": "Ce qui s'installe maintenant, ce qui suit et ce qui est déjà terminé"
     },
     "epic": {
       "offline-notification-body": "Les services en ligne peuvent ne pas entièrement fonctionner car les serveurs d'Epic Games sont hors ligne !",
@@ -234,8 +310,40 @@
       },
       "unknown-error": "Erreur inconnue",
       "boundary": {
-        "title": "Quelque chose s'est mal passé"
-      }
+        "title": "Quelque chose s'est mal passé",
+        "subtitle": "Zero n'a pas pu finir de charger cet écran. Le recharger suffit généralement."
+      },
+      "back-to-library": "Retour à la bibliothèque",
+      "copy-failed": "Copie impossible. Réessayez ou ouvrez le dossier des rapports.",
+      "copy-report": "Copier le rapport d'erreur",
+      "download-report": "Télécharger le rapport d'erreur",
+      "install-info": {
+        "description": "Zero n'a pas pu charger les informations d'installation de {{game}} depuis {{store}}.",
+        "still-unavailable": "Toujours indisponible. Essayez de rafraîchir la bibliothèque ou de vider le cache depuis « Plus ».",
+        "title": "Informations d'installation indisponibles",
+        "try-again": "Réessayer",
+        "trying-again": "Nouvel essai…"
+      },
+      "more-actions": "Plus d'actions",
+      "open-log-folder": "Ouvrir le dossier des rapports",
+      "page": {
+        "subtitle": "Le reste de Zero fonctionne toujours. Retournez à la bibliothèque ou réessayez d'ouvrir cette page.",
+        "title": "Impossible de charger cette page"
+      },
+      "preparing-report": "Préparation…",
+      "recovery": "Actualiser la bibliothèque suffit généralement. Sinon, videz le cache ou réinitialisez Zero.",
+      "reload": "Recharger Zero",
+      "report-copied": "Rapport d'erreur copié. Collez-le dans votre ticket sur GitHub.",
+      "report-copied-no-log": "Rapport d'erreur copié, sans celui de Zero (aucun n'a été trouvé).",
+      "report-download-failed": "Impossible de télécharger le rapport. Réessayez.",
+      "report-downloaded": "Rapport d'erreur téléchargé. Joignez-le à votre ticket sur GitHub.",
+      "report-issue": "Signaler sur GitHub",
+      "reset-app": {
+        "message": "La réinitialisation supprime les paramètres de Zero et ceux de chaque jeu, puis redémarre l'application. Les jeux installés, leurs préfixes, les fichiers téléchargés et les connexions aux boutiques sont conservés."
+      },
+      "retry-page": "Réessayer d'ouvrir cette page",
+      "show-full-message": "Afficher le message complet",
+      "technical-details": "Détails techniques"
     },
     "favourites": "Favoris",
     "game": {
@@ -244,7 +352,15 @@
       "modify": "Modifier l’installation",
       "settings": "Paramètres du jeu",
       "drm": {
-        "none": "Aucun DRM trouvé"
+        "none": "Aucun DRM trouvé",
+        "noneHint": "Aucun DRM Steam ni mention de DRM tiers trouvés. Cela ne garantit pas que le jeu fonctionne sans Steam.",
+        "noSteam": "Pas de DRM Steam",
+        "noSteamHint": "Aucun DRM Steam trouvé. Les DRM tiers n'ont pas été vérifiés.",
+        "steam": "DRM Steam",
+        "steamHint": "DRM Steam détecté. Ce jeu a besoin du client Steam.",
+        "steamworks": "Steam requis",
+        "steamworksHint": "Interface Steamworks détectée. Ce jeu peut avoir besoin du client Steam.",
+        "thirdParty": "DRM tiers"
       }
     },
     "generic": {
@@ -269,7 +385,17 @@
       "show_third_party_managed_only": "N'afficher que les jeux dépendant d'une application tierce",
       "show_updates_only": "N'afficher que les jeux pouvant être mis à jour",
       "platforms": "Plateformes",
-      "show_free_only": "Gratuit"
+      "show_free_only": "Gratuit",
+      "categories_selected_one": "{{count}} catégorie sélectionnée",
+      "categories_selected_other": "{{count}} catégories sélectionnées",
+      "display": "Affichage",
+      "filters_applied_one": "{{count}} filtre appliqué",
+      "filters_applied_other": "{{count}} filtres appliqués",
+      "hidden": "Masqués",
+      "non_available": "Non disponibles",
+      "show_bundles_only": "Issus de bundles",
+      "show_itchio_software_only": "Logiciels et ressources itch.io",
+      "show_steam_owned_only": "Afficher uniquement les jeux Steam possédés"
     },
     "help": {
       "amdfsr": "L'astuce plein écran du FSR d'AMD ne fonctionne qu'avec GE-Proton/TKG sous X11. Cela n'est pas possible avec Proton de Valve ou la version principale de Wine, et est incompatible avec Wine-Wayland.",
@@ -319,7 +445,10 @@
         "fpsLimiterNoFocus": "Le nombre d'images par seconde auquel gamescope doit se limiter si le jeu est en arrière-plan.",
         "fpsLimiter": "Le nombre d'images par seconde auquel gamescope devrait se limiter. Par ex : 60",
         "additionalOptions": "Spécificateurs en ligne de commande supplémentaires à transmettre à gamescope.",
-        "forceGrabCursor": "Toujours utiliser le mode souris relatif au lieu de basculer en fonction de la visibilité du curseur. (Utile quand les applications ne cessent de perdre la focalisation)"
+        "forceGrabCursor": "Toujours utiliser le mode souris relatif au lieu de basculer en fonction de la visibilité du curseur. (Utile quand les applications ne cessent de perdre la focalisation)",
+        "adaptiveSync": "Activer la fréquence de rafraîchissement variable pour la fenêtre du jeu si l'écran la prend en charge.",
+        "hdr": "Demander à gamescope d'activer la sortie HDR. L'écran, le compositeur et le jeu doivent prendre en charge le HDR.",
+        "windowType": "Manière dont gamescope affiche la fenêtre du jeu."
       },
       "title": {
         "login": "Connexion",
@@ -350,7 +479,19 @@
         "details": "Utiliser la carte graphique dédiée pour le rendu sur les systèmes à multiples processeurs graphiques. Utile seulement sur les ordinateurs ayant un processeur graphique intégré et une carte graphique dédiée (NVIDIA Optimus, AMD Dynamic Switchable Graphics)",
         "link": "Voir plus de détails dans notre wiki"
       },
-      "hide-window-on-protocol-launch": "Garder la fenêtre Zero cachée lorsqu'un jeu est lancé à partir d'un raccourci externe, comme la fonction 'Ajouter à Steam'."
+      "hide-window-on-protocol-launch": "Garder la fenêtre Zero cachée lorsqu'un jeu est lancé à partir d'un raccourci externe, comme la fonction 'Ajouter à Steam'.",
+      "aureliaLinuxRuntime": "Aurelia exécute les jeux Steam dans le conteneur que Steam utiliserait. Choisissez un autre environnement, ou aucun pour exécuter le jeu directement sur le système. S'applique au prochain lancement.",
+      "backupSaves": "Les copies sont incrémentielles et enregistrées dans le dossier Saves_Backup de votre répertoire d'installation par défaut",
+      "custom_themes_path": "N'utilisez pas de fichiers CSS provenant de sources non fiables.",
+      "disableNTSync": "NTSync est activé automatiquement avec les noyaux 6.14 et plus récents. Le désactiver sert uniquement à chercher la cause de problèmes dans certains jeux.",
+      "disableProtonFixes": "À utiliser quand un correctif Proton empêche le jeu de fonctionner. Cela ne concerne que les correctifs appliqués par umu, pas Proton lui-même.",
+      "dlssUpgrade": "Nécessite GE-Proton ou Proton-CachyOS et un GPU NVIDIA RTX. Le Proton de Valve ignore ces variables.",
+      "fsr4Upgrade": "Nécessite GE-Proton, Proton-CachyOS ou umu-protonfixes. Le Proton de Valve contient peut-être déjà la DLL à jour.",
+      "hdrMode": "« Automatique » laisse le jeu et le compositeur s'accorder sur le HDR. « Forcer » est utile avec les compositeurs qui n'indiquent pas leur marge HDR (par exemple KDE Plasma ou Hyprland). « Désactivé » coupe le HDR pour les jeux à l'image délavée ou défectueuse.",
+      "msync": "Msync vise à réduire la charge de wineserver dans les jeux exigeants pour le processeur. L'activer peut améliorer les performances.",
+      "nvapiMode": "Proton active NVAPI par défaut. Désactivez-le si un jeu plante ou se fige sur un GPU autre que NVIDIA, ou forcez-le pour les jeux qui n'activent pas DLSS d'eux-mêmes.",
+      "umuGameId": "UMU utilise GAMEID pour appliquer les correctifs Proton et les métadonnées de la boutique. Ne le renseignez que si le jeu manque dans la base de données UMU ou si les mauvais correctifs sont appliqués.",
+      "useOptiScaler": "Nécessite GE-Proton, Proton-CachyOS ou umu-protonfixes. Utile sur les GPU AMD pour utiliser FSR 4 dans les jeux qui ne proposent que DLSS."
     },
     "info": {
       "app": {
@@ -369,11 +510,17 @@
         "message": "Wine utilise ce que l'on appelle un WINEPREFIX afin d'encapsuler les programmes destinés à Windows. Ce préfixe comporte les fichiers de configuration de Wine, ainsi qu'une reproduction du système de fichiers de la partition C : (la partition principale d'un système Windows). On y trouve aussi les dépendances et les fichiers de sauvegardes des jeux installés via Winetricks."
       },
       "wine-path-invalid": "Le chemin de Wine est invalide, veuillez en sélectionner un autre.",
-      "wine-path-none-found": "Aucune version de Wine n'a été trouvée, téléchargez-en une depuis l'onglet Wine"
+      "wine-path-none-found": "Aucune version de Wine n'a été trouvée, téléchargez-en une depuis l'onglet Wine",
+      "steam-wineprefix": "Proton garde le préfixe dans un dossier « pfx » à l'intérieur de ce dossier. Laissez ce champ vide pour utiliser le dossier que Steam emploie pour ce jeu, dans la bibliothèque Steam où il est installé."
     },
     "install": {
       "anticheat": {
-        "details": "Détails"
+        "details": "Détails",
+        "hideDetails": "Masquer les détails"
+      },
+      "dlc": {
+        "selectAllDescription": "Sélectionner tous les DLC disponibles pour ce jeu.",
+        "title": "Sélectionner les éléments à installer"
       }
     },
     "label": {
@@ -388,7 +535,11 @@
         "list": "Afficher sous forme de liste"
       },
       "hideAlphabetFilter": "Ne pas afficher le filtre alphabétique",
-      "showAlphabetFilter": "Afficher le filtre alphabétique"
+      "showAlphabetFilter": "Afficher le filtre alphabétique",
+      "alphabetFilter": "Filtrer par première lettre",
+      "backToTop": "Retour en haut",
+      "gamesCount_one": "{{count}} jeu",
+      "gamesCount_other": "{{count}} jeux"
     },
     "Library": "Bibliothèque",
     "loading": {
@@ -403,6 +554,19 @@
       "logout_confirm": {
         "message": "Êtes-vous certain(e) de vouloir vous déconnecter de {{store}}?",
         "title": "Se déconnecter?"
+      },
+      "browse_store": "Parcourir la boutique",
+      "description_amazon": "Récupérez des jeux avec Amazon Prime Gaming et jouez-y.",
+      "description_epic": "Achetez des jeux sur l'Epic Games Store et jouez-y.",
+      "description_gog": "Achetez des jeux sans DRM sur GOG.com et jouez-y.",
+      "description_humble_bundle": "Jouez aux jeux de votre bibliothèque Humble Bundle.",
+      "description_itchio": "Découvrez des jeux indépendants sur itch.io et jouez-y.",
+      "description_steam": "Achetez des jeux sur Steam et jouez-y.",
+      "description_zoom": "Achetez des jeux sans DRM sur Zoom Platform et jouez-y.",
+      "status": {
+        "connected": "Connecté",
+        "connected_as": "Connecté en tant que {{user}}",
+        "not_connected": "Non connecté"
       }
     },
     "message": {
@@ -412,7 +576,8 @@
     "notify": {
       "error": {
         "move": "Erreur lors du déplacement des fichiers du jeu",
-        "reparing": "Erreur lors de la tentative de réparation"
+        "reparing": "Erreur lors de la tentative de réparation",
+        "uninstall": "Erreur lors de la désinstallation"
       },
       "finished": {
         "add": {
@@ -420,7 +585,8 @@
             "corrupt": "{{game}} n'a pas pu être ajouté à tous les utilisateurs de Steam détectés. Vérifiez les rapports d'événements pour plus d'informations. Steam doit être redémarré pour prendre en compte ces changements.",
             "success": "{{game}} a bien été ajouté à Steam. Un redémarrage de Steam est nécessaire pour que ces changements soient effectués.",
             "title": "Ajouté à Steam",
-            "success-no-restart": "{{game}} a été ajouté avec succès à Steam."
+            "success-no-restart": "{{game}} a été ajouté avec succès à Steam.",
+            "already": "{{game}} est déjà ajouté à Steam."
           }
         },
         "remove": {
@@ -457,14 +623,16 @@
       },
       "import": {
         "failed": "L'importation a échoué"
-      }
+      },
+      "free-game": "Gratuit en ce moment, à garder pour toujours. Cliquez pour ouvrir la page de la boutique."
     },
     "offline-message": {
       "hint": "Nous vérifions la connexion avec :{{newline}}github.com,{{newline}}gog.com, {{newline}}store.epicgames.com et {{newline}}cloudflare-dns.com",
       "ignore": "Ignorer",
       "offline": "Déconnecté",
       "offline-retry-in": "Déconnecté. Nouvel essai dans {{seconds}} secondes.",
-      "retrying": "Réessayer"
+      "retrying": "Réessayer",
+      "hint-label": "Détails de la vérification de la connexion"
     },
     "options": {
       "advanced": {
@@ -517,13 +685,17 @@
         "stretch": "Étirer l'image",
         "interger": "Mise à l'échelle vers une résolution plus grande (avec un ratio entier)",
         "windowed": "Fenêtré",
-        "additionalOptions": "Options supplémentaires"
+        "additionalOptions": "Options supplémentaires",
+        "monitorResolution": "Écran",
+        "upscaleMethod": "Méthode de mise à l'échelle",
+        "windowType": "Type de fenêtre"
       }
     },
     "other": {
       "gogdl-version": "Version de GOGDL : ",
       "legendary-version": "Version de Legendary : ",
-      "nile-version": "Version de Nile : "
+      "nile-version": "Version de Nile : ",
+      "aurelia-version": "Version d'Aurelia : "
     },
     "Other": "Autre",
     "placeholder": {
@@ -534,7 +706,8 @@
       "egs-prefix": "Préfixe où l'EGS est installé",
       "prefered_language": "code comportant 2 ou 4 caractères (par exemple : « fr » ou « pt-BR »)",
       "alt-nile-bin": "Utilisation de l'exécutable Nile intégré...",
-      "alt-aurelia-bin": "Utilisation du binaire Aurelia intégré..."
+      "alt-aurelia-bin": "Utilisation du binaire Aurelia intégré...",
+      "umuGameId": "Laisser vide pour utiliser la valeur de la base de données UMU"
     },
     "platforms": {
       "linux": "Linux",
@@ -549,7 +722,12 @@
         "downloading": "En cours de téléchargement",
         "empty": "Rien à télécharger",
         "finished": "Terminés",
-        "queued": "En attente"
+        "queued": "En attente",
+        "downloaded": "Téléchargé",
+        "failed": "Échec",
+        "paused": "En pause",
+        "preparing": "Préparation",
+        "updated": "Mis à jour"
       }
     },
     "Recent": "Lancés récemment",
@@ -593,7 +771,8 @@
         "removeConfirm": "Êtes-vous certain(e) de vouloir désinstaller l'interface Epic Online Services (EOS) ?",
         "removeConfirmTitle": "Veuillez confirmer la suppression de l'interface",
         "updateNow": "Mettre à jour",
-        "updating": "Mise à jour en cours..."
+        "updating": "Mise à jour en cours...",
+        "description": "L'interface d'Epic en jeu, requise par certains jeux Epic pour les amis et les succès"
       },
       "esync": "Activer Esync (ancien)",
       "exit-to-tray": "Réduire dans la zone de notification",
@@ -646,10 +825,17 @@
           "gog": "Rapport sur GOG",
           "legendary": "Rapport sur Epic Games / Legendary",
           "nile": "Rapport sur Amazon / Nile",
-          "zoom": "Rapport d'événements de Zoom"
+          "zoom": "Rapport d'événements de Zoom",
+          "humble": "Rapport de Humble Bundle",
+          "itchio": "Rapport d'itch.io",
+          "steam": "Rapport de Steam / Aurelia"
         },
         "show-uploads": "Afficher les rapports envoyés",
-        "error": "Erreur interne lors de la lecture du fichier journal"
+        "error": "Erreur interne lors de la lecture du fichier journal",
+        "instructions": "Ouvrez un ticket sur GitHub, décrivez ce qui s'est passé et ce que vous attendiez, et joignez le rapport du jeu ou du lanceur.",
+        "jump-to-end": "Aller à la fin du rapport",
+        "jump-to-start": "Aller au début du rapport",
+        "wrap-lines": "Renvoyer les longues lignes à la ligne"
       },
       "mangohud": "Activer Mangohud (Mangohud doit être installé)",
       "manualsync": {
@@ -667,12 +853,16 @@
       "prefered_language": "Langue préférée (fr, en...)",
       "preferSystemLibs": "Opter de préférence pour les bibliothèques système",
       "runexe": {
-        "title": "Utiliser un EXE sur préfixe"
+        "title": "Utiliser un EXE sur préfixe",
+        "description": "Exécuter n'importe quel programme dans ce préfixe, comme un programme d'installation"
       },
       "savefolder": {
         "not-found": "Dossier de sauvegarde introuvable, veuillez le sélectionner manuellement",
         "placeholder": "Sélectionnez le dossier de sauvegarde exact des jeux",
-        "warning": "Veuillez par deux fois vous assurer de l'exactitude du chemin choisi (cliquez pour réessayer)"
+        "warning": "Veuillez par deux fois vous assurer de l'exactitude du chemin choisi (cliquez pour réessayer)",
+        "detect-failed": "Impossible de détecter automatiquement le dossier des sauvegardes. Sélectionnez-le ci-dessous ou consultez le rapport de Zero.",
+        "retry": "Détecter à nouveau",
+        "title": "Dossier des sauvegardes"
       },
       "select_theme": "Sélection du thème",
       "showfps": "Afficher les FPS (DirectX 9, 10 et 11)",
@@ -690,7 +880,8 @@
       "disablePlaytimeSync": "Désactiver la synchronisation du temps de jeu",
       "experimental_features": {
         "enableHelp": "Composant d'Aide",
-        "cometSupport": "Intégration de Comet"
+        "cometSupport": "Intégration de Comet",
+        "steamExperimentalSupport": "Intégration de Steam (expérimental)"
       },
       "frameless-window": {
         "confirmation": {
@@ -705,7 +896,12 @@
         "missingMsg": "Gamescope n'a pas pu être trouvé en suivant la variable PATH définie. Installez-le ou ajoutez-le manuellement à ladite variable.",
         "enableForceGrabCursor": "Activer « Force Grab Cursor »",
         "warningFlatpak": "Nous n'avons pas pu trouver une version de Gamescope compatible. Installez le paquet flatpak Gamescope avec l'environnement d'exécution {{runtimeVersion}} et redémarrez Zero.",
-        "enableHDR": "Activer le HDR"
+        "enableHDR": "Activer le HDR",
+        "additionalOptionsDocs": "Consulter la documentation de gamescope",
+        "additionalOptionsWarning": "Les options sont transmises telles quelles à gamescope. Des options invalides ou non prises en charge peuvent empêcher le jeu de se lancer.",
+        "enableAdaptiveSync": "Activer la synchronisation adaptative (VRR)",
+        "enableLimiter-description": "Limiter les images par seconde avec gamescope",
+        "enableUpscaling-description": "Afficher le jeu sous la résolution native, puis l'agrandir"
       },
       "msync": "Activer Msync",
       "before-launch-script-path": "Sélectionnez un script à exécuter avant le lancement du jeu",
@@ -719,7 +915,8 @@
         "label": "Permettre l'installation de jeux dont les systèmes anti-triche seront inopérants"
       },
       "verboseLogs": {
-        "description": "Activer les rapports d'événements détaillés"
+        "description": "Activer les rapports d'événements détaillés",
+        "hint": "Enregistrer un rapport détaillé à chaque lancement, utile pour signaler des problèmes"
       },
       "disableUMU": "Désactiver UMU",
       "download-proton-steam": "Télécharger GE-Proton dans le répertoire de Steam",
@@ -753,21 +950,241 @@
       },
       "tools": {
         "open": "Ouvrir",
-        "selectExe": "Choisir le fichier EXE"
+        "selectExe": "Choisir le fichier EXE",
+        "running": "En cours..."
       },
       "alt-aurelia-bin": "Choisissez un binaire alternatif pour Aurelia",
       "steamLaunchTarget": {
-        "downloadBuild": "Télécharger"
+        "downloadBuild": "Télécharger",
+        "automatic": "Automatique",
+        "fallback": "En attendant, « Jouer » utilise",
+        "host": "Steam hôte",
+        "info": {
+          "host": "Steam hôte : démarre discrètement votre client Steam installé en arrière-plan. Nécessaire pour le jeu en ligne, le multijoueur et les DRM.",
+          "none": "Sans Steam : lance le jeu sans Steam. Les fonctions en ligne et les jeux protégés par un DRM peuvent ne pas fonctionner.",
+          "runtime": "Steam Windows : exécute un client Steam séparé dans Wine, si Steam n'est pas installé sur votre système."
+        },
+        "installDone": "Steam Windows est installé. Connectez-vous-y avant de lancer le jeu.",
+        "installRuntime": "Installer Steam Windows",
+        "native": "Natif",
+        "none": "Sans Steam",
+        "opening": "Ouverture de Steam Windows…",
+        "openingFailed": "Steam Windows ne s'est pas ouvert. Consultez le rapport et réessayez.",
+        "platformSwitchNote": "Si vous changez de plateforme, elle est téléchargée au prochain lancement.",
+        "platformSwitchNoteNow": "Si vous changez de plateforme, elle est téléchargée à la fermeture des paramètres.",
+        "runtime": "Steam Windows",
+        "signIn": "Se connecter à Steam Windows",
+        "signInOpened": "Connectez-vous dans la fenêtre de Steam Windows. Cette page se mettra à jour automatiquement.",
+        "steamRunning": "Steam Windows est ouvert. Connectez-vous dans cette fenêtre.",
+        "title": "Version du jeu à lancer"
       },
       "aureliaLinuxRuntime": {
-        "none": "Aucun (exécuté sur l'hôte)"
+        "none": "Aucun (exécuté sur l'hôte)",
+        "auto": "Automatique",
+        "autoNative": "Automatique ({{name}})",
+        "host": "aucun conteneur"
       },
-      "aurelia-idle-timeout-never": "Jamais"
+      "aurelia-idle-timeout-never": "Jamais",
+      "adddesktopshortcuts-description": "Créer un raccourci sur le Bureau à chaque installation d'un jeu.",
+      "addgamestoapplications-description": "Créer un raccourci d'application à chaque installation d'un jeu.",
+      "addgamestosteam-real-description": "Ajouter chaque jeu installé à votre bibliothèque Steam comme raccourci.",
+      "advertiseAvxForRosetta-description": "Indiquer aux jeux qu'AVX est disponible, ce que certains exigent sous Rosetta",
+      "allow-broken-anticheat": {
+        "description": "Installer les jeux même quand leur anti-triche est connu pour ne pas fonctionner sur ce système"
+      },
+      "aurelia-idle-timeout": "Arrêter le service Steam en arrière-plan après",
+      "aurelia-idle-timeout-description": "Le service en arrière-plan d'Aurelia garde votre session Steam prête et s'arrête après cette durée d'inactivité. Il ne s'arrête jamais au milieu d'un téléchargement ou d'un déplacement. Un service déjà lancé prend en compte un changement en moins d'une minute. Avec « la fermeture de Zero », il s'arrête en même temps que Zero.",
+      "aurelia-idle-timeout-app": "la fermeture de Zero",
+      "aurelia-idle-timeout-minutes_one": "{{count}} minute",
+      "aurelia-idle-timeout-minutes_other": "{{count}} minutes",
+      "autodxvk-description": "Traduire les appels DirectX 9, 10 et 11 en Vulkan pour de meilleures performances",
+      "autodxvknvapi-description": "Rendre les fonctions NVIDIA comme DLSS accessibles aux jeux qui utilisent DXVK",
+      "autoUpdateGames-description": "Télécharger les mises à jour des jeux dès leur sortie",
+      "autovkd3d-description": "Traduire les appels DirectX 12 en Vulkan",
+      "backups": "Copies des sauvegardes",
+      "backups-already-current-body": "Cette copie est identique à vos sauvegardes actuelles",
+      "backups-already-current-title": "Les sauvegardes sont déjà à jour",
+      "backups-current": "Identique à vos sauvegardes actuelles",
+      "backups-empty": "Aucune copie des sauvegardes pour l'instant",
+      "backups-error-failed": "Impossible de créer une copie de sécurité avant la restauration",
+      "backups-error-incomplete": "Cette copie est incomplète et ne peut pas être restaurée",
+      "backups-error-location": "L'emplacement des sauvegardes a changé depuis cette copie",
+      "backups-error-removed": "Cette copie a été supprimée à cause de la limite de taille",
+      "backups-open-folder": "Ouvrir le dossier des copies",
+      "backups-restore": "Restaurer une copie des sauvegardes",
+      "backups-restore-button": "Restaurer",
+      "backups-restore-confirm": "Restaurer les sauvegardes du {{date}} ?",
+      "backups-restore-failed": "Impossible de restaurer la copie",
+      "backups-restored-body": "Les sauvegardes ont été restaurées à partir de la copie sélectionnée",
+      "backups-restored-title": "Sauvegardes restaurées",
+      "backups-summary": "{{changed}} modifiés, {{deleted}} supprimés",
+      "backupSaves": "Copier les sauvegardes à chaque synchronisation",
+      "backupSaves-description": "Garder une copie des sauvegardes modifiées à chaque synchronisation",
+      "check-for-app-updates": "Rechercher les nouvelles versions de Zero",
+      "check-for-app-updates-description": "Interroge GitHub au démarrage. Rien n'est téléchargé avant que vous cliquiez sur « Mettre à jour Zero » dans la barre latérale.",
+      "custom_css": {
+        "warning": "Attention : ceci s'applique à toute l'interface. Un mauvais style peut rendre Zero inutilisable. Au besoin, le paramètre peut être modifié à la main dans `config.json`. Ne copiez PAS de styles provenant de sources auxquelles vous ne faites pas confiance."
+      },
+      "disable-gog-presence": {
+        "description": "Ne plus montrer à vos amis à quel jeu GOG vous jouez"
+      },
+      "disable_guide_button": "Désactiver le raccourci du mode console",
+      "disableController": {
+        "description": "Zero ne réagit plus à la manette"
+      },
+      "disableDiscounts": "Désactiver la page « Jeux gratuits et promos »",
+      "disableGuideButton": {
+        "description": "Le bouton Guide/PS n'ouvre plus le mode console. Il reste accessible depuis la bibliothèque."
+      },
+      "disableNTSync": "Désactiver NTSync (dépannage)",
+      "disableNTSync-description": "Revenir à fsync/wineserver quand un jeu se bloque ou saccade avec NTSync",
+      "disableProtonFixes": "Désactiver les correctifs de jeux UMU",
+      "disableProtonFixes-description": "Ne pas utiliser umu-protonfixes pour ce jeu",
+      "disableUMU-description": "Lancer Proton directement sans passer par le lanceur umu",
+      "discordRPC-description": "Afficher le jeu en cours sur votre profil Discord",
+      "dlssUpgrade": "Mettre à niveau DLSS / Streamline",
+      "dlssUpgrade-description": "Utiliser des DLL DLSS et Streamline plus récentes, avec la génération multi-images",
+      "download-no-https-description": "Télécharger les fichiers des jeux sans HTTPS, utile avec un cache CDN local",
+      "dxfpslimit-description": "Limiter les images par seconde des jeux DirectX pour réduire la chaleur et la consommation",
+      "enable-controller-in-console-mode": "Toujours activer la manette en mode console",
+      "enableFSRHack-description": "Ancienne mise à l'échelle en plein écran pour les jeux DirectX (X11 uniquement)",
+      "esync-description": "Ancienne synchronisation par eventfd, utilisée uniquement par d'anciennes versions de Proton/Wine",
+      "exit-to-tray-description": "Garder Zero dans la zone de notification au lieu de le quitter",
+      "experimental_features_description": {
+        "cometSupport": "Activer les fonctions de GOG Galaxy comme les succès et le multijoueur",
+        "enableHelp": "Afficher dans l'application une aide sur le paramètre survolé",
+        "steamExperimentalSupport": "Activer l'intégration de Steam sous macOS et Flatpak. Elle est encore instable et peut ne pas fonctionner correctement."
+      },
+      "framelessWindow": {
+        "description": "Masquer la barre de titre du système et utiliser les boutons de fenêtre de Zero"
+      },
+      "fsr4Upgrade": "Mettre à niveau FSR 3.1 vers FSR 4",
+      "fsr4Upgrade-description": "Remplacer la DLL FSR 3.1 du jeu par FSR 4 si c'est possible",
+      "fsync-description": "Utiliser fsync uniquement quand NTSync n'est pas disponible",
+      "gamemode-description": "Demander au système de donner la priorité au jeu en cours",
+      "gamepad-deadzone": "Zone morte des sticks",
+      "gamepad-initial-repeat-delay": "Délai avant la répétition des touches de la manette",
+      "gamepad-repeat-frequency": "Fréquence de répétition des touches de la manette",
+      "hdrMode": {
+        "auto": "Automatique (recommandé)",
+        "force": "Forcer",
+        "off": "Désactivé"
+      },
+      "hideChangelogsOnStartup-description": "Ne pas afficher les nouveautés après une mise à jour de Zero",
+      "ignoreGameUpdates-description": "Ne jamais mettre ce jeu à jour, même si une nouvelle version est disponible",
+      "itchio-collections": {
+        "default": "Automatique : « zero », « heroic » et « lutris »",
+        "description": "Leurs jeux sont affichés avec ceux que vous possédez. Les jeux gratuits ajoutés dans Zero vont dans la première.",
+        "empty": "Connectez-vous à itch.io et actualisez la bibliothèque pour voir vos collections",
+        "label": "Collections itch.io à afficher"
+      },
+      "launch-delay": {
+        "description": "Laisse plus de temps à Zero pour libérer sa mémoire vidéo. Augmentez cette valeur si un jeu choisit des réglages bas parce qu'il vérifie la mémoire trop tôt.",
+        "general": "Identique au paramètre général",
+        "label": "Attente avant le lancement d'un jeu (secondes)"
+      },
+      "legendary-api-timeout": "Délai maximal de l'API d'Epic (secondes)",
+      "legendary-api-timeout-description": "Temps pendant lequel Legendary attend les serveurs d'Epic avant d'abandonner. Augmentez cette valeur si le chargement de votre bibliothèque Epic échoue parce que ce délai est dépassé, ce qui peut arriver avec les grandes bibliothèques.",
+      "logo": {
+        "clean": "Net",
+        "cut": "Entaillé",
+        "worn": "Usé"
+      },
+      "mangohud-description": "Afficher en jeu les images par seconde, les températures et la charge du système",
+      "maxSaveBackupSize": "Limite de taille des copies",
+      "maxworkers-description": "Plus de processus téléchargent plus vite, mais utilisent plus de processeur et de bande passante. Le maximum utilise tous les cœurs.",
+      "minimizeOnLaunch": {
+        "description": "Mettre Zero en arrière-plan dès qu'un jeu démarre"
+      },
+      "msync-description": "Accélérer les jeux à plusieurs threads grâce à la synchronisation de macOS",
+      "nvapiMode": {
+        "auto": "Automatique (recommandé)",
+        "force": "Forcer",
+        "off": "Désactivé"
+      },
+      "nvidiaPrime": {
+        "description": "Exécuter le jeu sur le GPU NVIDIA dédié au lieu du GPU intégré"
+      },
+      "offlinemode-description": "Lancer ce jeu sans se connecter à la boutique",
+      "preferSystemLibs-description": "Utiliser les bibliothèques installées sur votre système au lieu de celles fournies",
+      "remember-console-mode": "Se souvenir du mode console",
+      "remember-console-mode-description": "Démarrer en mode console s'il était ouvert quand vous avez quitté Zero",
+      "showfps-description": "Afficher les images par seconde par-dessus le jeu",
+      "start-in-console-mode-description": "Ouvrir Zero dans la grande interface conçue pour les manettes",
+      "steam_linux_runtime": {
+        "auto-install": "Télécharger les Steam Linux Runtimes manquants avant le lancement",
+        "auto-install-description": "Si l'option est désactivée, un jeu dont l'environnement manque se lance sans lui.",
+        "enabled": "Exécuter les jeux Steam dans le Steam Linux Runtime",
+        "enabled-description": "Comme Steam : les jeux natifs utilisent l'environnement que Steam choisit pour eux, et Proton s'exécute dans celui qu'il exige. Chaque jeu peut le modifier dans ses paramètres."
+      },
+      "steamPlatformSwitchInstall": "Télécharger les versions des jeux Steam lors du changement",
+      "steamPlatformSwitchInstall-description": "Démarrer le téléchargement à la fermeture des paramètres du jeu, après avoir choisi la version Linux ou Windows d'un jeu Steam, au lieu d'attendre son prochain lancement",
+      "umuGameId": "Remplacer le GAMEID UMU",
+      "units": "Unités de taille et de vitesse",
+      "units-description": "Manière d'afficher les tailles et les vitesses.",
+      "units-info": "1 {{mib}} = 1 048 576 octets ; 1 {{mb}} = 1 000 000 octets. Une même taille ou vitesse s'affiche donc environ 5 % plus haut en {{mb}}.",
+      "units-option-mb": "{{unit}} (décimal)",
+      "units-option-mib": "{{unit}} (binaire)",
+      "useOptiScaler": "Activer OptiScaler",
+      "useOptiScaler-description": "Intégrer OptiScaler pour rediriger les mises à l'échelle DLSS, FSR et XeSS",
+      "windowsSteamPrefix": "Préfixe de Steam Windows",
+      "windowsSteamRuntime": {
+        "blackWindow": "Si la fenêtre de Steam reste noire, arrêtez Steam Windows et réessayez.",
+        "checking": "Vérification…",
+        "install": "Installer Steam Windows",
+        "installDone": "Steam Windows est installé. Connectez-vous-y avant de lancer le jeu.",
+        "loginOpened": "Connectez-vous dans la fenêtre de Steam Windows. Cette page se mettra à jour automatiquement.",
+        "notInstalled": "Steam Windows n'est pas installé. Installez-le pour jouer sous macOS aux jeux Windows protégés par le DRM de Steam.",
+        "notSignedIn": "Steam Windows est installé mais non connecté.",
+        "openFailed": "Impossible d'ouvrir Steam Windows.",
+        "opening": "Ouverture de Steam Windows…",
+        "openingFailed": "Steam Windows ne s'est pas ouvert. Consultez le rapport et réessayez.",
+        "prefix": "Préfixe : {{path}}",
+        "ready": "Steam Windows est prêt.",
+        "runnerMissing": "Choisissez une version de Wine pour Steam Windows.",
+        "runnerSaved": "Version de Wine enregistrée.",
+        "running": "Steam Windows est ouvert. Connectez-vous dans cette fenêtre.",
+        "signIn": "Se connecter à Steam Windows",
+        "stop": "Arrêter Steam Windows",
+        "stopped": "Steam Windows est arrêté.",
+        "unsupported": "Cette version d'Aurelia ne prend pas en charge Steam Windows.",
+        "wineVersion": "Version de Wine pour Steam Windows",
+        "wineVersionAutomatic": "Automatique (recommandé)",
+        "wineVersionDescription": "Version de Wine utilisée pour installer et exécuter Steam Windows.",
+        "wineVersionInstalled": "Si vous la changez après avoir installé Steam Windows, vous devrez peut-être le réinstaller."
+      },
+      "winecfg": {
+        "description": "Ouvrir la configuration de Wine pour ce préfixe"
+      },
+      "wineprefix-save-warning": "Changer le préfixe Wine ou la version de Wine/Proton peut empêcher Zero de retrouver les sauvegardes de ce jeu. Vérifiez l'onglet des sauvegardes cloud avant de lancer le jeu.",
+      "winetricks": {
+        "description": "Installer des bibliothèques et composants Windows dans ce préfixe"
+      },
+      "wineWayland-description": "Exécuter le jeu avec le pilote expérimental Wine-Wayland",
+      "wow64": {
+        "description": "Exécuter les jeux 32 bits dans un préfixe 64 bits, sans préfixe séparé"
+      },
+      "program-icon": {
+        "description": "Pour la fenêtre, la barre des tâches, l'icône près de l'horloge et Zero.exe. Si Zero est déjà épinglé à la barre des tâches, détachez-le puis épinglez-le à nouveau.",
+        "description-linux": "Pour la fenêtre, la barre des tâches et l'icône près de l'horloge.",
+        "light": "Fond clair pour l'icône du programme",
+        "reset": "Revenir au rouge",
+        "restart": "Redémarrez Zero pour donner la nouvelle icône à Zero.exe. La fenêtre et la barre des tâches l'ont déjà.",
+        "title": "Icône du programme"
+      },
+      "game-program": {
+        "info": "Zero trouve lui-même le jeu en cours, même lancé par un lien, un script ou un lanceur. S'il attend le mauvais programme ou aucun, saisissez le nom affiché dans l'onglet Détails du Gestionnaire des tâches.",
+        "label": "Programme du jeu"
+      },
+      "free-games": {
+        "title": "M'avertir des nouveaux jeux gratuits sur"
+      }
     },
     "settings": {
       "battlEyeRuntime": {
         "installing": "Installation du processus BattlEye...",
-        "name": "Processus anti-triche BattlEye"
+        "name": "Processus anti-triche BattlEye",
+        "hint": "Ancien environnement pour les jeux protégés par BattlEye"
       },
       "copiedToClipboard": "Copié dans le presse-papier !",
       "copyToClipboard": "Copier tous les paramètres dans le presse-papier",
@@ -778,7 +1195,8 @@
           "title": "GameMode requis"
         },
         "installing": "Installation de EAC Runtime...",
-        "name": "Processus EasyAntiCheat (ancien)"
+        "name": "Processus EasyAntiCheat (ancien)",
+        "hint": "Ancien environnement pour les jeux protégés par EasyAntiCheat"
       },
       "gameMode": {
         "eacRuntimeEnabled": {
@@ -797,7 +1215,11 @@
         "other": "Autre",
         "sync": "Synchronisation des sauvegardes dans le cloud",
         "legacy": "Obsolète",
-        "categories": "Catégories"
+        "categories": "Catégories",
+        "about": "À propos",
+        "gamepad": "Manette",
+        "importExport": "Importer / Exporter",
+        "tabs": "Sections des paramètres"
       },
       "open-config-file": "Ouvrir le fichier de configuration",
       "reset-app": "Réinitialiser Zero",
@@ -814,7 +1236,10 @@
         "osNameFlatpak": "{{osName}} (à l'intérieur de Flatpak)",
         "memory": "Mémoire vive",
         "copyToClipboard": "Copier dans le presse-papier",
-        "systemModel": "Modèle du système"
+        "systemModel": "Modèle du système",
+        "cpuCores": "{{numOfCores}} cœurs",
+        "memoryPercent": "{{percentUsed}} % utilisés",
+        "memoryUsage": "{{usedGib}} sur {{totalGib}}"
       },
       "gamescope": {
         "searchMsg": "Recherche de l'exécutable Gamescope."
@@ -833,14 +1258,20 @@
           "help3": "Données de la bibliothèque Legendary (liste des jeux, données des fenêtres d'installation, données de jeu)",
           "help4": "Données de la bibliothèque GOG (liste des jeux, données des fenêtres d'installation, données de l'interface de programmation - ex : configuration requise-)",
           "help5": "Données de la bibliothèque Amazon (liste des jeux, données des fenêtres d'installation)",
-          "help7": "Connexion à la boutique"
+          "help7": "Connexion à la boutique",
+          "description": "Supprime les données de jeux, de boutiques et de navigateur en cache pour que Zero les récupère à nouveau. Vos jeux, connexions et paramètres sont conservés."
         },
         "title": {
           "resetApp": "Réinitialiser Zero",
-          "clearCache": "Effacer le cache"
+          "clearCache": "Effacer le cache",
+          "clearImagesCache": "Vider le cache des images"
         },
         "resetApp": {
-          "help": "Cette action supprimera tous les paramètres et les données en cache, mais pas vos jeux installés ni vos connexions aux boutiques. Zero redémarre ensuite."
+          "help": "Cette action supprimera tous les paramètres et les données en cache, mais pas vos jeux installés ni vos connexions aux boutiques. Zero redémarre ensuite.",
+          "description": "Rétablit les réglages par défaut de Zero. Les jeux installés et les connexions aux boutiques sont conservés."
+        },
+        "clearImagesCache": {
+          "description": "Supprime uniquement les jaquettes téléchargées pour qu'elles soient récupérées à nouveau, progressivement."
         }
       },
       "custom_css": {
@@ -864,29 +1295,105 @@
         "experimental": "Fonctionnalités expérimentales",
         "launch": "Options de lancement",
         "wineTools": "Outils",
-        "gamescopeAdditionalOptions": "Options supplémentaires"
+        "gamescopeAdditionalOptions": "Options supplémentaires",
+        "anticheat": "Environnements anti-triche",
+        "appearance": "Apparence",
+        "behaviour": "Comportement",
+        "controller": "Manette",
+        "environment": "Wrapper et environnement",
+        "eosOverlay": "Interface EOS",
+        "gameplay": "Jeu",
+        "gamescopeDisplay": "Affichage",
+        "gamescopeLimiter": "Limiteur d'images",
+        "gamescopeUpscaling": "Mise à l'échelle",
+        "graphics": "Graphismes et traduction",
+        "integrations": "Intégrations",
+        "language": "Langue et région",
+        "legacyGraphics": "Graphismes",
+        "legacySync": "Synchronisation",
+        "locations": "Emplacements",
+        "maintenance": "Personnalisation et maintenance",
+        "performance": "Performances et informations en jeu",
+        "privacy": "Confidentialité",
+        "runtimes": "Environnements d'exécution",
+        "system": "Système",
+        "winePerformance": "Performances"
       },
       "copySettings": {
-        "button": "Copier"
+        "button": "Copier",
+        "description": "Copier la configuration actuelle de Zero au format JSON dans le presse-papier."
       },
       "gamepad": {
         "button": {
           "reset": "Réinitialiser les valeurs par défaut",
           "back": "Retour",
-          "guide": "Mode Console"
+          "guide": "Mode Console",
+          "alt": "Jouer / installer le jeu",
+          "context": "Menu des options",
+          "enter": "Valider / ouvrir le clavier",
+          "main": "Confirmer / sélectionner",
+          "nextPage": "Page suivante",
+          "nextTab": "Onglet suivant",
+          "prevPage": "Page précédente",
+          "prevTab": "Onglet précédent",
+          "unbound": "Non attribué"
+        },
+        "buttonMapping": {
+          "description": "Choisir le bouton physique qui déclenche chaque action",
+          "title": "Attribution des boutons"
+        },
+        "description": "Navigation, vitesse de répétition et tolérance des sticks",
+        "detected": {
+          "copy": "Copier les détails",
+          "custom": "Personnalisé",
+          "description": "Ce que le système indique pour chaque manette connectée. Utile pour les manettes d'autres marques dont les boutons sont mal attribués.",
+          "device": "Appareil",
+          "empty": "Aucune manette détectée. Appuyez sur un de ses boutons pour que le système la signale.",
+          "id": "Identifiant système",
+          "index": "Emplacement",
+          "layout": "Disposition dans Zero",
+          "mapping": "Disposition du navigateur",
+          "title": "Manette détectée",
+          "vendor": "Fabricant / produit"
         }
+      },
+      "about": {
+        "built": "Compilé",
+        "license": "Licence",
+        "source": "Code source",
+        "tools": "Outils utilisés par Zero"
+      },
+      "clear-cache": "Vider le cache de Zero",
+      "clear-images-cache": "Vider le cache des images",
+      "pageSubtitle": {
+        "advanced": "Comportement, fonctions expérimentales et maintenance",
+        "gamepad": "Navigation à la manette, zone morte et attribution des boutons",
+        "games_settings_defaults": "Réglages par défaut des jeux nouvellement installés",
+        "general": "Configurer le lanceur selon vos préférences",
+        "importExport": "Sauvegarder ou restaurer votre configuration de Zero",
+        "log": "Lire et partager les rapports de Zero",
+        "runners": "Intégration des boutiques et options associées",
+        "systeminfo": "Cette version de Zero, les outils qu'elle utilise et votre matériel"
+      },
+      "search": {
+        "noResults": "Aucun paramètre trouvé",
+        "placeholder": "Rechercher dans les paramètres",
+        "results": "Paramètres trouvés"
       }
     },
     "Settings": "Paramètres",
     "sidebar": {
-      "console": "Mode console"
+      "console": "Mode console",
+      "pin": "Garder la barre latérale ouverte",
+      "unpin": "Ne plus garder la barre latérale ouverte"
     },
     "status": {
       "installing": "Installation",
       "logging": "Connexion en cours...",
       "processing": "Traitement des fichiers, veuillez patienter",
       "preparing_login": "Préparation de la connexion...",
-      "installed": "Installé"
+      "installed": "Installé",
+      "preparing": "Préparation…"
     },
     "stores": "Boutiques",
     "title": {
@@ -926,7 +1433,9 @@
         "forward": "Avancer",
         "openInBrowser": "Ouvrir dans un navigateur",
         "reload": "Recharger la page",
-        "home": "Aller à l'accueil de la boutique"
+        "home": "Aller à l'accueil de la boutique",
+        "disableGameInput": "Désactiver les commandes du jeu et revenir à la navigation de Zero",
+        "enableGameInput": "Activer le clavier et la manette pour la page"
       }
     },
     "wine": {
@@ -939,7 +1448,8 @@
         "open_folder": "Ouvrir le dossier",
         "update": "Mettre à jour",
         "settings": "Paramètres",
-        "no-results": "Aucune version de Wine ne correspond à votre recherche."
+        "no-results": "Aucune version de Wine ne correspond à votre recherche.",
+        "subtitle": "Télécharger et gérer les versions de Wine, Proton et CrossOver que Zero peut utiliser"
       },
       "release": "Date de publication",
       "size": "Taille"
@@ -984,7 +1494,10 @@
     },
     "emptyLibrary": {
       "noResults": "Les filtres actuels n'ont retourné aucun résultat.",
-      "noResultsTitle": "Aucun jeu trouvé"
+      "noResultsTitle": "Aucun jeu trouvé",
+      "backupHint": "Vous avez une sauvegarde de Zero ? <2>Restaurez-la pour reprendre là où vous en étiez</2>.",
+      "description": "<0>Connectez-vous</0> avec vos comptes Epic, GOG.com, Amazon, itch.io ou Zoom et vos jeux apparaîtront ici. Vous pouvez aussi ajouter à la main des jeux venant d'ailleurs.",
+      "title": "Votre bibliothèque est vide."
     },
     "categories-manager": {
       "add-placeholder": "Ajouter une nouvelle catégorie",
@@ -1008,7 +1521,18 @@
           "intro": "Votre bibliothèque rassemble toutes les boutiques connectées. Voici les contrôles que vous utiliserez le plus."
         },
         "gameCard": "Cliquer sur une vignette pour ouvrir la page du jeu, où vous pouvez l'installer, le lancer et ajuster ses paramètres. Faites un clic-droit pour ouvrir le menu contextuel rapide pour l'installer, le modifier, l'ajouter aux favoris et plus encore.",
-        "searchTitle": "Rechercher"
+        "searchTitle": "Rechercher",
+        "actions": "Cette barre permet de passer de la grille à la liste, de trier de A à Z, d'afficher d'abord les jeux installés, d'afficher ou masquer la barre alphabétique, d'actualiser la bibliothèque et de revoir cette visite.",
+        "actionsTitle": "Actions de la bibliothèque",
+        "empty": "Votre bibliothèque est vide pour le moment. Connectez-vous depuis Boutiques dans la barre latérale, ajoutez ce que vous voulez avec « Ajouter un jeu » ou restaurez une sauvegarde de Zero depuis les paramètres.",
+        "emptyTitle": "Remplissons-la",
+        "endTitle": "Amusez-vous bien !",
+        "filterControls": "Les catégories et les filtres se trouvent ici. Les catégories ont des cases à cocher et indiquent combien sont sélectionnées. Les filtres concernent les boutiques, les plateformes et l'affichage, et indiquent combien sont actifs.",
+        "filterControlsTitle": "Catégories et filtres",
+        "gameCardTitle": "Votre carte de jeu",
+        "sectionActions": "Le mode console ouvre l'interface plein écran pour manette. « Ajouter un jeu » ouvre l'assistant pour ajouter une application, un exécutable, un script ou une adresse web.",
+        "sectionActionsTitle": "Mode console et « Ajouter un jeu »",
+        "welcomeTitle": "Votre bibliothèque"
       },
       "back": "Retour",
       "done": "Terminé",
@@ -1019,7 +1543,9 @@
         },
         "version": "Cliquez sur la version pour lire les notes de mise à jour, le bouton d'aide à côté relance cette visite guidée.",
         "welcomeTitle": "Bienvenue dans Zero",
-        "generalTitle": "Général"
+        "generalTitle": "Général",
+        "general": "« Général » donne accès à la bibliothèque, aux boutiques (et à la connexion), aux jeux gratuits et promos, aux téléchargements et aux paramètres de Zero, avec « Quitter » tout en bas.",
+        "versionTitle": "Version et aide"
       },
       "skip": "Passer",
       "startTour": "Débuter la visite guidée"
@@ -1054,9 +1580,11 @@
           "BR": "Brésil",
           "CH": "Suisse",
           "TR": "Turquie",
-          "ZA": "Afrique du Sud"
+          "ZA": "Afrique du Sud",
+          "TW": "Taïwan"
         },
-        "label": "Région de la boutique"
+        "label": "Région de la boutique",
+        "auto": "Automatique ({{code}})"
       },
       "filters": {
         "ageRating": "Convient pour l'âge",
@@ -1073,7 +1601,9 @@
         "releaseYear": "Année de sortie",
         "platform": "Système",
         "hideOwned": "Cacher les articles possédés",
-        "wishlistOnly": "Liste de souhaits uniquement"
+        "wishlistOnly": "Liste de souhaits uniquement",
+        "platformAny": "Toutes les plateformes",
+        "showMature": "Afficher le contenu pour adultes"
       },
       "sidebar": "Jeux gratuits et promos",
       "sort": {
@@ -1098,7 +1628,8 @@
       },
       "tabs": {
         "label": "Boutique",
-        "all": "Toutes les boutiques"
+        "all": "Toutes les boutiques",
+        "free": "Jeux gratuits"
       },
       "titleMulti": "Jeux gratuits et promos",
       "currency": {
@@ -1108,6 +1639,17 @@
         "gmgDrmHint": "Green Man Gaming : clé {{drm}}, à activer en dehors de Zero",
         "gmgHint": "Green Man Gaming: clé d'une boutique externe, non installable via Zero",
         "humbleHint": "Humble Bundle: clé d'une boutique externe, non installable via Zero"
+      },
+      "affiliate": {
+        "message": "Cette liste vient de Heroic. Ses liens vers Green Man Gaming et Humble sont des liens d'affiliation de Heroic : un achat par ces liens rémunère Heroic, pas Zero.",
+        "title": "Liens d'affiliation"
+      },
+      "free": {
+        "empty": "Aucun jeu gratuit pour le moment.",
+        "error": "Impossible de charger les jeux gratuits. Veuillez réessayer plus tard.",
+        "loading": "Chargement des jeux gratuits...",
+        "source": "Jeux gratuits trouvés par GamerPower.com",
+        "until": "Gratuit jusqu'au {{date}}"
       }
     },
     "steamgriddb": {
@@ -1137,14 +1679,18 @@
         "launch": "Lancer",
         "sort": "Trier",
         "navigate": "Navigation",
-        "change_store": "Changer de boutique"
+        "change_store": "Changer de boutique",
+        "change_page": "Changer de page",
+        "hold_quit": "Maintenir pour quitter",
+        "toggle_installed": "Afficher/masquer les jeux installés"
       },
       "launching": "Lancement",
       "card": {
         "needsUpdate": "Requiert une mise à jour"
       },
       "filter": {
-        "all": "Tout"
+        "all": "Tout",
+        "sideload": "Autres"
       },
       "empty": "Pas de jeu installé à afficher. Commencez par installer quelque chose.",
       "games": "Jeux installés",
@@ -1167,7 +1713,23 @@
       },
       "removeFromQueue": {
         "message": "Ce jeu est dans la file d'attente des téléchargements. Le retirer de la file d'attente ?"
-      }
+      },
+      "close": {
+        "hintSuffix": "pendant 3 s pour fermer le jeu"
+      },
+      "confirm": {
+        "enter": "Activer le mode console",
+        "message": "Le mode console est une interface en plein écran conçue pour la manette. La barre latérale et les boutons de la fenêtre seront masqués.",
+        "remember": "Se souvenir de mon choix",
+        "title": "Activer le mode console ?"
+      },
+      "launchError": "Échec du lancement du jeu. Consultez les rapports pour plus de détails.",
+      "launchErrorNotLoggedIn": "Échec du lancement du jeu. Vous devez d'abord vous connecter à Steam.",
+      "launchErrorPrefix": "Échec du lancement du jeu :",
+      "quitHold": {
+        "hintSuffix": "pendant 3 s pour quitter"
+      },
+      "quitting": "Fermeture du mode console"
     },
     "next": "Suivant",
     "common": {
@@ -1220,14 +1782,34 @@
       "genericIssue": "La dernière synchronisation a rencontré un problème.",
       "keepLocal": "Résoudre: garder les sauvegardes locales",
       "keepCloud": "Résoudre: garder les sauvegardes Steam Cloud",
-      "lastSync": "Dernière synchronisation: {{when}}"
+      "lastSync": "Dernière synchronisation: {{when}}",
+      "noFiles": "Aucun fichier dans Steam Cloud pour ce jeu.",
+      "pull": "Télécharger les sauvegardes du cloud",
+      "push": "Envoyer les sauvegardes locales vers le cloud",
+      "section": {
+        "actions": "Actions de synchronisation",
+        "files": "Fichiers dans le cloud"
+      },
+      "state": {
+        "conflicts": "Les sauvegardes Steam Cloud sont en conflit avec ce PC",
+        "failed": "Échec de la synchronisation Steam Cloud",
+        "incomplete": "Synchronisation Steam Cloud incomplète",
+        "ok": "Les sauvegardes Steam Cloud sont à jour",
+        "syncing": "Synchronisation des sauvegardes Steam Cloud…",
+        "unknown": "Sauvegardes Steam Cloud : pas encore synchronisées"
+      },
+      "sync": "Synchroniser maintenant (dans les deux sens)",
+      "syncing": "Synchronisation… veuillez patienter.",
+      "viewFiles": "Voir les fichiers de sauvegarde dans le cloud"
     },
     "changelog": {
       "view_full": "Voir le changelog complet sur GitHub"
     },
     "import-export": {
       "action": {
-        "ignore": "Garder"
+        "ignore": "Garder",
+        "browse": "Parcourir",
+        "defaultPrefix": "Utiliser le préfixe par défaut"
       },
       "back": "Retour",
       "close": "Fermer",
@@ -1236,37 +1818,146 @@
       "per-game": "Paramètres par jeu",
       "platform": "Système",
       "rollback": {
-        "saved": "Enregistré"
+        "saved": "Enregistré",
+        "confirm-message": "Cela annulera les changements apportés par la dernière importation aux paramètres, aux connexions et à la bibliothèque. Cette action est irréversible.",
+        "confirm-title": "Annuler la dernière importation ?",
+        "done": "Importation annulée. Redémarrez Zero pour appliquer tous les changements.",
+        "failed": "Échec de l'annulation",
+        "hint": "L'état précédent a été enregistré lors de la dernière importation. Ce bouton permet d'y revenir.",
+        "run": "Annuler la dernière importation",
+        "running": "Annulation en cours..."
       },
       "stage": {
         "credentials": "Connexion à la boutique",
         "globalSettings": "Paramètres généraux",
-        "perGameSettings": "Paramètres par jeu"
+        "perGameSettings": "Paramètres par jeu",
+        "categories": "Catégories personnalisées",
+        "libraryCache": "Jeux installés et bibliothèque",
+        "playtime": "Temps de jeu et historique",
+        "sideloadLibrary": "Jeux ajoutés à la main",
+        "wineMetadata": "Versions de Wine / Proton"
       },
       "step3": {
-        "title": "Paramètres généraux"
+        "title": "Paramètres généraux",
+        "categories_one": "Importer les catégories personnalisées ({{count}})",
+        "categories_other": "Importer les catégories personnalisées ({{count}})",
+        "categoriesHint": "Remplace vos catégories personnalisées actuelles par celles de la sauvegarde.",
+        "none": "Cette sauvegarde ne contient pas de paramètres généraux.",
+        "overwrite": "Remplacer les paramètres généraux actuels",
+        "overwriteBody": "Désactivé par défaut. Activez cette option pour remplacer vos paramètres actuels de Zero par ceux de la sauvegarde.",
+        "playtime_one": "Importer le temps de jeu et l'historique ({{count}} jeu)",
+        "playtime_other": "Importer le temps de jeu et l'historique ({{count}} jeux)",
+        "playtimeHint": "Met à jour l'historique local avec les données de la sauvegarde. Les autres jeux ne changent pas.",
+        "toggle": "Importer les paramètres généraux"
       },
       "step4": {
         "none": "Aucun jeu ne correspond aux filtres actuels.",
-        "selectAll": "Tout sélectionner"
+        "selectAll": "Tout sélectionner",
+        "deselectAll": "Tout désélectionner",
+        "filter": "Filtrer les jeux",
+        "selectAllGames": "Sélectionner tous les jeux",
+        "selected": "{{selected}} sur {{total}} sélectionnés",
+        "title": "Paramètres par jeu à importer"
       },
       "step5": {
-        "title": "Connexion à la boutique"
+        "title": "Connexion à la boutique",
+        "found": "Présent dans la sauvegarde",
+        "hint": "Les identifiants sont importés tels quels. Si une connexion a expiré, vous devrez vous reconnecter à la prochaine ouverture de la boutique.",
+        "include": "Inclure",
+        "missing": "Absent de la sauvegarde"
       },
       "step6": {
         "prefixPath": "Dossier de préfixe Wine",
         "wine-downloadable": "Téléchargeable",
-        "wine-unavailable": "Non disponible"
+        "wine-unavailable": "Non disponible",
+        "allGood": "Tous les répertoires d'installation et toutes les versions de Wine sont présents sur ce système.",
+        "downloadMissing": "Télécharger à nouveau les jeux manquants sélectionnés après l'importation",
+        "installedOKHint": "Ces jeux étaient installés sur le système d'origine et leurs dossiers existent toujours sur cet ordinateur. Ils seront réenregistrés tels quels.",
+        "installedOKSummary_one": "Jeux trouvés et prêts ({{count}})",
+        "installedOKSummary_other": "Jeux trouvés et prêts ({{count}})",
+        "installPathsHint": "Les dossiers d'installation de ces jeux n'existent pas sur ce système. Téléchargez à nouveau ceux que vous voulez. Les jeux non cochés restent affichés avec leur chemin d'origine (invalide).",
+        "installPathsSummary_one": "Jeux sans répertoire d'installation ({{count}})",
+        "installPathsSummary_other": "Jeux sans répertoire d'installation ({{count}})",
+        "prefixPathsHint": "Choisissez quoi faire de chaque préfixe. Passer au préfixe par défaut est généralement le plus simple.",
+        "prefixPathsSummary_one": "Jeux sans préfixe Wine ({{count}})",
+        "prefixPathsSummary_other": "Jeux sans préfixe Wine ({{count}})",
+        "title": "Bibliothèque et système",
+        "wineHint": "Ces versions étaient installées sur le système d'origine mais manquent ici. Choisissez celles à télécharger. Les versions qui ne sont plus disponibles sont désactivées.",
+        "wineSummary_one": "Versions de Wine / Proton manquantes ({{count}})",
+        "wineSummary_other": "Versions de Wine / Proton manquantes ({{count}})"
       },
       "steps": {
         "credentials": "Connexion à la boutique",
         "done": "Terminé",
         "global-settings": "Paramètres généraux",
-        "per-game": "Paramètres par jeu"
+        "per-game": "Paramètres par jeu",
+        "library-system": "Bibliothèque et système",
+        "pick-file": "Choisir un fichier de sauvegarde",
+        "summary": "Résumé"
       },
       "summaryValue": "Valeur",
       "version": "Version de Zero",
-      "wine-versions": "Versions de Wine"
+      "wine-versions": "Versions de Wine",
+      "apply": "Appliquer la sauvegarde",
+      "applying": "Application en cours...",
+      "categories": "Catégories personnalisées",
+      "created": "Créée",
+      "different-platform": "différente de l'actuelle ({{current}})",
+      "export": {
+        "done": "Enregistrée dans",
+        "failed": "Échec de l'exportation",
+        "filename": "Nom du fichier",
+        "hint": "Rassemble les paramètres, les connexions et la bibliothèque de Zero dans un seul fichier zip, à restaurer plus tard ou à transférer sur un autre ordinateur.",
+        "output": "Dossier de destination",
+        "output-placeholder": "Choisir un dossier...",
+        "pickDir": "Choisir où enregistrer la sauvegarde",
+        "run": "Exporter",
+        "running": "Exportation...",
+        "summary_one": "{{count}} sur {{total}} inclus",
+        "summary_other": "{{count}} sur {{total}} inclus",
+        "title": "Exporter Zero"
+      },
+      "import": {
+        "hint": "Ouvre un assistant qui affiche puis applique, étape par étape, une sauvegarde exportée depuis Zero.",
+        "open": "Ouvrir l'assistant d'importation",
+        "row": "Restaurer depuis un fichier de sauvegarde",
+        "title": "Importer une sauvegarde de Zero"
+      },
+      "invalid-backup": "Ce fichier n'est pas une sauvegarde de Zero valide.",
+      "pick-backup": "Choisir une archive de sauvegarde de Zero",
+      "platform-limitations": {
+        "paths": "Les chemins d'installation d'un autre système d'exploitation sont généralement invalides. Les jeux importés devront peut-être être réinstallés, ou leurs chemins corrigés aux étapes suivantes.",
+        "settings": "Les paramètres généraux peuvent faire référence à des outils et des dossiers absents ici. Vérifiez-les avant de remplacer vos paramètres actuels.",
+        "title": "L'importation entre plateformes différentes a des limites",
+        "wine": "Les versions de Wine/Proton, les préfixes et les paramètres associés ne concernent que Linux et macOS. Ils sont ignorés sous Windows.",
+        "works": "Les connexions aux boutiques, la bibliothèque, les jeux ajoutés à la main et les catégories personnalisées fonctionnent sur toutes les plateformes."
+      },
+      "step1": {
+        "found": "Sauvegardes trouvées dans {{folder}}",
+        "hint": "Choisissez une archive de sauvegarde (.zip) exportée depuis Zero. Les sauvegardes de votre dossier par défaut sont affichées ci-dessous.",
+        "none": "Aucune sauvegarde de Zero trouvée dans ce dossier. Vous pouvez tout de même en chercher une ailleurs.",
+        "placeholder": "Aucun fichier de sauvegarde sélectionné",
+        "title": "Sélectionnez un fichier de sauvegarde à importer"
+      },
+      "step2": {
+        "title": "Résumé de la sauvegarde"
+      },
+      "step7": {
+        "failure": "Certaines étapes n'ont pas pu être terminées",
+        "queued_one": "{{count}} jeu a été ajouté à la file d'attente des téléchargements.",
+        "queued_other": "{{count}} jeux ont été ajoutés à la file d'attente des téléchargements.",
+        "restart-body": "Certains paramètres sont gardés en mémoire et ne s'appliquent qu'après un redémarrage.",
+        "restart-btn": "Redémarrer maintenant",
+        "restart-title": "Redémarrer Zero pour appliquer tous les changements",
+        "rollback-hint": "L'état précédent a été enregistré. Vous pourrez annuler cette importation plus tard dans Paramètres > Importer/Exporter.",
+        "success": "Sauvegarde appliquée",
+        "wine-busy-hint": "Attendez la fin de l'installation de Wine / Proton",
+        "wine-progress-body": "Veuillez patienter. Le redémarrage et la fermeture sont désactivés jusqu'à ce que toutes les versions sélectionnées soient installées.",
+        "wine-progress-title": "Installation de la version de Wine / Proton ({{current}}/{{total}})"
+      },
+      "summaryProperty": "Propriété",
+      "validating": "Vérification...",
+      "wizard-title": "Importer une sauvegarde de Zero"
     },
     "uncategorized": "Sans catégorie",
     "zoom": {
@@ -1275,12 +1966,36 @@
         "extrasSummary_one": "{{count}} fichier · {{size}}",
         "extrasSummary_other": "{{count}} fichiers · {{size}}",
         "gameGroup": "Fichiers du jeu",
-        "close": "Fermer"
+        "close": "Fermer",
+        "changePlatform": "Changer de plateforme",
+        "description": "Ce produit contient plusieurs fichiers. Choisissez ce que vous voulez installer.",
+        "loadError": "Impossible de charger les fichiers.",
+        "loading": "Chargement des fichiers…",
+        "noBuild": "Aucun fichier de jeu n'est disponible pour cette plateforme.",
+        "noBuildHint": "Choisissez une autre plateforme pour voir ses fichiers.",
+        "noFiles": "Ce produit n'a aucun fichier à installer.",
+        "retry": "Réessayer",
+        "selectedTotal": "Sélection : {{size}}",
+        "selectOne": "Sélectionnez au moins un fichier de jeu pour continuer.",
+        "title": "Sélectionner les fichiers à installer"
       }
     },
     "carousel": {
       "next": "Image suivante",
-      "previous": "Image précédente"
+      "previous": "Image précédente",
+      "close": "Fermer l'affichage plein écran",
+      "expand": "Voir l'image en plein écran",
+      "loading": "Chargement de l'image",
+      "pause": "Mettre le diaporama en pause",
+      "play": "Lancer le diaporama",
+      "position": "{{index}} sur {{total}}",
+      "roleDescription": "carrousel",
+      "show": "Afficher l'image {{index}}",
+      "slide": "image"
+    },
+    "humble": {
+      "no_executable": "Zero n'a trouvé aucun exécutable pour ce jeu Humble. Indiquez-le dans les paramètres du jeu.",
+      "thirty_two_bit": "Ce jeu est une version Intel 32 bits et ne fonctionne pas avec cette version de macOS. Vous pouvez essayer la version Windows avec Wine depuis la fenêtre d'installation."
     }
   },
   "gamepage": {
@@ -1304,7 +2019,9 @@
           "title": "Jeu déjà installé"
         },
         "steam-source": "Emplacement actuel",
-        "steam-confirm": "Déplacer"
+        "steam-confirm": "Déplacer",
+        "steam-close": "Steam est fermé s'il est en cours d'exécution. Il ne redémarre que s'il était ouvert.",
+        "steam-no-destination": "Il n'y a pas d'autre dossier de bibliothèque Steam où déplacer ce jeu. Ajoutez d'abord un disque dans Steam."
       },
       "no": "NON",
       "repair": {
@@ -1319,7 +2036,8 @@
         "image": "Sélectionner une image"
       },
       "sideload": {
-        "exe": "Sélectionner un exécutable"
+        "exe": "Sélectionner un exécutable",
+        "launcher-exe": "Sélectionner l'exécutable du lanceur"
       },
       "stopInstall": {
         "keepInstalling": "Poursuivre l’installation",
@@ -1340,7 +2058,8 @@
         "dlc": "Voulez-vous désinstaller « {{title}} » (extension) ?",
         "cannotUninstallEpic": "Les jeux Epic Games ne peuvent pas être désinstallés lorsqu’un autre jeu Epic Games est en cours d’installation.",
         "gameIsRunning": "{{title}} est en cours d’exécution. Fermez le jeu avant de tenter de le désinstaller.",
-        "shared_prefix_warning": "Ce jeu se sert du préfixe du lanceur, lequel peut être partagé avec d'autres jeux scannés. Supprimez le lanceur lui-même pour supprimer ce préfixe."
+        "shared_prefix_warning": "Ce jeu se sert du préfixe du lanceur, lequel peut être partagé avec d'autres jeux scannés. Supprimez le lanceur lui-même pour supprimer ce préfixe.",
+        "steam_restart": "Steam se ferme pendant la suppression du jeu et redémarre s'il était ouvert."
       },
       "update": {
         "message": "Une mise à jour est disponible pour ce jeu. Souhaitez-vous le mettre à jour maintenant ?",
@@ -1451,7 +2170,13 @@
       "showLess": "Afficher moins",
       "openStorePage": "Ouvrir la page du jeu",
       "screenshotAlt": "Capture d'écran {{index}} de {{title}}",
-      "screenshots": "Captures d'écran"
+      "screenshots": "Captures d'écran",
+      "appLogoAlt": "Logo de Zero Game Launcher",
+      "backgroundAlt": "Illustration de {{title}}",
+      "coverAlt": "Jaquette de {{title}}",
+      "hiddenAchievement": "Succès caché",
+      "info": "Infos",
+      "logoAlt": "Logo de {{title}}"
     },
     "gamecard": {
       "moving": "Déplacement",
@@ -1513,12 +2238,38 @@
       "steam-path": "Répertoire d'installation (bibliothèque Steam)",
       "linux-arm-native-warning": "Les jeux Linux natifs sont compilés pour l'architecture x86_64 et nécessitent un émulateur tel que FEX pour fonctionner sur ARM. Installer la version Windows est recommandé.",
       "tabs": {
-        "dlcs": "DLC"
+        "dlcs": "DLC",
+        "ariaLabel": "Sections de l'installation",
+        "components": "Composants"
       },
       "components": {
         "required": "Requis"
       },
-      "steam-single-library": "Ce jeu sera installé dans votre bibliothèque Steam"
+      "steam-single-library": "Ce jeu sera installé dans votre bibliothèque Steam",
+      "free": "gratuit",
+      "humble-windows-warning": {
+        "continue": "Continuer",
+        "continue-no-again": "Continuer et ne plus afficher",
+        "intro": "Les programmes d'installation de Humble Bundle peuvent afficher leur propre assistant ou ignorer le répertoire d'installation choisi dans Zero.",
+        "pick_folder": "Si le programme d'installation demande un dossier, choisissez exactement ce chemin pour que Zero trouve ensuite le jeu :",
+        "title": "Installation d'un jeu Humble Bundle"
+      },
+      "steam": {
+        "checking-windows-steam": "Vérification de Steam Windows…",
+        "install-steam": "Installer Steam",
+        "install-windows-steam": "Installer Steam Windows",
+        "open-settings": "Ouvrir les paramètres de Steam",
+        "open-windows-steam": "Ouvrir Steam Windows",
+        "sign-in-windows-steam": "Se connecter à Steam Windows",
+        "windows-installed": "Steam Windows est installé. Connectez-vous-y avant d'installer.",
+        "windows-not-installed": "Steam Windows n'est pas installé. Installez-le pour jouer aux jeux Steam sous macOS.",
+        "windows-not-signed-in": "Connectez-vous à Steam Windows pour trouver ses dossiers de bibliothèque.",
+        "windows-sign-in-opened": "Connectez-vous dans la fenêtre de Steam Windows.",
+        "windows-signed-in": "Steam Windows est connecté.",
+        "windows-steam-open": "Steam Windows est ouvert. Connectez-vous dans cette fenêtre.",
+        "windows-unsupported": "Cette version d'Aurelia ne peut pas exécuter Steam Windows."
+      },
+      "steam-windows-library": "Steam Windows"
     },
     "label": {
       "game": {
@@ -1528,7 +2279,8 @@
       "playing": {
         "start": "Jouer",
         "stop": "En cours d’exécution (arrêter)",
-        "start_with_logs": "Jouer (avec journaux)"
+        "start_with_logs": "Jouer (avec journaux)",
+        "start_with_logs_hint": "Lance le jeu en enregistrant un rapport détaillé, utile pour signaler un problème"
       },
       "saves": {
         "syncing": "Synchronisation des sauvegardes"
@@ -1548,7 +2300,8 @@
       "login": "Connexion",
       "title": "Vous n'êtes PAS connecté(e)",
       "amazon": "Vous n'êtes pas connecté(e) avec un compte Amazon dans Zero. N'utilisez pas la page de la boutique pour vous connecter, cliquez plutôt sur ce bouton :",
-      "zoom": "Vous n'êtes pas connecté(e) avec un compte Zoom dans Zero. N'utilisez pas la page de la boutique pour vous connecter, cliquez plutôt sur ce bouton :"
+      "zoom": "Vous n'êtes pas connecté(e) avec un compte Zoom dans Zero. N'utilisez pas la page de la boutique pour vous connecter, cliquez plutôt sur ce bouton :",
+      "humble-bundle": "Vous n'êtes pas connecté à un compte Humble Bundle dans Zero. N'utilisez pas la page de la boutique pour vous connecter, cliquez plutôt sur ce bouton :"
     },
     "report_problem": "Signaler un problème avec l'exécution de ce jeu",
     "sdl": {
@@ -1571,18 +2324,39 @@
         "useragent": "User Agent personnalisé",
         "fullscreen": "Exécuter en plein écran (F11 pour quitter)",
         "cover-hint": "Jaquette/bannière (cliquez sur l'image pour rechercher sur SteamGridDB)",
-        "image-hint": "Image carrée (cliquez sur l'image pour rechercher sur SteamGridDB)"
+        "image-hint": "Image carrée (cliquez sur l'image pour rechercher sur SteamGridDB)",
+        "game-executable": "Exécutable du jeu",
+        "launcher-exe": "Zero a trouvé les exécutables de ce préfixe, mais cette entrée doit lancer le lanceur lui-même ({{title}}). Ne sélectionnez pas l'exécutable d'un jeu ici. Les jeux installés peuvent être ajoutés plus tard avec « Détecter des jeux » sur la page du lanceur.",
+        "launcher-exe-label": "Exécutable du lanceur",
+        "launcher-exe-placeholder": "Exécutable du lanceur",
+        "launcher-shortcuts-hint": "Zero a trouvé les exécutables ci-dessous. Gardez le lanceur ({{title}}) sélectionné. Les jeux s'ajoutent plus tard avec « Détecter des jeux ».",
+        "launcher-shortcuts-title": "Logiciels détectés : choisissez le lanceur",
+        "no-proton-shortcuts": {
+          "subtitle": "Zero n'a détecté aucun logiciel installé. Veuillez sélectionner l'exécutable à la main.",
+          "title": "Aucun raccourci trouvé"
+        },
+        "proton-shortcuts": "Logiciels détectés",
+        "store-app": "Ou une application installée du Microsoft Store",
+        "target": "Ce qu'il faut lancer : un programme, un script, un raccourci ou un lien"
       },
       "placeholder": {
         "image": "Collez l'URL d'une image ou sélectionnez-en une sur votre ordinateur",
         "title": "Ajoutez un titre à votre jeu/application",
         "url": "Coller l'URL du jeu ici",
-        "useragent": "Saisissez ici un User Agent personnalisé à utiliser pour cette application/ce jeu de navigateur"
+        "useragent": "Saisissez ici un User Agent personnalisé à utiliser pour cette application/ce jeu de navigateur",
+        "store-app": "Choisir une application",
+        "target": "C:\\Jeux\\jeu.exe ou uplay://launch/16232/1"
       },
       "step": {
         "compat": "Compatibilité",
         "finish": "Terminer",
-        "install": "Installation"
+        "install": "Installation",
+        "compat-desc": "Configuration de Wine / Proton",
+        "finish-desc": "Exécutable et options",
+        "images-desc": "Jaquette et bannière",
+        "install-desc": "Exécuter le programme d'installation",
+        "meta": "Métadonnées",
+        "meta-desc": "Nom et plateforme"
       },
       "presets": {
         "error": {
@@ -1590,34 +2364,114 @@
           "title": "Quelque chose s'est mal passé"
         },
         "ea-app": {
-          "note": "L'app EA requiert une version récente de Wine. Si l'installeur échoue, essayez une version de Wine ou Proton différente lors du processus de configuration."
+          "note": "L'app EA requiert une version récente de Wine. Si l'installeur échoue, essayez une version de Wine ou Proton différente lors du processus de configuration.",
+          "description": "Le lanceur d'Electronic Arts pour les jeux EA."
         },
         "custom": {
           "store-hint": "Les jeux Epic, GOG et Amazon doivent être importés depuis votre bibliothèque après connexion, et non ajoutés ici.",
           "title": "Ajouter une application, un jeu ou un script personnalisé",
-          "description": "Utilisez n'importe quel exécutable, script ou URL web."
+          "description": "Utilisez n'importe quel exécutable, script ou URL web.",
+          "action": "Personnalisé"
         },
         "done": "Exécutable détecté, vous pouvez achever la configuration.",
         "closing": {
-          "cancel": "Continuer l'installation"
+          "cancel": "Continuer l'installation",
+          "continue": "Fermer quand même",
+          "message": "Le programme d'installation est toujours en cours. Fermer la fenêtre quand même ? Il pourrait continuer en arrière-plan.",
+          "title": "L'installation est toujours en cours"
         },
         "downloading-hint": "Zero télécharge {{title}} directement depuis le serveur officiel de l'éditeur. Rien n'est inclus avec l'application.",
         "detecting": "Recherche de l'application installée…",
         "warning": {
-          "cancel": "Annuler"
+          "cancel": "Annuler",
+          "continue": "Continuer quand même"
         },
         "downloading": "Téléchargement de l'installeur…",
         "cancel": "Annuler",
         "installed": "Installé",
         "add": "Ajouter",
-        "badge-launcher": "Lanceur"
+        "badge-launcher": "Lanceur",
+        "add-again": "Ajouter à nouveau",
+        "badge-web": "Application web",
+        "battlenet": {
+          "description": "Le lanceur de Blizzard pour World of Warcraft, Diablo, Overwatch et d'autres."
+        },
+        "check-again": "Vérifier à nouveau",
+        "continue": "Continuer quand même",
+        "disclaimer-short": "Les préréglages téléchargent le programme d'installation officiel directement chez l'éditeur. Aucun logiciel tiers n'est fourni.",
+        "installed-warning": {
+          "message": "Si vous continuez, le préréglage sera exécuté à nouveau et pourra réinstaller ou écraser des fichiers dans {{prefix}}. Vous pourrez changer le préfixe à l'étape suivante.",
+          "no-prefix-message": "Si vous continuez, le préréglage sera exécuté à nouveau. Vous pourrez ajuster la configuration à l'étape suivante.",
+          "title": "{{title}} est déjà installé"
+        },
+        "macos-installer-notice": "macOS : le programme d'installation lance {{title}} à la fin. Cette fenêtre peut rester vide, car il n'utilise pas les paramètres graphiques de Zero. Fermez-la, terminez la configuration, puis lancez {{title}} depuis Zero.",
+        "macos-requires-crossover": "macOS : ce lanceur a besoin de la version commerciale de CrossOver. Les versions libres de Wine peuvent l'installer, mais sa fenêtre ne s'ouvre pas.",
+        "next-steps": "Ouvrez {{title}}, connectez-vous et installez-y un jeu, puis revenez à cette page et utilisez « Détecter des jeux » pour l'ajouter à Zero.",
+        "not-found": {
+          "description": "L'installation est terminée, mais Zero n'a pas trouvé {{title}} dans le préfixe Wine. Réessayez ou sélectionnez l'exécutable à la main.",
+          "title": "L'application installée est introuvable"
+        },
+        "or-use-presets": "Ou utilisez un de nos préréglages",
+        "prefix-warning": {
+          "message": "Zero a trouvé un préfixe existant dans {{prefix}}. Si vous continuez, il sera réutilisé. Vous pourrez le changer à l'étape suivante.",
+          "title": "Un préfixe Wine existe déjà"
+        },
+        "preparing": "Préparation du programme d'installation…",
+        "retry": "Réessayer",
+        "retry-interactive": "Afficher le programme d'installation",
+        "running": {
+          "description": "Terminez l'installation dans la fenêtre qui vient de s'ouvrir. Si le programme d'installation lance {{title}} à la fin, fermez-le pour que Zero puisse continuer. Vous pouvez aussi continuer maintenant et choisir l'exécutable à la main.",
+          "title": "Terminer l'installation de {{title}}",
+          "waiting-log": "En attente des messages du programme d'installation…"
+        },
+        "scan-platform-note": "La recherche des jeux installés n'est possible que sous Linux et macOS pour le moment. Sous Windows, ajoutez les jeux à la main.",
+        "select-manually": "Sélectionner l'exécutable à la main",
+        "silent-install": {
+          "description": "Exécuter le programme d'installation sans afficher sa fenêtre. Désactivez cette option si l'installation silencieuse échoue.",
+          "title": "Installation silencieuse"
+        },
+        "step": {
+          "install-desc": "Télécharger et exécuter le programme d'installation",
+          "install-options": "Options d'installation",
+          "install-options-desc": "Installation silencieuse",
+          "options-desc": "Exécutable et options de lancement",
+          "setup": "Configuration",
+          "setup-desc": "Préfixe et version de Wine"
+        },
+        "subtitle": "Partez d'un préréglage ou ajoutez votre propre exécutable ou adresse web.",
+        "title": "Ajouter un jeu ou une application",
+        "ubisoft-connect": {
+          "description": "Le lanceur d'Ubisoft pour Assassin's Creed, Far Cry et d'autres.",
+          "note": "Ubisoft Connect ne fonctionne pas avec toutes les versions de Wine. S'il ne démarre pas, essayez-en une autre."
+        },
+        "xbox-cloud": {
+          "description": "Jouez aux jeux Xbox en streaming depuis le cloud dans une fenêtre plein écran dédiée.",
+          "note": "Xbox Cloud Gaming est officiellement pris en charge par Edge et Chrome sous Windows et macOS. Sous Linux, Microsoft peut bloquer le streaming, et le fonctionnement des manettes dépend de votre système."
+        }
       },
       "advanced": {
-        "title": "Avancé"
+        "title": "Avancé",
+        "hint": "Facultatif. Configurez les dépendances Wine, le GAMEID UMU et les variables d'environnement avant l'installation.",
+        "umu-id": "GAMEID UMU",
+        "umu-info": "UMU utilise GAMEID pour appliquer les correctifs Proton et les métadonnées de la boutique. Renseignez-le si le jeu ou le lanceur manque dans la base de données UMU.",
+        "umu-placeholder": "Laisser vide pour utiliser la valeur par défaut",
+        "winetricks": "Exécuter winetricks",
+        "winetricks-description": "Installe des dépendances Wine dans le préfixe sélectionné. Le programme d'installation, puis l'application, les utilisent."
+      },
+      "images": {
+        "heading": "Choisir la jaquette du jeu",
+        "preview": "Aperçu",
+        "subheading": "Choisissez une jaquette carrée et une bannière, ou cherchez sur SteamGridDB"
+      },
+      "install": {
+        "installing": "Installation de {{title}}…",
+        "waiting-log": "En attente des messages du programme d'installation…"
       }
     },
     "specs": {
-      "recommended": "Recommandé"
+      "recommended": "Recommandé",
+      "minimum": "Minimum",
+      "other": "Autre"
     },
     "status": {
       "gameNotAvailable": "Jeu indisponible",
@@ -1647,7 +2501,10 @@
       "importing": "Importation",
       "removed": "Supprimé",
       "unavailable": "Non disponible",
-      "moving-short": "Déplacement"
+      "moving-short": "Déplacement",
+      "delisted": "Retiré de la vente",
+      "moving-preparing": "Préparation",
+      "paused": "En pause"
     },
     "submenu": {
       "addShortcut": "Ajouter un raccourci",
@@ -1678,7 +2535,14 @@
       "dlcsCollapsible": "Extensions",
       "redMod": {
         "enable": "Activer les mods",
-        "collapsible": "Intégration REDmod"
+        "collapsible": "Intégration REDmod",
+        "move": "Déplacer {{mod}}",
+        "help": {
+          "detected": "La liste ci-dessous contient tous les mods détectés par REDmod.",
+          "enable": "« Activer les mods » décide si le jeu est lancé avec les mods. Le rapport du déploiement des mods fait partie du rapport de jeu.",
+          "one": "Au moins un mod doit être activé.",
+          "order": "Les mods peuvent être réorganisés, ce qui change leur ordre de chargement. Si deux mods modifient le même fichier, celui qui est le plus bas dans la liste l'emporte."
+        }
       },
       "versionCollapsable": "Version du jeu",
       "nodlcs": "Aucun DLC disponible",
@@ -1742,6 +2606,9 @@
         "free": "Gratuit",
         "bundle": "Bundle",
         "unowned": "Non possédé"
+      },
+      "import": {
+        "warning": "Les dossiers installés par l'application itch.io sont entièrement importés, mises à jour comprises. Pour tout autre dossier, Zero ne peut pas rechercher de mises à jour, et la désinstallation ne supprimera pas les fichiers du jeu."
       }
     },
     "steam": {
@@ -1751,17 +2618,28 @@
         "installInfo": "Taille du téléchargement",
         "launchOptions": "Options de lancement",
         "storeInfo": "Informations de la boutique"
+      },
+      "loggedOut": {
+        "failed": "Impossible de récupérer : {{data}}.",
+        "message": "Les fonctions en ligne peuvent ne pas marcher.",
+        "title": "Compte Steam non connecté à Zero"
       }
     },
     "store_status_warning": {
-      "cancel": "Annuler"
+      "cancel": "Annuler",
+      "agree": "J'accepte",
+      "delisted": "{{title}} n'est plus vendu sur Steam.\n\nIl devrait toujours fonctionner, mais pourrait ne plus recevoir de mises à jour.",
+      "removed": "{{title}} a été supprimé de Steam.\n\nLes fonctions en ligne peuvent ne pas marcher, et le jeu lui-même pourrait ne pas fonctionner."
     },
     "scan-games": {
       "empty": "Aucun jeu installé n'a été trouvé. Installez un jeu via {{launcher}}, puis relancez la recherche.",
       "error": {
         "generic": "Impossible d'analyser le préfixe du lanceur : {{error}}",
         "prefix-not-found": "Le préfixe Wine utilisé par {{launcher}} n'a pas été trouvé.",
-        "add": "Les jeux sélectionnés n'ont pas pu être ajoutés : {{error}}"
+        "add": "Les jeux sélectionnés n'ont pas pu être ajoutés : {{error}}",
+        "registry-not-found": "Impossible de lire le registre Wine de ce préfixe.",
+        "title": "Impossible d'ajouter les jeux",
+        "unsupported-platform": "La recherche des jeux installés n'est possible que dans les préfixes Wine/Proton."
       },
       "added": "Ajouté",
       "button-short": "Détecter des jeux",
@@ -1769,7 +2647,36 @@
       "add-selected": "Ajouter la sélection",
       "button": "Détecter les jeux installés",
       "cancel": "Annuler",
-      "title": "Détecter les jeux installés"
+      "title": "Détecter les jeux installés",
+      "launch-direct": "Exécutable direct",
+      "launch-via": "Se lance avec {{launcher}}",
+      "loading": "Analyse du préfixe…",
+      "missing": {
+        "banner": "Encore dans votre bibliothèque Zero, mais plus installés par {{launcher}} :",
+        "confirm-message": "Ces jeux ont été supprimés de {{launcher}} mais sont encore dans votre bibliothèque Zero :",
+        "confirm-title": "Retirer de Zero ?",
+        "failed": "Impossible de retirer les jeux de Zero : {{error}}",
+        "remove": "Retirer de Zero",
+        "removing": "Suppression…",
+        "title": "Jeux qui ne sont plus installés"
+      },
+      "rescan": "Analyser à nouveau",
+      "select": "Sélectionner {{title}}",
+      "subtitle": "Jeux installés par {{launcher}} dans ce préfixe :",
+      "success": {
+        "message_one": "Le jeu a été ajouté à votre bibliothèque.",
+        "message_other": "{{count}} jeux ont été ajoutés à votre bibliothèque.",
+        "none": "Aucun nouveau jeu n'a été ajouté, ils sont déjà dans votre bibliothèque.",
+        "title": "Ajouté à votre bibliothèque"
+      }
+    },
+    "add-games": {
+      "add_one": "Ajouter {{count}} jeu",
+      "add_other": "Ajouter {{count}} jeux",
+      "added": "Déjà dans votre bibliothèque :",
+      "files": "Choisir des fichiers",
+      "hint": "Déposez des raccourcis, des programmes ou des scripts n'importe où dans Zero, ou choisissez-les ici. Zero cherche les jaquettes.",
+      "title": "Ajouter plusieurs jeux"
     }
   },
   "login": {
@@ -1795,15 +2702,42 @@
     },
     "welcome": "Bienvenue !",
     "itchio": {
-      "api_key_placeholder": "Collez votre clé d'API"
+      "api_key_placeholder": "Collez votre clé d'API",
+      "instructions": "Si la connexion habituelle à itch.io ne fonctionne pas, vous pouvez utiliser une clé API personnelle. Ouvrez la page des clés API d'itch.io, créez une clé et collez-la ci-dessous.",
+      "paste_and_login": "Coller depuis le presse-papier et se connecter"
     },
     "steam": {
       "submitCode": "Envoyer le code",
       "signingIn": "Connexion…",
       "password": "Mot de passe",
       "qr": {
-        "title": "Ou connectez-vous avec un code QR"
-      }
+        "title": "Ou connectez-vous avec un code QR",
+        "caption": "Utilisez l'application mobile Steam pour vous connecter avec le code QR",
+        "denied": "La connexion a été refusée dans l'application mobile Steam.",
+        "error": "Échec de la connexion par code QR. Veuillez réessayer.",
+        "expired": "Le code QR a expiré avant d'être approuvé. Veuillez réessayer.",
+        "offline": "Impossible de joindre Steam. Vérifiez votre connexion Internet.",
+        "scanned": "Code scanné. Approuvez la connexion dans l'application mobile Steam."
+      },
+      "accountName": "Se connecter avec un nom de compte",
+      "error": "Échec de la connexion. Vérifiez vos identifiants et le code Steam Guard.",
+      "guard": {
+        "device": "Saisissez votre code Steam Guard",
+        "deviceConfirmation": "Approuvez cette connexion dans l'application mobile Steam.",
+        "email": "Saisissez le code envoyé à votre adresse e-mail",
+        "placeholder": "Code Steam Guard"
+      },
+      "loadingLibrary": "Connecté, chargement de votre bibliothèque…",
+      "notice": {
+        "agree": "J'accepte",
+        "text": "Le client Steam doit être installé pour utiliser cette fonction.\n\nLa prise en charge de Steam est récente : certains jeux peuvent ne pas démarrer, y compris ceux de Valve, comme Half-Life 2.\n\nLes jeux en ligne peuvent avoir besoin que le client Steam soit lancé, et ceux avec un anti-triche ne fonctionneront probablement pas.\n\nMerci de signaler les problèmes sur GitHub."
+      },
+      "username": "Nom d'utilisateur",
+      "welcome": "Se connecter à Steam"
+    },
+    "sid": {
+      "paste_and_login": "Coller depuis le presse-papier et se connecter",
+      "placeholder": "Coller le code SID ici"
     }
   }
 }
