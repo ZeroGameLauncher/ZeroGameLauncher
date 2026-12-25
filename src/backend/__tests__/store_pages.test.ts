@@ -3,7 +3,7 @@ import { tmpdir } from 'os'
 import { join } from 'path'
 
 const mockClearData = jest.fn()
-jest.mock('backend/logger')
+jest.mock('backend/logger', () => ({ logWarning: jest.fn(), LogPrefix: {} }))
 jest.mock('electron', () => ({
   app: { getPath: () => process.env.TEST_SESSION_FOLDER },
   session: {
