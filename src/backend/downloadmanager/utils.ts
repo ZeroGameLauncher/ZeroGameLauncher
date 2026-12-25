@@ -5,8 +5,8 @@ import { DMStatus, InstallParams } from 'common/types'
 import i18next from 'i18next'
 import { notify, showDialogBoxModalAuto } from '../dialog'
 import { isOnline } from '../online_monitor'
-import pathModule from 'path'
-import { existsSync, rmSync } from 'graceful-fs'
+import { join } from 'path'
+import { rmSync } from 'graceful-fs'
 import { gogdlConfigPath } from 'backend/storeManagers/gog/constants'
 import { unquotePath } from 'common/utils'
 
@@ -40,12 +40,6 @@ async function runQueueElement(
     return { status: 'error' }
   }
 
-  // With an old manifest the installation ends as soon as it's started
-  if (isInstall && runner === 'gog') {
-    const manifestPath = pathModule.join(gogdlConfigPath, 'manifests', appName)
-    if (existsSync(manifestPath)) rmSync(manifestPath)
-  }
-
   sendGameStatusUpdate({
     appName,
     runner,
@@ -73,6 +67,11 @@ async function runQueueElement(
 
   let aborted = false
   try {
+    // With an old manifest the installation ends as soon as it's started
+    if (isInstall && runner === 'gog') {
+      rmSync(join(gogdlConfigPath, 'manifests', appName), { force: true })
+    }
+
     const { build, branch, installLanguage, installDlcs } = params
     const result: QueueResult = isInstall
       ? await game.install({

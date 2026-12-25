@@ -9,27 +9,28 @@ files:
   - '!build/bin/.release_tags'
   - '!build/program.ico'
 
-# The licence of Zero, and of Legendary
-extraFiles:
-  - COPYING
-
 asarUnpack:
   - build/icon.png
   - build/bin/**/*
   - build/preload/webviewPreload.js
 
+# COPYING is the licence of Zero, and of Legendary
 win:
   executableName: Zero
+  extraFiles: COPYING
   icon: public/program.ico
 
 linux:
   executableName: zero
+  extraFiles: COPYING
   icon: public/icon.png
 
 mac:
   executableName: Zero
   icon: public/icon.png
   category: public.app-category.games
+  # A program with other files next to Resources cannot be signed
+  extraResources: COPYING
   # Signed without a certificate, which Apple Silicon asks for
   identity: '-'
   hardenedRuntime: false
