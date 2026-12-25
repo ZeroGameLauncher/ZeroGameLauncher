@@ -253,8 +253,9 @@ const FullGameCard = ({
         {
           text: t('itchio.locked.open'),
           onClick: () => {
-            if (gameInfo.store_url)
-              window.api.openExternalUrl(gameInfo.store_url)
+            if (!gameInfo.store_url) return
+            const url = encodeURIComponent(gameInfo.store_url)
+            void navigate(`/store-page?store-url=${url}`)
           }
         },
         { text: t2('box.cancel') }

@@ -21,17 +21,13 @@ export function DiscountCard({ product }: { product: CatalogProduct }) {
   // Humble ships only landscape store art; render it in a wide box so it isn't
   // cropped to a portrait crop. (GOG and GMG provide portrait covers.)
   const landscape = store === 'humble'
-  const isExternalKey = store !== 'gog'
-  const drm = isExternalKey ? product.features?.[0]?.name : undefined
+  // The others sell keys for another store
+  const drm = store === 'gog' ? undefined : product.features?.[0]?.name
 
-  const handleClick = () => {
-    const target = getStoreLink(product)
-    if (isExternalKey) {
-      window.api.openExternalUrl(target)
-      return
-    }
-    navigate(`/store-page?store-url=${encodeURIComponent(target)}`)
-  }
+  const handleClick = () =>
+    navigate(
+      `/store-page?store-url=${encodeURIComponent(getStoreLink(product))}`
+    )
 
   const storeBadgeTitle = (): string => {
     if (store === 'gmg') {
