@@ -306,9 +306,9 @@ the games that are new since you last looked and not in your library yet.
 
 	| System | File |
 	|---|---|
-	| Windows | `Zero-Windows-Portable` |
+	| Windows | `Zero-Windows-x64-Portable` |
 	| Windows on ARM, such as Snapdragon | `Zero-Windows-ARM64-Portable` |
-	| Linux | `Zero-Linux-Portable` |
+	| Linux | `Zero-Linux-x64-Portable` |
 	| Linux on ARM | `Zero-Linux-ARM64-Portable` |
 
 	macOS will follow.

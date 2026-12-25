@@ -28,7 +28,7 @@ const system =
   (isWindows ? 'Windows' : isMac ? 'macOS' : 'Linux') +
   (process.arch === 'arm64' ? '-ARM64' : '-x64')
 const PROGRAM_FILE = `Zero-${system}-Portable.${isWindows ? 'zip' : 'tar.gz'}`
-const INFO_FILE = `update-${system}.json`.toLowerCase()
+const INFO_FILE = `Zero_update-${system}.json`
 const CHECK_MS = 12 * 60 * 60_000
 /**
  * Puts the new Zero.app in place of the old one, which is given with the update

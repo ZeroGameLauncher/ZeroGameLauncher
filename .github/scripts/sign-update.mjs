@@ -17,7 +17,7 @@ if (UPDATE_KEY) {
     const system = /^Zero-(.+)-Portable\.(zip|tar\.gz)$/.exec(file)?.[1]
     if (!system) continue
     // The same name as in updater.ts
-    const name = `update-${system}.json`.toLowerCase()
+    const name = `Zero_update-${system}.json`
     const hash = createHash('sha256').update(readFileSync(`dist/${file}`))
     const sha256 = hash.digest('hex')
     const info = JSON.stringify({ version, built, sha256 })

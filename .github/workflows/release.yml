@@ -228,7 +228,8 @@ jobs:
         env:
           UPDATE_KEY: ${{ secrets.UPDATE_KEY }}
         run: node .github/scripts/sign-update.mjs
-      # GitHub sorts the attached files by name, the notes list them in this order
+      # GitHub sorts the attached files by name, the notes list them in this order.
+      # The _ in the names of the update files puts those last.
       - name: List the downloads
         run: |
           url=https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME
@@ -251,7 +252,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $tag, $repo = $env:GITHUB_REF_NAME, $env:GITHUB_REPOSITORY
-          $files = (Get-Item dist/Zero-*, dist/update*.json).FullName
+          $files = (Get-Item dist/Zero-*, dist/Zero_update*.json).FullName
           gh release view $tag --repo $repo *> $null
           if ($LASTEXITCODE) {
             gh release create $tag $files --repo $repo --title $tag --notes-file notes.md
