@@ -1,0 +1,118 @@
+name: Newest store programs (test only)
+
+# Tries Zero with the newest legendary, gogdl, nile, comet and aurelia. Nothing
+# from here is kept or released: releases use the versions which are written in
+# meta/downloadHelperBinaries.mjs.
+on:
+  schedule:
+    - cron: '30 2 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/helpers.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      newer: ${{ steps.find.outputs.newer }}
+      tested: ${{ steps.tested.outputs.cache-hit }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          file=meta/downloadHelperBinaries.mjs
+          newer=
+          while read -r name repo; do
+            used=$(sed -nE "s/^const $name = '(.*)'/\1/p" $file)
+            newest=$(gh api "repos/$repo/releases/latest" --jq .tag_name)
+            # It goes into a command below
+            [[ $newest =~ ^[A-Za-z0-9._-]+$ ]]
+            [ "$used" = "$newest" ] && continue
+            echo "::notice::$name $newest is out, Zero has $used"
+            newer+="$name=$newest "
+          done < <(sed -nE "s/^ *\['([^']+)', ([a-z]+), .*/\2 \1/p" $file)
+          echo "newer=$newer" >> "$GITHUB_OUTPUT"
+          echo "$newer" > tested.txt
+      # Each version is tried once, and again when started by hand
+      - id: tested
+        if: steps.find.outputs.newer
+        uses: actions/cache@v6
+        with:
+          path: tested.txt
+          key: tested ${{ steps.find.outputs.newer }}
+
+  test:
+    needs: find
+    if: needs.find.outputs.newer && (github.event_name != 'schedule' || needs.find.outputs.tested != 'true')
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [windows-2025, ubuntu-24.04]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+      - name: Use the newest versions
+        env:
+          NEWER: ${{ needs.find.outputs.newer }}
+        run: |
+          for one in $NEWER; do
+            sed -i -E "s/^const ${one%%=*} = .*/const ${one%%=*} = '${one#*=}'/" meta/downloadHelperBinaries.mjs
+          done
+          ! git diff --quiet
+      - uses: ./.github/actions/install-deps
+      - name: Check what Zero asks of them
+        run: |
+          cd public/bin/x64/${{ runner.os == 'Windows' && 'win32' || 'linux' }}
+          for name in legendary gogdl nile comet aurelia; do
+            version=$(./$name --version)
+            echo "::notice::$name starts: ${version%%$'\n'*}"
+          done
+          has() {
+            local help
+            help=$(./aurelia $1 --help)
+            for flag in ${@:2}; do
+              grep -q -e "$flag" <<< "$help" || { echo "::error::aurelia $1 has no $flag"; failed=1; }
+            done
+          }
+          failed=0
+          has play --platform --steam-mode --launch-option --json
+          has launch-targets --json
+          has install --platform --language --json
+          has list --license --filter --json
+          has info --extended --json
+          has login --qr --json
+          has 'cloud sync' --json
+          has 'config game' --platform --linux-runtime
+          for command in account logout stop relink libraries achievements 'install stop' 'install pause' 'install list' 'daemon drain' 'config presence' 'config cloud-sync' 'config download-limit'; do
+            has "$command"
+          done
+          exit $failed
+      - run: pnpm dist
+      - name: Start Zero with them
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          ./.github/scripts/layout.ps1 -App (Get-Item dist/win*unpacked) -To dist/Zero
+          ./.github/scripts/test-portable.ps1 -App dist/Zero -Part start
+      - name: Start Zero with them
+        if: runner.os == 'Linux'
+        run: |
+          .github/scripts/layout.sh dist dist/Zero
+          tar -C dist/Zero -czf Zero-Linux-x64-Portable.tar.gz $(ls dist/Zero)
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xvfb openbox
+          xvfb-run -a sh -c 'openbox & exec node .github/scripts/test-portable-unix.mjs Zero-Linux-x64-Portable.tar.gz'

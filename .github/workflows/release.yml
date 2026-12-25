@@ -9,6 +9,7 @@ on:
       - 'docs/**'
       - '*.md'
       - '.github/workflows/data.yml'
+      - '.github/workflows/helpers.yml'
       - '.github/workflows/macos.yml'
       - '.github/workflows/publish.yml'
       - '.github/scripts/find-builds.sh'

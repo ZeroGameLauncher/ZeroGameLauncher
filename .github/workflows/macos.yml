@@ -10,6 +10,7 @@ on:
       - 'docs/**'
       - '*.md'
       - '.github/workflows/data.yml'
+      - '.github/workflows/helpers.yml'
       - '**/__tests__/**'
       - 'import-from-heroic_windows.bat'
       - 'meta/starter.cs'
