@@ -450,7 +450,8 @@ export default function WebView() {
     (runner === 'legendary' ? 'epic' : runner === 'nile' ? 'amazon' : runner) ??
     Object.keys(STORE_DOMAINS).find((name) =>
       linkStore ? name.startsWith(linkStore) : isStoreUrl(startUrl, name)
-    )
+    ) ??
+    'other'
   const isItchioPage =
     store === 'itchio' ||
     (pathname.includes('store-page') && startUrl.includes('itch.io'))
