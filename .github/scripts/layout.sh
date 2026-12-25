@@ -4,12 +4,11 @@
 # Usage: layout.sh <folder of the build> <new folder>
 set -e
 mkdir -p "$2"
-if [ "$(uname)" = Darwin ]; then
+if [ "$BUILD_PLATFORM" = darwin ]; then
   # Finder runs a .command file with a double-click
   mkdir "$2/zero_files"
   cp import-from-heroic_linux_macos.sh "$2/zero_files/import-from-heroic_macos.command"
   mv "$1"/mac*/*.app "$2/Zero.app"
-  codesign --verify --deep --strict "$2/Zero.app"
   exit
 fi
 mv "$1"/linux*unpacked "$2/zero_files"

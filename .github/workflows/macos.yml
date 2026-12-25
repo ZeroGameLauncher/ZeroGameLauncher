@@ -1,79 +1,85 @@
-name: macOS (optional)
+name: Test on a Mac (optional)
 
-# On its own, since GitHub often has no free Mac: nothing waits for it, and a
-# release takes these builds only if they are ready.
+# On its own, since GitHub often has no free Mac: nothing waits for it. Tries
+# again until there is one. A release leaves the Mac version out if this fails.
 on:
-  push:
+  workflow_run:
+    workflows: [Windows and Linux]
+    types: [completed]
     branches: [main]
-    # What does not change these builds. publish.yml reads this list too.
-    paths-ignore:
-      - 'docs/**'
-      - '*.md'
-      - '.github/workflows/data.yml'
-      - '.github/workflows/helpers.yml'
-      - '**/__tests__/**'
-      - 'import-from-heroic_windows.bat'
-      - 'meta/starter.cs'
-      - '.github/workflows/publish.yml'
-      - '.github/workflows/release.yml'
-      - '.github/scripts/*.ps1'
-      - '.github/scripts/find-builds.sh'
-      - '.github/scripts/profile.mjs'
-      - '.github/scripts/report-*.mjs'
-      - '.github/scripts/sign-update.mjs'
-      - '.github/scripts/update-data.mjs'
   workflow_dispatch:
+    inputs:
+      run:
+        description: Number of the run with the build
+        required: true
+      machine:
+        default: macos-latest
+      attempt:
+        default: '1'
 
 permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}
   cancel-in-progress: true
 
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+  RUN: ${{ inputs.run || github.event.workflow_run.id }}
+
 jobs:
-  # Both on Apple Silicon, since GitHub has few Intel Macs and ends them in 2027
-  macos:
-    runs-on: macos-latest
+  test:
+    if: inputs.run || github.event.workflow_run.conclusion == 'success'
+    runs-on: ${{ inputs.machine || 'macos-latest' }}
     timeout-minutes: 15
-    continue-on-error: true
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { arch: arm64, system: macOS-ARM64 }
-          - { arch: x64, system: macOS-x64 }
-    env:
-      BUILD_ARCH: ${{ matrix.arch }}
-      FILE: Zero-${{ matrix.system }}-Portable.tar.gz
+    permissions:
+      contents: read
+      actions: read
+      statuses: write
+    outputs:
+      started: ${{ steps.build.outputs.commit }}
     steps:
+      - id: build
+        run: echo "commit=$(gh api "repos/$GH_REPO/actions/runs/$RUN" --jq .head_sha)" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v6
-      - uses: ./.github/actions/install-deps
-      # The end of the output is shown as a note, which is readable without a login
-      - name: Build
-        run: |
-          pnpm dist --$BUILD_ARCH > dist.log 2>&1 && exit
-          tail -40 dist.log
-          echo "::error::$(tail -40 dist.log | cut -c1-300 | perl -pe 's/%/%25/g; s/\e\[[0-9;]*m//g; s/\n/%0A/')"
-          exit 1
-      # A tar file keeps what may be run, the artifacts of GitHub do not
-      - name: Put the program files in their own folder and package them
-        env:
-          COPYFILE_DISABLE: '1'
-        run: |
-          .github/scripts/layout.sh dist dist/Zero
-          echo "::notice::Built for $(lipo -archs dist/Zero/Zero.app/Contents/MacOS/Zero)"
-          tar -C dist/Zero -c $(ls dist/Zero) -f - | gzip > $FILE
-          shasum -a 256 $FILE > $FILE.sha256
-          echo "::notice::$(du -m $FILE | cut -f1) MB $FILE"
-      - name: Install Rosetta, which runs Intel programs
-        if: matrix.arch == 'x64'
-        run: softwareupdate --install-rosetta --agree-to-license
-      - name: Test the packaged app
-        run: node .github/scripts/test-portable-unix.mjs $FILE
-      - uses: actions/upload-artifact@v6
         with:
-          name: Zero-${{ matrix.system }}-tar.gz
-          path: Zero-*-Portable.*
-          compression-level: 0
-          if-no-files-found: error
+          ref: ${{ steps.build.outputs.commit }}
+      - uses: pnpm/setup@v3
+        with:
+          runtime: node
+      - uses: actions/download-artifact@v7
+        with:
+          name: Zero-macOS-ARM64-tar.gz
+          run-id: ${{ env.RUN }}
+          github-token: ${{ github.token }}
+      - name: Test the packaged app
+        id: test
+        run: |
+          mkdir signed
+          tar -xf Zero-macOS-ARM64-Portable.tar.gz -C signed
+          codesign --verify --deep --strict signed/Zero.app
+          node .github/scripts/test-portable-unix.mjs Zero-macOS-ARM64-Portable.tar.gz
+      # Read by find-builds.sh
+      - name: Note the result at the commit
+        if: always() && steps.test.conclusion != 'skipped'
+        env:
+          RESULT: ${{ steps.test.outcome == 'success' && 'success' || 'failure' }}
+        run: gh api "repos/$GH_REPO/statuses/${{ steps.build.outputs.commit }}" -f context=macOS -f state=$RESULT -f description='Tested on a Mac' --silent
+
+  # GitHub gives up after 15 minutes without a free Mac
+  again:
+    needs: test
+    if: ${{ !cancelled() && needs.test.result != 'skipped' && !needs.test.outputs.started }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    env:
+      ATTEMPT: ${{ inputs.attempt || '1' }}
+    steps:
+      - run: |
+          [ "$ATTEMPT" -lt 16 ] || { echo '::warning::GitHub had no free Mac for hours'; exit; }
+          machines=(macos-latest macos-15 macos-26)
+          gh workflow run macos.yml -f run=$RUN -f machine=${machines[ATTEMPT % 3]} -f attempt=$((ATTEMPT + 1))
