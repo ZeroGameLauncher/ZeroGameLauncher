@@ -30,10 +30,7 @@ import {
   rateText,
   rowAmountUnits
 } from '../screens/DownloadManager/format'
-import {
-  getMissingInstallInfoAction,
-  isGoodieInstallInfo
-} from '../screens/Game/GamePage/installInfo'
+import { isGoodieInstallInfo } from '../screens/Game/GamePage/installInfo'
 import {
   DESCRIPTION_PREVIEW_LENGTH,
   truncateDescription
@@ -363,28 +360,6 @@ describe('limit text', () => {
       10000, 25000, 50000, 100000, 250000, 500000, 1000000
     ])
   })
-})
-
-describe('getMissingInstallInfoAction', () => {
-  it('keeps the Steam page usable when the lookup fails', () => {
-    expect(getMissingInstallInfoAction('steam')).toBe('ignore')
-  })
-
-  it.each(['gog', 'zoom', 'itchio'] as const)(
-    'marks %s as having no install info instead of an error',
-    (runner) => {
-      expect(getMissingInstallInfoAction(runner)).toBe(
-        'install-info-unavailable'
-      )
-    }
-  )
-
-  it.each(['legendary', 'nile', 'sideload'] as const)(
-    'keeps the generic error for %s',
-    (runner) => {
-      expect(getMissingInstallInfoAction(runner)).toBe('error')
-    }
-  )
 })
 
 describe('isGoodieInstallInfo', () => {

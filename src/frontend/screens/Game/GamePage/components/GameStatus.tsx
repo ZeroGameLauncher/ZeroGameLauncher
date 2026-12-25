@@ -76,9 +76,6 @@ const GameStatus = ({ gameInfo, progress }: Props) => {
       if (!currentProgress) {
         return `${t('status.processing')}...`
       }
-      if (eta && eta.includes('verifying')) {
-        return `${t('status.reparing')}: ${percent} [${bytes}]`
-      }
       return `${t('status.updating')} ${currentProgress}`
     }
 

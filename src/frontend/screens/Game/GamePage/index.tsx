@@ -55,7 +55,7 @@ import { ArrowLeft, Brush, RefreshCw, Trash2 } from 'lucide-react'
 
 import { hasProgress } from 'frontend/state/InstallProgress'
 import { hasAnticheatInfo, hasStatus, useKnownFixes } from 'frontend/hooks/game'
-import { getMissingInstallInfoAction, isGoodieInstallInfo } from './installInfo'
+import { isGoodieInstallInfo } from './installInfo'
 import GameContext from '../GameContext'
 import { GameContextType } from 'frontend/types'
 import {
@@ -308,14 +308,10 @@ function GamePageContent({
     window.api.logError(
       `Install info unavailable for ${appName} (${runner}): ${failure ?? 'no info'}`
     )
-    // Steam fails when logged out, its page stays usable
-    const action = getMissingInstallInfoAction(runner)
-    if (action === 'install-info-unavailable') {
-      setInstallInfoError(failure ?? null)
-      setInstallInfoUnavailable(true)
-    } else if (action === 'error') {
-      setError(failure ?? 'Cannot get game info')
-    }
+    // Steam fails when logged out, but can still install
+    if (runner === 'steam') return
+    setInstallInfoError(failure ?? null)
+    setInstallInfoUnavailable(true)
   }
 
   useEffect(() => {
