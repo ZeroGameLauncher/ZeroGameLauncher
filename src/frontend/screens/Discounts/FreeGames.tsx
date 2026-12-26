@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 
 import {
+  FREE_GAME_STORE_NAMES,
+  FREE_GAME_STORES,
   freeGamePage,
   type FreeGame,
   type FreeGameKind
@@ -13,7 +15,7 @@ import GOGLogo from 'frontend/assets/gog-logo.svg?react'
 import HumbleLogo from 'frontend/assets/humble-logo.svg?react'
 import ItchioLogo from 'frontend/assets/itchio-logo.svg?react'
 import SteamLogo from 'frontend/assets/steam-logo.svg?react'
-import { CachedImage, UpdateComponent } from 'frontend/components/UI'
+import { CachedImage, Chip, UpdateComponent } from 'frontend/components/UI'
 import { markFreeGamesSeen } from 'frontend/state/FreeGames'
 
 const SOURCE = 'https://www.gamerpower.com'
@@ -72,10 +74,34 @@ function FreeGameCard({ game }: { game: FreeGame }) {
   )
 }
 
+const STORES_KEY = 'freeGames.stores'
+/** The last one has all the games Zero has no store for */
+const STORES = [...FREE_GAME_STORES, 'other'] as const
+type Store = (typeof STORES)[number]
+
+const storeOf = ({ store }: FreeGame): Store => store ?? 'other'
+
+/** The stores to show, all if there are none. Both tabs share them. */
+function useStores() {
+  const [stores, setStores] = useState(() => {
+    const saved = localStorage.getItem(STORES_KEY)?.split(',')
+    return STORES.filter((store) => saved?.includes(store))
+  })
+  const toggle = (store: Store) => {
+    const changed = stores.includes(store)
+      ? stores.filter((other) => other !== store)
+      : [...stores, store]
+    setStores(changed)
+    localStorage.setItem(STORES_KEY, changed.join())
+  }
+  return [stores, toggle] as const
+}
+
 export default function FreeGames({ kind }: { kind: FreeGameKind }) {
   const { t } = useTranslation()
   const [games, setGames] = useState<FreeGame[]>()
   const [failed, setFailed] = useState(false)
+  const [stores, toggleStore] = useStores()
 
   useEffect(() => {
     window.api
@@ -98,12 +124,42 @@ export default function FreeGames({ kind }: { kind: FreeGameKind }) {
     )
   }
 
+  const shown = games?.filter(
+    (game) => !stores.length || stores.includes(storeOf(game))
+  )
+  const counts = STORES.map((store) => ({
+    store,
+    count: games?.filter((game) => storeOf(game) === store).length ?? 0
+  }))
+
   return (
     <div className="discountsScreen__body discountsScreen__body--free">
       <div className="discountsScreen__main">
-        {games?.length ? (
+        {!!games?.length && (
+          <div
+            className="discountsScreen__stores"
+            role="group"
+            aria-label={t('discounts.tabs.label')}
+          >
+            {counts
+              .filter(({ store, count }) => count || stores.includes(store))
+              .map(({ store, count }) => (
+                <Chip
+                  key={store}
+                  active={stores.includes(store)}
+                  onClick={() => toggleStore(store)}
+                >
+                  {store === 'other'
+                    ? t('Other')
+                    : FREE_GAME_STORE_NAMES[store]}{' '}
+                  {count}
+                </Chip>
+              ))}
+          </div>
+        )}
+        {shown?.length ? (
           <div className="discountsScreen__grid">
-            {games.map((game) => (
+            {shown.map((game) => (
               <FreeGameCard key={game.id} game={game} />
             ))}
           </div>
@@ -111,9 +167,11 @@ export default function FreeGames({ kind }: { kind: FreeGameKind }) {
           <p className="discountsScreen__message">
             {failed
               ? t('discounts.free.error')
-              : kind === 'game'
-                ? t('discounts.free.empty')
-                : t('discounts.free.emptyLoot')}
+              : games?.length
+                ? t('discounts.noMatches')
+                : kind === 'game'
+                  ? t('discounts.free.empty')
+                  : t('discounts.free.emptyLoot')}
           </p>
         )}
         <button

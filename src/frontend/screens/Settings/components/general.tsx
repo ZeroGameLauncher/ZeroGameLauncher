@@ -12,7 +12,7 @@ import {
   TextInputField
 } from 'frontend/components/UI'
 import { FilterOption, FilterOptionList } from 'frontend/components/UI/fields'
-import { FREE_GAME_STORES } from 'common/types/discounts'
+import { FREE_GAME_STORE_NAMES, FREE_GAME_STORES } from 'common/types/discounts'
 import {
   useContext,
   useEffect,
@@ -241,14 +241,6 @@ export const LaunchDelay = () => {
       ))}
     </SelectField>
   )
-}
-
-const FREE_GAME_STORE_NAMES = {
-  epic: 'Epic Games',
-  gog: 'GOG',
-  humble: 'Humble Bundle',
-  itchio: 'itch.io',
-  steam: 'Steam'
 }
 
 export const FreeGameNotifications = () => {

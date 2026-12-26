@@ -44,6 +44,14 @@ export const FREE_GAME_STORES = [
 ] as const
 export type FreeGameStore = (typeof FREE_GAME_STORES)[number]
 
+export const FREE_GAME_STORE_NAMES: Record<FreeGameStore, string> = {
+  epic: 'Epic Games',
+  gog: 'GOG',
+  humble: 'Humble Bundle',
+  itchio: 'itch.io',
+  steam: 'Steam'
+}
+
 /** Loot is something for a game, like an outfit or a key for a DLC */
 export type FreeGameKind = 'game' | 'loot'
 

@@ -103,6 +103,12 @@
   grid-template-columns: 1fr;
 }
 
+.discountsScreen__stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
 .discountsScreen__source {
   align-self: center;
   color: var(--text-secondary);
