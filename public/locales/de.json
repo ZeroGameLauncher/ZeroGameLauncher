@@ -5,18 +5,18 @@
       "fonts": "Schriftarten",
       "title": "Barrierefreiheit",
       "zoom": "Vergrößerung",
-      "disable_dialog_backdrop_close": "Deaktiviere schließen der Dialoge bei Klick außerhalb",
+      "disable_dialog_backdrop_close": "Dialoge nicht durch Klick außerhalb schließen",
       "titles_always_visible": "Immer Spieltitel in Bibliothek anzeigen",
-      "content_font_family_default": "Schriftfamilie-Inhalt (Standard: {{fontFamily}})",
-      "actions_font_family_default": "Schriftfamilie-Aktionen (Standard: {{fontFamily}})",
+      "content_font_family_default": "Schriftart für Inhalte (Standard: {{fontFamily}})",
+      "actions_font_family_default": "Schriftart für Aktionen (Standard: {{fontFamily}})",
       "disable_smooth_scrolling": "Sanftes Scrollen deaktivieren (benötigt Neustart)",
-      "disable_animations": "Deaktiviere die Animationen des Nutzerinterfaces",
+      "disable_animations": "Animationen der Oberfläche deaktivieren",
       "section": {
         "library": "Bibliothek",
         "motion": "Bewegung & Interaktion",
         "appearance": "Aussehen"
       },
-      "subtitle": "Pass an, wie Zero aussieht und sich verhält"
+      "subtitle": "Passe an, wie Zero aussieht und sich verhält"
     },
     "add_game": "Spiel hinzufügen",
     "anticheat": {
@@ -54,12 +54,12 @@
         "title": "Cache geleert"
       },
       "choose": "Auswählen",
-      "choose-egs-prefix": "Das Präfix unter dem EGS installiert ist auswählen",
+      "choose-egs-prefix": "Präfix auswählen, in dem EGS installiert ist",
       "choose-gogdl-binary": "GOGDL-Binärdatei auswählen (benötigt Neustart)",
       "choose-legendary-binary": "Legendary-Binärdatei auswählen",
-      "customWine": "Benutzerdefinierter Wine/Proton-Pfad",
+      "customWine": "Wine- oder Proton-Binärdatei auswählen",
       "default-install-path": "Standard-Installationspfad auswählen",
-      "default-steam-path": "Steam-Pfad.",
+      "default-steam-path": "Steam-Ordner auswählen",
       "downloadNow": "Jetzt herunterladen",
       "error": {
         "add": {
@@ -99,7 +99,7 @@
         },
         "steam": {
           "not-ready": "Steam wurde nicht gestartet oder nicht angemeldet, daher wurde das Spiel nicht gestartet. Öffne Steam, melde dich an und versuche es erneut. Du kannst auch „{{option}}“ in den Einstellungen ausschalten.",
-          "running": "Steam ist derzeit geöffnet. Schließen Sie Steam und versuchen Sie es erneut, oder starten Sie Steam einmal neu, damit Zero die Verknüpfungen verwalten kann, während Steam läuft.",
+          "running": "Steam ist derzeit geöffnet. Schließe Steam und versuche es erneut, oder starte Steam einmal neu, damit Zero die Verknüpfungen verwalten kann, während Steam läuft.",
           "running-gamemode": "Bevor Zero die Steam-Verknüpfungen auf diesem Gerät verwalten kann, muss Steam einmal neu gestartet werden. Starte Steam neu und versuche es erneut.",
           "language-change": "Die Sprache von {{game}} konnte nicht geändert werden",
           "language-change-unknown": "Aurelia lieferte keine Ursache. Das Steam-Log enthält Details.",
@@ -108,7 +108,7 @@
           "wine-not-ready": "Wine ist für dieses Spiel nicht richtig eingerichtet."
         },
         "executableNotFound": "Ausführbare Datei nicht gefunden",
-        "executableNotFoundMessage": "Zero konnte die Ausführdatei für dieses Spiel nicht finden. Bitte setze es manuell in den Spieleinstellungen.",
+        "executableNotFoundMessage": "Zero konnte die ausführbare Datei für dieses Spiel nicht finden. Bitte lege sie in den Spieleinstellungen von Hand fest.",
         "dxmt": {
           "message": "Es ist ein Fehler beim Download von DXMT aufgetreten. Kontrolliere deine Internetverbindung!",
           "title": "DXMT-Downloadfehler"
@@ -193,7 +193,7 @@
         },
         "itchio": {
           "installer": {
-            "message": "Zero hat festgestellt, das die ausführbare Datei für \"{{title}}\" ein Installations-Progamm ist ({{exe}}).\n\nZero wird versuchen diese im Hintergrund auszuführen und das Spiel in dieses Verzeichnis zu installieren:\n{{path}}\n\nSollte sich das Spiel danach nicht starten lassen, öffne die Spiel-Einstellungen > Erweitert > Alternative EXE und wähle die tatsächliche Spiel-Binärdatei.\n\nAusführen fortsetzen?",
+            "message": "Zero hat festgestellt, dass die ausführbare Datei für „{{title}}“ ein Installationsprogramm ist ({{exe}}).\\n\\nZero wird versuchen, es im Hintergrund auszuführen und das Spiel hier zu installieren:\\n{{path}}\\n\\nSollte sich das Spiel danach nicht starten lassen, öffne die Spieleinstellungen > Erweitert > Alternative EXE und wähle die tatsächliche Programmdatei des Spiels.\\n\\nMit dem Start fortfahren?",
             "title": "Installer erkannt"
           }
         },
@@ -209,23 +209,23 @@
       "cancel": "Abbrechen",
       "steam": {
         "cloudIncomplete": {
-          "message": "Es konnten nicht alle Cloud Spielstsände für {{game}} heruntergeladen werden, daher sind die Spielstände auf diesem PC unvollständig. Wenn Du jetzt spielst können die aus der Cloud fehlenden Fortschritte überschrieben werden.\n\n{{details}}",
-          "title": "Steam Cloud Spielstände unvollständig"
+          "message": "Es konnten nicht alle Cloud-Spielstände für {{game}} heruntergeladen werden, daher sind die Spielstände auf diesem PC unvollständig. Wenn du jetzt spielst, können die in der Cloud vorhandenen Fortschritte überschrieben werden.\\n\\n{{details}}",
+          "title": "Steam-Cloud-Spielstände unvollständig"
         },
         "cloudConflict": {
-          "title": "Steam Cloud Spielstand Konflikt",
-          "keepCloud": "Verwende Cloud Spielstand",
-          "keepLocal": "Verwende lokalen Spielstand",
-          "message": "Die Cloud und lokalen Spielstände für {{game}} unterscheiden sich, wähle welche Kopie behalten werden soll:\n\n{{files}}"
+          "title": "Konflikt der Steam-Cloud-Spielstände",
+          "keepCloud": "Cloud-Spielstand verwenden",
+          "keepLocal": "Lokalen Spielstand verwenden",
+          "message": "Die Cloud-Spielstände und die lokalen Spielstände für {{game}} unterscheiden sich. Wähle, welche Kopie behalten werden soll:\\n\\n{{files}}"
         }
       },
       "saveConflict": {
         "cancel": "Abbrechen",
-        "keepCloud": "Verwende Cloud Spielstand",
-        "message": "Die Cloud und lokalen Spielstände für {{game}} unterscheiden sich, wähle welche Kopie behalten werden soll.",
-        "title": "Speicherkonflikt",
-        "keepLocal": "Verwende die Spielstände des PCs",
-        "detail": "Die Benutzung der Spielstände dieses PCs ersetzt die Cloud-Kopie dauerhaft. Cloud-Spielstände sind nicht in lokalen Backups enthalten."
+        "keepCloud": "Cloud-Spielstände verwenden",
+        "message": "Die Cloud-Spielstände und die lokalen Spielstände für {{game}} unterscheiden sich. Wähle, welche Kopie behalten werden soll.",
+        "title": "Spielstandkonflikt",
+        "keepLocal": "Spielstände dieses PCs verwenden",
+        "detail": "Wenn du die Spielstände dieses PCs verwendest, wird die Cloud-Kopie dauerhaft ersetzt. Cloud-Spielstände sind nicht in lokalen Backups enthalten."
       },
       "apply": "Übernehmen",
       "move": {
@@ -258,11 +258,11 @@
         "space": "Leertaste",
         "update_game": "Spiel aktualisieren",
         "exit": "Beenden",
-        "move_focus": "Bewege Focus",
+        "move_focus": "Fokus bewegen",
         "next_page": "Nächste Seite",
         "previous_page": "Vorherige Seite",
         "search": "Suche",
-        "url_bar": "URL Zeile",
+        "url_bar": "Adressleiste",
         "switch_tab": "Tab wechseln",
         "toggle": "Umschalten"
       }
@@ -281,14 +281,14 @@
       },
       "empty": {
         "queue": {
-          "description": "Downloads die Du startest, während ein anderer läuft, warten hier.",
+          "description": "Downloads, die du startest, während ein anderer läuft, warten hier.",
           "title": "Warteschlange ist leer"
         },
-        "current": "Spiele, die Du installierst oder aktualisierst zeigen hier ihren Fortschritt."
+        "current": "Spiele, die du installierst oder aktualisierst, zeigen hier ihren Fortschritt."
       },
-      "pageSubtitle": "Was jetzt installiert wird, was als nächstes kommt und was bereits getan ist",
+      "pageSubtitle": "Was gerade installiert wird, was als Nächstes kommt und was schon fertig ist",
       "limit": {
-        "label": "Download Limit",
+        "label": "Download-Limit",
         "unlimited": "Unbeschränkt",
         "short": "Limit {{value}}",
         "tooltip": "Download-Limit: {{limit}} (≈ {{speed}})"
@@ -360,7 +360,7 @@
       }
     },
     "generic": {
-      "abort": "Abbruch",
+      "abort": "Abbrechen",
       "install": "Installieren",
       "uninstall": "Deinstallieren",
       "library": {
@@ -384,7 +384,7 @@
       "display": "Anzeige",
       "hidden": "Versteckt",
       "non_available": "Nicht verfügbar",
-      "show_steam_owned_only": "Nur Steam Spiele anzeigen",
+      "show_steam_owned_only": "Nur eigene Steam-Spiele anzeigen",
       "categories_selected_other": "{{count}} Kategorien ausgewählt",
       "filters_applied_other": "{{count}} Filter angewendet",
       "categories_selected_one": "{{count}} Kategorie ausgewählt",
@@ -467,8 +467,8 @@
       "dxfpslimit": "Legt eine Bildratenbegrenzung für DirectX-Spiele fest (9 bis 12)",
       "advertiseAvxForRosetta": "Aktiviere die Unterstützung des AVX-Befehlssatzes beim Ausführen von Windows-Spielen über Rosetta auf Apple-Silicon-Macs. Dies kann für einige Spiele wie Death Stranding erforderlich sein, die AVX-Unterstützung benötigen.",
       "download_proton_steam": "Wenn aktiviert, wird GE-Proton direkt in das Kompatibilitätstools-Verzeichnis von Steam heruntergeladen, anstatt in den standardmäßigen Zero-Pfad. Dabei wird der oben unter „Standard-Steam-Pfad“ festgelegte Pfad verwendet.",
-      "wine-wayland": "Der experimentelle Wine-Wayland Treiber erlaubt es Spielen, nativ das Wayland Displayprotokoll zu nutzen. Dies funktioniert nicht mit allen Spielen und kann zu Abstürzen führen.",
-      "WoW64": "Der Wine WOW64-Modus erlaubt es älteren 32-Bit Windowsspielen in einer 64-Bit Wine-Instanz zu laufen. Das kann die Leistung verbessern, kann aber auch bei manchen Spielen zu Abstürzen führen.",
+      "wine-wayland": "Mit dem Wine-Wayland-Treiber laufen Spiele nativ unter Wayland. Er ist noch experimentell, und manche Spiele funktionieren damit nicht. Bei GE-Proton und Proton-CachyOS wird dafür PROTON_ENABLE_WAYLAND verwendet, Valve Proton ignoriert es eventuell.",
+      "WoW64": "Der neue WoW64-Modus führt 32-Bit-Spiele für Windows in einem 64-Bit-Wine-Präfix ohne 32-Bit-Bibliotheken des Systems aus. Wine 11 unterstützt ihn vollständig, in Proton muss er noch eingeschaltet werden.",
       "nvidiaprime": {
         "details": "Verwende dedizierte Grafikkarte zum Rendern von Spielen auf Multi-GPU-Systemen. Nur auf Gaming-Laptops oder -Desktops erforderlich, die eine Headless-GPU zum Rendern verwenden (NVIDIA Optimus, AMD Dynamic Switchable Graphics)",
         "link": "Weitere Informationen findest du in unserem Wiki"
@@ -477,9 +477,9 @@
       "dlssUpgrade": "Erfordert GE-Proton oder Proton-CachyOS und eine NVIDIA RTX GPU. Valve Proton ignoriert diese Variablen.",
       "disableProtonFixes": "Verwende dies, wenn ein Proton-Fix Fehler im Spiel verursacht. Es beeinflusst nur die von umu angewendeten Fixes, nicht Proton selbst.",
       "fsr4Upgrade": "Erfordert GE-Proton, Proton-CachyOS oder umu-protonfixes. Valve Proton verteilt eventuell bereits die aktualisierte DLL.",
-      "backupSaves": "Backups werden inkremental und im Verzeichnis Saves_Backup in Deinem Standard-Installationspfad gespeichert",
+      "backupSaves": "Backups sind inkrementell und werden im Ordner Saves_Backup in deinem Standard-Installationspfad gespeichert",
       "disableNTSync": "NTSync wird automatisch ab Kernel 6.14 und neuer aktiviert. Deaktivieren ist nur sinnvoll, um Regressionen in bestimmten Spielen zu beheben.",
-      "aureliaLinuxRuntime": "Aurelia führt Steam-Spiele in dem Container aus, den Steam verwenden würde. Wähle eine andere Laufzeitumgebung oder keine, um das Spiel direkt auf dem System auszuführen. Gilt ab dem nächsten Start.",
+      "aureliaLinuxRuntime": "Aurelia führt Steam-Spiele in dem Container aus, den Steam verwenden würde. Wähle eine andere Laufzeitumgebung oder „Keine“, um das Spiel direkt auf dem System auszuführen. Gilt ab dem nächsten Start.",
       "custom_themes_path": "Verwende keine CSS-Dateien aus nicht vertrauenswürdigen Quellen.",
       "fsync": "Fsync wird nur ersatzweise verwendet, wenn NTSync nicht verfügbar ist, zum Beispiel bei Kerneln vor 6.14 oder wenn /dev/ntsync fehlt.",
       "hdrMode": "„Automatisch“ lässt Spiel und Compositor HDR aushandeln. „Erzwingen“ hilft bei Compositoren, die keinen HDR-Spielraum melden (zum Beispiel KDE Plasma oder Hyprland). „Aus“ deaktiviert HDR für Spiele mit blassem oder fehlerhaftem Bild.",
@@ -520,8 +520,8 @@
         "grid": "Auf Kachelansicht umschalten",
         "list": "Auf Listenansicht umschalten"
       },
-      "hideAlphabetFilter": "Verstecke den Alphabet-Filter",
-      "showAlphabetFilter": "Zeige den Alphabet-Filter",
+      "hideAlphabetFilter": "Alphabet-Filter ausblenden",
+      "showAlphabetFilter": "Alphabet-Filter anzeigen",
       "alphabetFilter": "Nach Anfangsbuchstaben filtern",
       "backToTop": "Zurück nach oben",
       "gamesCount_one": "{{count}} Spiel",
@@ -534,14 +534,14 @@
     },
     "login": {
       "alternative_method": "Alternative Anmeldemethode",
-      "message": "Melde dich bei deiner Plattform an. Du kannst auch bei mehreren gleichzeitig angemeldet sein.",
-      "old-mac": "Deine macOS Version ist {{version}}. Um sich anzumelden wird mindestens macOS 12 benötigt.",
+      "message": "Melde dich bei jedem Store an, bei dem du ein Konto hast, um alle deine Spiele in der Bibliothek zu sehen. Du kannst bei allen gleichzeitig angemeldet sein.",
+      "old-mac": "Deine macOS-Version ist {{version}}. Zum Anmelden wird mindestens macOS 12 benötigt.",
       "button": "Anmelden",
       "logout_confirm": {
         "message": "Möchtest du dich wirklich von {{store}} abmelden?",
         "title": "Abmelden?"
       },
-      "title_amazon": "Amazon Spiele",
+      "title_amazon": "Amazon-Spiele",
       "browse_store": "Store ansehen",
       "description_amazon": "Spiele von Amazon Prime Gaming abholen und spielen.",
       "description_epic": "Spiele aus dem Epic Games Store kaufen und spielen.",
@@ -638,8 +638,8 @@
         "info": "Setze Umgebungsvariablen, die an den Befehl angehängt werden.",
         "add_new": "Neue Variable hinzufügen",
         "bulk_edit": "Massenbearbeitung",
-        "bulk_edit_error": "Einige Variablen sind falsch. Bitte überprüfen Sie, ob alle Zeilen dem Format SCHLÜSSEL=WERT entsprechen.",
-        "clear_all_confirm": "Möchten Sie wirklich alle Umgebungsvariablen löschen?"
+        "bulk_edit_error": "Einige Variablen sind falsch. Bitte überprüfe, ob alle Zeilen dem Format SCHLÜSSEL=WERT entsprechen.",
+        "clear_all_confirm": "Möchtest du wirklich alle Umgebungsvariablen löschen?"
       },
       "gameargs": {
         "placeholder": "Hier die Argumente für den Launcher eingeben",
@@ -658,7 +658,7 @@
         "title": "Wrapper-Befehl:"
       },
       "gamescope": {
-        "nis": "NVIDIA Bildskalierung (NIS)",
+        "nis": "NVIDIA-Bildskalierung (NIS)",
         "borderless": "Randlos",
         "fpsLimiter": "FPS-Begrenzer",
         "gameHeight": "Spielhöhe",
@@ -668,7 +668,7 @@
         "upscaleHeight": "Hochskalierte Höhe",
         "fpsLimiterNoFocus": "FPS-Begrenzer (kein Fokus)",
         "stretch": "Bild strecken",
-        "interger": "Integer Hochskalierung",
+        "interger": "Ganzzahlige Hochskalierung",
         "additionalOptions": "Weitere Optionen",
         "windowed": "Fenstermodus",
         "upscaleMethod": "Skalierungsmethode",
@@ -688,7 +688,7 @@
       "custom_themes_path": "Wähle den Pfad für benutzerdefinierte CSS-Dateien",
       "dxvkfpsvalue": "Positiver ganzzahliger Wert (z. B. 30, 60, …)",
       "egs-prefix": "Präfix, in dem EGS installiert ist",
-      "prefered_language": "Zwei-Zeichen-Code (z.B.: „fr“ oder „pt-BR“)",
+      "prefered_language": "Code aus 2 oder 4 Zeichen (z. B. „fr“ oder „pt-BR“)",
       "alt-nile-bin": "Integrierte Nile-Binärdatei wird verwendet …",
       "alt-aurelia-bin": "Integrierte Aurelia-Binärdatei wird verwendet …",
       "umuGameId": "Leer lassen, um den Wert aus der UMU-Datenbank zu verwenden"
@@ -726,7 +726,7 @@
       "autodxvk": "Automatisches Installieren/Aktualisieren von DXVK im Präfix",
       "autosync": "Spielstände automatisch synchronisieren",
       "autovkd3d": "VKD3D automatisch im Präfix installieren/aktualisieren",
-      "change-target-exe": "Alternativ EXE zum Ausführen auswählen",
+      "change-target-exe": "Alternative EXE zum Ausführen auswählen",
       "crossover-version": "Crossover-/Wine-Version",
       "custom_themes_path": "Pfad für benutzerdefinierte Designs",
       "customWineProton": "Benutzerdefinierte Wine-/Proton-Pfade",
@@ -737,7 +737,7 @@
       "discordRPC": "Discord Rich Presence aktivieren",
       "download-no-https": "Spiele ohne HTTPS herunterladen (nützlich für CDNs z. B. LanCache)",
       "egs-sync": "Mit installiertem Epic Games synchronisieren",
-      "enableFSRHack": "FSR Hack aktivieren (Wine-Version muss es unterstützen)",
+      "enableFSRHack": "Wine FSR 1 (fshack, nur X11)",
       "eosOverlay": {
         "cancelInstall": "Abbrechen",
         "checkForUpdates": "Nach Aktualisierungen suchen",
@@ -759,10 +759,10 @@
         "updating": "Wird aktualisiert …",
         "description": "Epics Overlay im Spiel. Einige Epic-Titel brauchen es für Freunde und Erfolge"
       },
-      "esync": "Esync aktivieren",
+      "esync": "Esync aktivieren (veraltet)",
       "exit-to-tray": "Beim Beenden in den Infobereich minimieren",
       "FsrSharpnessStrenght": "FSR-Schärfestärke",
-      "fsync": "Fsync aktivieren",
+      "fsync": "Fsync als Ersatz",
       "gamemode": "GameMode verwenden (Feral GameMode muss installiert sein)",
       "hideChangelogsOnStartup": "Änderungsprotokolle beim Start nicht anzeigen",
       "language": "Anwendungssprache auswählen",
@@ -791,13 +791,13 @@
           "error": {
             "content": "Hochladen der Log-Datei fehlgeschlagen. Sieh dir für mehr Infos die allgemeine Log-Datei von Zero an",
             "title": "Hochladen fehlgeschlagen",
-            "manual_upload": "Klicken Sie auf die Schaltfläche „LOG-DATEI IM ORDNER ANZEIGEN“ und laden Sie die Datei „launch.log“ manuell auf einen Online-Dateiaustauschdienst hoch."
+            "manual_upload": "Klicke auf die Schaltfläche „LOG-DATEI IM ORDNER ANZEIGEN“ und lade die Datei „launch.log“ von Hand bei einem Online-Dateidienst hoch."
           },
           "header": "Hochgeladene Log-Dateien",
           "hours-ago": "Hochgeladen {{hoursAgo, relativetime(hours)}}",
           "minutes-ago": "Hochgeladen {{minutesAgo, relativetime(minutes)}}",
           "no-files": "Es wurden keine Log-Dateien hochgeladen",
-          "open": "Hochgeladene Log-Dateien öffnen",
+          "open": "Hochgeladene Log-Datei öffnen",
           "title": "Log-Titel",
           "upload-date": "Upload-Datum",
           "uploading": {
@@ -845,7 +845,7 @@
       "savefolder": {
         "not-found": "Ordner für Speicherdaten nicht gefunden, bitte wähle ihn manuell aus",
         "placeholder": "Wähle den genauen Ordner der Spielstände",
-        "warning": "Überprüfe zweimal, ob der Pfad richtig angegeben ist",
+        "warning": "Bitte prüfe noch einmal, ob der Pfad richtig ist",
         "detect-failed": "Der Spielstand-Ordner konnte nicht automatisch gefunden werden. Wähle ihn unten von Hand aus oder sieh im Zero-Log nach.",
         "retry": "Erneut suchen",
         "title": "Spielstand-Ordner"
@@ -864,14 +864,14 @@
       "autodxvknvapi": "Automatisches Installieren/Aktualisieren von DXVK-NVAPI im Präfix",
       "disablePlaytimeSync": "Spielzeit-Synchronisation deaktivieren",
       "experimental_features": {
-        "enableHelp": "Hilfe aktivieren",
+        "enableHelp": "Hilfe-Komponente",
         "cometSupport": "Comet-Unterstützung",
         "steamExperimentalSupport": "Steam-Integration (experimentell)"
       },
       "frameless-window": {
         "confirmation": {
           "message": "Diese Funktion ist noch experimentell. Bitte melde alle Probleme, die du mit ihr hast, auf GitHub.",
-          "title": "Experimentelle Funktion voraus"
+          "title": "Experimentelle Funktion"
         },
         "description": "Rahmenloses Fenster verwenden (Neustart erforderlich)"
       },
@@ -890,7 +890,7 @@
       },
       "after-launch-script-path": "Wähle ein Skript aus, das nach dem Beenden des Spiels ausgeführt werden soll",
       "before-launch-script-path": "Wähle ein Skript aus, das vor dem Start des Spiels ausgeführt werden soll",
-      "msync": "Msync Aktivieren",
+      "msync": "Msync aktivieren",
       "allow_installation_broken_anticheat": {
         "confirmation": {
           "message": "Spiele mit defektem oder abgelehntem Anticheat funktionieren eventuell, aber Multiplayer-Funktionen nicht. Bitte frage nicht nach Support, wenn du sie wissentlich installierst.",
@@ -901,12 +901,12 @@
       },
       "disableUMU": "umu ausschalten",
       "verboseLogs": {
-        "description": "Aktiviere ausführliche Logs",
+        "description": "Ausführliche Logs aktivieren",
         "hint": "Bei jedem Start ein ausführliches Log aufzeichnen, nützlich zum Melden von Problemen"
       },
-      "download-proton-steam": "Lade GE-Proton in das Steam-Verzeichnis herunter",
+      "download-proton-steam": "GE-Proton in das Steam-Verzeichnis herunterladen",
       "advertiseAvxForRosetta": "AVX für Rosetta melden",
-      "dxfpslimit": "Beschränke die FPS für DirectX-Spiele",
+      "dxfpslimit": "FPS von DirectX-Spielen begrenzen",
       "show_valve_proton": {
         "confirmation": {
           "title": "Bist du sicher?",
@@ -918,21 +918,21 @@
         "info_label": "Valve-Proton-Versionen ignoriert",
         "label": "Die Verwendung von Valve-Proton-Versionen für Spiele erlauben"
       },
-      "wineWayland": "Aktiviere Wine-Wayland (Experimentell) (Die Wineversion muss es unterstützen)",
-      "WoW64": "Aktiviere WoW64 (Experimentell)",
+      "wineWayland": "Wine-Wayland erzwingen (experimentell)",
+      "WoW64": "Neuen WoW64-Modus erzwingen",
       "no-tray-icon": "Symbol im Infobereich ausblenden (Neustart erforderlich)",
       "scripts": "Skripte",
-      "disable_gog_presence": "Deaktiviere GOG Präsenz Aktualisierungen",
+      "disable_gog_presence": "GOG-Statusaktualisierungen deaktivieren",
       "start-in-console-mode": "Im Konsolenmodus starten",
       "hide-window-on-protocol-launch": "Zero ausblenden, wenn eine Verknüpfung ein Spiel startet",
       "nvidiaprime": {
-        "description": "Erzwinge die Verwendung der NVIDIA Optimus- oder AMD Dynamic Switchable Graphics-dGPU. Verwende dies NUR für OpenGL- und Vulkan-Spiele."
+        "description": "PRIME Render Offload (NVIDIA Optimus / umschaltbare Grafik von AMD)"
       },
       "gamepad-initial-repeat-delay": "Anfangsverzögerung für wiederholte Gamepad-Eingaben",
       "gamepad-repeat-frequency": "Häufigkeit wiederholter Gamepad-Eingaben",
       "steamRuntime": {
-        "label": "Steam Runtime verwenden",
-        "noRuntimeOption": "Keine",
+        "label": "Laufzeitumgebung von Steam (native Linux-Spiele)",
+        "noRuntimeOption": "Keine (direkt auf dem System)",
         "defaultLabel": "Standard-Laufzeitumgebung von Steam (native Linux-Spiele)"
       },
       "tools": {
@@ -940,7 +940,7 @@
         "selectExe": "EXE auswählen",
         "running": "Läuft..."
       },
-      "alt-aurelia-bin": "Wählen Sie eine alternative Aurelia-Binärdatei",
+      "alt-aurelia-bin": "Eine alternative Aurelia-Binärdatei auswählen",
       "maxworkers-description": "Mehr parallele Prozesse laden schneller, brauchen aber mehr CPU und Bandbreite. Max verwendet jeden Kern.",
       "aurelia-idle-timeout-never": "Nie",
       "adddesktopshortcuts-description": "Bei jeder Installation eines Spiels eine Desktop-Verknüpfung erstellen.",
@@ -1171,7 +1171,7 @@
     "settings": {
       "battlEyeRuntime": {
         "installing": "BattlEye-Runtime wird installiert …",
-        "name": "BattlEye-AntiCheat-Runtime",
+        "name": "BattlEye-AntiCheat-Runtime (veraltet)",
         "hint": "Ältere Laufzeitumgebung für Spiele mit BattlEye"
       },
       "clear-cache": "Zero-Cache leeren",
@@ -1184,7 +1184,7 @@
           "title": "GameMode erforderlich"
         },
         "installing": "EAC-Runtime wird installiert …",
-        "name": "EasyAntiCheat-Runtime",
+        "name": "EasyAntiCheat-Runtime (veraltet)",
         "hint": "Ältere Laufzeitumgebung für Spiele mit EasyAntiCheat"
       },
       "gameMode": {
@@ -1201,7 +1201,7 @@
         "games_settings_defaults": "Standardeinstellungen für Spiele",
         "general": "Allgemein",
         "other": "Sonstiges",
-        "sync": "Cloud-Speichersynchronisation",
+        "sync": "Cloud-Spielstände synchronisieren",
         "legacy": "Veraltet",
         "categories": "Kategorien",
         "about": "Über",
@@ -1246,7 +1246,7 @@
         },
         "title": {
           "resetApp": "Zero zurücksetzen",
-          "clearCache": "Cache löschen",
+          "clearCache": "Cache leeren",
           "clearImagesCache": "Bilder-Cache leeren"
         },
         "resetApp": {
@@ -1261,7 +1261,7 @@
         "title": "Benutzerdefinierter CSS-Stil"
       },
       "launchOptions": "Startoptionen",
-      "legacy_warning": "Warnung: Die Einstellungen auf dieser Seite sind größtenteils veraltet und funktionieren möglicherweise überhaupt nicht mehr.",
+      "legacy_warning": "Warnung: Diese Einstellungen sind veraltet oder gelten nur für ältere Proton-/Wine-Versionen. Sie bleiben zur Fehlersuche erhalten.",
       "steamgriddb": {
         "apikey": {
           "title": "SteamGridDB-API-Schlüssel",
@@ -1269,10 +1269,10 @@
           "placeholder_saved": "Schlüssel gespeichert. Tippe zum Ersetzen, leere das Feld zum Entfernen"
         },
         "help": {
-          "description": "Gib deinen eigenen SteamGridDB API-Schlüssel ein, um die Suche nach Spiele-Covern zu aktivieren. Der Schlüssel wird verschlüsselt gespeichert, wenn dein System es unterstützt. Du kannst einen API-Schlüssel unter {{url}} erhalten"
+          "description": "Gib deinen eigenen SteamGridDB-API-Schlüssel ein, um die Suche nach Spiele-Covern zu aktivieren. Der Schlüssel wird verschlüsselt gespeichert, wenn dein System es unterstützt. Du kannst einen API-Schlüssel unter {{url}} erhalten"
         }
       },
-      "open-game-settings-file-hint": "Klicken Sie hier, um die Spielkonfigurationsdatei zu öffnen",
+      "open-game-settings-file-hint": "Klicke hier, um die Einstellungsdatei des Spiels zu öffnen",
       "section": {
         "experimental": "Experimentelle Funktionen",
         "launch": "Startoptionen",
@@ -1477,9 +1477,9 @@
     "emptyLibrary": {
       "noResults": "Die aktuellen Filter haben keine Suchergebnisse hervorgebracht.",
       "noResultsTitle": "Keine Spiele gefunden",
-      "description": "<0>Anmelden</0> mit Deinem Epic, GOG.com, Amazon, itch.io oder Zoom-Konten und Deine Spiele werden hier angezeigt. Du kannst auch Spiele aus anderen Quellen manuell hinzufügen.",
+      "description": "<0>Melde dich</0> mit deinen Konten von Epic, GOG.com, Amazon, itch.io oder Zoom an, dann erscheinen deine Spiele hier. Du kannst Spiele aus anderen Quellen auch von Hand hinzufügen.",
       "title": "Deine Bibliothek ist leer.",
-      "backupHint": "Du hast ein Zero Backup? <2>Stelle es wieder her, um dort fortzufahren, wo Du aufgehört hast</2>."
+      "backupHint": "Du hast ein Zero-Backup? <2>Stelle es wieder her, um dort weiterzumachen, wo du aufgehört hast</2>."
     },
     "categories-manager": {
       "add-placeholder": "Neue Kategorie hinzufügen",
@@ -1488,7 +1488,7 @@
       "cancel-rename": "Umbenennen von „{{name}}“ abbrechen",
       "confirm-remove": "Entfernen von „{{name}}“ bestätigen",
       "no-categories": "Noch keine Kategorien.",
-      "title": "Kategorien Verwalten",
+      "title": "Kategorien verwalten",
       "remove": "„{{name}}“ entfernen",
       "add": "Hinzufügen",
       "cancel-remove": "Entfernen von „{{name}}“ abbrechen"
@@ -1497,13 +1497,13 @@
       "back": "Zurück",
       "library": {
         "end": {
-          "intro": "Das war's! Viel Spaß beim Spielen!"
+          "intro": "Das war's! Deine Bibliothek ist bereit. Viel Spaß beim Spielen!"
         },
-        "search": "Nutze die Suchleiste, um nach deinen Spielen zu suchen.",
+        "search": "Die Suche filtert die Bibliothek beim Tippen und schlägt Spiele nach Namen vor. Mit / springst du in das Feld, mit Esc verlässt du es.",
         "welcome": {
-          "intro": "Willkommen zur Zero-Bibliothek! Hier kannst du alle deine Spiele aus verschiedenen Stores sehen."
+          "intro": "Deine Bibliothek vereint alle verbundenen Stores. Hier sind die Bedienelemente, die du am häufigsten brauchst."
         },
-        "gameCard": "Klicke auf eine Spielekarte, um die Spieleseite mit Details und Einstellungen zu öffnen. Ein Rechtsklick öffnet das Kontextmenü.",
+        "gameCard": "Klicke auf eine Karte, um die Spielseite zu öffnen. Dort kannst du das Spiel installieren, spielen und einstellen. Ein Rechtsklick öffnet ein Menü zum Installieren, Bearbeiten, Ausblenden, für Favoriten und mehr.",
         "searchTitle": "Suche",
         "actions": "Diese Leiste wechselt zwischen Raster und Liste, sortiert von A bis Z, zeigt installierte Spiele zuerst, blendet die Buchstabenleiste ein oder aus, aktualisiert deine Bibliothek und startet diese Tour erneut.",
         "actionsTitle": "Aktionen der Bibliothek",
@@ -1519,11 +1519,11 @@
       },
       "done": "Fertig",
       "sidebar": {
-        "version": "Überprüfe deine aktuelle Zero-Version, um die neuesten Änderungen einzusehen und starte diese Tour über das Hilfesymbol.",
+        "version": "Klicke auf die Version, um das Änderungsprotokoll zu lesen. Die Fragezeichen-Schaltfläche daneben startet diese Tour erneut.",
         "welcome": {
-          "intro": "Willkommen in Zero! Diese Seitenleiste beinhaltet alle wichtigen Navigationspunkte, um die App zu erkunden."
+          "intro": "Willkommen bei Zero! Über diese Seitenleiste erreichst du jede Ansicht."
         },
-        "welcomeTitle": "Willkommen bei Zero!",
+        "welcomeTitle": "Willkommen bei Zero",
         "generalTitle": "Allgemein",
         "general": "Unter „Allgemein“ findest du deine Bibliothek, die Stores (mit Anmeldung), Gratisspiele & Angebote, Downloads und die Einstellungen von Zero. Ganz unten kannst du Zero beenden.",
         "versionTitle": "Version und Hilfe"
@@ -1563,7 +1563,7 @@
           "TR": "Türkei",
           "ZA": "Südafrika"
         },
-        "label": "Store Region",
+        "label": "Store-Region",
         "auto": "Automatisch ({{code}})"
       },
       "filters": {
@@ -1571,16 +1571,16 @@
         "price": "Preis",
         "hideDlcs": "DLCs ausblenden",
         "ageRatingOption": "PEGI {{age}} oder niedriger",
-        "genres": "Genre",
+        "genres": "Genres",
         "rating": "Bewertung",
-        "sort": "Sortiert nach",
+        "sort": "Sortieren nach",
         "genresPlaceholder": "Alle Genres",
         "features": "Eigenschaften",
         "featuresPlaceholder": "Alle Eigenschaften",
         "ageRatingAll": "Alle",
-        "pageSize": "je Seite",
+        "pageSize": "Pro Seite",
         "releaseYear": "Erscheinungsjahr",
-        "hideOwned": "bereits im Besitz ausblenden",
+        "hideOwned": "Spiele im Besitz ausblenden",
         "wishlistOnly": "Nur Wunschliste",
         "platformAny": "Jede Plattform",
         "showMature": "NSFW anzeigen",
@@ -1589,11 +1589,11 @@
       "sidebar": "Gratisspiele & Angebote",
       "sort": {
         "priceDesc": "Preis: Hoch zu Niedrig",
-        "trending": "im Trend",
+        "trending": "Im Trend",
         "priceAsc": "Preis: Niedrig zu Hoch",
-        "releaseDesc": "Erscheinungdatum: Neu zu Alt",
+        "releaseDesc": "Erscheinungsdatum: Neu zu Alt",
         "ratingAsc": "Bewertung: Niedrig zu Hoch",
-        "releaseAsc": "Erscheinungdatum: Alt zu Neu",
+        "releaseAsc": "Erscheinungsdatum: Alt zu Neu",
         "ratingDesc": "Bewertung: Hoch zu Niedrig",
         "discount": "Höchster Rabatt"
       },
@@ -1602,9 +1602,9 @@
         "pagination": "Seitennummerierung",
         "rating": "Bewertung {{rating}} von 10"
       },
-      "error": "Es konnten keine Angebote geladen werden. Bitte versuche es später wieder.",
+      "error": "Die Angebote konnten nicht geladen werden. Bitte versuche es später erneut.",
       "empty": "Derzeit sind keine reduzierten Spiele verfügbar.",
-      "loading": "Lade Angebote ...",
+      "loading": "Angebote werden geladen...",
       "pagination": {
         "prev": "Vorherige"
       },
@@ -1617,9 +1617,9 @@
         "label": "Währung"
       },
       "storeBadge": {
-        "gmgDrmHint": "Green Man Gaming: {{drm}} Schlüssel, außerhalb Zero eingelöst",
-        "gmgHint": "Green Man Gaming: Schlüssel für einen externen Store, nicht installierbar durch Zero",
-        "humbleHint": "Humble Bundle: Schlüssel für einen externen Store, nicht installierbar durch Zero"
+        "gmgDrmHint": "Green Man Gaming: {{drm}}-Schlüssel, außerhalb von Zero eingelöst",
+        "gmgHint": "Green Man Gaming: Schlüssel für einen externen Store, nicht über Zero installierbar",
+        "humbleHint": "Humble Bundle: Schlüssel für einen externen Store, nicht über Zero installierbar"
       },
       "affiliate": {
         "message": "Diese Liste stammt von Heroic. Ihre Links zu Green Man Gaming und Humble sind Affiliate-Links von Heroic: Käufe darüber bringen Heroic Geld ein, nicht Zero.",
@@ -1637,7 +1637,7 @@
       "error": {
         "no-games": "Keine Spiele gefunden.",
         "no-grids": "Für dieses Spiel wurden keine Cover gefunden.",
-        "search": "Fehler bei der Suche nach Spielen, überprüfe bitte deinen SteamGridDB API-Schlüssel und versuche es erneut",
+        "search": "Fehler bei der Suche nach Spielen, überprüfe bitte deinen SteamGridDB-API-Schlüssel und versuche es erneut",
         "grids": "Laden der Cover fehlgeschlagen"
       },
       "picker": {
@@ -1652,34 +1652,34 @@
         "last_played": "Zuletzt gespielt"
       },
       "cancel": {
-        "hintSuffix": "für 3s zum abbrechen",
+        "hintSuffix": "3 Sekunden lang zum Abbrechen",
         "hintPrefix": "Halte"
       },
-      "quit": "Beende Konsole",
+      "quit": "Konsolenmodus beenden",
       "hints": {
         "launch": "Starten",
         "sort": "Sortieren",
         "navigate": "Navigieren",
-        "change_store": "Wechsel Store",
-        "hold_quit": "halten um zu beenden",
+        "change_store": "Store wechseln",
+        "hold_quit": "Halten zum Beenden",
         "change_page": "Seite wechseln",
         "toggle_installed": "Installierte umschalten"
       },
       "launching": "Wird gestartet",
       "card": {
-        "needsUpdate": "benötigt Update"
+        "needsUpdate": "Update erforderlich"
       },
       "filter": {
         "all": "Alle",
         "sideload": "Andere"
       },
-      "empty": "Keine installierten Spiele zum Anzeigen. Installiere erst etwas.",
+      "empty": "Keine installierten Spiele zum Anzeigen. Installiere zuerst etwas.",
       "games": "Installierte Spiele",
-      "quitApp": "Beende Programm",
+      "quitApp": "App beenden",
       "loading": "Deine Bibliothek wird geladen…",
       "cancelUpdate": {
         "title": "Update abbrechen?",
-        "message": "Das Spiel wird gerade heruntergeladen. Möchten Sie das laufende Update abbrechen?"
+        "message": "Das Spiel wird gerade heruntergeladen. Möchtest du das laufende Update abbrechen?"
       },
       "install": {
         "title": "Spiel installieren",
@@ -1693,23 +1693,23 @@
         "title": "Installation abbrechen?"
       },
       "removeFromQueue": {
-        "message": "Dieses Spiel steht zum Herunterladen an. Möchten Sie es aus der Warteschlange entfernen?"
+        "message": "Dieses Spiel steht in der Download-Warteschlange. Möchtest du es daraus entfernen?"
       },
       "confirm": {
-        "enter": "Wechsel zum Konsolen Modus",
-        "message": "Der Konsolenmodus ist eine Vollbild-, Controller-freundliche Schnittstelle. Die Seitenleiste und Fenstersteuerungen werden ausgeblendet.",
-        "title": "Wechsel zum Konsolen Modus?",
+        "enter": "Zum Konsolenmodus wechseln",
+        "message": "Der Konsolenmodus ist eine Vollbildoberfläche für Controller. Die Seitenleiste und die Fensterschaltflächen werden ausgeblendet.",
+        "title": "Zum Konsolenmodus wechseln?",
         "remember": "Meine Auswahl merken"
       },
-      "launchErrorNotLoggedIn": "Start des Spiel fehlgeschlagen. Du musst Dich zuerst in Steam anmelden.",
-      "launchError": "Start des Spiel fehlgeschlagen. Überprüfen die Protokolle für Details.",
-      "launchErrorPrefix": "Start des Spiel fehlgeschlagen:",
-      "quitting": "Beende Konsole",
+      "launchErrorNotLoggedIn": "Start des Spiels fehlgeschlagen. Du musst dich zuerst bei Steam anmelden.",
+      "launchError": "Start des Spiels fehlgeschlagen. Einzelheiten stehen in den Logs.",
+      "launchErrorPrefix": "Start des Spiels fehlgeschlagen:",
+      "quitting": "Konsolenmodus wird beendet",
       "close": {
-        "hintSuffix": "für 3s um das Spiel zu schliessen"
+        "hintSuffix": "3 Sekunden lang, um das Spiel zu schließen"
       },
       "quitHold": {
-        "hintSuffix": "für 3s zum beenden"
+        "hintSuffix": "3 Sekunden lang zum Beenden"
       }
     },
     "next": "Weiter",
@@ -1728,7 +1728,7 @@
     "cloudSync": {
       "back": "Zurück",
       "button": {
-        "view": "Ansicht",
+        "view": "Ansehen",
         "keep": "Behalten",
         "download": "Herunterladen",
         "sync": "Synchronisieren",
@@ -1749,42 +1749,42 @@
         "skipped_other": "{{count}} übersprungen"
       },
       "hint": {
-        "checking": "Prüfe Steam Cloud…",
-        "cloudCopy": "Cloud Kopie vom {{when}}",
-        "firstUpload": "Erstellt die erste Cloud Kopie",
-        "replaceCloud": "Ersetzt die Cloud Kopie vom {{when}}",
+        "checking": "Steam Cloud wird geprüft…",
+        "cloudCopy": "Cloud-Kopie vom {{when}}",
+        "firstUpload": "Erstellt die erste Cloud-Kopie",
+        "replaceCloud": "Ersetzt die Cloud-Kopie vom {{when}}",
         "lastSync": "Letzte Synchronisation {{when}}",
         "neverSynced": "Noch nicht von Zero synchronisiert",
-        "discardCloud": "Verwirft die Cloud Kopie vom {{when}}",
+        "discardCloud": "Verwirft die Cloud-Kopie vom {{when}}",
         "fileCount_one": "{{count}} Datei · {{size}}",
-        "cloudEmpty": "Noch nichts in Steam Cloud",
+        "cloudEmpty": "Noch nichts in der Steam Cloud",
         "fileCount_other": "{{count}} Dateien · {{size}}"
       },
       "state": {
-        "ok": "Steam Cloud Spielstände sind aktuell",
-        "failed": "Steam Cloud-Synchronisation fehlgeschlagen",
-        "syncing": "synchronisiere Steam Cloud Spielstände…",
-        "unknown": "Steam Cloud Spielstände noch nicht synchronisiert",
-        "conflicts": "Steam Cloud Spielstände stimmen nicht mit diesem PC überein",
-        "incomplete": "Steam Cloud-Synchronisation unvollständig"
+        "ok": "Steam-Cloud-Spielstände sind aktuell",
+        "failed": "Steam-Cloud-Synchronisierung fehlgeschlagen",
+        "syncing": "Steam-Cloud-Spielstände werden synchronisiert…",
+        "unknown": "Steam-Cloud-Spielstände: noch nicht synchronisiert",
+        "conflicts": "Steam-Cloud-Spielstände stimmen nicht mit diesem PC überein",
+        "incomplete": "Steam-Cloud-Synchronisierung unvollständig"
       },
-      "syncing": "Synchronisiere... bitte warten.",
-      "genericIssue": "Der letzte Sync hatte ein Problem.",
+      "syncing": "Wird synchronisiert… bitte warten.",
+      "genericIssue": "Bei der letzten Synchronisierung gab es ein Problem.",
       "noFiles": "Keine Dateien in der Steam Cloud für dieses Spiel.",
       "section": {
         "files": "Cloud-Dateien",
         "actions": "Synchronisierungsaktionen"
       },
-      "pull": "Lade Spielstände aus der Cloud",
-      "keepLocal": "Lösung: behalte die PC Spielstände",
-      "sync": "Synchronisiere jetzt (beide Richtungen)",
-      "keepCloud": "Lösung: behalte Steam Cloud Spielstände",
-      "viewFiles": "Betrachte Cloud Spielstands-Dateien",
-      "push": "Lade lokale Spielstände in die Cloud hoch",
+      "pull": "Cloud-Spielstände herunterladen",
+      "keepLocal": "Lösen: Spielstände dieses PCs behalten",
+      "sync": "Jetzt synchronisieren (beide Richtungen)",
+      "keepCloud": "Lösen: Steam-Cloud-Spielstände behalten",
+      "viewFiles": "Cloud-Spielstanddateien ansehen",
+      "push": "Lokale Spielstände in die Cloud hochladen",
       "lastSync": "Letzte Synchronisation: {{when}}"
     },
     "changelog": {
-      "view_full": "Betrachte das vollständige Änderungsprotokoll auf GitHub"
+      "view_full": "Vollständiges Änderungsprotokoll auf GitHub ansehen"
     },
     "import-export": {
       "action": {
@@ -1878,19 +1878,19 @@
       "summaryValue": "Wert",
       "version": "Zero-Version",
       "wine-versions": "Wine-Versionen",
-      "apply": "Sicherung anwenden",
-      "applying": "Anwenden...",
+      "apply": "Backup anwenden",
+      "applying": "Wird angewendet...",
       "categories": "Benutzerdefinierte Kategorien",
       "created": "Erstellt",
-      "different-platform": "Unterschiedlich vom aktuellen {{current}}",
+      "different-platform": "anders als aktuell ({{current}})",
       "export": {
         "done": "Gespeichert unter",
         "failed": "Der Export ist fehlgeschlagen",
         "filename": "Dateiname",
-        "hint": "Packe Zero-Einstellungen, Anmeldungen und Bibliotheken in eine einzelne Zip-Datei, welche später wiederhergestellt oder zu einem anderen Gerät kopiert werden kann.",
+        "hint": "Packt die Einstellungen, Anmeldungen und die Bibliothek von Zero in eine einzige Zip-Datei, die du später wiederherstellen oder auf einen anderen Computer übertragen kannst.",
         "output": "Ausgabeordner",
-        "output-placeholder": "Wählen Sie einen Ordner...",
-        "pickDir": "Wählen Sie, wo die Sicherung gespeichert werden soll",
+        "output-placeholder": "Ordner auswählen...",
+        "pickDir": "Wähle, wo das Backup gespeichert werden soll",
         "run": "Exportieren",
         "running": "Exportiere...",
         "summary_one": "{{count}} von {{total}} enthalten",
@@ -1898,14 +1898,14 @@
         "title": "Zero exportieren"
       },
       "import": {
-        "hint": "Starten Sie einen Schritt-für-Schritt-Assistenten, um eine zuvor exportierte Zero-Sicherung anzusehen und anzuwenden.",
+        "hint": "Starte einen Schritt-für-Schritt-Assistenten, um ein zuvor exportiertes Zero-Backup anzusehen und anzuwenden.",
         "open": "Import-Assistenten öffnen",
-        "row": "Wiederherstellen aus einer Sicherungsdatei",
-        "title": "Zero-Sicherung importieren"
+        "row": "Aus einer Backup-Datei wiederherstellen",
+        "title": "Zero-Backup importieren"
       },
-      "invalid-backup": "Diese Datei ist keine gültige Zero-Sicherung.",
-      "pick-backup": "Wählen Sie ein Zero-Sicherungsarchiv",
-      "wizard-title": "Zero-Sicherung importieren",
+      "invalid-backup": "Diese Datei ist kein gültiges Zero-Backup.",
+      "pick-backup": "Zero-Backup-Archiv auswählen",
+      "wizard-title": "Zero-Backup importieren",
       "platform": "Plattform",
       "platform-limitations": {
         "paths": "Installationspfade von einem anderen Betriebssystem sind meistens ungültig. Importierte Spiele müssen daher eventuell neu installiert oder ihre Pfade in den nächsten Schritten korrigiert werden.",
@@ -2047,7 +2047,7 @@
       },
       "stopInstall": {
         "keepInstalling": "Installation fortsetzen",
-        "message": "Möchtest du die heruntergeladenen Dateien behalten, um später fortzufahren, oder sie löschen, um Speicherplatz freizugeben?",
+        "message": "Behalte die bisher heruntergeladenen Dateien, um später fortzufahren, oder lösche sie, um Speicherplatz freizugeben.",
         "title": "Installation abbrechen?",
         "stopDeleteFiles": "Anhalten und Dateien löschen",
         "stopKeepFiles": "Anhalten und Dateien behalten",
@@ -2082,8 +2082,8 @@
         "title": "Startoption auswählen ({{seconds}}s)"
       },
       "sync": {
-        "force_download_warning": "Lokale Speicherstände werden gelöscht. Möchtest du trotzdem fortfahren?",
-        "force_upload_warning": "Cloud-Speicherstände werden überschrieben. Möchtest du trotzdem fortfahren?"
+        "force_download_warning": "Lokale Spielstände werden gelöscht. Möchtest du trotzdem fortfahren?",
+        "force_upload_warning": "Cloud-Spielstände werden überschrieben. Möchtest du trotzdem fortfahren?"
       },
       "ok": "OK",
       "offline_warning": {
@@ -2100,7 +2100,7 @@
       "finish": "Abschließen",
       "force_update": "Aktualisierung erzwingen, falls verfügbar",
       "force-innstall": "Installation erzwingen",
-      "hide_game": "Spiel verstecken",
+      "hide_game": "Spiel ausblenden",
       "import": "Spiel importieren",
       "install": "Installieren",
       "no-path-selected": "Kein Pfad ausgewählt",
@@ -2166,7 +2166,7 @@
       "hoursPlayedShort": "{{hours}} Stunden",
       "about": "Über das Spiel",
       "installation": "Installation",
-      "logoAlt": "{{title}} Logo",
+      "logoAlt": "Logo von {{title}}",
       "backgroundAlt": "Hintergrundbild von {{title}}",
       "showMore": "Mehr anzeigen",
       "screenshotAlt": "Screenshot {{index}} von {{title}}",
@@ -2300,7 +2300,7 @@
       "title": "Du bist NICHT angemeldet",
       "amazon": "Du bist nicht mit einem Amazon-Konto in Zero angemeldet. Verwende zum Anmelden nicht die Store-Seite, sondern klicke stattdessen auf die folgende Schaltfläche:",
       "zoom": "Du bist nicht mit einem Zoom-Konto in Zero angemeldet. Verwende zum Anmelden nicht die Store-Seite, sondern klicke stattdessen auf die folgende Schaltfläche:",
-      "humble-bundle": "Du bist mit keinem Humble Bundle-Account in Zero angemeldet. Verwende nicht die Store-Seite, um dich anzumelden, sondern klicke stattdessen auf die folgende Schaltfläche:"
+      "humble-bundle": "Du bist mit keinem Humble-Bundle-Konto in Zero angemeldet. Verwende nicht die Store-Seite, um dich anzumelden, sondern klicke stattdessen auf die folgende Schaltfläche:"
     },
     "report_problem": "Ein Problem bei der Ausführung dieses Spiels melden",
     "sdl": {
