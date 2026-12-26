@@ -895,7 +895,6 @@
         "enableUpscaling": "Ativar ampliação de resolução (upscaling)",
         "missingMsg": "Não foi possível encontrar o gamescope no PATH. Instale-o ou adicione-o no PATH.",
         "enableForceGrabCursor": "Forçar a captura do cursor",
-        "warningFlatpak": "Não conseguimos encontrar uma versão compatível do Gamescope. Instale o Gamescope pelo Flatpak com o runtime {{runtimeVersion}} e reinicie o Zero.",
         "enableHDR": "Ativar o HDR",
         "additionalOptionsDocs": "Ver a documentação do gamescope",
         "additionalOptionsWarning": "As opções são passadas ao gamescope como estão. Opções inválidas ou sem suporte podem impedir o jogo de iniciar.",
@@ -1034,7 +1033,7 @@
       "experimental_features_description": {
         "cometSupport": "Ativa recursos do GOG Galaxy, como conquistas e multijogador",
         "enableHelp": "Mostra no aplicativo uma ajuda sobre a configuração sob o cursor",
-        "steamExperimentalSupport": "Ativa a integração com a Steam no macOS e no Flatpak. Ela ainda é instável e pode não funcionar corretamente."
+        "steamExperimentalSupport": "Ativa a integração com a Steam no macOS. Ela ainda é instável e pode não funcionar corretamente."
       },
       "framelessWindow": {
         "description": "Oculta a barra de título do sistema e usa os botões de janela do Zero"
@@ -1198,19 +1197,9 @@
       "copyToClipboard": "Copiar todas as configurações para a área de transferência",
       "default_hint": "As mudanças nesta seção só valem como padrão ao instalar jogos. Para mudar as configurações de um jogo já instalado, use o botão \"Configurações\" na página do jogo.",
       "eacRuntime": {
-        "gameModeRequired": {
-          "message": "O runtime do EAC precisa do GameMode para funcionar no Flatpak. Ativar agora?",
-          "title": "GameMode necessário"
-        },
         "name": "Runtime do EasyAntiCheat (legado)",
         "hint": "Runtime antigo para jogos protegidos com EasyAntiCheat",
         "installing": "Instalando o runtime do EAC..."
-      },
-      "gameMode": {
-        "eacRuntimeEnabled": {
-          "message": "O runtime do EAC está ativado e não funciona corretamente sem o GameMode. Deseja desativar o runtime do EAC e o GameMode?",
-          "title": "Runtime do EAC ativado"
-        }
       },
       "log": {
         "long-log-hint": "Log truncado, as últimas 1000 linhas são mostradas!"
@@ -1242,7 +1231,6 @@
         "os": "Sistema operacional",
         "gpu": "GPU",
         "osVersion": "Versão {{versionNumber}}",
-        "osNameFlatpak": "{{osName}} (dentro do Flatpak)",
         "systemModel": "Modelo do sistema",
         "memory": "Memória",
         "copyToClipboard": "Copiar para área de transferência",
@@ -2279,7 +2267,6 @@
         "disabled_installation": "Este jogo usa um antitrapaça que não é compatível com seu sistema operacional ou cujo suporte não foi ativado pelos desenvolvedores do jogo. Isso significa que os recursos multijogador não funcionarão e que não há nada que você (ou a equipe do Zero) possa fazer.<br /><br />Para instalar este jogo e tentar mesmo assim, vá para Configurações, Avançado e marque a opção que permite instalar jogos com antitrapaça quebrado ou negado.<br /><br />Não há solução para isso e você corre o risco de ser banido do jogo.",
         "ok": "OK"
       },
-      "flatpak-path-not-writtable": "Erro: o sandbox não tem acesso a este caminho, ocorrerá perda de dados.",
       "tabs": {
         "installation": "Instalação",
         "ariaLabel": "Seções da instalação",

@@ -406,7 +406,7 @@ export const ExperimentalFeatures = () => {
     'cometSupport'
   ]
 
-  if (window.platform === 'darwin' || window.isFlatpak) {
+  if (window.platform === 'darwin') {
     FEATURES.push('steamExperimentalSupport')
   }
 

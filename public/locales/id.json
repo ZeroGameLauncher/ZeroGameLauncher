@@ -891,7 +891,6 @@
         "enableForceGrabCursor": "Aktifkan Paksa Pengambilan Kursor",
         "enableUpscaling": "Mengaktifkan Peningkatan Skala",
         "missingMsg": "Kami tidak dapat menemukan gamescope di PATH. Instal atau tambahkan ke PATH.",
-        "warningFlatpak": "Kami tidak dapat menemukan versi Gamescope yang kompatibel. Instal paket flatpak Gamescope dengan runtime {{runtimeVersion}} dan mulai ulang Zero.",
         "enableHDR": "Aktifkan HDR",
         "additionalOptionsDocs": "Baca dokumentasi gamescope",
         "additionalOptionsWarning": "Opsi diteruskan ke gamescope apa adanya. Opsi yang tidak valid dapat mencegah gim berjalan.",
@@ -1042,7 +1041,7 @@
       "experimental_features_description": {
         "cometSupport": "Aktifkan fitur GOG Galaxy seperti pencapaian dan multipemain",
         "enableHelp": "Tampilkan panel bantuan yang menjelaskan pengaturan di bawah kursor",
-        "steamExperimentalSupport": "Aktifkan integrasi Steam di macOS dan Flatpak. Masih belum stabil dan mungkin tidak berfungsi dengan benar."
+        "steamExperimentalSupport": "Aktifkan integrasi Steam di macOS. Masih belum stabil dan mungkin tidak berfungsi dengan benar."
       },
       "framelessWindow": {
         "description": "Sembunyikan bilah judul sistem dan pakai tombol jendela Zero"
@@ -1206,19 +1205,9 @@
       "copyToClipboard": "Salin Semua Pengaturan ke Papan Klip",
       "default_hint": "Perubahan di bagian ini hanya berlaku sebagai nilai bawaan saat menginstal gim. Jika Anda ingin mengubah pengaturan gim yang sudah terinstal, gunakan tombol Pengaturan di halaman gim.",
       "eacRuntime": {
-        "gameModeRequired": {
-          "message": "GameMode dibutuhkan untuk menjalankan EAC runtime di Flatpak. Apakah Anda ingin menghidupkannya sekarang?",
-          "title": "GameMode dibutuhkan"
-        },
         "installing": "Menginstal EAC Runtime...",
         "hint": "Runtime lama untuk gim yang dilindungi EasyAntiCheat",
         "name": "Runtime EasyAntiCheat (lama)"
-      },
-      "gameMode": {
-        "eacRuntimeEnabled": {
-          "message": "EAC runtime aktif, tetapi tidak akan berfungsi dengan benar tanpa GameMode. Apakah Anda ingin mematikan EAC runtime dan GameMode?",
-          "title": "EAC runtime dihidupkan"
-        }
       },
       "log": {
         "long-log-hint": "Log terpotong, 1000 baris terakhir akan ditampilkan!"
@@ -1288,7 +1277,6 @@
         "gpu": "GPU",
         "memory": "Memori",
         "os": "Sistem Operasi",
-        "osNameFlatpak": "{{osName}} (di dalam Flatpak)",
         "osVersion": "Versi {{versionNumber}}",
         "systemModel": "Model Sistem",
         "cpuCores": "{{numOfCores}} inti",
@@ -2279,7 +2267,6 @@
         "multiplayer_message": "Dukungan anticheat rusak atau ditolak. Gim mungkin bisa dibuka namun fitur multipemain tidak akan bekerja. Apakah Anda tetap ingin menginstalnya?",
         "ok": "Oke"
       },
-      "flatpak-path-not-writtable": "Kesalahan: sandbox tidak memiliki akses ke lokasi ini, data akan hilang.",
       "tabs": {
         "dlcs": "DLC",
         "installation": "Pemasangan",

@@ -655,7 +655,6 @@
         "enableLimiter": "Įjungti kadrų per sekundę ribotuvą",
         "enableUpscaling": "Įjungti mastelio didinimą",
         "enableForceGrabCursor": "Įjungti priverstinį žymeklio sugriebimą",
-        "warningFlatpak": "Neradome palaikomos „Gamescope“ versijos. Įdiekite „Gamescope“ „flatpak“ paketą su {{runtimeVersion}} vykdymo aplinka ir paleiskite „Zero“ iš naujo.",
         "enableHDR": "Įjungti „HDR“",
         "additionalOptionsDocs": "Skaityti gamescope dokumentaciją",
         "additionalOptionsWarning": "Parinktys perduodamos gamescope tokios, kokios yra. Dėl netinkamų parinkčių žaidimas gali nepasileisti.",
@@ -843,7 +842,7 @@
       "experimental_features_description": {
         "cometSupport": "Įjungti „GOG Galaxy“ funkcijas, tokias kaip pasiekimai ir žaidimas su kitais",
         "enableHelp": "Programoje rodyti nustatymo, ant kurio užvesta pelė, paaiškinimą",
-        "steamExperimentalSupport": "Įjungti „Steam“ integraciją „macOS“ ir „Flatpak“. Ji dar nestabili ir gali veikti netinkamai."
+        "steamExperimentalSupport": "Įjungti „Steam“ integraciją „macOS“. Ji dar nestabili ir gali veikti netinkamai."
       },
       "framelessWindow": {
         "description": "Slėpti sistemos pavadinimo juostą ir naudoti Zero lango mygtukus"
@@ -1036,7 +1035,6 @@
         "cpu": "„CPU“",
         "memory": "Atmintis",
         "copyToClipboard": "Kopijuoti į iškarpinę",
-        "osNameFlatpak": "{{osName}} („Flatpak“ viduje)",
         "steamDeck": "„Steam Deck {{model}}“",
         "cpuCores": "Branduolių: {{numOfCores}}",
         "memoryPercent": "Naudojama {{percentUsed}} %",
@@ -1048,10 +1046,6 @@
       "eacRuntime": {
         "name": "„EasyAntiCheat“ vykdymo aplinka (senoji)",
         "installing": "Įdiegiama EAC vykdymo aplinka...",
-        "gameModeRequired": {
-          "title": "Reikalinga „GameMode“",
-          "message": "Kad „EAC“ vykdymo aplinka veiktų su „Flatpak“, reikalinga „GameMode“. Ar norite ją įjungti dabar?"
-        },
         "hint": "Senoji aplinka žaidimams su „EasyAntiCheat“ apsauga"
       },
       "open-config-file": "Atidaryti konfigūracijos failą",
@@ -1074,12 +1068,6 @@
       "saves": {
         "not_supported": "Šis žaidimas nepalaiko debesies išsaugojimų.",
         "gog_linux_native_warning": "„Linux“ sistemai sukurti žaidimai nepalaiko „GOG“ debesies išsaugojimų funkcijos. Naudokite „Windows“ versiją tam."
-      },
-      "gameMode": {
-        "eacRuntimeEnabled": {
-          "message": "„EAC“ vykdymo aplinka įjungta, bet be „GameMode“ ji tinkamai neveiks. Ar norite išjungti „EAC“ vykdymo aplinką ir „GameMode“?",
-          "title": "Įjungta EAC vykdymo aplinka"
-        }
       },
       "launchOptions": "Paleidimo parinktys",
       "legacy_warning": "Įspėjimas: šie nustatymai yra pasenę arba skirti tik senesnėms „Proton“ / „Wine“ versijoms. Jie palikti trikčių šalinimui.",
@@ -2302,7 +2290,6 @@
       "path-not-writtable": "Įspėjimas: į šį kelią gali būti neįmanoma rašyti.",
       "space-after-install": "Po įdiegimo",
       "wineprefix": "„Wine“ prefiksas",
-      "flatpak-path-not-writtable": "Klaida: smėlio dėžė neturi prieigos prie šio kelio, duomenys bus prarasti.",
       "tabs": {
         "dlcs": "DLC",
         "installation": "Diegimas",

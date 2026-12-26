@@ -159,15 +159,7 @@ const Gamescope = () => {
   }
 
   if (!isInstalled) {
-    return (
-      <Alert variant="error">
-        {window.isFlatpak
-          ? t('setting.gamescope.warningFlatpak', {
-              runtimeVersion: window.flatpakRuntimeVersion
-            })
-          : t('setting.gamescope.missingMsg')}
-      </Alert>
-    )
+    return <Alert variant="error">{t('setting.gamescope.missingMsg')}</Alert>
   }
 
   const upscaleMethods = [

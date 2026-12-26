@@ -900,7 +900,6 @@
         "enableUpscaling": "Activer la mise à l'échelle",
         "missingMsg": "Gamescope n'a pas pu être trouvé en suivant la variable PATH définie. Installez-le ou ajoutez-le manuellement à ladite variable.",
         "enableForceGrabCursor": "Activer « Force Grab Cursor »",
-        "warningFlatpak": "Nous n'avons pas pu trouver une version de Gamescope compatible. Installez le paquet flatpak Gamescope avec l'environnement d'exécution {{runtimeVersion}} et redémarrez Zero.",
         "enableHDR": "Activer le HDR",
         "additionalOptionsDocs": "Consulter la documentation de gamescope",
         "additionalOptionsWarning": "Les options sont transmises telles quelles à gamescope. Des options invalides ou non prises en charge peuvent empêcher le jeu de se lancer.",
@@ -1060,7 +1059,7 @@
       "experimental_features_description": {
         "cometSupport": "Activer les fonctions de GOG Galaxy comme les succès et le multijoueur",
         "enableHelp": "Afficher dans l'application une aide sur le paramètre survolé",
-        "steamExperimentalSupport": "Activer l'intégration de Steam sous macOS et Flatpak. Elle est encore instable et peut ne pas fonctionner correctement."
+        "steamExperimentalSupport": "Activer l'intégration de Steam sous macOS. Elle est encore instable et peut ne pas fonctionner correctement."
       },
       "framelessWindow": {
         "description": "Masquer la barre de titre du système et utiliser les boutons de fenêtre de Zero"
@@ -1197,19 +1196,9 @@
       "copyToClipboard": "Copier tous les paramètres dans le presse-papier",
       "default_hint": "Les paramètres de cette section ne servent que de valeurs par défaut lors de l'installation des jeux. Si vous voulez changer les paramètres d'un jeu déjà installé, utilisez le bouton « Paramètres » sur la page de ce jeu.",
       "eacRuntime": {
-        "gameModeRequired": {
-          "message": "GameMode est requis pour que l'environnement EAC fonctionne avec Flatpak. Voulez-vous l'activer maintenant ?",
-          "title": "GameMode requis"
-        },
         "installing": "Installation de l'environnement EAC...",
         "name": "Environnement anti-triche EasyAntiCheat (ancien)",
         "hint": "Ancien environnement pour les jeux protégés par EasyAntiCheat"
-      },
-      "gameMode": {
-        "eacRuntimeEnabled": {
-          "message": "L'environnement EAC est activé, mais il ne fonctionnera pas correctement sans GameMode. Voulez-vous désactiver l'environnement EAC et GameMode ?",
-          "title": "L'environnement EAC est activé"
-        }
       },
       "log": {
         "long-log-hint": "Rapport tronqué, seules les 1000 dernières lignes sont affichées !"
@@ -1240,7 +1229,6 @@
         "gpuDriver": "Pilote : {{driverVersion}}",
         "os": "Système d'exploitation",
         "gpu": "Processeur graphique",
-        "osNameFlatpak": "{{osName}} (à l'intérieur de Flatpak)",
         "memory": "Mémoire vive",
         "copyToClipboard": "Copier dans le presse-papier",
         "systemModel": "Modèle du système",
@@ -2265,7 +2253,6 @@
         "ok": "Entendu",
         "disabled_installation": "Ce jeu utilise un logiciel anti-triche qui n’est pas compatible avec votre système d’exploitation ou n’a pas été activé par ses développeurs. Cela signifie que les éléments multijoueurs ne fonctionneront pas et qu’il n'y a rien que vous puissiez faire pour y remédier (les membres de l’équipe de Zero non plus). <br /><br />Pour installer ce jeu et l’essayer quand même, rendez-vous sur la page des paramètres avancés puis cochez l’option permettant d’autoriser l’installation de jeux comportant un dispositif anti-triche incompatible ou délaissé par ses développeurs. <br /><br />Veuillez noter qu’il n'existe pas de solution à ce problème et que vous risquez d’être banni du jeu."
       },
-      "flatpak-path-not-writtable": "Erreur : le bac à sable n'a pas accès à ce répertoire, des données seront perdues.",
       "steam-no-libraries": "Aucun dossier de bibliothèque Steam trouvé. Ajoutez d'abord un lecteur dans Steam.",
       "steam-path": "Répertoire d'installation (bibliothèque Steam)",
       "linux-arm-native-warning": "Les jeux Linux natifs sont compilés pour l'architecture x86_64 et nécessitent un émulateur tel que FEX pour fonctionner sur ARM. Installer la version Windows est recommandé.",

@@ -430,7 +430,6 @@
         "enableLimiter": "Cumasaigh Teorannóir FPS",
         "enableUpscaling": "Cumasaigh uasscálú",
         "missingMsg": "Ní raibh muid in ann Gamescope a aimsiú ar an PATH. Suiteáil é nó cuir leis an PATH é.",
-        "warningFlatpak": "Ní bhfuaireamar leagan comhoiriúnach de Gamescope. Suiteáil pacáiste flatpak Gamescope le ham-rith {{runtimeVersion}} agus atosaigh Zero.",
         "enableHDR": "Cumasaigh HDR",
         "additionalOptionsWarning": "Cuirtear roghanna ar aghaidh chuig gamescope mar atá siad. D’fhéadfadh sé nach n-éireoidh leis an gcluiche tosú má úsáidtear bratacha nach bhfuil bailí nó nach dtacaítear leo.",
         "additionalOptionsDocs": "Seiceáil doiciméadú gamescope",
@@ -579,7 +578,7 @@
       "experimental_features_description": {
         "cometSupport": "Cumasaigh gnéithe GOG Galaxy, ar nós éachtaí agus ilimreora",
         "enableHelp": "Taispeáin painéal cabhrach laistigh den aip a mhíníonn an socrú a bhfuil an cúrsóir os a chionn",
-        "steamExperimentalSupport": "Cumasaigh comhtháthú Steam ar macOS agus Flatpak. Tá sé éagobhsaí fós agus seans nach n-oibreoidh sé i gceart."
+        "steamExperimentalSupport": "Cumasaigh comhtháthú Steam ar macOS. Tá sé éagobhsaí fós agus seans nach n-oibreoidh sé i gceart."
       },
       "framelessWindow": {
         "description": "Folaigh an barra teidil dúchais agus bain úsáid as rialuithe fuinneoige Zero féin"
@@ -1295,19 +1294,9 @@
       },
       "default_hint": "Ní bhaineann athruithe sa chuid seo ach le luachanna réamhshocraithe agus cluichí á suiteáil. Más mian leat socruithe cluiche atá suiteáilte cheana féin a athrú, bain úsáid as an gcnaipe Socruithe ar leathanach an chluiche.",
       "eacRuntime": {
-        "gameModeRequired": {
-          "message": "Tá GameMode riachtanach chun go n-oibreoidh am rith EAC ar Flatpak. Ar mhaith leat é a chumasú anois?",
-          "title": "Tá GameMode riachtanach"
-        },
         "installing": "Ag suiteáil EAC Runtime...",
         "name": "Am rite EasyAntiCheat (seanleagan)",
         "hint": "Timpeallacht rite oidhreachta do chluichí atá cosanta le EasyAntiCheat"
-      },
-      "gameMode": {
-        "eacRuntimeEnabled": {
-          "message": "Tá an t-am rith EAC cumasaithe, rud nach bhfeidhmeoidh i gceart gan GameMode. Ar mhaith leat an t-am rith EAC agus GameMode a dhíchumasú?",
-          "title": "Am rith EAC cumasaithe"
-        }
       },
       "gamescope": {
         "searchMsg": "Ag cuardach comhad inrite gamescope."
@@ -1346,7 +1335,6 @@
         "gpuDriver": "Tiománaí: {{driverVersion}}",
         "memory": "Cuimhne",
         "os": "Córas oibriúcháin",
-        "osNameFlatpak": "{{osName}} (taobh istigh de Flatpak)",
         "osVersion": "Leagan {{versionNumber}}",
         "systemModel": "Samhail Chórais",
         "cpuCores": "{{numOfCores}} croíleacán",
@@ -2348,7 +2336,6 @@
         "disabled_installation": "Úsáideann an cluiche seo bogearraí frith-chaimiléireachta nach bhfuil comhoiriúnach le do chóras oibriúcháin nó níor chuir forbróirí an chluiche an tacaíocht ar chumas. Ciallaíonn sé seo nach n-oibreoidh na gnéithe il-imreora, agus níl aon rud is féidir leatsa (ná le foireann Zero) a dhéanamh faoi.<br /><br />Chun an cluiche seo a shuiteáil agus triail a bhaint as ar aon nós, téigh go Socruithe, Ardleibhéil, agus seiceáil an rogha chun suiteáil cluichí a cheadú le frith-chaimiléireachta briste nó diúltaithe.<br /><br />Tabhair faoi deara nach bhfuil aon réiteach ann don fhadhb seo agus go mbeidh baol ann go gcuirfear cosc ort sa chluiche."
       },
       "disk-space-left": "Spás atá ar Fáil",
-      "flatpak-path-not-writtable": "Earráid: níl rochtain ag an mbosca gainimh ar an gcosán seo, caillfear sonraí.",
       "not-enough-disk-space": "Gan dóthain spáis diosca",
       "path": "Roghnaigh Cosán Suiteála",
       "path-not-writtable": "Rabhadh: b'fhéidir nach féidir an cosán a scríobh.",

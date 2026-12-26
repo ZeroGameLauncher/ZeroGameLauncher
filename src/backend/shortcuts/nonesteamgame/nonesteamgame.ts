@@ -28,13 +28,8 @@ import { notify, showDialogBoxModalAuto } from '../../dialog'
 import { GlobalConfig } from '../../config'
 import { getWikiGameInfo } from 'backend/wiki_game_info/wiki_game_info'
 import { tsStore } from 'backend/constants/key_value_stores'
-import { userHome } from 'backend/constants/paths'
 import { portableRoot, zeroExe } from 'backend/constants/portable'
-import {
-  isAppImage,
-  isFlatpak,
-  isSteamDeckGameMode
-} from 'backend/constants/environment'
+import { isSteamDeckGameMode } from 'backend/constants/environment'
 import { isSteamRunning } from './steamProcess'
 import {
   addNonSteamGameViaUrlHandler,
@@ -269,19 +264,9 @@ function startsThisProgram(
  */
 function buildShortcutEntryConfig(gameInfo: GameInfo) {
   const ourExePath = zeroExe()
-  let exe = `"${ourExePath}"`
-  let startDir = `"${dirname(ourExePath)}"`
-
-  if (isFlatpak) {
-    exe = `"flatpak"`
-    startDir = `"${userHome}"`
-  } else if (isAppImage) {
-    exe = `"${process.env.APPIMAGE}"`
-    startDir = `"${dirname(process.env.APPIMAGE!)}"`
-  }
-
+  const exe = `"${ourExePath}"`
+  const startDir = `"${dirname(ourExePath)}"`
   const launchOptions = [
-    ...(isFlatpak ? ['run', process.env.FLATPAK_ID] : []),
     '--no-gui',
     // The starter adds this itself where it is needed
     ...(portableRoot ? [] : ['--no-sandbox']),

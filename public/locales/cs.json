@@ -902,7 +902,6 @@
         "enableUpscaling": "Povolit upscaling",
         "missingMsg": "V PATH jsme gamescope nenašli. Nainstalujte jej nebo jej přidejte do PATH.",
         "enableForceGrabCursor": "Povolit vynucení uchopení kurzoru",
-        "warningFlatpak": "Nenašli jsme kompatibilní verzi Gamescope. Nainstalujte balíček flatpak Gamescope s runtime {{runtimeVersion}} a restartujte Zero.",
         "enableHDR": "Zapnout HDR",
         "additionalOptionsWarning": "Parametry se předávají do gamescope v nezměněné podobě. Neplatné nebo nepodporované parametry mohou zabránit spuštění hry.",
         "additionalOptionsDocs": "Podívejte se do dokumentace k Gamescope",
@@ -981,7 +980,7 @@
       "experimental_features_description": {
         "cometSupport": "Aktivujte funkce GOG Galaxy, jako jsou achievementy a multiplayer",
         "enableHelp": "Zobrazit panel nápovědy v aplikaci s vysvětlením nastavení, nad kterým se právě nachází kurzor",
-        "steamExperimentalSupport": "Zapne integraci se Steamem na macOS a Flatpaku. Je zatím nestabilní a nemusí fungovat správně."
+        "steamExperimentalSupport": "Zapne integraci se Steamem na macOS. Je zatím nestabilní a nemusí fungovat správně."
       },
       "framelessWindow": {
         "description": "Skrýt nativní lištu s názvem okna a použít vlastní ovládací prvky okna Zero"
@@ -1210,19 +1209,9 @@
       "copyToClipboard": "Kopírovat všechna nastavení do schránky",
       "default_hint": "Změny v této části platí pouze jako výchozí hodnoty při instalaci her. Pokud chcete změnit nastavení již nainstalované hry, použijte tlačítko Nastavení na stránce hry.",
       "eacRuntime": {
-        "gameModeRequired": {
-          "message": "Ke správné funkci EAC runtime na Flatpaku je vyžadován GameMode. Chcete jej nyní povolit?",
-          "title": "Je vyžadován GameMode"
-        },
         "installing": "Instaluji EAC Runtime...",
         "name": "Runtime EasyAntiCheat (starší verze)",
         "hint": "Starší runtime pro hry chráněné systémem EasyAntiCheat"
-      },
-      "gameMode": {
-        "eacRuntimeEnabled": {
-          "message": "Je povolen EAC runtime, který bez GameMode nebude fungovat správně. Chcete vypnout běhové prostředí EAC a GameMode?",
-          "title": "EAC runtime povolen"
-        }
       },
       "log": {
         "long-log-hint": "Protokol je zkrácen, zobrazeno je posledních 1000 řádků!"
@@ -1253,7 +1242,6 @@
         "gpuDriver": "Ovladač: {{driverVersion}}",
         "os": "Operační systém",
         "osVersion": "Verze {{versionNumber}}",
-        "osNameFlatpak": "{{osName}} (uvnitř Flatpaku)",
         "systemModel": "Model systému",
         "memory": "Paměť",
         "copyToClipboard": "Zkopírovat do schránky",
@@ -2321,7 +2309,6 @@
         "disabled_installation": "Tato hra používá anticheat program, který není kompatibilní s vaším operačním systémem, nebo vývojáři hry nepovolili jeho podporu. To znamená, že funkce pro více hráčů nebudou fungovat a vy (ani tým Zero) s tím nemůžete nic udělat.<br /><br />Chcete-li tuto hru přesto nainstalovat a vyzkoušet, přejděte do Nastavení, Pokročilé a zaškrtněte možnost povolit instalaci her s nefunkčním nebo zakázaným anticheatem.<br /><br />Upozorňujeme, že pro tuto situaci neexistuje žádné řešení a riskujete, že budete ve hře zablokováni.",
         "ok": "OK"
       },
-      "flatpak-path-not-writtable": "Chyba: sandbox nemá přístup k této cestě, dojde ke ztrátě dat.",
       "free": "volné",
       "steam-no-libraries": "Nebyly nalezeny žádné složky knihovny Steam. Nejprve přidejte disk ve Steamu.",
       "steam-path": "Cesta k instalaci (knihovna Steam)",

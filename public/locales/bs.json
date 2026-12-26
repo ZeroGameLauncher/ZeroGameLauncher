@@ -911,7 +911,7 @@
       "experimental_features_description": {
         "cometSupport": "Omogući funkcije GOG Galaxyja kao što su dostignuća i igra za više igrača",
         "enableHelp": "Prikaži ploču pomoći koja objašnjava postavku ispod pokazivača",
-        "steamExperimentalSupport": "Omogući integraciju sa Steamom na macOS-u i Flatpaku. Još je nestabilna i možda neće raditi ispravno."
+        "steamExperimentalSupport": "Omogući integraciju sa Steamom na macOS-u. Još je nestabilna i možda neće raditi ispravno."
       },
       "fsr4Upgrade": "Nadogradi FSR 3.1 na FSR 4",
       "fsr4Upgrade-description": "Zamijeni FSR 3.1 DLL igre s FSR 4 kad je podržano",
@@ -928,7 +928,6 @@
         "enableUpscaling-description": "Pokreni igru ispod izvorne razlučivosti i povećaj je",
         "enableForceGrabCursor": "Prisilno zadrži pokazivač",
         "enableHDR": "Omogući HDR",
-        "warningFlatpak": "Nije pronađena kompatibilna verzija gamescopea. Instaliraj flatpak paket gamescope s okruženjem {{runtimeVersion}} i ponovo pokreni Zero.",
         "enableLimiter": "Omogući FPS ograničivač",
         "enableUpscaling": "Omogući povećanje razlučivosti",
         "missingMsg": "Gamescope nije pronađen u PATH-u. Instaliraj ga ili dodaj u PATH."
@@ -1144,19 +1143,9 @@
       "copiedToClipboard": "Kopirano u međuspremnik!",
       "copyToClipboard": "Kopirajte sve postavke u međuspremnik",
       "eacRuntime": {
-        "gameModeRequired": {
-          "message": "GameMode je neophodan da EAC runtime radi na Flatpaku. Želite li ga sada omogućiti?",
-          "title": "Potreban je GameMode"
-        },
         "installing": "Instaliranje EAC Runtime...",
         "hint": "Staro okruženje za igre zaštićene EasyAntiCheatom",
         "name": "EasyAntiCheat okruženje (staro)"
-      },
-      "gameMode": {
-        "eacRuntimeEnabled": {
-          "message": "EAC Runtime je omogućen, ali neće ispravno funkcionirati bez GameModea. Želite li onemogućiti EAC Runtime i GameMode?",
-          "title": "EAC Runtime je omogućen"
-        }
       },
       "log": {
         "long-log-hint": "Zapisnik skraćen, prikazano je zadnjih 1000 redova!"
@@ -1223,7 +1212,6 @@
         "memoryUsage": "{{usedGib}} od {{totalGib}}",
         "osVersion": "Verzija {{versionNumber}}",
         "gpuDriver": "Upravljački program: {{driverVersion}}",
-        "osNameFlatpak": "{{osName}} (unutar Flatpaka)",
         "memory": "Memorija",
         "os": "Operacijski sistem",
         "systemModel": "Model sistema"
@@ -2329,8 +2317,7 @@
       "linux-arm-native-warning": "Linux igre izrađene su za x86_64 i na ARM-u trebaju emulator poput FEX-a. Preporučuje se instalacija Windows verzije.",
       "steam-no-libraries": "Mape Steam biblioteke nisu pronađene. Prvo dodaj pogon u Steamu.",
       "steam-path": "Staza instalacije (Steam biblioteka)",
-      "steam-single-library": "Ova će igra biti instalirana u tvoju Steam biblioteku",
-      "flatpak-path-not-writtable": "Pogreška: nije odobren sandbox pristup ovoj stazi, doći će do gubitka podataka."
+      "steam-single-library": "Ova će igra biti instalirana u tvoju Steam biblioteku"
     },
     "label": {
       "game": {

@@ -2,7 +2,7 @@ import { join, sep } from 'path'
 import { existsSync } from 'graceful-fs'
 import { logError, logWarning, LogPrefix } from 'backend/logger'
 import { GlobalConfig } from 'backend/config'
-import { isFlatpak, isMac, isWindows } from 'backend/constants/environment'
+import { isMac, isWindows } from 'backend/constants/environment'
 import { getAureliaBin } from 'backend/utils'
 import type { InstallPlatform } from 'common/types'
 import type { SteamDataKind } from 'common/types/steam'
@@ -20,13 +20,13 @@ function hasAureliaBinary(): boolean {
   return existsSync(dir ? join(dir, bin) : bin)
 }
 
-// macOS and Flatpak stay experimental until enabled in Advanced settings
+// macOS stays experimental until enabled in Advanced settings
 export function isSteamSupported(): boolean {
-  if (!isFlatpak && !isMac) return true
+  if (!isMac) return true
   const experimental =
     GlobalConfig.get().getSettings().experimentalFeatures
       ?.steamExperimentalSupport === true
-  return experimental && (!isMac || hasAureliaBinary())
+  return experimental && hasAureliaBinary()
 }
 
 export function describeError(error: unknown): string {

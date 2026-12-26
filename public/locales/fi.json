@@ -938,7 +938,6 @@
         "enableUpscaling": "Ota käyttöön ylösskaalaus",
         "missingMsg": "Emme löytäneet Gamescopea PATH-ympäristömuuttujassa. Asenna Gamescope, tai lisää se PATH-ympäristömuuttujaan.",
         "enableForceGrabCursor": "Ota käyttöön kursorin pakotettu kaappaus",
-        "warningFlatpak": "Emme löytäneet yhteensopivaa versiota Gamescopesta. Asenna Gamescopen flatpak-paketti ajoympäristöllä {{runtimeVersion}} ja uudelleenkäynnistä Zero.",
         "enableHDR": "Ota käyttöön HDR",
         "additionalOptionsDocs": "Lue gamescopen ohjeet",
         "additionalOptionsWarning": "Valinnat välitetään gamescopelle sellaisinaan. Virheelliset valinnat voivat estää pelin käynnistymisen.",
@@ -1046,7 +1045,7 @@
       "experimental_features_description": {
         "cometSupport": "Ota käyttöön GOG Galaxyn ominaisuuksia, kuten saavutukset ja moninpeli",
         "enableHelp": "Näytä sovelluksessa ohje osoittimen alla olevasta asetuksesta",
-        "steamExperimentalSupport": "Ota Steam-integraatio käyttöön macOS:ssä ja Flatpakissa. Se on vielä epävakaa eikä välttämättä toimi oikein."
+        "steamExperimentalSupport": "Ota Steam-integraatio käyttöön macOS:ssä. Se on vielä epävakaa eikä välttämättä toimi oikein."
       },
       "framelessWindow": {
         "description": "Piilota järjestelmän otsikkorivi ja käytä Zeron omia painikkeita"
@@ -1211,19 +1210,9 @@
       "copyToClipboard": "Kopioi kaikki asetukset leikepöydälle",
       "default_hint": "Tämän osion asetukset ovat vain oletusarvoja uusia pelejä asennettaessa. Jos haluat muuttaa jo asennetun pelin asetuksia, käytä pelisivun Asetukset-painiketta.",
       "eacRuntime": {
-        "gameModeRequired": {
-          "message": "GameMode vaaditaan jotta EAC-ajoympäristö toimii Flatpakissa. Haluatko kytkeä sen päälle nyt?",
-          "title": "GameMode vaaditaan"
-        },
         "installing": "Asennetaan EAC-ajoympäristö...",
         "name": "EasyAntiCheat-huijaukseneston ajoympäristö (vanha)",
         "hint": "Vanha ajoympäristö EasyAntiCheatilla suojatuille peleille"
-      },
-      "gameMode": {
-        "eacRuntimeEnabled": {
-          "message": "EAC-ajoympäristö on käytössä, mutta se ei toimi oikein ilman GameModea. Haluatko poistaa EAC-ajoympäristön ja GameModen käytöstä?",
-          "title": "EAC-ajoympäristö on käytössä"
-        }
       },
       "log": {
         "long-log-hint": "Loki typistetty, viimeiset 1000 riviä näytetään!"
@@ -1257,7 +1246,6 @@
         "os": "Käyttöjärjestelmä",
         "gpu": "Näytönohjain",
         "osVersion": "Julkaisu {{versionNumber}}",
-        "osNameFlatpak": "{{osName}} (Flatpakin sisällä)",
         "systemModel": "Järjestelmämalli",
         "memory": "Muisti",
         "copyToClipboard": "Kopioi leikepöydälle",
@@ -2293,7 +2281,6 @@
         "disabled_installation": "Tämä peli käyttää huijauksenestojärjestelmää joka ei ole yhteensopiva käyttöjärjestelmäsi kanssa, tai pelinkehittäjät eivät ole aktivoineet sitä. Tämä tarkoittaa, että moninpeliominaisuudet eivät toimi, etkä sinä (tai Zero-tiimi) voi asialle mitään.<br /><br />Asentaaksesi tämän pelin joka tapauksessa, mene asetuksiin, sieltä Edistyneet-osioon ja salli niiden pelien asennus joissa huijauksenesto on rikki tai muutoin estetty.<br /><br />Huomaa, että tähän ei ole ratkaisua ja saatat saada peliin pelikiellon.",
         "ok": "OK"
       },
-      "flatpak-path-not-writtable": "Virhe: hiekkalaatikolla ei ole pääsyä tähän polkuun, tietoja menetetään.",
       "tabs": {
         "installation": "Asennus",
         "ariaLabel": "Asennuksen osiot",

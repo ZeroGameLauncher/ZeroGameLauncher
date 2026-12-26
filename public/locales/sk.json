@@ -728,8 +728,7 @@
         "enableLimiter-description": "Obmedziť snímkovú frekvenciu cez gamescope",
         "enableUpscaling-description": "Spustiť hru v nižšom ako natívnom rozlíšení a zväčšiť ju",
         "enableForceGrabCursor": "Vynútiť zachytenie kurzora",
-        "enableHDR": "Zapnúť HDR",
-        "warningFlatpak": "Nenašla sa kompatibilná verzia gamescope. Nainštaluj flatpak balík gamescope s prostredím {{runtimeVersion}} a reštartuj Zero."
+        "enableHDR": "Zapnúť HDR"
       },
       "experimental_features": {
         "enableHelp": "Komponent pomoci",
@@ -870,7 +869,7 @@
       "experimental_features_description": {
         "cometSupport": "Zapnúť funkcie GOG Galaxy ako úspechy a hru viacerých hráčov",
         "enableHelp": "Zobraziť panel pomoci s vysvetlením nastavenia pod kurzorom",
-        "steamExperimentalSupport": "Zapnúť integráciu Steamu v macOS a Flatpaku. Je stále nestabilná a nemusí fungovať správne."
+        "steamExperimentalSupport": "Zapnúť integráciu Steamu v macOS. Je stále nestabilná a nemusí fungovať správne."
       },
       "framelessWindow": {
         "description": "Skryť systémový titulkový pruh a použiť tlačidlá okna Zero"
@@ -1147,7 +1146,6 @@
       "systemInformation": {
         "os": "Operačný systém",
         "systemModel": "Model systému",
-        "osNameFlatpak": "{{osName}} (vo vnútri Flatpaku)",
         "osVersion": "Verzia {{versionNumber}}",
         "copyToClipboard": "Skopírovať do schránky",
         "cpu": "CPU",
@@ -1213,10 +1211,6 @@
       "eacRuntime": {
         "hint": "Staré prostredie pre hry chránené EasyAntiCheat",
         "installing": "Inštaluje sa prostredie EAC...",
-        "gameModeRequired": {
-          "message": "Prostredie EAC vo Flatpaku potrebuje GameMode. Chceš ho teraz zapnúť?",
-          "title": "Potrebný je GameMode"
-        },
         "name": "Prostredie EasyAntiCheat (staré)"
       },
       "gamepad": {
@@ -1288,12 +1282,6 @@
         }
       },
       "default_hint": "Zmeny v tejto časti platia iba ako predvolené hodnoty pri inštalácii hier. Pre už nainštalovanú hru použi tlačidlo nastavení na stránke hry.",
-      "gameMode": {
-        "eacRuntimeEnabled": {
-          "message": "Prostredie EAC je zapnuté, no bez GameMode nebude správne fungovať. Chceš vypnúť prostredie EAC aj GameMode?",
-          "title": "Prostredie EAC je zapnuté"
-        }
-      },
       "log": {
         "long-log-hint": "Denník je skrátený, zobrazuje sa posledných 1000 riadkov!"
       },
@@ -2320,7 +2308,6 @@
         "title": "Anticheat nefunkčný/odmietnutý",
         "disabled_installation": "Táto hra používa anticheat, ktorý nie je kompatibilný s tvojím operačným systémom, alebo vývojári hry nezapli podporu. Hra viacerých hráčov preto nebude fungovať a ani ty, ani tím Zero s tým nemôžete nič urobiť.<br /><br />Ak ju napriek tomu chceš nainštalovať a vyskúšať, otvor Nastavenia, Pokročilé a zaškrtni možnosť povoliť inštaláciu hier s nefunkčným alebo odmietnutým anticheatom.<br /><br />Riešenie neexistuje a navyše riskuješ zákaz v hre."
       },
-      "flatpak-path-not-writtable": "Chyba: sandbox nemá prístup k tejto ceste, údaje sa stratia.",
       "tabs": {
         "dlcs": "DLC",
         "installation": "Inštalácia",

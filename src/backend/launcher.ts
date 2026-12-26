@@ -81,7 +81,6 @@ import { tsStore } from './constants/key_value_stores'
 import {
   defaultUmuPath,
   sharedWinePrefix,
-  flatpakHome,
   galaxyCommunicationExePath,
   gamesConfigPath,
   runtimePath,
@@ -97,9 +96,7 @@ import {
   isSteamDeckGameMode,
   isWindows,
   isIntelMac,
-  isSteamDeck,
-  isFlatpak,
-  flatpakRuntimeVersion
+  isSteamDeck
 } from './constants/environment'
 import { formatSystemInfo, getSystemInfo } from './utils/systeminfo'
 import { gameAnticheatInfo, getKnownFixesFor } from './community_data'
@@ -590,12 +587,9 @@ export async function prepareLaunch(
   if (gameSettings.showMangohud && !isSteamDeckGameMode) {
     const mangoHudBin = await searchForExecutableOnPath('mangohud')
     if (!mangoHudBin) {
-      let reason =
+      logWarning(
         'Mangohud is enabled, but `mangohud` executable could not be found on $PATH'
-      if (isFlatpak) {
-        reason = `${reason}. Make sure to install Mangohud's flatpak package with runtime ${flatpakRuntimeVersion} and restart Zero.`
-      }
-      logWarning(reason)
+      )
     } else {
       mangoHudCommand = [mangoHudBin, '--dlsym']
     }
@@ -625,13 +619,9 @@ export async function prepareLaunch(
   if (wantsGamescope && !isSteamDeckGameMode) {
     const gameScopeBin = await searchForExecutableOnPath('gamescope')
     if (!gameScopeBin) {
-      let warningMessage =
+      logWarning(
         'Gamescope is enabled, but `gamescope` executable could not be found on $PATH'
-      if (isFlatpak) {
-        warningMessage = `${warningMessage}. Make sure to install Gamescope's flatpak package with runtime ${flatpakRuntimeVersion}`
-      }
-
-      logWarning(warningMessage)
+      )
     } else {
       gameScopeCommand.push(
         gameScopeBin,
@@ -1065,7 +1055,7 @@ export function setupWineEnvVars(gameSettings: GameSettings, gameId = '0') {
   const ret: Record<string, string> = {}
 
   // Add WINEPREFIX / STEAM_COMPAT_DATA_PATH / CX_BOTTLE
-  const steamInstallPath = join(flatpakHome, '.steam', 'steam')
+  const steamInstallPath = join(userHome, '.steam', 'steam')
   switch (wineVersion.type) {
     case 'wine': {
       ret.WINEPREFIX = winePrefix
@@ -1224,7 +1214,7 @@ export function setupWineEnvVars(gameSettings: GameSettings, gameId = '0') {
     ret.SteamAppId = process.env.SteamAppId || ret.STEAM_COMPAT_APP_ID
     // This sets the name of the log file given when setting PROTON_LOG=1
     ret.SteamGameId = process.env.SteamGameId || `heroic-${gameId}`
-    ret.PROTON_LOG_DIR = flatpakHome
+    ret.PROTON_LOG_DIR = userHome
     if (gameSettings.disableProtonFixes) {
       ret.PROTONFIXES_DISABLE = '1'
     }

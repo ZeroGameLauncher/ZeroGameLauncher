@@ -902,7 +902,7 @@
       "experimental_features_description": {
         "cometSupport": "Nailiyyətlər və çoxoyunçu kimi GOG Galaxy funksiyalarını aktiv et",
         "enableHelp": "Kursorun altındakı parametri izah edən kömək panelini göstər",
-        "steamExperimentalSupport": "macOS və Flatpak-da Steam inteqrasiyasını aktiv et. Hələ qeyri-sabitdir və düzgün işləməyə bilər."
+        "steamExperimentalSupport": "macOS-da Steam inteqrasiyasını aktiv et. Hələ qeyri-sabitdir və düzgün işləməyə bilər."
       },
       "framelessWindow": {
         "description": "Sistem başlıq panelini gizlət və Zero-nun pəncərə düymələrini istifadə et"
@@ -922,7 +922,6 @@
         "enableUpscaling-description": "Oyunu əsas təsvir ölçüsündən aşağıda işlət və böyüt",
         "enableForceGrabCursor": "Kursorun tutulmasını məcburi et",
         "enableHDR": "HDR-i aktiv et",
-        "warningFlatpak": "Uyğun gamescope versiyası tapılmadı. {{runtimeVersion}} mühiti ilə gamescope flatpak paketini quraşdır və Zero-nu yenidən başlat.",
         "enableLimiter": "FPS məhdudlaşdırıcısını aktiv et",
         "enableUpscaling": "Böyütməni aktiv et",
         "missingMsg": "gamescope PATH-da tapılmadı. Onu quraşdır və ya PATH-a əlavə et."
@@ -1142,19 +1141,9 @@
       "copiedToClipboard": "Buferə kopyalandı!",
       "copyToClipboard": "Bütün Parametrləri buferə kopyalayın",
       "eacRuntime": {
-        "gameModeRequired": {
-          "message": "EAC mühitinin Flatpak üzərində işləməsi üçün GameMode tələb olunur. Onu indi aktiv etmək istəyirsiniz?",
-          "title": "GameMode tələb olunur"
-        },
         "installing": "EAC Runtime quraşdırılır...",
         "name": "EasyAntiCheat mühiti (köhnə)",
         "hint": "EasyAntiCheat ilə qorunan oyunlar üçün köhnə mühit"
-      },
-      "gameMode": {
-        "eacRuntimeEnabled": {
-          "message": "GameMode olmadan düzgün işləməyəcək EAC Runtime işə salınıb. EAC Runtime və GameMode-u deaktiv etmək istəyirsiniz?",
-          "title": "EAC Runtime aktivdir"
-        }
       },
       "log": {
         "long-log-hint": "Jurnal kəsildi, son 1000 sətir göstərilir!"
@@ -1310,7 +1299,6 @@
         "memoryUsage": "{{usedGib}} / {{totalGib}}",
         "osVersion": "Versiya {{versionNumber}}",
         "gpuDriver": "Drayver: {{driverVersion}}",
-        "osNameFlatpak": "{{osName}} (Flatpak daxilində)",
         "copyToClipboard": "Mübadilə buferinə kopyala",
         "memory": "Yaddaş",
         "os": "Əməliyyat sistemi",
@@ -2278,7 +2266,6 @@
         "multiplayer_message": "Antiçit dəstəyi ya işləmir, ya da rədd edilib. Oyun açıla bilər ancaq, çoxoyunçu funksiyaları işləməyəcək. Buna baxmayaraq oyunu quraşdırmaq istəyirsiniz?",
         "disabled_installation": "Bu oyun əməliyyat sisteminlə uyğun olmayan antiçit istifadə edir və ya tərtibatçılar dəstəyi aktiv etməyib. Buna görə çoxoyunçu funksiyaları işləməyəcək və nə sən, nə də Zero komandası bu barədə heç nə edə bilməz.<br /><br />Oyunu yenə də quraşdırıb yoxlamaq üçün Parametrlər, Qabaqcıl bölməsinə keç və antiçiti pozuq və ya rədd edilmiş oyunların quraşdırılmasına icazə verən seçimi işarələ.<br /><br />Bunun həlli yoxdur və oyunda bloklanma riskin var."
       },
-      "flatpak-path-not-writtable": "Xəta: Sandbox-un bu yola girişi yoxdur, məlumat itkisi baş verəcək.",
       "tabs": {
         "dlcs": "DLC-lər",
         "ariaLabel": "Quraşdırma bölmələri",

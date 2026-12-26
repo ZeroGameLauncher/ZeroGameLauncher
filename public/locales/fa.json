@@ -970,7 +970,7 @@
       "experimental_features_description": {
         "cometSupport": "فعال کردن قابلیت‌های GOG Galaxy مانند دستاوردها و بازی چندنفره",
         "enableHelp": "نمایش پنل راهنما درباره تنظیمی که نشانگر روی آن است",
-        "steamExperimentalSupport": "یکپارچگی با Steam را در macOS و Flatpak فعال می‌کند. هنوز ناپایدار است و شاید درست کار نکند."
+        "steamExperimentalSupport": "یکپارچگی با Steam را در macOS فعال می‌کند. هنوز ناپایدار است و شاید درست کار نکند."
       },
       "framelessWindow": {
         "description": "نوار عنوان سیستم را پنهان کن و از دکمه‌های پنجره Zero استفاده کن"
@@ -990,7 +990,6 @@
         "enableUpscaling-description": "بازی را زیر وضوح اصلی اجرا و سپس بزرگ‌نمایی کن",
         "enableForceGrabCursor": "اجبار به گرفتن نشانگر",
         "enableHDR": "فعال کردن HDR",
-        "warningFlatpak": "نسخه سازگار gamescope پیدا نشد. بسته flatpak مربوط به gamescope را با محیط {{runtimeVersion}} نصب کنید و Zero را دوباره راه‌اندازی کنید.",
         "enableLimiter": "فعال کردن محدودکننده FPS",
         "enableUpscaling": "فعال کردن بزرگ‌نمایی",
         "missingMsg": "gamescope در PATH پیدا نشد. آن را نصب کنید یا به PATH اضافه کنید."
@@ -1194,19 +1193,9 @@
       "copyToClipboard": "کپی کردن همه تنظیمات در کلیپ‌بورد",
       "default_hint": "تغییرات در این قسمت فقط به عنوان مقدار پیش‌فرض در هنگام نصب بازی‌ها اعمال می‌شود. اگر می‌خواهید تنظیمات بازی نصب شده را تغییر دهید، از دکمه تنظیمات در صفحه بازی استفاده کنید.",
       "eacRuntime": {
-        "gameModeRequired": {
-          "message": "محیط اجرای EAC در Flatpak به GameMode نیاز دارد. آیا می‌خواهید آن را فعال کنید؟",
-          "title": "GameMode الزامی است"
-        },
         "installing": "در حال نصب محیط اجرای EAC...",
         "name": "محیط اجرای EasyAntiCheat (قدیمی)",
         "hint": "محیط قدیمی برای بازی‌های دارای EasyAntiCheat"
-      },
-      "gameMode": {
-        "eacRuntimeEnabled": {
-          "message": "محیط اجرای EAC فعال است و بدون GameMode درست کار نمی‌کند. آیا می‌خواهید محیط اجرای EAC و GameMode را غیرفعال کنید؟",
-          "title": "محیط اجرای EAC فعال است"
-        }
       },
       "log": {
         "long-log-hint": "گزارش کوتاه شد، ١٠٠٠ خط آخر نمایش داده شده‌اند!"
@@ -1272,7 +1261,6 @@
         "memoryUsage": "{{usedGib}} از {{totalGib}}",
         "osVersion": "نسخه {{versionNumber}}",
         "gpuDriver": "درایور: {{driverVersion}}",
-        "osNameFlatpak": "{{osName}} (داخل Flatpak)",
         "memory": "حافظه",
         "os": "سیستم‌عامل",
         "systemModel": "مدل سیستم"
@@ -2286,7 +2274,6 @@
         "disabled_installation": "این بازی از آنتی چیتی استفاده می‌کند که با سیستم‌عامل شما سازگار نیست یا سازندگان پشتیبانی آن را فعال نکرده‌اند. یعنی قابلیت‌های چندنفره کار نمی‌کند و نه شما و نه تیم Zero نمی‌توانید کاری کنید.<br /><br />برای نصب و امتحان بازی، به تنظیمات، پیشرفته بروید و گزینه اجازه نصب بازی‌های دارای آنتی چیت خراب یا ردشده را فعال کنید.<br /><br />توجه کنید که راه‌حلی وجود ندارد و خطر مسدود شدن در بازی هست.",
         "install_anyway": "بله (می‌دانم قابلیت‌های چندنفره کار نمی‌کند)"
       },
-      "flatpak-path-not-writtable": "خطا: دسترسی سندباکس برای این مسیر داده نشده است، از دست دادن داده رخ خواهد داد.",
       "tabs": {
         "dlcs": "DLCها",
         "installation": "نصب",

@@ -892,7 +892,6 @@
         "missingMsg": "Vi kunne ikke finne gamescope i PATH. Installer det eller legg det til i PATH.",
         "enableUpscaling": "Skru på oppskalering",
         "enableForceGrabCursor": "Tving griping av musepekeren",
-        "warningFlatpak": "Vi kunne ikke finne en kompatibel versjon av Gamescope. Installer Gamescopes flatpak-pakke med runtime {{runtimeVersion}} og start Zero på nytt.",
         "enableHDR": "Skru på HDR",
         "additionalOptionsDocs": "Se dokumentasjonen for gamescope",
         "additionalOptionsWarning": "Valgene sendes til gamescope som de er. Ugyldige valg kan hindre spillet i å starte.",
@@ -976,7 +975,7 @@
       "experimental_features_description": {
         "cometSupport": "Aktiver GOG Galaxys funksjonalitet, blant annet utmerkelser og flerspiller",
         "enableHelp": "Vis et hjelpepanel som forklarer innstillingen du peker på",
-        "steamExperimentalSupport": "Slå på Steam-integrasjon på macOS og Flatpak. Den er fortsatt ustabil og fungerer kanskje ikke riktig."
+        "steamExperimentalSupport": "Slå på Steam-integrasjon på macOS. Den er fortsatt ustabil og fungerer kanskje ikke riktig."
       },
       "minimizeOnLaunch": {
         "description": "Zero går til systemkurven i stedet for oppgavelinjen og kommer tilbake etter spillet"
@@ -1206,19 +1205,9 @@
       "copyToClipboard": "Kopier alle innstillinger til utklippstavlen",
       "default_hint": "Endringer i denne seksjonen gjelder bare som standardverdier når spill installeres. Hvis du vil endre innstillingene til et spill som allerede er installert, bruk «Innstillinger»-knappen fra spillsiden.",
       "eacRuntime": {
-        "gameModeRequired": {
-          "message": "GameMode kreves for at EAC-kjøretiden skal fungere på Flatpak. Vil du aktivere det nå?",
-          "title": "GameMode kreves"
-        },
         "installing": "Installerer EAC Runtime...",
         "hint": "Eldre kjøremiljø for spill beskyttet med EasyAntiCheat",
         "name": "Kjøremiljø for EasyAntiCheat (eldre)"
-      },
-      "gameMode": {
-        "eacRuntimeEnabled": {
-          "message": "EAC runtime er aktivert, som ikke vil fungere korrekt uten GameMode. Vil du deaktivere EAC Runtime og GameMode?",
-          "title": "EAC Runtime aktivert"
-        }
       },
       "log": {
         "long-log-hint": "Logg avkortet, siste 1000 linjer vises!"
@@ -1290,7 +1279,6 @@
         "memory": "Minne",
         "cpu": "CPU",
         "copyToClipboard": "Kopier til utklippstavlen",
-        "osNameFlatpak": "{{osName}} (inni Flatpak)",
         "gpu": "GPU",
         "cpuCores": "{{numOfCores}} kjerner",
         "gpuWithNumber": "GPU {{number}}",
@@ -2291,7 +2279,6 @@
         "title": "Anti-juks ødelagt/avvist",
         "ok": "OK"
       },
-      "flatpak-path-not-writtable": "Feil: Sandkassetilgang ikke gitt til denne stien, datatap vil forekomme.",
       "free": "ledig",
       "steam-no-libraries": "Fant ingen Steam-biblioteksmapper. Legg til en stasjon i Steam først.",
       "steam-path": "Installasjonssti (Steam-bibliotek)",

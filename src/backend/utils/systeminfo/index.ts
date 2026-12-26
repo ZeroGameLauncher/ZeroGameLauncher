@@ -121,10 +121,7 @@ async function osInfo_linux(): Promise<{
   name: string
   version?: string
 }> {
-  let content = ''
-  for (const path of ['/run/host/os-release', '/etc/os-release']) {
-    content ||= await readFile(path, 'utf-8').catch(() => '')
-  }
+  const content = await readFile('/etc/os-release', 'utf-8').catch(() => '')
   if (!content) return { name: 'Unknown Linux Distribution' }
 
   // see https://www.freedesktop.org/software/systemd/man/os-release.html
@@ -201,8 +198,6 @@ export interface SystemInformation {
     version: string
   }
   steamDeckInfo: SteamDeckInfo
-  isFlatpak: boolean
-  isAppImage: boolean
   softwareInUse: {
     appVersion: string
     legendaryVersion: string
@@ -258,7 +253,7 @@ async function readSystemInfo(): Promise<SystemInformation> {
 
   return {
     CPU: {
-      model: cpus[0].model,
+      model: cpus[0]?.model ?? 'Unknown',
       // FIXME: Technically the user could be on a server with more than one
       //        physical CPU installed, but I'd say that's rather unlikely
       cores: cpus.length
@@ -276,8 +271,6 @@ async function readSystemInfo(): Promise<SystemInformation> {
       ...detailedOsInfo
     },
     steamDeckInfo: deckInfo,
-    isFlatpak: !!process.env.FLATPAK_ID,
-    isAppImage: !!process.env.APPIMAGE,
     softwareInUse: {
       appVersion: app.getVersion(),
       legendaryVersion,
@@ -296,7 +289,6 @@ async function readSystemInfo(): Promise<SystemInformation> {
 export async function formatSystemInfo(
   info: SystemInformation
 ): Promise<string> {
-  const isLinux: boolean = process.platform === 'linux'
   return `CPU: ${info.CPU.cores}x ${info.CPU.model}
 Memory: ${filesize(info.memory.total)} (used: ${filesize(info.memory.used)})
 GPUs:
@@ -313,13 +305,7 @@ The current system is${info.steamDeckInfo.isDeck ? '' : ' not'} a Steam Deck${
       ? ` (model: ${info.steamDeckInfo.model}) in ${info.steamDeckInfo.mode} mode`
       : ''
   }
-${
-  isLinux
-    ? `We are${info.isFlatpak ? '' : ' not'} running inside a Flatpak container
-We are${info.isAppImage ? '' : ' not'} running from an AppImage
-`
-    : ''
-}
+
 Software Versions:
   Zero: ${info.softwareInUse.appVersion} ${commit}
   Legendary: ${info.softwareInUse.legendaryVersion}

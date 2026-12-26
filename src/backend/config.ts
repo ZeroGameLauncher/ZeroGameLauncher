@@ -16,7 +16,7 @@ import {
 
 import { backendEvents } from './backend_events'
 import { configStore } from './constants/key_value_stores'
-import { isFlatpak, isLinux, isMac, isWindows } from './constants/environment'
+import { isLinux, isMac, isWindows } from './constants/environment'
 import {
   configPath,
   sharedWinePrefix,
@@ -41,14 +41,9 @@ function getSteamCompatFolder() {
   const nativeSteamPath = join(userHome, '.steam/steam')
   if (!existsSync(flatpakSteamPath)) return nativeSteamPath
 
-  // There is no `flatpak` command inside Zero's own sandbox to ask whether
-  // Steam is installed. The manifest gives us access to Steam's data folder,
-  // which stays around after Steam is uninstalled, so only use it when there
-  // is no native Steam to prefer instead.
-  const useFlatpak = isFlatpak
-    ? !existsSync(nativeSteamPath)
-    : spawnSync('flatpak', ['info', 'com.valvesoftware.Steam']).status === 0
-  return useFlatpak ? flatpakSteamPath : nativeSteamPath
+  // The folder stays around after Steam is uninstalled
+  const { status } = spawnSync('flatpak', ['info', 'com.valvesoftware.Steam'])
+  return status === 0 ? flatpakSteamPath : nativeSteamPath
 }
 
 /** A damaged file is set aside as `.broken` instead of stopping the start. */
@@ -221,7 +216,7 @@ export class GlobalConfig {
       enviromentOptions: [],
       wrapperOptions: [],
       showFps: false,
-      useGameMode: isFlatpak,
+      useGameMode: false,
       wineCrossoverBottle: existsSync(join(bottles, 'Heroic'))
         ? 'Heroic'
         : 'Zero',

@@ -904,7 +904,6 @@
         "enableUpscaling": "Aktivera uppskalning",
         "missingMsg": "gamescope hittades inte i PATH. Installera det eller lägg till det i PATH.",
         "enableForceGrabCursor": "Tvinga muspekaren att stanna i spelfönstret",
-        "warningFlatpak": "Ingen kompatibel version av gamescope hittades. Installera Flatpak-paketet för gamescope med körmiljön {{runtimeVersion}} och starta om Zero.",
         "enableHDR": "Aktivera HDR",
         "additionalOptionsDocs": "Läs dokumentationen för gamescope",
         "additionalOptionsWarning": "Alternativen skickas till gamescope som de är. Ogiltiga alternativ kan hindra spelet från att starta.",
@@ -973,7 +972,7 @@
       "experimental_features_description": {
         "enableHelp": "Visa en hjälppanel i appen som förklarar inställningen du håller pekaren över",
         "cometSupport": "Aktivera GOG Galaxy-funktioner som prestationer och flerspelarläge",
-        "steamExperimentalSupport": "Aktivera Steam-integrering på macOS och Flatpak. Den är fortfarande instabil och fungerar kanske inte korrekt."
+        "steamExperimentalSupport": "Aktivera Steam-integrering på macOS. Den är fortfarande instabil och fungerar kanske inte korrekt."
       },
       "autoUpdateGames-description": "Hämta speluppdateringar så snart de släpps",
       "start-steam": "Starta Steam för spel som behöver det",
@@ -1205,19 +1204,9 @@
       "copyToClipboard": "Kopiera alla inställningar till urklipp",
       "default_hint": "Inställningarna i det här avsnittet används som standard när du installerar spel. För ett redan installerat spel ändrar du inställningarna med knappen Inställningar på spelsidan.",
       "eacRuntime": {
-        "gameModeRequired": {
-          "message": "GameMode krävs för att EAC-körmiljön ska fungera med Flatpak. Vill du aktivera GameMode nu?",
-          "title": "GameMode krävs"
-        },
         "installing": "Installerar EAC-körmiljön...",
         "name": "EasyAntiCheat-körmiljö (äldre)",
         "hint": "Äldre körmiljö för spel som skyddas av EasyAntiCheat"
-      },
-      "gameMode": {
-        "eacRuntimeEnabled": {
-          "message": "EAC-körmiljön är aktiverad men fungerar inte korrekt utan GameMode. Vill du inaktivera EAC-körmiljön och GameMode?",
-          "title": "EAC-körmiljön är aktiverad"
-        }
       },
       "log": {
         "long-log-hint": "Loggen har kortats av. Endast de senaste 1 000 raderna visas!"
@@ -1250,7 +1239,6 @@
         "gpuDriver": "Drivrutin: {{driverVersion}}",
         "os": "Operativsystem",
         "gpu": "Grafikprocessor",
-        "osNameFlatpak": "{{osName}} (i Flatpak)",
         "systemModel": "Systemmodell",
         "memory": "Minne",
         "copyToClipboard": "Kopiera till urklipp",
@@ -2291,7 +2279,6 @@
         "ok": "OK",
         "disabled_installation": "Spelets fuskskydd är inte kompatibelt med ditt operativsystem, eller så har spelutvecklarna inte aktiverat stödet. Flerspelarläget kommer därför inte att fungera. Varken du eller Zero-teamet kan åtgärda det.<br /><br />Om du ändå vill installera och prova spelet går du till Inställningar → Avancerat och tillåter installation av spel där fuskskyddet inte fungerar eller stöd har nekats.<br /><br />Det finns ingen lösning på problemet och du riskerar att bli avstängd från spelet."
       },
-      "flatpak-path-not-writtable": "Fel: sandlådan saknar åtkomst till den här sökvägen. Data kommer att gå förlorade.",
       "free": "ledigt",
       "steam-no-libraries": "Inga Steam-biblioteksmappar hittades. Lägg först till en enhet i Steam.",
       "steam-path": "Installationssökväg (Steam-bibliotek)",

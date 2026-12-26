@@ -884,7 +884,6 @@
         "enableUpscaling": "Hochskalierung aktivieren",
         "missingMsg": "Gamescope wurde nicht in der PATH-Variable gefunden. Installiere es oder füge es der PATH-Variable hinzu.",
         "enableForceGrabCursor": "Erzwungenes Festhalten des Mauszeigers aktivieren",
-        "warningFlatpak": "Es konnte keine kompatible Version von Gamescope gefunden werden. Installiere das Flatpak-Paket von Gamescope mit der Runtime {{runtimeVersion}} und starte Zero neu.",
         "enableHDR": "HDR aktivieren",
         "additionalOptionsDocs": "Dokumentation von gamescope ansehen",
         "additionalOptionsWarning": "Die Optionen werden unverändert an gamescope übergeben. Ungültige oder nicht unterstützte Optionen können den Start des Spiels verhindern.",
@@ -1023,7 +1022,7 @@
       "experimental_features_description": {
         "cometSupport": "Funktionen von GOG Galaxy wie Erfolge und Mehrspieler aktivieren",
         "enableHelp": "In der App eine Hilfe zur Einstellung unter dem Mauszeiger anzeigen",
-        "steamExperimentalSupport": "Steam-Integration unter macOS und Flatpak aktivieren. Sie ist noch instabil und funktioniert eventuell nicht richtig."
+        "steamExperimentalSupport": "Steam-Integration unter macOS aktivieren. Sie ist noch instabil und funktioniert eventuell nicht richtig."
       },
       "framelessWindow": {
         "description": "Titelleiste des Systems ausblenden und die Fensterschaltflächen von Zero verwenden"
@@ -1183,19 +1182,9 @@
       "copyToClipboard": "Alle Einstellungen in die Zwischenablage kopieren",
       "default_hint": "Änderungen in diesem Bereich gelten nur für neu installierte Spiele. Die Einstellungen eines bereits installierten Spiels können über die „Einstellungen“-Schaltfläche der Spielseite angepasst werden.",
       "eacRuntime": {
-        "gameModeRequired": {
-          "message": "GameMode wird benötigt, damit die EAC-Runtime auf Flatpak funktioniert. Möchtest du es jetzt aktivieren?",
-          "title": "GameMode erforderlich"
-        },
         "installing": "EAC-Runtime wird installiert …",
         "name": "EasyAntiCheat-Runtime (veraltet)",
         "hint": "Ältere Laufzeitumgebung für Spiele mit EasyAntiCheat"
-      },
-      "gameMode": {
-        "eacRuntimeEnabled": {
-          "message": "Die EAC-Runtime ist aktiviert, was ohne GameMode nicht richtig funktioniert. Möchtest du die EAC Runtime und den GameMode deaktivieren?",
-          "title": "EAC-Runtime aktiviert"
-        }
       },
       "log": {
         "long-log-hint": "Log abgeschnitten. Die letzten 1000 Zeilen werden angezeigt!"
@@ -1222,7 +1211,6 @@
         "copyToClipboard": "In die Zwischenablage kopieren",
         "os": "Betriebssystem",
         "memory": "Arbeitsspeicher",
-        "osNameFlatpak": "{{osName}} (in Flatpak)",
         "systemModel": "Systemmodell",
         "cpuCores": "{{numOfCores}} Kerne",
         "memoryPercent": "{{percentUsed}} % belegt",
@@ -2249,7 +2237,6 @@
         "multiplayer_message": "Die Anticheat-Unterstützung ist defekt oder wird abgelehnt. Das Spiel lässt sich möglicherweise öffnen, aber die Multiplayer-Funktionen funktionieren nicht. Möchtest du es trotzdem installieren?",
         "ok": "OK"
       },
-      "flatpak-path-not-writtable": "Fehler: Die Sandbox hat keinen Zugriff auf diesen Pfad, es kommt zu Datenverlust.",
       "free": "frei",
       "steam-no-libraries": "Keine Steam-Bibliotheksordner gefunden. Füge zuerst ein Laufwerk in Steam hinzu.",
       "steam-path": "Installationspfad (Steam-Bibliothek)",

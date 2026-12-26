@@ -893,7 +893,6 @@
         "enableUpscaling": "Luba ülesskaleerimine",
         "enableLimiter": "Luba FPS limiit",
         "enableForceGrabCursor": "Luba sunnitud kursori haaramine",
-        "warningFlatpak": "Me ei suutnud leida ühilduvat Gamescope'i versiooni. Paigaldage Gamescope'i flatpak koos runtime'i versiooniga {{runtimeVersion}} ja taaskäivitage Zero.",
         "enableHDR": "Luba HDR",
         "additionalOptionsWarning": "Valikud antakse üle gamescope-ile nii, nagu need on. Vigased või toetamata võivad takistada mängul käivitumast.",
         "additionalOptionsDocs": "Vaadake gamescope'i dokumentatsiooni",
@@ -979,7 +978,7 @@
       "experimental_features_description": {
         "cometSupport": "Luba GOG Galaxy funktsioonid, näiteks saavutused ja mitmikmäng",
         "enableHelp": "Näita äpisisest abipaneeli, mis seletab seadet, mille kohal kursorit hoiate",
-        "steamExperimentalSupport": "Lubab Steami lõimimise macOS-is ja Flatpakis. See on veel ebastabiilne ega pruugi õigesti töötada."
+        "steamExperimentalSupport": "Lubab Steami lõimimise macOS-is. See on veel ebastabiilne ega pruugi õigesti töötada."
       },
       "framelessWindow": {
         "description": "Peida süsteemi tiitliriba ja kasuta Zero enda aknaliidest"
@@ -1205,19 +1204,9 @@
       "copyToClipboard": "Kopeeri kõik seaded lõikelauale",
       "default_hint": "Muutused selles sektsioonis rakenduvad vaikimisi ainult mängude paigaldamisel. Kui soovite muuta juba paigaldatud mängu seadeid, kasutage Seadete nuppu mängu leheküljel.",
       "eacRuntime": {
-        "gameModeRequired": {
-          "message": "GameMode on vajalik selleks, et EAC runtime töötaks Flatpaki peal. Kas soovite selle nüüd sisse lülitada?",
-          "title": "GameMode on vajalik"
-        },
         "installing": "EAC runtime'i paigaldamine...",
         "name": "EasyAntiCheat runtime (igand)",
         "hint": "Igandlik runtime EasyAntiCheati poolt kaitstud mängude jaoks"
-      },
-      "gameMode": {
-        "eacRuntimeEnabled": {
-          "message": "EAC runtime on sisse lülitatud, mis ei tööta õigesti ilma GameMode'ita. Kas soovite lülitada välja EAC runtime'i ja GameMode'i?",
-          "title": "EAC runtime sisse lülitatud"
-        }
       },
       "log": {
         "long-log-hint": "Logi on kärbitud, näidatakse viimased 1000 rida!"
@@ -1292,7 +1281,6 @@
         "cpu": "Protsessor",
         "gpu": "Graafikaprotsessor",
         "memory": "Mälu",
-        "osNameFlatpak": "{{osName}} (Flatpakis)",
         "cpuCores": "{{numOfCores}} tuuma",
         "memoryPercent": "{{percentUsed}}% kasutuses",
         "memoryUsage": "{{usedGib}} kokku {{totalGib}}-st"
@@ -2290,7 +2278,6 @@
         "disabled_installation": "See mäng kasutab sohivastast tarkvara, mis ei ühildu teie operatsioonisüsteemiga, või mängu loojad ei ole selle tuge lubanud. See tähendab, et mitmikmängu funktsioonid ei toimi ning selle vastu pole teil (ega Zero tiimil) võimalik midagi teha.<br /><br />Et seda mängu siiski paigaldada ja käivitada, minge Seaded, Täpsem, ja pange linnuke sättele, mis lubab katkiste või keelatud sohivastaste meetmetega mängude paigaldamist.<br /><br />Pange tähele, et selle vastu ei ole lahendust ning mäng võib teie konto blokeerida.",
         "ok": "OK"
       },
-      "flatpak-path-not-writtable": "Viga: liivakastil ei ole ligipääsu sellele asukohale, andmed lähevad kaduma.",
       "free": "vaba",
       "steam-no-libraries": "Steami varamu kaustu ei leitud. Lisage esmalt draiv Steamis.",
       "steam-path": "Paigalduskoht (Steami varamu)",

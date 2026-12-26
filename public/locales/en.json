@@ -1370,7 +1370,7 @@
       "experimental_features_description": {
         "cometSupport": "Enable GOG Galaxy features such as achievements and multiplayer",
         "enableHelp": "Show an in-app help panel explaining the setting you are hovering",
-        "steamExperimentalSupport": "Enable Steam integration on macOS and Flatpak. It is still unstable and may not work correctly."
+        "steamExperimentalSupport": "Enable Steam integration on macOS. It is still unstable and may not work correctly."
       },
       "frameless-window": {
         "confirmation": {
@@ -1402,8 +1402,7 @@
         "enableLimiter-description": "Cap the frame rate through gamescope",
         "enableUpscaling": "Enable upscaling",
         "enableUpscaling-description": "Scale the game below native resolution and upscale it",
-        "missingMsg": "We could not find gamescope on the PATH. Install it or add it to the PATH.",
-        "warningFlatpak": "We could not find a compatible version of gamescope. Install gamescope's flatpak package with runtime {{runtimeVersion}} and restart Zero."
+        "missingMsg": "We could not find gamescope on the PATH. Install it or add it to the PATH."
       },
       "hdrMode": {
         "auto": "Auto (recommended)",
@@ -1744,19 +1743,9 @@
       },
       "default_hint": "Changes in this section only apply as default values when installing games. If you want to change the settings of an already installed game, use the settings button in the game page.",
       "eacRuntime": {
-        "gameModeRequired": {
-          "message": "GameMode is required for the EAC runtime to work on Flatpak. Do you want to enable it now?",
-          "title": "GameMode required"
-        },
         "hint": "Legacy runtime for games protected with EasyAntiCheat",
         "installing": "Installing EAC runtime...",
         "name": "EasyAntiCheat runtime (legacy)"
-      },
-      "gameMode": {
-        "eacRuntimeEnabled": {
-          "message": "The EAC runtime is enabled, which won't function correctly without GameMode. Do you want to disable the EAC runtime and GameMode?",
-          "title": "EAC runtime enabled"
-        }
       },
       "gamepad": {
         "button": {
@@ -1898,7 +1887,6 @@
         "memoryPercent": "{{percentUsed}}% used",
         "memoryUsage": "{{usedGib}} of {{totalGib}}",
         "os": "Operating system",
-        "osNameFlatpak": "{{osName}} (inside Flatpak)",
         "osVersion": "Version {{versionNumber}}",
         "steamDeck": "Steam Deck {{model}}",
         "systemModel": "System model"
@@ -2334,7 +2322,6 @@
         "required": "Required"
       },
       "disk-space-left": "Space Available",
-      "flatpak-path-not-writtable": "Error: Sandbox access not granted to this path, data loss will occur.",
       "free": "free",
       "humble-windows-warning": {
         "continue": "Continue",

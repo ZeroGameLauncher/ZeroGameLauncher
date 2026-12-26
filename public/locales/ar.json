@@ -919,8 +919,7 @@
         "enableLimiter-description": "حدّ معدل الإطارات عبر gamescope",
         "enableUpscaling-description": "شغّل اللعبة بدقة أقل من الأصلية ثم ارفعها",
         "enableForceGrabCursor": "افرض التقاط المؤشر",
-        "enableHDR": "فعّل HDR",
-        "warningFlatpak": "تعذر العثور على إصدار متوافق من gamescope. ثبّت حزمة flatpak الخاصة بـ gamescope مع البيئة {{runtimeVersion}} وأعد تشغيل Zero."
+        "enableHDR": "فعّل HDR"
       },
       "frameless-window": {
         "confirmation": {
@@ -1065,7 +1064,7 @@
       "experimental_features_description": {
         "cometSupport": "فعّل ميزات GOG Galaxy مثل الإنجازات واللعب الجماعي",
         "enableHelp": "اعرض لوحة مساعدة تشرح الإعداد الذي تحت المؤشر",
-        "steamExperimentalSupport": "فعّل تكامل Steam على macOS وFlatpak. ما زال غير مستقر وقد لا يعمل بشكل صحيح."
+        "steamExperimentalSupport": "فعّل تكامل Steam على macOS. ما زال غير مستقر وقد لا يعمل بشكل صحيح."
       },
       "framelessWindow": {
         "description": "أخفِ شريط عنوان النظام واستخدم أزرار نافذة Zero"
@@ -1223,19 +1222,9 @@
       "copyToClipboard": "انسخ جميع الإعدادات إلى الحافظة",
       "default_hint": "تُطبق التغييرات في هذا القسم فقط عند تثبيت الألعاب. إذا كنت تريد تغيير إعدادات لعبة مثبتة بالفعل، قم باستخدام زر الإعدادات في صفحة اللعبة.",
       "eacRuntime": {
-        "gameModeRequired": {
-          "message": "GameMode مطلوب حتى تعمل بيئة تشغيل EAC على Flatpak. هل تريد تمكينه الآن؟",
-          "title": "GameMode مطلوب"
-        },
         "installing": "قيد تثبيت بيئة تشغيل EAC...",
         "name": "بيئة تشغيل EasyAntiCheat (قديم)",
         "hint": "بيئة قديمة للألعاب المحمية بـ EasyAntiCheat"
-      },
-      "gameMode": {
-        "eacRuntimeEnabled": {
-          "message": "بيئة تشغيل EAC مفعّلة، ولن تعمل بشكل صحيح من دون GameMode. هل تريد تعطيل بيئة تشغيل EAC وGameMode؟",
-          "title": "بيئة تشغيل EAC مفعّلة"
-        }
       },
       "log": {
         "long-log-hint": "اُقتطع السجل، يُعرض آخر 1000 سطر!"
@@ -1265,7 +1254,6 @@
         "os": "نظام التشغيل",
         "gpu": "معالج الرسوميات",
         "osVersion": "الإصدار {{versionNumber}}",
-        "osNameFlatpak": "{{osName}} (في Flatpak)",
         "systemModel": "طراز النظام",
         "memory": "الذاكرة",
         "copyToClipboard": "انسخ إلى الحافظة",
@@ -2363,7 +2351,6 @@
         "install_anyway": "نعم (أفهم أن اللعب الجماعي لن يعمل)",
         "multiplayer_message": "دعم مكافحة الغش معطل أو محظور. قد تُفتح اللعبة، لكن اللعب الجماعي لن يعمل. هل تريد تثبيتها على أي حال؟"
       },
-      "flatpak-path-not-writtable": "خطأ: لم يُمنح إذن الوصول من بيئة العزل إلى هذا المسار، سيحدث فقدان للبيانات.",
       "tabs": {
         "installation": "التثبيت",
         "wine": "Wine",

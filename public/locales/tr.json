@@ -906,7 +906,6 @@
         "enableUpscaling": "Çözünürlük artırmayı etkinleştir",
         "missingMsg": "PATH üzerinde gamescope bulunamadı. Kurun veya PATH'e ekleyin.",
         "enableForceGrabCursor": "İmleci zorla yakalamayı etkinleştir",
-        "warningFlatpak": "Uyumlu bir Gamescope sürümü bulunamadı. {{runtimeVersion}} çalışma zamanı sürümüne sahip Gamescope'un flatpak paketini kurun ve ardından Zero'yu yeniden başlatın.",
         "enableHDR": "HDR'ı Etkinleştir",
         "additionalOptionsDocs": "gamescope belgelerine bakın",
         "additionalOptionsWarning": "Seçenekler gamescope'a olduğu gibi iletilir. Geçersiz veya desteklenmeyen seçenekler oyunun başlamasını engelleyebilir.",
@@ -981,7 +980,7 @@
       "experimental_features_description": {
         "enableHelp": "Üzerine geldiğiniz ayarı açıklayan uygulama içi bir yardım paneli göster",
         "cometSupport": "Başarımlar ve çok oyunculu mod gibi GOG Galaxy özelliklerini etkinleştir",
-        "steamExperimentalSupport": "macOS ve Flatpak'ta Steam entegrasyonunu etkinleştir. Hâlâ kararsızdır ve düzgün çalışmayabilir."
+        "steamExperimentalSupport": "macOS'ta Steam entegrasyonunu etkinleştir. Hâlâ kararsızdır ve düzgün çalışmayabilir."
       },
       "autoUpdateGames-description": "Oyun güncellemelerini yayınlanır yayınlanmaz indir",
       "start-steam": "Steam'e ihtiyaç duyan oyunlar için Steam'i başlat",
@@ -1204,19 +1203,9 @@
       "copyToClipboard": "Tüm Ayarları Panoya Kopyala",
       "default_hint": "Bu bölümdeki değişiklikler yalnızca oyun kurulurken varsayılan değer olarak kullanılır. Zaten kurulu bir oyunun ayarlarını değiştirmek için oyun sayfasındaki Ayarlar düğmesini kullanın.",
       "eacRuntime": {
-        "gameModeRequired": {
-          "message": "EAC çalışma ortamının Flatpak'ta çalışması için GameMode gerekir. Şimdi etkinleştirmek istiyor musunuz?",
-          "title": "GameMode gerekli"
-        },
         "installing": "EAC çalışma ortamı kuruluyor...",
         "name": "EasyAntiCheat çalışma ortamı (eski)",
         "hint": "EasyAntiCheat ile korunan oyunlar için eski çalışma ortamı"
-      },
-      "gameMode": {
-        "eacRuntimeEnabled": {
-          "message": "EAC çalışma ortamı etkin ancak GameMode olmadan düzgün çalışmaz. EAC çalışma ortamını ve GameMode'u devre dışı bırakmak istiyor musunuz?",
-          "title": "EAC çalışma ortamı etkin"
-        }
       },
       "log": {
         "long-log-hint": "Günlük kısaltıldı, son 1000 satır gösteriliyor!"
@@ -1246,7 +1235,6 @@
         "gpuDriver": "Sürücü: {{driverVersion}}",
         "os": "İşletim sistemi",
         "osVersion": "Sürüm {{versionNumber}}",
-        "osNameFlatpak": "{{osName}} (Flatpak'ın içinde)",
         "systemModel": "Sistem modeli",
         "memory": "Bellek",
         "copyToClipboard": "Panoya kopyala",
@@ -2283,7 +2271,6 @@
         "ok": "Tamam",
         "disabled_installation": "Bu oyun, işletim sisteminizle uyumlu olmayan veya desteği oyun geliştiricileri tarafından etkinleştirilmemiş bir hile koruması kullanıyor. Bu yüzden çok oyunculu özellikler çalışmaz ve sizin (ya da Zero ekibinin) bu konuda yapabileceği bir şey yoktur.<br /><br />Oyunu yine de kurup denemek için Ayarlar, Gelişmiş bölümüne gidin ve hile koruması bozuk veya reddedilmiş oyunların kurulmasına izin veren seçeneği işaretleyin.<br /><br />Bunun bir çözümü olmadığını ve oyunda yasaklanma riskine gireceğinizi unutmayın."
       },
-      "flatpak-path-not-writtable": "Hata: Bu yola sandbox erişimi verilmedi, veri kaybı yaşanacak.",
       "free": "boş",
       "steam-no-libraries": "Steam kütüphane klasörü bulunamadı. Önce Steam'de bir sürücü ekleyin.",
       "steam-path": "Kurulum Yolu (Steam kütüphanesi)",

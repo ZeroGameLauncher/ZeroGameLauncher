@@ -81,11 +81,7 @@ import {
 } from './utils'
 import { kwinActivateWindow } from './utils/kwin_activate'
 
-import {
-  getDiskInfo,
-  isAccessibleWithinFlatpakSandbox,
-  isWritable
-} from './utils/filesystem'
+import { getDiskInfo, isWritable } from './utils/filesystem'
 
 import { Path } from './schemas'
 
@@ -586,7 +582,6 @@ addHandler('checkDiskSpace', async (_e, folder): Promise<DiskSpaceData> => {
     free: freeSpace,
     diskSize: totalSpace,
     validPath: await isWritable(path),
-    validFlatpakPath: isAccessibleWithinFlatpakSandbox(path),
     message: `${getFileSize(freeSpace)} / ${getFileSize(totalSpace)}`
   }
 })

@@ -901,7 +901,6 @@
         "enableUpscaling-description": "以低於原生的解析度執行遊戲再升頻",
         "enableForceGrabCursor": "強制擷取游標",
         "enableHDR": "啟用 HDR",
-        "warningFlatpak": "找不到相容的 gamescope 版本。請安裝執行環境為 {{runtimeVersion}} 的 gamescope flatpak 套件，然後重新啟動 Zero。",
         "enableUpscaling": "啟用升頻",
         "missingMsg": "在 PATH 中找不到 gamescope。請安裝它或將其加入 PATH。"
       },
@@ -1035,7 +1034,7 @@
       "experimental_features_description": {
         "cometSupport": "啟用成就與多人遊戲等 GOG Galaxy 功能",
         "enableHelp": "顯示說明面板，解釋游標所指的設定",
-        "steamExperimentalSupport": "在 macOS 與 Flatpak 上啟用 Steam 整合。此功能仍不穩定，可能無法正常運作。"
+        "steamExperimentalSupport": "在 macOS 上啟用 Steam 整合。此功能仍不穩定，可能無法正常運作。"
       },
       "framelessWindow": {
         "description": "隱藏系統標題列並使用 Zero 自己的視窗按鈕"
@@ -1204,19 +1203,9 @@
       "copiedToClipboard": "已複製到剪貼簿！",
       "copyToClipboard": "複製所有設定至剪貼簿",
       "eacRuntime": {
-        "gameModeRequired": {
-          "message": "EAC 執行環境需要 GameMode 才能在 Flatpak 上運作。您想馬上啟用它嗎？",
-          "title": "需要啟用 GameMode"
-        },
         "installing": "正在安裝 EAC 執行環境...",
         "hint": "供受 EasyAntiCheat 保護的遊戲使用的舊版執行環境",
         "name": "EasyAntiCheat 執行環境（舊版）"
-      },
-      "gameMode": {
-        "eacRuntimeEnabled": {
-          "message": "EAC 執行環境已啟用，但沒有 GameMode 就無法正常運作。您想停用 EAC 執行環境和 GameMode 嗎？",
-          "title": "已啟用 EAC 執行環境"
-        }
       },
       "log": {
         "long-log-hint": "日誌被截斷，顯示最後 1000 行！"
@@ -1288,8 +1277,7 @@
         "gpuWithNumber": "顯示卡 {{number}}",
         "cpuCores": "{{numOfCores}} 核心",
         "memoryPercent": "已使用 {{percentUsed}}%",
-        "memoryUsage": "{{usedGib}} / {{totalGib}}",
-        "osNameFlatpak": "{{osName}}（在 Flatpak 中）"
+        "memoryUsage": "{{usedGib}} / {{totalGib}}"
       },
       "launchOptions": "啟動選項",
       "section": {
@@ -2324,8 +2312,7 @@
       "linux-arm-native-warning": "Linux 原生遊戲是為 x86_64 建置，在 ARM 上執行需要 FEX 之類的模擬器。建議安裝 Windows 版本。",
       "steam-no-libraries": "找不到 Steam 遊戲庫資料夾。請先在 Steam 中新增磁碟機。",
       "steam-path": "安裝路徑（Steam 遊戲庫）",
-      "steam-single-library": "此遊戲將安裝至您的 Steam 遊戲庫",
-      "flatpak-path-not-writtable": "錯誤：沙箱未獲得此路徑的存取權，將會遺失資料。"
+      "steam-single-library": "此遊戲將安裝至您的 Steam 遊戲庫"
     },
     "label": {
       "game": {

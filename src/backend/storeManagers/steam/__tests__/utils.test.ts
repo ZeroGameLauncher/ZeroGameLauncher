@@ -117,7 +117,7 @@ describe('pickLaunchTarget', () => {
 
 describe('isSteamSupported', () => {
   const load = async (
-    env: { isMac: boolean; isFlatpak: boolean },
+    isMac: boolean,
     {
       aureliaExists = false,
       steamExperimentalSupport = false
@@ -127,7 +127,7 @@ describe('isSteamSupported', () => {
     await jest.isolateModulesAsync(async () => {
       jest.doMock('backend/constants/environment', () => ({
         isWindows: false,
-        ...env
+        isMac
       }))
       jest.doMock('graceful-fs', () => ({
         existsSync: () => aureliaExists
@@ -143,40 +143,23 @@ describe('isSteamSupported', () => {
   }
 
   it('is supported on native Linux', async () => {
-    const utils = await load({ isMac: false, isFlatpak: false })
+    const utils = await load(false)
     expect(utils.isSteamSupported()).toBe(true)
   })
 
-  it('is disabled in the Flatpak until enabled in Advanced settings', async () => {
-    const utils = await load({ isMac: false, isFlatpak: true })
-    expect(utils.isSteamSupported()).toBe(false)
-
-    const enabled = await load(
-      { isMac: false, isFlatpak: true },
-      { steamExperimentalSupport: true }
-    )
-    expect(enabled.isSteamSupported()).toBe(true)
-  })
-
   it('is disabled on macOS until enabled in Advanced settings', async () => {
-    const utils = await load(
-      { isMac: true, isFlatpak: false },
-      { aureliaExists: true }
-    )
+    const utils = await load(true, { aureliaExists: true })
     expect(utils.isSteamSupported()).toBe(false)
 
-    const enabled = await load(
-      { isMac: true, isFlatpak: false },
-      { aureliaExists: true, steamExperimentalSupport: true }
-    )
+    const enabled = await load(true, {
+      aureliaExists: true,
+      steamExperimentalSupport: true
+    })
     expect(enabled.isSteamSupported()).toBe(true)
   })
 
   it('is disabled on macOS without an Aurelia binary', async () => {
-    const utils = await load(
-      { isMac: true, isFlatpak: false },
-      { steamExperimentalSupport: true }
-    )
+    const utils = await load(true, { steamExperimentalSupport: true })
     expect(utils.isSteamSupported()).toBe(false)
   })
 })

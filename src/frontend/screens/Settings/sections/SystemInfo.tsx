@@ -107,12 +107,7 @@ function MemoryProgress({ memory }: { memory: SystemInformation['memory'] }) {
   )
 }
 
-interface OSInfoProps {
-  os: SystemInformation['OS']
-  isFlatpak: boolean
-}
-
-function OSInfo({ os, isFlatpak }: OSInfoProps) {
+function OSInfo({ os }: { os: SystemInformation['OS'] }) {
   const { t } = useTranslation()
 
   return (
@@ -120,11 +115,7 @@ function OSInfo({ os, isFlatpak }: OSInfoProps) {
       title={t('settings.systemInformation.os')}
       media={<PlatformGlyph platform={os.platform} className="logo" />}
     >
-      <span className="SpecCard__value">
-        {isFlatpak
-          ? t('settings.systemInformation.osNameFlatpak', { osName: os.name })
-          : os.name}
-      </span>
+      <span className="SpecCard__value">{os.name}</span>
       <span className="SpecCard__meta">
         {t('settings.systemInformation.osVersion', {
           versionNumber: os.version
@@ -299,7 +290,7 @@ export default function SystemInfo() {
                 showNumber={info.GPUs.length !== 1}
               />
             ))}
-            <OSInfo os={info.OS} isFlatpak={info.isFlatpak} />
+            <OSInfo os={info.OS} />
           </>
         )}
       </div>

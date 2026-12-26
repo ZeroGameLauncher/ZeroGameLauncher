@@ -10,6 +10,12 @@ jest.mock('os', () => ({
   homedir: jest.fn()
 }))
 
+jest.mock('child_process', () => ({
+  ...jest.requireActual('child_process'),
+  // `flatpak info` finds Steam
+  spawnSync: jest.fn(() => ({ status: 0 }))
+}))
+
 // An install that first ran before Flatpak Steam was detected has the native
 // Steam path stored in config.json. It must follow the detected folder, as
 // long as the stored path is the old default and does not exist.
@@ -19,10 +25,9 @@ describe('GlobalConfig - stored default Steam path', () => {
 
   function loadSettings(storedSteamPath?: string) {
     jest.mocked(os.homedir).mockReturnValue(home)
-    process.env.FLATPAK_ID = 'com.heroicgameslauncher.hgl'
     let settings = {} as { defaultSteamPath: string }
     jest.isolateModules(() => {
-      // Loaded here so that the paths and isFlatpak see the values above.
+      // Loaded here so that the paths use the folder above.
       /* eslint-disable @typescript-eslint/no-require-imports */
       const { configPath, appFolder } = require('backend/constants/paths')
       const { GlobalConfig } = require('backend/config')
@@ -42,10 +47,6 @@ describe('GlobalConfig - stored default Steam path', () => {
     })
     return settings
   }
-
-  afterEach(() => {
-    delete process.env.FLATPAK_ID
-  })
 
   beforeEach(() => {
     home = dirSync({ unsafeCleanup: true }).name

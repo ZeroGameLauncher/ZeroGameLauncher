@@ -35,7 +35,7 @@ jest.mock('backend/constants/paths', () => ({
   fixesPath: join(appFolder, 'fixes'),
   toolsPath: join(appFolder, 'tools')
 }))
-jest.mock('backend/constants/environment', () => ({ isSnap: false }))
+jest.mock('backend/constants/environment', () => ({}))
 jest.mock('electron', () => ({
   app: {
     getPath: () => userData,

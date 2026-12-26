@@ -63,8 +63,7 @@ const RTL_LANGUAGES = ['fa', 'ar', 'he']
 
 function isSteamEnabled(features?: ExperimentalFeatures) {
   return (
-    (window.platform !== 'darwin' && !window.isFlatpak) ||
-    features?.steamExperimentalSupport === true
+    window.platform !== 'darwin' || features?.steamExperimentalSupport === true
   )
 }
 

@@ -897,7 +897,6 @@
         "enableUpscaling": "アップスケーリングを有効にする",
         "missingMsg": "PATHにGamescopeが見つかりません。インストールするか、PATHに追加してください。",
         "enableForceGrabCursor": "カーソルの捕捉を強制する",
-        "warningFlatpak": "互換性のあるバージョンのGamescopeが見つかりませんでした。Gamescopeのflatpakパッケージとランタイム{{runtimeVersion}}をインストールし、Zeroを再起動してください。",
         "enableHDR": "HDRを有効化",
         "additionalOptionsDocs": "gamescope のドキュメントを見る",
         "additionalOptionsWarning": "オプションはそのまま gamescope に渡されます。無効または非対応のオプションがあると、ゲームが起動しない場合があります。",
@@ -1040,7 +1039,7 @@
       "experimental_features_description": {
         "cometSupport": "実績やマルチプレイなど、GOG Galaxy の機能を有効にします",
         "enableHelp": "カーソルを合わせた設定の説明をアプリ内に表示します",
-        "steamExperimentalSupport": "macOS と Flatpak で Steam 連携を有効にします。まだ不安定で、正しく動作しない場合があります。"
+        "steamExperimentalSupport": "macOS で Steam 連携を有効にします。まだ不安定で、正しく動作しない場合があります。"
       },
       "framelessWindow": {
         "description": "OS のタイトルバーを隠し、Zero 独自のウィンドウボタンを使用します"
@@ -1201,19 +1200,9 @@
       "copyToClipboard": "すべての設定をクリップボードにコピー",
       "default_hint": "このセクションの変更は、ゲームのインストール時の既定値としてのみ適用されます。すでにインストールされているゲームの設定を変更したい場合は、ゲームページの設定ボタンを使用してください。",
       "eacRuntime": {
-        "gameModeRequired": {
-          "message": "EACランタイムがFlatpakで動作するには、GameModeが必要です。今すぐ有効にしますか?",
-          "title": "GameModeが必要です"
-        },
         "installing": "EACランタイムをインストール中…",
         "name": "EasyAntiCheat ランタイム（旧式）",
         "hint": "EasyAntiCheat で保護されたゲーム用の旧式ランタイム"
-      },
-      "gameMode": {
-        "eacRuntimeEnabled": {
-          "message": "EACランタイムが有効になっていますが、GameModeがないと正常に機能しません。EACランタイムとGameModeを無効にしますか?",
-          "title": "EACランタイムが有効になっています"
-        }
       },
       "log": {
         "long-log-hint": "ログは省略されており、最後の1000行が表示されます!"
@@ -1245,7 +1234,6 @@
         "os": "オペレーティングシステム",
         "gpu": "GPU",
         "osVersion": "バージョン {{versionNumber}}",
-        "osNameFlatpak": "{{osName}} （Flatpak内）",
         "systemModel": "システムモデル",
         "memory": "メモリー",
         "copyToClipboard": "クリップボードにコピー",
@@ -2269,7 +2257,6 @@
         "multiplayer_message": "アンチチートのサポートが壊れているか拒否されています。ゲームは起動する可能性がありますが、マルチプレイ機能は動作しません。それでもインストールしますか？",
         "ok": "OK"
       },
-      "flatpak-path-not-writtable": "エラー：サンドボックスはこのパスにアクセスできません。データが失われます。",
       "tabs": {
         "dlcs": "DLC",
         "installation": "インストール",

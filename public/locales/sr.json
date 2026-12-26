@@ -913,7 +913,7 @@
       "experimental_features_description": {
         "cometSupport": "Омогући функције GOG Galaxy-ја као што су достигнућа и игра за више играча",
         "enableHelp": "Прикажи панел помоћи која објашњава поставку испод показивача",
-        "steamExperimentalSupport": "Омогући интеграцију са Steam-ом на macOS-у и Flatpak-у. Још је нестабилна и можда неће радити исправно."
+        "steamExperimentalSupport": "Омогући интеграцију са Steam-ом на macOS-у. Још је нестабилна и можда неће радити исправно."
       },
       "fsr4Upgrade": "Надогради FSR 3.1 на FSR 4",
       "fsr4Upgrade-description": "Замени FSR 3.1 DLL игре с FSR 4 кад је подржано",
@@ -930,7 +930,6 @@
         "enableUpscaling-description": "Покрени игру испод изворне резолуције и повећај је",
         "enableForceGrabCursor": "Присилно задржи показивач",
         "enableHDR": "Омогући HDR",
-        "warningFlatpak": "Није пронађена компатибилна верзија gamescope-а. Инсталирај flatpak пакет gamescope с окружењем {{runtimeVersion}} и поново покрени Zero.",
         "enableLimiter": "Омогући FPS ограничивач",
         "enableUpscaling": "Омогући повећање резолуције",
         "missingMsg": "Gamescope није пронађен у PATH-у. Инсталирај га или додај у PATH."
@@ -1128,12 +1127,6 @@
       "clear-cache": "Очисти кеш програма Zero",
       "copiedToClipboard": "Копирано у клипборд!",
       "copyToClipboard": "Копирај сва подешавања у клипборд",
-      "gameMode": {
-        "eacRuntimeEnabled": {
-          "title": "EAC окружење је омогућено",
-          "message": "EAC окружење је омогућено, али неће исправно радити без GameMode-а. Желиш ли да онемогућиш EAC окружење и GameMode?"
-        }
-      },
       "navbar": {
         "advanced": "Напредно",
         "games_settings_defaults": "Подразумевана подешавања игара",
@@ -1151,10 +1144,6 @@
       },
       "default_hint": "Промене у овом одељку важе само као подразумеване вредности при инсталацији игара. За већ инсталирану игру користи дугме „Подешавања“ на страници игре.",
       "eacRuntime": {
-        "gameModeRequired": {
-          "message": "EAC окружењу је на Flatpak-у потребан GameMode. Желиш ли да га омогућиш сада?",
-          "title": "Потребан је GameMode"
-        },
         "installing": "Инсталирање EAC окружења...",
         "name": "EasyAntiCheat окружење (старо)",
         "hint": "Старо окружење за игре заштићене EasyAntiCheat-ом"
@@ -1297,7 +1286,6 @@
         "memoryUsage": "{{usedGib}} од {{totalGib}}",
         "osVersion": "Верзија {{versionNumber}}",
         "gpuDriver": "Управљачки програм: {{driverVersion}}",
-        "osNameFlatpak": "{{osName}} (унутар Flatpak-а)",
         "copyToClipboard": "Копирај у клипборд",
         "memory": "Меморија",
         "os": "Оперативни систем",
@@ -2351,8 +2339,7 @@
       "linux-arm-native-warning": "Linux игре израђене су за x86_64 и на ARM-у захтевају емулатор попут FEX-а. Препоручује се инсталација Windows верзије.",
       "steam-no-libraries": "Фасцикле Steam библиотеке нису пронађене. Прво додај погон у Steam-у.",
       "steam-path": "Путања инсталације (Steam библиотека)",
-      "steam-single-library": "Ова ће игра бити инсталирана у твоју Steam библиотеку",
-      "flatpak-path-not-writtable": "Грешка: sandbox нема приступ овој путањи, доћи ће до губитка података."
+      "steam-single-library": "Ова ће игра бити инсталирана у твоју Steam библиотеку"
     },
     "label": {
       "game": {

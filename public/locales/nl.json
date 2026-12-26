@@ -838,7 +838,6 @@
         "enableLimiter": "FPS-limiet inschakelen",
         "enableForceGrabCursor": "Vastgrijpen van de cursor forceren",
         "missingMsg": "We konden gamescope niet vinden in PATH. Installeer het of voeg het toe aan PATH.",
-        "warningFlatpak": "We konden geen geschikte versie van gamescope vinden. Installeer het flatpak-pakket van gamescope met runtime {{runtimeVersion}} en herstart Zero.",
         "enableHDR": "HDR inschakelen",
         "additionalOptionsDocs": "Bekijk de documentatie van gamescope",
         "additionalOptionsWarning": "Opties worden ongewijzigd aan gamescope doorgegeven. Ongeldige opties kunnen voorkomen dat de game start.",
@@ -976,7 +975,7 @@
       "experimental_features_description": {
         "cometSupport": "Schakel functies van GOG Galaxy in, zoals prestaties en multiplayer",
         "enableHelp": "Toon een hulppaneel met uitleg over de instelling onder je muis",
-        "steamExperimentalSupport": "Schakel Steam-integratie in op macOS en Flatpak. Die is nog instabiel en werkt mogelijk niet goed."
+        "steamExperimentalSupport": "Schakel Steam-integratie in op macOS. Die is nog instabiel en werkt mogelijk niet goed."
       },
       "framelessWindow": {
         "description": "Verberg de titelbalk van het systeem en gebruik de vensterknoppen van Zero"
@@ -1156,19 +1155,9 @@
       "copyToClipboard": "Alle instellingen naar het klembord kopiëren",
       "default_hint": "Wijzigingen in dit deel gelden alleen als standaardwaarden bij het installeren van games. Wil je de instellingen van een al geïnstalleerde game wijzigen, gebruik dan de knop Instellingen op de gamepagina.",
       "eacRuntime": {
-        "gameModeRequired": {
-          "message": "GameMode is nodig om de EAC-runtime op Flatpak te laten werken. Wil je dit nu inschakelen?",
-          "title": "GameMode vereist"
-        },
         "installing": "EAC Runtime installeren...",
         "hint": "Oude runtime voor games met EasyAntiCheat",
         "name": "EasyAntiCheat-runtime (verouderd)"
-      },
-      "gameMode": {
-        "eacRuntimeEnabled": {
-          "message": "De EAC-runtime is ingeschakeld en werkt niet goed zonder GameMode. Wil je de EAC-runtime en GameMode uitschakelen?",
-          "title": "EAC-runtime ingeschakeld"
-        }
       },
       "log": {
         "long-log-hint": "Logboek ingekort, de laatste 1000 regels worden getoond!"
@@ -1240,7 +1229,6 @@
         "gpu": "GPU",
         "cpu": "CPU",
         "osVersion": "Versie {{versionNumber}}",
-        "osNameFlatpak": "{{osName}} (in Flatpak)",
         "cpuCores": "{{numOfCores}} kernen",
         "memoryPercent": "{{percentUsed}}% gebruikt",
         "memoryUsage": "{{usedGib}} van {{totalGib}}"
@@ -2285,7 +2273,6 @@
         "ok": "OK",
         "disabled_installation": "Deze game gebruikt anticheatsoftware die niet werkt met je besturingssysteem of waarvoor de makers van de game de ondersteuning niet hebben ingeschakeld. De multiplayerfuncties werken daarom niet, en jij (of het Zero-team) kunt daar niets aan doen.<br /><br />Wil je deze game toch installeren en proberen, ga dan naar Instellingen, Geavanceerd, en vink de optie aan om games met defecte of geweigerde anticheat te installeren.<br /><br />Hier bestaat geen oplossing voor en je loopt het risico uit de game te worden verbannen."
       },
-      "flatpak-path-not-writtable": "Fout: de sandbox heeft geen toegang tot dit pad, er gaan gegevens verloren.",
       "free": "vrij",
       "steam-no-libraries": "Geen mappen van de Steam-bibliotheek gevonden. Voeg eerst een schijf toe in Steam.",
       "steam-path": "Installatiepad (Steam-bibliotheek)",

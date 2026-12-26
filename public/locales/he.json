@@ -659,7 +659,7 @@
       "experimental_features_description": {
         "cometSupport": "הפעלת תכונות GOG Galaxy כמו הישגים ומשחק מרובה משתתפים",
         "enableHelp": "הצגת חלונית עזרה שמסבירה את ההגדרה שמתחת לסמן",
-        "steamExperimentalSupport": "הפעלת שילוב Steam ב-macOS וב-Flatpak. עדיין לא יציב וייתכן שלא יפעל כראוי."
+        "steamExperimentalSupport": "הפעלת שילוב Steam ב-macOS. עדיין לא יציב וייתכן שלא יפעל כראוי."
       },
       "framelessWindow": {
         "description": "הסתרת שורת הכותרת של המערכת ושימוש בלחצני החלון של Zero"
@@ -679,7 +679,6 @@
         "enableUpscaling-description": "הרצת המשחק ברזולוציה נמוכה מהמקורית והגדלתו",
         "enableForceGrabCursor": "כפיית לכידת הסמן",
         "enableHDR": "הפעלת HDR",
-        "warningFlatpak": "לא נמצאה גרסה תואמת של gamescope. יש להתקין את חבילת ה-flatpak של gamescope עם סביבת ריצה {{runtimeVersion}} ולהפעיל מחדש את Zero.",
         "enableLimiter": "הפעלת מגביל FPS",
         "enableUpscaling": "הפעלת הגדלה",
         "missingMsg": "gamescope לא נמצא ב-PATH. יש להתקין אותו או להוסיף אותו ל-PATH."
@@ -1107,19 +1106,9 @@
       "copyToClipboard": "העתק את כל ההגדרות",
       "default_hint": "שינויים בסעיף זה חלים רק כערכי ברירת מחדל בעת התקנת משחקים. אם אתם רוצים לשנות את ההגדרות של משחק שכבר מותקן, השתמשו בלחצן ההגדרות בדף המשחק.",
       "eacRuntime": {
-        "gameModeRequired": {
-          "message": "GameMode נדרש בשביל להפעיל את EAC על Flatpak. אתם רוצים להפעיל את זה עכשיו?",
-          "title": "GameMode נדרש"
-        },
         "installing": "מתקין EAC Runtime...",
         "hint": "סביבת ריצה ישנה למשחקים מוגני EasyAntiCheat",
         "name": "סביבת ריצה של EasyAntiCheat (ישן)"
-      },
-      "gameMode": {
-        "eacRuntimeEnabled": {
-          "message": "סביבת הריצה של EAC מופעלת, אך היא לא תפעל כראוי ללא GameMode. להשבית את סביבת הריצה של EAC ואת GameMode?",
-          "title": "סביבת הריצה של EAC מופעלת"
-        }
       },
       "log": {
         "long-log-hint": "הלוג קוצר, רק ה1000 שורות האחרונות מוצגות!"
@@ -1154,7 +1143,6 @@
         "os": "מערכת הפעלה",
         "gpu": "מעבד גרפי",
         "osVersion": "גרסה {{versionNumber}}",
-        "osNameFlatpak": "{{osName}} (בתוך Flatpak)",
         "systemModel": "מודל מערכת",
         "memory": "זיכרון",
         "copyToClipboard": "העתק ללוח הגזירים",
@@ -2573,8 +2561,7 @@
       "linux-arm-native-warning": "משחקי Linux נבנים עבור x86_64 וזקוקים לאמולטור כמו FEX כדי לפעול ב-ARM. מומלץ להתקין את גרסת Windows.",
       "steam-no-libraries": "לא נמצאו תיקיות ספריית Steam. יש להוסיף תחילה כונן ב-Steam.",
       "steam-path": "מיקום התקנה (ספריית Steam)",
-      "steam-single-library": "משחק זה יותקן בספריית Steam שלך",
-      "flatpak-path-not-writtable": "שגיאה: לא ניתנה גישת ארגז חול למיקום זה, יתרחש אובדן נתונים."
+      "steam-single-library": "משחק זה יותקן בספריית Steam שלך"
     },
     "not_logged_in": {
       "amazon": "אתה לא מחובר לחשבון Amazon ב-Zero. אל תשתמש בדף החנות כדי להתחבר, לחץ על הכפתור הבא במקום:",

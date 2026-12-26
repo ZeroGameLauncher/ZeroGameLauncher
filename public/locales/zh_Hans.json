@@ -899,7 +899,6 @@
         "enableUpscaling": "启用画面放大",
         "missingMsg": "无法在系统路径 (PATH) 中找到 Gamescope。请先进行安装，或将其添加到系统路径中。",
         "enableForceGrabCursor": "启用强制捕获鼠标光标",
-        "warningFlatpak": "未找到兼容的 Gamescope 版本。请安装带有 {{runtimeVersion}} 运行时的 Gamescope flatpak 软件包，然后重启 Zero。",
         "enableHDR": "启用 HDR",
         "enableLimiter-description": "通过 Gamescope 限制游戏帧率",
         "enableAdaptiveSync": "启用 Adaptive Sync (VRR)",
@@ -978,7 +977,7 @@
       "experimental_features_description": {
         "enableHelp": "显示应用内帮助面板，实时说明鼠标悬停处的设置",
         "cometSupport": "启用 GOG Galaxy 功能，例如成就、多人游戏等",
-        "steamExperimentalSupport": "在 macOS 和 Flatpak 上启用 Steam 集成。该功能仍不稳定，可能无法正常工作。"
+        "steamExperimentalSupport": "在 macOS 上启用 Steam 集成。该功能仍不稳定，可能无法正常工作。"
       },
       "autoUpdateGames-description": "及时下载游戏更新",
       "start-steam": "为需要 Steam 的游戏启动 Steam",
@@ -1204,19 +1203,9 @@
       "copyToClipboard": "复制所有设置到剪贴板",
       "default_hint": "本小节仅用于更改游戏安装时的默认设置。若您想更改已安装游戏的设置，请前往游戏页面进行设置。",
       "eacRuntime": {
-        "gameModeRequired": {
-          "message": "EAC 运行时需要 GameMode 才能在 Flatpak 上工作。是否立即启用 GameMode？",
-          "title": "必须启用 GameMode"
-        },
         "installing": "安装 EAC 运行时中...",
         "name": "EasyAntiCheat 运行时库（旧版）",
         "hint": "用于受 EasyAntiCheat 保护的游戏的旧版运行时"
-      },
-      "gameMode": {
-        "eacRuntimeEnabled": {
-          "message": "EAC 已启用，但其依赖 GameMode 才能正常运行。是否同时禁用 EAC 和 GameMode？",
-          "title": "EAC 运行时已启用"
-        }
       },
       "log": {
         "long-log-hint": "日志被截断，显示最后 1000 行！"
@@ -1254,8 +1243,7 @@
         "copyToClipboard": "复制到剪贴板",
         "cpuCores": "{{numOfCores}} 核",
         "memoryPercent": "已使用 {{percentUsed}}%",
-        "memoryUsage": "{{usedGib}} / {{totalGib}}",
-        "osNameFlatpak": "{{osName}}（在 Flatpak 中）"
+        "memoryUsage": "{{usedGib}} / {{totalGib}}"
       },
       "gamescope": {
         "searchMsg": "正在搜索 Gamescope 可执行文件。"
@@ -2287,7 +2275,6 @@
         "ok": "确定",
         "disabled_installation": "此游戏使用的反作弊软件与您的操作系统不兼容，或者游戏开发者未启用支持。这意味着多人游戏功能将无法使用，您（或 Zero 团队）对此无能为力。<br /><br />要安装此游戏并尝试运行，请前往设置、高级，并勾选允许安装反作弊损坏或被拒绝的游戏选项。<br /><br />请注意，目前没有解决方案，您可能会在游戏中面临被封禁的风险。"
       },
-      "flatpak-path-not-writtable": "错误：沙盒无权访问此路径，将发生数据丢失。",
       "tabs": {
         "dlcs": "DLC",
         "installation": "安装",

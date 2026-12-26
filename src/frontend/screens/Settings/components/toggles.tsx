@@ -829,20 +829,7 @@ export const GameMode = toggle(
     description: t('setting.gamemode-description'),
     info: t('help.gamemode')
   }),
-  {
-    when: ({ isLinux }) => isLinux,
-    after: (value, { t, isOn, set, context }) => {
-      if (value || !isOn('eacRuntime') || !window.isFlatpak) return
-      context.showDialogModal({
-        title: t('settings.gameMode.eacRuntimeEnabled.title'),
-        message: t('settings.gameMode.eacRuntimeEnabled.message'),
-        buttons: [
-          { text: t('box.yes'), onClick: () => set('eacRuntime', false) },
-          { text: t('box.no') }
-        ]
-      })
-    }
-  }
+  { when: ({ isLinux }) => isLinux }
 )
 
 const installRuntime = async (
@@ -861,20 +848,7 @@ export const EacRuntime = toggle(
   }),
   {
     when: ({ isLinux }) => isLinux,
-    work: async (value, { t, isOn, set, context }) => {
-      if (!value) return true
-      if (window.isFlatpak && !isOn('useGameMode')) {
-        context.showDialogModal({
-          title: t('settings.eacRuntime.gameModeRequired.title'),
-          message: t('settings.eacRuntime.gameModeRequired.message'),
-          buttons: [
-            { text: t('box.yes'), onClick: () => set('useGameMode', true) },
-            { text: t('box.no') }
-          ]
-        })
-      }
-      return installRuntime('eac_runtime')
-    }
+    work: async (value) => !value || installRuntime('eac_runtime')
   }
 )
 

@@ -732,7 +732,6 @@
         "enableUpscaling-description": "കളി യഥാർത്ഥ റെസല്യൂഷനിൽ താഴെ പ്രവർത്തിപ്പിച്ച് വലുതാക്കുക",
         "enableForceGrabCursor": "പോയിന്റർ പിടിച്ചുവെക്കൽ നിർബന്ധമാക്കുക",
         "enableHDR": "HDR പ്രവർത്തനക്ഷമമാക്കുക",
-        "warningFlatpak": "അനുയോജ്യമായ gamescope പതിപ്പ് കണ്ടെത്താനായില്ല. {{runtimeVersion}} റൺടൈമോടെ gamescope flatpak പാക്കേജ് ഇൻസ്റ്റാൾ ചെയ്ത് Zero വീണ്ടും തുടങ്ങുക.",
         "enableLimiter": "FPS പരിധി പ്രവർത്തനക്ഷമമാക്കുക",
         "enableUpscaling": "അപ്‌സ്കെയിലിംഗ് പ്രവർത്തനക്ഷമമാക്കുക"
       },
@@ -846,7 +845,7 @@
       "experimental_features_description": {
         "cometSupport": "നേട്ടങ്ങൾ, മൾട്ടിപ്ലെയർ പോലുള്ള GOG Galaxy സവിശേഷതകൾ പ്രവർത്തനക്ഷമമാക്കുക",
         "enableHelp": "പോയിന്ററിന് കീഴിലുള്ള ക്രമീകരണം വിശദീകരിക്കുന്ന സഹായ പാനൽ കാണിക്കുക",
-        "steamExperimentalSupport": "macOS-ലും Flatpak-ലും Steam സംയോജനം പ്രവർത്തനക്ഷമമാക്കുക. ഇത് ഇപ്പോഴും അസ്ഥിരമാണ്, ശരിയായി പ്രവർത്തിച്ചേക്കില്ല."
+        "steamExperimentalSupport": "macOS-ൽ Steam സംയോജനം പ്രവർത്തനക്ഷമമാക്കുക. ഇത് ഇപ്പോഴും അസ്ഥിരമാണ്, ശരിയായി പ്രവർത്തിച്ചേക്കില്ല."
       },
       "framelessWindow": {
         "description": "സിസ്റ്റത്തിന്റെ ടൈറ്റിൽ ബാർ മറച്ച് Zero-യുടെ വിൻഡോ ബട്ടണുകൾ ഉപയോഗിക്കുക"
@@ -1095,7 +1094,6 @@
         "memoryUsage": "{{totalGib}} ൽ {{usedGib}}",
         "osVersion": "പതിപ്പ് {{versionNumber}}",
         "gpuDriver": "ഡ്രൈവർ: {{driverVersion}}",
-        "osNameFlatpak": "{{osName}} (Flatpak-നുള്ളിൽ)",
         "memory": "മെമ്മറി",
         "os": "ഓപ്പറേറ്റിംഗ് സിസ്റ്റം",
         "systemModel": "സിസ്റ്റം മോഡൽ"
@@ -1223,10 +1221,6 @@
       "eacRuntime": {
         "hint": "EasyAntiCheat സംരക്ഷണമുള്ള കളികൾക്കുള്ള പഴയ റൺടൈം",
         "installing": "EAC റൺടൈം ഇൻസ്റ്റാൾ ചെയ്യുന്നു...",
-        "gameModeRequired": {
-          "message": "Flatpak-ൽ EAC റൺടൈം പ്രവർത്തിക്കാൻ GameMode വേണം. ഇപ്പോൾ പ്രവർത്തനക്ഷമമാക്കണോ?",
-          "title": "GameMode വേണം"
-        },
         "name": "EasyAntiCheat റൺടൈം (പഴയത്)"
       },
       "pageSubtitle": {
@@ -1266,12 +1260,6 @@
       },
       "copiedToClipboard": "ക്ലിപ്ബോർഡിലേക്ക് പകർത്തി!",
       "default_hint": "ഈ ഭാഗത്തെ മാറ്റങ്ങൾ കളികൾ ഇൻസ്റ്റാൾ ചെയ്യുമ്പോഴുള്ള സ്ഥിര മൂല്യങ്ങൾ മാത്രമാണ്. ഇൻസ്റ്റാൾ ചെയ്ത കളിയുടെ ക്രമീകരണം മാറ്റാൻ കളിയുടെ പേജിലെ ക്രമീകരണ ബട്ടൺ ഉപയോഗിക്കുക.",
-      "gameMode": {
-        "eacRuntimeEnabled": {
-          "message": "EAC റൺടൈം പ്രവർത്തനക്ഷമമാണ്, GameMode ഇല്ലാതെ അത് ശരിയായി പ്രവർത്തിക്കില്ല. EAC റൺടൈമും GameMode-ഉം പ്രവർത്തനരഹിതമാക്കണോ?",
-          "title": "EAC റൺടൈം പ്രവർത്തനക്ഷമം"
-        }
-      },
       "log": {
         "long-log-hint": "ലോഗ് ചുരുക്കി, അവസാന 1000 വരികൾ കാണിക്കുന്നു!"
       },
@@ -2312,7 +2300,6 @@
       "steam-path": "ഇൻസ്റ്റാൾ പാത (Steam ലൈബ്രറി)",
       "steam-single-library": "ഈ കളി നിങ്ങളുടെ Steam ലൈബ്രറിയിൽ ഇൻസ്റ്റാൾ ചെയ്യും",
       "disk-space-left": "ലഭ്യമായ ഇടം",
-      "flatpak-path-not-writtable": "പിശക്: ഈ പാതയിലേക്ക് സാൻഡ്ബോക്സ് അനുമതിയില്ല, ഡാറ്റ നഷ്ടപ്പെടും.",
       "not-enough-disk-space": "ഡിസ്കിൽ മതിയായ ഇടമില്ല",
       "path-not-writtable": "മുന്നറിയിപ്പ്: ഈ പാതയിൽ എഴുതാനായേക്കില്ല.",
       "space-after-install": "ഇൻസ്റ്റാൾ ചെയ്ത ശേഷം",

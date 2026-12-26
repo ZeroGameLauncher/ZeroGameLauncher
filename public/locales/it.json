@@ -903,7 +903,6 @@
         "enableUpscaling": "Abilita Upscaling",
         "missingMsg": "Gamescope non è stato trovato nel PATH. Installalo o aggiungilo al PATH.",
         "enableForceGrabCursor": "Blocca il cursore alla finestra",
-        "warningFlatpak": "Non siamo riusciti a trovare una versione compatibile di Gamescope. Installa il pacchetto flatpak di Gamescope con runtime {{runtimeVersion}} e riavvia Zero.",
         "enableHDR": "Abilita HDR",
         "additionalOptionsDocs": "Consulta la documentazione di gamescope",
         "additionalOptionsWarning": "Le opzioni vengono passate a gamescope così come sono. Opzioni non valide o non supportate possono impedire l'avvio del gioco.",
@@ -1033,7 +1032,7 @@
       "experimental_features_description": {
         "cometSupport": "Attiva funzioni di GOG Galaxy come obiettivi e multigiocatore",
         "enableHelp": "Mostra nell'app una guida sull'impostazione sotto il cursore",
-        "steamExperimentalSupport": "Attiva l'integrazione con Steam su macOS e Flatpak. È ancora instabile e potrebbe non funzionare correttamente."
+        "steamExperimentalSupport": "Attiva l'integrazione con Steam su macOS. È ancora instabile e potrebbe non funzionare correttamente."
       },
       "framelessWindow": {
         "description": "Nasconde la barra del titolo del sistema e usa i pulsanti di Zero"
@@ -1198,19 +1197,9 @@
       "copyToClipboard": "Copia tutte le impostazioni negli appunti",
       "default_hint": "Le modifiche in questa sezione valgono solo come valori predefiniti quando si installano i giochi. Per cambiare le impostazioni di un gioco già installato, usa il pulsante Impostazioni nella pagina del gioco.",
       "eacRuntime": {
-        "gameModeRequired": {
-          "message": "Il runtime EAC richiede GameMode per funzionare con Flatpak. Vuoi abilitarlo ora?",
-          "title": "GameMode richiesto"
-        },
         "installing": "Installazione del runtime EAC...",
         "name": "Runtime EasyAntiCheat (vecchio)",
         "hint": "Vecchio runtime per i giochi protetti da EasyAntiCheat"
-      },
-      "gameMode": {
-        "eacRuntimeEnabled": {
-          "message": "Il runtime EAC è abilitato, ma non funzionerà correttamente senza GameMode. Vuoi disabilitare il runtime EAC e GameMode?",
-          "title": "Il runtime EAC è abilitato"
-        }
       },
       "log": {
         "long-log-hint": "Log troncato, sono mostrate le ultime 1000 righe!"
@@ -1241,7 +1230,6 @@
         "os": "Sistema operativo",
         "gpu": "GPU",
         "osVersion": "Versione {{versionNumber}}",
-        "osNameFlatpak": "{{osName}} (in Flatpak)",
         "systemModel": "Modello di Sistema",
         "memory": "Memoria",
         "copyToClipboard": "Copia negli appunti",
@@ -2281,7 +2269,6 @@
         "multiplayer_message": "Il supporto dell'anticheat è bloccato o non funzionante. Il gioco potrebbe aprirsi ma le funzionalità multiplayer non funzioneranno. Vuoi installarlo comunque?",
         "ok": "OK"
       },
-      "flatpak-path-not-writtable": "Errore: la sandbox non ha accesso a questo percorso, si perderanno dati.",
       "tabs": {
         "dlcs": "DLC",
         "installation": "Installazione",

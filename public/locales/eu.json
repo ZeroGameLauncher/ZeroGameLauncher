@@ -951,7 +951,7 @@
       "experimental_features_description": {
         "cometSupport": "Gaitu GOG Galaxy eginbideak, hala nola lorpenak eta jokalari anitzekoa",
         "enableHelp": "Erakutsi kurtsorearen azpiko ezarpena azaltzen duen laguntza-panela",
-        "steamExperimentalSupport": "Gaitu Steam integrazioa macOS eta Flatpak sistemetan. Oraindik ezegonkorra da eta baliteke ondo ez ibiltzea."
+        "steamExperimentalSupport": "Gaitu Steam integrazioa macOS sisteman. Oraindik ezegonkorra da eta baliteke ondo ez ibiltzea."
       },
       "framelessWindow": {
         "description": "Ezkutatu sistemaren titulu-barra eta erabili Zeroren leiho-botoiak"
@@ -971,7 +971,6 @@
         "enableUpscaling-description": "Exekutatu jokoa bereizmen natiboaren azpitik eta handitu",
         "enableForceGrabCursor": "Behartu kurtsorea harrapatzea",
         "enableHDR": "Gaitu HDR",
-        "warningFlatpak": "Ez da gamescope bertsio bateragarririk aurkitu. Instalatu {{runtimeVersion}} ingurunea duen gamescope flatpak paketea eta berrabiarazi Zero.",
         "enableLimiter": "Gaitu FPS mugatzailea",
         "enableUpscaling": "Gaitu eskalatzea",
         "missingMsg": "Ez da gamescope aurkitu PATHen. Instalatu edo gehitu PATHera."
@@ -1185,19 +1184,9 @@
       "copiedToClipboard": "Arbelean kopiatu da!",
       "copyToClipboard": "Kopiatu ezarpen guztiak arbelean",
       "eacRuntime": {
-        "gameModeRequired": {
-          "message": "GameMode beharrezkoa da EAC Runtimek Flatpaken funtziona dezan. Orain gaitu nahi duzu?",
-          "title": "GameMode beharrezkoa da"
-        },
         "installing": "EAC Runtime instalatzen...",
         "hint": "EasyAntiCheat bidez babestutako jokoetarako ingurune zaharra",
         "name": "EasyAntiCheat ingurunea (zaharra)"
-      },
-      "gameMode": {
-        "eacRuntimeEnabled": {
-          "message": "EAC Runtime gaituta dago, baina ez du behar bezala funtzionatuko GameMode gabe. EAC Runtime eta GameMode desgaitu nahi dituzu?",
-          "title": "EAC Runtime gaituta dago"
-        }
       },
       "log": {
         "long-log-hint": "Erregistroa moztuta, azken 1000 lerroak erakusten dira!"
@@ -1353,7 +1342,6 @@
         "memoryUsage": "{{usedGib}} / {{totalGib}}",
         "osVersion": "{{versionNumber}} bertsioa",
         "gpuDriver": "Kontrolatzailea: {{driverVersion}}",
-        "osNameFlatpak": "{{osName}} (Flatpak barruan)",
         "copyToClipboard": "Kopiatu arbelera",
         "memory": "Memoria",
         "os": "Sistema eragilea",
@@ -2312,8 +2300,7 @@
       "linux-arm-native-warning": "Linuxeko joko natiboak x86_64rako dira eta ARMn FEX bezalako emuladore bat behar dute. Windows bertsioa instalatzea gomendatzen da.",
       "steam-no-libraries": "Ez da Steam liburutegi-karpetarik aurkitu. Gehitu lehenengo disko bat Steamen.",
       "steam-path": "Instalazio-bidea (Steam liburutegia)",
-      "steam-single-library": "Joko hau zure Steam liburutegian instalatuko da",
-      "flatpak-path-not-writtable": "Errorea: sandboxak ez du bide honetarako sarbiderik, datuak galduko dira."
+      "steam-single-library": "Joko hau zure Steam liburutegian instalatuko da"
     },
     "label": {
       "game": {

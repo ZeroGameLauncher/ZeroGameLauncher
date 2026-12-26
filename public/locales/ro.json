@@ -949,7 +949,7 @@
       "experimental_features_description": {
         "cometSupport": "Activează funcții GOG Galaxy precum realizările și multiplayerul",
         "enableHelp": "Arată un panou de ajutor care explică setarea de sub cursor",
-        "steamExperimentalSupport": "Activează integrarea Steam pe macOS și Flatpak. Este încă instabilă și s-ar putea să nu funcționeze corect."
+        "steamExperimentalSupport": "Activează integrarea Steam pe macOS. Este încă instabilă și s-ar putea să nu funcționeze corect."
       },
       "framelessWindow": {
         "description": "Ascunde bara de titlu a sistemului și folosește butoanele Zero"
@@ -969,7 +969,6 @@
         "enableUpscaling-description": "Rulează jocul sub rezoluția nativă și mărește-l",
         "enableForceGrabCursor": "Forțează capturarea cursorului",
         "enableHDR": "Activează HDR",
-        "warningFlatpak": "Nu s-a găsit o versiune compatibilă de gamescope. Instalează pachetul flatpak gamescope cu mediul {{runtimeVersion}} și repornește Zero.",
         "enableLimiter": "Activează limitatorul FPS",
         "enableUpscaling": "Activează mărirea",
         "missingMsg": "Gamescope nu a fost găsit în PATH. Instalează-l sau adaugă-l în PATH."
@@ -1181,19 +1180,9 @@
       "copiedToClipboard": "Copiat în clipboard!",
       "copyToClipboard": "Copiază toate setările în clipboard",
       "eacRuntime": {
-        "gameModeRequired": {
-          "message": "Mediul EAC are nevoie de GameMode pentru a funcționa pe Flatpak. Vrei să îl activezi acum?",
-          "title": "GameMode necesar"
-        },
         "installing": "Se instalează mediul EAC...",
         "hint": "Mediu vechi pentru jocuri protejate cu EasyAntiCheat",
         "name": "Mediu EasyAntiCheat (vechi)"
-      },
-      "gameMode": {
-        "eacRuntimeEnabled": {
-          "message": "Mediul EAC este activat și nu funcționează corect fără GameMode. Vrei să dezactivezi mediul EAC și GameMode?",
-          "title": "Mediul EAC este activat"
-        }
       },
       "log": {
         "long-log-hint": "Jurnal trunchiat, sunt afișate ultimele 1000 de linii!"
@@ -1349,7 +1338,6 @@
         "memoryUsage": "{{usedGib}} din {{totalGib}}",
         "osVersion": "Versiunea {{versionNumber}}",
         "gpuDriver": "Driver: {{driverVersion}}",
-        "osNameFlatpak": "{{osName}} (în Flatpak)",
         "copyToClipboard": "Copiază în clipboard",
         "memory": "Memorie",
         "os": "Sistem de operare",
@@ -2330,8 +2318,7 @@
       "linux-arm-native-warning": "Jocurile native Linux sunt făcute pentru x86_64 și au nevoie de un emulator precum FEX pentru a rula pe ARM. Se recomandă instalarea versiunii Windows.",
       "steam-no-libraries": "Nu s-au găsit dosare de bibliotecă Steam. Adaugă mai întâi o unitate în Steam.",
       "steam-path": "Cale de instalare (biblioteca Steam)",
-      "steam-single-library": "Acest joc va fi instalat în biblioteca ta Steam",
-      "flatpak-path-not-writtable": "Eroare: accesul sandbox la această cale nu este permis, se vor pierde date."
+      "steam-single-library": "Acest joc va fi instalat în biblioteca ta Steam"
     },
     "label": {
       "game": {

@@ -908,7 +908,6 @@
         "enableUpscaling": "Уключыць маштабаванне",
         "missingMsg": "Нам не ўдалося знайсці gamescope у PATH. Усталюйце яго ці дадайце ў PATH.",
         "enableForceGrabCursor": "Уключыць прымусовае захопліванне курсора",
-        "warningFlatpak": "Нам не ўдалося знайсці сумяшчальную версію Gamescope. Усталюйце flatpak-пакет Gamescope з асяроддзем выканання версіі {{runtimeVersion}} і перазапусціце Zero.",
         "enableHDR": "Уключыць HDR",
         "additionalOptionsDocs": "Глядзець дакументацыю gamescope",
         "additionalOptionsWarning": "Параметры перадаюцца ў gamescope як ёсць. Няправільныя параметры могуць перашкодзіць запуску гульні.",
@@ -1062,7 +1061,7 @@
       "experimental_features_description": {
         "cometSupport": "Уключыць функцыі GOG Galaxy, такія як дасягненні і мультыплэер",
         "enableHelp": "Паказваць панэль дапамогі, якая тлумачыць наладу пад курсорам",
-        "steamExperimentalSupport": "Уключыць інтэграцыю са Steam на macOS і Flatpak. Яна яшчэ нестабільная і можа працаваць няправільна."
+        "steamExperimentalSupport": "Уключыць інтэграцыю са Steam на macOS. Яна яшчэ нестабільная і можа працаваць няправільна."
       },
       "framelessWindow": {
         "description": "Схаваць сістэмны загаловак акна і выкарыстоўваць кнопкі Zero"
@@ -1212,19 +1211,9 @@
       "copyToClipboard": "Скапіяваць усе налады ў буфер абмену",
       "default_hint": "Змены ў гэтым раздзеле ўжываюцца толькі ў якасці значэнняў па змаўчанні пры ўсталяванні гульняў. Калі вы хочаце змяніць налады ўжо ўсталяванай гульні, выкарыстоўвайце кнопку Налады на старонцы гульні.",
       "eacRuntime": {
-        "gameModeRequired": {
-          "message": "GameMode патрабуецца для працы EAC на Flatpak. Уключыць яго зараз?",
-          "title": "Патрабуецца GameMode"
-        },
         "installing": "Усталяванне EAC Runtime...",
         "hint": "Старое асяроддзе для гульняў з абаронай EasyAntiCheat",
         "name": "Асяроддзе EasyAntiCheat (старое)"
-      },
-      "gameMode": {
-        "eacRuntimeEnabled": {
-          "message": "Уключана асяроддзе выканання EAC, якое не будзе працаваць належным чынам без GameMode. Адключыць EAC Runtime і GameMode?",
-          "title": "EAC Runtime уключаны"
-        }
       },
       "log": {
         "long-log-hint": "Журнал абрэзаны, паказаны апошнія 1000 радкоў!"
@@ -1257,7 +1246,6 @@
         "os": "Аперацыйная сістэма",
         "gpu": "ГП",
         "osVersion": "Версія {{versionNumber}}",
-        "osNameFlatpak": "{{osName}} (унутры Flatpak)",
         "systemModel": "Мадэль сістэмы",
         "memory": "Памяць",
         "copyToClipboard": "Скапіяваць у буфер абмену",
@@ -2321,7 +2309,6 @@
         "ok": "ОК",
         "install_anyway": "Так (я разумею што шматкарыстальніцкі рэжым не будзе працаваць)"
       },
-      "flatpak-path-not-writtable": "Памылка: пясочніца не мае доступу да гэтага шляху, адбудзецца страта даных.",
       "tabs": {
         "dlcs": "DLC",
         "installation": "Усталяванне",

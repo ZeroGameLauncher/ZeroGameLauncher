@@ -735,7 +735,7 @@ export default function DownloadDialog({
   const missing = isResuming ? (100 - getProgress(previousProgress)) / 100 : 1
   const spaceNeeded = missing * diskSize
   const notEnoughDiskSpace = !!space && space.free < spaceNeeded
-  const { validPath = true, validFlatpakPath = true } = space ?? {}
+  const { validPath = true } = space ?? {}
 
   const isSizeKnown = isZoom ? zoomFilesLoaded : !!manifest
   const downloadSize = !isSizeKnown
@@ -779,7 +779,6 @@ export default function DownloadDialog({
   const readyToInstall =
     !!installPath &&
     !isLoading &&
-    validFlatpakPath &&
     wineSelectionValid &&
     (isZoom ? zoomSelectionReady : !!diskSize) &&
     (!isSteam || !!steamLibraries?.length)
@@ -903,7 +902,7 @@ export default function DownloadDialog({
           afterInput={
             downloadSize && space ? (
               <span className="smallInputInfo">
-                {validPath && validFlatpakPath && (
+                {validPath && (
                   <>
                     {t('install.disk-space-left')}:{' '}
                     <strong>{space.message}</strong>
@@ -920,11 +919,6 @@ export default function DownloadDialog({
                 {!validPath && (
                   <span className="warning">
                     {t('install.path-not-writtable')}
-                  </span>
-                )}
-                {validPath && !validFlatpakPath && (
-                  <span className="error">
-                    {t('install.flatpak-path-not-writtable')}
                   </span>
                 )}
                 {validPath && notEnoughDiskSpace && (

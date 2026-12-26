@@ -2,14 +2,10 @@ import { app } from 'electron'
 import { existsSync } from 'fs'
 import { homedir } from 'os'
 import { join, resolve } from 'path'
-import { env } from 'process'
 
-import { isFlatpak } from './environment'
 import { portableData, portableRoot, portableTools } from './portable'
 
 export const userHome = homedir()
-export const flatpakHome =
-  (isFlatpak && env.XDG_DATA_HOME?.replace('/data', '')) || userHome
 
 export const appFolder = portableData ?? join(app.getPath('appData'), 'heroic')
 export const storesPath = join(appFolder, 'stores')

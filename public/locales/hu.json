@@ -901,7 +901,6 @@
         "missingMsg": "A gamescope nem található a PATH-on. Telepítsd, vagy add hozzá a PATH-hoz.",
         "enableLimiter": "FPS korlátozó engedélyezése",
         "enableForceGrabCursor": "Mutató kényszerített megragadásának engedélyezése",
-        "warningFlatpak": "Nem található kompatibilis Gamescope-verzió. Telepítsd a Gamescope flatpak csomagját a {{runtimeVersion}} futtatókörnyezettel és indítsd újra a Zerót.",
         "additionalOptionsWarning": "A beállítások változtatás nélkül kerülnek átadásra a Gamescope-nak. Az érvénytelen vagy nem támogatott kapcsolók megakadályozhatják a játék elindulását.",
         "additionalOptionsDocs": "Nézd meg a Gamescope dokumentációját",
         "enableLimiter-description": "Képkockasebesség korlátozása a Gamescope-pal",
@@ -977,7 +976,7 @@
       "experimental_features_description": {
         "cometSupport": "GOG Galaxy-funkciók, például az eredmények és a többjátékos mód engedélyezése",
         "enableHelp": "Az éppen fölé vitt beállítást ismertető súgópanel megjelenítése az alkalmazásban",
-        "steamExperimentalSupport": "Steam-integráció bekapcsolása macOS-en és Flatpakban. Még nem stabil, és lehet, hogy nem működik megfelelően."
+        "steamExperimentalSupport": "Steam-integráció bekapcsolása macOS-en. Még nem stabil, és lehet, hogy nem működik megfelelően."
       },
       "framelessWindow": {
         "description": "A natív címsor elrejtése és a Zero saját ablakvezérlőinek használata"
@@ -1206,19 +1205,9 @@
       "copyToClipboard": "Összes beállítás másolása a vágólapra",
       "default_hint": "A szakasz változtatásai csak alapértelmezett értékként lesznek használva a játékok telepítésekor. Ha egy már telepített játék beállításait módosítanád, akkor használd a játéklap Beállítások gombját.",
       "eacRuntime": {
-        "gameModeRequired": {
-          "message": "A GameMode szükséges, hogy az EAC futtatókörnyezet működjön Flatpak mellett. Engedélyezed most?",
-          "title": "GameMode szükséges"
-        },
         "installing": "EAC futtatókörnyezet telepítése…",
         "name": "EasyAntiCheat futtatókörnyezet (régi)",
         "hint": "Régi futtatókörnyezet az Easy Anti-Cheat-védelemmel ellátott játékokhoz"
-      },
-      "gameMode": {
-        "eacRuntimeEnabled": {
-          "message": "Az EAC futtatókörnyezet engedélyezve van, de a GameMode nélkül nem fog helyesen működni. Letiltod az EAC futtatókörnyezetet és a GameMode-ot?",
-          "title": "EAC futtatókörnyezet engedélyezve"
-        }
       },
       "log": {
         "long-log-hint": "A napló rövidítve van, az utolsó 1000 sor van csak megjelenítve."
@@ -1250,7 +1239,6 @@
         "gpuDriver": "Illesztőprogram: {{driverVersion}}",
         "os": "Operációs rendszer",
         "osVersion": "Verzió: {{versionNumber}}",
-        "osNameFlatpak": "{{osName}} (Flatpaken belül)",
         "systemModel": "Rendszermodell",
         "memory": "Memória",
         "copyToClipboard": "Vágólapra másolás",
@@ -2290,7 +2278,6 @@
         "disabled_installation": "A játék olyan csalás elleni szoftvert használ, amely nem kompatibilis az operációs rendszereddel, vagy a támogatást a játék fejlesztői nem engedélyezték. Ez azt jelenti, hogy a többjátékos funkciók nem fognak működni, és ez ellen semmit sem tehetsz (ahogy a Zero csapata sem).<br /><br />A játék telepítéséhez, és hogy mégis megpróbáld, kattints a Beállítások, Speciális menüpontra, és kapcsold be a hibás vagy letiltott csalás elleni szoftverrel rendelkező játékok telepítésének engedélyezését.<br /><br />Vedd figyelembe, hogy erre nincs megoldás, és azt kockáztatod, hogy kitiltsanak a játékból.",
         "ok": "OK"
       },
-      "flatpak-path-not-writtable": "Hiba: a homokozónak nincs hozzáférése ehhez az elérési úthoz, adatvesztés fog történni.",
       "free": "szabad",
       "steam-no-libraries": "Nem találhatók Steam-könyvtármappák. Először adj hozzá egy meghajtót a Steamben.",
       "steam-path": "Telepítési útvonal (Steam-könyvtár)",

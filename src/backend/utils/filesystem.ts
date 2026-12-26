@@ -4,7 +4,6 @@ import { promises as originalFs } from 'original-fs'
 import { dirname, join } from 'path'
 import type { Path } from 'backend/schemas'
 import { logError } from 'backend/logger'
-import { isFlatpak } from 'backend/constants/environment'
 
 /**
  * Reads the last `n` bytes of a file as a Buffer.
@@ -80,6 +79,3 @@ export async function isWritable(path: Path): Promise<boolean> {
     return false
   }
 }
-
-export const isAccessibleWithinFlatpakSandbox = (path: Path): boolean =>
-  !isFlatpak || !path.startsWith(process.env.XDG_RUNTIME_DIR || '/run/user/')

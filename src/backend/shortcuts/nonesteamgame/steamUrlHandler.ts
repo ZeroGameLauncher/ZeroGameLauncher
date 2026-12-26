@@ -4,7 +4,7 @@ import { tmpdir } from 'os'
 import { logError, logInfo, logWarning, LogPrefix } from 'backend/logger'
 import { execAsync } from 'backend/utils'
 import { userHome } from 'backend/constants/paths'
-import { isFlatpak, isLinux } from 'backend/constants/environment'
+import { isLinux } from 'backend/constants/environment'
 
 /**
  * Fallback used when Steam is running but the SteamClient debugging
@@ -40,9 +40,7 @@ function escapeDesktopValue(value: string): string {
 
 /**
  * Adds a non-steam game to a running Steam client via the
- * steam://addnonsteamgame url handler. Only usable outside of
- * sandboxes, since the sentinel file and the steam binary live on the
- * host.
+ * steam://addnonsteamgame url handler.
  * @returns true if the url was handed to Steam
  */
 export async function addNonSteamGameViaUrlHandler(props: {
@@ -52,7 +50,7 @@ export async function addNonSteamGameViaUrlHandler(props: {
   launchOptions: string
   icon?: string
 }): Promise<boolean> {
-  if (!isLinux || isFlatpak) return false
+  if (!isLinux) return false
 
   try {
     const wrapperFile = steamShortcutWrapperPath(props.gameInfo)

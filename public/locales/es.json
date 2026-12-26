@@ -902,7 +902,6 @@
         "enableUpscaling": "Activar el reescalado",
         "missingMsg": "No se encontró gamescope en PATH. Instálelo o añádalo a PATH.",
         "enableForceGrabCursor": "Forzar la captura del cursor",
-        "warningFlatpak": "No se encontró una versión compatible de Gamescope. Instale el paquete Flatpak de Gamescope con el runtime {{runtimeVersion}} y reinicie Zero.",
         "enableHDR": "Activar HDR",
         "additionalOptionsDocs": "Consultar la documentación de gamescope",
         "additionalOptionsWarning": "Las opciones se pasan a gamescope tal cual. Las opciones no válidas o no compatibles pueden impedir que el juego se inicie.",
@@ -1063,7 +1062,7 @@
       "experimental_features_description": {
         "cometSupport": "Activa funciones de GOG Galaxy como los logros y el multijugador",
         "enableHelp": "Muestra en la aplicación una ayuda sobre el ajuste que está señalando",
-        "steamExperimentalSupport": "Activa la integración con Steam en macOS y Flatpak. Aún es inestable y puede no funcionar bien."
+        "steamExperimentalSupport": "Activa la integración con Steam en macOS. Aún es inestable y puede no funcionar bien."
       },
       "framelessWindow": {
         "description": "Oculta la barra de título del sistema y usa los botones de ventana de Zero"
@@ -1205,19 +1204,9 @@
       "copyToClipboard": "Copiar todos los ajustes al portapapeles",
       "default_hint": "Los cambios de esta sección solo se aplican como valores por defecto al instalar juegos. Para cambiar la configuración de un juego ya instalado, use el botón «Ajustes» de la página del juego.",
       "eacRuntime": {
-        "gameModeRequired": {
-          "message": "GameMode es necesario para que el runtime de EAC funcione en Flatpak. ¿Activarlo ahora?",
-          "title": "Se requiere GameMode"
-        },
         "installing": "Instalando EAC Runtime...",
         "name": "Runtime antitrampas de EasyAntiCheat (antiguo)",
         "hint": "Entorno antiguo para juegos protegidos con EasyAntiCheat"
-      },
-      "gameMode": {
-        "eacRuntimeEnabled": {
-          "message": "El runtime de EAC está activado, pero no funciona correctamente sin GameMode. ¿Desactivar el runtime de EAC y GameMode?",
-          "title": "Runtime de EAC activado"
-        }
       },
       "log": {
         "long-log-hint": "Registro truncado. ¡Se mostrarán las últimas 1000 líneas!"
@@ -1249,7 +1238,6 @@
         "os": "Sistema operativo",
         "gpu": "GPU",
         "osVersion": "Versión {{versionNumber}}",
-        "osNameFlatpak": "{{osName}} (en Flatpak)",
         "systemModel": "Modelo del sistema",
         "memory": "Memoria",
         "copyToClipboard": "Copiar al portapapeles",
@@ -2281,7 +2269,6 @@
         "multiplayer_message": "La compatibilidad con el antitrampas está rota o denegada. El juego puede abrirse, pero las funciones multijugador no funcionarán. ¿Quiere instalarlo de todos modos?",
         "ok": "Aceptar"
       },
-      "flatpak-path-not-writtable": "Error: el sandbox no tiene acceso a esta ruta, se perderán datos.",
       "tabs": {
         "installation": "Instalación",
         "ariaLabel": "Secciones de la instalación",

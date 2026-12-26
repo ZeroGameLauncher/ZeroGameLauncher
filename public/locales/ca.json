@@ -895,7 +895,6 @@
         "enableUpscaling": "Activa l'escalatge",
         "missingMsg": "No s'ha trobat el gamescope a PATH. Instal·la'l o afegeix-lo a PATH.",
         "enableForceGrabCursor": "Activa la captura forçada de cursor",
-        "warningFlatpak": "No hem pogut trobar una versió compatible del Gamescope. Instal·la el paquet flatpak del Gamescope amb l'entorn d'execució {{runtimeVersion}} i reinicia el Zero.",
         "enableHDR": "Activa l'HDR",
         "additionalOptionsDocs": "Consulta la documentació de gamescope",
         "additionalOptionsWarning": "Les opcions es passen a gamescope tal com són. Les opcions no vàlides poden impedir que el joc s'iniciï.",
@@ -1058,7 +1057,7 @@
       "experimental_features_description": {
         "cometSupport": "Activa funcions de GOG Galaxy com ara assoliments i multijugador",
         "enableHelp": "Mostra una ajuda que explica l'opció sobre la qual passes el cursor",
-        "steamExperimentalSupport": "Activa la integració amb Steam a macOS i Flatpak. Encara és inestable i pot no funcionar bé."
+        "steamExperimentalSupport": "Activa la integració amb Steam a macOS. Encara és inestable i pot no funcionar bé."
       },
       "framelessWindow": {
         "description": "Amaga la barra de títol del sistema i fes servir els botons de Zero"
@@ -1197,19 +1196,9 @@
       "copyToClipboard": "Copia tota la configuració al porta-retalls",
       "default_hint": "Els canvis en aquesta secció només s'apliquen als valors predefinits quan s'instal·li un joc. Si vols canviar la configuració d'un joc que ja s'hagi instal·lat, fes servir el botó de configuració de la pàgina del joc.",
       "eacRuntime": {
-        "gameModeRequired": {
-          "message": "Es necessita el GameMode per tal que l'entorn d'execució de l'EAC funcioni en Flatpak. Vols activar-lo?",
-          "title": "Es necessita el GameMode"
-        },
         "installing": "S'està instal·lant l'entorn d'execució de l'EAC...",
         "name": "Entorn d'execució EasyAntiCheat (antic)",
         "hint": "Entorn antic per a jocs protegits amb EasyAntiCheat"
-      },
-      "gameMode": {
-        "eacRuntimeEnabled": {
-          "message": "L'entorn d'execució de l'EAC està activat, però no funcionarà correctament sense el GameMode. Vols desactivar totes dues coses?",
-          "title": "L'entorn d'execució de l'EAC està activat"
-        }
       },
       "log": {
         "long-log-hint": "S'ha truncat el registre. Es mostren les últimes 1.000 línies."
@@ -1240,7 +1229,6 @@
         "os": "Sistema operatiu",
         "gpu": "GPU",
         "osVersion": "Versió {{versionNumber}}",
-        "osNameFlatpak": "{{osName}} (dins del Flatpak)",
         "systemModel": "Model del sistema",
         "memory": "Memòria",
         "copyToClipboard": "Copia al porta-retalls",
@@ -2287,7 +2275,6 @@
         "ok": "D'acord",
         "disabled_installation": "Aquest joc fa servir programari antitrampes que no és compatible amb el teu sistema operatiu, o els desenvolupadors del joc no n'han activat la compatibilitat. Això significa que les funcions multijugador no funcionaran i no hi ha res que puguis fer per a resoldre-ho, ni tan sols l'equip del Zero.<br /><br />Per a instal·lar aquest joc i provar-lo de totes maneres, ves a Configuració → Avançat i selecciona l'opció d'instal·lar jocs amb antitrampes trencat o denegat.<br /><br />Tingues en compte que no hi ha manera de resoldre-ho i t'arrisques a que t'expulsin de les partides."
       },
-      "flatpak-path-not-writtable": "Error: l'entorn aïllat no té accés a aquesta ruta, es perdran dades.",
       "tabs": {
         "installation": "Instal·lació",
         "ariaLabel": "Seccions d'instal·lació",

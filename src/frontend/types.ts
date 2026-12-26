@@ -174,8 +174,6 @@ declare global {
     setTheme: (themeClass: string) => Promise<string>
     isSteamDeck: boolean
     isSteamDeckGameMode: boolean
-    isFlatpak: boolean
-    flatpakRuntimeVersion?: string
     platform: NodeJS.Platform
     setCustomCSS: (cssString: string) => void
   }

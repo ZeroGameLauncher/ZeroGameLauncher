@@ -919,7 +919,6 @@
         "enableLimiter": "Bật Giới Hạn FPS",
         "enableUpscaling": "Cho Phép Nâng Cấp Hình Ảnh",
         "missingMsg": "Chúng tôi không thể tìm thấy gamescope trên PATH. Cài đặt nó hoặc thêm nó vào PATH.",
-        "warningFlatpak": "Không tìm thấy phiên bản tương thích của Gamescope. Cài đặt gói Flatpak của Gamescope với runtime {{runtimeVersion}} và khởi động lại Zero.",
         "enableHDR": "Bật HDR",
         "additionalOptionsDocs": "Xem tài liệu của gamescope",
         "additionalOptionsWarning": "Các tùy chọn được chuyển nguyên trạng cho gamescope. Tùy chọn không hợp lệ có thể khiến trò chơi không khởi chạy.",
@@ -1033,7 +1032,7 @@
       "experimental_features_description": {
         "cometSupport": "Bật các tính năng GOG Galaxy như thành tích và nhiều người chơi",
         "enableHelp": "Hiện bảng trợ giúp giải thích cài đặt đang được trỏ tới",
-        "steamExperimentalSupport": "Bật tích hợp Steam trên macOS và Flatpak. Tính năng này chưa ổn định và có thể hoạt động không đúng."
+        "steamExperimentalSupport": "Bật tích hợp Steam trên macOS. Tính năng này chưa ổn định và có thể hoạt động không đúng."
       },
       "framelessWindow": {
         "description": "Ẩn thanh tiêu đề của hệ thống và dùng các nút cửa sổ của Zero"
@@ -1202,19 +1201,9 @@
       "copyToClipboard": "Sao Chép Toàn Bộ Cài Đặt vào Bộ Nhớ Tạm",
       "default_hint": "Những thay đổi trong phần này chỉ áp dụng làm giá trị mặc định khi cài đặt trò chơi. Nếu bạn muốn thay đổi cài đặt của trò chơi đã cài đặt, hãy sử dụng nút Cài đặt trong trang trò chơi.",
       "eacRuntime": {
-        "gameModeRequired": {
-          "message": "Cần có GameMode để EAC Runtime hoạt động trên Flatpak. Bạn có muốn bật nó bây giờ không?",
-          "title": "Yêu cầu GameMode"
-        },
         "installing": "Đang cài đặt EAC Runtime...",
         "hint": "Runtime cũ cho trò chơi dùng EasyAntiCheat",
         "name": "Runtime EasyAntiCheat (cũ)"
-      },
-      "gameMode": {
-        "eacRuntimeEnabled": {
-          "message": "EAC Runtime đang bật nhưng sẽ không hoạt động đúng nếu không có GameMode. Bạn có muốn tắt EAC Runtime và GameMode không?",
-          "title": "Đã bật EAC runtime"
-        }
       },
       "log": {
         "long-log-hint": "Nhật ký bị cắt bớt, 1000 dòng cuối cùng được hiển thị!"
@@ -1284,7 +1273,6 @@
         "gpu": "GPU",
         "memory": "Bộ Nhớ",
         "os": "Hệ Điều Hành",
-        "osNameFlatpak": "{{osName}} (bên trong Flatpak)",
         "osVersion": "Phiên bản {{versionNumber}}",
         "systemModel": "Mẫu Hệ Thống",
         "cpuCores": "{{numOfCores}} nhân",
@@ -2271,7 +2259,6 @@
         "title": "Chống Gian Lận Bị Hỏng/Từ Chối",
         "ok": "OK"
       },
-      "flatpak-path-not-writtable": "Lỗi: sandbox không có quyền truy cập đường dẫn này, dữ liệu sẽ bị mất.",
       "tabs": {
         "dlcs": "Bản mở rộng",
         "installation": "Cài đặt",
