@@ -1080,9 +1080,15 @@ body.gamepad-active
   min-width: 0;
 }
 
-/* Two hints above each other, as high as a single one */
-.controller-hints .hintStack:has(.hint + .hint) .buttonImage {
-  --size: 22px;
+/* Two hints above each other: 34px, a single one has 35px */
+.controller-hints .hintStack:has(.hint + .hint) {
+  font-size: 12px;
+  line-height: 17px;
+  white-space: nowrap;
+
+  .buttonImage {
+    --size: 17px;
+  }
 }
 
 /* Each controller has one strip of square images: buttons 0 to 11 in the order
