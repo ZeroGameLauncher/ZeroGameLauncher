@@ -26,7 +26,7 @@
       "multiplayer_may_not_work": "Os recursos multijogador podem não funcionar porque o suporte ao antitrapaça foi negado ou está quebrado.",
       "fortnite_linux": {
         "body": "A Epic ativou o Easy Anti-Cheat para Linux no Fortnite. O Fortnite roda no Zero pelo Proton em sistemas que atendem aos requisitos da Epic: Secure Boot (com as chaves da sua distribuição), TPM 2.0 e IOMMU ativado.",
-        "caveat": "A Steam Deck e o SteamOS ainda não são compatíveis com o Fortnite.",
+        "caveat": "O Steam Deck e o SteamOS ainda não são compatíveis com o Fortnite.",
         "continue_installation": "Continuar a instalação",
         "guide": "Ler o guia da Epic para Linux",
         "title": "Fortnite no Linux (beta)",
@@ -413,7 +413,7 @@
         "part6": " para serem chamados após o comando, por exemplo: ",
         "part7": " para evitar abrir o launcher em alguns jogos, etc."
       },
-      "preferSystemLibs": "Versões personalizadas do Wine (Wine-GE, Wine-Lutris) são enviadas com suas dependências de biblioteca. Ao habilitar esta opção, essas bibliotecas enviadas serão ignoradas e o Wine carregará as bibliotecas do sistema. Aviso! Podem ocorrer problemas se as dependências não forem atendidas.",
+      "preferSystemLibs": "Versões personalizadas do Wine (Wine-GE, Wine-Lutris) são enviadas com suas dependências de biblioteca. Ao ativar esta opção, essas bibliotecas enviadas serão ignoradas e o Wine carregará as bibliotecas do sistema. Aviso! Podem ocorrer problemas se as dependências não forem atendidas.",
       "steam_path": {
         "info": "Este caminho permite que o Zero determine qual versão do Proton a Steam usa, para adicionar jogos de fora da Steam à Steam."
       },
@@ -578,7 +578,7 @@
       "finished": {
         "add": {
           "steam": {
-            "corrupt": "{{game}} não pôde ser adicionado a todos os usuários da Steam encontrados. Consulte os registros para obter mais informações. É necessário reiniciar a Steam para as alterações terem efeito.",
+            "corrupt": "{{game}} não pôde ser adicionado a todos os usuários da Steam encontrados. Consulte os logs para obter mais informações. É necessário reiniciar a Steam para as alterações terem efeito.",
             "success": "{{game}} foi adicionado com sucesso à Steam. É necessário reiniciar a Steam para as alterações terem efeito.",
             "title": "Adicionado à Steam",
             "already": "{{game}} já foi adicionado à Steam.",
@@ -587,7 +587,7 @@
         },
         "remove": {
           "steam": {
-            "corrupt": "{{game}} não pôde ser removido de todos os usuários da Steam encontrados. Consulte os registros para obter mais informações. É necessário reiniciar a Steam para as alterações terem efeito.",
+            "corrupt": "{{game}} não pôde ser removido de todos os usuários da Steam encontrados. Consulte os logs para obter mais informações. É necessário reiniciar a Steam para as alterações terem efeito.",
             "success": "{{game}} foi removido com sucesso da Steam. É necessário reiniciar a Steam para as alterações terem efeito.",
             "title": "Removido da Steam",
             "success-no-restart": "{{game}} foi removido da Steam com sucesso."
@@ -1293,7 +1293,7 @@
           "placeholder_saved": "Chave salva. Digite para substituí-la, apague para removê-la"
         },
         "help": {
-          "description": "Forneça sua própria chave de API do SteamGridDB para habilitar a busca por capas de jogos. A chave é armazenada criptografada se seu sistema suportar. Você pode obter uma em {{url}}"
+          "description": "Forneça sua própria chave de API do SteamGridDB para ativar a busca por capas de jogos. A chave é armazenada criptografada se seu sistema suportar. Você pode obter uma em {{url}}"
         }
       },
       "section": {
@@ -2229,7 +2229,7 @@
       "clickToOpen": "Clique para abrir",
       "game-scores": "Avaliações do jogo",
       "protondb-compatibility-info": "Nível de compatibilidade com o Proton",
-      "steamdeck-compatibility-info": "Compatibilidade com a Steam Deck",
+      "steamdeck-compatibility-info": "Compatibilidade com o Steam Deck",
       "third-party-app": "Gerenciador de terceiros",
       "steamdeck": {
         "unsupported": "Não suportado",
