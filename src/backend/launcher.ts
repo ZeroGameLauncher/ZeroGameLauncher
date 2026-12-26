@@ -261,7 +261,7 @@ export const launchEventCallback = async ({
     ownDelay < 0 ? GlobalConfig.get().getSettings().launchDelay : ownDelay
   if (delay && !gameInfo.browserUrl) {
     logInfo(`Waiting ${delay} s before the game starts`, LogPrefix.Backend)
-    await new Promise((resolve) => setTimeout(resolve, delay * 1000))
+    await sleep(delay * 1000)
   }
 
   let launchErrorMsg: string | undefined = undefined

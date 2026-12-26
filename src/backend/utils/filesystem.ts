@@ -36,7 +36,7 @@ export function readBytes(path: string, position: number, length: number) {
 export const removeAll = async (path: string) =>
   originalFs.rm(path, { recursive: true, force: true, maxRetries: 10 })
 
-export interface DiskInfo {
+interface DiskInfo {
   freeSpace: number
   totalSpace: number
 }

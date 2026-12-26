@@ -8,7 +8,8 @@ import { isStoreApp } from 'common/utils'
 import { libraryManagerMap } from '..'
 
 // Links and shortcuts do not say where their game is. This is only looked up
-// when a game is added and when Zero starts, a launch works the same for all.
+// when a game is added or refreshed and when Zero starts, a launch works the
+// same for all.
 
 /** Ubisoft Connect notes the folder of each game under the id in its link */
 async function findUbisoftFolder(id: string) {

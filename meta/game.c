@@ -134,10 +134,11 @@ static BOOL HasSteamId(const WCHAR *text)
     return FALSE;
 }
 
-// Stores are asked for a game with a link or, like Steam, with its number
+// Whether Steam is asked for the game, with its number
 static BOOL IsOrder(HANDLE process)
 {
     typedef NTSTATUS(NTAPI * Query)(HANDLE, int, void *, ULONG, ULONG *);
+    if (!steam[0] || !Same(PathOf(process), steam)) return FALSE;
     Query query = (Query)(void *)GetProcAddress(GetModuleHandleW(L"ntdll"), "NtQueryInformationProcess");
     const ULONG size = 70000;
     // With room for the end of the text
@@ -148,21 +149,10 @@ static BOOL IsOrder(HANDLE process)
     {
         WCHAR *line = command->Buffer;
         line[command->Length / sizeof(WCHAR)] = 0;
-        isOrder = Same(PathOf(process), steam) && HasSteamId(line) && (Has(line, L"launch") || Has(line, L"://run"));
-        WCHAR *link = wcsstr(line, L"://");
-        if (isOrder) Print(STD_ERROR_HANDLE, L"Zero: Steam was asked for the game\n");
-        else if (link && !Has(line, L"http"))
-        {
-            // What follows can be private
-            while (link > line && (iswalnum(link[-1]) || wcschr(L".+-", link[-1]))) link--;
-            link[wcscspn(link, L"?& \"")] = 0;
-            if (wcslen(link) > 200) link[200] = 0;
-            Print(STD_ERROR_HANDLE, L"Zero: something was asked for ");
-            Print(STD_ERROR_HANDLE, link);
-            Print(STD_ERROR_HANDLE, L"\n");
-        }
+        isOrder = HasSteamId(line) && (Has(line, L"launch") || Has(line, L"://run"));
     }
     free(command);
+    if (isOrder) Print(STD_ERROR_HANDLE, L"Zero: Steam was asked for the game\n");
     return isOrder;
 }
 

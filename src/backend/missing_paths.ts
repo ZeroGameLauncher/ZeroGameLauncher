@@ -23,7 +23,9 @@ export async function findMissingPaths(
   const folders = new Map<string, string[]>()
   for (const path of [...new Set(paths)].sort()) {
     const folder = dirname(resolve(path))
-    folders.set(folder, [...(folders.get(folder) ?? []), path])
+    const entries = folders.get(folder)
+    if (entries) entries.push(path)
+    else folders.set(folder, [path])
   }
 
   for (const [folder, entries] of folders) {

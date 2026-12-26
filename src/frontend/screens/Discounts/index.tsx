@@ -340,7 +340,7 @@ export default function Discounts() {
             const isFree = value === 'free' || value === 'loot'
             void navigate('.', {
               replace: true,
-              state: isFree ? (value === 'loot' ? value : null) : 'deals'
+              state: isFree ? value : 'deals'
             })
             if (isFree) return
             // each tab has its own scale of prices and years

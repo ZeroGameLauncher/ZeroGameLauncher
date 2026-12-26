@@ -16,14 +16,11 @@ import {
   getAureliaVersion
 } from '../helperBinaries'
 
-export type SteamDeckInfo =
+type SteamDeckInfo =
   | { isDeck: true; model: string; mode: 'game' | 'desktop' }
   | { isDeck: false; model?: undefined }
 
-export function getSteamDeckInfo(
-  cpus: CpuInfo[],
-  gpus: GPUInfo[]
-): SteamDeckInfo {
+function getSteamDeckInfo(cpus: CpuInfo[], gpus: GPUInfo[]): SteamDeckInfo {
   if (
     cpus[0]?.model !== 'AMD Custom APU 0405' &&
     cpus[0]?.model !== 'AMD Custom APU 0932'
@@ -44,7 +41,7 @@ export function getSteamDeckInfo(
   }
 }
 
-export async function getMemoryInfo_linux(): Promise<PartialMemoryInfo> {
+async function getMemoryInfo_linux(): Promise<PartialMemoryInfo> {
   const meminfo = await readFile('/proc/meminfo', 'utf-8')
 
   const valueOf = (key: string) =>
@@ -84,7 +81,7 @@ async function getActiveAndWiredPages(): Promise<{
   }
 }
 
-export async function getMemoryInfo_macos(): Promise<PartialMemoryInfo> {
+async function getMemoryInfo_macos(): Promise<PartialMemoryInfo> {
   const total = os.totalmem()
 
   const pageSize = await getPageSize()
@@ -94,7 +91,7 @@ export async function getMemoryInfo_macos(): Promise<PartialMemoryInfo> {
   return { total, used }
 }
 
-export function getMemoryInfo_windows(): PartialMemoryInfo {
+function getMemoryInfo_windows(): PartialMemoryInfo {
   const { total, free } = process.getSystemMemoryInfo()
   return {
     total: total * 1024,
@@ -102,12 +99,12 @@ export function getMemoryInfo_windows(): PartialMemoryInfo {
   }
 }
 
-export type PartialMemoryInfo = Omit<
+type PartialMemoryInfo = Omit<
   SystemInformation['memory'],
   'totalFormatted' | 'usedFormatted'
 >
 
-export async function getMemoryInfo(): Promise<PartialMemoryInfo> {
+async function getMemoryInfo(): Promise<PartialMemoryInfo> {
   switch (process.platform) {
     case 'linux':
       return getMemoryInfo_linux()
@@ -120,7 +117,7 @@ export async function getMemoryInfo(): Promise<PartialMemoryInfo> {
   }
 }
 
-export async function osInfo_linux(): Promise<{
+async function osInfo_linux(): Promise<{
   name: string
   version?: string
 }> {
@@ -146,7 +143,7 @@ export async function osInfo_linux(): Promise<{
   return { name, ...(version && { version }) }
 }
 
-export async function getOsInfo(): Promise<{ name: string; version?: string }> {
+async function getOsInfo(): Promise<{ name: string; version?: string }> {
   switch (process.platform) {
     case 'win32': {
       return { name: `Microsoft ${version()}`, version: release() }

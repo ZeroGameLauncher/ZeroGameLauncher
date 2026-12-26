@@ -172,7 +172,7 @@ if ($Part -eq 'play') {
 }
 
 if ($Part -eq 'launch') {
-  # A link whose game Zero did not start: it is found, waited for and stopped.
+  # The game of the tests below is only a window
   Set-Content "$game\form.cs" 'class P { static void Main() { System.Windows.Forms.Application.Run(new System.Windows.Forms.Form()); } }'
   & "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe" /nologo /target:winexe /reference:System.Windows.Forms.dll "/out:$game\linked game.exe" "$game\form.cs"
   Add-Type -Namespace Test -Name Front -MemberDefinition '[DllImport("user32")] public static extern IntPtr GetForegroundWindow(); [DllImport("user32")] public static extern uint GetWindowThreadProcessId(IntPtr window, out uint id);'

@@ -661,7 +661,7 @@ export const spawnAsync = async (
 }
 
 /** A literal string for PowerShell, which also ends one at curly quotes */
-export const quotePowerShell = (text: string) =>
+const quotePowerShell = (text: string) =>
   `'${text.replace(/['\u2018-\u201b]/g, '$&$&')}'`
 
 /** Quotes an argument the way Windows programs split their command line */
