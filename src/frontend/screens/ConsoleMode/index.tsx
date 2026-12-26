@@ -225,12 +225,8 @@ export default function ConsoleMode() {
     refreshing,
     gameUpdates,
     hiddenGames,
-    isFullscreen,
     disableAnimations
   } = useContext(ContextProvider)
-  // Remembered so leaving console mode restores the previous window state
-  // instead of forcing windowed mode on a Steam Deck / `--fullscreen` session.
-  const wasFullscreen = useRef(isFullscreen)
 
   const [activeStore, setActiveStore] = useState<Runner | 'all'>('all')
   const [sortMode, setSortMode] =
@@ -248,14 +244,8 @@ export default function ConsoleMode() {
   const isTurningPage = useRef(false)
 
   useEffect(() => {
-    window.api.setFullscreen(true)
-    window.api.setConsoleMode(true)
     if (!refreshing && allGames.every(({ runner }) => runner === 'sideload')) {
       void refreshLibrary({ runInBackground: true })
-    }
-    return () => {
-      window.api.setFullscreen(wasFullscreen.current)
-      window.api.setConsoleMode(false)
     }
   }, [])
 

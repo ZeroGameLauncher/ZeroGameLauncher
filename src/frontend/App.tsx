@@ -82,6 +82,8 @@ function Root() {
   const showOverlayControls = isFrameless && !hasNativeOverlayControls
 
   const isConsoleMode = useLocation().pathname.startsWith('/console')
+  // Also when the interface starts again after a game, the window stayed then
+  useEffect(() => window.api.setConsoleMode(isConsoleMode), [isConsoleMode])
 
   const navigate = useNavigate()
   useEffect(

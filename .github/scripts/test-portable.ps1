@@ -144,6 +144,16 @@ if ($Part -eq 'start') {
   Start-Process $exe
   WaitForInterface 'after minimizing' 12
   Note 'notice' 'ok  interface comes back after minimizing'
+
+  # Only console mode is in full screen, also when the interface starts again
+  # on another page while the window still is
+  function IsFull { try { Invoke-Interface 'outerHeight >= screen.height' } catch { $null } }
+  Invoke-Interface "location.hash = '#/console'"
+  if (-not (WaitFor 20 { (IsFull) -eq $true })) { Fail 'console mode is not in full screen' }
+  Invoke-Interface "history.replaceState(null, '', '#/'); setTimeout(() => location.reload(), 200)"
+  Start-Sleep 1
+  if (-not (WaitFor 20 { (IsFull) -eq $false })) { Fail 'the window stays in full screen outside of console mode' }
+  Note 'notice' 'ok  full screen ends with console mode'
 }
 
 if ($Part -eq 'play') {
@@ -342,13 +352,15 @@ class P {
 
   # Without tracking nothing stays next to the game
   $helper = StartHelper 'start' 'cmd.exe /c exit 3'
-  if (-not $helper.WaitForExit(5000) -or $helper.ExitCode -ne 3) { Fail 'a failed start is not reported' }
+  $isReported = $helper.WaitForExit(5000) -and $helper.ExitCode -eq 3
   $helper = StartHelper 'start' $far
-  if (-not $helper.WaitForExit(20000)) {
-    # The setup of Windows 11 stays in front on the ARM machines
-    if ($env:RUNNER_ARCH -ne 'ARM64') { Fail 'the helper stays although the game is not tracked' }
-    $helper.Kill()
+  $hasEnded = $helper.WaitForExit(20000)
+  # The setup of Windows 11 stays in front on the ARM machines
+  if ($env:RUNNER_ARCH -ne 'ARM64') {
+    if (-not $isReported) { Fail 'a failed start is not reported' }
+    if (-not $hasEnded) { Fail 'the helper stays although the game is not tracked' }
   }
+  if (-not $hasEnded) { $helper.Kill() }
   if (-not (WaitFor 10 { Get-Process 'far game' -ErrorAction Ignore })) { Fail 'the game does not run without tracking' }
   Get-Process 'far game' | Stop-Process
   Note 'notice' 'ok  a game can run without being tracked'
