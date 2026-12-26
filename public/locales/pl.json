@@ -41,7 +41,7 @@
       "checking": "Sprawdzanie, czy jest nowa wersja...",
       "downloading": "Aktualizowanie Zero",
       "failed": "Nie udało się zaktualizować Zero",
-      "failed-message": "Sprawdź połączenie z internetem i ponownie kliknij „Zaktualizuj Zero”. Zero działa dalej jak wcześniej. Szczegóły są w dzienniku.",
+      "failed-message": "Sprawdź połączenie z internetem i ponownie kliknij „Zaktualizuj Zero”. Zero działa dalej jak wcześniej. Szczegóły znajdziesz w logu.",
       "manual": "Jak zaktualizować ręcznie",
       "new-version": "Dostępna jest nowa wersja. Zainstaluje ją przycisk na pasku bocznym.",
       "restart": "Uruchom ponownie, aby zaktualizować",
@@ -59,7 +59,7 @@
       "choose-legendary-binary": "Wybierz plik wykonywalny Legendary",
       "customWine": "Wybierz plik wykonywalny Wine lub Proton",
       "default-install-path": "Wybierz domyślną ścieżkę instalacji",
-      "default-steam-path": "Ścieżka Steam.",
+      "default-steam-path": "Wybierz folder Steam",
       "downloadNow": "Pobierz teraz",
       "error": {
         "add": {
@@ -85,7 +85,7 @@
         "launchAborted": "Uruchamianie przerwane",
         "title": "Błąd",
         "uncaught-exception": {
-          "message": "Wystąpił nieoczekiwany błąd:{{newLine}}{{error}}{{newLine}}{{newLine}} Zgłoś ten błąd w naszym repozytorium Github.",
+          "message": "Wystąpił nieoczekiwany błąd:{{newLine}}{{error}}{{newLine}}{{newLine}} Zgłoś ten błąd w naszym repozytorium na GitHubie.",
           "title": "Wystąpił nieoczekiwany błąd!"
         },
         "winetricks": {
@@ -221,7 +221,7 @@
       "saveConflict": {
         "title": "Konflikt zapisów",
         "keepLocal": "Użyj zapisów z tego PC",
-        "detail": "Użycie zapisów z tego komputera spowoduje permanentne zastępowanie kopii w chmurze. Zapisy w chmurze nie są uwzględniane w lokalnych kopiach zapasowych.",
+        "detail": "Użycie zapisów z tego komputera spowoduje trwałe zastąpienie kopii w chmurze. Zapisy w chmurze nie są uwzględniane w lokalnych kopiach zapasowych.",
         "cancel": "Anuluj",
         "keepCloud": "Użyj zapisów z chmury",
         "message": "Zapisy w chmurze i na dysku dla gry {{game}} się różnią. Wybierz kopię, którą chcesz zachować."
@@ -291,7 +291,7 @@
           "title": "Kolejka jest pusta"
         }
       },
-      "pageSubtitle": "To co się teraz instaluje, będzie instalowane i już się zainstalowało",
+      "pageSubtitle": "Co się teraz instaluje, co czeka w kolejce i co jest już gotowe",
       "limit": {
         "label": "Limit pobierania",
         "unlimited": "Bez limitu",
@@ -431,15 +431,15 @@
         "part1": "Zero spróbuje odgadnąć właściwy folder zapisów gier. W większości przypadków działa to prawidłowo. Jeżeli jednak folder jest nieprawidłowy, użyj pola \"Nadpisz\", aby go zmienić.",
         "part2": "W przypadku zmiany folderu prefiksu dla Wine lub Proton musisz ponownie sprawdzić ścieżkę, ponieważ Proton używa innego prefiksu (/pfx) i nazwy użytkownika (steamuser). Możesz więc po prostu usunąć bieżącą ścieżkę, wyjść ze strony ustawień synchronizacji i wrócić ponownie, aby Zero jeszcze raz odgadł folder z odpowiednim prefiksem.",
         "part3": "Manualna synchronizacja: Kliknij \"Pobierz\", aby pobrać zapisy gier przechowywane w chmurze. Wybierz \"Prześlij\", aby przesłać lokalne zapisy gry do chmury. Wymuszone pobranie i wymuszone wgranie zapisów spowoduje zignorowanie wersji zapisów znajdujących się lokalnie albo w chmurze.",
-        "part4": "Automatyczna synchronizacja zapisów będzie aktualizować zapisy za każdym razem, kiedy uruchomisz albo zamkniesz grę."
+        "part4": "„Automatyczna synchronizacja zapisów” aktualizuje zapisy za każdym razem, gdy uruchomisz albo zamkniesz grę."
       },
-      "vkd3d": "VKD3D to oparta o Vulkan warstwa tłumacząca dla gier opartych o DirectX 12. Włączenie może w dużym stopniu podnieść ich kompatybilność. Nie wpływa na starsze gry oparte na DirectX, ale wymaga DXVK.",
+      "vkd3d": "VKD3D to oparta o Vulkana warstwa tłumacząca dla gier opartych o DirectX 12. Włączenie może w dużym stopniu podnieść ich kompatybilność. Nie wpływa na starsze gry oparte na DirectX, które wymagają DXVK.",
       "wine": {
         "part1": "Zero szuka wersji Wine, Proton oraz CrossOver w poniższych lokalizacjach:",
         "part2": "W przypadku innych lokalizacji użyj linku symbolicznego do jednego z tych folderów"
       },
       "disable_logs": "Zaznacz to pole, aby wyłączyć większość zapisów w logach (krytyczne informacje są zawsze rejestrowane). Pamiętaj, aby ODZNACZYĆ to ustawienie przed zgłoszeniem jakiegokolwiek problemu.",
-      "dxvknvapi": "DXVK-NVAPI jest implementacją NVAPI zbudowaną na postawie DXVK i natywnego NVAPI Linuksa, pozwala na używanie DLSS na GPU Nvidii.",
+      "dxvknvapi": "DXVK-NVAPI jest implementacją NVAPI zbudowaną na podstawie DXVK i natywnego NVAPI Linuksa, pozwala na używanie DLSS na GPU Nvidii.",
       "disablePlaytimeSync": "Wyłącza synchronizację czasu gry z serwerem danego sklepu",
       "gamescope": {
         "fpsLimiterNoFocus": "Limit klatek na sekundę, który gamescope stosuje, gdy okno gry nie jest aktywne.",
@@ -495,7 +495,7 @@
       "umuGameId": "UMU używa GAMEID, aby zastosować poprawki Protona i metadane ze sklepu. Ustaw tę opcję, tylko gdy gry nie ma w bazie danych UMU lub zastosowane zostały złe poprawki.",
       "disableNTSync": "NTSync jest włączony automatycznie na jądrach w wersji 6.14 i nowszej. Jego wyłączenie jest przydatne tylko w przypadku rozwiązywania problemów z regresjami w konkretnych tytułach.",
       "hdrMode": "Opcja Automatycznie pozwala grze i menedżerowi okien negocjować ustawienia HDR. Opcja Wymuś jest przydatna w menedżerach okien, które nie zgłaszają przestrzeni HDR (np. KDE Plasma lub Hyprland). Opcja Wyłączone wyłącza HDR w grach z wyblakłym lub uszkodzonym sygnałem.",
-      "aureliaLinuxRuntime": "Aurelia uruchamia gry Steam w kontenerze, którego używałby Steam. Wybierz inne środowisko uruchomieniowe lub nie wybieraj nic - wtedy gra uruchomi się na hoście. Zmiany stosowane przy następnym uruchomieniu.",
+      "aureliaLinuxRuntime": "Aurelia uruchamia gry Steam w kontenerze, którego używałby Steam. Wybierz inne środowisko uruchomieniowe lub „Brak”, aby uruchomić grę bezpośrednio na hoście. Zmiana działa od następnego uruchomienia.",
       "custom_themes_path": "Nie używaj plików CSS z niezaufanych źródeł."
     },
     "info": {
@@ -618,7 +618,7 @@
       "moved": "Przenoszenie zakończone",
       "moving": "Przenoszenie gry",
       "refresh": {
-        "error": "Nie udało się pobrać nowej wersji, prawdopodobnie z powodu ograniczeń API Githuba! Spróbuj ponownie później."
+        "error": "Nie udało się pobrać nowej wersji, prawdopodobnie z powodu ograniczeń API GitHuba! Spróbuj ponownie później."
       },
       "uninstalled": "Odinstalowano",
       "update": {
@@ -660,7 +660,7 @@
         "info": "Ustaw zmienne środowiskowe dołączane do komendy.",
         "add_new": "Dodaj nową zmienną",
         "bulk_edit": "Edycja zbiorcza",
-        "bulk_edit_error": "Niektóre zmienne są nieprawidłowe. Sprawdź, czy wszystkie linie mają format KLUCZ=WARTOŚĆ.",
+        "bulk_edit_error": "Niektóre zmienne są nieprawidłowe. Sprawdź, czy wszystkie linie mają format NAZWA=WARTOŚĆ.",
         "clear_all_confirm": "Czy na pewno chcesz wyczyścić wszystkie zmienne środowiskowe?"
       },
       "gameargs": {
@@ -677,7 +677,7 @@
         "arguments_example": "Przykładowe argumenty: --arg; --extra-file=\"ścieżka-do-pliku/ ze/spacjami\"",
         "placeHolderKey": "Nowy wrapper",
         "placeHolderValue": "Argumenty wrappera",
-        "title": "Polecenie Wrappera:"
+        "title": "Polecenie wrappera:"
       },
       "gamescope": {
         "nis": "Skalowanie NVIDIA NIS",
@@ -813,7 +813,7 @@
           "error": {
             "title": "Przesyłanie nie powiodło się",
             "content": "Nie udało się przesłać pliku logu. Sprawdź ogólny log Zero, aby uzyskać szczegółowe informacje",
-            "manual_upload": "Kliknij \"POKAŻ PLIK LOGU W FOLDERZE\" i manualnie prześlij plik \"launch.log\" na dowolny serwis do udostępniania plików przez internet."
+            "manual_upload": "Kliknij \"Pokaż plik logu w folderze\" i manualnie prześlij plik \"launch.log\" na dowolny serwis do udostępniania plików przez internet."
           },
           "header": "Przesłane pliki logu",
           "no-files": "Nie przesłano żadnych plików logu",
@@ -845,7 +845,7 @@
         "instructions": "Utwórz zgłoszenie na GitHubie, opisz, co się stało i czego się spodziewasz, oraz dołącz log gry lub launchera.",
         "wrap-lines": "Zawijaj długie wiersze"
       },
-      "mangohud": "Włącz Mangohud (wymagany zainstalowany Mangohud)",
+      "mangohud": "Włącz MangoHud (wymagany zainstalowany MangoHud)",
       "manualsync": {
         "download": "Pobierz",
         "forcedownload": "Wymuś pobranie",
@@ -855,7 +855,7 @@
         "title": "Synchronizuj zapisy ręcznie",
         "upload": "Wyślij"
       },
-      "maxworkers": "Maksymalna liczba wątków przy pobieraniu",
+      "maxworkers": "Maksymalna liczba procesów przy pobieraniu",
       "minimize-on-launch": "Minimalizuj Zero po uruchomieniu gry",
       "offlinemode": "Uruchom grę w trybie bez dostępu do Internetu",
       "prefered_language": "Preferowany język (kod języka)",
@@ -937,7 +937,7 @@
           "dont_show": "Nie pokazuj ich",
           "show": "Zrozumiałem, pokaż je",
           "title": "Na pewno?",
-          "message": "Rekomendujemy używanie z Zero forków Protona (GE-Proton, Proton-CachyOS itp.), ponieważ buildom Protona od Valve brakuje winetricks-ów i protofix-ów. Jeśli chcesz, to i tak możesz ich używać."
+          "message": "Zalecamy używanie z Zero zmodyfikowanych wersji Protona (GE-Proton, Proton-CachyOS itp.), ponieważ wersjom Protona od Valve brakuje winetricks i protonfixes. Jeśli chcesz, i tak możesz ich używać."
         },
         "label": "Zezwól na użycie Protona Valve do uruchamiania gier",
         "wine_selector_warning": "Wersje Valve Protona są domyślnie ignorowane, włącz je w globalnych ustawieniach Zaawansowanych",
@@ -1024,7 +1024,7 @@
       "steamLaunchTarget": {
         "downloadBuild": "Pobierz",
         "automatic": "Automatyczna",
-        "fallback": "Do tego czasu przycisk Graj używa",
+        "fallback": "Do tego czasu „Graj” używa",
         "host": "Steam z systemu",
         "info": {
           "host": "Steam z systemu: dyskretnie uruchamia w tle zainstalowanego przez Ciebie klienta Steam. Konieczne do grania online, gry wieloosobowej i DRM.",
@@ -1047,7 +1047,7 @@
       },
       "addgamestoapplications-description": "Twórz skrót do aplikacji po zainstalowaniu gry.",
       "addgamestosteam-real-description": "Dodaj każdą z zainstalowanych gier do swojej biblioteki Steam jako jej skrót.",
-      "maxworkers-description": "Większa liczba wątków przyspiesza pobieranie, ale zużywa też więcej zasobów procesora i przepustowości. Max używa wszystkich rdzeni.",
+      "maxworkers-description": "Większa liczba procesów przyspiesza pobieranie, ale zużywa też więcej zasobów procesora i przepustowości. Max używa wszystkich rdzeni.",
       "backups-restore-confirm": "Przywrócić pliki zapisów ({{date}})?",
       "backups": "Kopie zapasowe zapisów",
       "wineWayland-description": "Uruchom grę przez eksperymentalny sterownik Wine-Wayland",
@@ -1131,15 +1131,15 @@
         "openingFailed": "Steam z Windowsa się nie włączył. Sprawdź log i spróbuj ponownie.",
         "installDone": "Zainstalowano Steam z Windowsa. Przed uruchomieniem zaloguj się do niego.",
         "wineVersionAutomatic": "Automatycznie (zalecane)",
-        "blackWindow": "Jeśli okno Steam pozostaje czarne, zatrzymaj Windows Steam i spróbuj ponownie.",
+        "blackWindow": "Jeśli okno Steam pozostaje czarne, zatrzymaj Steam z Windowsa i spróbuj ponownie.",
         "prefix": "Prefiks: {{path}}",
-        "runnerMissing": "Wybierz wersję Wine dla Windows Steam.",
+        "runnerMissing": "Wybierz wersję Wine dla Steam z Windowsa.",
         "runnerSaved": "Zapisano wersję Wine.",
-        "stop": "Zatrzymaj Windows Steam",
-        "stopped": "Zatrzymano Windows Steam.",
-        "wineVersion": "Wersja Wine dla Windows Steam",
-        "wineVersionDescription": "Wersja Wine używana do instalacji i uruchamiania klienta Windows Steam.",
-        "wineVersionInstalled": "Zmiana po zainstalowaniu Windows Steam może wymagać jego ponownej instalacji."
+        "stop": "Zatrzymaj Steam z Windowsa",
+        "stopped": "Zatrzymano Steam z Windowsa.",
+        "wineVersion": "Wersja Wine dla Steam z Windowsa",
+        "wineVersionDescription": "Wersja Wine używana do instalacji i uruchamiania klienta Steam z Windowsa.",
+        "wineVersionInstalled": "Zmiana po zainstalowaniu Steam z Windowsa może wymagać jego ponownej instalacji."
       },
       "steamPlatformSwitchInstall-description": "Rozpocznij pobieranie po wybraniu wersji gry ze Steam (pod Linuksa bądź pod Windowsa), gdy zamkniesz ustawienia gry, a nie przy jej następnym uruchomieniu",
       "windowsSteamPrefix": "Prefiks Steam z Windowsa",
@@ -1238,7 +1238,7 @@
       "reset-app": "Zresetuj Zero",
       "saves": {
         "not_supported": "Ta gra nie obsługuje zapisów w chmurze.",
-        "gog_linux_native_warning": "Gry natywne dla systemu Linux nie obsługują funkcji Zapisywania w Chmurze GOG. Skorzystaj z wersji dla systemu Windows."
+        "gog_linux_native_warning": "Gry natywne dla systemu Linux nie obsługują funkcji zapisów w chmurze GOG. Skorzystaj z wersji dla systemu Windows."
       },
       "systemInformation": {
         "cpu": "Procesor",
@@ -1461,7 +1461,7 @@
         "open_folder": "Otwórz folder",
         "update": "Aktualizuj",
         "settings": "Ustawienia",
-        "no-results": "Żadna wersja Wine nie pasuje do twojego wyszukiwania.",
+        "no-results": "Żadna wersja Wine nie pasuje do Twojego wyszukiwania.",
         "subtitle": "Pobieraj i zarządzaj kompilacjami Wine'a, Protona i CrossOvera, których może użyć Zero"
       },
       "release": "Data wydania",
@@ -1798,7 +1798,7 @@
         "checking": "Sprawdzanie Steam Cloud…",
         "cloudCopy": "Kopia w chmurze ({{when}})",
         "cloudEmpty": "Nic jeszcze w Steam Cloud nie ma",
-        "discardCloud": "Odrzuca kopię z Chmury ({{when}})",
+        "discardCloud": "Odrzuca kopię z chmury ({{when}})",
         "firstUpload": "Tworzy pierwszą kopię w chmurze",
         "lastSync": "Ostatnia synchronizacja {{when}}",
         "neverSynced": "Do tej pory brak synchronizacji z Zero",
@@ -1828,7 +1828,7 @@
       },
       "sync": "Synchronizuj teraz (w obie strony)",
       "syncing": "Synchronizowanie… Proszę czekać.",
-      "viewFiles": "Wyświetl pliki zapisów w Chmurze"
+      "viewFiles": "Wyświetl pliki zapisów w chmurze"
     },
     "changelog": {
       "view_full": "Wyświetl pełną listę zmian na GitHubie"
@@ -2062,15 +2062,15 @@
   "gamepage": {
     "box": {
       "change": {
-        "message": "To zmieni lokalizację plików gry. Czy jesteś pewien?",
+        "message": "To zmieni lokalizację plików gry. Czy na pewno?",
         "path": "Wybierz nową ścieżkę instalacji",
         "title": "Zmień ścieżkę instalacji gier"
       },
       "choose": "Wybierz",
       "importpath": "Wybierz folder gry do zaimportowania",
       "move": {
-        "message": "To może zająć dłuższą chwilę, jesteś pewien?",
-        "path": "Wybierz gdzie chcesz przenieść",
+        "message": "To może zająć dłuższą chwilę. Czy na pewno?",
+        "path": "Wybierz, dokąd chcesz przenieść grę",
         "title": "Przenieś pliki gry",
         "steam-warning": "Uwaga: to może zająć dużo czasu. Podczas przenoszenia Steam musi być zamknięty.",
         "steam-duplicate": {
@@ -2119,7 +2119,7 @@
         "prefix_warning": "Prefiks Wine dla tej gry jest prefiksem domyślnym. Jeśli na pewno chcesz go usunąć, musisz to zrobić ręcznie.",
         "dlc": "Czy chcesz odinstalować DLC \"{{title}}\"?",
         "cannotUninstallEpic": "Gry pochodzące z Epic nie mogą być odinstalowane, podczas gdy inna gra ze sklepu Epic jest instalowana.",
-        "gameIsRunning": "{{title}} jest uruchomiony. Zamknij grę, aby ją odinstalować.",
+        "gameIsRunning": "Gra {{title}} jest uruchomiona. Zamknij ją, aby ją odinstalować.",
         "shared_prefix_warning": "Ta gra używa prefiksu launchera, który może być współdzielony przez inne zeskanowane gry. Aby usunąć ten prefiks, usuń sam launcher.",
         "steam_restart": "Steam zamyka się na czas usuwania gry i uruchamia się ponownie, jeśli był włączony."
       },
@@ -2261,7 +2261,7 @@
       "clickToOpen": "Kliknij, aby otworzyć",
       "game-scores": "Oceny gry",
       "protondb-compatibility-info": "Poziom zgodności Proton",
-      "steamdeck-compatibility-info": "Zgodność ze SteamDeck",
+      "steamdeck-compatibility-info": "Zgodność ze Steam Deckiem",
       "third-party-app": "Menedżer zewnętrzny",
       "steamdeck": {
         "unsupported": "Niewspierana",
@@ -2289,7 +2289,7 @@
         "cancel": "Nie",
         "title": "Antycheat zepsuty/zablokowany",
         "install_anyway": "Tak (rozumiem, że funkcje wieloosobowe nie będą działać)",
-        "disabled_installation": "Ta gra używa systemu antycheat, który jest niekompatybilny z twoim systemem operacyjnym, lub twórcy nie włączyli dla niego wsparcia. Oznacza to, że funkcje wieloosobowe nie będą działać i nikt (ani ty, ani zespół Zero) nie jest w stanie nic z tym zrobić.<br /><br />Aby mimo tego zainstalować tę grę, przejdź do Ustawienia, Zaawansowane i zaznacz opcję zezwalania na instalowanie gier z uszkodzonym lub niedostępnym antycheatem.<br /><br />Uwaga: nie ma na to żadnego rozwiązania i będziesz ryzykować otrzymaniem bana w grze.",
+        "disabled_installation": "Ta gra używa systemu antycheat, który jest niekompatybilny z Twoim systemem operacyjnym, lub twórcy nie włączyli dla niego wsparcia. Oznacza to, że funkcje wieloosobowe nie będą działać i nikt (ani ty, ani zespół Zero) nie jest w stanie nic z tym zrobić.<br /><br />Aby mimo tego zainstalować tę grę, przejdź do Ustawienia, Zaawansowane i zaznacz opcję zezwalania na instalowanie gier z uszkodzonym lub niedostępnym antycheatem.<br /><br />Uwaga: nie ma na to żadnego rozwiązania i będziesz ryzykować otrzymaniem bana w grze.",
         "multiplayer_message": "Obsługa antycheata nie działa lub jest zablokowana. Gra może się uruchomić, ale funkcje wieloosobowe nie będą działać. Czy mimo to chcesz ją zainstalować?"
       },
       "flatpak-path-not-writtable": "Błąd: piaskownica nie ma dostępu do tej ścieżki, nastąpi utrata danych.",
@@ -2309,18 +2309,18 @@
       "steam-single-library": "Ta gra zostanie zainstalowana w Twojej bibliotece Steam",
       "steam": {
         "install-windows-steam": "Zainstaluj Steam z Windowsa",
-        "windows-not-installed": "Steam dla Windowsa nie jest zainstalowany. Zainstaluj go, aby grać w gry ze Steam na macOS.",
+        "windows-not-installed": "Steam z Windowsa nie jest zainstalowany. Zainstaluj go, aby grać w gry ze Steam na macOS.",
         "install-steam": "Zainstaluj Steam",
         "windows-steam-open": "Steam z Windowsa jest włączony. Zaloguj się w jego oknie.",
-        "open-windows-steam": "Otwórz Steam dla Windowsa",
+        "open-windows-steam": "Otwórz Steam z Windowsa",
         "sign-in-windows-steam": "Zaloguj się do Steam z Windowsa",
-        "checking-windows-steam": "Sprawdzanie Steama dla Windowsa…",
-        "windows-installed": "Steam dla Windowsa jest zainstalowany. Zaloguj się do niego przed instalacją.",
+        "checking-windows-steam": "Sprawdzanie Steam z Windowsa…",
+        "windows-installed": "Steam z Windowsa jest zainstalowany. Zaloguj się do niego przed instalacją.",
         "open-settings": "Otwórz ustawienia Steam",
-        "windows-not-signed-in": "Zaloguj się do Windows Steam, aby znaleźć jego foldery bibliotek.",
-        "windows-sign-in-opened": "Zaloguj się w oknie Windows Steam.",
-        "windows-signed-in": "Zalogowano do Windows Steam.",
-        "windows-unsupported": "Ta wersja Aurelii nie może uruchomić Windows Steam."
+        "windows-not-signed-in": "Zaloguj się do Steam z Windowsa, aby znaleźć jego foldery bibliotek.",
+        "windows-sign-in-opened": "Zaloguj się w oknie Steam z Windowsa.",
+        "windows-signed-in": "Zalogowano do Steam z Windowsa.",
+        "windows-unsupported": "Ta wersja Aurelii nie może uruchomić Steam z Windowsa."
       },
       "steam-windows-library": "Steam z Windowsa",
       "humble-windows-warning": {
