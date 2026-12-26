@@ -1,4 +1,5 @@
 import { libraryManagerMap } from '..'
+import { getGamePrograms } from 'backend/running_game'
 import { isAbsolute, join } from 'path'
 import { GameConfig } from '../../game_config'
 import { GlobalConfig } from '../../config'
@@ -549,7 +550,7 @@ export default class GOGGame implements Game {
       env,
       logMessagePrefix: `Launching ${gameInfo.title}`,
       logWriters: [logWriter],
-      waitForChildProcesses: true
+      programs: await getGamePrograms(this)
     })
 
     if (comet) {

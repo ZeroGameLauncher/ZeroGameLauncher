@@ -105,12 +105,7 @@ import {
   createGameLogWriter
 } from './logger'
 import { gameInfoStore } from 'backend/storeManagers/legendary/electronStores'
-import {
-  launchEventCallback,
-  runWineCommand,
-  stopFollowedGame,
-  validWine
-} from './launcher'
+import { launchEventCallback, runWineCommand, validWine } from './launcher'
 import { initQueue } from './downloadmanager/downloadqueue'
 import {
   initOnlineMonitor,
@@ -1084,7 +1079,6 @@ addHandler(
 )
 
 addHandler('kill', async (event, appName, runner) => {
-  stopFollowedGame(appName)
   callAbortController(appName)
   return getGame(appName, runner).stop()
 })

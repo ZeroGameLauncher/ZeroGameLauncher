@@ -1667,7 +1667,7 @@
         "title": "Program icon"
       },
       "game-program": {
-        "info": "Zero finds the running game by itself, also when a link, script or launcher starts it. If it waits for the wrong program or for none, enter the name shown in the Details tab of the Task Manager.",
+        "info": "For Zero, a game is running as long as any program from its folder runs. For links, or if Zero waits for the wrong program, enter the name of the game shown in the Details tab of the Task Manager.",
         "label": "Program of the game"
       },
       "free-games": {

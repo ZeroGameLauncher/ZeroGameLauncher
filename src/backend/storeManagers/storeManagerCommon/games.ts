@@ -45,6 +45,7 @@ import {
   createAbortController,
   deleteAbortController
 } from '../../utils/aborthandler'
+import { getGamePrograms, waitForGame } from 'backend/running_game'
 import { BrowserWindow, dialog, Menu, shell } from 'electron'
 import { sendGameStatusUpdate, sendProgressUpdate } from 'backend/utils'
 import { isUmuSupported } from 'backend/utils/compatibility_layers'
@@ -459,13 +460,24 @@ export async function launchGame(
     }
   }
 
+  const programs = await getGamePrograms(game)
   // An executable takes precedence, so that one chosen in an edit is used
   const target = executable || launchUrl
   // Zero can wait for programs and scripts, those are started further below
   if (isWindows && target && !/\.(exe|com|bat|cmd|lnk)$/i.test(target)) {
     logInfo(`Opening ${target} for ${appName}`, LogPrefix.Backend)
-    sendGameStatusUpdate({ appName, runner, status: 'playing' })
+    const since = new Date()
     await openWithWindows(target)
+    if (programs) {
+      await waitForGame({
+        programs,
+        since,
+        stop: createAbortController(appName).signal,
+        onStart: () =>
+          sendGameStatusUpdate({ appName, runner, status: 'playing' })
+      })
+      deleteAbortController(appName)
+    }
     return true
   }
   if (launchUrl && !executable) {
@@ -494,6 +506,7 @@ export async function launchGame(
   if (!prepared) return false
   const { gameSettings, isNative, rpcClient, env, wrappers } = prepared
 
+  const since = new Date()
   sendGameStatusUpdate({ appName, runner, status: 'playing' })
   logInfo(
     `launching ${isNative ? '' : 'non-'}native: ${executable} ${commandParts.join(' ')}`,
@@ -527,7 +540,7 @@ export async function launchGame(
         wrappers,
         // Lets Stop end the game and everything it started
         abortId: appName,
-        waitForChildProcesses: true,
+        programs,
         logWriters: [logWriter],
         logMessagePrefix: LogPrefix.Backend
       }
@@ -546,6 +559,11 @@ export async function launchGame(
         logMessagePrefix: LogPrefix.Backend
       }
     })
+    if (programs) {
+      const stop = createAbortController(appName).signal
+      await waitForGame({ programs, since, stop })
+      deleteAbortController(appName)
+    }
   }
 
   launchCleanup(rpcClient)

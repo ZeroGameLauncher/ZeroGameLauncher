@@ -1,0 +1,155 @@
+import { spawn } from 'child_process'
+import { copyFileSync, mkdirSync, mkdtempSync, realpathSync, rmSync } from 'fs'
+import { homedir, tmpdir } from 'os'
+import { join } from 'path'
+import type { Game } from 'common/types/game_manager'
+import { callRunner } from '../launcher'
+import { LogPrefix } from '../logger'
+import { getGamePrograms, waitForGame } from '../running_game'
+import { callAbortController } from '../utils/aborthandler'
+
+jest.mock('../logger', () => ({
+  logInfo: jest.fn(),
+  logError: jest.fn(),
+  logDebug: jest.fn(),
+  logWarning: jest.fn(),
+  getRunnerLogWriter: () => ({ logInfo: jest.fn(), writeString: jest.fn() }),
+  LogPrefix: { Backend: 'Backend', Gog: 'Gog' }
+}))
+
+const describeUnix = process.platform === 'linux' ? describe : describe.skip
+
+describeUnix('a running game', () => {
+  let root: string
+  let folder: string
+  let play: string
+  const none = new AbortController().signal
+  const seconds = (since: Date) => (Date.now() - +since) / 1000
+
+  beforeEach(() => {
+    root = realpathSync(mkdtempSync(join(tmpdir(), 'zero game ')))
+    folder = join(root, 'game (1)')
+    play = join(folder, 'play')
+    mkdirSync(join(root, 'game (1) 2'))
+    mkdirSync(folder)
+    copyFileSync('/bin/bash', play)
+    copyFileSync('/bin/bash', join(root, 'game (1) 2', 'play'))
+  })
+  afterEach(() => rmSync(root, { recursive: true }))
+
+  it('is waited for after its launcher ended', async () => {
+    const since = new Date()
+    const runner = { name: 'gog' as const, logPrefix: LogPrefix.Gog, bin: 'sh' }
+    const { exitCode } = await callRunner(
+      ['-c', `"${play}" -c "sleep 3; :" & exit 4`],
+      runner,
+      { programs: { folder } }
+    )
+    expect(exitCode).toBe(4)
+    expect(seconds(since)).toBeGreaterThan(2.5)
+  })
+
+  it('is over although something else goes on', async () => {
+    const since = new Date()
+    const runner = { name: 'gog' as const, logPrefix: LogPrefix.Gog, bin: 'sh' }
+    const other = join(root, 'game (1) 2', 'play')
+    await callRunner(['-c', `"${other}" -c "sleep 6; :" & exit 0`], runner, {
+      programs: { folder }
+    })
+    expect(seconds(since)).toBeLessThan(4)
+  })
+
+  it('ends with Stop when its launcher is gone', async () => {
+    const since = new Date()
+    const runner = { name: 'gog' as const, logPrefix: LogPrefix.Gog, bin: 'sh' }
+    const game = callRunner(
+      ['-c', `"${play}" -c "sleep 20; :" & exit 0`],
+      runner,
+      {
+        programs: { folder },
+        abortId: 'game'
+      }
+    )
+    await new Promise((resolve) => setTimeout(resolve, 1000))
+    callAbortController('game')
+    expect((await game).abort).toBe(true)
+    await expect(
+      waitForGame({ programs: { folder }, since, stop: none })
+    ).resolves.toBe(false)
+  })
+
+  it('can start later, or not at all', async () => {
+    const since = new Date()
+    const onStart = jest.fn()
+    const game = waitForGame({
+      programs: { program: 'play' },
+      since,
+      stop: none,
+      onStart
+    })
+    await new Promise((resolve) => setTimeout(resolve, 1000))
+    expect(onStart).not.toHaveBeenCalled()
+    spawn(play, ['-c', 'sleep 1.5; :'])
+    await expect(game).resolves.toBe(true)
+    expect(onStart).toHaveBeenCalledTimes(1)
+
+    const giveUp = new AbortController()
+    const nothing = waitForGame({
+      programs: { folder },
+      since: new Date(),
+      stop: none,
+      onStart,
+      giveUp: giveUp.signal
+    })
+    giveUp.abort()
+    await expect(nothing).resolves.toBe(false)
+  })
+
+  it('does not count what ran before', async () => {
+    const old = spawn(play, ['-c', 'sleep 3; :'])
+    await new Promise((resolve) => setTimeout(resolve, 500))
+    await expect(
+      waitForGame({ programs: { folder }, since: new Date(), stop: none })
+    ).resolves.toBe(false)
+    old.kill()
+  })
+})
+
+describe('the programs of a game', () => {
+  const programsOf = async (info: object, settings = {}) =>
+    getGamePrograms({
+      getGameInfo: () => ({ install: {}, ...info }),
+      getSettings: async () => Promise.resolve(settings)
+    } as unknown as Game)
+
+  it('are those in its folder', async () => {
+    await expect(
+      programsOf({ runner: 'gog', install: { install_path: '/no/game' } })
+    ).resolves.toEqual({ folder: '/no/game' })
+    await expect(
+      programsOf({ runner: 'sideload', install: { executable: '/no/a/b' } })
+    ).resolves.toEqual({ folder: '/no/a' })
+    await expect(
+      programsOf({ runner: 'sideload', install: { executable: '/no/B.app' } })
+    ).resolves.toEqual({ folder: '/no/B.app' })
+  })
+
+  it('is one if it was entered, or shares its folder', async () => {
+    await expect(
+      programsOf({ runner: 'sideload' }, { gameProgram: ' game.exe ' })
+    ).resolves.toEqual({ program: 'game.exe' })
+    await expect(
+      programsOf({ runner: 'sideload', install: { executable: '/usr/no/a' } })
+    ).resolves.toEqual({ program: '/usr/no/a' })
+    const executable = join(homedir(), 'no game')
+    await expect(
+      programsOf({ runner: 'sideload', install: { executable } })
+    ).resolves.toEqual({ program: executable })
+  })
+
+  it('are unknown for a link', async () => {
+    await expect(
+      programsOf({ runner: 'sideload', launchUrl: 'uplay://launch/1' })
+    ).resolves.toBeUndefined()
+  })
+})

@@ -140,63 +140,9 @@ describe('closing Steam after a game', () => {
   })
 })
 
-describe('a game started by Steam', () => {
-  const play = (signal = new AbortController().signal, onStart = jest.fn()) =>
-    playInSteam({
-      appId: '10',
-      args: ['-window'],
-      folder: '/games/ten',
-      signal,
-      onStart
-    })
-
-  it('is over when Steam says so', async () => {
-    const onStart = jest.fn()
-    let isStarted: boolean | undefined
-    void play(undefined, onStart).then((started) => (isStarted = started))
-    await jest.advanceTimersByTimeAsync(60_000)
-    expect(calls()).toEqual(['-applaunch 10 -window'])
-    expect(onStart).not.toHaveBeenCalled()
-
-    values.RunningAppID = '0xa'
-    await jest.advanceTimersByTimeAsync(60_000)
-    expect(onStart).toHaveBeenCalledTimes(1)
-    expect(isStarted).toBeUndefined()
-
-    values.RunningAppID = '0x0'
-    await jest.advanceTimersByTimeAsync(3000)
-    expect(isStarted).toBe(true)
-  })
-
-  it('ends with the programs in its folder', async () => {
-    const stop = new AbortController()
-    values.RunningAppID = '0xa'
-    const played = play(stop.signal)
-    await jest.advanceTimersByTimeAsync(5000)
-    stop.abort()
-    await jest.advanceTimersByTimeAsync(3000)
-    await expect(played).resolves.toBe(true)
-    const [program, , options] = jest.mocked(spawn).mock.calls[1]
-    expect(program).toBe('powershell')
-    expect(options.env?.ZERO_FOLDER).toBe('/games/ten/')
-  })
-
-  it('ends as soon as it appears after a cancelled start', async () => {
-    const stop = new AbortController()
-    const played = play(stop.signal)
-    await jest.advanceTimersByTimeAsync(5000)
-    stop.abort()
-    await jest.advanceTimersByTimeAsync(10_000)
-    expect(calls()).toEqual(['-applaunch 10 -window'])
-    values.RunningAppID = '0xa'
-    await jest.advanceTimersByTimeAsync(2000)
-    await expect(played).resolves.toBe(true)
-    expect(calls()).toEqual(['-applaunch 10 -window', 'powershell'])
-  })
-
-  it('has not started if Steam never says so', async () => {
-    const played = play()
-    await jest.advanceTimersByTimeAsync(300_000)
-    await expect(played).resolves.toBe(false)
-  })
+it('asks Steam to start a game with its options', () => {
+  expect(playInSteam('10', ['-window'])).toBe(true)
+  expect(calls()).toEqual(['-applaunch 10 -window'])
+  jest.mocked(existsSync).mockReturnValue(false)
+  expect(playInSteam('10', [])).toBe(false)
 })

@@ -1,5 +1,6 @@
 import { copyFileSync, existsSync } from 'graceful-fs'
 
+import { getGamePrograms } from 'backend/running_game'
 import {
   ExecResult,
   ExtraInfo,
@@ -754,7 +755,7 @@ export default class LegendaryGame implements Game {
       env,
       logMessagePrefix: `Launching ${gameInfo.title}`,
       logWriters: gameSettings.verboseLogs ? [logWriter] : [],
-      waitForChildProcesses: true
+      programs: await getGamePrograms(this)
     })
 
     launchCleanup(rpcClient)

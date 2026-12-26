@@ -1161,7 +1161,7 @@
         "title": "Programmsymbol"
       },
       "game-program": {
-        "info": "Zero findet das laufende Spiel von selbst, auch wenn ein Link, ein Skript oder ein Launcher es startet. Wartet es auf das falsche Programm oder auf keines, gib den Namen aus dem Tab „Details“ des Task-Managers ein.",
+        "info": "Für Zero läuft ein Spiel, solange irgendein Programm aus seinem Ordner läuft. Gib bei Links, oder wenn Zero auf das falsche Programm wartet, den Namen des Spiels aus dem Tab „Details“ des Task-Managers ein.",
         "label": "Programm des Spiels"
       },
       "free-games": {

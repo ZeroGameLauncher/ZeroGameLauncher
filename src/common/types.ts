@@ -1,4 +1,5 @@
 import type LogWriter from 'backend/logger/log_writer'
+import type { GamePrograms } from 'backend/running_game'
 import {
   GOGCloudSavesLocation,
   GogInstallInfo,
@@ -598,8 +599,8 @@ export interface CallRunnerOptions {
   ) => void
   abortId?: string
   cwd?: string
-  /** For games: on Windows, also wait for what the program started */
-  waitForChildProcesses?: boolean
+  /** For games: wait until none of them runs, not just the started one */
+  programs?: GamePrograms
   // Keep all of stdout, untrimmed
   fullOutput?: boolean
 }

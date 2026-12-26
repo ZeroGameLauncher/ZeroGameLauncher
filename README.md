@@ -120,7 +120,7 @@ write their own saves and settings to the Windows profile.
 - Programs, scripts (`.bat`) and shortcuts (`.lnk`): pick the file.
 - Playtime and the Stop button work for all of them. Zero finds the running game, even
 	when a script or another launcher started it.
-- If Zero waits for the wrong program, enter the right one in the settings of the game,
+- For a link, or if Zero waits for the wrong program, enter the game's program in its settings,
 	under **Advanced**.
 - A launch delay in seconds, for all games or for a single one.
 - You can also simply drag and drop the icon of your game in Zero interface and it will attempt to add it to your game library automatically.

@@ -1188,7 +1188,7 @@
         "title": "Ikona programu"
       },
       "game-program": {
-        "info": "Zero najde běžící hru samo, i když ji spustí odkaz, skript nebo spouštěč. Pokud čeká na špatný program nebo na žádný, zadejte název z karty Podrobnosti ve Správci úloh.",
+        "info": "Hra pro Zero běží, dokud běží jakýkoli program z její složky. U odkazů, nebo když Zero čeká na špatný program, zadejte název hry z karty Podrobnosti ve Správci úloh.",
         "label": "Program hry"
       },
       "free-games": {

@@ -1176,7 +1176,7 @@
         "title": "Icône du programme"
       },
       "game-program": {
-        "info": "Zero trouve lui-même le jeu en cours, même lancé par un lien, un script ou un lanceur. S'il attend le mauvais programme ou aucun, saisissez le nom affiché dans l'onglet Détails du Gestionnaire des tâches.",
+        "info": "Pour Zero, un jeu est en cours tant qu'un programme de son dossier est ouvert. Pour les liens, ou si Zero attend le mauvais programme, saisissez le nom du jeu affiché dans l'onglet Détails du Gestionnaire des tâches.",
         "label": "Programme du jeu"
       },
       "free-games": {

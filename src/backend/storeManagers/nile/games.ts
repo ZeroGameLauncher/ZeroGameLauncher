@@ -7,6 +7,7 @@ import {
   LaunchOption,
   CloudSyncResult
 } from 'common/types'
+import { getGamePrograms } from 'backend/running_game'
 import { Game, InstallResult } from 'common/types/game_manager'
 import { libraryManagerMap } from '..'
 import {
@@ -202,7 +203,7 @@ export default class NileGameManager implements Game {
       env,
       logMessagePrefix: `Launching ${gameInfo.title}`,
       logWriters: [logWriter],
-      waitForChildProcesses: true
+      programs: await getGamePrograms(this)
     })
 
     if (error) {

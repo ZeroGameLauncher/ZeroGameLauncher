@@ -58,7 +58,7 @@ import {
   createAbortController,
   deleteAbortController
 } from 'backend/utils/aborthandler'
-import { followGame } from 'backend/follow_game'
+import { getGamePrograms, waitForGame } from 'backend/running_game'
 import { openSteamFor, playInSteam } from './host_steam'
 import { userHome } from 'backend/constants/paths'
 import {
@@ -1637,6 +1637,7 @@ export default class SteamGame implements Game {
       await logWriter.logInfo('Steam Cloud sync skipped (disabled or offline)')
     }
 
+    const programs = await getGamePrograms(this)
     const { signal } = createAbortController(this.id)
     if (startSteam) {
       const isReady = await openSteamFor(this.id, signal)
@@ -1713,15 +1714,20 @@ export default class SteamGame implements Game {
         if (!launched) return false
       } else if (isSteamPlaying) {
         const line = gameSettings.launcherArgs ?? ''
-        const isStarted = await playInSteam({
-          appId: this.id,
-          args: parseSteamLaunchLine(line)?.args ?? splitArgs(line),
-          folder: gameInfo.install.install_path!,
-          signal,
-          onStart: () => this.sendStatus('playing')
-        })
+        const args = parseSteamLaunchLine(line)?.args ?? splitArgs(line)
+        const since = new Date()
+        const isAsked = playInSteam(this.id, args)
+        if (isAsked && programs) {
+          await waitForGame({
+            programs,
+            since,
+            stop: signal,
+            onStart: () => this.sendStatus('playing')
+          })
+        }
+        deleteAbortController(this.id)
         launchCleanup(prep.rpcClient)
-        if (!isStarted) return false
+        if (!isAsked) return false
       } else {
         const playCommand = ['play', this.id, '--json']
         if (target) {
@@ -1744,14 +1750,13 @@ export default class SteamGame implements Game {
           'playing',
           logWriter
         )
-        const since = new Date()
         const res = await libraryManagerMap['steam'].runRunnerCommand(
           playCommand,
           {
             abortId: this.id,
             logWriters: [logWriter],
             onOutput: platformInstall.onOutput,
-            waitForChildProcesses: true
+            programs
           }
         )
         await platformInstall.settle()
@@ -1760,17 +1765,6 @@ export default class SteamGame implements Game {
 
         if (await this.hasLaunchFailed(res, logWriter)) return false
         await this.reportForcedSteam(res.stdout, logWriter)
-
-        // The settings of a game can start the game when they close
-        if (startSteam && !res.abort) {
-          await followGame({
-            since,
-            seconds: 20,
-            isStoreReady: true,
-            signal: createAbortController(this.id).signal
-          })
-          deleteAbortController(this.id)
-        }
       }
     } finally {
       if (hidePresence) await leaveOfflinePresence()

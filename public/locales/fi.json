@@ -1187,7 +1187,7 @@
         "title": "Ohjelman kuvake"
       },
       "game-program": {
-        "info": "Zero löytää käynnissä olevan pelin itse, myös kun linkki, skripti tai käynnistin avaa sen. Jos se odottaa väärää ohjelmaa tai ei mitään, kirjoita Tehtävienhallinnan Tiedot-välilehdellä näkyvä nimi.",
+        "info": "Zerolle peli on käynnissä niin kauan kuin jokin sen kansion ohjelma on käynnissä. Jos kyseessä on linkki tai Zero odottaa väärää ohjelmaa, kirjoita Tehtävienhallinnan Tiedot-välilehdellä näkyvä pelin nimi.",
         "label": "Pelin ohjelma"
       },
       "free-games": {

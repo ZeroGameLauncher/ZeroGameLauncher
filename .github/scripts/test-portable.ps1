@@ -162,47 +162,17 @@ if ($Part -eq 'play') {
 
 if ($Part -eq 'launch') {
   # A link whose game Zero did not start: it is found, waited for and stopped.
-  Set-Content "$game\form.cs" @'
-using System;
-using System.Runtime.InteropServices;
-using System.Windows.Forms;
-class P {
-  [DllImport("user32")] static extern IntPtr GetForegroundWindow();
-  [DllImport("user32")] static extern bool SetForegroundWindow(IntPtr window);
-  [DllImport("user32")] static extern void keybd_event(byte key, byte scan, int flags, IntPtr extra);
-  static void Main() {
-    var form = new Form { TopMost = true, Text = "game", StartPosition = FormStartPosition.CenterScreen };
-    // Something else may be in front on the build machine. Windows only lets a
-    // program come to the front after a key press, here Alt.
-    var timer = new Timer { Interval = 1000, Enabled = true };
-    timer.Tick += (s, e) => {
-      if (GetForegroundWindow() == form.Handle) return;
-      keybd_event(0x12, 0, 0, IntPtr.Zero);
-      SetForegroundWindow(form.Handle);
-      keybd_event(0x12, 0, 2, IntPtr.Zero);
-    };
-    Application.Run(form);
-  }
-}
-'@
+  Set-Content "$game\form.cs" 'class P { static void Main() { System.Windows.Forms.Application.Run(new System.Windows.Forms.Form()); } }'
   & "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe" /nologo /target:winexe /reference:System.Windows.Forms.dll "/out:$game\linked game.exe" "$game\form.cs"
   New-Item -Force 'HKCU:\Software\Classes\zerotest\shell\open\command' -Value "`"$game\linked game.exe`"" | Out-Null
   New-ItemProperty 'HKCU:\Software\Classes\zerotest' 'URL Protocol' -Value '' | Out-Null
+  Invoke-Interface "window.api.setSetting({ appName: 'ci-link', key: 'gameProgram', value: 'linked game' })"
   Invoke-Interface "window.api.launch({ appName: 'ci-link', runner: 'sideload' })"
   if (-not (WaitFor 60 { Get-Process 'linked game' -ErrorAction Ignore })) { Fail 'the link did not start the game' }
-  # The setup of Windows 11 and its search stay in front on the ARM machines
   $found = WaitFor 60 {
-    Get-Process WWAHost, SearchHost, StartMenuExperienceHost -ErrorAction Ignore | Stop-Process -Force -ErrorAction Ignore
-    Select-String -Path "$root\tools\logs\zero.log" -Pattern 'Waiting for the game: \d+ linked game.exe' -Quiet
+    Select-String -Path "$root\tools\logs\zero.log" -Pattern 'Programs of the game: \d+' -Quiet
   }
-  if (-not $found) {
-    Add-Type -Namespace Test -Name Front -MemberDefinition '[DllImport("user32")] public static extern IntPtr GetForegroundWindow(); [DllImport("user32")] public static extern uint GetWindowThreadProcessId(IntPtr window, out uint id);'
-    $front = 0
-    [Test.Front]::GetWindowThreadProcessId([Test.Front]::GetForegroundWindow(), [ref]$front) | Out-Null
-    $windows = Get-Process | Where-Object MainWindowTitle | ForEach-Object { "$($_.Id) $($_.Name): $($_.MainWindowTitle)" }
-    $followed = (Select-String -Path "$root\tools\logs\zero.log" -Pattern 'Waiting for the game: .*').Matches.Value -join ', '
-    Fail "the game of the link was not found. Zero: $followed. In front: $front $((Get-Process -Id $front).Name)`n$($windows -join "`n")"
-  }
+  if (-not $found) { Fail 'the game of the link was not found' }
   if ((Renderers) -ne 0) { Fail 'the interface runs next to the game of the link' }
   Start-Process $exe
   WaitForInterface 'while the game of the link runs'
@@ -218,18 +188,21 @@ class P {
   Start-Process $exe
   WaitForInterface 'after the launch link'
 
-  # 6. More launches than the number of crashes Chromium normally accepts. Zero
-  # stays away after these short ones, their game could still run. The last one
-  # waits first.
+  # 6. More launches than the number of crashes Chromium normally accepts. The
+  # last one waits first.
   foreach ($start in 2..7) {
     if ($start -eq 7) { Invoke-Interface "window.api.setSetting({ appName: 'ci-bat', key: 'launchDelay', value: 5 })" }
     Invoke-Interface "window.api.launch({ appName: 'ci-bat', runner: 'sideload' })"
     if (-not (WaitFor 60 { (Starts) -eq $start })) { Fail "launch $start did not start the game" }
-    Start-Sleep 5
-    if ((Renderers) -ne 0) { Fail "the interface came back right after launch $start" }
-    Start-Process $exe
     WaitForInterface "after launch $start"
   }
+  # The launcher has ended, and something else starts the game
+  Copy-Item "$game\linked game.exe" "$game\late game.exe"
+  $late = Start-Process -PassThru "$game\late game.exe"
+  if (-not (WaitFor 30 { (Renderers) -eq 0 })) { Fail 'a game that starts after its launcher was not noticed' }
+  $late | Stop-Process
+  WaitForInterface 'after a game that started late'
+  Note 'notice' 'ok  a game is found when it starts after its launcher'
   if (-not (Select-String -Path "$root\tools\logs\zero.log" -Pattern 'Waiting 5 s before the game starts' -Quiet)) { Fail 'the launch delay was not used' }
   Note 'notice' 'ok  launch delay'
   if (-not (WaitFor 20 { @(Graphics).Count -ge 1 })) { Fail 'no graphics process after many launches' }

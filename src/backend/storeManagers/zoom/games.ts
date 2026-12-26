@@ -9,6 +9,7 @@ import {
   startWindowsProcess,
   moveStoreGame
 } from '../../utils'
+import { getGamePrograms } from 'backend/running_game'
 import {
   createAbortController,
   deleteAbortController
@@ -581,7 +582,7 @@ export default class ZoomGame implements Game {
           logMessagePrefix: `Launching ${title}`,
           logWriters: [logWriter],
           abortId: this.id,
-          waitForChildProcesses: true,
+          programs: await getGamePrograms(this),
           cwd: installPath
         }
       )

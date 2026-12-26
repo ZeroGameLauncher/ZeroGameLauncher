@@ -1,6 +1,7 @@
 import {
   CallRunnerOptions,
   GameInfo,
+  GameStatus,
   Runner,
   ExecResult,
   LaunchPreperationResult,
@@ -58,6 +59,7 @@ import { showDialogBoxModalAuto } from './dialog'
 import { legendarySetup } from './storeManagers/legendary/setup'
 import { libraryManagerMap } from 'backend/storeManagers'
 import { LegendaryCommand } from './storeManagers/legendary/commands'
+import { setTimeout as sleep } from 'timers/promises'
 import { searchForExecutableOnPath } from './utils/path'
 import {
   createAbortController,
@@ -65,8 +67,14 @@ import {
 } from './utils/aborthandler'
 import { download, isInstalled } from './wine/runtimes'
 import { getMainWindow } from './main_window'
+import { backendEvents } from './backend_events'
 import { releaseForGame } from './window_suspend'
-import { followGame } from './follow_game'
+import {
+  endGame,
+  GamePrograms,
+  getGamePrograms,
+  waitForGame
+} from './running_game'
 import { getUmuPath, isUmuSupported } from './utils/compatibility_layers'
 import { extractWinePath } from './cloud_saves/paths'
 import { app, powerSaveBlocker } from 'electron'
@@ -109,11 +117,8 @@ import { stopAureliaDaemonOnExit } from './storeManagers/steam/aurelia'
 import { Game } from 'common/types/game_manager'
 import { unquotePath } from 'common/utils'
 
-const launches = new Map<string, AbortController>()
-
-/** Ends a game which was started by something else than Zero */
-export const stopFollowedGame = (appName: string) =>
-  launches.get(appName)?.abort()
+/** How long a game that ended can come back after its launcher */
+const COMES_BACK_MS = 5 * 60_000
 
 export const launchEventCallback = async ({
   appName,
@@ -124,8 +129,9 @@ export const launchEventCallback = async ({
 }: LaunchParams): StatusPromise => {
   const game = libraryManagerMap[runner].getGame(appName)
   const gameInfo = game.getGameInfo()
-  const sendStatus = (status: 'done' | 'launching' | 'syncing-saves') =>
-    sendGameStatusUpdate({ appName, runner, status })
+  const sendStatus = (
+    status: 'done' | 'launching' | 'playing' | 'syncing-saves'
+  ) => sendGameStatusUpdate({ appName, runner, status })
 
   if (
     gameInfo.install.install_path &&
@@ -262,8 +268,7 @@ export const launchEventCallback = async ({
   let launchErrorMsg: string | undefined = undefined
   let launchedAt = new Date()
   let finishedPlayingDate = launchedAt
-  const stop = new AbortController()
-  launches.set(appName, stop)
+  const programs = await getGamePrograms(game)
 
   const launch = async () => {
     await runLaunchScript(gameInfo, gameSettings, 'before', logWriter)
@@ -299,40 +304,13 @@ export const launchEventCallback = async ({
     })
     .then(async (started) => {
       finishedPlayingDate = new Date()
-      // With this option Steam says when the game is over
-      const isShort =
-        +finishedPlayingDate - +launchedAt < 60_000 &&
-        !(runner === 'steam' && GlobalConfig.get().getSettings().startSteam)
-      const { gameProgram, targetExe } = gameSettings
-      // Links and scripts always start something else
-      const isProgram =
-        runner !== 'sideload' ||
-        /\.exe$/i.test(targetExe || gameInfo.install.executable || '')
-
-      let isOver = true
-      if (
-        isWindows &&
-        started &&
-        !gameInfo.browserUrl &&
-        !stop.signal.aborted &&
-        (isShort || gameProgram)
-      ) {
-        const ended = await followGame({
-          since: launchedAt,
-          seconds: !isShort || isProgram ? 10 : 120,
-          program: gameProgram,
-          signal: stop.signal
-        })
-        if (ended) finishedPlayingDate = ended
-        // The window would cover a game which was not found
-        isOver = !!ended || !isShort || isProgram || stop.signal.aborted
-      }
+      // The window would cover the game of a link, which could still run
+      const isOver = programs || gameInfo.browserUrl || !isWindows || !started
       if (isOver) restoreWindow?.()
       await runLaunchScript(gameInfo, gameSettings, 'after', logWriter).catch(
         (error) => logError(error, LogPrefix.Backend)
       )
       await logWriter.close()
-      if (launches.get(appName) === stop) launches.delete(appName)
       return started
     })
 
@@ -343,37 +321,7 @@ export const launchEventCallback = async ({
   logInfo('Stopping Display Power Saver Blocker', LogPrefix.Backend)
   powerSaveBlocker.stop(displayBlocker)
 
-  // Update playtime and last played date
-  tsStore.set(`${appName}.lastPlayed`, finishedPlayingDate.toISOString())
-  // Playtime of this session in minutes
-  const sessionPlaytime =
-    (finishedPlayingDate.getTime() - launchedAt.getTime()) / 1000 / 60
-  const totalPlaytime =
-    sessionPlaytime + tsStore.get(`${appName}.totalPlayed`, 0)
-  tsStore.set(`${appName}.totalPlayed`, Math.round(totalPlaytime))
-
-  const { disablePlaytimeSync } = GlobalConfig.get().getSettings()
-  if (!disablePlaytimeSync) {
-    if (runner === 'gog') {
-      await libraryManagerMap['gog']
-        .getGame(appName)
-        .updateGOGPlaytime(launchedAt, finishedPlayingDate)
-    } else if (runner === 'legendary') {
-      await libraryManagerMap['legendary']
-        .getGame(appName)
-        .updateEpicPlaytime(launchedAt, finishedPlayingDate)
-    }
-  } else if (runner === 'gog' || runner === 'legendary') {
-    logWarning(
-      'Posting playtime session to server skipped - playtime sync disabled',
-      { prefix: LogPrefix.Backend }
-    )
-  }
-  addRecentGame(gameInfo)
-
-  await syncSaves('upload')
-
-  sendStatus('done')
+  await endSession(launchedAt, finishedPlayingDate)
 
   // Exit if we've been launched without UI
   if (isCLINoGui) {
@@ -381,7 +329,90 @@ export const launchEventCallback = async ({
     app.exit()
   }
 
+  if (programs && launchResult) {
+    void waitForReturn(programs, launchedAt).catch((error) =>
+      logError(['Could not look for the game:', error], LogPrefix.Backend)
+    )
+  }
+
   return { status: launchResult ? 'done' : 'error', error: launchErrorMsg }
+
+  async function endSession(from: Date, to: Date) {
+    // Update playtime and last played date
+    tsStore.set(`${appName}.lastPlayed`, to.toISOString())
+    // Playtime of this session in minutes
+    const sessionPlaytime = (to.getTime() - from.getTime()) / 1000 / 60
+    const totalPlaytime =
+      sessionPlaytime + tsStore.get(`${appName}.totalPlayed`, 0)
+    tsStore.set(`${appName}.totalPlayed`, Math.round(totalPlaytime))
+
+    const { disablePlaytimeSync } = GlobalConfig.get().getSettings()
+    if (!disablePlaytimeSync) {
+      if (runner === 'gog') {
+        await libraryManagerMap['gog']
+          .getGame(appName)
+          .updateGOGPlaytime(from, to)
+      } else if (runner === 'legendary') {
+        await libraryManagerMap['legendary']
+          .getGame(appName)
+          .updateEpicPlaytime(from, to)
+      }
+    } else if (runner === 'gog' || runner === 'legendary') {
+      logWarning(
+        'Posting playtime session to server skipped - playtime sync disabled',
+        { prefix: LogPrefix.Backend }
+      )
+    }
+    addRecentGame(gameInfo)
+
+    await syncSaves('upload')
+
+    sendStatus('done')
+  }
+
+  /** A launcher can ask a store to start the game, and quit before it runs */
+  async function waitForReturn(gamePrograms: GamePrograms, since: Date) {
+    const giveUp = new AbortController()
+    const timer = setTimeout(() => giveUp.abort(), COMES_BACK_MS)
+    // It is started again, updated or uninstalled
+    const onStatus = (update: GameStatus) => {
+      if (update.appName === appName) giveUp.abort()
+    }
+    backendEvents.on('gameStatusUpdate', onStatus)
+    const stopLooking = () => {
+      clearTimeout(timer)
+      backendEvents.off('gameStatusUpdate', onStatus)
+    }
+    const stop = new AbortController()
+    let from = since
+    let blocker: number | undefined
+    let bringBack: Promise<() => void> | undefined
+
+    const isBack = await waitForGame({
+      programs: gamePrograms,
+      since,
+      stop: stop.signal,
+      giveUp: giveUp.signal,
+      onStart: () => {
+        stopLooking()
+        from = new Date()
+        createAbortController(appName).signal.addEventListener('abort', () =>
+          stop.abort()
+        )
+        sendStatus('playing')
+        blocker = powerSaveBlocker.start('prevent-display-sleep')
+        bringBack = releaseForGame()
+      }
+    })
+    stopLooking()
+    if (!isBack) return
+
+    deleteAbortController(appName)
+    if (blocker !== undefined) powerSaveBlocker.stop(blocker)
+    ;(await bringBack)?.()
+    await endSession(from, new Date())
+    await waitForReturn(gamePrograms, from)
+  }
 }
 
 type SettingKeys = (keyof GameSettings)[]
@@ -1719,9 +1750,9 @@ export async function callRunner(
   // Only the full path is found when the command runs in another folder
   if (isWindows) bin = fullRunnerPath
 
-  // On Windows: Use PowerShell's `Start-Process` to wait for the process and
-  // its children to exit, provided PowerShell is available
-  if (isWindows && options.waitForChildProcesses) {
+  // Windows can't start scripts and shortcuts as a program. This waits for
+  // everything they start.
+  if (isWindows && /\.(bat|cmd|lnk)$/i.test(fullRunnerPath)) {
     hasPowerShell ??= !!(await searchForExecutableOnPath('powershell'))
     if (hasPowerShell) {
       commandParts = buildPowerShellCommand(commandParts, fullRunnerPath)
@@ -1746,6 +1777,8 @@ export async function callRunner(
   const abortController = createAbortController(abortId)
   if (!isLaunch && runner.name !== 'steam') endedOnExit.add(abortController)
 
+  const { programs } = options
+  const since = new Date()
   let promise = new Promise<ExecResult>((res, rej) => {
     // Ending only the process itself would leave the game or download it
     // started running. Registered before `spawn` adds its own listener, as the
@@ -1786,7 +1819,21 @@ export async function callRunner(
     child.stdout.on('data', collect('stdout', stdout))
     child.stderr.on('data', collect('stderr', stderr))
 
-    child.on('close', (code, signal) => {
+    const closed = new Promise((resolve) => child.on('close', resolve))
+    child.on('exit', async (code, signal) => {
+      if (programs) {
+        const stop = abortController.signal
+        await waitForGame({ programs, since, stop }).catch((error) =>
+          logError(['Could not look for the game:', error], runner.logPrefix)
+        )
+        // Something that is not part of the game can keep its output open
+        await Promise.race([closed, sleep(1000)])
+        child.stdout.removeAllListeners('data').resume()
+        child.stderr.removeAllListeners('data').resume()
+      } else {
+        await closed
+      }
+
       if (abortController.signal.aborted) {
         rej(new Error('Aborted'))
         return
@@ -1818,9 +1865,10 @@ export async function callRunner(
   })
 
   promise = promise
-    .catch((error) => {
+    .catch(async (error) => {
       if (abortController.signal.aborted) {
         logInfo(['Abort command', `"${safeCommand}"`], runner.logPrefix)
+        if (programs) await endGame(programs, since)
 
         return {
           stdout: '',
