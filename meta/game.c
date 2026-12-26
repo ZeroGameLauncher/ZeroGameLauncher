@@ -253,6 +253,8 @@ static void BringToFront(const Programs *games)
 
 // Everything started by the programs in these is reported to the port
 static HANDLE port, gameJob, steamJob;
+// A program of the game ran
+static BOOL isSeen;
 
 static HANDLE CreateReportingJob(void)
 {
@@ -384,6 +386,7 @@ static void Follow(BOOL isOrdered, BOOL isAnnounced)
             // Something else may have started a program of the game
             Programs found = Find();
             isRunning = found.count > 0;
+            if (isRunning) isSeen = TRUE;
             for (int i = 0; i < found.count; i++)
             {
                 HANDLE process = OpenProcess(SYNCHRONIZE, FALSE, found.ids[i]);
@@ -425,6 +428,7 @@ static void Follow(BOOL isOrdered, BOOL isAnnounced)
         if (!process) continue;
         if (IsGame(process))
         {
+            isSeen = TRUE;
             Count(process);
             continue;
         }
@@ -506,7 +510,8 @@ static int Run(void)
     gameJob = CreateReportingJob();
     AssignProcessToJobObject(gameJob, first.hProcess);
     // The command of a store ends with Zero, a game does not
-    if (!IsGame(first.hProcess)) EndWithThis(first.hProcess);
+    isSeen = IsGame(first.hProcess);
+    if (!isSeen) EndWithThis(first.hProcess);
     // It counts even if it is not of the game. The other handle is for its result.
     HANDLE counted;
     if (DuplicateHandle(GetCurrentProcess(), first.hProcess, GetCurrentProcess(), &counted, 0, FALSE, DUPLICATE_SAME_ACCESS)) Count(counted);
@@ -517,6 +522,10 @@ static int Run(void)
 
     DWORD code = 0;
     GetExitCodeProcess(first.hProcess, &code);
+    // A script or shortcut can leave the start of a known game to Windows
+    size_t length = wcslen(program);
+    BOOL isKnown = storeApp[0] || (length > 4 && Same(program + length - 4, L".exe"));
+    if (!code && !isSeen && isKnown) Follow(TRUE, TRUE);
     return (int)code;
 }
 

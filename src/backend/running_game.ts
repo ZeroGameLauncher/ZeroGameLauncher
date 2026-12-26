@@ -5,6 +5,7 @@ import { homedir } from 'os'
 import { basename, dirname, isAbsolute, join, parse, sep } from 'path'
 import { setTimeout as sleep } from 'timers/promises'
 import type { Game } from 'common/types/game_manager'
+import { isStoreApp } from 'common/utils'
 import { isLinux, isWindows } from 'backend/constants/environment'
 import { logInfo, logWarning, LogPrefix } from 'backend/logger'
 
@@ -65,15 +66,27 @@ function realPath(path: string) {
   }
 }
 
+/** Shortcuts to Store apps have no path, only the id of the app as UTF-16 */
+function readStoreApp(shortcut: string) {
+  const content = readFileSync(shortcut, 'latin1')
+  return content
+    .match(/(?:[\w.-]\0)+!\0(?:[\w.-]\0)+/g)
+    ?.map((text) => text.replaceAll('\0', ''))
+    .find(isStoreApp)
+}
+
+const programsOfStoreApp = (id: string) => ({ storeApp: id.split('!')[0] })
+
 /** Undefined for links and documents, unless their program was entered in the settings */
 export async function getGamePrograms(
   game: Game
 ): Promise<GamePrograms | undefined> {
-  const { runner, install } = game.getGameInfo()
+  const { runner, install, launchUrl } = game.getGameInfo()
   const { gameProgram, targetExe } = await game.getSettings()
 
   const entered = gameProgram?.trim()
   if (entered) {
+    if (isStoreApp(entered)) return programsOfStoreApp(entered)
     const isComplete = !isWindows || /\.exe$/i.test(entered)
     return { program: isComplete ? entered : `${entered}.exe` }
   }
@@ -81,13 +94,13 @@ export async function getGamePrograms(
     return { folder: realPath(install.install_path) }
   }
 
-  let file = targetExe || install.executable
+  let file = targetExe || install.executable || launchUrl
   if (!file) return
-  if (isWindows && /^[^\\/:]+![^\\/:]+$/.test(file)) {
-    return { storeApp: file.split('!')[0] }
-  }
+  if (isStoreApp(file)) return programsOfStoreApp(file)
   if (isWindows && /\.lnk$/i.test(file)) {
     try {
+      const storeApp = readStoreApp(file)
+      if (storeApp) return programsOfStoreApp(storeApp)
       file = shell.readShortcutLink(file).target || file
     } catch (error) {
       logWarning([`Could not read ${file}:`, error], LogPrefix.Backend)

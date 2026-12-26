@@ -154,6 +154,20 @@ describe('the programs of a game', () => {
     ).resolves.toEqual({ program: executable })
   })
 
+  it('are those of a Store app', async () => {
+    const id = 'Maker.Game_8wekyb3d8bbwe!Final'
+    const programs = { storeApp: 'Maker.Game_8wekyb3d8bbwe' }
+    await expect(
+      programsOf({ runner: 'sideload', launchUrl: id })
+    ).resolves.toEqual(programs)
+    await expect(
+      programsOf(
+        { runner: 'sideload', install: { executable: '/no/a.bat' } },
+        { gameProgram: id }
+      )
+    ).resolves.toEqual(programs)
+  })
+
   it('are unknown for a link', async () => {
     await expect(
       programsOf({ runner: 'sideload', launchUrl: 'uplay://launch/1' })

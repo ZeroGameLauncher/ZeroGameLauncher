@@ -279,8 +279,10 @@ class P {
   function StartHelper($mode, $arguments) {
     $env:ZERO_GAME_MODE = $mode
     $env:ZERO_GAME_FOLDER = (Get-Item "$game").FullName + '\'
-    $env:ZERO_GAME_STEAM = "$steam\steam.exe"
-    $env:ZERO_GAME_STEAM_ID = '4711'
+    if (-not $env:ZERO_GAME_PROGRAM) {
+      $env:ZERO_GAME_STEAM = "$steam\steam.exe"
+      $env:ZERO_GAME_STEAM_ID = '4711'
+    }
     $env:ZERO_GAME_SINCE = "$((Get-Date).ToFileTimeUtc())"
     $options = @{ PassThru = $true; RedirectStandardOutput = "$steam\out.txt"; RedirectStandardError = "$steam\error.txt" }
     if ($arguments) { $options.ArgumentList = $arguments }
@@ -317,6 +319,22 @@ class P {
   (StartHelper 'run' "`"$steam\console.exe`"").WaitForExit()
   if ((Get-Content -Raw "$steam\out.txt") -ne 'window 0') { Fail "a command opens a window: $(Get-Content -Raw "$steam\out.txt")" }
   Note 'notice' 'ok  commands open no window'
+
+  # A script can leave the start of a game to Windows, then its name is needed
+  function StartScript($code) {
+    $env:ZERO_GAME_PROGRAM = 'linked game.exe'
+    StartHelper 'run' "cmd.exe /c exit $code"
+  }
+  if (-not (StartScript 1).WaitForExit(5000)) { Fail 'the helper waits for a game although its script failed' }
+  $helper = StartScript 0
+  Start-Sleep 3
+  if ($helper.HasExited) { Fail 'the helper did not wait for the game of a script' }
+  Start-Process "$game\linked game.exe"
+  Start-Sleep 3
+  if ($helper.HasExited) { Fail 'the helper ended during the game of a script' }
+  Get-Process 'linked game' | Stop-Process
+  if (-not $helper.WaitForExit(5000)) { Fail 'the helper did not end after the game of a script' }
+  Note 'notice' 'ok  the game of a script is waited for'
 
   $open = Start-Process "$steam\steam.exe" -PassThru
   CheckHelper (StartHelper 'run' "cmd.exe /c `"`"$steam\settings.bat`" -applaunch 4711`"") 'settings that ask an open Steam'
