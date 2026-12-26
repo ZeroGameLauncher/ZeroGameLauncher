@@ -65,7 +65,7 @@
       "error": {
         "add": {
           "steam": {
-            "body": "Gagal menambahkan {{gim}} ke Steam dengan:{{newLine}} {{error}}",
+            "body": "Gagal menambahkan {{game}} ke Steam dengan:{{newLine}} {{error}}",
             "title": "Gagal menambahkan gim ke Steam"
           }
         },
@@ -106,7 +106,7 @@
         },
         "remove": {
           "steam": {
-            "body": "Gagal menghapus {{gim}} dari Steam dengan:{{newLine}} {{error}}",
+            "body": "Gagal menghapus {{game}} dari Steam dengan:{{newLine}} {{error}}",
             "title": "Kesalahan saat menghapus gim dari Steam"
           }
         },
@@ -115,7 +115,7 @@
           "running": "Steam sedang berjalan. Tutup Steam dan coba lagi, atau mulai ulang Steam satu kali agar Zero dapat mengelola pintasan saat Steam berjalan.",
           "running-gamemode": "Steam perlu dimulai ulang satu kali agar Zero dapat mengelola pintasan Steam di perangkat ini. Mulai ulang Steam dan coba lagi.",
           "exe-not-found": "Berkas program gim tidak ditemukan di {{path}}",
-          "language-change": "Tidak dapat mengubah bahasa {{gim}}",
+          "language-change": "Tidak dapat mengubah bahasa {{game}}",
           "language-change-unknown": "Aurelia tidak memberi alasan. Rinciannya ada di log Steam.",
           "no-windows-build": "Gim Steam ini tidak punya entri peluncuran untuk Windows.",
           "wine-not-ready": "Wine tidak dikonfigurasi dengan benar untuk gim ini."
@@ -212,7 +212,7 @@
         "detail": "Memakai simpanan PC ini akan mengganti salinan cloud secara permanen. Simpanan cloud tidak termasuk dalam cadangan lokal.",
         "keepCloud": "Pakai simpanan cloud",
         "keepLocal": "Pakai simpanan PC ini",
-        "message": "Simpanan cloud dan lokal untuk {{gim}} berbeda. Pilih salinan yang ingin disimpan.",
+        "message": "Simpanan cloud dan lokal untuk {{game}} berbeda. Pilih salinan yang ingin disimpan.",
         "title": "Konflik simpanan"
       },
       "apply": "Terapkan",
@@ -224,11 +224,11 @@
         "cloudConflict": {
           "keepCloud": "Pakai simpanan cloud",
           "keepLocal": "Pakai simpanan lokal",
-          "message": "Simpanan cloud dan lokal untuk {{gim}} berbeda, pilih salinan yang ingin disimpan:\n\n{{files}}",
+          "message": "Simpanan cloud dan lokal untuk {{game}} berbeda, pilih salinan yang ingin disimpan:\n\n{{files}}",
           "title": "Konflik simpanan Steam Cloud"
         },
         "cloudIncomplete": {
-          "message": "Tidak semua simpanan cloud untuk {{gim}} dapat diunduh, jadi simpanan di PC ini tidak lengkap. Bermain sekarang dapat menimpa progres yang hilang di cloud.\n\n{{details}}",
+          "message": "Tidak semua simpanan cloud untuk {{game}} dapat diunduh, jadi simpanan di PC ini tidak lengkap. Bermain sekarang dapat menimpa progres yang hilang di cloud.\n\n{{details}}",
           "title": "Simpanan Steam Cloud tidak lengkap"
         }
       },
@@ -323,7 +323,7 @@
       "copy-report": "Salin laporan kesalahan",
       "download-report": "Unduh laporan kesalahan",
       "install-info": {
-        "description": "Zero tidak dapat memuat informasi pemasangan {{gim}} dari {{store}}.",
+        "description": "Zero tidak dapat memuat informasi pemasangan {{game}} dari {{store}}.",
         "still-unavailable": "Masih tidak tersedia. Coba segarkan pustaka atau bersihkan tembolok dari menu Lainnya.",
         "title": "Info pemasangan tidak tersedia",
         "try-again": "Coba lagi",
@@ -586,19 +586,19 @@
       "finished": {
         "add": {
           "steam": {
-            "corrupt": "{{gim}} tidak dapat ditambahkan ke semua pengguna Steam yang ditemukan. Lihat log untuk lebih banyak info. Steam perlu dijalankan ulang untuk melihat perubahan ini.",
-            "success": "{{gim}} berhasil ditambahkan ke Steam. Perlu memuat ulang Steam untuk menerapkan perubahan.",
+            "corrupt": "{{game}} tidak dapat ditambahkan ke semua pengguna Steam yang ditemukan. Lihat log untuk lebih banyak info. Steam perlu dijalankan ulang untuk melihat perubahan ini.",
+            "success": "{{game}} berhasil ditambahkan ke Steam. Perlu memuat ulang Steam untuk menerapkan perubahan.",
             "title": "Ditambahkan ke Steam",
-            "success-no-restart": "{{gim}} berhasil ditambahkan ke Steam.",
-            "already": "{{gim}} sudah ditambahkan ke Steam."
+            "success-no-restart": "{{game}} berhasil ditambahkan ke Steam.",
+            "already": "{{game}} sudah ditambahkan ke Steam."
           }
         },
         "remove": {
           "steam": {
-            "corrupt": "{{gim}} tidak dapat dihapus dari semua pengguna Steam yang ditemukan. Lihat log untuk lebih banyak info. Steam perlu dijalankan ulang untuk melihat perubahan ini.",
-            "success": "{{gim}} berhasil dihapus dari Steam. Perlu memuat ulang Steam untuk menerapkan perubahan.",
+            "corrupt": "{{game}} tidak dapat dihapus dari semua pengguna Steam yang ditemukan. Lihat log untuk lebih banyak info. Steam perlu dijalankan ulang untuk melihat perubahan ini.",
+            "success": "{{game}} berhasil dihapus dari Steam. Perlu memuat ulang Steam untuk menerapkan perubahan.",
             "title": "Dihapus dari Steam",
-            "success-no-restart": "{{gim}} berhasil dihapus dari Steam."
+            "success-no-restart": "{{game}} berhasil dihapus dari Steam."
           }
         },
         "reparing": "Perbaikan Selesai"
@@ -2046,7 +2046,7 @@
         "steam-duplicate": {
           "keep-destination": "Pertahankan salinan di tujuan",
           "keep-source": "Pertahankan salinan sekarang",
-          "message": "{{gim}} sudah terpasang di pustaka tujuan:\n{{destination}}\n\nSalinan mana yang ingin Anda pertahankan? Yang lain akan dihapus.",
+          "message": "{{game}} sudah terpasang di pustaka tujuan:\n{{destination}}\n\nSalinan mana yang ingin Anda pertahankan? Yang lain akan dihapus.",
           "title": "Gim sudah terpasang"
         },
         "steam-source": "Lokasi sekarang",
