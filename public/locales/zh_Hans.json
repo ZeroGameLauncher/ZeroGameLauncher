@@ -105,7 +105,7 @@
           "exe-not-found": "当前路径 {{path}} 未找到游戏可执行文件",
           "no-windows-build": "未找到启动该 Steam 游戏的任何 Windows 条目。",
           "language-change": "无法更改游戏 {{game}} 的语言设置",
-          "wine-not-ready": "Wine 的配置与此游戏不兼容。",
+          "wine-not-ready": "此游戏的 Wine 配置不正确。",
           "language-change-unknown": "Aurelia 未给出原因。详细信息见 Steam 日志。"
         },
         "executableNotFound": "未找到可执行文件",
@@ -226,7 +226,7 @@
         "keepCloud": "使用云端存档",
         "keepLocal": "使用本地存档",
         "message": "游戏 {{game}} 的云端存档与本地存档发生冲突。请选择要保留的存档副本。",
-        "detail": "若使用本地存档，云端存档将被永久性覆盖。云端存档并没有本地备份。"
+        "detail": "使用本地存档将永久覆盖云端存档。云端存档不包含在本地备份中。"
       },
       "windowsSteamPrefix": "选择 Windows Steam 前缀文件夹",
       "apply": "应用",
@@ -372,7 +372,7 @@
       "library": {
         "refresh": "刷新游戏库"
       },
-      "abort": "中止",
+      "abort": "取消",
       "install": "安装",
       "uninstall": "卸载"
     },
@@ -400,7 +400,7 @@
       "filters_applied_one": "{{count}} 条过滤规则已应用",
       "show_free_only": "免费",
       "show_bundles_only": "来自捆绑包",
-      "show_itchio_software_only": "Itch.io 软件与素材"
+      "show_itchio_software_only": "itch.io 软件与素材"
     },
     "help": {
       "amdfsr": "AMD FSR 1.0 全屏破解仅适用于 X11 下的 GE-Proton/TKG 版本。该功能不适用于 Valve 版 Proton 或上游 Wine 版本，并且不兼容 Wine-Wayland。",
@@ -784,7 +784,7 @@
       "exit-to-tray": "退出时最小化到系统托盘",
       "FsrSharpnessStrenght": "FSR 锐化强度",
       "fsync": "回退到 Fsync",
-      "gamemode": "启用 GameMode（需要安装 Feral Game Mode）",
+      "gamemode": "启用 GameMode（需要安装 Feral GameMode）",
       "hideChangelogsOnStartup": "启动时隐藏更新日志",
       "language": "选择应用语言",
       "library_top_option": {
@@ -854,7 +854,7 @@
         "title": "手动同步存档",
         "upload": "上传"
       },
-      "maxworkers": "下载时的最大线程数",
+      "maxworkers": "下载时的最大进程数",
       "minimize-on-launch": "游戏启动后最小化 Zero",
       "offlinemode": "离线运行游戏",
       "prefered_language": "首选语言 (语言代码)",
@@ -921,7 +921,7 @@
         },
         "label": "允许在反作弊系统损坏或被拒绝时安装游戏"
       },
-      "disableUMU": "禁用 UMU",
+      "disableUMU": "禁用 umu",
       "verboseLogs": {
         "description": "启用详细记录",
         "hint": "每次启动时都会记录详细日志，方便报告问题。"
@@ -1000,13 +1000,13 @@
       "gamepad-initial-repeat-delay": "手柄输入初始重复延迟",
       "download-no-https-description": "获取游戏文件时不使用 HTTPS 加密传输。这在通过本地网络传输 CDN 缓存的游戏文件时很有用",
       "discordRPC-description": "在 Discord 个人资料中展示您正在玩的游戏",
-      "preferSystemLibs-description": "请使用系统上已安装的库，而不是捆绑的库。",
+      "preferSystemLibs-description": "使用系统上已安装的库，而不是捆绑的库",
       "disable-gog-presence": {
         "description": "停止向好友分享您正在玩的 GOG 游戏"
       },
       "enableFSRHack-description": "适用于 DirectX 游戏的旧式全屏放大（仅支持 X11）",
       "offlinemode-description": "无需连接商店即可启动此游戏",
-      "disableUMU-description": "不再通过 UMU Launcher 启动，而是直接启动 Proton",
+      "disableUMU-description": "不通过 umu 启动器，直接启动 Proton",
       "gamemode-description": "要求系统提高游戏运行优先级",
       "alt-aurelia-bin": "选择备选 Aurelia 可执行文件",
       "steamLaunchTarget": {
@@ -1016,7 +1016,7 @@
           "runtime": "Windows Steam：运行一个基于 Wine 的独立 Steam 客户端，适用于系统上未安装 Steam 的情形。",
           "host": "主机 Steam：后台静默启动已安装的 Steam 客户端。用于在线游戏、多人游戏和 DRM 保护的游戏。"
         },
-        "native": "原生",
+        "native": "Linux 版",
         "installRuntime": "安装 Windows Steam",
         "none": "无 Steam",
         "automatic": "自动",
@@ -1032,7 +1032,7 @@
         "signIn": "登录 Windows Steam",
         "opening": "正在启动 Windows Steam……"
       },
-      "maxworkers-description": "线程数越多，下载速度越快，但 CPU 和带宽占用率也越高。“最大”会使用所有 CPU 核心。",
+      "maxworkers-description": "进程数越多，下载速度越快，但 CPU 和带宽占用率也越高。“最大”会使用所有 CPU 核心。",
       "wineWayland-description": "通过实验性的 Wine-Wayland 驱动程序运行游戏",
       "useOptiScaler": "启用 OptiScaler",
       "backups-error-removed": "受文件大小限制，备份已被移除",
@@ -1062,7 +1062,7 @@
       "fsr4Upgrade-description": "若游戏支持，游戏的 FSR 3.1 DLL 组件将被替换为 FSR 4 组件",
       "fsr4Upgrade": "将 FSR 3.1 升级到 FSR 4",
       "backupSaves-description": "每次同步时都备份已更改的存档文件",
-      "disable_guide_button": "禁用全屏模式的快捷方式",
+      "disable_guide_button": "禁用全屏模式快捷键",
       "steam_linux_runtime": {
         "enabled-description": "类 Steam：原生游戏使用 Steam 为其选择的运行时环境，而 Proton 则使用所需的运行时环境。可在各游戏的设置中单独更改。",
         "enabled": "基于 Steam Linux 运行时环境运行 Steam 游戏",
@@ -1094,7 +1094,7 @@
         "wineVersionDescription": "用于安装和运行 Windows Steam 客户端的 Wine 版本。",
         "wineVersionInstalled": "安装 Windows Steam 后更改此项，可能需要重新安装它。"
       },
-      "units": "单位",
+      "units": "大小和速度单位",
       "steamPlatformSwitchInstall-description": "若您已指定 Steam 游戏的 Linux 或 Windows 版本，游戏将在您关闭游戏设置时自动开始下载，而不用推迟到下次启动时进行",
       "units-description": "决定文件大小和下载速度的显示方式。",
       "windowsSteamPrefix": "Windows Steam 前缀",
@@ -1254,7 +1254,7 @@
         "osNameFlatpak": "{{osName}}（在 Flatpak 中）"
       },
       "gamescope": {
-        "searchMsg": "搜索 Gamescope 可执行文件。"
+        "searchMsg": "正在搜索 Gamescope 可执行文件。"
       },
       "offline": {
         "warning": "本游戏未明确允许离线模式，如需开启后果自负。开启后，游戏可能无法正常运行。"
@@ -1534,7 +1534,7 @@
         },
         "search": "搜索功能会在您输入时筛选游戏库，并按名称给出游戏建议。在游戏库的任意位置按 / 键即可激活，按 Esc 键即可退出。",
         "welcome": {
-          "intro": "您的游戏库将所有已关联的游戏商店整合在一起。这是您最常用的区域。"
+          "intro": "您的游戏库将所有已关联的游戏商店整合在一起。以下是您最常用的控件。"
         },
         "gameCard": "单击卡片即可打开游戏页面，您可在此安装游戏、启动游戏和调整设置。右键单击卡片可打开快捷菜单，包括安装、编辑、收藏、隐藏等功能。",
         "searchTitle": "搜索",
@@ -1553,7 +1553,7 @@
       "sidebar": {
         "version": "点击版本号查看更新日志；点击旁边的问号按钮可以重新访问此入门指南。",
         "welcome": {
-          "intro": "欢迎来到 Zero！这是您用来在不同界面之间切换的导航栏。"
+          "intro": "欢迎来到 Zero！此侧边栏是您在所有界面中的主要导航。"
         },
         "generalTitle": "常规",
         "welcomeTitle": "欢迎来到 Zero",
@@ -2046,7 +2046,7 @@
       "importpath": "选择要导入的游戏文件夹",
       "move": {
         "message": "这可能需要很长的时间，您确定吗？",
-        "path": "选择要移动的位置",
+        "path": "选择要将游戏移动到的位置",
         "title": "移动游戏安装",
         "steam-close": "如果 Steam 正在运行，会将其关闭。只有原本在运行时才会重新启动。",
         "steam-destination": "目标位置",
@@ -2157,10 +2157,10 @@
       "next": "下一步",
       "skip-installer": {
         "title": "跳过",
-        "subtitle": "我已经有一个可以运行的游戏可执行文件来玩游戏了"
+        "subtitle": "我已经有游戏的可执行文件"
       },
       "run-installer": {
-        "subtitle": "这款游戏附带了一个安装程序，我需要先运行它才能开始玩游戏",
+        "subtitle": "游戏附带安装程序，开始游戏前需要先运行它",
         "title": "运行安装程序"
       },
       "skip-waiting": "跳过等待",
@@ -2333,12 +2333,12 @@
       "default": "默认"
     },
     "not_logged_in": {
-      "epic": "您在 Zero 中未登录 Epic 账号。不要使用商店页面进行登录，请单击下面的按钮：",
-      "gog": "您在 Zero 中未登录 GOG 账号。不要使用商店页面进行登录，请单击下面的按钮：",
+      "epic": "您尚未在 Zero 中登录 Epic 账号。请不要通过商店页面登录，请点击以下按钮：",
+      "gog": "您尚未在 Zero 中登录 GOG 账号。请不要通过商店页面登录，请点击以下按钮：",
       "login": "登录",
       "title": "您未登录",
-      "amazon": "您在 Zero 中未登录 Amazon 账号。不要使用商店页面进行登录，请点击下面的按钮：",
-      "zoom": "您在 Zero 中没有用 Zoom 账号登录。别用商店页面登录，请单击下面的按钮：",
+      "amazon": "您尚未在 Zero 中登录 Amazon 账号。请不要通过商店页面登录，请点击以下按钮：",
+      "zoom": "您尚未在 Zero 中登录 Zoom 账号。请不要通过商店页面登录，请点击以下按钮：",
       "humble-bundle": "您尚未在 Zero 中登录 Humble Bundle 账号。请不要通过商店页面登录，请点击以下按钮："
     },
     "report_problem": "报告运行此游戏时出现的问题",
@@ -2722,7 +2722,7 @@
     "message": {
       "part1": "为了登录并安装游戏，您需要按以下步骤操作：",
       "part2": "打开",
-      "part3": "Epic 游戏商城",
+      "part3": "此处的 Epic 游戏商城",
       "part4": "，登录您的账号，复制您的",
       "part5": "授权码",
       "part6": "粘贴您的",
