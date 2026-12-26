@@ -86,7 +86,7 @@
         "launchAborted": "Запуск прерван",
         "title": "Ошибка",
         "uncaught-exception": {
-          "message": "Произошло необрабатываемое исключение:{{newLine}}{{error}}{{newLine}}{{newLine}} Сообщите об исключении в нашем репозитории на GitHub.",
+          "message": "Произошло необработанное исключение:{{newLine}}{{error}}{{newLine}}{{newLine}} Сообщите об исключении в нашем репозитории на GitHub.",
           "title": "Произошло необработанное исключение!"
         },
         "winetricks": {
