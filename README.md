@@ -374,7 +374,7 @@ Coming from a version without `zero_files`? Delete everything in the folder exce
 <dl><dd>
 
 <details>
-	<summary>One click when Zero starts, or one script</summary>
+	<summary>One click when Zero starts</summary>
 
 <dl><dd>
 
@@ -389,17 +389,8 @@ edit or set up by hand.
 The same import is in the settings, under Import / Export. The question also has a
 button that opens Heroic's folder, before and after the import.
 
-There is a script for it as well, in the `zero_files` folder. Quit Heroic and Zero
-before you run it:
-
-| System | Script | How to run it | Copies from |
-|---|---|---|---|
-| Windows | `import-from-heroic_windows.bat` | Double-click it | `%APPDATA%\heroic` |
-| Linux | `import-from-heroic_linux_macos.sh` | `sh import-from-heroic_linux_macos.sh` | `~/.config/heroic`, or the Flatpak's folder |
-| macOS | `import-from-heroic_macos.command` | Double-click it | `~/Library/Application Support/heroic` |
-
-Both copy your Heroic logins, settings, library and playtime into Zero's `data` folder,
-and correct the saved paths.
+It copies your Heroic logins, settings, library and playtime into Zero's `data` folder,
+and corrects the saved paths.
 
 - Your Heroic setup is only read. Heroic keeps working as before.
 - If Zero already has data, it is kept in a `data.backup-<date>` folder next to

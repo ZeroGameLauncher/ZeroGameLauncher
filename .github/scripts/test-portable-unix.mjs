@@ -143,7 +143,7 @@ async function stop() {
 
 mkdirSync(root, { recursive: true })
 execFileSync('tar', ['-xf', packed, '-C', root])
-const parts = `${isMac ? 'Zero.app' : 'Zero'},zero_files`
+const parts = isMac ? 'Zero.app' : 'Zero,zero_files'
 if (readdirSync(root).join() !== parts) {
   fail(`Not only ${parts}: ${readdirSync(root)}`)
 }
@@ -363,44 +363,7 @@ await stop()
 rmSync(installed, { recursive: true })
 note('notice', 'ok  the popup imports the data of Heroic')
 
-// 7. The import script, with a made up home folder
-const home = join(tmpdir(), 'fake home')
-const heroic = isMac ? 'Library/Application Support/heroic' : '.config/heroic'
-const store = join(home, heroic, 'store')
-mkdirSync(store, { recursive: true })
-writeFileSync(
-  join(store, 'config.json'),
-  JSON.stringify({ icon: `${home}/${heroic}/icons/a.png` })
-)
-const copy = join(realpathSync(tmpdir()), 'import (1)')
-mkdirSync(copy)
-mkdirSync(join(copy, isMac ? 'Zero.app' : 'Zero'))
-mkdirSync(join(copy, 'zero_files'))
-const scriptName = isMac
-  ? 'import-from-heroic_macos.command'
-  : 'import-from-heroic_linux_macos.sh'
-const script = join(copy, 'zero_files', scriptName)
-cpSync(join(root, 'zero_files', scriptName), script)
-// An ended process stays in the list until this script has noticed its end
-await waitFor(
-  20,
-  'Zero is still in the process list',
-  () => spawnSync('pgrep', ['-xi', 'zero']).status === 1
-)
-execFileSync('sh', [script], {
-  env: { ...process.env, HOME: home, XDG_CONFIG_HOME: '' },
-  input: '\n'
-})
-const imported = readFileSync(
-  join(copy, 'data/heroic/store/config.json'),
-  'utf-8'
-)
-if (JSON.parse(imported).icon !== join(copy, 'data/heroic/icons/a.png')) {
-  fail(`the import wrote wrong paths: ${imported}`)
-}
-note('notice', 'ok  settings of Heroic are imported')
-
-// 8. A folder that cannot be used gives a message
+// 7. A folder that cannot be used gives a message
 if (!isMac) {
   const broken = join(tmpdir(), 'broken')
   mkdirSync(broken)
@@ -434,7 +397,7 @@ note(
   `data: ${list(data)}\nbrowser: ${list(browser)}\ntools: ${list(join(root, 'tools'))}\ntools/electron: ${list(join(root, 'tools/electron'))}`
 )
 
-// 9. Nothing written outside the folder
+// 8. Nothing written outside the folder
 const leaks = [
   '.config',
   '.cache',

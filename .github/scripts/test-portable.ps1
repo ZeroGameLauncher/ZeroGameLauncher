@@ -28,29 +28,6 @@ if ($Part -eq 'start') {
   Note 'notice' ("Largest files`n" + ($largest -join "`n"))
 }
 
-if ($Part -eq 'update') {
-  # import-from-heroic_windows.bat, with a made up AppData and an existing portable config
-  $import = Join-Path $env:RUNNER_TEMP 'import (1)'
-  $fake = Join-Path $env:RUNNER_TEMP 'fake appdata'
-  New-Item -ItemType Directory -Force "$fake\heroic\store", "$fake\heroic\Cache", "$import\data\heroic", "$import\zero_files" | Out-Null
-  Set-Content "$import\Zero.exe" ''
-  Set-Content "$import\data\heroic\old.txt" 'old'
-  Set-Content "$fake\heroic\Cache\junk" 'junk'
-  @{ inside = "$fake\heroic\icons\a.png"; outside = 'D:\Games\b' } | ConvertTo-Json | Set-Content "$fake\heroic\store\config.json"
-  Copy-Item import-from-heroic_windows.bat "$import\zero_files"
-  $realAppData = $env:APPDATA
-  $env:APPDATA = $fake
-  $output = '' | & "$import\zero_files\import-from-heroic_windows.bat" | Out-String
-  $code = $LASTEXITCODE
-  $env:APPDATA = $realAppData
-  if ($code) { Note 'error' "import-from-heroic_windows.bat failed: $output"; exit 1 }
-  $config = Get-Content -Raw "$import\data\heroic\store\config.json" | ConvertFrom-Json
-  if ($config.inside -ne "$import\data\heroic\icons\a.png" -or $config.outside -ne 'D:\Games\b') { Note 'error' "import-from-heroic_windows.bat wrote wrong paths: $config"; exit 1 }
-  if (Test-Path "$import\data\heroic\Cache") { Note 'error' 'import-from-heroic_windows.bat copied a cache'; exit 1 }
-  if (-not (Test-Path "$import\data\heroic.backup-*\old.txt")) { Note 'error' 'import-from-heroic_windows.bat lost the existing config'; exit 1 }
-  Note 'notice' "ok  import-from-heroic_windows.bat prints:`n$output"
-}
-
 # A sideloaded .bat, stored with the path of a folder that no longer exists
 $game = "$root\Games\my game (test)"
 New-Item -ItemType Directory -Force $game, "$data\heroic\sideload_apps", "$data\heroic\store" | Out-Null
