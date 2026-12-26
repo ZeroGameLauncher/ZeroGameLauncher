@@ -54,7 +54,11 @@ import {
   ensureSteamWineRunner,
   scheduleSteamWineStop
 } from './launch_options'
-import { createAbortController } from 'backend/utils/aborthandler'
+import {
+  createAbortController,
+  deleteAbortController
+} from 'backend/utils/aborthandler'
+import { followGame } from 'backend/follow_game'
 import { openSteamFor, playInSteam } from './host_steam'
 import { userHome } from 'backend/constants/paths'
 import {
@@ -1740,6 +1744,7 @@ export default class SteamGame implements Game {
           'playing',
           logWriter
         )
+        const since = new Date()
         const res = await libraryManagerMap['steam'].runRunnerCommand(
           playCommand,
           {
@@ -1755,6 +1760,17 @@ export default class SteamGame implements Game {
 
         if (await this.hasLaunchFailed(res, logWriter)) return false
         await this.reportForcedSteam(res.stdout, logWriter)
+
+        // The settings of a game can start the game when they close
+        if (startSteam && !res.abort) {
+          await followGame({
+            since,
+            seconds: 20,
+            isStoreReady: true,
+            signal: createAbortController(this.id).signal
+          })
+          deleteAbortController(this.id)
+        }
       }
     } finally {
       if (hidePresence) await leaveOfflinePresence()

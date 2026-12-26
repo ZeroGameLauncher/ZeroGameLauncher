@@ -47,7 +47,7 @@ function Get-Game {
   else { Get-New "ProcessId=$([Zero.Front]::Id())" }
 }
 function Get-Deadline($seconds) {
-  if (Get-Process | Where-Object Name -match '^(${STORES})$') { $seconds = [Math]::Max($seconds, 45) }
+  if (-not $env:ZERO_READY -and (Get-Process | Where-Object Name -match '^(${STORES})$')) { $seconds = [Math]::Max($seconds, 45) }
   (Get-Date).AddSeconds($seconds)
 }
 $deadline = Get-Deadline ([int]$env:ZERO_SECONDS)
@@ -71,6 +71,8 @@ interface Options {
   since: Date
   /** How long to look for the game, longer if a store is open */
   seconds: number
+  /** The store that starts the game is ready, so it won't take longer */
+  isStoreReady?: boolean
   /** Name of the program, for games which are not found by themselves */
   program?: string
   /** Ends the game */
@@ -84,6 +86,7 @@ interface Options {
 export async function followGame({
   since,
   seconds,
+  isStoreReady,
   program = '',
   signal
 }: Options): Promise<Date | undefined> {
@@ -100,6 +103,7 @@ export async function followGame({
           ...process.env,
           ZERO_SINCE: since.toISOString(),
           ZERO_SECONDS: `${seconds}`,
+          ZERO_READY: isStoreReady ? '1' : '',
           ZERO_PROGRAM: name && `${name}.exe`
         },
         stdio: ['ignore', 'pipe', 'ignore'],
