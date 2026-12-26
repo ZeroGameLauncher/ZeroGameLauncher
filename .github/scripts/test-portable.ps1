@@ -285,7 +285,6 @@ if ($Part -eq 'update') {
 
 if ($Part -eq 'start') {
   # 9. The popup for the data of an installed Heroic
-  Stop-Zero
   $heroic = "$env:APPDATA\heroic"
   $library = "$data\stores\sideload_apps\library.json"
   New-Item -ItemType Directory -Force "$heroic\store", "$heroic\sideload_apps" | Out-Null
