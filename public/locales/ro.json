@@ -829,7 +829,7 @@
         "upload": "Încarcă"
       },
       "maxworkers": "Numărul maxim de procese la descărcare",
-      "minimize-on-launch": "Minimizează Zero după lansarea jocului",
+      "minimize-on-launch": "Minimizează în zona de notificare în timpul jocului",
       "offlinemode": "Rulează jocul offline",
       "prefered_language": "Limba preferată (Codul de limbă)",
       "preferSystemLibs": "Preferă bibliotecile de sistem",
@@ -1000,7 +1000,7 @@
       "maxSaveBackupSize": "Limita de dimensiune a copiilor",
       "maxworkers-description": "Mai multe procese descarcă mai repede, dar folosesc mai mult procesor și bandă. Maximul folosește toate nucleele.",
       "minimizeOnLaunch": {
-        "description": "Trimite Zero în fundal după pornirea unui joc"
+        "description": "Zero merge în zona de notificare în loc de bara de activități și revine după joc"
       },
       "msync-description": "Accelerează jocurile cu mai multe fire folosind sincronizarea macOS",
       "nvidiaPrime": {

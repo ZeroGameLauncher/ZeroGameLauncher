@@ -844,7 +844,7 @@
         "upload": "Puja"
       },
       "maxworkers": "Nombre màxim de processos en baixar",
-      "minimize-on-launch": "Minimitza el Zero després d'executar un joc",
+      "minimize-on-launch": "Minimitza a la safata del sistema mentre jugues",
       "offlinemode": "Executa el joc sense connexió",
       "prefered_language": "Idioma preferit (codi de l'idioma)",
       "preferSystemLibs": "Dona preferència a les biblioteques del sistema",
@@ -1095,7 +1095,7 @@
       "maxSaveBackupSize": "Límit de mida de les còpies de seguretat",
       "maxworkers-description": "Com més processos, més ràpida és la baixada, però es fa servir més CPU i amplada de banda. El màxim usa tots els nuclis.",
       "minimizeOnLaunch": {
-        "description": "Envia Zero a segon pla quan comença un joc"
+        "description": "El Zero va a la safata del sistema en lloc de la barra de tasques i torna després del joc"
       },
       "msync-description": "Accelera els jocs multifil amb la sincronització de macOS",
       "nvapiMode": {

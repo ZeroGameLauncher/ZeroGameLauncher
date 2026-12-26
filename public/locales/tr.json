@@ -855,7 +855,7 @@
         "upload": "Yükle"
       },
       "maxworkers": "İndirme sırasında en fazla işlem sayısı",
-      "minimize-on-launch": "Oyun Başlatıldıktan Sonra Zero'yu Simge Durumuna Küçült",
+      "minimize-on-launch": "Oyun sırasında sistem tepsisine küçült",
       "offlinemode": "Oyunu Çevrim Dışı Çalıştır",
       "prefered_language": "Tercih Edilen Dil (Dil Kodu)",
       "preferSystemLibs": "Sistem kitaplıklarını tercih et",
@@ -963,7 +963,7 @@
         "running": "Çalışıyor..."
       },
       "minimizeOnLaunch": {
-        "description": "Bir oyun başladığında Zero'yu arka plana al"
+        "description": "Zero görev çubuğu yerine sistem tepsisine gider ve oyundan sonra geri gelir"
       },
       "autodxvk-description": "Daha iyi performans için DirectX 9, 10 ve 11 çağrılarını Vulkan'a çevir",
       "framelessWindow": {

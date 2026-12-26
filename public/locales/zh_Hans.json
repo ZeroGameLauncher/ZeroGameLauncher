@@ -855,7 +855,7 @@
         "upload": "上传"
       },
       "maxworkers": "下载时的最大进程数",
-      "minimize-on-launch": "游戏启动后最小化 Zero",
+      "minimize-on-launch": "游戏时最小化到系统托盘",
       "offlinemode": "离线运行游戏",
       "prefered_language": "首选语言 (语言代码)",
       "preferSystemLibs": "首选系统库",
@@ -961,7 +961,7 @@
         "running": "正在运行……"
       },
       "minimizeOnLaunch": {
-        "description": "游戏启动后 Zero 置于后台运行"
+        "description": "Zero 会进入系统托盘而不是任务栏，并在游戏结束后返回"
       },
       "framelessWindow": {
         "description": "隐藏原生标题栏，并使用 Zero 自带的窗口控件"

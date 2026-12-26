@@ -857,7 +857,7 @@
         "upload": "Lähetä"
       },
       "maxworkers": "Prosessien enimmäismäärä ladattaessa",
-      "minimize-on-launch": "Pienennä Zero palkkiin pelin käynnistämisen jälkeen",
+      "minimize-on-launch": "Pienennä ilmoitusalueelle pelaamisen ajaksi",
       "offlinemode": "Käynnistä peli offline-tilassa",
       "prefered_language": "Mitä kieltä suositaan (kielikoodi)",
       "preferSystemLibs": "Suosi järjestelmäkirjastoja",
@@ -1083,7 +1083,7 @@
       "maxSaveBackupSize": "Varmuuskopioiden kokoraja",
       "maxworkers-description": "Useampi prosessi lataa nopeammin, mutta käyttää enemmän prosessoria ja kaistaa. Enimmäisarvo käyttää kaikkia ytimiä.",
       "minimizeOnLaunch": {
-        "description": "Siirrä Zero taustalle, kun peli käynnistyy"
+        "description": "Zero siirtyy tehtäväpalkin sijaan ilmoitusalueelle ja palaa pelin jälkeen"
       },
       "msync-description": "Nopeuta monisäikeisiä pelejä macOS:n synkronoinnilla",
       "nvapiMode": {

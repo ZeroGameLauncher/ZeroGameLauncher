@@ -854,7 +854,7 @@
         "upload": "Tải Lên"
       },
       "maxworkers": "Số tiến trình tối đa khi tải xuống",
-      "minimize-on-launch": "Thu Nhỏ Zero Sau Khi Khởi Chạy Trò Chơi",
+      "minimize-on-launch": "Thu vào khay hệ thống khi đang chơi",
       "offlinemode": "Chạy Trò Chơi Ngoại Tuyến",
       "prefered_language": "Ngôn Ngữ Ưa Thích (Mã Ngôn Ngữ)",
       "preferSystemLibs": "Ưu tiên thư viện hệ thống",
@@ -1071,7 +1071,7 @@
       "maxSaveBackupSize": "Giới hạn dung lượng sao lưu",
       "maxworkers-description": "Nhiều tiến trình hơn thì tải nhanh hơn nhưng dùng nhiều CPU và băng thông hơn. Tối đa sẽ dùng mọi nhân.",
       "minimizeOnLaunch": {
-        "description": "Đưa Zero vào nền khi trò chơi bắt đầu"
+        "description": "Zero vào khay hệ thống thay vì thanh tác vụ và quay lại sau khi chơi xong"
       },
       "msync-description": "Tăng tốc trò chơi đa luồng bằng cơ chế đồng bộ của macOS",
       "nvidiaPrime": {

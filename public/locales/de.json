@@ -834,7 +834,7 @@
         "upload": "Hochladen"
       },
       "maxworkers": "Maximale Anzahl gleichzeitiger Downloads",
-      "minimize-on-launch": "Zero nach Spielstart minimieren",
+      "minimize-on-launch": "Beim Spielen in den Infobereich minimieren",
       "offlinemode": "Spiel offline ausführen",
       "prefered_language": "Bevorzugte Sprache (Sprachcode)",
       "preferSystemLibs": "Systembibliotheken bevorzugen",
@@ -1057,7 +1057,7 @@
       "mangohud-description": "Ein Overlay mit Bildrate, Temperaturen und Systemauslastung anzeigen",
       "maxSaveBackupSize": "Größenbegrenzung für Backups",
       "minimizeOnLaunch": {
-        "description": "Zero in den Hintergrund schicken, sobald ein Spiel startet"
+        "description": "Zero geht in den Infobereich statt in die Taskleiste und kommt nach dem Spiel zurück"
       },
       "msync-description": "Spiele mit mehreren Threads mithilfe der macOS-Synchronisierung beschleunigen",
       "nvapiMode": {

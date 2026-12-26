@@ -854,7 +854,7 @@
         "upload": "Last opp"
       },
       "maxworkers": "Maksimalt antall prosesser ved nedlasting",
-      "minimize-on-launch": "Minimer Zero etter spillstart",
+      "minimize-on-launch": "Minimer til systemkurven mens du spiller",
       "offlinemode": "Kjør spillet frakoblet",
       "prefered_language": "Foretrukket språk (språkkode)",
       "preferSystemLibs": "Foretrekker systembiblioteker",
@@ -975,7 +975,7 @@
         "steamExperimentalSupport": "Slå på Steam-integrasjon på macOS og Flatpak. Den er fortsatt ustabil og fungerer kanskje ikke riktig."
       },
       "minimizeOnLaunch": {
-        "description": "Send Zero til bakgrunnen når et spill starter"
+        "description": "Zero går til systemkurven i stedet for oppgavelinjen og kommer tilbake etter spillet"
       },
       "nvidiaPrime": {
         "description": "Kjør spillet med det dedikerte grafikkortet fra Nvidia istedenfor det integrerte"

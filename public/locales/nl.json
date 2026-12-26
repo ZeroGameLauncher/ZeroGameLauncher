@@ -802,7 +802,7 @@
         "upload": "Uploaden"
       },
       "maxworkers": "Maximaal aantal processen tijdens het downloaden",
-      "minimize-on-launch": "Zero minimaliseren na het starten van een game",
+      "minimize-on-launch": "Tijdens het spelen minimaliseren naar systeemvak",
       "offlinemode": "Game offline starten",
       "preferSystemLibs": "Voorkeur voor systeembibliotheken",
       "runexe": {
@@ -1014,7 +1014,7 @@
       "maxSaveBackupSize": "Groottelimiet voor back-ups",
       "maxworkers-description": "Meer processen downloaden sneller, maar gebruiken meer processor en bandbreedte. Maximaal gebruikt alle kernen.",
       "minimizeOnLaunch": {
-        "description": "Stuur Zero naar de achtergrond zodra een game start"
+        "description": "Zero gaat naar het systeemvak in plaats van de taakbalk en komt terug na de game"
       },
       "msync-description": "Versnel games met veel threads via de synchronisatie van macOS",
       "nvidiaPrime": {

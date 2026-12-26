@@ -852,7 +852,7 @@
         "upload": "アップロード"
       },
       "maxworkers": "ダウンロード時の最大プロセス数",
-      "minimize-on-launch": "ゲーム起動後にZeroを最小化",
+      "minimize-on-launch": "プレイ中はシステムトレイに最小化",
       "offlinemode": "ゲームをオフラインで実行",
       "prefered_language": "優先言語（言語コード）",
       "preferSystemLibs": "システムライブラリを優先",
@@ -1076,7 +1076,7 @@
       "maxSaveBackupSize": "バックアップの容量制限",
       "maxworkers-description": "プロセスを増やすとダウンロードは速くなりますが、CPU と帯域の使用量も増えます。「最大」はすべてのコアを使用します。",
       "minimizeOnLaunch": {
-        "description": "ゲームが始まったら Zero を背面に移します"
+        "description": "Zeroはタスクバーではなくシステムトレイに移動し、ゲーム終了後に戻ります"
       },
       "msync-description": "macOS の同期機能を使い、マルチスレッドのゲームを高速化します",
       "nvapiMode": {

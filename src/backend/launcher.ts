@@ -65,7 +65,6 @@ import {
   deleteAbortController
 } from './utils/aborthandler'
 import { download, isInstalled } from './wine/runtimes'
-import { getMainWindow } from './main_window'
 import { releaseForGame } from './window_suspend'
 import {
   endGame,
@@ -204,11 +203,6 @@ export const launchEventCallback = async ({
 
   sendStatus('launching')
 
-  const mainWindow = getMainWindow()
-  if (minimizeOnLaunch && !noTrayIcon && mainWindow?.isVisible()) {
-    mainWindow.hide()
-  }
-
   const logWriter = await createGameLogWriter(appName, runner)
 
   if (!gameSettings.verboseLogs) {
@@ -250,7 +244,9 @@ export const launchEventCallback = async ({
   const displayBlocker = powerSaveBlocker.start('prevent-display-sleep')
 
   // Browser games run inside Zero, there is nothing to make room for
-  const restoreWindow = gameInfo.browserUrl ? undefined : await releaseForGame()
+  const restoreWindow = gameInfo.browserUrl
+    ? undefined
+    : await releaseForGame(minimizeOnLaunch && !noTrayIcon)
 
   const { launchDelay: ownDelay = -1 } = gameSettings
   const delay =

@@ -859,7 +859,7 @@
         "upload": "Nahrát"
       },
       "maxworkers": "Maximální počet vláken při stahování",
-      "minimize-on-launch": "Minimalizovat Zero po spuštění hry",
+      "minimize-on-launch": "Během hraní minimalizovat do systémové oblasti",
       "offlinemode": "Spustit hru offline",
       "prefered_language": "Preferovaný jazyk (kód jazyka)",
       "preferSystemLibs": "Preferovat systémové knihovny",
@@ -983,7 +983,7 @@
         "description": "Skrýt nativní lištu s názvem okna a použít vlastní ovládací prvky okna Zero"
       },
       "minimizeOnLaunch": {
-        "description": "Jakmile se spustí hra, přesunout Zero na pozadí"
+        "description": "Zero se skryje do systémové oblasti místo na hlavní panel a po hře se vrátí"
       },
       "nvidiaPrime": {
         "description": "Spusťte hru na vyhrazené grafické kartě NVIDIA namísto integrované"

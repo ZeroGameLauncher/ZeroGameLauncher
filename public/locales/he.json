@@ -526,7 +526,7 @@
       "default-steam-path": "נתיב Steam ברירת מחדל",
       "disable_logs": "השבתת לוגים",
       "gamemode": "להשתמש ב-GameMode (צריכה להיות התקנה של Feral Game Mode)",
-      "minimize-on-launch": "צמצם את Zero לאחר הפעלת המשחק",
+      "minimize-on-launch": "מזעור למגש המערכת בזמן משחק",
       "showfps": "הצג FPS (קצב פריימים) (DX9, 10, ו-11)",
       "start-in-tray": "התחל מצומצם",
       "wineprefix": "תיקיית Wine prefix",
@@ -710,7 +710,7 @@
       "maxSaveBackupSize": "מגבלת גודל לגיבויים",
       "maxworkers-description": "יותר תהליכים מורידים מהר יותר אך משתמשים ביותר מעבד ורוחב פס. המקסימום משתמש בכל הליבות.",
       "minimizeOnLaunch": {
-        "description": "העברת Zero לרקע כאשר משחק מתחיל"
+        "description": "Zero עובר למגש המערכת במקום לשורת המשימות וחוזר אחרי המשחק"
       },
       "msync-description": "האצת משחקים מרובי תהליכונים באמצעות הסנכרון של macOS",
       "nvidiaPrime": {

@@ -792,7 +792,7 @@
         "upload": "Pošalji"
       },
       "maxworkers": "Maksimalni broj radnika prilikom preuzimanja",
-      "minimize-on-launch": "Smanjite Zero nakon pokretanja igre",
+      "minimize-on-launch": "Smanji u sistemsku traku tokom igranja",
       "offlinemode": "Pokreni igru izvan mreže",
       "prefered_language": "Željeni jezik (šifra jezika)",
       "preferSystemLibs": "Preferirajte sistemske biblioteke",
@@ -959,7 +959,7 @@
       "maxSaveBackupSize": "Ograničenje veličine kopija",
       "maxworkers-description": "Više procesa preuzima brže, ali troši više procesora i propusnosti. Najveća vrijednost koristi sve jezgre.",
       "minimizeOnLaunch": {
-        "description": "Pošalji Zero u pozadinu kad se igra pokrene"
+        "description": "Zero ide u sistemsku traku umjesto na traku zadataka i vraća se nakon igre"
       },
       "msync-description": "Ubrzaj višenitne igre pomoću macOS sinhronizacije",
       "nvidiaPrime": {

@@ -645,7 +645,7 @@
       "addgamestoapplications": "Automatiškai pridėti žaidimus prie programų sąrašo",
       "addgamestosteam": "Automatiškai pridėti žaidimus į „Steam“",
       "addgamestostartmenu": "Automatiškai pridėti žaidimus prie pradžios meniu",
-      "minimize-on-launch": "Nuleisti „Zero“ po žaidimo paleidimo",
+      "minimize-on-launch": "Žaidžiant nuleisti į sistemos dėklą",
       "gamescope": {
         "missingMsg": "Nepavyko rasti „gamescope“ PATH kintamajame. Įdiekite jį arba pridėkite prie PATH.",
         "enableLimiter": "Įjungti kadrų per sekundę ribotuvą",
@@ -880,7 +880,7 @@
       "maxSaveBackupSize": "Atsarginių kopijų dydžio riba",
       "maxworkers-description": "Kuo daugiau procesų, tuo greičiau atsisiunčiama, bet labiau apkraunamas procesorius ir tinklas. Didžiausia reikšmė naudoja visus branduolius.",
       "minimizeOnLaunch": {
-        "description": "Paleidus žaidimą, perkelti Zero į foną"
+        "description": "„Zero“ nuleidžiama į sistemos dėklą, o ne į užduočių juostą, ir grįžta po žaidimo"
       },
       "msync-description": "Pagreitinti kelių gijų žaidimus naudojant „macOS“ sinchronizavimo priemones",
       "nvapiMode": {

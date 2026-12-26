@@ -93,7 +93,8 @@ function resume() {
 }
 
 /** Linux minimizes a moment later, and Wayland never tells that it did */
-async function putAway(gameWindow: BrowserWindow) {
+async function putAway(gameWindow: BrowserWindow, toTray: boolean) {
+  if (toTray) return gameWindow.hide()
   gameWindow.minimize()
   for (let i = 0; i < 20 && !isHidden(); i++) await sleep(50)
   if (!isHidden()) gameWindow.hide()
@@ -101,16 +102,16 @@ async function putAway(gameWindow: BrowserWindow) {
 
 /**
  * Gives memory back before a game starts, since some games choose their
- * settings from what is free at that moment. Minimizes the window and ends
- * the interface without the usual delay.
+ * settings from what is free at that moment. Minimizes the window, to the tray
+ * if asked, and ends the interface without the usual delay.
  * @returns Function that brings the window back once the game ended
  */
-export async function releaseForGame(): Promise<() => void> {
+export async function releaseForGame(toTray: boolean): Promise<() => void> {
   const gameWindow = window
   if (!gameWindow || gameWindow.isDestroyed()) return () => undefined
 
   const wasOpen = !isHidden()
-  if (wasOpen) await putAway(gameWindow)
+  if (wasOpen) await putAway(gameWindow, toTray)
   const wasMinimized = gameWindow.isMinimized()
 
   if (!suspended && isHidden()) {

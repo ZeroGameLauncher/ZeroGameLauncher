@@ -849,7 +849,7 @@
         "upload": "Téléverser"
       },
       "maxworkers": "Nombre maximum de processus pendant le téléchargement",
-      "minimize-on-launch": "Minimiser Zero après le lancement d'un jeu",
+      "minimize-on-launch": "Réduire dans la zone de notification pendant le jeu",
       "offlinemode": "Lancer le jeu hors ligne",
       "prefered_language": "Langue préférée (fr, en...)",
       "preferSystemLibs": "Opter de préférence pour les bibliothèques système",
@@ -1097,7 +1097,7 @@
       "maxSaveBackupSize": "Limite de taille des copies",
       "maxworkers-description": "Plus de processus téléchargent plus vite, mais utilisent plus de processeur et de bande passante. Le maximum utilise tous les cœurs.",
       "minimizeOnLaunch": {
-        "description": "Mettre Zero en arrière-plan dès qu'un jeu démarre"
+        "description": "Zero va dans la zone de notification au lieu de la barre des tâches et revient après le jeu"
       },
       "msync-description": "Accélérer les jeux à plusieurs threads grâce à la synchronisation de macOS",
       "nvapiMode": {

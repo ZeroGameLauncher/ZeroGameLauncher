@@ -954,7 +954,7 @@
       "maxSaveBackupSize": "Ograničenje veličine kopija",
       "maxworkers-description": "Više procesa preuzima brže, ali troši više procesora i propusnosti. Najveća vrijednost koristi sve jezgre.",
       "minimizeOnLaunch": {
-        "description": "Pošalji Zero u pozadinu kad se igra pokrene"
+        "description": "Zero ide u sistemsku traku umjesto na programsku traku i vraća se nakon igre"
       },
       "msync-description": "Ubrzaj višenitne igre pomoću macOS sinkronizacije",
       "nvidiaPrime": {
@@ -1128,7 +1128,7 @@
         "recently_played_installed": "Nedavno igrane igre (samo instalirane)"
       },
       "library_top_section": "Gornji dio biblioteke",
-      "minimize-on-launch": "Minimiziraj Zero nakon pokretanja igre",
+      "minimize-on-launch": "Minimiziraj u sistemsku traku tijekom igranja",
       "prefered_language": "Željeni jezik (kod jezika)",
       "preferSystemLibs": "Daj prednost bibliotekama sustava",
       "nvapiMode": {

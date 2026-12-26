@@ -856,7 +856,7 @@
         "upload": "Wyślij"
       },
       "maxworkers": "Maksymalna liczba procesów przy pobieraniu",
-      "minimize-on-launch": "Minimalizuj Zero po uruchomieniu gry",
+      "minimize-on-launch": "Minimalizuj do zasobnika systemowego podczas gry",
       "offlinemode": "Uruchom grę w trybie bez dostępu do Internetu",
       "prefered_language": "Preferowany język (kod języka)",
       "preferSystemLibs": "Preferuj biblioteki systemowe",
@@ -982,7 +982,7 @@
         "description": "Ukryj natywny pasek tytułu i użyj kontroli okna od Zero"
       },
       "minimizeOnLaunch": {
-        "description": "Zero będzie działać w tle zaraz po rozpoczęciu gry"
+        "description": "Zero trafia do zasobnika systemowego zamiast na pasek zadań i wraca po grze"
       },
       "nvidiaPrime": {
         "description": "Uruchom grę na dedykowanej karcie NVIDIA zamiast na zintegrowanym układzie"

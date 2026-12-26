@@ -912,7 +912,7 @@
       "maxSaveBackupSize": "Limit veľkosti záloh",
       "maxworkers-description": "Viac procesov sťahuje rýchlejšie, ale viac zaťaží procesor a pripojenie. Maximum využije všetky jadrá.",
       "minimizeOnLaunch": {
-        "description": "Po spustení hry presunúť Zero na pozadie"
+        "description": "Zero sa skryje do systémovej lišty namiesto panela úloh a po hre sa vráti"
       },
       "msync-description": "Zrýchliť viacvláknové hry pomocou synchronizácie macOS",
       "nvidiaPrime": {
@@ -1068,7 +1068,7 @@
         "recently_played_installed": "Nedávno hrané hry (iba nainštalované)"
       },
       "library_top_section": "Horná časť knižnice",
-      "minimize-on-launch": "Minimalizovať Zero po spustení hry",
+      "minimize-on-launch": "Počas hrania minimalizovať do systémovej lišty",
       "prefered_language": "Preferovaný jazyk (kód jazyka)",
       "preferSystemLibs": "Uprednostniť systémové knižnice",
       "nvapiMode": {

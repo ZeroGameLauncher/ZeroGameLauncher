@@ -853,7 +853,7 @@
         "upload": "Ladda upp"
       },
       "maxworkers": "Högsta antal parallella processer per hämtning",
-      "minimize-on-launch": "Minimera Zero efter spelstart",
+      "minimize-on-launch": "Minimera till systemfältet medan du spelar",
       "offlinemode": "Kör spelet i offlineläge",
       "prefered_language": "Föredraget språk (språkkod)",
       "preferSystemLibs": "Föredra systemets bibliotek",
@@ -955,7 +955,7 @@
         "running": "Körs…"
       },
       "minimizeOnLaunch": {
-        "description": "Lägg Zero i bakgrunden när ett spel startar"
+        "description": "Zero hamnar i systemfältet i stället för aktivitetsfältet och kommer tillbaka efter spelet"
       },
       "autodxvk-description": "Översätt DirectX 9-, 10- och 11-anrop till Vulkan för bättre prestanda",
       "framelessWindow": {

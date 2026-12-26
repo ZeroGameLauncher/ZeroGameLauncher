@@ -854,7 +854,7 @@
         "upload": "업로드"
       },
       "maxworkers": "다운로드할 때 최대 프로세스 수",
-      "minimize-on-launch": "게임 실행 후 Zero 최소화",
+      "minimize-on-launch": "게임 중 시스템 트레이로 최소화",
       "offlinemode": "게임 오프라인으로 실행",
       "prefered_language": "선호 언어 (언어 코드)",
       "preferSystemLibs": "시스템 라이브러리를 선호",
@@ -1061,7 +1061,7 @@
       "maxSaveBackupSize": "백업 크기 제한",
       "maxworkers-description": "프로세스가 많을수록 다운로드가 빨라지지만 CPU와 대역폭을 더 사용합니다. '최대'는 모든 코어를 사용합니다.",
       "minimizeOnLaunch": {
-        "description": "게임이 시작되면 Zero를 백그라운드로 보냅니다"
+        "description": "Zero가 작업 표시줄 대신 시스템 트레이로 이동하고 게임이 끝나면 돌아옵니다"
       },
       "msync-description": "macOS 동기화 기능을 사용하여 멀티스레드 게임의 속도를 높입니다",
       "nvapiMode": {

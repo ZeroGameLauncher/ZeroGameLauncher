@@ -845,7 +845,7 @@
         "upload": "Enviar"
       },
       "maxworkers": "Número máximo de processos ao baixar",
-      "minimize-on-launch": "Minimizar o Zero ao iniciar um jogo",
+      "minimize-on-launch": "Minimizar para a bandeja do sistema ao jogar",
       "offlinemode": "Iniciar o jogo offline",
       "prefered_language": "Idioma preferido (código do idioma)",
       "preferSystemLibs": "Preferir as bibliotecas do sistema",
@@ -1071,7 +1071,7 @@
       "maxSaveBackupSize": "Limite de tamanho dos backups",
       "maxworkers-description": "Mais processos baixam mais rápido, mas usam mais CPU e banda. O máximo usa todos os núcleos.",
       "minimizeOnLaunch": {
-        "description": "Envia o Zero para segundo plano quando um jogo começa"
+        "description": "O Zero vai para a bandeja do sistema em vez da barra de tarefas e volta depois do jogo"
       },
       "msync-description": "Acelera jogos com várias threads usando a sincronização do macOS",
       "nvapiMode": {

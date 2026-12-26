@@ -856,7 +856,7 @@
         "upload": "上傳"
       },
       "maxworkers": "下載時的最大工作程序數量",
-      "minimize-on-launch": "遊戲啟動後最小化 Zero",
+      "minimize-on-launch": "遊戲時最小化到系統匣",
       "offlinemode": "離線執行遊戲",
       "prefered_language": "偏好語言（語言代碼）",
       "preferSystemLibs": "偏好系統程式庫",
@@ -1073,7 +1073,7 @@
       "maxSaveBackupSize": "備份大小限制",
       "maxworkers-description": "較多工作程序可加快下載，但會使用更多 CPU 與頻寬。最大值會使用所有核心。",
       "minimizeOnLaunch": {
-        "description": "遊戲啟動後將 Zero 移至背景"
+        "description": "Zero 會進入系統匣而不是工作列，並在遊戲結束後返回"
       },
       "msync-description": "使用 macOS 同步機制加速多執行緒遊戲",
       "nvidiaPrime": {

@@ -1507,9 +1507,9 @@
       "maxSaveBackupSize": "Backup size limit",
       "maxworkers": "Maximum number of workers when downloading",
       "maxworkers-description": "More workers download faster but use more CPU and bandwidth. Max uses every core.",
-      "minimize-on-launch": "Minimize Zero after game launch",
+      "minimize-on-launch": "Minimize to tray while playing",
       "minimizeOnLaunch": {
-        "description": "Send Zero to the background once a game starts"
+        "description": "Zero goes to the system tray instead of the taskbar, and comes back after the game"
       },
       "msync": "Enable Msync",
       "msync-description": "Speed up multi-threaded games using macOS synchronisation primitives",

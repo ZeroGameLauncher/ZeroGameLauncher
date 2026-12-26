@@ -854,7 +854,7 @@
         "upload": "Unggah"
       },
       "maxworkers": "Jumlah proses maksimum saat mengunduh",
-      "minimize-on-launch": "Minimalkan Jendela Zero Setelah Gim Diluncurkan",
+      "minimize-on-launch": "Minimalkan ke baki sistem saat bermain",
       "offlinemode": "Jalankan Gim Secara Luring",
       "prefered_language": "Bahasa Pilihan (Kode Bahasa)",
       "preferSystemLibs": "Lebih memilih pustaka sistem",
@@ -1079,7 +1079,7 @@
       "maxSaveBackupSize": "Batas ukuran cadangan",
       "maxworkers-description": "Lebih banyak proses mengunduh lebih cepat tetapi memakai lebih banyak CPU dan lebar pita. Maksimum memakai semua inti.",
       "minimizeOnLaunch": {
-        "description": "Pindahkan Zero ke latar belakang saat gim dimulai"
+        "description": "Zero masuk ke baki sistem, bukan bilah tugas, dan kembali setelah gim selesai"
       },
       "msync-description": "Percepat gim multi-utas dengan sinkronisasi macOS",
       "nvapiMode": {

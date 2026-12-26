@@ -870,7 +870,7 @@
         "upload": "ارفع"
       },
       "maxworkers": "الحد الأقصى لعدد العمليات عند التنزيل",
-      "minimize-on-launch": "صغّر Zero بعد بدء اللعبة",
+      "minimize-on-launch": "التصغير إلى شريط النظام أثناء اللعب",
       "offlinemode": "شغل اللعبة دون اتصال بالإنترنت",
       "prefered_language": "اللغة المفضلة (رمز اللغة)",
       "preferSystemLibs": "فضّل مكتبات النظام",
@@ -1103,7 +1103,7 @@
       "maxSaveBackupSize": "حد حجم النسخ الاحتياطية",
       "maxworkers-description": "زيادة العمليات تسرّع التنزيل لكنها تستهلك المعالج والاتصال أكثر. الحد الأقصى يستخدم كل الأنوية.",
       "minimizeOnLaunch": {
-        "description": "أرسل Zero إلى الخلفية عند بدء لعبة"
+        "description": "ينتقل Zero إلى شريط النظام بدلاً من شريط المهام، ويعود بعد انتهاء اللعبة"
       },
       "msync-description": "سرّع الألعاب متعددة الخيوط باستخدام مزامنة macOS",
       "nvidiaPrime": {

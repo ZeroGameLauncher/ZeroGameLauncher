@@ -855,7 +855,7 @@
         "upload": "Laadi üles"
       },
       "maxworkers": "Allalaadimise protsesside maksimaalne arv",
-      "minimize-on-launch": "Minimeeri Zero pärast mängu käivitamist",
+      "minimize-on-launch": "Minimeeri mängimise ajaks süsteemisalve",
       "offlinemode": "Käivita mäng võrguühenduseta",
       "prefered_language": "Eelistatud keel (keelekood)",
       "preferSystemLibs": "Eelista süsteemiteeke",
@@ -981,7 +981,7 @@
         "description": "Peida süsteemi tiitliriba ja kasuta Zero enda aknaliidest"
       },
       "minimizeOnLaunch": {
-        "description": "Saada Zero taustale, kui mäng käivitub"
+        "description": "Zero läheb tegumiriba asemel süsteemisalve ja tuleb pärast mängu tagasi"
       },
       "nvidiaPrime": {
         "description": "Käivita mäng pühendunud NVIDIA GPU-l, mitte integreeritud graafikaprotsessoril"

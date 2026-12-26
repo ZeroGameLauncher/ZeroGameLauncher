@@ -856,7 +856,7 @@
         "upload": "Feltöltés"
       },
       "maxworkers": "Letöltési folyamatok legnagyobb száma",
-      "minimize-on-launch": "A Zero minimalizálása játékindítás után",
+      "minimize-on-launch": "Kicsinyítés a rendszertálcára játék közben",
       "offlinemode": "Játék futtatása offline",
       "prefered_language": "Előnyben részesített nyelv (nyelvkód)",
       "preferSystemLibs": "Rendszer programkönyvtárainak előnyben részesítése",
@@ -979,7 +979,7 @@
         "description": "A natív címsor elrejtése és a Zero saját ablakvezérlőinek használata"
       },
       "minimizeOnLaunch": {
-        "description": "A Zero háttérbe küldése a játék elindításakor"
+        "description": "A Zero a tálca helyett a rendszertálcára kerül, és a játék után visszatér"
       },
       "nvidiaPrime": {
         "description": "A játék futtatása a dedikált NVIDIA GPU-n az integrált helyett"
