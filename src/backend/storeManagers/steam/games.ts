@@ -1624,9 +1624,9 @@ export default class SteamGame implements Game {
     const isSteamPlaying =
       startSteam && (await this.isFirstLaunchOption(launchOptionId))
     const syncSaves =
-      !isMacWindows && !isSteamPlaying && (await this.shouldAutoSyncSaves())
-    if (isSteamPlaying) {
-      await logWriter.logInfo('Steam starts this game and syncs its saves')
+      !isMacWindows && !startSteam && (await this.shouldAutoSyncSaves())
+    if (startSteam) {
+      await logWriter.logInfo('Steam is open and takes care of the saves')
     } else if (syncSaves) {
       await this.syncCloudSaves('down', logWriter)
     } else if (isMacWindows) {
