@@ -201,10 +201,97 @@ function scrollFocusedIntoView() {
   })
 }
 
-/** L2/R2 turn the pages of the library, unless a dialog is open */
-const turnsPages = () =>
-  !!document.querySelector('.gameCardWrapper') &&
+/** Whether the library is shown, without a dialog on top */
+const isInLibrary = () =>
+  !!document.querySelector('.libraryFilters') &&
   !document.activeElement?.closest(MODAL_SELECTOR)
+
+/** The game that gets the focus as soon as it is loaded */
+let nextCard: HTMLElement | null = null
+
+function focusCard(card: HTMLElement) {
+  const before = document.activeElement
+  nextCard = card
+  const tryFocus = () => {
+    if (nextCard !== card) return
+    // It is gone, or the user went somewhere else meanwhile
+    if (!card.isConnected || document.activeElement !== before) {
+      nextCard = null
+      return
+    }
+    const link = card.querySelector('a')
+    if (!link) return void requestAnimationFrame(tryFocus)
+    nextCard = null
+    link.focus({ preventScroll: true })
+  }
+  tryFocus()
+}
+
+/** A focused card stays loaded, even when it is far away */
+const leaveCard = () => (document.activeElement as HTMLElement | null)?.blur()
+
+const getCards = () =>
+  Array.from(document.querySelectorAll<HTMLElement>('.gameCardWrapper')).filter(
+    (card) => card.offsetHeight
+  )
+
+// The page is loaded again after a game, and the library after a game page
+const LAST_GAME = 'lastFocusedGame'
+
+/** A game can be in the row at the top and in the list below */
+const cardKey = (card: HTMLElement) =>
+  [
+    !!card.closest('.firstLane'),
+    card.querySelector<HTMLElement>('[data-app-name]')?.dataset.appName
+  ].join()
+
+function rememberGame({ target }: FocusEvent) {
+  const card = (target as HTMLElement | null)?.closest<HTMLElement>(
+    '.gameCardWrapper'
+  )
+  if (card) localStorage.setItem(LAST_GAME, cardKey(card))
+}
+
+/**
+ * Selects the last game again, or the first one on screen if it is gone.
+ * @returns Whether there is a game, or will be once the library is loaded
+ */
+function returnToGame(): boolean {
+  if (nextCard?.isConnected) {
+    // It is about to get the focus, and loads when it is near
+    nextCard.scrollIntoView({ block: 'nearest' })
+    return true
+  }
+  if (document.querySelector('.listing > .UpdateComponent')) return true
+  const cards = getCards()
+  const last = localStorage.getItem(LAST_GAME)
+  const card =
+    cards.find((one) => cardKey(one) === last) ??
+    cards.find((one) => one.getBoundingClientRect().top >= LIBRARY_HEADER) ??
+    cards[0]
+  if (!card) return false
+  card.scrollIntoView({ block: 'nearest' })
+  focusCard(card)
+  return true
+}
+
+/** Opens the menu with the stores, or closes it */
+function toggleFilters() {
+  const menu = document.querySelector('.libraryFilters')
+  const button = menu?.querySelector<HTMLButtonElement>('.dropdownButton')
+  const isOpen = button?.getAttribute('aria-expanded') === 'true'
+  // The menu selects its first entry when it is opened from its button
+  button?.focus()
+  button?.click()
+  if (isOpen) returnToGame()
+}
+
+function goToFirstGame() {
+  const [first] = getCards()
+  leaveCard()
+  document.body.scrollTo(0, 0)
+  if (first) focusCard(first)
+}
 
 /**
  * Moves the focus from a game to the next row of its list, or a page further.
@@ -219,6 +306,7 @@ function moveThroughGames(direction: 1 | -1, page = false): boolean {
   ).filter(({ rect }) => rect.height)
   type Card = (typeof cards)[number]
   const from =
+    cards.find(({ card }) => card === nextCard) ??
     cards.find(({ card }) => card.contains(focused)) ??
     cards.find(({ rect }) => rect.top >= LIBRARY_HEADER)
   if (!from) return page
@@ -239,8 +327,7 @@ function moveThroughGames(direction: 1 | -1, page = false): boolean {
   )
 
   if (page) {
-    // A focused card stays loaded
-    focused?.blur()
+    leaveCard()
     document.body.scrollBy(0, to.rect.top - top)
   } else {
     // There may be buttons between two lists
@@ -248,13 +335,7 @@ function moveThroughGames(direction: 1 | -1, page = false): boolean {
     to.card.firstElementChild?.scrollIntoView({ block: 'nearest' })
   }
 
-  // Cards far away are only loaded once they are near
-  const focusCard = (tries: number) => {
-    const link = to.card.querySelector('a')
-    if (link) link.focus({ preventScroll: true })
-    else if (tries) requestAnimationFrame(() => focusCard(tries - 1))
-  }
-  focusCard(30)
+  focusCard(to.card)
   return true
 }
 
@@ -315,7 +396,7 @@ export const initGamepad = () => {
       wasActive &&
       (isNavigation ||
         action.startsWith('rightStick') ||
-        (isTab && turnsPages()))
+        (isTab && isInLibrary()))
     ) {
       let delay = isTab ? PAGE_REPEAT_DELAY : SCROLL_REPEAT_DELAY
       if (isNavigation) delay = repeatDelay
@@ -377,7 +458,7 @@ export const initGamepad = () => {
       // both itself, so never take those presses there.
       if (isTab) {
         if (isTabSwitchingBlocked()) return
-        if (turnsPages()) {
+        if (isInLibrary()) {
           moveThroughGames(action === 'nextTab' ? 1 : -1, true)
           return
         }
@@ -387,6 +468,16 @@ export const initGamepad = () => {
           })
         )
         return
+      }
+
+      // The keys these send elsewhere would scroll away from the selected game
+      if (isInLibrary()) {
+        if (action === 'prevPage') return goToFirstGame()
+        if (action === 'nextPage') return toggleFilters()
+        const needsGame =
+          isNavigation ||
+          ['mainAction', 'altAction', 'rightClick'].includes(action)
+        if (!el && needsGame && returnToGame()) return
       }
 
       // check special cases for the different actions, more details on the wiki
@@ -620,6 +711,7 @@ export const initGamepad = () => {
     // close selection, return focus to button
     button?.click()
     button?.focus()
+    if (isInLibrary()) returnToGame()
   }
 
   function metadata() {
@@ -759,6 +851,7 @@ export const initGamepad = () => {
   window.addEventListener('blur', clearGamepadActive)
   window.addEventListener('keydown', onKeyboardInput, true)
   document.addEventListener('focusin', onModalFocus, true)
+  document.addEventListener('focusin', rememberGame)
 
   function onMouseMove() {
     clearGamepadActive()

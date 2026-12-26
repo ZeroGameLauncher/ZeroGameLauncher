@@ -183,6 +183,8 @@ export default function ControllerHints() {
     )
   } else if (location.pathname === '/' && !hasTablist) {
     buttonHints.push(
+      [boundButtons.prev, t('library.backToTop')],
+      [boundButtons.next, t('header.filters')],
       [boundButtons.prevTab, t('controller.hints.previous_page')],
       [boundButtons.nextTab, t('controller.hints.next_page')]
     )
