@@ -2,11 +2,13 @@ import { withTimeout } from 'backend/utils/with_timeout'
 import { createHash } from 'crypto'
 import { dirname, join } from 'path'
 import { tmpdir, userInfo } from 'os'
-import { spawn } from 'child_process'
+import { spawn, spawnSync } from 'child_process'
 import {
   existsSync,
   mkdirSync,
   readFileSync,
+  renameSync,
+  rmSync,
   statSync,
   writeFileSync
 } from 'graceful-fs'
@@ -18,7 +20,7 @@ import {
   formatTime,
   sendProgressUpdate
 } from 'backend/utils'
-import { storesPath } from 'backend/constants/paths'
+import { storesPath, userHome } from 'backend/constants/paths'
 import { configStore } from './electronStores'
 import { logError, logInfo, logWarning, LogPrefix } from 'backend/logger'
 import type {
@@ -383,6 +385,52 @@ export function setAureliaExitWithApp(enabled: boolean): boolean {
 /** Whether Aurelia holds a Steam session. */
 export function hasAureliaSession(): boolean {
   return existsSync(join(aureliaConfigDir, 'session.json'))
+}
+
+/** Where Steam is installed on Windows */
+function windowsSteamFolder(): string | undefined {
+  const { stdout } = spawnSync(
+    'reg',
+    ['query', 'HKCU\\Software\\Valve\\Steam', '/v', 'SteamPath'],
+    { encoding: 'utf-8', windowsHide: true }
+  )
+  return stdout?.match(/REG_SZ\s+(.+)/)?.[1].trim()
+}
+
+/**
+ * Aurelia only knows the folder of Steam's own cloud saves on Linux and macOS,
+ * on Windows it has to be told. Saves went to a folder no game reads before.
+ */
+export function steamCloudPathArgs(appId: string): string[] {
+  if (!isWindows) return []
+  try {
+    // Too long for a JSON number, its lower half is the account
+    const id = readFileSync(
+      join(aureliaConfigDir, 'session.json'),
+      'utf-8'
+    ).match(/"steam_id":\s*"?(\d+)/)?.[1]
+    const steam = windowsSteamFolder()
+    if (!id || !steam || !existsSync(steam)) return []
+    const folder = join('userdata', `${BigInt.asUintN(32, BigInt(id))}`, appId)
+
+    // What was in step there says nothing about the right folder. Kept, an old
+    // save in it would count as the newer one and replace the one in the cloud.
+    const wrong = join(
+      process.env.HOME || userHome,
+      '.local/share/Steam',
+      folder
+    )
+    if (existsSync(wrong)) {
+      rmSync(join(aureliaConfigDir, 'cloud_sync', `${appId}.json`), {
+        force: true
+      })
+      renameSync(wrong, `${wrong}.unused-${Date.now()}`)
+    }
+    return ['--path', join(steam, folder, 'remote')]
+  } catch (error) {
+    logWarning(['No Steam folder for cloud saves', error], LogPrefix.Steam)
+    return []
+  }
 }
 
 /** Daemon only once logged in. */

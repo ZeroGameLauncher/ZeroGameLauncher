@@ -1069,16 +1069,23 @@ export function sendGameStatusUpdate(payload: GameStatus) {
 
   // Bring the game window to the foreground once it starts playing.
   if (payload.status === 'playing') {
+    focusedGame = payload.appName
     focusGameWindow()
+  } else if (
+    payload.appName === focusedGame &&
+    (payload.status === 'done' || payload.status === 'error')
+  ) {
+    activeFocusProcess?.kill()
   }
 }
 
 let activeFocusProcess: ChildProcess | undefined
+let focusedGame: string | undefined
 
 const FOCUS_NEWEST_WINDOW = [
   'Add-Type -AssemblyName Microsoft.VisualBasic;',
   '$since = [DateTime]::Now.AddSeconds(-20);',
-  '$deadline = [DateTime]::Now.AddSeconds(10);',
+  '$deadline = [DateTime]::Now.AddSeconds(60);',
   'while ([DateTime]::Now -lt $deadline) {',
   '  $p = Get-Process | Where-Object {',
   '    $_.MainWindowHandle -ne 0 -and $_.StartTime -gt $since -and',
@@ -1091,8 +1098,9 @@ const FOCUS_NEWEST_WINDOW = [
 
 /**
  * Brings the window of the game which just started to the foreground, once. It
- * waits up to 10 seconds for that window. Programs which were running before
- * are left alone. Linux and macOS do this by themselves.
+ * waits up to a minute for that window, as a store may have to prepare the game
+ * first. Programs which were running before are left alone. Linux and macOS do
+ * this by themselves.
  *
  * Only one polling loop runs at a time, starting a new one cancels any
  * in-progress focus attempt to prevent overlapping loops from activating the
@@ -1104,7 +1112,7 @@ function focusGameWindow() {
   activeFocusProcess = spawn(
     'powershell',
     ['-NoProfile', '-Command', FOCUS_NEWEST_WINDOW],
-    { timeout: 15000, stdio: 'ignore', windowsHide: true }
+    { timeout: 65000, stdio: 'ignore', windowsHide: true }
   )
   // The game also runs without it
   activeFocusProcess.on('error', () => undefined)

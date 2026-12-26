@@ -79,6 +79,7 @@ import {
   getSteamRuntimeStatus,
   runAurelia,
   runAureliaCommand,
+  steamCloudPathArgs,
   fetchAureliaInfo,
   parseAureliaJson,
   makeAureliaProgressHandler,
@@ -1198,9 +1199,10 @@ export default class SteamGame implements Game {
     logWriter?: LogWriter,
     askOnConflict = true
   ) {
+    const path = args.includes('--path') ? [] : steamCloudPathArgs(this.id)
     const sync = async (...extra: string[]) =>
       runAurelia<AureliaCloudSyncResponse>(
-        ['cloud', 'sync', this.id, ...args, ...extra],
+        ['cloud', 'sync', this.id, ...args, ...path, ...extra],
         {
           abortId: `${this.id}-cloud`,
           logWriters: logWriter ? [logWriter] : []
