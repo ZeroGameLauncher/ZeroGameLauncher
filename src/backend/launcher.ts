@@ -112,7 +112,7 @@ import {
 } from './storeManagers/legendary/eos_overlay'
 import { stopAureliaDaemonOnExit } from './storeManagers/steam/aurelia'
 import { Game } from 'common/types/game_manager'
-import { unquotePath } from 'common/utils'
+import { isLink, isStoreApp, unquotePath } from 'common/utils'
 
 export const launchEventCallback = async ({
   appName,
@@ -1677,11 +1677,20 @@ export async function callRunner(
   // Only the full path is found when the command runs in another folder
   if (isWindows) bin = fullRunnerPath
 
-  // Windows can't start scripts and shortcuts as a program
-  const isScript = isWindows && /\.(bat|cmd|lnk)$/i.test(fullRunnerPath)
+  // Windows can't start scripts, links and all other files as a program
+  const isGame = 'programs' in options
+  const isScript =
+    isWindows &&
+    (isLink(fullRunnerPath) ||
+      /\.(bat|cmd|lnk)$/i.test(fullRunnerPath) ||
+      (isGame && !/\.(exe|com)$/i.test(fullRunnerPath)))
   if (isScript) {
-    const line = [fullRunnerPath, ...commandParts].map(quoteWindowsArg)
-    commandParts = ['/d', '/s', '/c', `"${line.join(' ')}"`]
+    const app = isStoreApp(bin) ? `shell:AppsFolder\\${bin}` : bin
+    const line = [app.replaceAll('"', '%22'), ...commandParts]
+      .map(quoteWindowsArg)
+      .join(' ')
+    const start = isLink(bin) ? 'start "" ' : ''
+    commandParts = ['/d', '/s', '/c', `"${start}${line}"`]
     bin = 'cmd.exe'
   }
 
@@ -1703,7 +1712,6 @@ export async function callRunner(
   if (!isLaunch && runner.name !== 'steam') endedOnExit.add(abortController)
 
   const { programs } = options
-  const isGame = 'programs' in options
   const since = new Date()
   // Not there when Zero runs from its source
   const hasHelper = isWindows && isGame && existsSync(windowsHelper)

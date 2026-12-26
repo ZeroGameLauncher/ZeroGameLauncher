@@ -1,13 +1,10 @@
-import { execFile } from 'child_process'
-import { mkdtempSync, realpathSync, rmSync, writeFileSync } from 'fs'
+import { mkdtempSync, rmSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
 import type { Game } from 'common/types/game_manager'
 import { getGamePrograms } from '../running_game'
 
-jest.mock('child_process', () => ({ execFile: jest.fn() }))
 jest.mock('electron', () => ({
-  app: { getPath: () => '' },
   shell: { readShortcutLink: () => ({ target: '' }) }
 }))
 jest.mock('../logger', () => ({
@@ -58,31 +55,13 @@ it.each([0, 1])(
   }
 )
 
-it('does not know the game of an empty shortcut', async () => {
-  writeFileSync(shortcut, Buffer.alloc(100))
-  await expect(programsOf(shortcut)).resolves.toBeUndefined()
-})
-
-it('finds the folder of a Ubisoft game by its link', async () => {
-  let output = `\r\nHKEY_LOCAL_MACHINE\\X\\1651\r\n    InstallDir    REG_SZ    ${folder}/\r\n\r\n`
-  jest.mocked(execFile).mockImplementation(((
-    _file: string,
-    args: string[],
-    _options: object,
-    done: (error: Error | null, result?: { stdout: string }) => void
-  ) => {
-    expect(args[2]).toContain('Installs\\1651 /v InstallDir')
-    if (output) done(null, { stdout: output })
-    else done(new Error('not installed'))
-  }) as unknown as typeof execFile)
-
-  const link = 'uplay://launch/1651/0'
-  await expect(programsOf(link)).resolves.toEqual({
-    folder: realpathSync.native(folder)
-  })
-  output = ''
-  await expect(programsOf(link)).resolves.toBeUndefined()
-})
+it.each([shortcut, 'uplay://launch/1/0', 'C:\\guide.pdf'])(
+  'only follows what is started by %s',
+  async (file) => {
+    writeFileSync(shortcut, Buffer.alloc(100))
+    await expect(programsOf(file)).resolves.toEqual({})
+  }
+)
 
 it('follows no game when the user does not want it', async () => {
   const game = 'Microsoft.OpusPG_8wekyb3d8bbwe!OpusReleaseFinal'
