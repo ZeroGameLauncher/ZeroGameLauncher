@@ -78,7 +78,8 @@ Browser games run inside the launcher, so nothing is unloaded when you start one
 
 <dl><dd>
 
-- Settings, logins, caches and logs are in `data`, next to `Zero.exe`.
+- Settings, logins and saved covers are in `data`, other caches and logs in
+	`tools`, both next to `Zero.exe`.
 - New games go to `Games`, next to `Zero.exe`, unless you pick another folder.
 - Move the folder or change the drive letter, and saved paths are updated at the
 	next start.
