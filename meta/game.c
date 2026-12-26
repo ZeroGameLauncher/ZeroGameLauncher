@@ -65,7 +65,12 @@ static BOOL IsGame(HANDLE process)
     {
         WCHAR name[256];
         UINT32 size = 256;
-        return GetPackageFamilyName(process, &size, name) == ERROR_SUCCESS && Same(name, storeApp);
+        if (GetPackageFamilyName(process, &size, name) != ERROR_SUCCESS || !Same(name, storeApp)) return FALSE;
+        // Windows runs programs of its own for an app, and keeps them for a while
+        WCHAR windows[MAX_PATH + 1];
+        UINT length = GetWindowsDirectoryW(windows, MAX_PATH);
+        wcscpy(windows + length, L"\\");
+        return !StartsWith(PathOf(process), windows);
     }
     const WCHAR *path = PathOf(process);
     if (!path[0]) return FALSE;
