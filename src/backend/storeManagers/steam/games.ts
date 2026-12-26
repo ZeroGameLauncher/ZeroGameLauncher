@@ -55,7 +55,7 @@ import {
   scheduleSteamWineStop
 } from './launch_options'
 import { createAbortController } from 'backend/utils/aborthandler'
-import { openSteamFor } from './host_steam'
+import { openSteamFor, playInSteam } from './host_steam'
 import { userHome } from 'backend/constants/paths'
 import {
   syncDirectionFromArg,
@@ -1610,8 +1610,12 @@ export default class SteamGame implements Game {
     }
 
     // Sync before starting a game
-    const syncSaves = !isMacWindows && (await this.shouldAutoSyncSaves())
-    if (syncSaves) {
+    const startSteam = await this.shouldStartSteam()
+    const syncSaves =
+      !isMacWindows && !startSteam && (await this.shouldAutoSyncSaves())
+    if (startSteam) {
+      await logWriter.logInfo('Steam starts this game and syncs its saves')
+    } else if (syncSaves) {
       await this.syncCloudSaves('down', logWriter)
     } else if (isMacWindows) {
       await logWriter.logInfo(
@@ -1621,10 +1625,8 @@ export default class SteamGame implements Game {
       await logWriter.logInfo('Steam Cloud sync skipped (disabled or offline)')
     }
 
-    const startSteam = await this.shouldStartSteam()
+    const { signal } = createAbortController(this.id)
     if (startSteam) {
-      await logWriter.logInfo('Starting Steam, this game needs it')
-      const { signal } = createAbortController(this.id)
       const isReady = await openSteamFor(this.id, signal)
       if (signal.aborted) {
         launchCleanup(prep.rpcClient)
@@ -1635,9 +1637,9 @@ export default class SteamGame implements Game {
           t('box.error.steam.not-ready', { option: t('setting.start-steam') })
         )
       }
+    } else {
+      this.sendStatus('playing')
     }
-
-    this.sendStatus('playing')
 
     // Host and in-Wine Steam own presence
     const hidePresence =
@@ -1698,12 +1700,20 @@ export default class SteamGame implements Game {
           launchCleanup(prep.rpcClient)
         }
         if (!launched) return false
+      } else if (startSteam) {
+        const line = gameSettings.launcherArgs ?? ''
+        const isStarted = await playInSteam({
+          appId: this.id,
+          args: parseSteamLaunchLine(line)?.args ?? splitArgs(line),
+          folder: gameInfo.install.install_path!,
+          signal,
+          onStart: () => this.sendStatus('playing')
+        })
+        launchCleanup(prep.rpcClient)
+        if (!isStarted) return false
       } else {
         const playCommand = ['play', this.id, '--json']
-        if (startSteam) {
-          // Not with the flags of the target, they can say to go without Steam
-          playCommand.push('--platform', 'windows', '--steam-mode', 'host')
-        } else if (target) {
+        if (target) {
           // Target flags pick build and Steam mode
           await logWriter.logInfo(`Launch target: ${target.id}`)
           playCommand.push(...(await this.applyPlatformPin(target, logWriter)))
@@ -1733,8 +1743,7 @@ export default class SteamGame implements Game {
             abortId: this.id,
             logWriters: [logWriter],
             onOutput: platformInstall.onOutput,
-            // Steam is closed later, and not a part of the game
-            waitForChildProcesses: !startSteam
+            waitForChildProcesses: true
           }
         )
         await platformInstall.settle()

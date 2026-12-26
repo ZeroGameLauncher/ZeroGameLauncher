@@ -4,7 +4,7 @@ import { existsSync } from 'graceful-fs'
 import { backendEvents } from 'backend/backend_events'
 import { isSteamRunning } from 'backend/shortcuts/nonesteamgame/steamProcess'
 import { readSteamValue } from '../aurelia'
-import { openSteamFor } from '../host_steam'
+import { openSteamFor, playInSteam } from '../host_steam'
 
 jest.mock('electron', () => ({ app: { on: jest.fn() } }))
 jest.mock('child_process', () => ({ spawn: jest.fn() }))
@@ -23,7 +23,12 @@ let quit: () => void
 let isOpen: boolean
 let values: Record<string, string>
 
-const calls = () => jest.mocked(spawn).mock.calls.map((call) => call[1][0])
+const calls = () =>
+  jest
+    .mocked(spawn)
+    .mock.calls.map(([program, args]) =>
+      program === 'powershell' ? 'powershell' : args.join(' ')
+    )
 const end = (appName: string) =>
   backendEvents.emit('gameStatusUpdate', { appName, status: 'done' })
 
@@ -42,8 +47,9 @@ beforeEach(() => {
   jest.mocked(readSteamValue).mockImplementation((name) => values[name])
   const child = { on: () => child, unref: jest.fn() }
   jest.mocked(spawn).mockImplementation((program, args) => {
-    expect(program).toBe('/steam/steam.exe')
-    isOpen = args[0] === '-silent'
+    expect(['/steam/steam.exe', 'powershell']).toContain(program)
+    if (args[0] === '-silent') isOpen = true
+    if (args[0] === '-shutdown') isOpen = false
     return child as never
   })
 })
@@ -107,7 +113,7 @@ describe('closing Steam after a game', () => {
     jest.advanceTimersByTime(60_000)
     end('20')
     expect(calls()).toEqual(['-silent'])
-    jest.advanceTimersByTime(15_000)
+    jest.advanceTimersByTime(30_000)
     expect(calls()).toEqual(['-silent', '-shutdown'])
   })
 
@@ -118,7 +124,7 @@ describe('closing Steam after a game', () => {
     jest.advanceTimersByTime(60_000)
     expect(calls()).toEqual(['-silent'])
     values.RunningAppID = '0x0'
-    jest.advanceTimersByTime(15_000)
+    jest.advanceTimersByTime(30_000)
     expect(calls()).toEqual(['-silent', '-shutdown'])
   })
 
@@ -130,6 +136,54 @@ describe('closing Steam after a game', () => {
     expect(calls()).toEqual(['-silent'])
     end('20')
     quit()
-    expect(calls()).toEqual(['-silent', '-shutdown'])
+    expect(calls()).toEqual(['-silent', 'powershell'])
+  })
+})
+
+describe('a game started by Steam', () => {
+  const play = (signal = new AbortController().signal, onStart = jest.fn()) =>
+    playInSteam({
+      appId: '10',
+      args: ['-window'],
+      folder: '/games/ten',
+      signal,
+      onStart
+    })
+
+  it('is over when Steam says so', async () => {
+    const onStart = jest.fn()
+    let isStarted: boolean | undefined
+    void play(undefined, onStart).then((started) => (isStarted = started))
+    await jest.advanceTimersByTimeAsync(60_000)
+    expect(calls()).toEqual(['-applaunch 10 -window'])
+    expect(onStart).not.toHaveBeenCalled()
+
+    values.RunningAppID = '0xa'
+    await jest.advanceTimersByTimeAsync(60_000)
+    expect(onStart).toHaveBeenCalledTimes(1)
+    expect(isStarted).toBeUndefined()
+
+    values.RunningAppID = '0x0'
+    await jest.advanceTimersByTimeAsync(3000)
+    expect(isStarted).toBe(true)
+  })
+
+  it('ends with the programs in its folder', async () => {
+    const stop = new AbortController()
+    values.RunningAppID = '0xa'
+    const played = play(stop.signal)
+    await jest.advanceTimersByTimeAsync(5000)
+    stop.abort()
+    await jest.advanceTimersByTimeAsync(3000)
+    await expect(played).resolves.toBe(true)
+    const [program, , options] = jest.mocked(spawn).mock.calls[1]
+    expect(program).toBe('powershell')
+    expect(options.env?.ZERO_FOLDER).toBe('/games/ten/')
+  })
+
+  it('has not started if Steam never says so', async () => {
+    const played = play()
+    await jest.advanceTimersByTimeAsync(300_000)
+    await expect(played).resolves.toBe(false)
   })
 })
