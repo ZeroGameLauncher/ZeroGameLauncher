@@ -4,7 +4,7 @@
       "all_tiles_in_color": "Visa alla spelrutor i färg",
       "fonts": "Typsnitt",
       "title": "Tillgänglighet",
-      "zoom": "Zooma",
+      "zoom": "Zoom",
       "disable_dialog_backdrop_close": "Stäng inte dialogrutor när jag klickar utanför dem",
       "titles_always_visible": "Visa alltid speltitlar i biblioteket",
       "actions_font_family_default": "Typsnitt för åtgärder (standard: {{fontFamily}})",
@@ -59,7 +59,7 @@
       "choose-legendary-binary": "Välj körbar fil för Legendary",
       "customWine": "Välj körbar fil för Wine eller Proton",
       "default-install-path": "Välj standardmapp för installationer",
-      "default-steam-path": "Steam-sökväg",
+      "default-steam-path": "Välj Steam-mappen",
       "downloadNow": "Hämta nu",
       "error": {
         "add": {
@@ -125,7 +125,7 @@
           "title": "Det gick inte att byta spelversion"
         }
       },
-      "no": "Nej",
+      "no": "NEJ",
       "protocol": {
         "install": {
           "not_installed": "Inte installerat. Vill du installera det nu?"
@@ -165,7 +165,7 @@
           "message": "Länkarna för att hämta Visual C++-körbiblioteken har öppnats. Installera både x86- och x64-versionerna."
         },
         "notfound": {
-          "message": "Microsofts Visual C++-körbibliotek saknas. Vissa spel behöver dem.",
+          "message": "Microsofts Visual C++-körbibliotek är inte installerade. Vissa spel behöver dem.",
           "title": "Visual C++-körbiblioteken saknas"
         }
       },
@@ -201,7 +201,7 @@
         }
       },
       "wineprefix": "Välj mapp för Wine-prefix",
-      "yes": "Ja",
+      "yes": "JA",
       "dontShowAgain": "Visa inte igen",
       "choose-nile-binary": "Välj körbar fil för Nile",
       "cancel": "Avbryt",
@@ -298,7 +298,7 @@
         "label": "Hastighetsgräns för hämtningar",
         "unlimited": "Obegränsad",
         "short": "Gräns {{value}}",
-        "tooltip": "Nedladdningsgräns: {{limit}} (≈ {{speed}})"
+        "tooltip": "Hastighetsgräns: {{limit}} (≈ {{speed}})"
       }
     },
     "epic": {
@@ -322,7 +322,7 @@
       },
       "copy-failed": "Det gick inte att kopiera. Försök igen eller öppna loggmappen.",
       "copy-report": "Kopiera felrapport",
-      "download-report": "Ladda ned felrapport",
+      "download-report": "Hämta felrapport",
       "install-info": {
         "description": "Zero kunde inte läsa in installationsinformationen för {{game}} från {{store}}.",
         "still-unavailable": "Fortfarande inte tillgängligt. Prova att uppdatera biblioteket eller rensa cachen under Mer.",
@@ -339,11 +339,11 @@
       "reload": "Läs in Zero igen",
       "report-copied": "Felrapporten har kopierats. Klistra in den i ditt ärende på GitHub.",
       "report-copied-no-log": "Felrapporten har kopierats utan Zero-loggen (ingen hittades).",
-      "report-download-failed": "Det gick inte att ladda ned rapporten. Försök igen.",
-      "report-downloaded": "Felrapporten har laddats ned. Bifoga den till ditt ärende på GitHub.",
+      "report-download-failed": "Det gick inte att hämta rapporten. Försök igen.",
+      "report-downloaded": "Felrapporten har hämtats. Bifoga den till ditt ärende på GitHub.",
       "report-issue": "Rapportera på GitHub",
       "reset-app": {
-        "message": "Återställning tar bort Zeros inställningar och spelens egna konfigurationer och startar sedan om appen. Installerade spel, spelprefix, nedladdade filer och butiksinloggningar behålls."
+        "message": "Återställning tar bort Zeros inställningar och spelens egna konfigurationer och startar sedan om appen. Installerade spel, spelprefix, hämtade filer och butiksinloggningar behålls."
       },
       "retry-page": "Försök med sidan igen",
       "show-full-message": "Visa hela meddelandet",
@@ -427,8 +427,8 @@
       "sync": {
         "part1": "Zero försöker hitta rätt mapp för sparfiler, vilket fungerar i de flesta fall. Om mappen blir fel kan du ange rätt sökväg manuellt.",
         "part2": "Om du byter prefixmapp för Wine eller Proton behöver du kontrollera sökvägen igen. Proton använder ett annat prefix (/pfx) och ett annat användarnamn (steamuser). Rensa sökvägsfältet, lämna synkroniseringsinställningarna och öppna dem igen. Då söker Zero på nytt efter mappen med sparfiler i rätt prefix.",
-        "part3": "Vid manuell synkronisering hämtar du sparfiler från molnet eller laddar upp lokala sparfiler till molnet. Om du tvingar fram en hämtning eller uppladdning ignoreras vilken version som finns lokalt eller i molnet.",
-        "part4": "Med automatisk synkronisering synkroniseras sparfilerna varje gång du startar och avslutar ett spel."
+        "part3": "Manuell synkronisering: välj ”Hämta” för att hämta sparfiler från molnet eller ”Ladda upp” för att ladda upp lokala sparfiler till molnet. ”Tvinga hämtning” och ”Tvinga uppladdning” tar inte hänsyn till vilken version som är nyast.",
+        "part4": "”Synkronisera sparfiler automatiskt” synkroniserar sparfilerna varje gång du startar och avslutar ett spel."
       },
       "vkd3d": "VKD3D är ett Vulkan-baserat översättningslager för DirectX 12-spel. Aktivering kan förbättra kompatibiliteten avsevärt. Det påverkar inte äldre DirectX-spel, som kräver DXVK.",
       "wine": {
@@ -474,15 +474,15 @@
       },
       "dxfpslimit": "Ställer in en gräns för bildfrekvensen i DirectX-spel (9 till 12).",
       "advertiseAvxForRosetta": "Aktiverar stöd för instruktionsuppsättningen AVX när Windows-spel körs via Rosetta på Mac-datorer med Apple Silicon. Vissa spel, till exempel Death Stranding, behöver AVX.",
-      "download_proton_steam": "När alternativet är aktiverat hämtas GE-Proton till Steams mapp för kompatibilitetsverktyg i stället för till Zeros standardmapp. Mappen utgår från ”Standardsökväg för Steam” ovan.",
-      "wine-wayland": "Med Wines experimentella Wayland-drivrutin kan spel köras direkt under Wayland. Vissa spel kan sluta fungera om du aktiverar drivrutinen.",
-      "WoW64": "Med WoW64 kan du köra 32-bitars Windows-spel med 64-bitars Wine. Det kan förbättra prestandan, men vissa äldre 32-bitarsspel kan sluta fungera.",
+      "download_proton_steam": "När alternativet är aktiverat hämtas GE-Proton till Steams mapp för kompatibilitetsverktyg i stället för till Zeros standardmapp. Mappen utgår från ”Standardsökväg till Steam” ovan.",
+      "wine-wayland": "Med drivrutinen Wine-Wayland kan spel köras direkt under Wayland. Den är fortfarande experimentell och vissa spel kan sluta fungera. Med GE-Proton och Proton-CachyOS används PROTON_ENABLE_WAYLAND, som Valves Proton kan ignorera.",
+      "WoW64": "Det nya WoW64-läget kör 32-bitars Windows-spel i ett 64-bitars Wine-prefix utan systemets 32-bitarsbibliotek. Det stöds fullt ut i Wine 11, men måste fortfarande väljas till i Proton.",
       "nvidiaprime": {
         "details": "Använd det dedikerade grafikkortet för att rendera spel på datorer med flera grafikprocessorer. Behövs bara på speldatorer där grafikkortet som renderar bilden inte är anslutet direkt till skärmen (NVIDIA Optimus, AMD Dynamic Switchable Graphics).",
         "link": "Läs mer i vår wiki"
       },
       "hide-window-on-protocol-launch": "Håller Zero-fönstret dolt när ett spel startas från en extern genväg, till exempel med funktionen ”Lägg till i Steam”.",
-      "aureliaLinuxRuntime": "Aurelia kör Steam-spel i den container som Steam skulle använda. Välj en annan körmiljö, eller ingen för att köra spelet direkt i systemet. Gäller från nästa start.",
+      "aureliaLinuxRuntime": "Aurelia kör Steam-spel i den container som Steam skulle använda. Välj en annan körmiljö, eller ”Ingen” för att köra spelet direkt i systemet. Gäller från nästa start.",
       "backupSaves": "Säkerhetskopiorna är inkrementella och sparas i mappen Saves_Backup i din standardsökväg för installation",
       "custom_themes_path": "Använd inte CSS-filer från opålitliga källor.",
       "disableNTSync": "NTSync aktiveras automatiskt på kärnor från 6.14. Att stänga av det är bara till hjälp vid felsökning av enskilda spel.",
@@ -575,7 +575,7 @@
     },
     "message": {
       "sync": "Synkronisering slutförd",
-      "unsync": "Synkroniseringen har stängts av"
+      "unsync": "Synkroniseringen har avbrutits"
     },
     "notify": {
       "error": {
@@ -657,7 +657,7 @@
         "clear_all_confirm": "Vill du verkligen rensa alla miljövariabler?",
         "add_new": "Lägg till variabel",
         "bulk_edit": "Massredigera",
-        "bulk_edit_error": "Vissa variabler är felaktiga. Kontrollera att alla rader följer formatet NYCKEL=VÄRDE."
+        "bulk_edit_error": "Vissa variabler är felaktiga. Kontrollera att alla rader följer formatet NAMN=VÄRDE."
       },
       "gameargs": {
         "placeholder": "Ange argument för startprogrammet",
@@ -702,14 +702,14 @@
     },
     "Other": "Övrigt",
     "placeholder": {
-      "alt-gogdl-bin": "Använder den inbyggda körbara filen för GOGDL …",
-      "alt-legendary-bin": "Använder den inbyggda körbara filen för Legendary …",
+      "alt-gogdl-bin": "Använder den inbyggda körbara filen för GOGDL…",
+      "alt-legendary-bin": "Använder den inbyggda körbara filen för Legendary…",
       "custom_themes_path": "Välj mappen där Zero ska leta efter anpassade CSS-filer",
       "dxvkfpsvalue": "Positivt heltalsvärde (t.ex. 30, 60, ...)",
       "egs-prefix": "Prefix där EGS är installerat",
       "prefered_language": "Språkkod med två eller fyra bokstäver, till exempel ”fr” eller ”pt-BR”",
-      "alt-nile-bin": "Använder den inbyggda körbara filen för Nile …",
-      "alt-aurelia-bin": "Använder den inbyggda körbara filen för Aurelia …",
+      "alt-nile-bin": "Använder den inbyggda körbara filen för Nile…",
+      "alt-aurelia-bin": "Använder den inbyggda körbara filen för Aurelia…",
       "umuGameId": "Lämna tomt för att använda värdet från UMU-databasen"
     },
     "platforms": {
@@ -728,7 +728,7 @@
         "finished": "Slutförda",
         "queued": "I kö",
         "paused": "Pausad",
-        "downloaded": "Nedladdat",
+        "downloaded": "Hämtat",
         "failed": "Misslyckades",
         "preparing": "Förbereder",
         "updated": "Uppdaterat"
@@ -756,7 +756,7 @@
       "discordRPC": "Aktivera Discord Rich Presence",
       "download-no-https": "Hämta spel utan HTTPS (användbart för innehållsleveransnätverk, t.ex. LanCache)",
       "egs-sync": "Synkronisera med installerade Epic-spel",
-      "enableFSRHack": "Aktivera FSR-uppskalning (kräver stöd i Wine-versionen)",
+      "enableFSRHack": "Wine FSR 1 (fshack, endast X11)",
       "eosOverlay": {
         "cancelInstall": "Avbryt",
         "checkForUpdates": "Sök efter uppdateringar",
@@ -766,7 +766,7 @@
         "enable": "Aktivera",
         "install": "Installera",
         "installed": "EOS-överlägget är installerat",
-        "installing": "Installerar EOS-överlägget …",
+        "installing": "Installerar EOS-överlägget…",
         "latestVersion": "Senaste version: {{version}}",
         "notInstalled": "EOS-överlägget är inte installerat",
         "notInstalledMsg": "EOS-överlägget är inte installerat. Vill du installera det nu?",
@@ -778,10 +778,10 @@
         "updating": "Uppdaterar...",
         "description": "Epics spelöverlägg behövs i vissa Epic-spel för vänfunktioner och prestationer"
       },
-      "esync": "Aktivera Esync",
+      "esync": "Aktivera Esync (äldre)",
       "exit-to-tray": "Minimera till systemfältet vid stängning",
       "FsrSharpnessStrenght": "FSR-skärpa",
-      "fsync": "Aktivera Fsync",
+      "fsync": "Fsync som reserv",
       "gamemode": "Använd GameMode (kräver att GameMode från Feral är installerat)",
       "hideChangelogsOnStartup": "Visa inte ändringsloggen vid start",
       "language": "Välj språk för Zero",
@@ -810,7 +810,7 @@
           "error": {
             "title": "Uppladdning misslyckades",
             "content": "Det gick inte att ladda upp loggfilen. Kontrollera Zeros allmänna logg för mer information.",
-            "manual_upload": "Klicka på ”VISA LOGGFILEN I DESS MAPP” och ladda upp filen ”launch.log” till en fildelningstjänst."
+            "manual_upload": "Klicka på ”Visa loggfilen i dess mapp” och ladda upp filen ”launch.log” till en fildelningstjänst."
           },
           "header": "Uppladdade loggfiler",
           "hours-ago": "Uppladdad {{hoursAgo, relativetime(hours)}}",
@@ -820,7 +820,7 @@
           "title": "Loggtitel",
           "upload-date": "Uppladdningsdatum",
           "uploading": {
-            "content": "Laddar upp loggfilen …",
+            "content": "Laddar upp loggfilen…",
             "title": "Laddar upp"
           }
         },
@@ -939,20 +939,20 @@
       "download-proton-steam": "Hämta GE-Proton till Steam-mappen",
       "dxfpslimit": "Begränsa bildfrekvensen i DirectX-spel",
       "no-tray-icon": "Dölj ikonen i systemfältet (kräver omstart)",
-      "wineWayland": "Aktivera Wine-Wayland (experimentellt, kräver stöd i Wine-versionen)",
-      "WoW64": "Aktivera WoW64 (experimentellt)",
+      "wineWayland": "Tvinga Wine-Wayland (experimentellt)",
+      "WoW64": "Tvinga det nya WoW64-läget",
       "scripts": "Skript",
       "disable_gog_presence": "Inaktivera uppdateringar av din spelstatus på GOG",
       "start-in-console-mode": "Starta i konsolläge",
       "steamRuntime": {
-        "label": "Använd Steam Runtime",
-        "noRuntimeOption": "Ingen",
+        "label": "Steam-körmiljö (Linux-spel)",
+        "noRuntimeOption": "Ingen (kör direkt i systemet)",
         "defaultLabel": "Steam-körmiljö som standard (Linux-spel)"
       },
       "tools": {
         "open": "Öppna",
         "selectExe": "Välj EXE-fil",
-        "running": "Körs …"
+        "running": "Körs…"
       },
       "minimizeOnLaunch": {
         "description": "Lägg Zero i bakgrunden när ett spel startar"
@@ -978,7 +978,7 @@
         "description": "Kör spelet på det separata grafikkortet från NVIDIA i stället för den integrerade grafiken"
       },
       "gamepad-repeat-frequency": "Upprepningsfrekvens för handkontrollens knappar",
-      "fsync-description": "Snabba upp flertrådade spel med synkronisering via futex",
+      "fsync-description": "Använd fsync bara när NTSync inte är tillgängligt",
       "hide-window-on-protocol-launch": "Dölj Zero när en genväg startar ett spel",
       "winetricks": {
         "description": "Installera Windows-bibliotek och komponenter i det här prefixet"
@@ -999,7 +999,7 @@
       "advertiseAvxForRosetta-description": "Meddela spelen att AVX är tillgängligt. Vissa spel kräver detta när de körs med Rosetta.",
       "ignoreGameUpdates-description": "Uppdatera aldrig det här spelet, även när en ny version är tillgänglig",
       "nvidiaprime": {
-        "description": "Tvinga spelet att använda det separata grafikkortet med NVIDIA Optimus eller AMD:s växlingsbara grafik. Använd ENDAST detta för OpenGL- och Vulkan-spel."
+        "description": "PRIME-rendering (NVIDIA Optimus / AMD:s växlingsbara grafik)"
       },
       "autodxvknvapi-description": "Gör NVIDIA-funktioner som DLSS tillgängliga för spel som körs med DXVK",
       "disableDiscounts": "Inaktivera sidan Gratisspel och erbjudanden",
@@ -1009,11 +1009,11 @@
       "download-no-https-description": "Hämta spelfiler utan HTTPS, till exempel när du använder en lokal CDN-cache",
       "discordRPC-description": "Visa spelet du spelar på din Discord-profil",
       "preferSystemLibs-description": "Använd biblioteken som är installerade på systemet i stället för de medföljande",
-      "esync-description": "Snabba upp flertrådade spel med synkronisering via eventfd",
+      "esync-description": "Äldre synkronisering via eventfd, används bara av äldre Proton-/Wine-versioner",
       "disable-gog-presence": {
         "description": "Dölj för dina vänner vilket GOG-spel du spelar"
       },
-      "enableFSRHack-description": "Rendera spelet med lägre upplösning och skala upp bilden för att höja bildfrekvensen",
+      "enableFSRHack-description": "Äldre helskärmsuppskalning för DirectX-spel (endast X11)",
       "offlinemode-description": "Starta spelet utan att ansluta till spelbutiken",
       "disableUMU-description": "Starta Proton direkt i stället för via umu-startprogrammet",
       "gamemode-description": "Be systemet prioritera spelet medan det körs",
@@ -1021,23 +1021,23 @@
       "steamLaunchTarget": {
         "downloadBuild": "Hämta",
         "automatic": "Automatisk",
-        "fallback": "Tills vidare används den här versionen när du väljer Spela:",
+        "fallback": "Tills dess använder Spela",
         "host": "Värdsystemets Steam",
         "info": {
           "host": "Värdsystemets Steam: startar den installerade Steam-klienten i bakgrunden utan att visa något fönster. Detta krävs för onlinespel, flerspelarläge och DRM.",
           "none": "Utan Steam: startar spelet utan Steam. Onlinefunktioner och DRM-skyddade spel kanske inte fungerar.",
-          "runtime": "Steam för Windows: kör en separat Steam-klient i Wine när Steam inte är installerat på systemet."
+          "runtime": "Windows Steam: kör en separat Steam-klient i Wine när Steam inte är installerat på systemet."
         },
-        "installRuntime": "Installera Steam för Windows",
-        "native": "Inbyggd version",
+        "installRuntime": "Installera Windows Steam",
+        "native": "Linux-version",
         "none": "Utan Steam",
-        "runtime": "Steam för Windows",
+        "runtime": "Windows Steam",
         "title": "Spelversion att starta",
         "installDone": "Windows Steam är installerat. Logga in innan du startar spelet.",
         "opening": "Öppnar Windows Steam…",
         "openingFailed": "Windows Steam öppnades inte. Kontrollera loggen och försök igen.",
-        "platformSwitchNote": "Om du byter plattform laddas den ned vid nästa start.",
-        "platformSwitchNoteNow": "Om du byter plattform laddas den ned när du stänger inställningarna.",
+        "platformSwitchNote": "Om du byter plattform hämtas den vid nästa start.",
+        "platformSwitchNoteNow": "Om du byter plattform hämtas den när du stänger inställningarna.",
         "signIn": "Logga in på Windows Steam",
         "signInOpened": "Logga in i Windows Steam-fönstret. Sidan uppdateras automatiskt.",
         "steamRunning": "Windows Steam är öppet. Logga in i det fönstret."
@@ -1048,7 +1048,7 @@
       "aurelia-idle-timeout-never": "Aldrig",
       "adddesktopshortcuts-description": "Skapa en skrivbordsgenväg varje gång ett spel installeras.",
       "aurelia-idle-timeout": "Stoppa Steams bakgrundstjänst efter",
-      "aurelia-idle-timeout-description": "Aurelias bakgrundstjänst håller din Steam-session redo och avslutas efter så här lång inaktivitet. Den stoppas aldrig mitt i en nedladdning eller flytt. En tjänst som körs följer en ändring inom en minut. Med ”att Zero stängs” stoppas den när Zero avslutas.",
+      "aurelia-idle-timeout-description": "Aurelias bakgrundstjänst håller din Steam-session redo och avslutas efter så här lång inaktivitet. Den stoppas aldrig mitt i en hämtning eller flytt. En tjänst som körs följer en ändring inom en minut. Med ”att Zero stängs” stoppas den när Zero avslutas.",
       "aurelia-idle-timeout-app": "att Zero stängs",
       "aurelia-idle-timeout-minutes_one": "{{count}} minut",
       "aurelia-idle-timeout-minutes_other": "{{count}} minuter",
@@ -1078,7 +1078,7 @@
       "backupSaves": "Säkerhetskopiera sparfiler vid varje synkronisering",
       "backupSaves-description": "Spara en kopia av ändrade sparfiler vid varje synkronisering",
       "check-for-app-updates": "Sök efter nya versioner av Zero",
-      "check-for-app-updates-description": "Frågar GitHub vid start. Inget laddas ned förrän du klickar på ”Uppdatera Zero” i sidofältet.",
+      "check-for-app-updates-description": "Frågar GitHub vid start. Inget hämtas förrän du klickar på ”Uppdatera Zero” i sidofältet.",
       "custom_css": {
         "warning": "Varning: detta gäller hela gränssnittet. Fel stil kan göra Zero oanvändbart. Vid behov kan inställningen ändras för hand i `config.json`. Kopiera INTE stilar från källor du inte litar på."
       },
@@ -1131,13 +1131,13 @@
       "remember-console-mode": "Kom ihåg konsolläget",
       "remember-console-mode-description": "Starta i konsolläge om det var öppet när du avslutade Zero",
       "steam_linux_runtime": {
-        "auto-install": "Ladda ned saknade Steam Linux Runtime före start",
+        "auto-install": "Hämta saknade Steam Linux Runtime före start",
         "auto-install-description": "När detta är av körs ett spel utan sin körmiljö om den saknas.",
         "enabled": "Kör Steam-spel i Steam Linux Runtime",
         "enabled-description": "Som i Steam: Linux-spel använder den körmiljö Steam väljer, Proton den som den kräver. Varje spel kan ändra detta i sina inställningar."
       },
-      "steamPlatformSwitchInstall": "Ladda ned Steam-spelversioner vid byte",
-      "steamPlatformSwitchInstall-description": "Starta nedladdningen när du stänger spelinställningarna efter att ha valt Linux- eller Windows-versionen av ett Steam-spel, i stället för vid nästa start",
+      "steamPlatformSwitchInstall": "Hämta Steam-spelversioner vid byte",
+      "steamPlatformSwitchInstall-description": "Starta hämtningen när du stänger spelinställningarna efter att ha valt Linux- eller Windows-versionen av ett Steam-spel, i stället för vid nästa start",
       "umuGameId": "Åsidosätt UMU GAMEID",
       "units": "Enheter för storlek och hastighet",
       "units-description": "Hur storlekar och hastigheter visas.",
@@ -1193,7 +1193,7 @@
     "settings": {
       "battlEyeRuntime": {
         "installing": "Installerar BattlEye-körmiljön...",
-        "name": "BattlEye AntiCheat-körmiljö",
+        "name": "BattlEye AntiCheat-körmiljö (äldre)",
         "hint": "Äldre körmiljö för spel som skyddas av BattlEye"
       },
       "clear-cache": "Rensa Zeros cache",
@@ -1206,7 +1206,7 @@
           "title": "GameMode krävs"
         },
         "installing": "Installerar EAC-körmiljön...",
-        "name": "EasyAntiCheat-körmiljö",
+        "name": "EasyAntiCheat-körmiljö (äldre)",
         "hint": "Äldre körmiljö för spel som skyddas av EasyAntiCheat"
       },
       "gameMode": {
@@ -1266,14 +1266,14 @@
           "help8": "Installerade spel",
           "help2": "Tredjepartsinformation om spel (betyg, Steam-kompatibilitet, HowLongToBeat, PCGamingWiki, AppleGamingWiki)",
           "help6": "Följande tas INTE bort:",
-          "help7": "Butiksinloggning",
+          "help7": "Butiksinloggningar",
           "help5": "Information om Amazon-biblioteket (spellista och uppgifter i installationsdialogen)",
           "help1": "Följande cachelagrade uppgifter rensas:",
           "help10": "Zeros inställningar",
           "help3": "Information om Legendary-biblioteket (spellista, uppgifter i installationsdialogen och spelinformation)",
           "help4": "Information om GOG-biblioteket (spellista, uppgifter i installationsdialogen och API-uppgifter som systemkrav)",
           "help9": "Spelinställningar",
-          "description": "Tar bort cachelagrade spel- och butiksdata så att Zero hämtar dem igen. Dina spel, inloggningar och inställningar behålls."
+          "description": "Tar bort cachelagrade spel-, butiks- och webbläsardata så att Zero hämtar dem igen. Dina spel, inloggningar och inställningar behålls."
         },
         "title": {
           "resetApp": "Återställ Zero",
@@ -1292,7 +1292,7 @@
         "title": "Anpassad CSS-stil"
       },
       "launchOptions": "Startalternativ",
-      "legacy_warning": "Varning: De flesta inställningarna på den här fliken är föråldrade och kanske inte fungerar alls.",
+      "legacy_warning": "Varning: de här inställningarna är föråldrade eller gäller bara äldre Proton-/Wine-versioner. De finns kvar för felsökning.",
       "steamgriddb": {
         "apikey": {
           "title": "API-nyckel för SteamGridDB",
@@ -1324,7 +1324,7 @@
         "privacy": "Integritet",
         "gamescopeDisplay": "Visning",
         "gamescopeAdditionalOptions": "Ytterligare alternativ",
-        "anticheat": "Körmiljöer för antifusk",
+        "anticheat": "Körmiljöer för fuskskydd",
         "eosOverlay": "EOS-överlägg",
         "gamescopeLimiter": "Bildfrekvensgräns",
         "gamescopeUpscaling": "Uppskalning",
@@ -1404,7 +1404,7 @@
     "status": {
       "installing": "Installerar",
       "logging": "Loggar in...",
-      "processing": "Bearbetar filer …",
+      "processing": "Bearbetar filer, vänta",
       "preparing_login": "Förbereder inloggning...",
       "installed": "Installerat",
       "preparing": "Förbereder…"
@@ -1472,8 +1472,8 @@
     },
     "dlc": {
       "actions": "Åtgärder",
-      "installDlcs": "Installera alla speltillägg",
-      "noDlcFound": "Inga speltillägg hittades",
+      "installDlcs": "Installera alla DLC",
+      "noDlcFound": "Inga DLC hittades",
       "size": "Storlek",
       "title": "Titel"
     },
@@ -1485,7 +1485,7 @@
       "search": "Sök efter teckensnitt eller komponenter",
       "installed": "Installerade komponenter:",
       "nothingYet": "Winetricks har inte installerat något än",
-      "loading-available": "Läser in tillgängliga komponenter …",
+      "loading-available": "Läser in tillgängliga komponenter…",
       "no-components": "Inga tillgängliga komponenter"
     },
     "window": {
@@ -1532,12 +1532,12 @@
       "back": "Bakåt",
       "library": {
         "end": {
-          "intro": "Det var allt! Ha så kul med dina spel!"
+          "intro": "Det var allt! Ditt bibliotek är klart. Ha så kul!"
         },
-        "gameCard": "Vänsterklicka på spelkortet för att öppna spelsidan, visa detaljer och justera inställningar. Högerklicka för att öppna snabbmenyn.",
-        "search": "Använd sökfältet för att söka efter dina spel.",
+        "gameCard": "Klicka på ett kort för att öppna spelsidan, där du kan installera, spela och ändra inställningar. Högerklicka för en snabbmeny med installera, redigera, favorit, dölj med mera.",
+        "search": "Sökningen filtrerar biblioteket medan du skriver och föreslår spel efter namn. Tryck på / var som helst i biblioteket för att gå till fältet och på Esc för att lämna det.",
         "welcome": {
-          "intro": "Välkommen till Zero-biblioteket! Här kan du se alla dina spel från olika butiker."
+          "intro": "I ditt bibliotek samlas alla anslutna butiker. Här är knapparna du kommer att använda mest."
         },
         "searchTitle": "Sök",
         "actions": "Med det här fältet växlar du mellan rutnät och lista, sorterar A till Z, visar installerade spel först, slår på bokstavsraden, uppdaterar biblioteket och spelar upp rundturen igen.",
@@ -1555,13 +1555,13 @@
       "done": "Klart",
       "next": "Nästa",
       "sidebar": {
-        "version": "Här ser du vilken version av Zero du använder. Klicka på versionsnumret för att läsa den senaste ändringsloggen. Du kan starta den här rundturen igen via hjälpikonen.",
+        "version": "Klicka på versionen för att läsa ändringsloggen. Knappen med frågetecknet bredvid spelar upp rundturen igen.",
         "welcome": {
-          "intro": "Välkommen till Zero! I sidofältet hittar du programmets olika delar."
+          "intro": "Välkommen till Zero! Det här sidofältet är din huvudnavigering på varje skärm."
         },
         "welcomeTitle": "Välkommen till Zero!",
         "generalTitle": "Allmänt",
-        "general": "Under Allmänt når du biblioteket, butikerna (med inloggning), gratisspel och erbjudanden, nedladdningar och Zeros inställningar, med Avsluta längst ned.",
+        "general": "Under Allmänt når du biblioteket, butikerna (med inloggning), gratisspel och erbjudanden, hämtningar och Zeros inställningar, med Avsluta längst ned.",
         "versionTitle": "Version och hjälp"
       },
       "skip": "Hoppa över",
@@ -1610,7 +1610,7 @@
       "filters": {
         "ageRating": "Lämplig ålder",
         "price": "Pris",
-        "hideDlcs": "Dölj speltillägg",
+        "hideDlcs": "Dölj DLC",
         "ageRatingOption": "PEGI {{age}} eller lägre",
         "genres": "Genrer",
         "rating": "Betyg",
@@ -1645,7 +1645,7 @@
       },
       "error": "Det gick inte att läsa in erbjudanden. Försök igen senare.",
       "empty": "Det finns inga rabatterade spel just nu.",
-      "loading": "Läser in rabatterade spel …",
+      "loading": "Läser in rabatterade spel…",
       "pagination": {
         "prev": "Föregående"
       },
@@ -1696,7 +1696,7 @@
         "alpha_desc": "Ö → A"
       },
       "cancel": {
-        "hintSuffix": "i 3 sekunder för att avbryta",
+        "hintSuffix": "3 s för att avbryta",
         "hintPrefix": "Håll ned"
       },
       "quit": "Avsluta konsolläget",
@@ -1720,7 +1720,7 @@
       "empty": "Inga installerade spel att visa. Installera något först.",
       "games": "Installerade spel",
       "quitApp": "Avsluta programmet",
-      "loading": "Läser in ditt bibliotek …",
+      "loading": "Läser in ditt bibliotek…",
       "cancelUpdate": {
         "title": "Avbryta uppdateringen?",
         "message": "Spelet hämtas just nu. Vill du avbryta den pågående uppdateringen?"
@@ -1728,8 +1728,8 @@
       "install": {
         "platform": "Plattform",
         "title": "Installera spel",
-        "wineLoading": "Läser in …",
-        "path": "Installera i",
+        "wineLoading": "Läser in…",
+        "path": "Installera",
         "wineMissing": "Ingen version vald"
       },
       "removeFromQueue": {
@@ -1749,10 +1749,10 @@
       "launchErrorNotLoggedIn": "Det gick inte att starta spelet. Du måste först logga in i Steam.",
       "launchErrorPrefix": "Det gick inte att starta spelet:",
       "close": {
-        "hintSuffix": "i 3 sekunder för att stänga spelet"
+        "hintSuffix": "3 s för att stänga spelet"
       },
       "quitHold": {
-        "hintSuffix": "i 3 sekunder för att avsluta"
+        "hintSuffix": "3 s för att avsluta"
       },
       "quitting": "Avslutar konsolläget"
     },
@@ -1820,7 +1820,7 @@
         "failed": "Synkroniseringen med Steam Cloud misslyckades",
         "incomplete": "Synkroniseringen med Steam Cloud är ofullständig",
         "ok": "Sparfilerna i Steam Cloud är aktuella",
-        "syncing": "Synkroniserar sparfiler med Steam Cloud …",
+        "syncing": "Synkroniserar sparfiler med Steam Cloud…",
         "unknown": "Sparfilerna har ännu inte synkroniserats med Steam Cloud"
       },
       "sync": "Synkronisera nu (i båda riktningarna)",
@@ -1896,18 +1896,18 @@
         "wine-downloadable": "Kan hämtas",
         "wine-unavailable": "Inte tillgänglig",
         "allGood": "Alla installationssökvägar och Wine-versioner finns på det här systemet.",
-        "downloadMissing": "Ladda ned valda saknade spel igen efter importen",
+        "downloadMissing": "Hämta valda saknade spel igen efter importen",
         "installedOKHint": "De här spelen var installerade på källsystemet och deras mappar finns kvar på den här datorn. De registreras igen som de är.",
         "installedOKSummary_one": "Spel som hittats och är klara ({{count}})",
         "installedOKSummary_other": "Spel som hittats och är klara ({{count}})",
-        "installPathsHint": "Spelens installationsmappar finns inte på det här systemet. Ladda ned dem du vill ha igen. Omarkerade spel finns kvar i listan med sin ursprungliga (ogiltiga) sökväg.",
+        "installPathsHint": "Spelens installationsmappar finns inte på det här systemet. Hämta dem du vill ha igen. Omarkerade spel finns kvar i listan med sin ursprungliga (ogiltiga) sökväg.",
         "installPathsSummary_one": "Spel som saknar installationssökväg ({{count}})",
         "installPathsSummary_other": "Spel som saknar installationssökväg ({{count}})",
         "prefixPathsHint": "Välj vad som ska göras med varje prefix. Att byta till standardprefixet är oftast enklast.",
         "prefixPathsSummary_one": "Spel som saknar Wine-prefix ({{count}})",
         "prefixPathsSummary_other": "Spel som saknar Wine-prefix ({{count}})",
         "title": "Bibliotek och system",
-        "wineHint": "De här versionerna var installerade på källsystemet men saknas här. Välj vilka som ska laddas ned. Versioner som inte längre finns är inaktiverade.",
+        "wineHint": "De här versionerna var installerade på källsystemet men saknas här. Välj vilka som ska hämtas. Versioner som inte längre finns är inaktiverade.",
         "wineSummary_one": "Saknade Wine-/Proton-versioner ({{count}})",
         "wineSummary_other": "Saknade Wine-/Proton-versioner ({{count}})"
       },
@@ -1969,8 +1969,8 @@
       },
       "step7": {
         "failure": "Vissa steg kunde inte slutföras",
-        "queued_one": "{{count}} spel lades till i nedladdningskön.",
-        "queued_other": "{{count}} spel lades till i nedladdningskön.",
+        "queued_one": "{{count}} spel lades till i hämtningskön.",
+        "queued_other": "{{count}} spel lades till i hämtningskön.",
         "restart-body": "Vissa inställningar ligger i minnet och börjar gälla först efter en omstart.",
         "restart-btn": "Starta om nu",
         "restart-title": "Starta om Zero för att tillämpa alla ändringar",
@@ -2096,7 +2096,7 @@
         "settingcheckbox": "Radera inställningarna och loggen{{newLine}}Alla ändrade inställningar och loggen tas bort. Detta går inte att ångra.",
         "title": "Avinstallera",
         "prefix_warning": "Wine-prefixet för det här spelet är standardprefixet. Om du verkligen vill ta bort det måste du göra det manuellt.",
-        "dlc": "Vill du avinstallera speltillägget ”{{title}}”?",
+        "dlc": "Vill du avinstallera ”{{title}}” (DLC)?",
         "cannotUninstallEpic": "Epic-spel kan inte avinstalleras medan ett annat Epic-spel installeras.",
         "gameIsRunning": "{{title}} körs. Stäng spelet för att avinstallera det.",
         "steam_restart": "Steam stängs medan spelet tas bort och startas igen om det kördes.",
@@ -2144,7 +2144,7 @@
       },
       "remove_from_favourites": "Ta bort från favoriter",
       "remove_from_recent": "Ta bort från nyligen spelade",
-      "running-setup": "Installationsprogrammet körs …",
+      "running-setup": "Installationsprogrammet körs...",
       "unhide_game": "Visa spelet igen",
       "uninstall": "Avinstallera",
       "update": "Uppdatera",
@@ -2161,10 +2161,10 @@
       "next": "Nästa",
       "skip-installer": {
         "title": "Hoppa över",
-        "subtitle": "Jag har redan en körbar fil som jag kan starta spelet med."
+        "subtitle": "Jag har redan spelets körbara fil"
       },
       "run-installer": {
-        "subtitle": "Jag måste köra spelets installationsprogram innan jag kan spela.",
+        "subtitle": "Spelet har ett installationsprogram som måste köras innan man kan spela",
         "title": "Kör installationsprogrammet"
       },
       "skip-waiting": "Hoppa över väntan"
@@ -2184,7 +2184,7 @@
       "platform": "Välj vilken plattformsversion som ska installeras",
       "requirements": "Systemkrav",
       "totalPlayed": "Speltid",
-      "dlcs": "Tillägg",
+      "dlcs": "DLC",
       "branch": {
         "disabled": "Inaktiverad",
         "password": "Ange lösenordet för den privata kanalen",
@@ -2226,7 +2226,7 @@
     },
     "hours": "Timmar",
     "how-long-to-beat": {
-      "completionist": "100 %",
+      "completionist": "Allt i spelet",
       "main-plus-extras": "Huvudberättelse + extra",
       "main-story": "Huvudberättelse"
     },
@@ -2273,13 +2273,13 @@
         "ok": "OK",
         "disabled_installation": "Spelets fuskskydd är inte kompatibelt med ditt operativsystem, eller så har spelutvecklarna inte aktiverat stödet. Flerspelarläget kommer därför inte att fungera. Varken du eller Zero-teamet kan åtgärda det.<br /><br />Om du ändå vill installera och prova spelet går du till Inställningar → Avancerat och tillåter installation av spel där fuskskyddet inte fungerar eller stöd har nekats.<br /><br />Det finns ingen lösning på problemet och du riskerar att bli avstängd från spelet."
       },
-      "flatpak-path-not-writtable": "Fel: Flatpak saknar åtkomst till den här sökvägen. Data kommer att gå förlorade.",
+      "flatpak-path-not-writtable": "Fel: sandlådan saknar åtkomst till den här sökvägen. Data kommer att gå förlorade.",
       "free": "ledigt",
       "steam-no-libraries": "Inga Steam-biblioteksmappar hittades. Lägg först till en enhet i Steam.",
       "steam-path": "Installationssökväg (Steam-bibliotek)",
-      "linux-arm-native-warning": "Linuxversionen är byggd för x86_64 och behöver en emulator som FEX för att kunna köras på ARM. Vi rekommenderar att du installerar Windowsversionen.",
+      "linux-arm-native-warning": "Linux-versionen är byggd för x86_64 och behöver en emulator som FEX på ARM. Vi rekommenderar att du installerar Windows-versionen.",
       "tabs": {
-        "dlcs": "Tillägg",
+        "dlcs": "DLC",
         "ariaLabel": "Installationsflikar",
         "components": "Komponenter",
         "installation": "Installation"
@@ -2320,7 +2320,7 @@
       "playing": {
         "start": "Spela",
         "stop": "Spelet körs (stoppa)",
-        "start_with_logs": "Spela med loggning",
+        "start_with_logs": "Spela med logg",
         "start_with_logs_hint": "Startar spelet och sparar en detaljerad logg som du kan använda för att rapportera problem."
       },
       "saves": {
@@ -2414,7 +2414,7 @@
           "options": "Alternativ",
           "options-desc": "Körbar fil och startalternativ",
           "install": "Installation",
-          "install-desc": "Ladda ned och kör installationsprogrammet",
+          "install-desc": "Hämta och kör installationsprogrammet",
           "install-options": "Installationsalternativ",
           "install-options-desc": "Tyst installation",
           "setup": "Konfiguration",
@@ -2453,10 +2453,10 @@
           "title": "Lägg till en egen app, ett spel eller ett skript"
         },
         "detecting": "Söker efter den installerade appen…",
-        "disclaimer-short": "Mallarna laddar ned det officiella installationsprogrammet direkt från tillverkaren. Ingen tredjepartsprogramvara ingår.",
+        "disclaimer-short": "Mallarna hämtar det officiella installationsprogrammet direkt från tillverkaren. Ingen tredjepartsprogramvara ingår.",
         "done": "Körbar fil hittad, du kan slutföra konfigurationen.",
-        "downloading": "Laddar ned installationsprogrammet…",
-        "downloading-hint": "Zero laddar ned {{title}} direkt från tillverkarens officiella server. Inget ingår i appen.",
+        "downloading": "Hämtar installationsprogrammet…",
+        "downloading-hint": "Zero hämtar {{title}} direkt från tillverkarens officiella server. Inget ingår i appen.",
         "ea-app": {
           "description": "Electronic Arts startprogram för EA-spel.",
           "note": "EA-appen behöver en ny Wine-version. Om installationen misslyckas, prova en annan Wine- eller Proton-version i konfigurationssteget."
@@ -2587,9 +2587,9 @@
           "order": "Moddarnas ordning kan ändras, vilket ändrar i vilken ordning de läses in. Om två moddar ändrar samma fil gäller den som ligger längre ned i listan."
         }
       },
-      "dlcsCollapsible": "Tillägg",
+      "dlcsCollapsible": "DLC",
       "versionCollapsable": "Spelversion",
-      "nodlcs": "Inga tillägg tillgängliga",
+      "nodlcs": "Inga DLC tillgängliga",
       "steam": {
         "oneLanguage": "Spelet finns bara på ett språk.",
         "noInfo": "Aurelia kunde inte visa vilka språk spelet stöder. Kontrollera att du är inloggad på Steam.",
@@ -2647,7 +2647,7 @@
     "steam": {
       "data": {
         "achievements": "prestationer",
-        "dlc": "Tillägg",
+        "dlc": "DLC",
         "installInfo": "hämtningsstorlek",
         "launchOptions": "startalternativ",
         "storeInfo": "butiksinformation"
@@ -2755,7 +2755,7 @@
       },
       "notice": {
         "agree": "Jag godkänner",
-        "text": "Steam-klienten måste vara installerad för att använda den här funktionen.\n\nSteam-stödet är nytt, så vissa spel kanske inte startar, inklusive spel från Valve som Half-Life 2.\n\nOnlinespel kan behöva att Steam-klienten körs, och spel med anti-cheat fungerar sannolikt inte.\n\nRapportera gärna problem på GitHub.",
+        "text": "Steam-klienten måste vara installerad för att använda den här funktionen.\\n\\nSteam-stödet är nytt, så vissa spel kanske inte startar, inklusive spel från Valve som Half-Life 2.\\n\\nOnlinespel kan behöva att Steam-klienten körs, och spel med fuskskydd fungerar sannolikt inte.\\n\\nRapportera gärna problem på GitHub.",
         "title": "Observera"
       },
       "password": "Lösenord",
