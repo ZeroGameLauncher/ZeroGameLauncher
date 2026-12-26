@@ -169,35 +169,6 @@ static void MoveToFront(HWND window)
     keybd_event(VK_MENU, 0, KEYEVENTF_KEYUP, 0);
 }
 
-static DWORD WINAPI FrontWindow(void *isReady)
-{
-    // A tool window without a size: it is not seen, nor in the taskbar
-    HWND window = CreateWindowExW(WS_EX_TOOLWINDOW, L"STATIC", L"", WS_POPUP | WS_VISIBLE, 0, 0, 0, 0, NULL, NULL, NULL, NULL);
-    MoveToFront(window);
-    // For a game that is started by its launcher or by a store
-    AllowSetForegroundWindow(ASFW_ANY);
-    SetEvent(isReady);
-    while (window && GetForegroundWindow() == window)
-    {
-        MSG message;
-        while (PeekMessageW(&message, NULL, 0, 0, PM_REMOVE)) DispatchMessageW(&message);
-        Sleep(100);
-    }
-    if (window) DestroyWindow(window);
-    return 0;
-}
-
-// Windows only shows a new program in front if the one in front started it.
-// Zero is minimized by then, so this takes its place until the game opens.
-static void HoldFront(void)
-{
-    HANDLE isReady = CreateEventW(NULL, TRUE, FALSE, NULL);
-    HANDLE thread = CreateThread(NULL, 0, FrontWindow, isReady, 0, NULL);
-    if (!thread) return;
-    WaitForSingleObject(isReady, 2000);
-    CloseHandle(thread);
-}
-
 typedef struct {
     const Programs *games;
     HWND window;
@@ -213,15 +184,71 @@ static BOOL CALLBACK IsWindowOfGame(HWND window, LPARAM value)
     return FALSE;
 }
 
+static BOOL ShowGame(const Programs *games)
+{
+    Search search = {games, NULL};
+    EnumWindows(IsWindowOfGame, (LPARAM)&search);
+    if (search.window) MoveToFront(search.window);
+    return !!search.window;
+}
+
+static HWND holder;
+// Those which something else started, they do not get to the front by themselves
+static Programs expected;
+
+static void CALLBACK WhenWindowChanged(HWINEVENTHOOK hook, DWORD event, HWND window, LONG object, LONG child, DWORD thread, DWORD time)
+{
+    if (event == EVENT_SYSTEM_FOREGROUND)
+    {
+        if (window != holder) PostQuitMessage(0);
+        return;
+    }
+    DWORD id = 0;
+    if (object != OBJID_WINDOW || !window) return;
+    GetWindowThreadProcessId(window, &id);
+    if (Contains(&expected, id) && ShowGame(&expected)) PostQuitMessage(0);
+}
+
+static DWORD WINAPI FrontWindow(void *isReady)
+{
+    // A tool window without a size: it is not seen, nor in the taskbar
+    holder = CreateWindowExW(WS_EX_TOOLWINDOW, L"STATIC", L"", WS_POPUP | WS_VISIBLE, 0, 0, 0, 0, NULL, NULL, NULL, NULL);
+    MoveToFront(holder);
+    // For a game that is started by its launcher or by a store
+    AllowSetForegroundWindow(ASFW_ANY);
+    HWINEVENTHOOK front = SetWinEventHook(EVENT_SYSTEM_FOREGROUND, EVENT_SYSTEM_FOREGROUND, NULL, WhenWindowChanged, 0, 0, WINEVENT_OUTOFCONTEXT);
+    HWINEVENTHOOK shown = expected.count ? SetWinEventHook(EVENT_OBJECT_SHOW, EVENT_OBJECT_SHOW, NULL, WhenWindowChanged, 0, 0, WINEVENT_OUTOFCONTEXT) : NULL;
+    SetEvent(isReady);
+    // Its window may have opened just before
+    if (holder && GetForegroundWindow() == holder && !(expected.count && ShowGame(&expected)))
+    {
+        MSG message;
+        while (GetMessageW(&message, NULL, 0, 0) > 0) DispatchMessageW(&message);
+    }
+    if (shown) UnhookWinEvent(shown);
+    if (front) UnhookWinEvent(front);
+    if (holder) DestroyWindow(holder);
+    return 0;
+}
+
+// Windows only shows a new program in front if the one in front started it.
+// Zero is minimized by then, so this takes its place until the game opens.
+static void HoldFront(void)
+{
+    HANDLE isReady = CreateEventW(NULL, TRUE, FALSE, NULL);
+    HANDLE thread = CreateThread(NULL, 0, FrontWindow, isReady, 0, NULL);
+    if (!thread) return;
+    WaitForSingleObject(isReady, 2000);
+    CloseHandle(thread);
+}
+
 static void BringToFront(const Programs *games)
 {
     DWORD front = 0;
     GetWindowThreadProcessId(GetForegroundWindow(), &front);
-    if (Contains(games, front)) return;
-    Search search = {games, NULL};
-    EnumWindows(IsWindowOfGame, (LPARAM)&search);
-    if (search.window) MoveToFront(search.window);
-    else HoldFront();
+    if (Contains(games, front) || ShowGame(games)) return;
+    expected = *games;
+    HoldFront();
 }
 
 // Everything started by the programs in these is reported to the port
