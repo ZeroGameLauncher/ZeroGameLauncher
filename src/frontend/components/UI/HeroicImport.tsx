@@ -60,7 +60,7 @@ export function HeroicImportDialog({
               <code>{folder}</code>
               {!isImported && (
                 <Button variant="primary" onClick={() => void run(folder)}>
-                  {t('import-export.heroic.import')}
+                  {t('import-export.heroic.import-restart')}
                 </Button>
               )}
               <Button

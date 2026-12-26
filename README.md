@@ -378,12 +378,12 @@ Coming from a version without `zero_files`? Delete everything in the folder exce
 
 <dl><dd>
 
-**It is fully automated: click Import once, and you are done.** Nothing to copy,
+**It is fully automated: one click, and you are done.** Nothing to copy,
 edit or set up by hand.
 
 1. Quit Heroic from the tray icon.
 2. Start Zero. It finds the data of Heroic and asks whether to import it. Click
-	**Import**.
+	**Import and restart**.
 3. Zero copies the data and restarts with it.
 
 The same import is in the settings, under Import / Export. The question also has a
