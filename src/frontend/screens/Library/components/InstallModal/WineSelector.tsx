@@ -6,10 +6,10 @@ import {
   Icon,
   Divider
 } from 'frontend/components/UI'
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { WineInstallation } from 'common/types'
 import { Trans, useTranslation } from 'react-i18next'
-import { removeSpecialcharacters } from 'common/utils'
+import { getGameFolderName } from 'common/utils'
 import { TriangleAlert } from 'lucide-react'
 import { WineVersionListItem } from 'frontend/screens/Settings/components/WineVersionSelector'
 import { useAwaited } from 'frontend/hooks'
@@ -53,6 +53,7 @@ export default function WineSelector({
   preferredWineType
 }: Props) {
   const { t, i18n } = useTranslation('gamepage')
+  const [folderName] = useState(() => appName || crypto.randomUUID())
 
   const globalConfig = useAwaited(window.api.requestAppSettings)
 
@@ -64,7 +65,7 @@ export default function WineSelector({
       setWineVersion(globalConfig.wineVersion)
       setCrossoverBottle(globalConfig.wineCrossoverBottle)
     } else {
-      const suggestedPrefix = `${globalConfig.defaultWinePrefixDir}/${removeSpecialcharacters(title ?? appName)}`
+      const suggestedPrefix = `${globalConfig.defaultWinePrefixDir}/${getGameFolderName(title, folderName)}`
       setWinePrefix(suggestedPrefix)
     }
   }, [
@@ -74,7 +75,7 @@ export default function WineSelector({
     setWineVersion,
     setCrossoverBottle,
     title,
-    appName
+    folderName
   ])
 
   useEffect(() => {

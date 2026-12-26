@@ -54,6 +54,16 @@ export const isLink = (target: string) =>
 export const removeSpecialcharacters = (text: string) =>
   text.replace(/[:|/*?<>\\&{}%$@`!™+'"®]/g, '')
 
+/** Only cuts what no disk accepts: 255 bytes with the ending of the file */
+export const shortenFileName = (name: string) =>
+  new Blob([name]).size > 240 ? [...name].slice(0, 60).join('') : name
+
+/** The fallback is for names like "???", which leave nothing for a folder */
+export const getGameFolderName = (title: string, fallback: string) => {
+  const name = shortenFileName(removeSpecialcharacters(title))
+  return /^[. ]*$/.test(name) ? fallback : name
+}
+
 // Sentinel `Reqs.title` values for rows that aren't a Minimum/Recommended spec
 export const REQS_OTHER_TITLE = '__other__'
 export const REQS_NOTES_TITLE = '__notes__'

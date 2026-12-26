@@ -27,10 +27,11 @@ function StoreGame({ gameInfo, onClose }: Props) {
   }, [])
 
   const handleSave = () => {
+    const name = title.trim()
     // Without any difference the backend deletes the entry
     window.api.setGameMetadataOverride({
       appName: gameInfo.app_name,
-      title: title === gameInfo.title ? '' : title,
+      title: name === gameInfo.title ? '' : name,
       art_cover: cover === gameInfo.art_cover ? '' : cover,
       art_square: square === gameInfo.art_square ? '' : square
     })
@@ -52,7 +53,6 @@ function StoreGame({ gameInfo, onClose }: Props) {
           onChange={setTitle}
           htmlId="edit-game-title"
           value={title}
-          maxLength={40}
         />
       </div>
       <ImagesStep

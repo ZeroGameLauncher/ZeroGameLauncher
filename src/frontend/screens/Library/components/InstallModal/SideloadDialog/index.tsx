@@ -21,7 +21,7 @@ import {
 } from 'frontend/components/UI'
 import { PlatformGlyph } from 'frontend/components/UI/basics'
 import { getGameInfo, getGameSettings, writeConfig } from 'frontend/helpers'
-import { isLink, removeSpecialcharacters } from 'common/utils'
+import { isLink } from 'common/utils'
 import React, { useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
@@ -259,8 +259,8 @@ export default function SideloadDialog({
   const suggestedTitle = useRef(t('sideload.field.title'))
   const suggestTitle = (name: string) => {
     if (title && title !== suggestedTitle.current) return
-    suggestedTitle.current = removeSpecialcharacters(name).slice(0, 40)
-    setTitle(suggestedTitle.current)
+    suggestedTitle.current = name
+    setTitle(name)
   }
 
   async function handleInstall(): Promise<void> {
@@ -274,7 +274,7 @@ export default function SideloadDialog({
     window.api.addNewApp({
       runner: 'sideload',
       app_name,
-      title,
+      title: title.trim(),
       install: {
         executable: isLink(target) ? undefined : target,
         platform: gameInfo.install?.platform ?? platformToInstall
@@ -773,7 +773,8 @@ export default function SideloadDialog({
               variant="primary"
               onClick={handleNextStepClick}
               disabled={
-                (lastStep && (noAppEntryPoint || !wineReady)) ||
+                (lastStep &&
+                  (noAppEntryPoint || !wineReady || !title.trim())) ||
                 addingApp ||
                 runningSetup ||
                 presetBusy

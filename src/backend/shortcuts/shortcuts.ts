@@ -12,6 +12,7 @@ import { dirname, isAbsolute, join } from 'path'
 import { logError, logInfo, LogPrefix, logWarning } from 'backend/logger'
 import { GlobalConfig } from '../config'
 import { GameInfo } from 'common/types'
+import { shortenFileName } from 'common/utils'
 import { getIcon } from './utils'
 import { addNonSteamGame } from './nonesteamgame/nonesteamgame'
 import { libraryManagerMap } from 'backend/storeManagers'
@@ -52,7 +53,7 @@ export async function addShortcuts(game: Game, fromMenu?: boolean) {
   }
 
   const launchWithProtocol = `heroic://launch?appName=${app_name}&runner=${runner}`
-  const [desktopFile, menuFile] = shortcutFiles(gameInfo.title)
+  const [desktopFile, menuFile] = shortcutFiles(gameInfo)
   if (!desktopFile || !menuFile) {
     return
   }
@@ -67,7 +68,7 @@ export async function addShortcuts(game: Game, fromMenu?: boolean) {
             .replaceAll('%', '%%')}"`
         : 'xdg-open'
       const shortcut = `[Desktop Entry]
-Name=${gameInfo.title}
+Name=${title.replaceAll('\\', '\\\\')}
 Exec=${opener} "${launchWithProtocol}"
 Terminal=false
 Type=Application
@@ -134,7 +135,7 @@ export async function removeShortcuts(game: Game) {
   const gameInfo = game.getGameInfo()
   if (gameInfo.install.is_dlc) return
 
-  const [desktopFile, menuFile] = shortcutFiles(gameInfo.title)
+  const [desktopFile, menuFile] = shortcutFiles(gameInfo)
 
   for (const file of new Set([desktopFile, menuFile])) {
     if (!file) continue
@@ -144,8 +145,11 @@ export async function removeShortcuts(game: Game) {
   }
 }
 
-export function shortcutFiles(gameTitle: string): [string?, string?] {
-  const name = sanitize(gameTitle)
+export function shortcutFiles({
+  title,
+  app_name
+}: Pick<GameInfo, 'title' | 'app_name'>): [string?, string?] {
+  const name = shortenFileName(sanitize(title)) || app_name
 
   switch (process.platform) {
     case 'linux':
@@ -173,7 +177,7 @@ async function generateMacOsApp(gameInfo: GameInfo) {
   logInfo('Generating macOS shortcut', LogPrefix.Backend)
 
   // shortcutFiles => [desktop, menu] on mac, we don't add desktop shortcut
-  const appShortcut = shortcutFiles(gameInfo.title)[1]
+  const appShortcut = shortcutFiles(gameInfo)[1]
   const macOSFolder = `${appShortcut}/Contents/MacOS`
   const resourcesFolder = `${appShortcut}/Contents/Resources`
   const plistFile = `${appShortcut}/Contents/Info.plist`

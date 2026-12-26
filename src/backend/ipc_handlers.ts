@@ -120,7 +120,7 @@ addListener('removeShortcut', async (event, appName, runner) => {
 })
 
 addHandler('shortcutsExists', (event, appName, runner) =>
-  shortcutFiles(getGame(appName, runner).getGameInfo().title).some(
+  shortcutFiles(getGame(appName, runner).getGameInfo()).some(
     (file) => !!file && existsSync(file)
   )
 )

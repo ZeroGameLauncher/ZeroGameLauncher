@@ -80,6 +80,25 @@ describe('EditGame', () => {
     }
   )
 
+  it('keeps every sign and letter of a long name, but needs a name', async () => {
+    edit({
+      runner: 'sideload',
+      install: { executable: '/games/game', platform: 'linux' }
+    })
+    await waitFor(() => expect(field('sideload-title').value).toBe('My game'))
+    const type = (value: string) =>
+      fireEvent.change(field('sideload-title'), { target: { value } })
+
+    type('  ')
+    expect(finish()).toHaveProperty('disabled', true)
+
+    const title = `100% "Baldur's" & Ori: Édition ゼルダ™ | ${'long '.repeat(9)}name`
+    type(title)
+    fireEvent.click(finish())
+    await waitFor(() => expect(addNewApp).toHaveBeenCalled())
+    expect(addNewApp.mock.calls[0][0].title).toBe(title)
+  })
+
   it('only keeps what differs from the store', async () => {
     edit({ runner: 'gog', install: {} })
     expect(field('edit-game-title').value).toBe('My game')

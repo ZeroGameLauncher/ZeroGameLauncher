@@ -3,7 +3,7 @@ import './index.scss'
 import { useContext, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { isLink, removeSpecialcharacters } from 'common/utils'
+import { isLink } from 'common/utils'
 import fallbackImage from 'frontend/assets/fallback_card.png'
 import { Button } from 'frontend/components/UI'
 import { Checkbox, TextInputField } from 'frontend/components/UI/fields'
@@ -113,11 +113,7 @@ export default function AddGamesDialog() {
                 htmlId={`add-game-${target}`}
                 aria-label={t('sideload.info.title')}
                 value={title}
-                onChange={(value) =>
-                  changeNewGame(target, {
-                    title: removeSpecialcharacters(value)
-                  })
-                }
+                onChange={(value) => changeNewGame(target, { title: value })}
               />
               <span className="addGames__target">
                 {added.has(target) && <b>{t('add-games.added')} </b>}

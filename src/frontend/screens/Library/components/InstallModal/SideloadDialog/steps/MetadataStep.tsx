@@ -1,6 +1,5 @@
 import { TextInputField } from 'frontend/components/UI'
 import { useTranslation } from 'react-i18next'
-import { removeSpecialcharacters } from 'common/utils'
 
 type Props = {
   title: string
@@ -20,10 +19,9 @@ export default function MetadataStep({
       <TextInputField
         label={t('sideload.info.title')}
         placeholder={t('sideload.placeholder.title')}
-        onChange={(value) => setTitle(removeSpecialcharacters(value))}
+        onChange={setTitle}
         htmlId="sideload-title"
         value={title}
-        maxLength={40}
       />
       {platformSelection}
     </div>

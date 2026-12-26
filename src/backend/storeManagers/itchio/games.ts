@@ -18,7 +18,7 @@ import {
   CloudSyncResult
 } from 'common/types'
 import { Game, InstallResult } from 'common/types/game_manager'
-import { removeSpecialcharacters } from 'common/utils'
+import { getGameFolderName } from 'common/utils'
 import type LogWriter from 'backend/logger/log_writer'
 import { dialog } from 'electron'
 import i18next from 'i18next'
@@ -244,8 +244,7 @@ function ensureGameWrapperFolder(
   title: string,
   appName: string
 ): string {
-  const sanitised = removeSpecialcharacters(title).trim()
-  const base = sanitised || appName
+  const base = getGameFolderName(title, appName).trim()
   let wrapper = join(parent, base)
   let n = 2
   // Only `downloads` in it: butlerd's leftovers of a cancelled install
