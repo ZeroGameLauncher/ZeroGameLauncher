@@ -49,6 +49,16 @@ export const isStoreApp = (target: string) =>
 export const isLink = (target: string) =>
   /^[a-z][\w+.-]+:/i.test(target) || isStoreApp(target)
 
+/** Where the files of a game have to be, nothing when that is not known */
+export function gamePaths({ runner, install, folder_name }: GameInfo) {
+  const { executable, install_path } = install
+  const file = executable && !isLink(executable) ? executable : undefined
+  // Shortcuts and links have the folder of their game next to them
+  const folder = !file || /\.lnk$/i.test(file) ? folder_name : undefined
+  const paths = runner === 'sideload' ? [file, folder] : [install_path]
+  return paths.filter((path): path is string => !!path)
+}
+
 // The folders of games are named with it. Nile does the same in its own source,
 // so both have to be changed together
 export const removeSpecialcharacters = (text: string) =>

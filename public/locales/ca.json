@@ -1276,8 +1276,14 @@
           "description": "Elimina les dades de jocs, botigues i navegador de la memòria cau perquè Zero les torni a obtenir. Es conserven els jocs, les sessions i la configuració."
         },
         "refreshGames": {
+          "allFound": "S'han trobat tots els jocs.",
           "confirm": "Amb molts jocs això pot trigar uns minuts. Els jocs, les partides i la configuració no canvien. Voleu continuar?",
-          "description": "Torna a preguntar a cada botiga quins jocs hi ha instal·lats i on. Feu-ho servir si s'han mogut jocs."
+          "description": "Torna a preguntar a cada botiga quins jocs hi ha instal·lats i on. Feu-ho servir si s'han mogut jocs.",
+          "except": "S'han trobat tots els jocs, excepte:",
+          "noDrive": "No s'ha trobat la unitat {{drive}}",
+          "notFound": "No s'ha trobat: {{path}}",
+          "running": "S'estan actualitzant i comprovant els jocs. Podreu tornar a fer servir Zero quan acabi.",
+          "unknown": "Zero no sap on són aquests jocs:"
         },
         "resetApp": {
           "help": "Se suprimirà tota la configuració i la memòria cau, però no els jocs instal·lats ni els inicis de sessió a les botigues. Després, el Zero es reiniciarà.",

@@ -1270,8 +1270,14 @@
           "clearImagesCache": "Limpar a caché de imaxes"
         },
         "refreshGames": {
+          "allFound": "Atopáronse todos os xogos.",
           "confirm": "Con moitos xogos isto pode tardar uns minutos. Os teus xogos, partidas e axustes non cambian. Continuar?",
-          "description": "Volve preguntar a cada tenda que xogos están instalados e onde. Úsao se se moveron xogos."
+          "description": "Volve preguntar a cada tenda que xogos están instalados e onde. Úsao se se moveron xogos.",
+          "except": "Atopáronse todos os xogos, agás:",
+          "noDrive": "Non se atopou a unidade {{drive}}",
+          "notFound": "Non atopado: {{path}}",
+          "running": "Estanse actualizando e comprobando os teus xogos. Poderás volver usar Zero cando remate.",
+          "unknown": "Zero non sabe onde están estes:"
         },
         "resetApp": {
           "help": "Isto vai eliminar toda a configuración e a caché, pero non os xogos instalados nin os inicios de sesión nas tendas. Despois, Zero reiniciarase.",

@@ -534,7 +534,7 @@ export const ClearCache = () => {
 }
 
 export const RefreshGames = () => {
-  const { refreshing, refreshLibrary, showDialogModal } =
+  const { refreshing, checkGames, showDialogModal } =
     useContext(ContextProvider)
   const { t } = useTranslation()
   const title = t('settings.advanced.title.refreshGames')
@@ -546,7 +546,7 @@ export const RefreshGames = () => {
       buttons: [
         {
           text: t('box.yes'),
-          onClick: async () => refreshLibrary({ runInBackground: true })
+          onClick: async () => checkGames()
         },
         { text: t('box.no') }
       ]

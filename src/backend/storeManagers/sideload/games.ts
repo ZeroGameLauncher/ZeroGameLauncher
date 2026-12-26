@@ -12,6 +12,7 @@ import { sendFrontendMessage } from '../../ipc'
 import { logWarning } from 'backend/logger'
 import { basename } from 'path'
 import { existsSync } from 'graceful-fs'
+import { gamePaths } from 'common/utils'
 import { removeShortcuts } from '../../shortcuts/shortcuts'
 import {
   getAppSettings,
@@ -49,11 +50,12 @@ export default class SideloadGame implements Game {
   }
 
   async isGameAvailable(): Promise<boolean> {
-    const { install, launchUrl } = this.getGameInfo()
+    const game = this.getGameInfo()
+    const { platform, executable } = game.install
+    if (platform === 'Browser') return true
     return (
-      !!launchUrl ||
-      install?.platform === 'Browser' ||
-      (!!install?.executable && existsSync(install.executable))
+      !!(game.launchUrl || executable) &&
+      gamePaths(game).every((path) => existsSync(path))
     )
   }
 

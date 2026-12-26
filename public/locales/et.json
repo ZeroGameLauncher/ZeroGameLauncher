@@ -1265,8 +1265,14 @@
           "clearImagesCache": "Tühjenda piltide vahemälu"
         },
         "refreshGames": {
+          "allFound": "Kõik mängud leiti.",
           "confirm": "Paljude mängude korral võib see võtta mõne minuti. Sinu mängud, salvestused ja seaded ei muutu. Kas jätkata?",
-          "description": "Küsib igalt poelt uuesti, millised mängud on paigaldatud ja kus. Kasuta seda, kui mänge on teisaldatud."
+          "description": "Küsib igalt poelt uuesti, millised mängud on paigaldatud ja kus. Kasuta seda, kui mänge on teisaldatud.",
+          "except": "Kõik mängud leiti, välja arvatud:",
+          "noDrive": "Ketast {{drive}} ei leitud",
+          "notFound": "Ei leitud: {{path}}",
+          "running": "Sinu mänge värskendatakse ja kontrollitakse. Kui see on valmis, saad Zerot jälle kasutada.",
+          "unknown": "Zero ei tea, kus need asuvad:"
         },
         "resetApp": {
           "help": "See eemaldab kõik seaded ja vahemälu, aga mitte paigaldatud mänge ega poodide sisselogimisi. Seejärel Zero taaskäivitub.",

@@ -14,6 +14,7 @@ import Sidebar from './components/UI/Sidebar'
 import ContextProvider from './state/ContextProvider'
 import { ControllerHints, Help, OfflineMessage } from './components/UI'
 import DialogHandler from './components/UI/DialogHandler'
+import { GameCheckWindow } from './components/UI/GameCheck'
 import HeroicImport from './components/UI/HeroicImport'
 import WindowControls from './components/UI/WindowControls'
 import classNames from 'classnames'
@@ -122,6 +123,7 @@ function Root() {
       >
         <HeroicImport />
         <DialogHandler />
+        <GameCheckWindow />
         <LazyModals />
         <StoreStatusWarning />
         <LogFileUploadDialog />

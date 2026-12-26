@@ -1275,8 +1275,14 @@
           "clearImagesCache": "Vider le cache des images"
         },
         "refreshGames": {
+          "allFound": "Tous les jeux ont été trouvés.",
           "confirm": "Cela peut prendre quelques minutes avec beaucoup de jeux. Vos jeux, sauvegardes et paramètres ne sont pas modifiés. Continuer ?",
-          "description": "Redemande à chaque boutique quels jeux sont installés et où. À utiliser si des jeux ont été déplacés."
+          "description": "Redemande à chaque boutique quels jeux sont installés et où. À utiliser si des jeux ont été déplacés.",
+          "except": "Tous les jeux ont été trouvés, sauf :",
+          "noDrive": "Lecteur {{drive}} introuvable",
+          "notFound": "Introuvable : {{path}}",
+          "running": "Vos jeux sont en cours d'actualisation et de vérification. Vous pourrez réutiliser Zero ensuite.",
+          "unknown": "Zero ne sait pas où se trouvent ceux-ci :"
         },
         "resetApp": {
           "help": "Cette action supprimera tous les paramètres et les données en cache, mais pas vos jeux installés ni vos connexions aux boutiques. Zero redémarre ensuite.",

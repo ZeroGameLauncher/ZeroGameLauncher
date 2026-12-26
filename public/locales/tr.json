@@ -1283,8 +1283,14 @@
           "clearImagesCache": "Görsel önbelleğini temizle"
         },
         "refreshGames": {
+          "allFound": "Tüm oyunlar bulundu.",
           "confirm": "Çok oyun varsa bu birkaç dakika sürebilir. Oyunlarınız, kayıtlarınız ve ayarlarınız değişmez. Devam edilsin mi?",
-          "description": "Her mağazaya hangi oyunların nerede kurulu olduğunu yeniden sorar. Oyunlar taşındıysa kullanın."
+          "description": "Her mağazaya hangi oyunların nerede kurulu olduğunu yeniden sorar. Oyunlar taşındıysa kullanın.",
+          "except": "Şunlar dışında tüm oyunlar bulundu:",
+          "noDrive": "{{drive}} sürücüsü bulunamadı",
+          "notFound": "Bulunamadı: {{path}}",
+          "running": "Oyunlarınız yenileniyor ve denetleniyor. Bittiğinde Zero'yu yeniden kullanabilirsiniz.",
+          "unknown": "Zero bunların nerede olduğunu bilmiyor:"
         },
         "resetApp": {
           "help": "Bu, tüm ayarları ve önbelleği kaldırır ancak kurulu oyunlarınızı ve mağaza oturumlarınızı kaldırmaz. Ardından Zero yeniden başlar.",

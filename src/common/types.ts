@@ -687,6 +687,9 @@ export type RecentGame = {
 
 export type HiddenGame = RecentGame
 
+/** The drive is named when all of it is not there */
+export type MissingPath = { path: string; drive?: string }
+
 export type RefreshOptions = {
   checkForUpdates?: boolean
   library?: Runner | 'all'

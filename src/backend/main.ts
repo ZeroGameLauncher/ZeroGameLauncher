@@ -1,6 +1,7 @@
 import { isMoved, portableRoot } from './constants/portable'
 import { pagesSession } from './browser_data'
 import './cli_version'
+import { findMissingPaths } from './missing_paths'
 import { initImagesCache, clearImagesCache } from './images_cache'
 import { fetchLatestReleases } from './community_data'
 import { getControllerBatteries } from './utils/controller_battery'
@@ -1318,6 +1319,7 @@ addHandler('isNative', (e, { appName, runner }) =>
   getGame(appName, runner).isNative()
 )
 addHandler('pathExists', async (e, path: string) => existsSync(path))
+addHandler('findMissingPaths', async (e, paths) => findMissingPaths(paths))
 
 const shortcuts: Record<string, () => void> = {
   'ctrl+r': () => getMainWindow()?.reload(),

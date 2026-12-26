@@ -64,6 +64,7 @@ export default function GamesSubmenu({
   const {
     refreshing,
     refreshLibrary,
+    checkGames,
     platform,
     libraryStatus,
     showDialogModal
@@ -405,10 +406,7 @@ export default function GamesSubmenu({
           ) : (
             <MenuItem
               glyph={RefreshCw}
-              // The game of a link can be in the list of a store
-              onClick={async () =>
-                refreshLibrary({ library: isSideloaded ? 'all' : runner })
-              }
+              onClick={async () => checkGames(gameInfo)}
             >
               {t('button.refresh_location')}
             </MenuItem>

@@ -1286,8 +1286,14 @@
           "clearImagesCache": "Wyczyść pamięć podręczną obrazów"
         },
         "refreshGames": {
+          "allFound": "Znaleziono wszystkie gry.",
           "confirm": "Przy wielu grach może to potrwać kilka minut. Twoje gry, zapisy i ustawienia się nie zmienią. Kontynuować?",
-          "description": "Ponownie pyta każdy sklep, które gry są zainstalowane i gdzie. Użyj, jeśli gry zostały przeniesione."
+          "description": "Ponownie pyta każdy sklep, które gry są zainstalowane i gdzie. Użyj, jeśli gry zostały przeniesione.",
+          "except": "Znaleziono wszystkie gry oprócz:",
+          "noDrive": "Nie znaleziono dysku {{drive}}",
+          "notFound": "Nie znaleziono: {{path}}",
+          "running": "Twoje gry są odświeżane i sprawdzane. Po zakończeniu znów będzie można używać Zero.",
+          "unknown": "Zero nie wie, gdzie są te gry:"
         },
         "resetApp": {
           "help": "Ta akcja usunie wszystkie ustawienia i pamięć podręczną, ale nie usunie zainstalowanych gier ani danych logowania do sklepów. Zero uruchomi się potem ponownie.",

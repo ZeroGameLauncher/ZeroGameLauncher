@@ -1214,8 +1214,14 @@
           "clearImagesCache": "Afbeeldingencache wissen"
         },
         "refreshGames": {
+          "allFound": "Alle games zijn gevonden.",
           "confirm": "Dit kan met veel games enkele minuten duren. Je games, saves en instellingen worden niet gewijzigd. Doorgaan?",
-          "description": "Vraagt elke winkel opnieuw welke games waar zijn geïnstalleerd. Gebruik dit als games zijn verplaatst."
+          "description": "Vraagt elke winkel opnieuw welke games waar zijn geïnstalleerd. Gebruik dit als games zijn verplaatst.",
+          "except": "Alle games zijn gevonden, behalve:",
+          "noDrive": "Schijf {{drive}} niet gevonden",
+          "notFound": "Niet gevonden: {{path}}",
+          "running": "Je games worden vernieuwd en gecontroleerd. Daarna kun je Zero weer gebruiken.",
+          "unknown": "Zero weet niet waar deze staan:"
         },
         "resetApp": {
           "help": "Dit verwijdert alle instellingen en de cache, maar niet je geïnstalleerde games of winkelaanmeldingen. Daarna start Zero opnieuw.",

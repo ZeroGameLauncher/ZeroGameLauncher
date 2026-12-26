@@ -1230,8 +1230,14 @@
           "help9": "Setările jocurilor"
         },
         "refreshGames": {
+          "allFound": "Toate jocurile au fost găsite.",
           "confirm": "Cu multe jocuri poate dura câteva minute. Jocurile, salvările și setările tale nu se schimbă. Continui?",
-          "description": "Întreabă din nou fiecare magazin ce jocuri sunt instalate și unde. Folosește dacă au fost mutate jocuri."
+          "description": "Întreabă din nou fiecare magazin ce jocuri sunt instalate și unde. Folosește dacă au fost mutate jocuri.",
+          "except": "Toate jocurile au fost găsite, cu excepția:",
+          "noDrive": "Unitatea {{drive}} nu a fost găsită",
+          "notFound": "Nu a fost găsit: {{path}}",
+          "running": "Jocurile tale sunt reîmprospătate și verificate. Vei putea folosi din nou Zero la final.",
+          "unknown": "Zero nu știe unde se află acestea:"
         },
         "resetApp": {
           "help": "Aceasta va elimina toate setările și memoria cache, dar nu și jocurile instalate sau autentificările în magazine. Apoi Zero repornește.",

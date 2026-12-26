@@ -1266,8 +1266,14 @@
           "clearImagesCache": "Tøm hurtigbufferen for bilder"
         },
         "refreshGames": {
+          "allFound": "Alle spill ble funnet.",
           "confirm": "Dette kan ta noen minutter med mange spill. Spillene, lagringene og innstillingene dine endres ikke. Fortsette?",
-          "description": "Spør hver butikk på nytt hvilke spill som er installert og hvor. Bruk dette hvis spill er flyttet."
+          "description": "Spør hver butikk på nytt hvilke spill som er installert og hvor. Bruk dette hvis spill er flyttet.",
+          "except": "Alle spill ble funnet, unntatt:",
+          "noDrive": "Fant ikke stasjonen {{drive}}",
+          "notFound": "Ikke funnet: {{path}}",
+          "running": "Spillene dine oppdateres og kontrolleres. Du kan bruke Zero igjen når dette er ferdig.",
+          "unknown": "Zero vet ikke hvor disse er:"
         },
         "resetApp": {
           "help": "Dette fjerner alle innstillinger og hurtigbufferen, men ikke installerte spill eller butikkpålogginger. Zero starter på nytt etterpå.",

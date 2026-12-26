@@ -1279,8 +1279,14 @@
           "clearImagesCache": "Limpar o cache de imagens"
         },
         "refreshGames": {
+          "allFound": "Todos os jogos foram encontrados.",
           "confirm": "Com muitos jogos, isso pode levar alguns minutos. Seus jogos, saves e configurações não são alterados. Continuar?",
-          "description": "Pergunta de novo a cada loja quais jogos estão instalados e onde. Use se algum jogo foi movido."
+          "description": "Pergunta de novo a cada loja quais jogos estão instalados e onde. Use se algum jogo foi movido.",
+          "except": "Todos os jogos foram encontrados, exceto:",
+          "noDrive": "Unidade {{drive}} não encontrada",
+          "notFound": "Não encontrado: {{path}}",
+          "running": "Seus jogos estão sendo atualizados e verificados. Você poderá usar o Zero de novo quando terminar.",
+          "unknown": "O Zero não sabe onde estão estes:"
         },
         "resetApp": {
           "help": "Isso removerá todas as configurações e o cache, mas não os jogos instalados nem os logins das lojas. Depois, o Zero reinicia.",

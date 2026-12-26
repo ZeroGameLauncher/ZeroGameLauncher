@@ -74,6 +74,7 @@ export default {
   clipboardReadText: makeHandlerInvoker('clipboardReadText'),
   clipboardWriteText: makeListenerCaller('clipboardWriteText'),
   pathExists: makeHandlerInvoker('pathExists'),
+  findMissingPaths: makeHandlerInvoker('findMissingPaths'),
   processShortcut: makeListenerCaller('processShortcut'),
   handleGoToScreen: frontendListenerSlot('openScreen'),
   handleShowDialog: frontendListenerSlot('showDialog'),

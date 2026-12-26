@@ -1944,6 +1944,20 @@ body.gamepad-active
   max-width: 100%;
 }
 
+.Modal__content.gameCheck {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.gameCheckResult {
+  overflow-wrap: anywhere;
+}
+
+.gameCheckResult li + li {
+  margin-top: var(--space-sm);
+}
+
 .Modal__closeButton {
   padding: 8px;
   border: none;

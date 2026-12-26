@@ -18,6 +18,7 @@ import {
   type DMQueueElement,
   type DownloadManagerState,
   type ExtraInfo,
+  type MissingPath,
   type GameAchievement,
   type GameInfo,
   type GameMetadataOverride,
@@ -413,6 +414,7 @@ export interface AsyncIPCFunctions {
   toggleVKD3D: (args: ToolArgs) => Promise<boolean>
   toggleDXVKNVAPI: (args: ToolArgs) => Promise<boolean>
   pathExists: (path: string) => Promise<boolean>
+  findMissingPaths: (paths: string[]) => Promise<MissingPath[]>
   getLaunchOptions: (appName: string, runner: Runner) => Promise<LaunchOption[]>
   getGameOverride: () => Promise<GameOverride>
   getGameSdl: (appName: string) => Promise<SelectiveDownload[]>

@@ -1231,8 +1231,14 @@
           "description": "Yalnız yüklənmiş üz qabıqlarını silir, onlar sonra tədricən yenidən yüklənir."
         },
         "refreshGames": {
+          "allFound": "Bütün oyunlar tapıldı.",
           "confirm": "Oyun çoxdursa, bu bir neçə dəqiqə çəkə bilər. Oyunlarınız, yaddaşlarınız və ayarlarınız dəyişmir. Davam edilsin?",
-          "description": "Hər mağazadan hansı oyunların quraşdırıldığını və harada olduğunu yenidən soruşur. Oyunlar köçürülübsə istifadə edin."
+          "description": "Hər mağazadan hansı oyunların quraşdırıldığını və harada olduğunu yenidən soruşur. Oyunlar köçürülübsə istifadə edin.",
+          "except": "Bütün oyunlar tapıldı, bunlardan başqa:",
+          "noDrive": "{{drive}} diski tapılmadı",
+          "notFound": "Tapılmadı: {{path}}",
+          "running": "Oyunlarınız yenilənir və yoxlanılır. Bitdikdə Zero-dan yenidən istifadə edə bilərsiniz.",
+          "unknown": "Bunların Zero-nun yoxlaya biləcəyi yeri yoxdur:"
         },
         "resetApp": {
           "description": "Zero-nu defolt vəziyyətə qaytarır. Quraşdırılmış oyunlar və mağaza girişləri qalır.",

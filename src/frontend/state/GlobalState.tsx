@@ -23,6 +23,8 @@ import { getGameInfo } from '../helpers'
 import { shouldCloseStopInstallationDialog } from '../helpers/stopInstallation'
 import { t } from 'i18next'
 
+import { gamePaths } from 'common/utils'
+import { GameCheckResult } from 'frontend/components/UI/GameCheck'
 import ContextProvider from './ContextProvider'
 import { openInstallGameModal } from './InstallGameModal'
 import { clearInstallProgress } from './InstallProgress'
@@ -86,6 +88,7 @@ type StateProps = { [K in StoreKey]: Fields<ContextType[K]> } & Pick<
   | 'isLinuxArm'
   | 'refreshing'
   | 'refreshingInTheBackground'
+  | 'isCheckingGames'
   | 'currentCustomCategories'
   | 'theme'
   | 'isFullscreen'
@@ -285,6 +288,7 @@ class GlobalState extends PureComponent<Props> {
     connectivity: { status: 'offline', retryIn: 0 },
     sideloadedLibrary: loadSideloaded(),
     dialogModalOptions: { showDialog: false },
+    isCheckingGames: false,
     hideChangelogsOnStartup: globalSettings?.hideChangelogsOnStartup || false,
     disableDiscounts: globalSettings?.disableDiscounts || false,
     lastChangelogShown: JSON.parse(storage.getItem('last_changelog') || 'null'),
@@ -798,6 +802,44 @@ class GlobalState extends PureComponent<Props> {
     }
   }
 
+  checkGames = async (game?: GameInfo) => {
+    this.setState({ isCheckingGames: true })
+    try {
+      // The game of a link can be in the list of a store
+      const isLinkOrAll = !game || game.runner === 'sideload'
+      await this.refreshLibrary({ library: isLinkOrAll ? 'all' : game.runner })
+
+      const installed = [
+        ...storeKeys.flatMap((store) => loadLibrary(store)),
+        ...loadSideloaded()
+      ].filter(
+        ({ is_installed, install, thirdPartyManagedApp }) =>
+          is_installed &&
+          !install.is_dlc &&
+          !thirdPartyManagedApp &&
+          install.platform !== 'Browser'
+      )
+      const games = game
+        ? [
+            installed.find(
+              ({ app_name, runner }) =>
+                app_name === game.app_name && runner === game.runner
+            ) ?? game
+          ]
+        : installed
+      const missing = await window.api.findMissingPaths(
+        games.flatMap(gamePaths)
+      )
+      this.handleShowDialogModal({
+        title: t('settings.advanced.title.refreshGames'),
+        message: <GameCheckResult games={games} missing={missing} />,
+        buttons: [{ text: t('box.ok') }]
+      })
+    } finally {
+      this.setState({ isCheckingGames: false })
+    }
+  }
+
   private runRefreshes = async (first: RefreshOptions) => {
     let options: RefreshOptions | undefined = first
     while (options) {
@@ -1214,6 +1256,7 @@ class GlobalState extends PureComponent<Props> {
           setLanguage: this.setLanguage,
           isRTL,
           refreshLibrary: this.refreshLibrary,
+          checkGames: this.checkGames,
           hiddenGames: this.keep('hiddenGames', {
             list: hiddenGames,
             shown: shownGames,

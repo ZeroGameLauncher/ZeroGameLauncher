@@ -1261,8 +1261,14 @@
           "clearImagesCache": "Xóa bộ nhớ đệm hình ảnh"
         },
         "refreshGames": {
+          "allFound": "Đã tìm thấy tất cả trò chơi.",
           "confirm": "Việc này có thể mất vài phút nếu có nhiều trò chơi. Trò chơi, bản lưu và cài đặt của bạn không thay đổi. Tiếp tục?",
-          "description": "Hỏi lại từng cửa hàng xem trò chơi nào đã được cài đặt và ở đâu. Dùng khi trò chơi đã được di chuyển."
+          "description": "Hỏi lại từng cửa hàng xem trò chơi nào đã được cài đặt và ở đâu. Dùng khi trò chơi đã được di chuyển.",
+          "except": "Đã tìm thấy tất cả trò chơi, ngoại trừ:",
+          "noDrive": "Không tìm thấy ổ đĩa {{drive}}",
+          "notFound": "Không tìm thấy: {{path}}",
+          "running": "Trò chơi của bạn đang được làm mới và kiểm tra. Bạn có thể dùng lại Zero khi hoàn tất.",
+          "unknown": "Zero không biết những trò chơi này ở đâu:"
         },
         "resetApp": {
           "help": "Thao tác này sẽ xóa tất cả cài đặt và bộ nhớ đệm nhưng không xóa trò chơi đã cài đặt hoặc đăng nhập cửa hàng. Sau đó Zero sẽ khởi động lại.",

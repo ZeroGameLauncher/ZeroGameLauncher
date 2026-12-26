@@ -1259,8 +1259,14 @@
           "description": "Scriosann sé na sonraí cluiche, siopa agus brabhsálaí atá i dtaisce, ionas go bhfaighidh Zero arís iad. Fanann do chluichí, do shonraí logála isteach agus do shocruithe slán."
         },
         "refreshGames": {
+          "allFound": "Aimsíodh gach cluiche.",
           "confirm": "D'fhéadfadh sé seo cúpla nóiméad a thógáil le go leor cluichí. Ní athraítear do chluichí, do shábhálacha ná do shocruithe. Lean ar aghaidh?",
-          "description": "Fiafraíonn sé de gach siopa arís cé na cluichí atá suiteáilte agus cá háit. Úsáid é má bogadh cluichí."
+          "description": "Fiafraíonn sé de gach siopa arís cé na cluichí atá suiteáilte agus cá háit. Úsáid é má bogadh cluichí.",
+          "except": "Aimsíodh gach cluiche, ach amháin:",
+          "noDrive": "Níor aimsíodh an tiomántán {{drive}}",
+          "notFound": "Níor aimsíodh: {{path}}",
+          "running": "Tá do chluichí á n-athnuachan agus á seiceáil. Beidh tú in ann Zero a úsáid arís ina dhiaidh sin.",
+          "unknown": "Níl a fhios ag Zero cá bhfuil siad seo:"
         },
         "resetApp": {
           "help": "Bainfidh sé seo na socruithe agus an taisce go léir, ach ní bhainfidh sé do chluichí suiteáilte ná do logálacha isteach siopa. Atosóidh Zero ina dhiaidh sin.",

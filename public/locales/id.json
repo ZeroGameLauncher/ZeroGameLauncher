@@ -1265,8 +1265,14 @@
           "resetApp": "Setel Ulang Zero"
         },
         "refreshGames": {
+          "allFound": "Semua gim ditemukan.",
           "confirm": "Ini bisa memakan beberapa menit jika gim banyak. Gim, simpanan, dan pengaturan Anda tidak berubah. Lanjutkan?",
-          "description": "Menanyakan lagi ke setiap toko gim mana yang terpasang dan di mana. Gunakan jika gim telah dipindahkan."
+          "description": "Menanyakan lagi ke setiap toko gim mana yang terpasang dan di mana. Gunakan jika gim telah dipindahkan.",
+          "except": "Semua gim ditemukan, kecuali:",
+          "noDrive": "Drive {{drive}} tidak ditemukan",
+          "notFound": "Tidak ditemukan: {{path}}",
+          "running": "Gim Anda sedang disegarkan dan diperiksa. Zero dapat digunakan lagi setelah selesai.",
+          "unknown": "Zero tidak tahu lokasi gim berikut:"
         },
         "resetApp": {
           "help": "Ini akan menghapus semua pengaturan dan cache, tetapi tidak menghapus gim yang terinstal atau login toko Anda. Zero dimulai ulang setelahnya.",

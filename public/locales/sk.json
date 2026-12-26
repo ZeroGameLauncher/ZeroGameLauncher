@@ -1130,8 +1130,14 @@
           "description": "Vymaže iba stiahnuté obálky, ktoré sa potom postupne stiahnu znova."
         },
         "refreshGames": {
+          "allFound": "Všetky hry sa našli.",
           "confirm": "Pri mnohých hrách to môže trvať niekoľko minút. Vaše hry, uložené pozície a nastavenia sa nezmenia. Pokračovať?",
-          "description": "Znova sa opýta každého obchodu, ktoré hry sú nainštalované a kde. Použite, ak boli hry presunuté."
+          "description": "Znova sa opýta každého obchodu, ktoré hry sú nainštalované a kde. Použite, ak boli hry presunuté.",
+          "except": "Všetky hry sa našli, okrem:",
+          "noDrive": "Disk {{drive}} sa nenašiel",
+          "notFound": "Nenájdené: {{path}}",
+          "running": "Vaše hry sa obnovujú a kontrolujú. Po dokončení môžete Zero znova používať.",
+          "unknown": "Zero nevie, kde sú tieto hry:"
         },
         "resetApp": {
           "description": "Vráti Zero do predvoleného stavu. Nainštalované hry a prihlásenia do obchodov zostanú.",

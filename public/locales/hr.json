@@ -1220,8 +1220,14 @@
           "description": "Briše samo preuzete naslovnice, koje se zatim postupno ponovno preuzimaju."
         },
         "refreshGames": {
+          "allFound": "Sve su igre pronađene.",
           "confirm": "Uz mnogo igara ovo može potrajati nekoliko minuta. Vaše igre, spremljene igre i postavke ne mijenjaju se. Nastaviti?",
-          "description": "Ponovno pita svaku trgovinu koje su igre instalirane i gdje. Koristite kada su igre premještene."
+          "description": "Ponovno pita svaku trgovinu koje su igre instalirane i gdje. Koristite kada su igre premještene.",
+          "except": "Sve su igre pronađene, osim:",
+          "noDrive": "Disk {{drive}} nije pronađen",
+          "notFound": "Nije pronađeno: {{path}}",
+          "running": "Vaše se igre osvježavaju i provjeravaju. Zero možete ponovno koristiti kada završi.",
+          "unknown": "Zero ne zna gdje se nalaze ove igre:"
         },
         "resetApp": {
           "description": "Vraća Zero na zadane postavke. Instalirane igre i prijave u trgovine ostaju.",

@@ -1272,8 +1272,14 @@
           "resetApp": "Reimposta Zero"
         },
         "refreshGames": {
+          "allFound": "Tutti i giochi sono stati trovati.",
           "confirm": "Con molti giochi può richiedere alcuni minuti. Giochi, salvataggi e impostazioni non vengono modificati. Continuare?",
-          "description": "Chiede di nuovo a ogni negozio quali giochi sono installati e dove. Da usare se dei giochi sono stati spostati."
+          "description": "Chiede di nuovo a ogni negozio quali giochi sono installati e dove. Da usare se dei giochi sono stati spostati.",
+          "except": "Tutti i giochi sono stati trovati, tranne:",
+          "noDrive": "Unità {{drive}} non trovata",
+          "notFound": "Non trovato: {{path}}",
+          "running": "I tuoi giochi vengono aggiornati e controllati. Al termine potrai usare di nuovo Zero.",
+          "unknown": "Zero non sa dove si trovano questi:"
         },
         "resetApp": {
           "help": "Saranno rimosse tutte le impostazioni e la cache, ma non i giochi installati né gli accessi ai negozi. In seguito Zero si riavvia.",

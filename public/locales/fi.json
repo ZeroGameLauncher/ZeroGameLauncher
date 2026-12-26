@@ -1286,8 +1286,14 @@
           "clearImagesCache": "Tyhjennä kuvien välimuisti"
         },
         "refreshGames": {
+          "allFound": "Kaikki pelit löytyivät.",
           "confirm": "Tämä voi kestää muutaman minuutin, jos pelejä on paljon. Pelisi, tallennuksesi ja asetuksesi eivät muutu. Jatketaanko?",
-          "description": "Kysyy jokaiselta kaupalta uudelleen, mitkä pelit on asennettu ja minne. Käytä tätä, jos pelejä on siirretty."
+          "description": "Kysyy jokaiselta kaupalta uudelleen, mitkä pelit on asennettu ja minne. Käytä tätä, jos pelejä on siirretty.",
+          "except": "Kaikki pelit löytyivät, paitsi:",
+          "noDrive": "Asemaa {{drive}} ei löytynyt",
+          "notFound": "Ei löytynyt: {{path}}",
+          "running": "Pelejäsi päivitetään ja tarkistetaan. Voit käyttää Zeroa taas, kun tämä on valmis.",
+          "unknown": "Zero ei tiedä, missä nämä ovat:"
         },
         "resetApp": {
           "help": "Tämä poistaa kaikki asetukset ja välimuistin, mutta ei asennettuja pelejä eikä kauppojen kirjautumisia. Zero käynnistyy sen jälkeen uudelleen.",

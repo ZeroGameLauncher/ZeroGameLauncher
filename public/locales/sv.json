@@ -1286,8 +1286,14 @@
           "clearImagesCache": "Rensa bildcache"
         },
         "refreshGames": {
+          "allFound": "Alla spel hittades.",
           "confirm": "Det kan ta några minuter med många spel. Dina spel, sparfiler och inställningar ändras inte. Fortsätta?",
-          "description": "Frågar varje butik igen vilka spel som är installerade och var. Använd det om spel har flyttats."
+          "description": "Frågar varje butik igen vilka spel som är installerade och var. Använd det om spel har flyttats.",
+          "except": "Alla spel hittades, utom:",
+          "noDrive": "Enheten {{drive}} hittades inte",
+          "notFound": "Hittades inte: {{path}}",
+          "running": "Dina spel uppdateras och kontrolleras. Du kan använda Zero igen när det är klart.",
+          "unknown": "Zero vet inte var dessa finns:"
         },
         "resetApp": {
           "help": "Alla inställningar och cachen tas bort, men installerade spel och butiksinloggningar behålls. Zero startar sedan om.",

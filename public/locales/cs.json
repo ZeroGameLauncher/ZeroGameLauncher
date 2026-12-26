@@ -1291,8 +1291,14 @@
           "description": "Vymaže data her, obchodů a prohlížeče uložená v mezipaměti, aby je Zero znovu načetl. Vaše hry, přihlašovací údaje a nastavení zůstanou zachovány."
         },
         "refreshGames": {
+          "allFound": "Všechny hry byly nalezeny.",
           "confirm": "U mnoha her to může trvat několik minut. Vaše hry, uložené pozice a nastavení se nezmění. Pokračovat?",
-          "description": "Znovu se zeptá každého obchodu, které hry jsou nainstalované a kde. Použijte, pokud byly hry přesunuty."
+          "description": "Znovu se zeptá každého obchodu, které hry jsou nainstalované a kde. Použijte, pokud byly hry přesunuty.",
+          "except": "Všechny hry byly nalezeny, kromě:",
+          "noDrive": "Disk {{drive}} nebyl nalezen",
+          "notFound": "Nenalezeno: {{path}}",
+          "running": "Vaše hry se obnovují a kontrolují. Až to skončí, můžete Zero znovu používat.",
+          "unknown": "Zero neví, kde jsou tyto hry:"
         },
         "resetApp": {
           "help": "Tato akce odstraní všechna nastavení a mezipaměť, ale neodstraní nainstalované hry ani přihlášení do obchodů. Zero se poté restartuje.",

@@ -993,8 +993,14 @@
           "clearImagesCache": "Išvalyti vaizdų podėlį"
         },
         "refreshGames": {
+          "allFound": "Visi žaidimai rasti.",
           "confirm": "Jei žaidimų daug, tai gali užtrukti kelias minutes. Jūsų žaidimai, išsaugojimai ir nustatymai nesikeičia. Tęsti?",
-          "description": "Iš naujo klausia kiekvienos parduotuvės, kurie žaidimai įdiegti ir kur. Naudokite, jei žaidimai buvo perkelti."
+          "description": "Iš naujo klausia kiekvienos parduotuvės, kurie žaidimai įdiegti ir kur. Naudokite, jei žaidimai buvo perkelti.",
+          "except": "Visi žaidimai rasti, išskyrus:",
+          "noDrive": "Diskas {{drive}} nerastas",
+          "notFound": "Nerasta: {{path}}",
+          "running": "Jūsų žaidimai atnaujinami ir tikrinami. Baigus vėl galėsite naudotis Zero.",
+          "unknown": "Zero nežino, kur yra šie žaidimai:"
         },
         "resetApp": {
           "help": "Bus pašalinti visi nustatymai ir podėlis, bet ne įdiegti žaidimai ar prisijungimai prie parduotuvių. Po to „Zero“ bus paleista iš naujo.",

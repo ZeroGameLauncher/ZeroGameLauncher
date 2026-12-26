@@ -1706,8 +1706,14 @@
           "description": "Drops only the downloaded cover artwork so it is re-downloaded, with rate limiting."
         },
         "refreshGames": {
+          "allFound": "All games were found.",
           "confirm": "This can take a few minutes with many games. Your games, saves and settings are not changed. Continue?",
-          "description": "Asks every store again which games are installed and where. Use it when games were moved."
+          "description": "Asks every store again which games are installed and where. Use it when games were moved.",
+          "except": "All games were found, except:",
+          "noDrive": "Drive {{drive}} not found",
+          "notFound": "Not found: {{path}}",
+          "running": "Your games are being refreshed and checked. You can use Zero again when this is done.",
+          "unknown": "Zero does not know where these are:"
         },
         "resetApp": {
           "description": "Restores Zero to its defaults. Installed games and store logins are kept.",

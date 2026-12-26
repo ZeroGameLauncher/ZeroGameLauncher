@@ -1284,8 +1284,14 @@
           "clearImagesCache": "Képek gyorsítótárának törlése"
         },
         "refreshGames": {
+          "allFound": "Minden játék megvan.",
           "confirm": "Sok játéknál ez néhány percig tarthat. A játékaid, mentéseid és beállításaid nem változnak. Folytatod?",
-          "description": "Újra megkérdezi minden áruháztól, mely játékok vannak telepítve és hol. Akkor hasznos, ha játékokat helyeztek át."
+          "description": "Újra megkérdezi minden áruháztól, mely játékok vannak telepítve és hol. Akkor hasznos, ha játékokat helyeztek át.",
+          "except": "Minden játék megvan, kivéve:",
+          "noDrive": "A(z) {{drive}} meghajtó nem található",
+          "notFound": "Nem található: {{path}}",
+          "running": "A játékaid frissítése és ellenőrzése folyik. Utána újra használhatod a Zerót.",
+          "unknown": "A Zero nem tudja, hol vannak ezek:"
         },
         "resetApp": {
           "help": "Ez eltávolítja az összes beállítást és a gyorsítótárat, de a telepített játékokat és az áruházi bejelentkezéseket nem. Ezután a Zero újraindul.",
