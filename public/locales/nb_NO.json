@@ -23,7 +23,7 @@
       "anticheats": "Anti-juks",
       "reference": "Referanse",
       "source": "Kilde",
-      "title": "Dette spillet inkluderer anticheat-programvare",
+      "title": "Dette spillet inkluderer anti-juks-programvare",
       "multiplayer_may_not_work": "Flerspillerfunksjoner kan være utilgjengelige på grunn av avvist eller ødelagt støtte for anti-juks.",
       "fortnite_linux": {
         "body": "Epic har slått på Easy Anti-Cheat for Linux i Fortnite. Fortnite kjører i Zero via Proton på systemer som oppfyller Epics krav: Secure Boot (med nøklene til distribusjonen din), TPM 2.0 og IOMMU slått på.",
@@ -33,7 +33,7 @@
         "title": "Fortnite på Linux (beta)",
         "tracker_note": "AreWeAntiCheatYet kan fortsatt oppgi at Fortnite ikke støttes."
       },
-      "removed": "Antijuks fjernet"
+      "removed": "Anti-juks fjernet"
     },
     "app-update": {
       "available": "Oppdater Zero",
@@ -50,8 +50,8 @@
     },
     "box": {
       "cache-cleared": {
-        "message": "Zero-hurtiglager tømt.",
-        "title": "Hurtiglager tømt"
+        "message": "Zeros hurtigbuffer er tømt.",
+        "title": "Hurtigbufferen er tømt"
       },
       "choose": "Velg",
       "choose-egs-prefix": "Velg Wine-prefiks der EGS er installert",
@@ -59,13 +59,13 @@
       "choose-legendary-binary": "Velg kjørbar Legendary-fil",
       "customWine": "Velg kjørbar Wine- eller Proton-fil",
       "default-install-path": "Velg forvalgt installasjonssted",
-      "default-steam-path": "Steam-sti.",
+      "default-steam-path": "Velg Steam-mappen",
       "downloadNow": "Last ned nå",
       "error": {
         "add": {
           "steam": {
             "body": "Å legge til {{game}} til Steam mislyktes med:{{newLine}} {{error}}",
-            "title": "Feil ved å legge til"
+            "title": "Feil ved å legge til spillet i Steam"
           }
         },
         "credentials": {
@@ -85,7 +85,7 @@
         "launchAborted": "Oppstart avbrutt",
         "title": "Feil",
         "uncaught-exception": {
-          "message": "En ukjent feil oppsto:{{newLine}}{{error}}{{newLine}}{{newLine}} Rapporter feilen på Github-en vår.",
+          "message": "En ukjent feil oppsto:{{newLine}}{{error}}{{newLine}}{{newLine}} Rapporter feilen på GitHub-siden vår.",
           "title": "Ufanget unntak skjedde!"
         },
         "winetricks": {
@@ -171,9 +171,9 @@
       },
       "warning": {
         "epic": {
-          "import": "Epic Servers har stor driftsstans akkurat nå, spillet kan ikke importeres!",
-          "install": "Epic Servers har stor driftsstans akkurat nå, spillet kan ikke installeres!",
-          "update": "Epic Servers har stor driftsstans akkurat nå, spillet kan ikke oppdateres!"
+          "import": "Epics servere har stor driftsstans akkurat nå, spillet kan ikke importeres!",
+          "install": "Epics servere har stor driftsstans akkurat nå, spillet kan ikke installeres!",
+          "update": "Epics servere har stor driftsstans akkurat nå, spillet kan ikke oppdateres!"
         },
         "title": "Advarsel",
         "wine-change": {
@@ -303,7 +303,7 @@
     },
     "epic": {
       "offline-notification-body": "Nettjenester fungerer kanskje ikke fullt ut siden Epic Games-servere er offline!",
-      "offline-notification-title": "frakoblet"
+      "offline-notification-title": "Frakoblet"
     },
     "error": {
       "back-to-library": "Tilbake til biblioteket",
@@ -379,7 +379,7 @@
     "globalSettings": "Globale innstillinger",
     "header": {
       "show_favourites_only": "Vis kun favoritter",
-      "filters": "Filtrer",
+      "filters": "Filtre",
       "show_installed_only": "Vis bare installerte",
       "categories": "Kategorier",
       "no_categories": "Ingen egendefinerte kategorier. Legg til kategorier ved hjelp av hver enkelt spillmeny.",
@@ -428,8 +428,8 @@
       "sync": {
         "part1": "Zero prøver å gjette riktig lagringsmappe, og dette vil fungere i de fleste tilfeller. I tilfelle mappen er feil, bruk overstyringsboksen for å endre den.",
         "part2": "Hvis du endrer prefiksmappen for Wine eller Proton, må du sjekke banen på nytt siden Proton bruker et annet prefiks (/pfx) og brukernavn (steamuser). Så du kan enkelt slette den gjeldende banen, gå ut av siden med synkroniseringsinnstillinger og komme tilbake igjen for Zero å gjette mappen en gang til med riktig prefiks.",
-        "part3": "Manuell synkronisering: Velg Last ned for å laste ned spill som er lagret i nettskyen. Last opp for å laste opp de lokale til skyen. Tving nedlasting og Tving opplasting vil ignorere versjonen som er lokalt eller på skyen.",
-        "part4": "Synkroniser lagrer Automatisk vil synkronisere lagrene hver gang du starter et spill og etter endt spill."
+        "part3": "Manuell synkronisering: Velg «Last ned» for å hente lagringene fra skyen, eller «Last opp» for å sende de lokale til skyen. «Tving nedlasting» og «Tving opplasting» tar ikke hensyn til hvilken versjon som er nyest.",
+        "part4": "«Autosynkroniser lagringsfiler» synkroniserer lagringene hver gang du starter et spill og når du er ferdig med å spille."
       },
       "vkd3d": "VKD3D er et Vulkan-basert translasjonslag for DirectX 12-spill. Aktivering kan forbedre kompatibiliteten betraktelig. Har ingen effekt på eldre DirectX-spill.",
       "wine": {
@@ -476,14 +476,14 @@
       "dxfpslimit": "Setter en maksgrense for bildehastighet for DirectX-spill (9-12)",
       "advertiseAvxForRosetta": "Skrur på AVX-instruksjoner når Windows-spill kjøres gjennom Rosetta på Apple Silicon Mac-er. Dette kan være nødvendig for enkelte spill som Death Stranding som trenger AVX for å fungere.",
       "download_proton_steam": "Med dette skrudd på vil GE-Proton bli lastet ned direkte til mappen med Steam-kompatibilitetsverktøy fremfor den vanlige for Zero. GE-Proton vil bruke mappen angitt i «Standard Steam-bane»-innstillingen.",
-      "wine-wayland": "Den eksperimentelle Wine-Wayland-driveren lar spill kjøre uten mellomlag med Wayland-visningsprotokollen. Noen spill fungerer ikke med denne driveren.",
-      "WoW64": "Wine WoW64-modusen lar 32-bit Windows-spill kjøre under 64-bit Wine. Å skru det på kan forbedre ytelse, men det kan også forhindre eldre 32-bit-spill i å fungere riktig.",
+      "wine-wayland": "Wine-Wayland-driveren lar spill kjøre direkte med Wayland-visningsprotokollen. Den er fortsatt eksperimentell, og noen spill fungerer kanskje ikke. GE-Proton og Proton-CachyOS bruker PROTON_ENABLE_WAYLAND til dette, mens Valve Proton kan ignorere det.",
+      "WoW64": "Den nye WoW64-modusen kjører 32-biters Windows-spill i et 64-biters Wine-prefiks uten 32-biters systembiblioteker. Den støttes fullt ut i Wine 11, men må fortsatt slås på i Proton.",
       "nvidiaprime": {
         "details": "Bruk dedikert grafikkort til å gjengi spill på multi-GPU-systemer. Bare nødvendig på bærbare eller stasjonære gaming-maskiner som bruker en egen GPU for gjengivelse (NVIDIA Optimus, AMD Dynamic Switchable Graphics)",
         "link": "Se flere detaljer på wikien vår"
       },
       "hide-window-on-protocol-launch": "Holder Zero-vinduet skjult når et spill startes fra en ekstern snarvei, som «Legg til i Steam»-funksjonen.",
-      "aureliaLinuxRuntime": "Aurelia kjører Steam-spill i den samme containeren som Steam ville brukt. Velg et annet kjøremiljø, eller ingen for å kjøre spillet direkte på systemet. Gjelder fra neste oppstart.",
+      "aureliaLinuxRuntime": "Aurelia kjører Steam-spill i den samme containeren som Steam ville brukt. Velg et annet kjøremiljø, eller «Ingen» for å kjøre spillet direkte på systemet. Gjelder fra neste oppstart.",
       "backupSaves": "Sikkerhetskopiene er inkrementelle og lagres i mappen Saves_Backup i standard installasjonssti",
       "custom_themes_path": "Ikke bruk CSS-filer fra kilder du ikke stoler på.",
       "disableNTSync": "NTSync slås automatisk på for kjerner fra og med 6.14. Å slå det av er bare nyttig ved feilsøking av enkelte spill.",
@@ -503,7 +503,7 @@
         "version": "Zero-versjon"
       },
       "save-sync": {
-        "searching": "Prøver å finne riktig savemappe (klikk for å avbryte)"
+        "searching": "Prøver å finne riktig lagringsmappe (klikk for å avbryte)"
       },
       "settings": "Innstillinger lagres automatisk",
       "version": "Wine-versjon"
@@ -515,7 +515,7 @@
         "message": "Wine bruker det som kalles WINEPREFIX for å kapsle inn Windows-applikasjoner. Dette prefikset inneholder Wine-konfigurasjonsfilene og en reproduksjon av filhierarkiet til C: (hoveddisken på et Windows-operativsystem). I denne reproduksjonen av C:-stasjonen, lagres spillagringsfiler og avhengigheter installert via winetricks."
       },
       "wine-path-invalid": "Wine-stien er ugyldig. Velg en annen.",
-      "wine-path-none-found": "Ingen Wine-versjon ble funnet, last ned en i Wine-administrering",
+      "wine-path-none-found": "Ingen Wine-versjon ble funnet, last ned en i Wine-behandleren",
       "steam-wineprefix": "Proton har prefikset i en pfx-mappe inni denne mappen. La feltet stå tomt for å bruke mappen Steam bruker for spillet, i Steam-biblioteket det er installert i."
     },
     "install": {
@@ -553,11 +553,11 @@
     },
     "login": {
       "alternative_method": "Alternativ innloggingsmetode",
-      "message": "Logg inn med plattformen din. Du kan være innlogget i flere plattformer samtidig.",
-      "old-mac": "MacOS-versjonen din er {{version}}. macOS 12 eller nyere kreves for å logge på.",
+      "message": "Logg inn i alle butikkene der du har en konto for å se alle spillene dine i biblioteket. Du kan være innlogget i alle samtidig.",
+      "old-mac": "macOS-versjonen din er {{version}}. macOS 12 eller nyere kreves for å logge på.",
       "button": "Logg inn",
       "logout_confirm": {
-        "title": "Logg ut",
+        "title": "Logge ut?",
         "message": "Er du sikker på at du vil logge ut av {{store}}?"
       },
       "browse_store": "Gå til butikken",
@@ -587,17 +587,17 @@
       "finished": {
         "add": {
           "steam": {
-            "corrupt": "{{game}} kunne ikke legges til alle Steam-brukere som ble funnet. Se logger for mer info. En omstart av Steam er nødvendig, endringer trer i kraft.",
-            "success": "{{game}} ble lagt til Steam. En omstart av Steam er nødvendig, endringer trer i kraft.",
-            "title": "Lagt til Steam",
+            "corrupt": "{{game}} kunne ikke legges til for alle Steam-brukere som ble funnet. Se loggene for mer informasjon. Start Steam på nytt for at endringene skal tre i kraft.",
+            "success": "{{game}} ble lagt til i Steam. Start Steam på nytt for at endringene skal tre i kraft.",
+            "title": "Lagt til i Steam",
             "success-no-restart": "{{game}} ble lagt til i Steam.",
             "already": "{{game}} er allerede lagt til i Steam."
           }
         },
         "remove": {
           "steam": {
-            "corrupt": "{{game}} kunne ikke fjernes fra alle Steam-brukere som ble funnet. Se logger for mer info. En omstart av Steam er nødvendig, endringer trer i kraft.",
-            "success": "{{game}} ble fjernet fra Steam. En omstart av Steam er nødvendig, endringer trer i kraft.",
+            "corrupt": "{{game}} kunne ikke fjernes for alle Steam-brukere som ble funnet. Se loggene for mer informasjon. Start Steam på nytt for at endringene skal tre i kraft.",
+            "success": "{{game}} ble fjernet fra Steam. Start Steam på nytt for at endringene skal tre i kraft.",
             "title": "Fjernet fra Steam",
             "success-no-restart": "{{game}} ble fjernet fra Steam."
           }
@@ -616,13 +616,13 @@
       "moved": "Flytting fullført",
       "moving": "Flytter spill",
       "refresh": {
-        "error": "Kunne ikke hente utgivelser fra oppstrøms, kanskje på grunn av Github API-begrensninger! Prøv igjen senere."
+        "error": "Kunne ikke hente utgivelser fra oppstrøms, kanskje på grunn av GitHub API-begrensninger! Prøv igjen senere."
       },
       "uninstalled": "Avinstallert",
       "update": {
-        "canceled": "Oppgradering avbrutt",
-        "finished": "Oppgradering fullført",
-        "started": "Oppgradering startet",
+        "canceled": "Oppdatering avbrutt",
+        "finished": "Oppdatering fullført",
+        "started": "Oppdatering startet",
         "failed": "Oppdatering mislyktes",
         "paused": "Oppdatering satt på pause"
       },
@@ -658,31 +658,31 @@
         "info": "Angi miljøvariabler som skal legges til kommandoen.",
         "add_new": "Legg til ny variabel",
         "bulk_edit": "Rediger flere samtidig",
-        "bulk_edit_error": "Noen variabler er stilt feil. Sjekk at alle linjer bruker NØKKEL=VERDI-formatet.",
+        "bulk_edit_error": "Noen variabler er stilt feil. Sjekk at alle linjer bruker NAVN=VERDI-formatet.",
         "clear_all_confirm": "Er du sikker på at du vil slette alle miljøvariabler?"
       },
       "gameargs": {
-        "placeholder": "Legg inn Launcher-argumentene her",
+        "placeholder": "Skriv inn startprogrammets argumenter her",
         "title": "Spillargumenter (følger kommandoen som starter spillet)",
         "error": {
           "env": "Miljøvariabler må være konfigurert i tabellen under.",
-          "command": "%command% syntaksen fra Steam er ikke gyldig som spillparametre."
+          "command": "%command%-syntaksen fra Steam er ikke gyldig som spillargument."
         }
       },
       "quote-args-with-spaces": "Advarsel: Sett argumenter med mellomrom i anførselstegn! For eksempel: \"bane/med mellomrom/\"",
       "wrapper": {
         "args": "Argumenter",
-        "arguments_example": "Argument eksempel: --arg; --extra-file=\"filbane/ med/mellomrom\"",
+        "arguments_example": "Argumenteksempel: --arg; --extra-file=\"filbane/ med/mellomrom\"",
         "exe": "Innpakning",
-        "placeHolderKey": "Ny wrapper",
+        "placeHolderKey": "Ny innpakning",
         "placeHolderValue": "Innpakningsargumenter",
-        "title": "Wrapper kommando:"
+        "title": "Innpakningskommando:"
       },
       "gamescope": {
         "additionalOptions": "Ytterlige alternativer",
-        "fpsLimiterNoFocus": "FPS begrenser (Ingen fokus)",
+        "fpsLimiterNoFocus": "FPS-begrenser (uten fokus)",
         "nis": "NVIDIA-bildeskala (NIS)",
-        "fpsLimiter": "FPS begrenser",
+        "fpsLimiter": "FPS-begrenser",
         "fullscreen": "Fullskjerm",
         "gameHeight": "Spillhøyde",
         "gameWidth": "Spillbredde",
@@ -699,18 +699,18 @@
     },
     "other": {
       "gogdl-version": "GOGDL-versjon: ",
-      "nile-version": "Nile versjon: ",
+      "nile-version": "Nile-versjon: ",
       "aurelia-version": "Aurelia-versjon: ",
       "legendary-version": "Legendary-versjon: "
     },
     "placeholder": {
-      "alt-gogdl-bin": "Bruker innebygd GOGDL binær...",
-      "alt-legendary-bin": "Bruker innebygd Legendary binær...",
+      "alt-gogdl-bin": "Bruker innebygd GOGDL...",
+      "alt-legendary-bin": "Bruker innebygd Legendary...",
       "custom_themes_path": "Velg stien for å søke etter egendefinerte CSS-filer",
       "dxvkfpsvalue": "Positive heltallsverdier (30, 60, ...)",
       "egs-prefix": "Prefiks der EGS er installert",
       "prefered_language": "2-tegns- eller 4-tegnskode (dvs.: «fr» eller «pt-BR»)",
-      "alt-nile-bin": "Bruker innebygd Nile binær...",
+      "alt-nile-bin": "Bruker innebygd Nile...",
       "umuGameId": "La stå tomt for å bruke verdien fra UMU-databasen",
       "alt-aurelia-bin": "Bruker innebygd Aurelia..."
     },
@@ -741,11 +741,11 @@
     "setting": {
       "adddesktopshortcuts": "Legg til skrivebordssnarveier automatisk",
       "addgamestostartmenu": "Legg til spill på startmenyen automatisk",
-      "addgamestosteam": "Legg spill til Steam automatisk",
-      "alt-gogdl-bin": "Velg en alternativ GOGDL-binær du vil bruke",
+      "addgamestosteam": "Legg spill til i Steam automatisk",
+      "alt-gogdl-bin": "Velg en alternativ kjørbar fil for GOGDL",
       "autodxvk": "Installer/oppdater DXVK automatisk i prefikset",
       "autosync": "Autosynkroniser lagringsfiler",
-      "autovkd3d": "Autoinstaller/oppdater VKD3D på prefiks",
+      "autovkd3d": "Installer/oppdater VKD3D automatisk i prefikset",
       "change-target-exe": "Velg en alternativ EXE å kjøre",
       "crossover-version": "Crossover/Wine-versjon",
       "custom_themes_path": "Sti til egendefinerte temaer",
@@ -757,7 +757,7 @@
       "discordRPC": "Aktiver Discord Rich Presence",
       "download-no-https": "Last ned spill uten HTTPS (nyttig for CDN-er, f.eks. LanCache)",
       "egs-sync": "Synkroniser med installert Epic Games",
-      "enableFSRHack": "Aktiver FSR Hack (Wine-versjonen må støtte det)",
+      "enableFSRHack": "Wine FSR 1 (fshack, bare X11)",
       "eosOverlay": {
         "cancelInstall": "Avbryt",
         "checkForUpdates": "Se etter oppdateringer",
@@ -779,10 +779,10 @@
         "updating": "Oppdaterer...",
         "description": "Epics overlegg i spillet, som enkelte Epic-titler krever for venner og prestasjoner"
       },
-      "esync": "Aktiver Esync",
+      "esync": "Aktiver Esync (eldre)",
       "exit-to-tray": "Avslutt til systemkurv",
-      "FsrSharpnessStrenght": "FSR Skarphet Styrke",
-      "fsync": "Aktiver Fsync",
+      "FsrSharpnessStrenght": "Styrke på FSR-skarphet",
+      "fsync": "Fsync som reserve",
       "gamemode": "Bruk GameMode (Feral Game Mode må installeres)",
       "hideChangelogsOnStartup": "Ikke vis endringslogger ved oppstart",
       "language": "Velg programspråk",
@@ -802,7 +802,7 @@
           "error": {
             "content": "Klarte ikke å laste opp loggfilen. Sjekk Zero sin generelle logg for detaljer",
             "title": "Opplasting feilet",
-            "manual_upload": "Klikk «VIS LOGGFIL I MAPPE»-knappen og last opp «launch.log»-filen manuelt til en fildelingstjeneste."
+            "manual_upload": "Klikk «Vis loggfil i mappe»-knappen og last opp «launch.log»-filen manuelt til en fildelingstjeneste."
           },
           "header": "Opplastede loggfiler",
           "uploading": {
@@ -843,7 +843,7 @@
         "instructions": "Opprett en sak på GitHub, beskriv hva som skjedde og hva du forventet, og legg ved loggen til spillet eller startprogrammet.",
         "wrap-lines": "Bryt lange linjer"
       },
-      "mangohud": "Aktiver Mangohud (Mangohud må installeres)",
+      "mangohud": "Aktiver MangoHud (MangoHud må være installert)",
       "manualsync": {
         "download": "Last ned",
         "forcedownload": "Tving nedlasting",
@@ -853,13 +853,13 @@
         "title": "Manuell synkronisering av lagringsfiler",
         "upload": "Last opp"
       },
-      "maxworkers": "Maksimalt antall arbeidere ved nedlasting",
+      "maxworkers": "Maksimalt antall prosesser ved nedlasting",
       "minimize-on-launch": "Minimer Zero etter spillstart",
       "offlinemode": "Kjør spillet frakoblet",
       "prefered_language": "Foretrukket språk (språkkode)",
       "preferSystemLibs": "Foretrekker systembiblioteker",
       "runexe": {
-        "title": "Kjør EXE på prefiks",
+        "title": "Kjør EXE i prefikset",
         "description": "Kjør et hvilket som helst program i dette prefikset, for eksempel et installasjonsprogram"
       },
       "savefolder": {
@@ -870,24 +870,24 @@
         "detect-failed": "Kunne ikke finne lagringsmappen automatisk. Velg den nedenfor eller se Zero-loggen for detaljer.",
         "title": "Lagringsmappe"
       },
-      "select_theme": "Velg Tema",
+      "select_theme": "Velg tema",
       "showfps": "Vis FPS (DX9, 10 og 11)",
-      "start-in-tray": "Start Minimert",
-      "wineprefix": "WinePrefix-mappe",
+      "start-in-tray": "Start minimert",
+      "wineprefix": "Wine-prefiksmappe",
       "wineversion": "Wine-versjon",
       "autoUpdateGames": "Oppdater spill automatisk",
       "ignoreGameUpdates": "Ignorer spilloppdateringer",
       "disable_logs": "Deaktiver logger",
       "showMetalOverlay": "Vis statistikkoverlegg",
-      "addgamestoapplications": "Legg spill til applikasjoner automatisk",
+      "addgamestoapplications": "Legg spill til i programlisten automatisk",
       "alt-nile-bin": "Velg en alternativ kjørbar fil for Nile",
       "autodxvknvapi": "Installer/oppdater DXVK-NVAPI automatisk i prefikset",
       "disablePlaytimeSync": "Skru av spilletidssynkronisering",
       "gamescope": {
-        "enableLimiter": "Skru på FPS begrenser",
+        "enableLimiter": "Slå på FPS-begrenser",
         "missingMsg": "Vi kunne ikke finne gamescope i PATH. Installer det eller legg det til i PATH.",
         "enableUpscaling": "Skru på oppskalering",
-        "enableForceGrabCursor": "Aktiver Tvungen Griping Av Musepeker",
+        "enableForceGrabCursor": "Tving griping av musepekeren",
         "warningFlatpak": "Vi kunne ikke finne en kompatibel versjon av Gamescope. Installer Gamescopes flatpak-pakke med runtime {{runtimeVersion}} og start Zero på nytt.",
         "enableHDR": "Skru på HDR",
         "additionalOptionsDocs": "Se dokumentasjonen for gamescope",
@@ -901,15 +901,15 @@
         "confirmation": {
           "title": "Er du sikker?",
           "understand": "Jeg forstår",
-          "message": "Spill med ødelagt eller nektet anticheat kan kjøres, men flerspillersfunksjoner vil ikke fungere. Ikke spør om støtte hvis du installerer dem."
+          "message": "Spill med ødelagt eller avvist anti-juks kan kjøre, men flerspillerfunksjoner vil ikke fungere. Ikke be om hjelp hvis du installerer dem likevel."
         },
-        "label": "Tillat installasjon av spill med ødelagt eller nektet anticheat"
+        "label": "Tillat installasjon av spill med ødelagt eller avvist anti-juks"
       },
-      "after-launch-script-path": "Velg et skript som skal kjøres etter spillet avslutter",
+      "after-launch-script-path": "Velg et skript som skal kjøres etter at spillet er avsluttet",
       "before-launch-script-path": "Velg et skript som skal kjøres før spillet starter",
       "experimental_features": {
-        "enableHelp": "Hjelpskomponent",
-        "cometSupport": "Comet støtte",
+        "enableHelp": "Hjelpekomponent",
+        "cometSupport": "Comet-støtte",
         "steamExperimentalSupport": "Steam-integrasjon (eksperimentell)"
       },
       "frameless-window": {
@@ -917,7 +917,7 @@
           "message": "Denne funksjonen er fortsatt eksperimentell. Vennligst rapporter eventuelle problemer på GitHub.",
           "title": "Eksperimentell funksjon"
         },
-        "description": "Bruk rammeløst vindu (behøver omstart)"
+        "description": "Bruk rammeløst vindu (krever omstart)"
       },
       "disableUMU": "Skru av umu",
       "verboseLogs": {
@@ -927,12 +927,12 @@
       "advertiseAvxForRosetta": "Oppgi AVX til Rosetta",
       "download-proton-steam": "Last ned GE-Proton til Steam-mappen",
       "dxfpslimit": "Begrens DirectX-spills bildehastighet",
-      "wineWayland": "Skru på Wine-Wayland (eksperimentell) (Wine-versjonen må ha støtte for det)",
+      "wineWayland": "Tving Wine-Wayland (eksperimentelt)",
       "no-tray-icon": "Skjul ikonet i systemkurven (krever omstart)",
       "show_valve_proton": {
         "confirmation": {
           "dont_show": "Ikke vis dem",
-          "message": "Vi anbefaler å bruke egendefinerte Proton-forks (GE-Proton, Proton-CachyOS, mm.) med Zero fordi Valves Proton-versjoner ikke bruker Winetricks og Protofixes. Du kan fortsatt bruke dem hvis du vil.",
+          "message": "Vi anbefaler å bruke egendefinerte Proton-forks (GE-Proton, Proton-CachyOS, mm.) med Zero fordi Valves Proton-versjoner ikke bruker Winetricks og protonfixes. Du kan fortsatt bruke dem hvis du vil.",
           "show": "Jeg forstår, vis dem",
           "title": "Er du sikker?"
         },
@@ -940,17 +940,17 @@
         "label": "Tillat bruk av Valve Proton for å kjøre spill",
         "wine_selector_warning": "Valves Proton-versjoner ignoreres som standard, aktiver dem i de avanserte innstillingene"
       },
-      "WoW64": "Skru på WoW64 (eksperimentell)",
+      "WoW64": "Tving ny WoW64-modus",
       "scripts": "Skript",
       "disable_gog_presence": "Deaktiver GOG Presence-oppdateringer",
-      "start-in-console-mode": "Start i konsoll-modus",
+      "start-in-console-mode": "Start i konsollmodus",
       "hide-window-on-protocol-launch": "Skjul Zero når en snarvei starter et spill",
       "nvidiaprime": {
-        "description": "Tving bruk av NVIDIA Optimus eller AMD Dynamic Switchable Graphics dGPU. Bruk dette KUN for OpenGL og Vulkan-spill."
+        "description": "PRIME-gjengivelse (NVIDIA Optimus / AMD-grafikk med veksling)"
       },
       "steamRuntime": {
-        "label": "Bruk Steam Runtime",
-        "noRuntimeOption": "Ingen",
+        "label": "Steam-kjøremiljø (Linux-spill)",
+        "noRuntimeOption": "Ingen (kjør direkte på systemet)",
         "defaultLabel": "Standard Steam-kjøremiljø (Linux-spill)"
       },
       "gamepad-initial-repeat-delay": "Innledende forsinkelse på gjentatt kontrollerinput",
@@ -961,7 +961,7 @@
         "running": "Kjører..."
       },
       "allow-broken-anticheat": {
-        "description": "Installer spill selv om det er kjent at anticheat hindrer det i å fungere på dette systemet"
+        "description": "Installer spill selv om det er kjent at anti-juks hindrer dem i å fungere på dette systemet"
       },
       "disable-gog-presence": {
         "description": "Ikke vis vennene dine hvilket GOG-spill du spiller"
@@ -1104,7 +1104,7 @@
       "steamLaunchTarget": {
         "automatic": "Automatisk",
         "downloadBuild": "Last ned",
-        "fallback": "Inntil da bruker Spill",
+        "fallback": "Inntil da bruker «Spill»",
         "host": "Steam på systemet",
         "info": {
           "host": "Steam på systemet: starter den installerte Steam-klienten stille i bakgrunnen. Trengs for nettspill, flerspiller og DRM.",
@@ -1197,7 +1197,7 @@
         "hint": "Eldre kjøremiljø for spill beskyttet med BattlEye",
         "name": "Kjøremiljø for BattlEye AntiCheat (eldre)"
       },
-      "clear-cache": "Tøm Zero hurtigbuffer",
+      "clear-cache": "Tøm Zeros hurtigbuffer",
       "copiedToClipboard": "Kopiert til utklippstavlen!",
       "copyToClipboard": "Kopier alle innstillinger til utklippstavlen",
       "default_hint": "Endringer i denne seksjonen gjelder bare som standardverdier når spill installeres. Hvis du vil endre innstillingene til et spill som allerede er installert, bruk «Innstillinger»-knappen fra spillsiden.",
@@ -1222,10 +1222,10 @@
       "navbar": {
         "advanced": "Avansert",
         "games_settings_defaults": "Standardinnstillinger for spill",
-        "general": "Generell",
+        "general": "Generelt",
         "log": "Logg",
         "other": "Annet",
-        "sync": "Skylagring-synkronisering",
+        "sync": "Synkronisering av skylagringer",
         "legacy": "Foreldret",
         "categories": "Kategorier",
         "about": "Om",
@@ -1239,7 +1239,7 @@
       "reset-app": "Tilbakestill Zero",
       "saves": {
         "not_supported": "Dette spillet støtter ikke skylagringer.",
-        "gog_linux_native_warning": "Linux-versjonen av spill støtter ikke GOG sin skylagrings-funksjon. Bruk Windows-versjonen i stedet."
+        "gog_linux_native_warning": "Linux-versjonen av spill støtter ikke GOGs skylagring. Bruk Windows-versjonen i stedet."
       },
       "advanced": {
         "clearCache": {
@@ -1249,7 +1249,7 @@
           "help7": "Butikkpålogging",
           "help9": "Spillinnstillinger",
           "help1": "Denne handlingen vil tømme følgende hurtigbuffre:",
-          "help10": "Zero konfigurering",
+          "help10": "Zero-konfigurasjonen",
           "help2": "Tredjeparts spillinformasjon (score, steam-kompatibilitet, howlongtobeat, pcgamingwiki, applegamingwiki)",
           "help6": "Dette vil IKKE slette:",
           "help3": "Legendary-bibliotekinformasjon (liste over spill, installeringsdialoginformasjon, spillinformasjon)",
@@ -1293,7 +1293,7 @@
         "title": "Egendefinert CSS-stil"
       },
       "launchOptions": "Startalternativer",
-      "legacy_warning": "Advarsel: Innstillingene på denne siden er stort sett foreldret og fungerer muligens ikke.",
+      "legacy_warning": "Advarsel: Disse innstillingene er foreldet eller gjelder bare eldre Proton-/Wine-versjoner. De er beholdt for feilsøking.",
       "steamgriddb": {
         "apikey": {
           "title": "SteamGridDB API-nøkkel",
@@ -1312,7 +1312,7 @@
         "launch": "Startalternativer",
         "gamescopeAdditionalOptions": "Ytterligere alternativer",
         "amazon": "Amazon Games",
-        "anticheat": "Kjøremiljøer for antijuks",
+        "anticheat": "Kjøremiljøer for anti-juks",
         "behaviour": "Oppførsel",
         "controller": "Kontroller",
         "environment": "Innpakning og miljø",
@@ -1485,7 +1485,7 @@
       "nothingYet": "Ingenting er installert av Winetricks ennå",
       "installing": "Installasjon pågår: {{component}}",
       "installed": "Installerte komponenter:",
-      "openGUI": "Åpne Winetricks GUI",
+      "openGUI": "Åpne Winetricks' grensesnitt",
       "search": "Søk etter skrifttyper eller komponenter",
       "loading-available": "Laster tilgjengelige komponenter ...",
       "no-components": "Ingen tilgjengelige komponenter"
@@ -1535,13 +1535,13 @@
       "done": "Ferdig",
       "library": {
         "end": {
-          "intro": "Det var alt! Nyt spillene dine og ha det gøy!"
+          "intro": "Det var alt! Biblioteket ditt er klart. Kos deg med spillene!"
         },
-        "search": "Bruk søkefeltet til å søke etter spillene dine.",
+        "search": "Søket filtrerer biblioteket mens du skriver og foreslår spill etter navn. Trykk på / hvor som helst i biblioteket for å gå til feltet, og Esc for å forlate det.",
         "welcome": {
-          "intro": "Velkommen til Zero biblioteket! Det er her du kan se alle spillene dine på tvers av forskjellige butikker."
+          "intro": "Biblioteket samler alle butikkene du er koblet til. Her er kontrollene du kommer til å bruke mest."
         },
-        "gameCard": "Venstreklikk på spillkortet for å navigere til spillsiden og for å se detaljer og justere innstillinger eller Høyreklikk for å åpne kontekstmenyen.",
+        "gameCard": "Klikk på et kort for å åpne spillsiden, der du kan installere, spille og justere innstillinger. Høyreklikk for en hurtigmeny med installering, redigering, favoritter, skjuling og mer.",
         "searchTitle": "Søk",
         "actions": "Her bytter du mellom rutenett og liste, sorterer fra A til Z, viser installerte spill først, slår på bokstavlinjen, oppdaterer biblioteket og spiller av omvisningen på nytt.",
         "actionsTitle": "Bibliotekhandlinger",
@@ -1557,13 +1557,13 @@
       },
       "next": "Neste",
       "sidebar": {
-        "version": "Sjekk din nåværende Zero-versjon, klikk på den for å se siste endringslogg, og få tilgang til denne omvisningen fra hjelpeikonet.",
+        "version": "Klikk på versjonen for å lese endringsloggen. Spørsmålstegnet ved siden av spiller av denne omvisningen på nytt.",
         "welcome": {
-          "intro": "Velkommen til Zero! Dette sidefeltet inneholder alle navigasjonsalternativene for å utforske appen."
+          "intro": "Velkommen til Zero! Dette sidefeltet er hovedmenyen din på alle skjermer."
         },
         "generalTitle": "Generelt",
         "welcomeTitle": "Velkommen til Zero",
-        "general": "Under Generelle finner du biblioteket, spillbutikkene (med innlogging), gratisspill og tilbud, nedlastinger og Zeros innstillinger, med Avslutt nederst.",
+        "general": "Under «Generelt» finner du biblioteket, spillbutikkene (med innlogging), gratisspill og tilbud, nedlastinger og Zeros innstillinger, med Avslutt nederst.",
         "versionTitle": "Versjon og hjelp"
       },
       "startTour": "Start omvisning",
@@ -1613,7 +1613,7 @@
         "ageRating": "Passer for aldersgruppe",
         "price": "Pris",
         "hideDlcs": "Skjul DLC-er",
-        "ageRatingOption": "Vis spill rangert PEGI {{age}} eller lavere",
+        "ageRatingOption": "PEGI {{age}} eller lavere",
         "genres": "Sjangere",
         "rating": "Vurderingsgrad",
         "sort": "Sorter etter",
@@ -1696,7 +1696,7 @@
         "last_played": "Sist spilt"
       },
       "cancel": {
-        "hintSuffix": "i 3s for å avbryte",
+        "hintSuffix": "i 3 s for å avbryte",
         "hintPrefix": "Hold inne"
       },
       "quit": "Avslutt konsoll",
@@ -1740,7 +1740,7 @@
         "message": "Dette spillet står i nedlastingskø. Vil du fjerne det fra køen?"
       },
       "close": {
-        "hintSuffix": "i 3s for å lukke spillet"
+        "hintSuffix": "i 3 s for å lukke spillet"
       },
       "confirm": {
         "enter": "Åpne konsollmodus",
@@ -1752,7 +1752,7 @@
       "launchErrorNotLoggedIn": "Kunne ikke starte spillet. Du må logge inn på Steam først.",
       "launchErrorPrefix": "Kunne ikke starte spillet:",
       "quitHold": {
-        "hintSuffix": "i 3s for å avslutte"
+        "hintSuffix": "i 3 s for å avslutte"
       },
       "quitting": "Avslutter konsollmodus"
     },
@@ -1768,7 +1768,7 @@
       "remove": "Fjern",
       "save": "Lagre"
     },
-    "General": "Generelle",
+    "General": "Generelt",
     "cloudSync": {
       "back": "Tilbake",
       "button": {
@@ -2051,7 +2051,7 @@
       "move": {
         "message": "Dette kan ta lang tid, er du sikker?",
         "path": "Velg hvor du ønsker å flytte filene",
-        "title": "Flytt spill-installasjon",
+        "title": "Flytt spillinstallasjonen",
         "steam-close": "Lukk Steam hvis det kjører. Det starter bare igjen hvis det kjørte.",
         "steam-destination": "Mål",
         "steam-no-destination": "Det finnes ingen annen Steam-bibliotekmappe å flytte spillet til. Legg først til en stasjon i Steam.",
@@ -2083,7 +2083,7 @@
       },
       "stopInstall": {
         "keepInstalling": "Fortsett å installere",
-        "message": "Behold nedlastede filer?",
+        "message": "Behold filene som er lastet ned så langt for å fortsette senere, eller slett dem for å frigjøre diskplass.",
         "title": "Stoppe installasjonen?",
         "removeFromQueue": "Fjern fra køen",
         "titleQueued": "Fjerne fra køen?",
@@ -2092,13 +2092,13 @@
         "stopKeepFiles": "Stopp og behold filer"
       },
       "uninstall": {
-        "checkbox": "Fjern prefix: {{prefix}}{{newLine}}Merk: Dette kan ikke angres og vil også slette ikke-sikkerhetskopierte lagringsfiler.",
+        "checkbox": "Fjern prefikset: {{prefix}}{{newLine}}Merk: Dette kan ikke angres og vil også slette ikke-sikkerhetskopierte lagringsfiler.",
         "message": "Vil du avinstallere \"{{title}}\"?",
-        "settingcheckbox": "Slett innstillinger og fjern logg {{newLine}}Merk: Dette kan ikke angres. Endrede innstillinger vil bli glemt, og loggen vil bli slettet.",
+        "settingcheckbox": "Slett innstillinger og fjern logg{{newLine}}Merk: Dette kan ikke angres. Endrede innstillinger vil bli glemt, og loggen vil bli slettet.",
         "title": "Avinstaller",
-        "prefix_warning": "Wineprefikset for dette spillet er standardprefikset. Hvis du virkelig vil slette det, må du gjøre det manuelt.",
+        "prefix_warning": "Wine-prefikset for dette spillet er standardprefikset. Hvis du virkelig vil slette det, må du gjøre det manuelt.",
         "dlc": "Vil du avinstallere \"{{title}}\" (DLC)?",
-        "cannotUninstallEpic": "Epic spill kan ikke avinstalleres når et annet Epic spill installeres.",
+        "cannotUninstallEpic": "Epic-spill kan ikke avinstalleres mens et annet Epic-spill installeres.",
         "gameIsRunning": "{{title}} kjører. Lukk spillet for å avinstallere det.",
         "steam_restart": "Steam lukkes mens spillet fjernes, og starter igjen hvis det kjørte.",
         "shared_prefix_warning": "Dette spillet bruker startprogrammets prefiks, som kan være delt med andre spill som er funnet. Fjern selve startprogrammet for å slette det prefikset."
@@ -2146,12 +2146,12 @@
       "remove_from_favourites": "Fjern fra favoritter",
       "remove_from_recent": "Fjern fra nylige",
       "running-setup": "Kjører installasjonsprogrammet...",
-      "unhide_game": "Synligjør spillet",
+      "unhide_game": "Vis spillet igjen",
       "uninstall": "Avinstaller",
       "update": "Oppdater",
       "details": "Detaljer",
       "changelog": "Vis endringslogg",
-      "browse_wine_prefix": "Bla gjennom Wine Prefix",
+      "browse_wine_prefix": "Bla gjennom Wine-prefikset",
       "browse_files": "Bla gjennom filer",
       "play": "Spill",
       "backToLibrary": "Tilbake til biblioteket",
@@ -2242,7 +2242,7 @@
       "clickToOpen": "Klikk for å åpne",
       "game-scores": "Spillvurderinger",
       "protondb-compatibility-info": "Proton-kompatibilitetsnivå",
-      "steamdeck-compatibility-info": "SteamDeck-kompatibilitet",
+      "steamdeck-compatibility-info": "Steam Deck-kompatibilitet",
       "third-party-app": "Tredjepartsbehandler",
       "developer": "Utvikler",
       "steamdeck": {
@@ -2267,7 +2267,7 @@
       "wineversion": "Wine-versjon",
       "anticheat-warning": {
         "install_anyway": "Ja (jeg forstår at flerspillerfunksjonene ikke vil fungere)",
-        "disabled_installation": "Dette spillet bruker anti-jukse-programvare som ikke er kompatibel med operativsystemet ditt, eller så har ikke spillutviklerne slått på støtten. Dette betyr at flerspillerdelen av spillet ikke kommer til å fungere, og det er ingenting du (eller Zero) kan gjøre med det.<br /><br /> Hvis du vil installere det og prøve det allikevel, gå til «Innstillinger», «Avansert», og skru på installering av spill med ødelagt eller avvist anti-jukse-programmer.<br /><br />Merk at det ikke finnes noen løsning på dette problemet og du kan risikere å bli bannlyst fra spillet.",
+        "disabled_installation": "Dette spillet bruker anti-juks-programvare som ikke er kompatibel med operativsystemet ditt, eller så har ikke spillutviklerne slått på støtten. Dette betyr at flerspillerdelen av spillet ikke kommer til å fungere, og det er ingenting du (eller Zero) kan gjøre med det.<br /><br />Hvis du vil installere det og prøve det allikevel, gå til «Innstillinger», «Avansert», og skru på installering av spill med ødelagt eller avvist anti-juks.<br /><br />Merk at det ikke finnes noen løsning på dette problemet og du kan risikere å bli bannlyst fra spillet.",
         "multiplayer_message": "Støtten for anti-juks er ødelagt eller avvist. Spillet vil kanskje starte, men flerspillerfunksjonene vil ikke fungere. Vil du installere det likevel?",
         "cancel": "Nei",
         "title": "Anti-juks ødelagt/avvist",
@@ -2311,7 +2311,7 @@
       },
       "linux-arm-native-warning": "Linux-spill er bygget for x86_64 og trenger en emulator som FEX for å kjøre på ARM. Det anbefales å installere Windows-versjonen.",
       "steam-single-library": "Spillet installeres i Steam-biblioteket ditt",
-      "wineprefix": "WinePrefix"
+      "wineprefix": "Wine-prefiks"
     },
     "label": {
       "game": {
@@ -2424,7 +2424,7 @@
         "cancel": "Avbryt",
         "installed": "Installert",
         "add": "Legg til",
-        "badge-launcher": "Oppstarter",
+        "badge-launcher": "Startprogram",
         "add-again": "Legg til igjen",
         "badge-web": "Nettapp",
         "battlenet": {
@@ -2530,7 +2530,7 @@
       "processing": "Behandler filer, vennligst vent",
       "queued": "I kø",
       "reparing": "Reparerer spillet, vennligst vent",
-      "this-game-uses-third-party": "Dette spillet bruker en tredjeparts-oppstarter som ennå ikke støttes",
+      "this-game-uses-third-party": "Dette spillet bruker et startprogram fra en tredjepart som ennå ikke støttes",
       "totalDownloaded": "Totalt nedlastet",
       "uninstalling": "Avinstallerer",
       "updating": "Oppdaterer spillet",
@@ -2555,8 +2555,8 @@
       "addShortcut": "Legg til snarvei",
       "addToSteam": "Legg til i Steam",
       "change": "Endre installasjonssti",
-      "disableEosOverlay": "Deaktiver EOS Overlay",
-      "enableEosOverlay": "Aktiver EOS Overlay",
+      "disableEosOverlay": "Deaktiver EOS-overlegget",
+      "enableEosOverlay": "Aktiver EOS-overlegget",
       "move": "Flytt spill",
       "protondb": "Sjekk kompatibilitet",
       "removeFromSteam": "Fjern fra Steam",
@@ -2736,7 +2736,7 @@
     "itchio": {
       "api_key_placeholder": "Lim inn API-nøkkelen din",
       "paste_and_login": "Lim inn fra utklippstavlen og logg inn",
-      "instructions": "Hvis du ikke får logget inn til itch.io på vanlig måte, kan du koble deg til kontoen med en personlig API-nøkkel istedenfor. Gå til API-nøkkelsiden på itch.io, generer en nøkkel, og lim den inn nedenfor."
+      "instructions": "Hvis du ikke får logget inn til itch.io på vanlig måte, kan du koble deg til kontoen med en personlig API-nøkkel i stedet. Gå til API-nøkkelsiden på itch.io, generer en nøkkel, og lim den inn nedenfor."
     },
     "sid": {
       "paste_and_login": "Lim inn fra utklippstavlen og logg inn",
@@ -2753,7 +2753,7 @@
       },
       "notice": {
         "agree": "Jeg godtar",
-        "text": "Steam-klienten må installeres for at denne funksjonaliteten kan brukes.\n\nStøtte for Steam er ny, så det kan hende at enkelte spill ikke starter, også spill laget av Valve, som Half-Life 2.\n\nNettspill må ofte ha Steam åpent i bakgrunnen for å fungere, og spill med anti-cheat kommer antagelig ikke til å fungere.\n\nSend inn feilrapporter på GitHub.",
+        "text": "Steam-klienten må installeres for at denne funksjonaliteten kan brukes.\n\nStøtte for Steam er ny, så det kan hende at enkelte spill ikke starter, også spill laget av Valve, som Half-Life 2.\n\nNettspill må ofte ha Steam åpent i bakgrunnen for å fungere, og spill med anti-juks kommer antagelig ikke til å fungere.\n\nSend inn feilrapporter på GitHub.",
         "title": "Obs"
       },
       "password": "Passord",
