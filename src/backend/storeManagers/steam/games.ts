@@ -793,14 +793,13 @@ export default class SteamGame implements Game {
   private async getSteamDrmInfo(): Promise<SteamDrmInfo> {
     const info = this.getGameInfo()
     const installPath = info.install.install_path
-    const unscanned: SteamDrmInfo = {
-      steamDrm: false,
-      steamworks: false,
-      scanned: false,
-      storeChecked: false
-    }
     if (!isSteamSupported() || !info.is_installed || !installPath) {
-      return unscanned
+      return {
+        steamDrm: false,
+        steamworks: false,
+        scanned: false,
+        storeChecked: false
+      }
     }
 
     let executable: string | undefined
@@ -813,9 +812,6 @@ export default class SteamGame implements Game {
       warn(`Unable to read launch options for ${this.id} DRM detection:`, error)
     }
 
-    if (!executable) {
-      return unscanned
-    }
     return detectSteamDrm(installPath, executable)
   }
 

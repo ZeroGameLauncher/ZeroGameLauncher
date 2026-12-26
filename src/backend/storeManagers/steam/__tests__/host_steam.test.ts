@@ -181,6 +181,19 @@ describe('a game started by Steam', () => {
     expect(options.env?.ZERO_FOLDER).toBe('/games/ten/')
   })
 
+  it('ends as soon as it appears after a cancelled start', async () => {
+    const stop = new AbortController()
+    const played = play(stop.signal)
+    await jest.advanceTimersByTimeAsync(5000)
+    stop.abort()
+    await jest.advanceTimersByTimeAsync(10_000)
+    expect(calls()).toEqual(['-applaunch 10 -window'])
+    values.RunningAppID = '0xa'
+    await jest.advanceTimersByTimeAsync(2000)
+    await expect(played).resolves.toBe(true)
+    expect(calls()).toEqual(['-applaunch 10 -window', 'powershell'])
+  })
+
   it('has not started if Steam never says so', async () => {
     const played = play()
     await jest.advanceTimersByTimeAsync(300_000)

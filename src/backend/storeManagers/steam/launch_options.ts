@@ -189,12 +189,14 @@ const hasSteamApi = (directory: string) => {
 /** Steam DRM and Steamworks markers on an installed game's launch executable. */
 export function detectSteamDrm(
   installPath: string,
-  executable: string
+  executable?: string
 ): SteamDrmInfo {
-  const sections = readPeSections(executable)
+  const sections = executable ? readPeSections(executable) : undefined
   return {
     steamDrm: !!sections?.some((name) => name.toLowerCase() === '.bind'),
-    steamworks: hasSteamApi(installPath) || hasSteamApi(dirname(executable)),
+    steamworks:
+      hasSteamApi(installPath) ||
+      (!!executable && hasSteamApi(dirname(executable))),
     scanned: !!sections,
     storeChecked: false
   }

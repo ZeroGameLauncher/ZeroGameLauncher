@@ -11,6 +11,8 @@ import { readSteamValue } from './aurelia'
 const SIGN_IN_SECONDS = 120
 /** Steam may sync saves, update the game or ask something before it starts */
 const START_SECONDS = 300
+/** A start that was cancelled can't be taken back, the game still appears */
+const CANCEL_SECONDS = 30
 /** Time for Steam to notice that the game ended and to sync its saves */
 const CLOSE_DELAY_MS = 30_000
 
@@ -164,6 +166,10 @@ export async function playInSteam(game: SteamGameStart): Promise<boolean> {
     while (!signal.aborted && isPlaying(appId)) await wait(3000)
   }
   if (signal.aborted) {
+    for (let i = 0; i < CANCEL_SECONDS && !isStarted; i++) {
+      isStarted = isPlaying(appId)
+      await wait(1000)
+    }
     endPrograms(folder)
     return true
   }
