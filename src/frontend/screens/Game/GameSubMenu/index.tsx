@@ -405,7 +405,10 @@ export default function GamesSubmenu({
           ) : (
             <MenuItem
               glyph={RefreshCw}
-              onClick={async () => refreshLibrary({ library: runner })}
+              // The game of a link can be in the list of a store
+              onClick={async () =>
+                refreshLibrary({ library: isSideloaded ? 'all' : runner })
+              }
             >
               {t('button.refresh_location')}
             </MenuItem>

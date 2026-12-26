@@ -914,9 +914,12 @@ addHandler('refreshLibrary', async (e, library = 'all') => {
     await libraryManagerMap[library].refresh()
     return
   }
+  const { sideload, ...stores } = libraryManagerMap
   await Promise.allSettled(
-    Object.values(libraryManagerMap).map((manager) => manager.refresh())
+    Object.values(stores).map((manager) => manager.refresh())
   )
+  // Links to games of a store are looked up in its new list
+  await sideload.refresh()
 })
 
 addHandler('launch', (event, args) => launchEventCallback(args))
