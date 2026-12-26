@@ -60,7 +60,7 @@
       "choose-legendary-binary": "Legendary bináris kiválasztása",
       "customWine": "Wine vagy Proton bináris kiválasztása",
       "default-install-path": "Válaszd ki az alapértelmezett telepítési útvonalat",
-      "default-steam-path": "A Steam elérési útja.",
+      "default-steam-path": "Steam-mappa kiválasztása",
       "downloadNow": "Letöltés most",
       "error": {
         "add": {
@@ -304,7 +304,7 @@
     },
     "epic": {
       "offline-notification-body": "Az online szolgáltatások lehet, hogy nem működnek teljesen, mert az Epic Games kiszolgálói nem működnek.",
-      "offline-notification-title": "offline"
+      "offline-notification-title": "Offline"
     },
     "error": {
       "recovery": "A könyvtár frissítése általában megoldja a problémát. Ha mégsem, a gyorsítótár törlése vagy a Zero alaphelyzetbe állítása a következő lépés.",
@@ -477,7 +477,7 @@
       },
       "dxfpslimit": "Képkockaszám-korlátot állít be a DirectX-játékokhoz (9-12)",
       "advertiseAvxForRosetta": "Engedélyezi az AVX utasításkészlet támogatását, amikor windowsos játékokat futtatsz Rosettán keresztül Apple Silicon chippel szerelt Maceken. Erre szükség lehet egyes játékoknál, például a Death Stranding esetében, amelyek igénylik az AVX támogatását.",
-      "download_proton_steam": "Ha engedélyezve van, a GE-Proton közvetlenül a Steam kompatibilitási eszközök könyvtárába lesz letöltve és nem a Zero alapértelmezett elérési útjára. A fenti „Alapértelmezett Steam útvonal” beállításban megadott Steam elérési utat fogja használni.",
+      "download_proton_steam": "Ha engedélyezve van, a GE-Proton közvetlenül a Steam kompatibilitási eszközök könyvtárába lesz letöltve és nem a Zero alapértelmezett elérési útjára. A fenti „A Steam alapértelmezett elérési útja” beállításban megadott Steam elérési utat fogja használni.",
       "wine-wayland": "A Wine-Wayland illesztőprogram lehetővé teszi, hogy a játékok natívan a Wayland megjelenítési protokoll alatt fussanak. Ez még kísérleti funkció, és egyes játékoknál hibákat okozhat. A GE-Proton és a Proton-CachyOS esetében a PROTON_ENABLE_WAYLAND változót használja; a Valve Proton figyelmen kívül hagyhatja.",
       "WoW64": "Az új WoW64 mód 64 bites Wine-környezetben futtatja a 32 bites windowsos játékokat, a gazdagép 32 bites könyvtárai nélkül. A Wine 11 már teljes mértékben támogatja, a Protonban azonban még külön engedélyezni kell.",
       "nvidiaprime": {
@@ -588,7 +588,7 @@
         "add": {
           "steam": {
             "corrupt": "A(z) {{game}} nem adható hozzá az összes megtalált Steam felhasználóhoz. További információkért lásd a naplókat. A változások érvénybe lépéséhez újra kell indítani a Steamet.",
-            "success": "A(z) {{game}} sikeresen hozzá lett adva Steamhez. A változások érvénybe lépéséhez újra kell indítani a Steamet.",
+            "success": "A(z) {{game}} sikeresen hozzá lett adva a Steamhez. A változások érvénybe lépéséhez újra kell indítani a Steamet.",
             "title": "Hozzáadva a Steamhez",
             "success-no-restart": "A(z) {{game}} sikeresen hozzáadva a Steamhez.",
             "already": "A(z) {{game}} már hozzá van adva a Steamhez."
@@ -658,7 +658,7 @@
         "info": "A parancshoz fűzendő környezeti változók beállítása.",
         "add_new": "Új változó hozzáadása",
         "bulk_edit": "Tömeges szerkesztés",
-        "bulk_edit_error": "Néhány változó hibás. Ellenőrizd, hogy minden sor a KULCS=ÉRTÉK formátumot követi-e.",
+        "bulk_edit_error": "Néhány változó hibás. Ellenőrizd, hogy minden sor a NÉV=ÉRTÉK formátumot követi-e.",
         "clear_all_confirm": "Biztosan törölni szeretnéd az összes környezeti változót?"
       },
       "gameargs": {
@@ -855,14 +855,14 @@
         "title": "Mentések kézi szinkronizálása",
         "upload": "Feltöltés"
       },
-      "maxworkers": "Feldolgozók legnagyobb száma letöltéskor",
+      "maxworkers": "Letöltési folyamatok legnagyobb száma",
       "minimize-on-launch": "A Zero minimalizálása játékindítás után",
       "offlinemode": "Játék futtatása offline",
       "prefered_language": "Előnyben részesített nyelv (nyelvkód)",
       "preferSystemLibs": "Rendszer programkönyvtárainak előnyben részesítése",
       "runexe": {
         "title": "EXE-fájl futtatása a környezeten",
-        "description": "Bármely futtatható fájl futtatása ebben a prefixben, például egy telepítő"
+        "description": "Bármely futtatható fájl futtatása ebben a környezetben, például egy telepítő"
       },
       "savefolder": {
         "not-found": "A mentési mappa nem található, válaszd ki kézileg",
@@ -897,7 +897,7 @@
         "missingMsg": "A gamescope nem található a PATH-on. Telepítsd, vagy add hozzá a PATH-hoz.",
         "enableLimiter": "FPS korlátozó engedélyezése",
         "enableForceGrabCursor": "Mutató kényszerített megragadásának engedélyezése",
-        "warningFlatpak": "Nem található kompatibilis Gamescope-verzió. Telepítsd a Gamescope flatpak csomagját a {{runtimeVersion}}-as futtatókörnyezettel és indítsd újra a Zerót.",
+        "warningFlatpak": "Nem található kompatibilis Gamescope-verzió. Telepítsd a Gamescope flatpak csomagját a {{runtimeVersion}} futtatókörnyezettel és indítsd újra a Zerót.",
         "additionalOptionsWarning": "A beállítások változtatás nélkül kerülnek átadásra a Gamescope-nak. Az érvénytelen vagy nem támogatott kapcsolók megakadályozhatják a játék elindulását.",
         "additionalOptionsDocs": "Nézd meg a Gamescope dokumentációját",
         "enableLimiter-description": "Képkockasebesség korlátozása a Gamescope-pal",
@@ -937,7 +937,7 @@
           "dont_show": "Ne jelenjenek meg",
           "show": "Értem, jelenjenek meg",
           "title": "Biztos vagy benne?",
-          "message": "A Zero használatához a Proton egyedi ágait (GE-Proton, Proton-CachyOS, stb.) ajánljuk, mivel a Valve Proton-verziói nem tartalmazzák a winetricks és protofixes funkciókat. Ha szeretnéd, továbbra is használhatod őket."
+          "message": "A Zero használatához a Proton egyedi ágait (GE-Proton, Proton-CachyOS, stb.) ajánljuk, mivel a Valve Proton-verziói nem tartalmazzák a winetricks és protonfixes funkciókat. Ha szeretnéd, továbbra is használhatod őket."
         },
         "label": "A Valve Proton-verziók engedélyezése játékok futtatásához",
         "wine_selector_warning": "A Valve Proton-verziói alapértelmezetten figyelmen kívül vannak hagyva, engedélyezd őket a globális speciális beállításokban",
@@ -985,7 +985,7 @@
         "description": "A játék futtatása a dedikált NVIDIA GPU-n az integrált helyett"
       },
       "winecfg": {
-        "description": "A Wine konfigurációs paneljének megnyitása ehhez a prefixhez"
+        "description": "A Wine konfigurációs paneljének megnyitása ehhez a környezethez"
       },
       "winetricks": {
         "description": "Windows-könyvtárak és -összetevők telepítése ebbe a környezetbe"
@@ -1046,7 +1046,7 @@
         "opening": "Windowsos Steam megnyitása…"
       },
       "addgamestosteam-real-description": "Minden telepített játék hozzáadása a Steam-könyvtáradhoz parancsikonként.",
-      "maxworkers-description": "A több feldolgozó gyorsabban tölt le, de nagyobb CPU- és sávszélesség-használattal jár. A „Maximum” minden magot igénybe vesz.",
+      "maxworkers-description": "A több folyamat gyorsabban tölt le, de nagyobb CPU- és sávszélesség-használattal jár. A „Maximum” minden magot igénybe vesz.",
       "addgamestoapplications-description": "Alkalmazás-parancsikon létrehozása minden játék telepítésekor.",
       "backups-restore-confirm": "Visszaállítod a mentési fájlokat a(z) {{date}} dátumú biztonsági mentésből?",
       "backups": "Biztonsági mentések",
@@ -1131,7 +1131,7 @@
         "openingFailed": "A windowsos Steam nem nyílt meg. Ellenőrizd a naplót, és próbáld újra.",
         "installDone": "A windowsos Steam telepítve van. Jelentkezz be, mielőtt elindítanád.",
         "blackWindow": "Ha a Steam ablaka fekete marad, állítsd le a Windows Steamet, és próbáld újra.",
-        "prefix": "Prefix: {{path}}",
+        "prefix": "Környezet: {{path}}",
         "runnerMissing": "Válassz Wine-verziót a Windows Steamhez.",
         "runnerSaved": "Wine-verzió mentve.",
         "stop": "Windows Steam leállítása",
@@ -1270,7 +1270,7 @@
           "help7": "Áruházi bejelentkezések",
           "help9": "Játékbeállítások",
           "help3": "Legendary könyvtárinformációk (játéklista, telepítési párbeszédablak információi, játékinformációk)",
-          "help2": "Harmadik féltől származó játékinformációk (pontok, steam kompatibilitás, howlongtobeat, pcgamingwiki, applegamingwiki)",
+          "help2": "Harmadik féltől származó játékinformációk (pontok, Steam-kompatibilitás, howlongtobeat, pcgamingwiki, applegamingwiki)",
           "description": "A játékokkal és áruházakkal kapcsolatos gyorsítótárazott adatok törlése, hogy a Zero újra letöltse őket. A játékaid, bejelentkezési adataid és beállításaid megmaradnak."
         },
         "title": {
@@ -2099,13 +2099,13 @@
         "cannotUninstallEpic": "Az Epic-játékok nem távolíthatók el, amíg egy másik Epic-játék telepítése folyik.",
         "gameIsRunning": "A(z) {{title}} játék fut. Az eltávolításához zárd be.",
         "steam_restart": "A Steam bezárul a játék eltávolításának idejére, és újraindul, ha futott.",
-        "shared_prefix_warning": "Ez a játék az indító prefixét használja, amelyen más megtalált játékok is osztozhatnak. A prefix törléséhez magát az indítót távolítsd el."
+        "shared_prefix_warning": "Ez a játék az indító környezetét használja, amelyen más megtalált játékok is osztozhatnak. A környezet törléséhez magát az indítót távolítsd el."
       },
       "update": {
         "message": "Frissítés érhető el ehhez a játékhoz, alkalmazod most?",
         "title": "A játékot frissíteni kell"
       },
-      "wineprefix": "WinePrefix mappa kiválasztása",
+      "wineprefix": "Wine-környezetmappa kiválasztása",
       "yes": "IGEN",
       "close": "Bezárás",
       "selectLaunchOption": {
@@ -2203,7 +2203,7 @@
       "tabs": "Játékinformációk",
       "about": "A játékról",
       "detailsSection": "Részletek",
-      "appLogoAlt": "Zero játékindító",
+      "appLogoAlt": "A Zero Game Launcher logója",
       "installation": "Telepítés",
       "backgroundAlt": "{{title}} illusztrációja",
       "coverAlt": "{{title}} borítója",
@@ -2371,7 +2371,7 @@
           "subtitle": "A Zero nem talált telepített programot. Válaszd ki helyette manuálisan a futtatható fájlt."
         },
         "game-executable": "A játék futtatható fájlja",
-        "launcher-exe": "A Zero megtalálta a prefix futtatható fájljait, de ennek a bejegyzésnek magát az indítót ({{title}}) kell elindítania. Ne egy játék fájlját válaszd ki. A telepített játékok később a „Játékok keresése” gombbal adhatók hozzá az indító oldalán.",
+        "launcher-exe": "A Zero megtalálta a környezet futtatható fájljait, de ennek a bejegyzésnek magát az indítót ({{title}}) kell elindítania. Ne egy játék fájlját válaszd ki. A telepített játékok később a „Játékok keresése” gombbal adhatók hozzá az indító oldalán.",
         "launcher-exe-label": "Az indító futtatható fájlja",
         "launcher-exe-placeholder": "Az indító futtatható fájlja",
         "launcher-shortcuts-hint": "A Zero az alábbi futtatható fájlokat találta. Hagyd kijelölve az indítót ({{title}}). A játékok később adhatók hozzá a „Játékok keresése” gombbal.",
@@ -2415,7 +2415,7 @@
         "umu-info": "Az UMU a GAMEID alapján alkalmazza a Proton-javításokat és az áruházi adatokat. Add meg, ha a játék vagy az indító hiányzik az UMU adatbázisából.",
         "umu-placeholder": "Hagyd üresen az alapértelmezett használatához",
         "winetricks": "Winetricks futtatása",
-        "winetricks-description": "Wine-függőségek telepítése a kiválasztott prefixbe. A telepítő, majd a hozzáadott alkalmazás is használja őket."
+        "winetricks-description": "Wine-függőségek telepítése a kiválasztott környezetbe. A telepítő, majd a hozzáadott alkalmazás is használja őket."
       },
       "presets": {
         "add": "Hozzáadás",
@@ -2475,7 +2475,7 @@
           "note": "Az EA appnak friss Wine-verzió kell. Ha a telepítő hibázik, próbálj másik Wine- vagy Proton-verziót a beállítási lépésnél."
         },
         "installed-warning": {
-          "message": "A folytatás újra lefuttatja a sablont, és újratelepíthet vagy felülírhat fájlokat itt: {{prefix}}. A prefixet a következő lépésben módosíthatod.",
+          "message": "A folytatás újra lefuttatja a sablont, és újratelepíthet vagy felülírhat fájlokat itt: {{prefix}}. A környezetet a következő lépésben módosíthatod.",
           "no-prefix-message": "A folytatás újra lefuttatja a sablont. A beállítást a következő lépésben módosíthatod.",
           "title": "A(z) {{title}} már telepítve van"
         },
@@ -2483,13 +2483,13 @@
         "macos-requires-crossover": "macOS: ehhez az indítóhoz a fizetős CrossOver kell. Az ingyenes Wine-verziók telepíteni tudják, de az ablaka nem nyílik meg.",
         "next-steps": "Nyisd meg: {{title}}, jelentkezz be, telepíts ott egy játékot, majd térj vissza erre az oldalra, és a „Játékok keresése” gombbal add hozzá a Zeróhoz.",
         "not-found": {
-          "description": "A telepítő befejeződött, de a Zero nem találta a Wine-prefixben ezt: {{title}}. Próbáld újra, vagy válaszd ki kézzel a futtatható fájlt.",
+          "description": "A telepítő befejeződött, de a Zero nem találta a Wine-környezetben ezt: {{title}}. Próbáld újra, vagy válaszd ki kézzel a futtatható fájlt.",
           "title": "Nem található a telepített alkalmazás"
         },
         "or-use-presets": "Vagy használd valamelyik sablonunkat",
         "prefix-warning": {
-          "message": "A Zero meglévő prefixet talált itt: {{prefix}}. Folytatáskor ezt használja újra. A következő lépésben módosíthatod.",
-          "title": "Már létezik Wine-prefix"
+          "message": "A Zero meglévő környezetet talált itt: {{prefix}}. Folytatáskor ezt használja újra. A következő lépésben módosíthatod.",
+          "title": "Már létezik Wine-környezet"
         },
         "preparing": "Telepítő előkészítése…",
         "retry-interactive": "Telepítő futtatása ablakkal",
@@ -2671,15 +2671,15 @@
       "empty": "Nem található telepített játék. Telepíts egyet a(z) {{launcher}} segítségével, majd keress újra.",
       "error": {
         "add": "Nem sikerült hozzáadni a kijelölt játékokat: {{error}}",
-        "generic": "Nem sikerült átvizsgálni az indító prefixét: {{error}}",
-        "prefix-not-found": "A(z) {{launcher}} által használt Wine-prefix nem található.",
-        "registry-not-found": "Nem sikerült beolvasni a prefix Wine-beállításjegyzékét.",
+        "generic": "Nem sikerült átvizsgálni az indító környezetét: {{error}}",
+        "prefix-not-found": "A(z) {{launcher}} által használt Wine-környezet nem található.",
+        "registry-not-found": "Nem sikerült beolvasni a környezet Wine-beállításjegyzékét.",
         "title": "Nem sikerült hozzáadni a játékokat",
-        "unsupported-platform": "A telepített játékok keresése csak Wine/Proton-prefixekhez érhető el."
+        "unsupported-platform": "A telepített játékok keresése csak Wine-/Proton-környezetekhez érhető el."
       },
       "launch-direct": "Közvetlen futtatható fájl",
       "launch-via": "Indítás ezzel: {{launcher}}",
-      "loading": "Prefix átvizsgálása…",
+      "loading": "Környezet átvizsgálása…",
       "missing": {
         "banner": "Még a Zero-könyvtáradban vannak, de már nincsenek telepítve itt: {{launcher}}",
         "confirm-message": "Ezeket a játékokat eltávolították innen: {{launcher}}, de még a Zero-könyvtáradban vannak:",
@@ -2691,7 +2691,7 @@
       },
       "rescan": "Újbóli keresés",
       "select": "{{title}} kijelölése",
-      "subtitle": "A(z) {{launcher}} által ebbe a prefixbe telepített játékok:",
+      "subtitle": "A(z) {{launcher}} által ebbe a környezetbe telepített játékok:",
       "success": {
         "message_one": "A játék bekerült a könyvtáradba.",
         "message_other": "{{count}} játék bekerült a könyvtáradba.",

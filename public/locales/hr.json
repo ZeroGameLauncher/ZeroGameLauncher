@@ -40,23 +40,23 @@
       "available": "Ažuriraj Zero",
       "check": "Provjeri postoji li nova verzija",
       "checking": "Provjera nove verzije...",
-      "downloading": "Ažuriranje Zero",
+      "downloading": "Ažuriranje Zeroa",
       "failed": "Zero nije moguće ažurirati",
-      "failed-message": "Provjerite internetsku vezu i ponovno kliknite na „Ažuriraj Zero“. Zero i dalje radi kao prije. Pojedinosti su u dnevniku.",
+      "failed-message": "Provjeri internetsku vezu i ponovno klikni na „Ažuriraj Zero“. Zero i dalje radi kao prije. Pojedinosti su u dnevniku.",
       "manual": "Kako ručno ažurirati",
       "new-version": "Dostupna je nova verzija. Instalira se gumbom u bočnoj traci.",
       "restart": "Ponovno pokreni za ažuriranje",
-      "unknown": "Nije moguće provjeriti postoji li nova verzija. Provjerite internetsku vezu.",
+      "unknown": "Nije moguće provjeriti postoji li nova verzija. Provjeri internetsku vezu.",
       "up-to-date": "Zero je ažuran."
     },
     "box": {
       "cache-cleared": {
-        "message": "Zero cache je očišćen.",
-        "title": "Cache očišćen"
+        "message": "Predmemorija Zeroa je očišćena.",
+        "title": "Predmemorija očišćena"
       },
       "choose": "Odaberi",
-      "choose-egs-prefix": "Odaberite Prefix gdje je EGS instaliran",
-      "choose-gogdl-binary": "Odaberi GOGDL Binary (treba ponovno pokrenuti)",
+      "choose-egs-prefix": "Odaberi prefiks u kojem je EGS instaliran",
+      "choose-gogdl-binary": "Odaberi izvršnu datoteku za GOGDL (zahtijeva ponovno pokretanje)",
       "default-install-path": "Odaberi zadanu stazu instalacije",
       "default-steam-path": "Odaberi mapu Steama",
       "downloadNow": "Preuzmi sada",
@@ -68,7 +68,7 @@
           }
         },
         "credentials": {
-          "message": "Vaša prijava je istekla, ponovno se prijavite."
+          "message": "Tvoja je prijava istekla. Odjavi se i ponovno se prijavi."
         },
         "dxvk": {
           "message": "Greška prilikom instaliranja DXVK/VKD3D! Provjeri vezu!",
@@ -81,7 +81,7 @@
         "title": "Greška",
         "moving": "Pogreška pri premještanju igre {{error}}",
         "legendary": {
-          "generic": "Došlo je do pogreške! Pokušajte se odjaviti i prijaviti na svoj Epic račun. {{newline}} {{error}}",
+          "generic": "Došlo je do pogreške! Pokušaj se odjaviti i ponovno prijaviti na svoj Epic račun. {{newline}} {{error}}",
           "unreachable": "Epicovi poslužitelji nisu dostupni. Provjeri internetsku vezu i pokušaj ponovno kasnije. Pojedinosti su u dnevniku."
         },
         "steam": {
@@ -89,7 +89,7 @@
           "language-change": "Nije moguće promijeniti jezik igre {{game}}",
           "language-change-unknown": "Aurelia nije navela razlog. Pojedinosti su u Steamovu dnevniku.",
           "no-windows-build": "Ova Steam igra nema stavku za pokretanje na Windowsu.",
-          "not-ready": "Steam se nije pokrenuo ili prijavio, pa igra nije pokrenuta. Otvorite Steam i prijavite se, zatim pokušajte ponovno. Možete i isključiti \"{{option}}\" u postavkama.",
+          "not-ready": "Steam se nije pokrenuo ili prijavio, pa igra nije pokrenuta. Otvori Steam i prijavi se, zatim pokušaj ponovno. Možeš i isključiti \"{{option}}\" u postavkama.",
           "wine-not-ready": "Wine nije ispravno postavljen za ovu igru.",
           "running": "Steam je pokrenut. Zatvori Steam i pokušaj ponovno ili ga jednom ponovno pokreni da Zero može upravljati prečacima dok Steam radi.",
           "running-gamemode": "Potrebno je jednom ponovno pokrenuti Steam prije nego što Zero može upravljati Steam prečacima na ovom uređaju. Ponovno pokreni Steam i pokušaj opet."
@@ -147,17 +147,17 @@
       },
       "warning": {
         "epic": {
-          "import": "Epic Serveri imaju velike probleme, igra se ne može uvesti",
-          "install": "Epic Serveri imaju velike probleme, igra se ne može instalirati!",
-          "update": "Epic Serveri imaju velike probleme, igra se ne može ažurirati!"
+          "import": "Epicovi poslužitelji imaju velike probleme, igra se ne može uvesti!",
+          "install": "Epicovi poslužitelji imaju velike probleme, igra se ne može instalirati!",
+          "update": "Epicovi poslužitelji imaju velike probleme, igra se ne može ažurirati!"
         },
         "wine-change": {
           "title": "Wine nije pronađen!",
-          "message": "Nismo mogli pronaći odabranu verziju Winea za pokretanje ovog naslova ({{selectedWine}}). {{newline}} Pronašli smo još jedan, želite li nastaviti s pokretanjem pomoću {{foundWine}}?"
+          "message": "Nismo mogli pronaći odabranu verziju Winea za pokretanje ovog naslova ({{selectedWine}}). {{newline}} Pronašli smo drugu, želiš li nastaviti s pokretanjem pomoću {{foundWine}}?"
         },
         "sideload": {
           "confirmExit": {
-            "title": "Jeste li sigurni da želite izaći?",
+            "title": "Sigurno želiš izaći?",
             "message": "Nespremljeni napredak može biti izgubljen"
           }
         },
@@ -176,10 +176,10 @@
         },
         "title": "Upozorenje"
       },
-      "wineprefix": "Odaberite WinePrefix mapu",
+      "wineprefix": "Odaberi mapu Wine prefiksa",
       "yes": "DA",
       "dontShowAgain": "Ne prikazuj više",
-      "choose-nile-binary": "Odaberite Nile binary",
+      "choose-nile-binary": "Odaberi izvršnu datoteku za Nile",
       "cancel": "Odustani",
       "saveConflict": {
         "cancel": "Odustani",
@@ -246,7 +246,7 @@
         "game_settings": "Postavke igre",
         "install_game": "Instaliraj igru",
         "play_game": "Igraj igru",
-        "update_game": "Aktualiziraj igru",
+        "update_game": "Ažuriraj igru",
         "backspace": "Backspace",
         "options": "Opcije",
         "switch_tab": "Promijeni karticu",
@@ -269,8 +269,8 @@
       }
     },
     "epic": {
-      "offline-notification-body": "Internetske usluge možda neće raditi u potpunosti jer EpicGames serveri nisu spojeni na internet!",
-      "offline-notification-title": "izvan mreže"
+      "offline-notification-body": "Internetske usluge možda neće raditi u potpunosti jer Epic Games poslužitelji nisu dostupni!",
+      "offline-notification-title": "Izvan mreže"
     },
     "error": {
       "context": {
@@ -388,13 +388,13 @@
         "part1": "Zero pokušava pogoditi točnu mapu spremljenih igara i to će raditi u većini slučajeva. Ako je mapa pogrešna, promijeni je u polju za zamjenu.",
         "part2": "Ako promijeniš mapu prefiksa za Wine ili Proton, morat ćeš ponovno provjeriti putanju jer Proton koristi drugi prefiks (/pfx) i korisničko ime (steamuser). Obriši trenutnu putanju, izađi iz postavki sinkronizacije i vrati se, a Zero će ponovno potražiti mapu s ispravnim prefiksom.",
         "part3": "Ručna sinkronizacija: odaberi preuzimanje za dohvat spremljenih igara iz oblaka ili prijenos za slanje lokalnih u oblak. Prisilno preuzimanje i prisilni prijenos zanemaruju koja je verzija novija.",
-        "part4": "Sinkroniziranje se automatski radi svaki put kada pokrenete igru i nakon završetka igranja."
+        "part4": "Sinkronizira se automatski svaki put kad pokreneš igru i nakon završetka igranja."
       },
       "wine": {
         "part1": "Zero traži verzije za Wine, Proton i CrossOver u sljedećim mapama:",
         "part2": "Za druga mjesta koristi simboličnu vezu do jedne od tih mapa"
       },
-      "disable_logs": "Uključite ovaj potvrdni okvir kako biste onemogućili većinu pisanja u datoteke dnevnika (kritične informacije se uvijek bilježe). Obavezno ISKLJUČITE ovu postavku prije nego prijavite bilo kakav problem.",
+      "disable_logs": "Uključi za isključivanje većine zapisa u dnevnicima (kritične informacije uvijek se bilježe). Obavezno ISKLJUČI ovu postavku prije prijave bilo kakvog problema.",
       "title": {
         "settings": "Postavke",
         "wineManager": "Wine upravitelj",
@@ -406,7 +406,7 @@
         "open": "Otvori pomoć",
         "close": "Zatvori pomoć"
       },
-      "aureliaLinuxRuntime": "Aurelia pokreće Steam igre u spremniku koji bi koristio Steam. Odaberi drugo okruženje ili nijedno za pokretanje igre izravno na sustavu. Vrijedi od sljedećeg pokretanja.",
+      "aureliaLinuxRuntime": "Aurelia pokreće Steam igre u spremniku koji bi koristio Steam. Odaberi drugo okruženje ili \"Ništa\" za pokretanje igre izravno na sustavu. Vrijedi od sljedećeg pokretanja.",
       "backupSaves": "Sigurnosne kopije su inkrementalne i spremaju se u mapu Saves_Backup unutar zadane staze instalacije",
       "custom_themes_path": "Nemoj koristiti CSS datoteke iz nepouzdanih izvora.",
       "disableNTSync": "NTSync se automatski uključuje na jezgrama 6.14 i novijima. Isključivanje je korisno samo za otkrivanje problema u pojedinim igrama.",
@@ -435,7 +435,7 @@
       "umuGameId": "UMU koristi GAMEID za primjenu Protonovih popravaka i podataka trgovine. Postavi ga samo kad igra nedostaje u UMU bazi ili se primjenjuju pogrešni popravci.",
       "useOptiScaler": "Zahtijeva GE-Proton, Proton-CachyOS ili umu-protonfixes. Korisno na AMD grafičkim karticama za FSR 4 u igrama koje nude samo DLSS.",
       "advertiseAvxForRosetta": "Omogućuje podršku za AVX upute pri pokretanju Windows igara putem Rosette na Macovima s Apple Siliconom. Može biti potrebno za neke igre, poput Death Strandinga.",
-      "download_proton_steam": "Kad je omogućeno, GE-Proton se preuzima izravno u Steamovu mapu alata za kompatibilnost umjesto na Zeroovu zadanu stazu. Koristi se staza iz postavke \"Zadana Steam staza\" iznad.",
+      "download_proton_steam": "Kad je omogućeno, GE-Proton se preuzima izravno u Steamovu mapu alata za kompatibilnost umjesto na Zeroovu zadanu stazu. Koristi se staza iz postavke \"Zadana staza Steama\" iznad.",
       "hide-window-on-protocol-launch": "Drži prozor Zeroa skrivenim kad se igra pokrene s vanjskog prečaca, na primjer putem \"Dodaj u Steam\".",
       "nvidiaprime": {
         "details": "Koristi zasebnu grafičku karticu za prikaz igre na sustavima s više kartica. Potrebno samo na gaming prijenosnicima ili računalima s karticom bez zaslona (NVIDIA Optimus, AMD Dynamic Switchable Graphics)",
@@ -477,8 +477,8 @@
     "infobox": {
       "help": "Pomoć",
       "wine-path": "Wine staza",
-      "wine-path-invalid": "Wine staza je nevažeća, odaberi jednu drugu.",
-      "wine-path-none-found": "Nije pronađena verzija Winea, preuzmite je iz Wine Managera",
+      "wine-path-invalid": "Wine staza je nevažeća, odaberi drugu.",
+      "wine-path-none-found": "Nije pronađena nijedna verzija Winea, preuzmi je u Wine upravitelju",
       "steam-wineprefix": "Proton drži prefiks u mapi pfx unutar ove mape. Ostavi prazno za korištenje mape koju Steam koristi za ovu igru, u Steam biblioteci u kojoj je instalirana.",
       "wine-repfix": {
         "message": "Wine koristi takozvani WINEPREFIX za odvajanje Windows aplikacija. Prefiks sadrži Wine konfiguracijske datoteke i preslik strukture pogona C: (glavnog diska u Windowsu). U njemu se spremaju i spremljene datoteke igara te ovisnosti instalirane putem winetricksa."
@@ -518,8 +518,8 @@
     "login": {
       "button": "Prijava",
       "logout_confirm": {
-        "message": "Jeste li sigurni da se želite odjaviti iz {{store}}?",
-        "title": "Odjava?"
+        "message": "Sigurno se želiš odjaviti iz {{store}}?",
+        "title": "Odjaviti se?"
       },
       "browse_store": "Pregledaj trgovinu",
       "description_amazon": "Preuzmi i igraj igre uz Amazon Prime Gaming.",
@@ -570,11 +570,11 @@
       },
       "install": {
         "canceled": "Instaliranje je prekinuto",
-        "error": "Instalacija Neuspjela",
+        "error": "Instalacija nije uspjela",
         "finished": "Instaliranje je završeno",
         "imported": "Igra uvezena",
         "startInstall": "Instalacija pokrenuta",
-        "failed": "Instalacija Neuspjela",
+        "failed": "Instalacija nije uspjela",
         "paused": "Instaliranje pauzirano"
       },
       "moved": "Premještanje gotovo",
@@ -606,7 +606,7 @@
     "options": {
       "gameargs": {
         "placeholder": "Ovdje upiši argumente launchera",
-        "title": "Argumenti igre (Za pokretanje nakon naredbe):",
+        "title": "Argumenti igre (dodaju se nakon naredbe za pokretanje):",
         "error": {
           "command": "Sintaksa %command% iz Steama nije ispravan argument igre.",
           "env": "Varijable okruženja postavljaju se u tablici ispod."
@@ -649,7 +649,7 @@
       "env_variables": {
         "add_new": "Dodaj novu varijablu",
         "bulk_edit": "Skupno uređivanje",
-        "bulk_edit_error": "Neke varijable nisu ispravne. Provjeri imaju li svi retci oblik KEY=VALUE.",
+        "bulk_edit_error": "Neke varijable nisu ispravne. Provjeri imaju li svi retci oblik NAZIV=VRIJEDNOST.",
         "clear_all_confirm": "Sigurno želiš izbrisati sve varijable okruženja?",
         "error": {
           "duplicate_key": "Varijabla s tim nazivom već postoji",
@@ -686,7 +686,7 @@
     },
     "search": "Traži igre",
     "setting": {
-      "alt-gogdl-bin": "Odaberi drugu verziju GOGDL programa za koristiti",
+      "alt-gogdl-bin": "Odaberi drugu verziju GOGDL programa",
       "alt-legendary-bin": "Odaberi drugu verziju Legendary programa",
       "autosync": "Automatsko sinkroniziranje podataka",
       "autovkd3d": "Automatski instaliraj/ažuriraj VKD3D u prefiksu",
@@ -696,14 +696,14 @@
       "default-steam-path": "Zadana staza Steama",
       "egs-sync": "Sinkroniziraj s instaliranim Epic igrama",
       "exit-to-tray": "Izađi u sistemsku traku",
-      "gamemode": "Koristi GameMode(Feral Game Mode mora biti instaliran)",
-      "language": "Odaberi Jezik",
+      "gamemode": "Koristi GameMode (Feral Game Mode mora biti instaliran)",
+      "language": "Odaberi jezik",
       "log": {
         "no-file": "Nije pronađena nijedna datoteka dnevnika",
         "upload": {
           "actions": "Radnje",
           "uploading": {
-            "title": "Prebacivanje",
+            "title": "Prenošenje",
             "content": "Prenošenje dnevnika..."
           },
           "error": {
@@ -751,14 +751,14 @@
       "mangohud": "Omogući Mangohud (Mangohud mora biti instaliran)",
       "manualsync": {
         "download": "Preuzmi",
-        "forcedownload": "Forsiraj preuzimanje",
-        "forceupload": "Forsiraj prebacivanje podataka",
+        "forcedownload": "Prisilno preuzmi",
+        "forceupload": "Prisilno prenesi",
         "sync": "Sinkroniziraj",
         "syncing": "Sinkroniziranje",
-        "title": "Manualna sinkronizacija podataka",
-        "upload": "Prebaci"
+        "title": "Ručna sinkronizacija podataka",
+        "upload": "Prenesi"
       },
-      "maxworkers": "Maksimalan broj radnika za preuzimanje",
+      "maxworkers": "Maksimalan broj procesa za preuzimanje",
       "offlinemode": "Pokreni igre bez internetske veze",
       "runexe": {
         "title": "Pokreni EXE u prefiksu",
@@ -775,14 +775,14 @@
       "select_theme": "Odaberi temu",
       "showfps": "Pokaži FPS (DX9, 10 i 11)",
       "start-in-tray": "Pokreni minimizirano",
-      "wineprefix": "WinePrefix mapa",
+      "wineprefix": "Mapa Wine prefiksa",
       "wineversion": "Wine verzija",
-      "ignoreGameUpdates": "Ignorirajte ažuriranja igre",
+      "ignoreGameUpdates": "Ignoriraj ažuriranja igre",
       "autoUpdateGames": "Automatski ažuriraj igre",
       "disable_logs": "Onemogući dnevnike",
-      "addgamestoapplications": "Automatski dodajte igre u aplikacije",
+      "addgamestoapplications": "Automatski dodaj igre u aplikacije",
       "showMetalOverlay": "Prikaži preklapanje statistike",
-      "alt-nile-bin": "Odaberite alternativni Nile Binary",
+      "alt-nile-bin": "Odaberi drugu verziju Nile programa",
       "msync": "Omogući Msync",
       "steamRuntime": {
         "label": "Steam okruženje (Linux igre)",
@@ -1139,7 +1139,7 @@
     },
     "settings": {
       "battlEyeRuntime": {
-        "installing": "Instaliranje BattlEye Runtime...",
+        "installing": "Instaliranje BattlEye okruženja...",
         "hint": "Staro okruženje za igre zaštićene BattlEyeom",
         "name": "BattlEye AntiCheat okruženje (staro)"
       },
@@ -1208,7 +1208,7 @@
           "help4": "Podaci GOG biblioteke (popis igara, podaci za instalaciju, API podaci kao što su zahtjevi)",
           "help5": "Podaci Amazon biblioteke (popis igara, podaci za instalaciju)",
           "help6": "Ovo NEĆE izbrisati:",
-          "help7": "Prijavu u trgovinu",
+          "help7": "Prijave u trgovine",
           "help9": "Postavke igara",
           "help8": "Instalirane igre"
         },
@@ -1367,7 +1367,7 @@
       "logout": "Odjavi se",
       "quit": "Zatvori program",
       "cancel": "Odustani",
-      "quitMessage": "Jeste li sigurni da želite zatvoriti program?",
+      "quitMessage": "Sigurno želiš zatvoriti program?",
       "logging_out": "Odjava"
     },
     "webview": {
@@ -1385,7 +1385,7 @@
       "actions": "Radnje",
       "manager": {
         "link": "Wine upravitelj",
-        "not-found": "Nema pronađenih Wine verzija. Molimo vas da kliknete na ikonu za osvježavanje da pokušate ponovo.",
+        "not-found": "Nije pronađena nijedna Wine verzija. Klikni ikonu za osvježavanje za novi pokušaj.",
         "title": "Wine upravitelj",
         "unzipping": "Raspakiravanje",
         "settings": "Postavke",
@@ -1422,7 +1422,7 @@
         "versionTitle": "Verzija i pomoć",
         "version": "Klikni verziju za čitanje popisa promjena; gumb s upitnikom pokraj nje ponavlja ovaj obilazak.",
         "welcome": {
-          "intro": "Dobro došli u Zero! Ova bočna traka glavno je kretanje na svakom zaslonu."
+          "intro": "Dobro došli u Zero! Ova bočna traka služi za glavno kretanje na svakom zaslonu."
         },
         "welcomeTitle": "Dobro došli u Zero"
       },
@@ -1589,7 +1589,7 @@
     "steamgriddb": {
       "error": {
         "no-games": "Igre nisu pronađene",
-        "no-grids": "Nisu pronađeni omoti za ovu igru.",
+        "no-grids": "Nisu pronađene naslovnice za ovu igru.",
         "grids": "Dohvaćanje slika nije uspjelo",
         "search": "Traženje igara nije uspjelo, provjeri svoj SteamGridDB API ključ i pokušaj ponovno"
       },
@@ -1902,15 +1902,15 @@
       "back": "Natrag",
       "heroic": {
         "title": "Uvoz iz Heroica",
-        "question": "Zero je pronašao podatke Heroica. Želite li kopirati prijave, postavke, biblioteku i vrijeme igranja u Zero? Heroic zadržava svoje podatke.",
+        "question": "Zero je pronašao podatke Heroica. Želiš li kopirati prijave, postavke, biblioteku i vrijeme igranja u Zero? Heroic zadržava svoje podatke.",
         "replaces": "Ovo zamjenjuje podatke koje Zero sada ima. Stari podaci ostaju u mapi data.backup.",
         "import": "Uvezi",
         "open": "Otvori mapu Heroica",
         "later": "Ne sada",
         "never": "Ne pitaj više",
         "copying": "Kopiranje podataka iz Heroica. To može potrajati nekoliko minuta, a zatim se Zero ponovno pokreće.",
-        "done": "Podaci iz Heroica sada su u Zerou. Ako je sve tu i više ne koristite Heroic, možete izbrisati njegovu mapu.",
-        "running": "Heroic je još pokrenut. Zatvorite ga i pokušajte ponovno.",
+        "done": "Podaci iz Heroica sada su u Zerou. Ako je sve tu i više ne koristiš Heroic, možeš izbrisati njegovu mapu.",
+        "running": "Heroic je još pokrenut. Zatvori ga i pokušaj ponovno.",
         "failed": "Uvoz nije uspio",
         "none": "Nisu pronađeni podaci Heroica",
         "import-restart": "Uvezi i ponovno pokreni"
@@ -2052,16 +2052,16 @@
   "gamepage": {
     "box": {
       "change": {
-        "message": "Ovo će promijeniti lokaciju instalacije za ovu igru, jeste li sigurni?",
+        "message": "Ovo će promijeniti lokaciju instalacije ove igre. Jesi li siguran/na?",
         "path": "Odaberi novu stazu za instaliranje",
         "title": "Promijeni stazu za instaliranje igara"
       },
       "choose": "Odaberi",
       "importpath": "Odaberi mapu igre za uvoz",
       "move": {
-        "message": "Ovo može potrajati, jeste li sigurni?",
+        "message": "Ovo može potrajati. Jesi li siguran/na?",
         "path": "Odaberi kamo premjestiti",
-        "title": "Premjestite instalaciju igre",
+        "title": "Premjesti instalaciju igre",
         "steam-close": "Zatvori Steam ako je pokrenut. Ponovno se pokreće samo ako je bio pokrenut.",
         "steam-destination": "Odredište",
         "steam-no-destination": "Nema druge mape Steam biblioteke u koju bi se igra premjestila. Najprije dodaj pogon u Steamu.",
@@ -2077,8 +2077,8 @@
       },
       "no": "NE",
       "repair": {
-        "message": "Želite li pokušati popraviti ovu igru? Ovo može potrajati.",
-        "title": "Provjeri i Popravi"
+        "message": "Želiš li popraviti ovu igru? Ovo može potrajati.",
+        "title": "Provjeri i popravi"
       },
       "runexe": {
         "title": "Odaberi EXE datoteku za pokretanje"
@@ -2092,20 +2092,20 @@
         "launcher-exe": "Odaberi izvršnu datoteku pokretača"
       },
       "stopInstall": {
-        "keepInstalling": "Nastavite instalaciju",
-        "message": "Želite li ZADRŽATI preuzete datoteke?",
+        "keepInstalling": "Nastavi instalaciju",
+        "message": "Zadrži dosad preuzete datoteke za kasniji nastavak ili ih izbriši da oslobodiš prostor na disku.",
         "title": "Zaustaviti instalaciju?",
         "messageQueued": "Još ništa nije preuzeto, pa uklanjanje iz reda neće ništa izbrisati.",
         "stopDeleteFiles": "Zaustavi i izbriši datoteke",
         "stopKeepFiles": "Zaustavi i zadrži datoteke",
         "removeFromQueue": "Ukloni iz reda",
-        "titleQueued": "Ukloni iz reda"
+        "titleQueued": "Ukloniti iz reda?"
       },
       "uninstall": {
-        "message": "Želite li deinstalirati \"{{title}}\"?",
+        "message": "Želiš li deinstalirati \"{{title}}\"?",
         "title": "Deinstaliraj",
-        "prefix_warning": "Wine prefiks za ovu igru je zadani prefiks. Ako ga stvarno želite izbrisati, morate to učiniti ručno.",
-        "dlc": "Želite li deinstalirati \"{{title}}\" (DLC)?",
+        "prefix_warning": "Wine prefiks ove igre je zadani prefiks. Ako ga stvarno želiš izbrisati, moraš to učiniti ručno.",
+        "dlc": "Želiš li deinstalirati \"{{title}}\" (DLC)?",
         "steam_restart": "Steam se zatvara dok se igra uklanja i ponovno pokreće ako je bio pokrenut.",
         "shared_prefix_warning": "Ova igra koristi prefiks pokretača, koji možda dijeli s drugim pronađenim igrama. Ukloni sam pokretač za brisanje tog prefiksa.",
         "cannotUninstallEpic": "Epic igre ne mogu se deinstalirati dok se instalira druga Epic igra.",
@@ -2114,10 +2114,10 @@
         "settingcheckbox": "Izbriši postavke i ukloni dnevnik{{newLine}}Napomena: ovo se ne može poništiti. Sve izmijenjene postavke i dnevnik bit će izbrisani."
       },
       "update": {
-        "message": "Ova igra ima ažuriranje, želite li ažurirati sada?",
+        "message": "Ova igra ima ažuriranje, želiš li ažurirati sada?",
         "title": "Igra treba ažuriranje"
       },
-      "wineprefix": "Odaberite WinePrefix mapu",
+      "wineprefix": "Odaberi mapu Wine prefiksa",
       "yes": "DA",
       "close": "Zatvori",
       "warning": {
@@ -2241,7 +2241,7 @@
       "size": "Veličina",
       "syncsaves": "Sinkroniziraj podatke",
       "version": "Verzija",
-      "clickToOpen": "Kliknite za otvaranje",
+      "clickToOpen": "Klikni za otvaranje",
       "game-scores": "Ocjene igre",
       "protondb-compatibility-info": "Razina kompatibilnosti s Protonom",
       "steamdeck-compatibility-info": "Kompatibilnost sa SteamDeckom",
@@ -2265,7 +2265,7 @@
       "not-enough-disk-space": "Nema dovoljno prostora na disku",
       "path": "Odaberi stazu instalacije",
       "path-not-writtable": "Upozorenje: u stazu se možda ne može pisati.",
-      "space-after-install": "Nakon Instalacije",
+      "space-after-install": "Nakon instalacije",
       "wineversion": "Verzija Winea",
       "tabs": {
         "installation": "Instalacija",
@@ -2335,7 +2335,7 @@
     },
     "report_problem": "Prijavi problem s pokretanjem ove igre",
     "sdl": {
-      "title": "Odaberite komponente za instalaciju"
+      "title": "Odaberi komponente za instalaciju"
     },
     "sideload": {
       "info": {
@@ -2361,7 +2361,7 @@
         "exe": "Odaberi izvršnu datoteku"
       },
       "placeholder": {
-        "url": "Ovdje zalijepite URL igre",
+        "url": "Ovdje zalijepi URL igre",
         "store-app": "Odaberi aplikaciju",
         "target": "C:\\Igre\\igra.exe ili uplay://launch/16232/1",
         "image": "Zalijepi adresu slike ili je odaberi s računala",
@@ -2501,20 +2501,20 @@
       "other": "Ostalo"
     },
     "status": {
-      "hasUpdates": "Nova Verzija Dostupna!",
+      "hasUpdates": "Dostupna je nova verzija!",
       "installed": "Instalirano",
       "installing": "Instaliranje u tijeku",
-      "moving": "Premještanje instalacije, molim pričekajte",
+      "moving": "Premještanje instalacije, pričekaj",
       "notinstalled": "Ova igra nije instalirana",
       "processing": "Obrada datoteka, pričekaj",
-      "reparing": "Popravljanje igre, pričekajte",
+      "reparing": "Popravljanje igre, pričekaj",
       "totalDownloaded": "Sveukupno preuzeto",
-      "updating": "Aktualiziranje igre",
+      "updating": "Ažuriranje igre",
       "playing": "Igra se",
       "syncingSaves": "Sinkroniziranje podataka",
       "launching": "Pokretanje",
       "extracting": "Raspakiravanje",
-      "gog-goodie": "Čini se da se ova igra ne može instalirati. Provjerite sadržaj za preuzimanje na https://gog.com/account",
+      "gog-goodie": "Čini se da se ova igra ne može instalirati. Provjeri sadržaj za preuzimanje na https://gog.com/account",
       "goodie": "Nije moguće instalirati",
       "importing": "Uvoz u tijeku",
       "moving-short": "Premještanje",
@@ -2535,16 +2535,16 @@
     },
     "submenu": {
       "addShortcut": "Dodaj prečac",
-      "addToSteam": "Dodaj Steamu",
+      "addToSteam": "Dodaj u Steam",
       "change": "Promijeni stazu instalacije",
       "disableEosOverlay": "Isključi EOS sloj",
       "enableEosOverlay": "Uključi EOS sloj",
       "move": "Premjesti igru",
-      "protondb": "Provjeri Kompatibilnost",
+      "protondb": "Provjeri kompatibilnost",
       "removeFromSteam": "Ukloni iz Steama",
       "removeShortcut": "Ukloni prečace",
       "settings": "Postavke",
-      "store": "Stranica Trgovine",
+      "store": "Stranica trgovine",
       "verify": "Provjeri i popravi",
       "options": "Opcije"
     },
@@ -2726,23 +2726,23 @@
   "login": {
     "button": {
       "login": "Prijava",
-      "open": "Otvori link",
+      "open": "Otvori poveznicu",
       "copy": "Kopiraj",
       "copied": "Kopirano!",
-      "error": "Pogreška, pokušajte s drugim kodom",
+      "error": "Pogreška, pokušaj s drugim kodom",
       "loading": "Učitavanje",
       "close": "Zatvori",
       "itchio_error": "Pogreška, isprobaj drugi API ključ"
     },
     "message": {
-      "part1": "Ukoliko se želite prijaviti i instalirati svoje igre, morate slijediti sljedeće korake:",
+      "part1": "Za prijavu i instalaciju svojih igara slijedi ove korake:",
       "part2": "Otvori",
       "part3": "Epic Store ovdje",
-      "part4": ", prijavite se na vaš račun i kopirajte svoj",
+      "part4": ", prijavi se na svoj račun i kopiraj svoj",
       "part5": "autorizacijski kod",
-      "part6": "Zalijepite vaš",
+      "part6": "Zalijepi svoj",
       "part7": "autorizacijski kod",
-      "part8": "u donje polje i kliknite gumb za prijavu."
+      "part8": "u polje ispod i klikni gumb za prijavu."
     },
     "welcome": "Dobro došli!",
     "itchio": {
