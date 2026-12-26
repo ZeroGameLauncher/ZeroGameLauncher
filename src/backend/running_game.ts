@@ -19,6 +19,8 @@ export interface GamePrograms {
   program?: string
   /** A Store app, as Windows calls it */
   storeApp?: string
+  /** On Windows, a launcher can ask Steam for the game and end before it runs */
+  steam?: { program: string; id: string }
 }
 
 /** Holds more than one game, or programs of the system */
@@ -105,7 +107,7 @@ export const windowsHelper = join(dirname(process.execPath), 'zero_game.exe')
 /** `run` starts a game, `watch` waits for one that something else starts */
 export function helperEnvironment(
   mode: 'run' | 'watch' | 'end',
-  { folder, program, storeApp }: GamePrograms,
+  { folder, program, storeApp, steam }: GamePrograms,
   since: Date
 ) {
   return {
@@ -113,6 +115,8 @@ export function helperEnvironment(
     ZERO_GAME_FOLDER: folder && join(folder, sep),
     ZERO_GAME_PROGRAM: program,
     ZERO_GAME_APP: storeApp,
+    ZERO_GAME_STEAM: steam && realPath(steam.program),
+    ZERO_GAME_STEAM_ID: steam?.id,
     // Windows counts in 100 ns since 1601
     ZERO_GAME_SINCE: `${BigInt(+since + 11644473600000) * BigInt(10000)}`
   }
@@ -207,8 +211,6 @@ interface Options {
   stop: AbortSignal
   /** Called once it runs */
   onStart: () => void
-  /** Ends looking for a game that has not started yet */
-  giveUp?: AbortSignal
 }
 
 /** Waits until no program of the game runs, on Linux and macOS */
@@ -226,7 +228,7 @@ export async function waitForEnd(
  * @returns Whether it was running
  */
 export async function waitForGame(options: Options): Promise<boolean> {
-  const { programs, since, stop, onStart, giveUp } = options
+  const { programs, since, stop, onStart } = options
   let isFound = false
   const onFound = () => {
     if (isFound) return
@@ -234,15 +236,11 @@ export async function waitForGame(options: Options): Promise<boolean> {
     logInfo('The game runs', LogPrefix.Backend)
     onStart()
   }
-  const isCancelled = () => stop.aborted || (!isFound && !!giveUp?.aborted)
 
   if (isWindows) {
     const child = runHelper('watch', programs, since)
-    const cancel = () => {
-      if (isCancelled()) child.kill()
-    }
+    const cancel = () => child.kill()
     stop.addEventListener('abort', cancel)
-    giveUp?.addEventListener('abort', cancel)
     child.stdout.on('data', onFound)
     await new Promise<void>((resolve) => {
       child.on('close', () => resolve())
@@ -250,12 +248,11 @@ export async function waitForGame(options: Options): Promise<boolean> {
         logWarning(['Could not look for the game:', error], LogPrefix.Backend)
         resolve()
       })
-      cancel()
+      if (stop.aborted) cancel()
     })
     stop.removeEventListener('abort', cancel)
-    giveUp?.removeEventListener('abort', cancel)
   } else {
-    while (!isCancelled()) {
+    while (!stop.aborted) {
       if (findOnUnix(programs, since).length) onFound()
       else if (isFound) break
       await sleep(1000)

@@ -78,7 +78,7 @@ describeUnix('a running game', () => {
     expect(seconds(stopped)).toBeLessThan(1.5)
   })
 
-  it('can start later, or not at all', async () => {
+  it('can start later', async () => {
     const since = new Date()
     const onStart = jest.fn()
     const game = waitForGame({
@@ -92,17 +92,6 @@ describeUnix('a running game', () => {
     spawn(play, ['-c', 'sleep 1.5; :'])
     await expect(game).resolves.toBe(true)
     expect(onStart).toHaveBeenCalledTimes(1)
-
-    const giveUp = new AbortController()
-    const nothing = waitForGame({
-      programs: { folder },
-      since: new Date(),
-      stop: none,
-      onStart,
-      giveUp: giveUp.signal
-    })
-    giveUp.abort()
-    await expect(nothing).resolves.toBe(false)
   })
 
   it('does not count what ran before', async () => {

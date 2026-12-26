@@ -1,7 +1,6 @@
 import {
   CallRunnerOptions,
   GameInfo,
-  GameStatus,
   Runner,
   ExecResult,
   LaunchPreperationResult,
@@ -67,15 +66,12 @@ import {
 } from './utils/aborthandler'
 import { download, isInstalled } from './wine/runtimes'
 import { getMainWindow } from './main_window'
-import { backendEvents } from './backend_events'
 import { releaseForGame } from './window_suspend'
 import {
   endGame,
-  GamePrograms,
   getGamePrograms,
   helperEnvironment,
   waitForEnd,
-  waitForGame,
   windowsHelper
 } from './running_game'
 import { getUmuPath, isUmuSupported } from './utils/compatibility_layers'
@@ -120,9 +116,6 @@ import { stopAureliaDaemonOnExit } from './storeManagers/steam/aurelia'
 import { Game } from 'common/types/game_manager'
 import { unquotePath } from 'common/utils'
 
-/** How long a game that ended can come back after its launcher */
-const COMES_BACK_MS = 5 * 60_000
-
 export const launchEventCallback = async ({
   appName,
   launchArguments,
@@ -132,9 +125,8 @@ export const launchEventCallback = async ({
 }: LaunchParams): StatusPromise => {
   const game = libraryManagerMap[runner].getGame(appName)
   const gameInfo = game.getGameInfo()
-  const sendStatus = (
-    status: 'done' | 'launching' | 'playing' | 'syncing-saves'
-  ) => sendGameStatusUpdate({ appName, runner, status })
+  const sendStatus = (status: 'done' | 'launching' | 'syncing-saves') =>
+    sendGameStatusUpdate({ appName, runner, status })
 
   if (
     gameInfo.install.install_path &&
@@ -324,7 +316,37 @@ export const launchEventCallback = async ({
   logInfo('Stopping Display Power Saver Blocker', LogPrefix.Backend)
   powerSaveBlocker.stop(displayBlocker)
 
-  await endSession(launchedAt, finishedPlayingDate)
+  // Update playtime and last played date
+  tsStore.set(`${appName}.lastPlayed`, finishedPlayingDate.toISOString())
+  // Playtime of this session in minutes
+  const sessionPlaytime =
+    (finishedPlayingDate.getTime() - launchedAt.getTime()) / 1000 / 60
+  const totalPlaytime =
+    sessionPlaytime + tsStore.get(`${appName}.totalPlayed`, 0)
+  tsStore.set(`${appName}.totalPlayed`, Math.round(totalPlaytime))
+
+  const { disablePlaytimeSync } = GlobalConfig.get().getSettings()
+  if (!disablePlaytimeSync) {
+    if (runner === 'gog') {
+      await libraryManagerMap['gog']
+        .getGame(appName)
+        .updateGOGPlaytime(launchedAt, finishedPlayingDate)
+    } else if (runner === 'legendary') {
+      await libraryManagerMap['legendary']
+        .getGame(appName)
+        .updateEpicPlaytime(launchedAt, finishedPlayingDate)
+    }
+  } else if (runner === 'gog' || runner === 'legendary') {
+    logWarning(
+      'Posting playtime session to server skipped - playtime sync disabled',
+      { prefix: LogPrefix.Backend }
+    )
+  }
+  addRecentGame(gameInfo)
+
+  await syncSaves('upload')
+
+  sendStatus('done')
 
   // Exit if we've been launched without UI
   if (isCLINoGui) {
@@ -332,90 +354,7 @@ export const launchEventCallback = async ({
     app.exit()
   }
 
-  if (programs && launchResult) {
-    void waitForReturn(programs, launchedAt).catch((error) =>
-      logError(['Could not look for the game:', error], LogPrefix.Backend)
-    )
-  }
-
   return { status: launchResult ? 'done' : 'error', error: launchErrorMsg }
-
-  async function endSession(from: Date, to: Date) {
-    // Update playtime and last played date
-    tsStore.set(`${appName}.lastPlayed`, to.toISOString())
-    // Playtime of this session in minutes
-    const sessionPlaytime = (to.getTime() - from.getTime()) / 1000 / 60
-    const totalPlaytime =
-      sessionPlaytime + tsStore.get(`${appName}.totalPlayed`, 0)
-    tsStore.set(`${appName}.totalPlayed`, Math.round(totalPlaytime))
-
-    const { disablePlaytimeSync } = GlobalConfig.get().getSettings()
-    if (!disablePlaytimeSync) {
-      if (runner === 'gog') {
-        await libraryManagerMap['gog']
-          .getGame(appName)
-          .updateGOGPlaytime(from, to)
-      } else if (runner === 'legendary') {
-        await libraryManagerMap['legendary']
-          .getGame(appName)
-          .updateEpicPlaytime(from, to)
-      }
-    } else if (runner === 'gog' || runner === 'legendary') {
-      logWarning(
-        'Posting playtime session to server skipped - playtime sync disabled',
-        { prefix: LogPrefix.Backend }
-      )
-    }
-    addRecentGame(gameInfo)
-
-    await syncSaves('upload')
-
-    sendStatus('done')
-  }
-
-  /** A launcher can ask a store to start the game, and quit before it runs */
-  async function waitForReturn(gamePrograms: GamePrograms, since: Date) {
-    const giveUp = new AbortController()
-    const timer = setTimeout(() => giveUp.abort(), COMES_BACK_MS)
-    // It is started again, updated or uninstalled
-    const onStatus = (update: GameStatus) => {
-      if (update.appName === appName) giveUp.abort()
-    }
-    backendEvents.on('gameStatusUpdate', onStatus)
-    const stopLooking = () => {
-      clearTimeout(timer)
-      backendEvents.off('gameStatusUpdate', onStatus)
-    }
-    const stop = new AbortController()
-    let from = since
-    let blocker: number | undefined
-    let bringBack: Promise<() => void> | undefined
-
-    const isBack = await waitForGame({
-      programs: gamePrograms,
-      since,
-      stop: stop.signal,
-      giveUp: giveUp.signal,
-      onStart: () => {
-        stopLooking()
-        from = new Date()
-        createAbortController(appName).signal.addEventListener('abort', () =>
-          stop.abort()
-        )
-        sendStatus('playing')
-        blocker = powerSaveBlocker.start('prevent-display-sleep')
-        bringBack = releaseForGame()
-      }
-    })
-    stopLooking()
-    if (!isBack) return
-
-    deleteAbortController(appName)
-    if (blocker !== undefined) powerSaveBlocker.stop(blocker)
-    ;(await bringBack)?.()
-    await endSession(from, new Date())
-    await waitForReturn(gamePrograms, from)
-  }
 }
 
 type SettingKeys = (keyof GameSettings)[]

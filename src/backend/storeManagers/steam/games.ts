@@ -59,7 +59,7 @@ import {
   deleteAbortController
 } from 'backend/utils/aborthandler'
 import { getGamePrograms, waitForGame } from 'backend/running_game'
-import { openSteamFor, playInSteam } from './host_steam'
+import { openSteamFor, playInSteam, steamProgram } from './host_steam'
 import { userHome } from 'backend/constants/paths'
 import {
   syncDirectionFromArg,
@@ -1638,6 +1638,9 @@ export default class SteamGame implements Game {
     }
 
     const programs = await getGamePrograms(this)
+    if (isWindows && programs) {
+      programs.steam = { program: steamProgram(), id: this.id }
+    }
     const { signal } = createAbortController(this.id)
     if (startSteam) {
       const isReady = await openSteamFor(this.id, signal)

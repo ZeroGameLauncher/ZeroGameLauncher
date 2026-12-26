@@ -234,49 +234,99 @@ if ($Part -eq 'launch') {
     if (-not (WaitFor 60 { (Starts) -eq $start })) { Fail "launch $start did not start the game" }
     WaitForInterface "after launch $start"
   }
-  # The launcher asks a program that is already open for the game, and ends.
-  # Zero has to stay away until that game is over.
-  $client = New-Item -ItemType Directory "$root\Games\client"
-  Set-Content "$client\client.cs" @'
-using System; using System.Diagnostics; using System.IO; using System.Threading;
-class P {
-  static void Main(string[] args) {
-    string asked = AppDomain.CurrentDomain.BaseDirectory + "asked";
-    if (args.Length > 0) { File.WriteAllText(asked, ""); return; }
-    while (!File.Exists(asked)) Thread.Sleep(200);
-    Thread.Sleep(8000);
-    Process.Start(AppDomain.CurrentDomain.BaseDirectory + @"..\my game (test)\linked game.exe");
-  }
-}
-'@
-  & "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe" /nologo /target:winexe "/out:$client\client.exe" "$client\client.cs"
-  Start-Process "$client\client.exe"
-  Add-Content "$game\start game.bat" "start `"`" `"$client\client.exe`" zerotest://start"
-  Invoke-Interface "window.api.launch({ appName: 'ci-bat', runner: 'sideload' })"
-  if (-not (WaitFor 60 { Test-Path "$client\asked" })) { Fail 'the launcher did not ask for the game' }
-  $end = (Get-Date).AddSeconds(40)
-  while (-not (Get-Process 'linked game' -ErrorAction Ignore)) {
-    if ((Get-Date) -gt $end) { Fail 'the open program did not start the game' }
-    if ((Renderers) -ne 0) { Fail 'the interface came back between the launcher and the game' }
-    Start-Sleep -Milliseconds 300
-  }
+  # The interface is back right after a game
+  Invoke-Interface "window.api.launch({ appName: 'ci-exe', runner: 'sideload' })"
+  if (-not (WaitFor 60 { Get-Process 'linked game' -ErrorAction Ignore })) { Fail 'the game to measure did not start' }
+  if (-not (WaitFor 25 { (Renderers) -eq 0 })) { Fail 'the interface runs next to the game to measure' }
   Start-Sleep 5
-  if ((Renderers) -ne 0) { Fail 'the interface came back while the game runs' }
   $helpers = @(Get-Process zero_game | ForEach-Object { '{0:N1} MB, {1:N2} s of processor time' -f ($_.PrivateMemorySize64 / 1MB), $_.CPU })
   Note 'notice' "helpers while a game runs:`n$($helpers -join "`n")"
   if (Get-Process zero_game | Where-Object PrivateMemorySize64 -GT 10MB) { Fail "a helper needs too much memory: $helpers" }
   Get-Process 'linked game' | Stop-Process
   $over = Get-Date
-  WaitForInterface 'after the game a launcher asked for'
-  Note 'notice' "ok  Zero stays away between a launcher and its game, and was back $('{0:N1}' -f ((Get-Date) - $over).TotalSeconds) s after it"
+  WaitForInterface 'after the game to measure'
+  Note 'notice' "ok  Zero was back $('{0:N1}' -f ((Get-Date) - $over).TotalSeconds) s after a game"
 
-  # The launcher has ended, and something else starts the game
-  Copy-Item "$game\linked game.exe" "$game\late game.exe"
-  $late = Start-Process -PassThru "$game\late game.exe"
-  if (-not (WaitFor 30 { (Renderers) -eq 0 })) { Fail 'a game that starts after its launcher was not noticed' }
-  $late | Stop-Process
-  WaitForInterface 'after a game that started late'
-  Note 'notice' 'ok  a game is found when it starts after its launcher'
+  # A stand-in for Steam: asked for a game, it starts it 8 s later. The helper
+  # has to stay from the start of the launcher to the end of the game.
+  $steam = New-Item -ItemType Directory "$root\Games\steam"
+  Set-Content "$steam\steam.cs" @'
+using System; using System.Diagnostics; using System.IO; using System.Threading;
+class P {
+  static void Main(string[] args) {
+    string asked = AppDomain.CurrentDomain.BaseDirectory + "asked";
+    if (args.Length > 0) { File.WriteAllText(asked, ""); return; }
+    for (;;) {
+      while (!File.Exists(asked)) Thread.Sleep(200);
+      Thread.Sleep(8000);
+      File.Delete(asked);
+      Process.Start(AppDomain.CurrentDomain.BaseDirectory + @"..\my game (test)\linked game.exe");
+    }
+  }
+}
+'@
+  & "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe" /nologo /target:winexe "/out:$steam\steam.exe" "$steam\steam.cs"
+  Set-Content "$steam\settings.bat" "@start `"`" `"$steam\steam.exe`" %1 %2"
+  function StartHelper($mode, $arguments) {
+    $env:ZERO_GAME_MODE = $mode
+    $env:ZERO_GAME_FOLDER = (Get-Item "$game").FullName + '\'
+    $env:ZERO_GAME_STEAM = "$steam\steam.exe"
+    $env:ZERO_GAME_STEAM_ID = '4711'
+    $env:ZERO_GAME_SINCE = "$((Get-Date).ToFileTimeUtc())"
+    $options = @{ PassThru = $true; RedirectStandardOutput = "$steam\out.txt"; RedirectStandardError = "$steam\error.txt" }
+    if ($arguments) { $options.ArgumentList = $arguments }
+    $started = Start-Process "$root\zero_files\zero_game.exe" @options
+    Get-ChildItem env:ZERO_GAME_* | Remove-Item
+    $started
+  }
+  function CheckHelper($helper, $what) {
+    if (-not (WaitFor 30 { $helper.HasExited -or (Get-Process 'linked game' -ErrorAction Ignore) }) -or $helper.HasExited) { Fail "the helper ended before the game: $what" }
+    $cpu = $helper.TotalProcessorTime.TotalSeconds
+    Start-Sleep 5
+    $helper.Refresh()
+    if ($helper.HasExited) { Fail "the helper ended during the game: $what" }
+    $used = '{0:N1} MB, {1:N3} s of processor time until the game, {2:N3} s in 5 s of it' -f ($helper.PrivateMemorySize64 / 1MB), $cpu, ($helper.TotalProcessorTime.TotalSeconds - $cpu)
+    if (Select-String "$steam\error.txt" -Pattern 'does not report' -Quiet) { Fail "Steam could not be followed: $what" }
+    Get-Process 'linked game' | Stop-Process
+    $over = Get-Date
+    if (-not $helper.WaitForExit(5000)) { Fail "the helper did not end after the game: $what" }
+    Note 'notice' "ok  ${what}: ended $('{0:N2}' -f ((Get-Date) - $over).TotalSeconds) s after the game, $used"
+  }
+  $open = Start-Process "$steam\steam.exe" -PassThru
+  CheckHelper (StartHelper 'run' "cmd.exe /c `"`"$steam\settings.bat`" -applaunch 4711`"") 'settings that ask an open Steam'
+
+  $helper = StartHelper 'watch'
+  Start-Process "$steam\steam.exe" '-applaunch 4711'
+  CheckHelper $helper 'a game that Steam starts'
+  if ((Get-Content -Raw "$steam\out.txt") -notmatch 'started') { Fail 'the helper did not say that the game started' }
+
+  # Steam can stay open for many games
+  foreach ($i in 1..60) {
+    $helper = StartHelper 'watch'
+    Start-Sleep -Milliseconds 200
+    if (Select-String "$steam\error.txt" -Pattern 'does not report' -Quiet) { Fail "Steam could not be followed after $i games" }
+    $helper.Kill(); $helper.WaitForExit()
+  }
+  Note 'notice' 'ok  the same Steam is followed for 60 games'
+
+  $helper = StartHelper 'run' "cmd.exe /c `"`"$steam\settings.bat`" steam://store/4711`""
+  if (-not $helper.WaitForExit(7000)) { Fail 'the helper waits although no game was asked for' }
+  if (-not (WaitFor 30 { Get-Process 'linked game' -ErrorAction Ignore })) { Fail 'the stand-in for Steam did not start the game' }
+  Get-Process 'linked game' | Stop-Process
+
+  $helper = StartHelper 'run' "cmd.exe /c `"`"$steam\settings.bat`" -applaunch 4711`""
+  Start-Sleep 4
+  if ($helper.HasExited) { Fail 'the helper did not wait for the game' }
+  $open | Stop-Process
+  if (-not $helper.WaitForExit(5000)) { Fail 'the helper still waits after Steam was closed' }
+  Remove-Item "$steam\asked"
+
+  # Then the settings start Steam themselves
+  Set-Content "$steam\settings.bat" "@start `"`" `"$steam\steam.exe`"`r`n@start `"`" `"$steam\steam.exe`" %1 %2"
+  CheckHelper (StartHelper 'run' "cmd.exe /c `"`"$steam\settings.bat`" -applaunch 4711`"") 'settings that open Steam'
+  Get-Process steam -ErrorAction Ignore | Where-Object Path -Like "$steam\*" | Stop-Process
+  Note 'notice' 'ok  no waiting without a game to come'
+
   if (-not (Select-String -Path "$root\tools\logs\zero.log" -Pattern 'Waiting 5 s before the game starts' -Quiet)) { Fail 'the launch delay was not used' }
   Note 'notice' 'ok  launch delay'
   if (-not (WaitFor 20 { @(Graphics).Count -ge 1 })) { Fail 'no graphics process after many launches' }

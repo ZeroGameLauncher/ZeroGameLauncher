@@ -22,7 +22,8 @@ const steamId = () => readSteamValue('pid', '\\ActiveProcess')
 const isClosing = () =>
   !!closingId && isSteamRunning('') && steamId() === closingId
 
-const steamProgram = () => join(readSteamValue('SteamPath') ?? '', 'steam.exe')
+export const steamProgram = () =>
+  join(readSteamValue('SteamPath') ?? '', 'steam.exe')
 
 /** `-silent` starts it without a window, `-shutdown` is what its menu does */
 function callSteam(...args: string[]) {
