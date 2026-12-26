@@ -51,7 +51,7 @@ Set-Content "$game\start game.bat" "@echo off`r`npowershell -NoProfile -Executio
   art_cover = ''; art_square = ''; is_installed = $true; canRunOffline = $true
 }, @{
   runner = 'sideload'; app_name = 'ci-exe'; title = 'CI exe'
-  install = @{ executable = "$game\linked game.exe"; platform = 'Windows'; is_dlc = $false }
+  install = @{ executable = "$root\Games\base\bin\launch.exe"; platform = 'Windows'; is_dlc = $false }
   art_cover = ''; art_square = ''; is_installed = $true; canRunOffline = $true
 }) } | ConvertTo-Json -Depth 5 | Set-Content "$data\heroic\sideload_apps\library.json"
 '{"skipVcRuntime": true}' | Set-Content "$data\heroic\store\config.json"
@@ -178,8 +178,13 @@ if ($Part -eq 'launch') {
     if ($env:RUNNER_ARCH -eq 'ARM64') { Note 'warning' $text } else { Fail $text }
   }
 
-  # Another window is open behind Zero. A program is started, shown in front of
-  # it, and stopped.
+  # Another window is open behind Zero. A launcher in "bin" starts the game in
+  # another folder next to it and ends. The game is shown in front, and stopped.
+  $base = "$root\Games\base"
+  New-Item -ItemType Directory -Force "$base\bin", "$base\data" | Out-Null
+  Copy-Item "$game\linked game.exe" "$base\data\linked game.exe"
+  Set-Content "$game\launch.cs" 'class P { static void Main() { System.Diagnostics.Process.Start(System.AppDomain.CurrentDomain.BaseDirectory + @"..\data\linked game.exe"); } }'
+  & "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe" /nologo /target:winexe "/out:$base\bin\launch.exe" "$game\launch.cs"
   Copy-Item "$game\linked game.exe" "$root\Games\other window.exe"
   Start-Process "$root\Games\other window.exe"
   Start-Sleep 2
@@ -188,6 +193,7 @@ if ($Part -eq 'launch') {
   Invoke-Interface "window.api.launch({ appName: 'ci-exe', runner: 'sideload' })"
   if (-not (WaitFor 60 { Get-Process 'linked game' -ErrorAction Ignore })) { Fail 'the program did not start' }
   CheckFront 'a started program'
+  Start-Sleep 3
   if ((Renderers) -ne 0) { Fail 'the interface runs next to the program' }
   Start-Process $exe
   WaitForInterface 'while the program runs'

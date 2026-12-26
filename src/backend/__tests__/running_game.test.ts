@@ -134,6 +134,24 @@ describe('the programs of a game', () => {
     ).resolves.toEqual({ folder: '/no/B.app' })
   })
 
+  it('are in the folder around the one of its launcher', async () => {
+    const folderOf = async (executable: string) =>
+      programsOf({ runner: 'sideload', install: { executable } })
+    await expect(folderOf('/no/game/bin/launch')).resolves.toEqual({
+      folder: '/no/game'
+    })
+    await expect(folderOf('/no/game/Binaries/Win64/a')).resolves.toEqual({
+      folder: '/no/game'
+    })
+    await expect(folderOf('/no/game/robin/a')).resolves.toEqual({
+      folder: '/no/game/robin'
+    })
+    // Everything of the user is around this one
+    await expect(folderOf(join(homedir(), 'bin', 'a'))).resolves.toEqual({
+      folder: join(homedir(), 'bin')
+    })
+  })
+
   it('is one if it was entered, or shares its folder', async () => {
     await expect(
       programsOf({ runner: 'sideload' }, { gameProgram: ' game.exe ' })

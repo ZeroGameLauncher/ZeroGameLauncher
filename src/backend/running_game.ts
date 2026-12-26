@@ -30,6 +30,8 @@ function isShared(folder: string) {
   const shared = [
     parse(folder).root,
     homedir(),
+    process.env.ProgramFiles ?? '',
+    process.env['ProgramFiles(x86)'] ?? '',
     app.getPath('desktop'),
     app.getPath('downloads'),
     '/Applications'
@@ -40,6 +42,17 @@ function isShared(folder: string) {
       lower(join(folder, sep)).startsWith(lower(path + sep))
     )
   )
+}
+
+/** `game/bin/launch` may start `game/other/play`, so those belong together */
+const PROGRAM_FOLDER =
+  /^(bin|binaries|launcher|release|win|x)[ _-]?(32|64|86)?$/i
+
+function baseFolder(folder: string): string {
+  const parent = dirname(folder)
+  return PROGRAM_FOLDER.test(basename(folder)) && !isShared(parent)
+    ? baseFolder(parent)
+    : folder
 }
 
 function realPath(path: string) {
@@ -82,7 +95,7 @@ export async function getGamePrograms(
   if (isWindows && !/\.(exe|com|bat|cmd)$/i.test(file)) return
   if (!isAbsolute(file)) return
   file = realPath(file)
-  const folder = file.endsWith('.app') ? file : dirname(file)
+  const folder = file.endsWith('.app') ? file : baseFolder(dirname(file))
   return isShared(folder) ? { program: file } : { folder }
 }
 
