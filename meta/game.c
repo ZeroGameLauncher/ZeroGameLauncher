@@ -345,39 +345,70 @@ static SteamState FollowSteam(void)
     return state;
 }
 
+static volatile LONG isWatched;
+
+static void CALLBACK WhenSteamChanged(void *unused, BOOLEAN isTimeout)
+{
+    InterlockedExchange(&isWatched, FALSE);
+    PostQueuedCompletionStatus(port, 0, 0, NULL);
+}
+
+// The game Steam says is running, or 0. The next change is reported to the port.
+static DWORD SteamGame(void)
+{
+    static HKEY key;
+    static HANDLE hasChanged;
+    DWORD game = 0, size = sizeof(game);
+    if (!key)
+    {
+        HANDLE wait;
+        if (RegOpenKeyExW(HKEY_CURRENT_USER, L"Software\\Valve\\Steam", 0, KEY_QUERY_VALUE | KEY_NOTIFY, &key)) return 0;
+        hasChanged = CreateEventW(NULL, FALSE, FALSE, NULL);
+        RegisterWaitForSingleObject(&wait, hasChanged, WhenSteamChanged, NULL, INFINITE, WT_EXECUTEDEFAULT);
+    }
+    // Before reading, so that no change is missed
+    if (!InterlockedExchange(&isWatched, TRUE))
+        RegNotifyChangeKeyValue(key, FALSE, REG_NOTIFY_CHANGE_LAST_SET | REG_NOTIFY_THREAD_AGNOSTIC, hasChanged, TRUE);
+    return RegGetValueW(key, NULL, L"RunningAppID", RRF_RT_REG_DWORD, NULL, &game, &size) ? 0 : game;
+}
+
 // Waits until no program of the game runs and none is to come
 static void Follow(BOOL isOrdered, BOOL isAnnounced)
 {
     for (;;)
     {
-        // Something else may have started a program of the game
-        Programs found = {0};
         RemoveEnded();
-        if (!runningCount)
+        BOOL isRunning = runningCount > 0;
+        if (!isRunning)
         {
-            found = Find();
+            // Something else may have started a program of the game
+            Programs found = Find();
+            isRunning = found.count > 0;
             for (int i = 0; i < found.count; i++)
             {
                 HANDLE process = OpenProcess(SYNCHRONIZE, FALSE, found.ids[i]);
                 if (process) Count(process);
             }
-            if (found.count) isOrdered = FALSE;
         }
-        if (!isAnnounced && found.count)
+        // Steam can run a setup from the folder of the game first, and says
+        // which program is the game
+        SteamState state = isOrdered ? FollowSteam() : CLOSED;
+        BOOL isGame = !isOrdered || !steam[0] || SteamGame() == wcstoul(steamId, NULL, 10);
+        if (state == CLOSED || (isRunning && isGame)) isOrdered = FALSE;
+        if (!isAnnounced && !isOrdered && isRunning)
         {
+            Programs games = Find();
             isAnnounced = TRUE;
             Print(STD_OUTPUT_HANDLE, L"started\n");
-            BringToFront(&found);
+            BringToFront(&games);
         }
 
         DWORD time = INFINITE;
         if (!runningCount)
         {
-            SteamState state = isOrdered ? FollowSteam() : CLOSED;
-            if (state == CLOSED) isOrdered = FALSE;
             // Windows does not report programs with more rights, nor those
             // which an unknown program starts
-            if (found.count || state == NOT_REPORTED) time = 1000;
+            if (isRunning || state == NOT_REPORTED) time = 1000;
             else if (!isOrdered) time = 0;
         }
 
@@ -392,15 +423,43 @@ static void Follow(BOOL isOrdered, BOOL isAnnounced)
         if (message != JOB_OBJECT_MSG_NEW_PROCESS) continue;
         HANDLE process = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION | SYNCHRONIZE, FALSE, (DWORD)(ULONG_PTR)value);
         if (!process) continue;
-        // The first one of a game that Steam starts is found above
-        if (isAnnounced && IsGame(process))
+        if (IsGame(process))
         {
-            if (Count(process)) isOrdered = FALSE;
+            Count(process);
             continue;
         }
         if (IsNew(process) && IsOrder(process)) isOrdered = TRUE;
         CloseHandle(process);
     }
+}
+
+// Steam says that a game is over once it is done with it. Says whether Steam
+// was closed, it stays for another game.
+static BOOL CloseSteam(void)
+{
+    WCHAR command[PATH_SIZE + 16];
+    STARTUPINFOW startup = {sizeof(startup)};
+    PROCESS_INFORMATION started;
+    Programs open = FindAll(IsSteam);
+    for (int i = 0; i < open.count; i++)
+    {
+        HANDLE process = OpenProcess(SYNCHRONIZE, FALSE, open.ids[i]);
+        if (process) Count(process);
+    }
+    for (DWORD game; (game = SteamGame()) != 0; RemoveEnded())
+    {
+        DWORD message;
+        ULONG_PTR key;
+        OVERLAPPED *value;
+        if (game != wcstoul(steamId, NULL, 10)) return FALSE;
+        // It was closed by someone else
+        if (!runningCount) return TRUE;
+        GetQueuedCompletionStatus(port, &message, &key, &value, INFINITE);
+    }
+    wcscpy(command, L"\"");
+    wcscat(command, steam);
+    wcscat(command, L"\" -shutdown");
+    return CreateProcessW(NULL, command, NULL, NULL, FALSE, 0, NULL, NULL, &startup, &started);
 }
 
 // Only this one, not what it starts
@@ -487,6 +546,7 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE previous, WCHAR *command, int 
         }
         return 0;
     }
+    if (Same(mode, L"close")) return CloseSteam() ? 0 : 1;
     if (!Same(mode, L"watch")) return 1;
     Follow(TRUE, FALSE);
     return 0;

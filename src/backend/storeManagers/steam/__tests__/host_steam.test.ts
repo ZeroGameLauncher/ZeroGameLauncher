@@ -15,6 +15,7 @@ jest.mock('backend/logger', () => ({
 jest.mock('backend/shortcuts/nonesteamgame/steamProcess', () => ({
   isSteamRunning: jest.fn()
 }))
+jest.mock('backend/running_game', () => ({ windowsHelper: '/zero_game.exe' }))
 jest.mock('../aurelia', () => ({ readSteamValue: jest.fn() }))
 
 let isOpen: boolean
@@ -23,8 +24,11 @@ let lastPid = 0
 const newPid = () => `0x${(++lastPid).toString(16)}`
 let values: Record<string, string>
 
-const calls = () =>
-  jest.mocked(spawn).mock.calls.map(([, args]) => args.join(' '))
+/** What was started, the helper is `close` */
+let calls: string[]
+/** The helper is done: 0 if it asked Steam to quit */
+let closed: (code: number) => void
+const kill = jest.fn()
 const end = (appName: string) =>
   backendEvents.emit('gameStatusUpdate', { appName, status: 'done' })
 
@@ -37,26 +41,40 @@ beforeEach(() => {
   values = {
     SteamPath: '/steam',
     ActiveUser: '0x5',
-    RunningAppID: '0x0',
     pid: newPid()
   }
   jest.mocked(existsSync).mockReturnValue(true)
   jest.mocked(isSteamRunning).mockImplementation(() => isOpen)
   jest.mocked(readSteamValue).mockImplementation((name) => values[name])
-  const child = { on: () => child, unref: jest.fn() }
+  calls = []
   jest.mocked(spawn).mockImplementation((program, args) => {
+    const child = {
+      on: (event: string, listener: typeof closed) => {
+        if (event === 'exit') closed = listener
+        return child
+      },
+      unref: jest.fn(),
+      kill
+    }
+    if (program === '/zero_game.exe') {
+      calls.push('close')
+      return child as never
+    }
     expect(program).toBe('/steam/steam.exe')
+    calls.push(args.join(' '))
     if (args[0] === '-silent') {
       isOpen = true
       values.pid = newPid()
     }
-    if (args[0] === '-shutdown') isOpen = false
     return child as never
   })
 })
 afterEach(() => {
   end('10')
   end('20')
+  // Nothing is left for the next test
+  if (calls.includes('close')) closed(1)
+  kill.mockClear()
   jest.useRealTimers()
 })
 
@@ -66,7 +84,7 @@ describe('opening Steam for a game', () => {
     let isReady: boolean | undefined
     void start('10').then((ready) => (isReady = ready))
     await jest.advanceTimersByTimeAsync(60_000)
-    expect(calls()).toEqual(['-silent'])
+    expect(calls).toEqual(['-silent'])
     expect(isReady).toBeUndefined()
     values.ActiveUser = '0x5'
     await jest.advanceTimersByTimeAsync(1000)
@@ -80,7 +98,7 @@ describe('opening Steam for a game', () => {
     await expect(late).resolves.toBe(false)
     end('10')
     jest.advanceTimersByTime(60_000)
-    expect(calls()).toEqual(['-silent'])
+    expect(calls).toEqual(['-silent'])
 
     isOpen = false
     jest.mocked(existsSync).mockReturnValue(false)
@@ -102,56 +120,65 @@ describe('closing Steam after a game', () => {
     isOpen = true
     await start('10')
     end('10')
-    expect(calls()).toEqual([])
+    expect(calls).toEqual([])
   })
 
-  it('closes it right after the last game', async () => {
+  it('closes it after the last game', async () => {
     await start('10')
     await start('20')
     end('10')
-    expect(calls()).toEqual(['-silent'])
-    // Steam has not noticed the end yet
-    values.RunningAppID = '0x14'
+    expect(calls).toEqual(['-silent'])
     end('20')
-    expect(calls()).toEqual(['-silent', '-shutdown'])
+    expect(calls).toEqual(['-silent', 'close'])
   })
 
-  it('leaves it open for a game Zero did not start', async () => {
+  it('keeps it for a game that starts before it was asked to quit', async () => {
     await start('10')
-    values.RunningAppID = '0x1e'
     end('10')
-    expect(calls()).toEqual(['-silent'])
+    await expect(start('20')).resolves.toBe(true)
+    expect(kill).toHaveBeenCalledTimes(1)
+    end('20')
+    expect(calls).toEqual(['-silent', 'close', 'close'])
+  })
+
+  it('leaves it open when it runs another game', async () => {
+    await start('10')
+    end('10')
+    closed(1)
+    await start('20')
+    end('20')
+    expect(calls).toEqual(['-silent', 'close'])
   })
 
   it('does not wait for a Steam the user opened since', async () => {
     await start('10')
     end('10')
-    isOpen = true
+    closed(0)
     values.pid = newPid()
     await expect(start('20')).resolves.toBe(true)
     end('20')
-    expect(calls()).toEqual(['-silent', '-shutdown'])
+    expect(calls).toEqual(['-silent', 'close'])
   })
 
   it('starts it again when it is still closing', async () => {
     await start('10')
     end('10')
-    isOpen = true
+    closed(0)
     let isReady: boolean | undefined
     void start('20').then((ready) => (isReady = ready))
     await jest.advanceTimersByTimeAsync(5000)
-    expect(calls()).toEqual(['-silent', '-shutdown'])
+    expect(calls).toEqual(['-silent', 'close'])
     expect(isReady).toBeUndefined()
     isOpen = false
     await jest.advanceTimersByTimeAsync(1000)
-    expect(calls()).toEqual(['-silent', '-shutdown', '-silent'])
+    expect(calls).toEqual(['-silent', 'close', '-silent'])
     expect(isReady).toBe(true)
   })
 })
 
 it('asks Steam to start a game with its options', () => {
   expect(playInSteam('10', ['-window'])).toBe(true)
-  expect(calls()).toEqual(['-applaunch 10 -window'])
+  expect(calls).toEqual(['-applaunch 10 -window'])
   jest.mocked(existsSync).mockReturnValue(false)
   expect(playInSteam('10', [])).toBe(false)
 })

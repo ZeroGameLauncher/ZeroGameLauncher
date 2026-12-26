@@ -247,20 +247,29 @@ if ($Part -eq 'launch') {
   WaitForInterface 'after the game to measure'
   Note 'notice' "ok  Zero was back $('{0:N1}' -f ((Get-Date) - $over).TotalSeconds) s after a game"
 
-  # A stand-in for Steam: asked for a game, it starts it 8 s later. The helper
-  # has to stay from the start of the launcher to the end of the game.
+  # A stand-in for Steam: asked for a game, it runs a setup from the folder of
+  # the game first, and says which game runs like Steam does. The helper has to
+  # stay from the start of the launcher to the end of the game.
   $steam = New-Item -ItemType Directory "$root\Games\steam"
   Set-Content "$steam\steam.cs" @'
 using System; using System.Diagnostics; using System.IO; using System.Threading;
 class P {
+  static void Runs(int game) { Microsoft.Win32.Registry.SetValue(@"HKEY_CURRENT_USER\Software\Valve\Steam", "RunningAppID", game); }
   static void Main(string[] args) {
-    string asked = AppDomain.CurrentDomain.BaseDirectory + "asked";
-    if (args.Length > 0) { File.WriteAllText(asked, ""); return; }
+    string folder = AppDomain.CurrentDomain.BaseDirectory, game = folder + @"..\my game (test)\";
+    if (args.Length > 0) { File.WriteAllText(folder + (args[0] == "-shutdown" ? "quit" : "asked"), ""); return; }
     for (;;) {
-      while (!File.Exists(asked)) Thread.Sleep(200);
-      Thread.Sleep(8000);
-      File.Delete(asked);
-      Process.Start(AppDomain.CurrentDomain.BaseDirectory + @"..\my game (test)\linked game.exe");
+      while (!File.Exists(folder + "asked")) Thread.Sleep(200);
+      Thread.Sleep(5000);
+      File.Delete(folder + "asked");
+      Process setup = Process.Start(game + "setup.exe");
+      Thread.Sleep(2000);
+      setup.Kill();
+      Thread.Sleep(2000);
+      Runs(4711);
+      Process.Start(game + "linked game.exe").WaitForExit();
+      Thread.Sleep(3000);
+      Runs(0);
     }
   }
 }
@@ -290,8 +299,18 @@ class P {
     Get-Process 'linked game' | Stop-Process
     $over = Get-Date
     if (-not $helper.WaitForExit(5000)) { Fail "the helper did not end after the game: $what" }
-    Note 'notice' "ok  ${what}: ended $('{0:N2}' -f ((Get-Date) - $over).TotalSeconds) s after the game, $used"
+    $seconds = '{0:N2}' -f ((Get-Date) - $over).TotalSeconds
+    $script:said = Get-Content -Raw "$steam\out.txt"
+    $closer = StartHelper 'close'
+    Start-Sleep -Milliseconds 700
+    if ($closer.HasExited) { Fail "Steam was closed before it was done with the game: $what" }
+    if (-not $closer.WaitForExit(5000) -or -not (WaitFor 10 { Test-Path "$steam\quit" })) { Fail "Steam was not asked to quit: $what" }
+    Remove-Item "$steam\quit"
+    Note 'notice' "ok  ${what}: ended $seconds s after the game, $used"
   }
+  Copy-Item "$game\linked game.exe" "$game\setup.exe"
+  New-Item -Force 'HKCU:\Software\Valve\Steam' | Out-Null
+
   # Commands of stores must not open a window
   Set-Content "$steam\console.cs" 'class P { [System.Runtime.InteropServices.DllImport("kernel32")] static extern System.IntPtr GetConsoleWindow(); static void Main() { System.Console.Write("window " + GetConsoleWindow()); } }'
   & "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe" /nologo "/out:$steam\console.exe" "$steam\console.cs"
@@ -305,7 +324,7 @@ class P {
   $helper = StartHelper 'watch'
   Start-Process "$steam\steam.exe" '-applaunch 4711'
   CheckHelper $helper 'a game that Steam starts'
-  if ((Get-Content -Raw "$steam\out.txt") -notmatch 'started') { Fail 'the helper did not say that the game started' }
+  if ($said -notmatch 'started') { Fail 'the helper did not say that the game started' }
 
   # Steam can stay open for many games
   foreach ($i in 1..60) {
@@ -320,6 +339,7 @@ class P {
   if (-not $helper.WaitForExit(7000)) { Fail 'the helper waits although no game was asked for' }
   if (-not (WaitFor 30 { Get-Process 'linked game' -ErrorAction Ignore })) { Fail 'the stand-in for Steam did not start the game' }
   Get-Process 'linked game' | Stop-Process
+  Start-Sleep 5
 
   $helper = StartHelper 'run' "cmd.exe /c `"`"$steam\settings.bat`" -applaunch 4711`""
   Start-Sleep 4
@@ -332,6 +352,7 @@ class P {
   Set-Content "$steam\settings.bat" "@start `"`" `"$steam\steam.exe`"`r`n@start `"`" `"$steam\steam.exe`" %1 %2"
   CheckHelper (StartHelper 'run' "cmd.exe /c `"`"$steam\settings.bat`" -applaunch 4711`"") 'settings that open Steam'
   Get-Process steam -ErrorAction Ignore | Where-Object Path -Like "$steam\*" | Stop-Process
+  Remove-Item -Recurse 'HKCU:\Software\Valve'
   Note 'notice' 'ok  no waiting without a game to come'
 
   if (-not (Select-String -Path "$root\tools\logs\zero.log" -Pattern 'Waiting 5 s before the game starts' -Quiet)) { Fail 'the launch delay was not used' }

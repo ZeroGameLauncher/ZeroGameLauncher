@@ -1,9 +1,10 @@
-import { spawn } from 'child_process'
+import { ChildProcess, spawn } from 'child_process'
 import { existsSync } from 'graceful-fs'
 import { join } from 'path'
 import { backendEvents } from 'backend/backend_events'
 import { logInfo, logWarning, LogPrefix } from 'backend/logger'
 import { isSteamRunning } from 'backend/shortcuts/nonesteamgame/steamProcess'
+import { windowsHelper } from 'backend/running_game'
 import { readSteamValue } from './aurelia'
 
 /** A cold start from a slow disk takes its time */
@@ -17,6 +18,8 @@ let isOurs = false
 let isListening = false
 /** The Steam that was asked to quit, a later one has another number */
 let closingId: string | undefined
+/** Waits until Steam is done with the last game */
+let closing: ChildProcess | undefined
 
 const steamId = () => readSteamValue('pid', '\\ActiveProcess')
 const isClosing = () =>
@@ -25,7 +28,7 @@ const isClosing = () =>
 export const steamProgram = () =>
   join(readSteamValue('SteamPath') ?? '', 'steam.exe')
 
-/** `-silent` starts it without a window, `-shutdown` is what its menu does */
+/** `-silent` starts it without a window */
 function callSteam(...args: string[]) {
   const program = steamProgram()
   if (!existsSync(program)) {
@@ -40,14 +43,38 @@ function callSteam(...args: string[]) {
   return true
 }
 
-/** Steam finishes syncing the saves before it quits */
+/**
+ * Steam still has work to do after a game, and says when it is done with it. The
+ * helper waits for that, also when Zero quits before.
+ */
 function closeAfter(appId: string) {
-  // It may not have noticed the end yet. Another game was not started by Zero.
-  const running = Number(readSteamValue('RunningAppID'))
   isOurs = false
-  if ((running && running !== Number(appId)) || !isSteamRunning('')) return
-  logInfo('Closing Steam, no game needs it anymore', LogPrefix.Steam)
-  if (callSteam('-shutdown')) closingId = steamId()
+  if (!isSteamRunning('')) return
+  closingId = steamId()
+  const child = spawn(windowsHelper, {
+    detached: true,
+    stdio: 'ignore',
+    env: {
+      ...process.env,
+      ZERO_GAME_MODE: 'close',
+      ZERO_GAME_STEAM: steamProgram(),
+      ZERO_GAME_STEAM_ID: appId
+    }
+  })
+  closing = child
+  child.on('error', (error) => {
+    logWarning(['Could not close Steam:', error], LogPrefix.Steam)
+    closingId = closing = undefined
+  })
+  child.on('exit', (code) => {
+    // Another one waits by now
+    if (closing !== child) return
+    closing = undefined
+    if (code === 0) {
+      logInfo('Closing Steam, no game needs it anymore', LogPrefix.Steam)
+    } else closingId = undefined
+  })
+  child.unref()
 }
 
 function listen() {
@@ -65,6 +92,12 @@ function listen() {
 export async function openSteamFor(appId: string, signal: AbortSignal) {
   if (!isListening) listen()
   games.add(appId)
+  if (closing) {
+    // Steam was not asked to quit yet
+    closing.kill()
+    closingId = closing = undefined
+    isOurs = true
+  }
   // It can only start again once it is gone
   for (let i = 0; i < SIGN_IN_SECONDS && !signal.aborted && isClosing(); i++) {
     await wait(1000)
