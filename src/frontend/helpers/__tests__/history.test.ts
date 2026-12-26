@@ -57,3 +57,16 @@ it('goes back in a store page until its first page', () => {
   press('BrowserBack')
   expect(go).toHaveBeenCalledWith(-1)
 })
+
+it('closes the menu of a game page before leaving the page', () => {
+  document.body.innerHTML =
+    '<div class="game-actions open"><button aria-haspopup="menu"></button></div>'
+  const button = document.querySelector('button')!
+  button.onclick = () => button.parentElement!.classList.remove('open')
+  press('BrowserBack')
+  expect(button.parentElement!.className).toBe('game-actions')
+  expect(document.activeElement).toBe(button)
+  expect(go).not.toHaveBeenCalled()
+  press('BrowserBack')
+  expect(go).toHaveBeenCalledWith(-1)
+})

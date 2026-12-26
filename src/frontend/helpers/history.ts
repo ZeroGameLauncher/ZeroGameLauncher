@@ -1,3 +1,13 @@
+/** The menu with the three dots of a game page. Says whether it was open. */
+export function closeGameMenu() {
+  const button = document.querySelector<HTMLButtonElement>(
+    '.game-actions.open [aria-haspopup="menu"]'
+  )
+  button?.click()
+  button?.focus()
+  return !!button
+}
+
 /** Goes back (-1) or forward (1), in what is open on top */
 export function goInHistory(step: number) {
   const isBack = step < 0
@@ -14,6 +24,7 @@ export function goInHistory(step: number) {
     }
     return
   }
+  if (isBack && closeGameMenu()) return
   // Console mode has its own dialogs
   if (document.body.classList.contains('console-ignore-back')) return
 

@@ -10,6 +10,7 @@ import {
   readGamepad
 } from './gamepadLayouts'
 import { VirtualKeyboardController } from './virtualKeyboard'
+import { closeGameMenu } from './history'
 import {
   clearGamepadRowFocus,
   GAMEPAD_TAB_EVENT,
@@ -514,6 +515,8 @@ export const initGamepad = () => {
             return
           } else if (isOption() || el?.closest('.Menu')) {
             action = 'esc'
+          } else if (closeGameMenu()) {
+            return
           } else if (el?.closest('.Modal')) {
             closeDialog()
             return
