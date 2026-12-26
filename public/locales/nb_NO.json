@@ -998,7 +998,7 @@
       "autodxvknvapi-description": "Gjør NVIDIA-funksjoner som DLSS tilgjengelige for spill som kjører gjennom DXVK",
       "autoUpdateGames-description": "Last ned spilloppdateringer så snart de kommer",
       "start-steam": "Start Steam for spill som trenger det",
-      "start-steam-description": "Starter først Steam i systemstatusfeltet, slik at disse spillene finner lagringene og nettfunksjonene sine. Steam forblir åpent etterpå.",
+      "start-steam-description": "Starter først Steam i systemstatusfeltet, slik at disse spillene finner lagringene og nettfunksjonene sine. Hvis Steam var lukket fra før, lukkes det igjen etter spillet.",
       "autovkd3d-description": "Oversett DirectX 12-kall til Vulkan",
       "backups": "Sikkerhetskopier av lagringer",
       "backups-already-current-body": "Denne sikkerhetskopien er lik dagens lagringer",

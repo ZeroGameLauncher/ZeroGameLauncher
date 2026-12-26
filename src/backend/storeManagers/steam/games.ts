@@ -54,6 +54,7 @@ import {
   ensureSteamWineRunner,
   scheduleSteamWineStop
 } from './launch_options'
+import { keepSteamFor } from './host_steam'
 import { userHome } from 'backend/constants/paths'
 import {
   syncDirectionFromArg,
@@ -1693,6 +1694,7 @@ export default class SteamGame implements Game {
           await logWriter.logInfo('Starting Steam, this game needs it')
           playCommand.push('--steam')
         }
+        if (startSteam) keepSteamFor(this.id)
         const { wineVersion } = gameSettings
         if (usesProton && wineVersion?.type === 'proton' && wineVersion.bin) {
           playCommand.push('--proton', dirname(wineVersion.bin))
@@ -1718,7 +1720,7 @@ export default class SteamGame implements Game {
             abortId: this.id,
             logWriters: [logWriter],
             onOutput: platformInstall.onOutput,
-            // Steam stays open after the game
+            // Steam is closed later, and not a part of the game
             waitForChildProcesses: !startSteam
           }
         )

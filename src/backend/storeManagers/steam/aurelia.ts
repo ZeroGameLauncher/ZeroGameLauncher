@@ -387,14 +387,14 @@ export function hasAureliaSession(): boolean {
   return existsSync(join(aureliaConfigDir, 'session.json'))
 }
 
-/** Where Steam is installed on Windows */
-function windowsSteamFolder(): string | undefined {
+/** What Steam keeps in the registry on Windows, like where it is installed */
+export function readSteamValue(name: string): string | undefined {
   const { stdout } = spawnSync(
     'reg',
-    ['query', 'HKCU\\Software\\Valve\\Steam', '/v', 'SteamPath'],
+    ['query', 'HKCU\\Software\\Valve\\Steam', '/v', name],
     { encoding: 'utf-8', windowsHide: true }
   )
-  return stdout?.match(/REG_SZ\s+(.+)/)?.[1].trim()
+  return stdout?.match(/REG_\w+\s+(.+)/)?.[1].trim()
 }
 
 /**
@@ -409,7 +409,7 @@ export function steamCloudPathArgs(appId: string): string[] {
       join(aureliaConfigDir, 'session.json'),
       'utf-8'
     ).match(/"steam_id":\s*"?(\d+)/)?.[1]
-    const steam = windowsSteamFolder()
+    const steam = readSteamValue('SteamPath')
     if (!id || !steam || !existsSync(steam)) return []
     const folder = join('userdata', `${BigInt.asUintN(32, BigInt(id))}`, appId)
 

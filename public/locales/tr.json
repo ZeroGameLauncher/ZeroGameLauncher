@@ -980,7 +980,7 @@
       },
       "autoUpdateGames-description": "Oyun güncellemelerini yayınlanır yayınlanmaz indir",
       "start-steam": "Steam'e ihtiyaç duyan oyunlar için Steam'i başlat",
-      "start-steam-description": "Bu oyunların kayıtlarını ve çevrimiçi özelliklerini bulması için önce Steam'i sistem tepsisinde başlatır. Steam sonrasında açık kalır.",
+      "start-steam-description": "Bu oyunların kayıtlarını ve çevrimiçi özelliklerini bulması için önce Steam'i sistem tepsisinde başlatır. Steam önceden kapalıysa oyundan sonra tekrar kapanır.",
       "nvidiaPrime": {
         "description": "Oyunu tümleşik GPU yerine ayrık NVIDIA GPU'da çalıştır"
       },

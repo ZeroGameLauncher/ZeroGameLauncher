@@ -1001,7 +1001,7 @@
       "msync-description": "Zrychlení vícevláknových her pomocí synchronizačních primitiv systému macOS",
       "autoUpdateGames-description": "Stahujte aktualizace her hned po jejich vydání",
       "start-steam": "Spouštět Steam pro hry, které ho potřebují",
-      "start-steam-description": "Nejprve spustí Steam v oznamovací oblasti, aby tyto hry našly uložené pozice a online funkce. Steam pak zůstane spuštěný.",
+      "start-steam-description": "Nejprve spustí Steam v oznamovací oblasti, aby tyto hry našly uložené pozice a online funkce. Pokud byl Steam předtím zavřený, po hře se zase zavře.",
       "fsync-description": "Funkci fsync použít pouze v případě, že není k dispozici NTSync",
       "showfps-description": "Vykreslit počítadlo snímkové frekvence nad hru",
       "hideChangelogsOnStartup-description": "Vynechat poznámky k verzi, které se zobrazují po aktualizacích Zero",

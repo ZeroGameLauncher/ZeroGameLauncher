@@ -1001,7 +1001,7 @@
       "autodxvknvapi-description": "Rendre les fonctions NVIDIA comme DLSS accessibles aux jeux qui utilisent DXVK",
       "autoUpdateGames-description": "Télécharger les mises à jour des jeux dès leur sortie",
       "start-steam": "Lancer Steam pour les jeux qui en ont besoin",
-      "start-steam-description": "Lance d'abord Steam dans la zone de notification, pour que ces jeux trouvent leurs sauvegardes et leurs fonctions en ligne. Steam reste ouvert ensuite.",
+      "start-steam-description": "Lance d'abord Steam dans la zone de notification, pour que ces jeux trouvent leurs sauvegardes et leurs fonctions en ligne. Si Steam était fermé, il se referme après le jeu.",
       "autovkd3d-description": "Traduire les appels DirectX 12 en Vulkan",
       "backups": "Copies des sauvegardes",
       "backups-already-current-body": "Cette copie est identique à vos sauvegardes actuelles",
