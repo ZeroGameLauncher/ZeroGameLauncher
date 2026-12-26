@@ -1510,7 +1510,7 @@
       "black-screen": "Black screen before and after games",
       "black-screen-description": "Hides the desktop while a game starts and when it ends. To close it, move the mouse to the top left corner and click the cross, or press Esc.",
       "disable-tracking": "Do not track running games",
-      "disable-tracking-description": "Zero only starts games. Playtime is not counted, Zero does not come back by itself after a game, and there is no Stop button. Steam stays open, scripts for after a game do not run, and saves are uploaded before the next start.",
+      "disable-tracking-description": "Zero only starts games. Playtime is not counted, Zero does not come back by itself after a game, and there is no Stop button. Store helpers and launchers would stay open, scripts for after a game do not run, and saves are uploaded before the next start.",
       "minimize-on-launch": "Minimize to tray while playing",
       "minimizeOnLaunch": {
         "description": "Zero goes to the system tray instead of the taskbar, and comes back after the game"

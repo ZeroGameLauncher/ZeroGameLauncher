@@ -858,7 +858,7 @@
       "black-screen": "游戏前后显示黑屏",
       "black-screen-description": "在游戏启动和结束时隐藏桌面。要关闭黑屏，请将鼠标移到左上角并点击叉号，或按 Esc 键。",
       "disable-tracking": "不跟踪正在运行的游戏",
-      "disable-tracking-description": "Zero 只负责启动游戏。不统计游戏时间，游戏结束后 Zero 不会自动返回，也没有停止按钮。Steam 会保持打开，游戏结束后的脚本不会运行，存档会在下次启动前上传。",
+      "disable-tracking-description": "Zero 只负责启动游戏。不统计游戏时间，游戏结束后 Zero 不会自动返回，也没有停止按钮。商店的辅助程序和启动器会保持打开，游戏结束后的脚本不会运行，存档会在下次启动前上传。",
       "minimize-on-launch": "游戏时最小化到系统托盘",
       "offlinemode": "离线运行游戏",
       "prefered_language": "首选语言 (语言代码)",
