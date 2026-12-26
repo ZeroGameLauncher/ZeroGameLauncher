@@ -314,7 +314,7 @@ if (Test-Path "$data\heroic") { Fail 'the old folder was not sorted' }
 if (-not (Test-Path "$data\stores\sideload_apps\library.json") -or -not (Test-Path "$data\settings\config.json")) { Fail 'the old data is not at its new place' }
 if ($Part -ne 'move' -and -not (Test-Path "$data\settings\interface.json")) { Fail 'the settings of the interface are not kept' }
 if (-not (Test-Path "$root\data.backup-*\heroic\store\config.json")) { Fail 'there is no copy of the old data' }
-$caches = Get-ChildItem $data, "$data\browser" -Directory -ErrorAction Ignore | Where-Object Name -Match 'Cache$'
+$caches = Get-ChildItem $data, "$data\browser" -Directory -ErrorAction Ignore | Where-Object Name -CMatch 'Cache$'
 if ($caches) { Fail "caches in data: $($caches.FullName -join ', ')" }
 Note 'notice' "data: $((Get-ChildItem $data).Name -join ', ')`ndata\browser: $((Get-ChildItem "$data\browser" -ErrorAction Ignore).Name -join ', ')`ntools: $((Get-ChildItem "$root\tools" -ErrorAction Ignore).Name -join ', ')`ntools\electron: $((Get-ChildItem "$root\tools\electron" -ErrorAction Ignore).Name -join ', ')"
 if (Test-Path "$root\zero_files\data") { Fail 'data was written into zero_files' }
