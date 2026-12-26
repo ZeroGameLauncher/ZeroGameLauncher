@@ -856,7 +856,8 @@ class GlobalState extends PureComponent<Props> {
   pushTimer?: ReturnType<typeof setTimeout>
 
   applyPushedGames = () => {
-    const games = [...this.pushedGames.values()]
+    // They come without the name and covers the user chose
+    const games = applyGameOverrides([...this.pushedGames.values()])
     this.pushedGames.clear()
     this.pushTimer = undefined
 
