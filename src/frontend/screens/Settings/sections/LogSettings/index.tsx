@@ -42,7 +42,7 @@ export default function LogSettings() {
   const installedGames = useMemo<GameInfo[]>(
     () =>
       allGames
-        .filter((game) => game.is_installed && game.runner !== 'steam')
+        .filter((game) => game.is_installed)
         .sort((a, b) => (a.title || '').localeCompare(b.title || '')),
     [allGames]
   )

@@ -1,10 +1,12 @@
 import React, { useContext } from 'react'
 import GameContext from '../../GameContext'
 import { GameInfo, InstallProgress } from 'common/types'
+import { formatSize } from 'common/format'
 import { getProgress } from 'frontend/helpers'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { ProgressBar } from 'frontend/components/UI'
+import { useDisplayUnits } from 'frontend/state/DisplayUnits'
 
 interface Props {
   gameInfo: GameInfo
@@ -15,10 +17,17 @@ const GameStatus = ({ gameInfo, progress }: Props) => {
   const { t } = useTranslation('gamepage')
   const { runner, is, statusContext } = useContext(GameContext)
 
+  const units = useDisplayUnits((state) => state.units)
+
   const { is_installed } = gameInfo
 
   function getInstallLabel(): React.ReactNode {
     const { eta, bytes, percent } = progress
+    // The amount is in MiB
+    const amount =
+      percent !== undefined && bytes
+        ? `${formatSize(bytes * 1024 ** 2, units)}${eta ? ` \u00b7 ETA ${eta}` : ''}`
+        : ''
 
     if (runner === 'gog' && is.notInstallable) {
       return t('status.gog-goodie')
@@ -46,11 +55,7 @@ const GameStatus = ({ gameInfo, progress }: Props) => {
 
     if (is.moving) {
       // Same shape as an install: amount done and time left, next to the bar.
-      if (percent !== undefined && bytes) {
-        return `${t('status.moving-short')} ${bytes}${
-          eta ? ` \u00b7 ETA ${eta}` : ''
-        }`
-      }
+      if (amount) return `${t('status.moving-short')} ${amount}`
 
       // Steam: sizing the install and closing Steam come before the copy.
       // Other stores report no progress, so they keep the long-running text.
@@ -59,14 +64,7 @@ const GameStatus = ({ gameInfo, progress }: Props) => {
         : `${t('status.moving')} ...`
     }
 
-    const currentProgress =
-      getProgress(progress) >= 99
-        ? ''
-        : `${
-            percent && bytes
-              ? `${bytes}${eta ? ` \u00b7 ETA ${eta}` : ''}`
-              : '...'
-          }`
+    const currentProgress = getProgress(progress) >= 99 ? '' : amount || '...'
 
     if (statusContext === 'paused') {
       return t('status.paused')

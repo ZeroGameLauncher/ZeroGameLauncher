@@ -73,7 +73,7 @@ export default function SteamGridDBPicker({
         const results = await window.api.steamgriddb.searchGame(searchQuery)
         setGames(results)
         if (results.length === 1) {
-          void handleSelectGame(results[0].id)
+          await handleSelectGame(results[0].id)
         } else if (results.length === 0) {
           setError(t('steamgriddb.error.no-games'))
         }

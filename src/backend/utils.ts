@@ -185,7 +185,7 @@ export async function isEpicServiceOffline(
     }>(epicStatusApi)
 
     const component = data.components.find(({ name }) => name === type)
-    if (component?.status !== 'major') return false
+    if (component?.status !== 'major_outage') return false
 
     new Notification({
       title: `${type} ${t('epic.offline-notification-title')}`,

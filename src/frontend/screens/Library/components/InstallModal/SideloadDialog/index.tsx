@@ -527,7 +527,8 @@ export default function SideloadDialog({
       void handleInstall()
       return
     }
-    setActiveStep(Math.min(activeStep + 1, lastStepIndex))
+    // An installer that was skipped can end when another step is open
+    setActiveStep((step) => (step === activeStep ? step + 1 : step))
   }
 
   const metadata = (
@@ -626,7 +627,10 @@ export default function SideloadDialog({
             title={title}
             runningSetup={runningSetup}
             handleRunExe={handleRunExe}
-            onSkip={handleNextStepClick}
+            onSkip={() => {
+              setRunningSetup(false)
+              handleNextStepClick()
+            }}
           />
         )
       case 'finish':

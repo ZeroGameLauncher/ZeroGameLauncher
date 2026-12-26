@@ -57,7 +57,7 @@ import useGlobalState from './GlobalStateV2'
 const storage: Storage = window.localStorage
 const globalSettings = configStore.get_nodefault('settings')
 
-const RTL_LANGUAGES = ['fa', 'ar']
+const RTL_LANGUAGES = ['fa', 'ar', 'he']
 
 function isSteamEnabled(features?: ExperimentalFeatures) {
   return (

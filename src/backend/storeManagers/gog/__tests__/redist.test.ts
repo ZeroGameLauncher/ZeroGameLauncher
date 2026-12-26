@@ -12,7 +12,6 @@ jest.mock('backend/constants/key_value_stores', () => ({
   }
 }))
 jest.mock('backend/constants/environment', () => mockEnvironment)
-jest.mock('backend/constants/paths', () => ({ gamesConfigPath: '/tmp' }))
 jest.mock('../constants', () => ({
   gogdlConfigPath: '/nonexistent',
   gogRedistPath: '/redist'
@@ -24,11 +23,11 @@ jest.mock('backend/config', () => ({
   GlobalConfig: { get: () => ({ getSettings: () => ({}) }) }
 }))
 jest.mock('backend/logger', () => ({
+  createGameLogWriter: jest.fn(),
   logInfo: jest.fn(),
   logError: jest.fn(),
   LogPrefix: {}
 }))
-jest.mock('../../../logger/log_writer', () => jest.fn())
 jest.mock('../user', () => ({ GOGUser: {} }))
 jest.mock('backend/online_monitor', () => ({}))
 jest.mock('backend/utils', () => ({}))

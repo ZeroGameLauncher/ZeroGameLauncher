@@ -66,8 +66,8 @@ export const resolveWindowsPathInPrefix = (
 
   let resolved = windowsPath
   for (const [variable, value] of Object.entries(WINDOWS_VARIABLES)) {
-    resolved = resolved.replace(
-      new RegExp(`%${variable}%`, 'gi'),
+    // As a function, since `$` has a meaning in a text
+    resolved = resolved.replace(new RegExp(`%${variable}%`, 'gi'), () =>
       value(userDir)
     )
   }

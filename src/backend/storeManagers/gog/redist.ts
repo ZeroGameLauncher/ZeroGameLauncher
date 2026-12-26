@@ -5,7 +5,12 @@ import path from 'path'
 import { hostname } from 'os'
 import { existsSync } from 'fs'
 import { readdir, readFile } from 'fs/promises'
-import { logError, logInfo, LogPrefix } from 'backend/logger'
+import {
+  createGameLogWriter,
+  logError,
+  logInfo,
+  LogPrefix
+} from 'backend/logger'
 import {
   GOGRedistManifest,
   GOGv1Manifest,
@@ -23,10 +28,8 @@ import { GOGUser } from './user'
 import { isOnline } from 'backend/online_monitor'
 import { axiosClient } from 'backend/utils'
 import { gogdlConfigPath, gogRedistPath } from './constants'
-import { gamesConfigPath } from 'backend/constants/paths'
 import { configStore } from 'backend/constants/key_value_stores'
 import { isWindows } from 'backend/constants/environment'
-import LogWriter from '../../logger/log_writer'
 
 /** Only of this computer, the folder of Zero can move to another one */
 function getInstalledRedists() {
@@ -159,7 +162,6 @@ export async function updateRedist(
 ): Promise<InstallResult> {
   const { maxWorkers } = GlobalConfig.get().getSettings()
   const workers = maxWorkers ? ['--max-workers', `${maxWorkers}`] : []
-  const logPath = path.join(gamesConfigPath, 'gog-redist.log')
 
   const commandParts = [
     'redist',
@@ -172,11 +174,10 @@ export async function updateRedist(
 
   logInfo('Updating GOG redistributables', LogPrefix.Gog)
 
-  const redistLogWriter = new LogWriter(logPath, false, false)
   const res = await libraryManagerMap['gog'].runRunnerCommand(commandParts, {
     abortId: 'gog-redist',
     logMessagePrefix: 'GOG REDIST:',
-    logWriters: [redistLogWriter],
+    logWriters: [await createGameLogWriter('gog-redist', 'gog', 'update')],
     onOutput: (output) =>
       libraryManagerMap['gog']
         .getGame('gog-redist')
