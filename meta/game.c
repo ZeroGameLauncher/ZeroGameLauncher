@@ -529,6 +529,249 @@ static int Run(void)
     return (int)code;
 }
 
+// A black screen between Zero and the game. It is above everything until a
+// window opens, then right behind it, so that nothing else is seen when windows
+// come and go. It ends with Zero, which it hears from through its input.
+enum { TO_FRONT = WM_APP, END, FADE_MS = 300 };
+
+static HWND cover, lastFront, lastShown;
+static BOOL isOnTop, isReturning, isEnding, isInCorner, hasMoved;
+static BYTE shade;
+static ULONGLONG fadeStart;
+static POINT mouse;
+
+static void Place(HWND window, HWND after)
+{
+    SetWindowPos(window, after, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
+}
+
+static void RaiseCover(void)
+{
+    isOnTop = TRUE;
+    lastFront = NULL;
+    hasMoved = FALSE;
+    GetCursorPos(&mouse);
+    Place(cover, HWND_TOPMOST);
+}
+
+static void PutBehind(HWND window)
+{
+    isOnTop = FALSE;
+    Place(cover, HWND_NOTOPMOST);
+    if (GetWindowLongW(window, GWL_EXSTYLE) & WS_EX_TOPMOST) return;
+    Place(window, HWND_TOP);
+    Place(cover, window);
+}
+
+static BOOL HasSize(HWND window)
+{
+    RECT area;
+    return IsWindowVisible(window) && GetWindowRect(window, &area) && area.right - area.left > 50 && area.bottom - area.top > 50;
+}
+
+// The desktop, the taskbar, the start menu and Alt+Tab
+static BOOL IsShell(DWORD id, const WCHAR *path)
+{
+    DWORD shell = 0;
+    GetWindowThreadProcessId(GetShellWindow(), &shell);
+    return id == shell || Has(path, L"\\SystemApps\\");
+}
+
+static void CALLBACK WhenOthersChanged(HWINEVENTHOOK hook, DWORD event, HWND window, LONG object, LONG child, DWORD thread, DWORD time)
+{
+    if (!window || object != OBJID_WINDOW || child || isReturning || isEnding) return;
+    if (event == EVENT_OBJECT_SHOW)
+    {
+        if (window == cover || GetAncestor(window, GA_ROOT) != window || !HasSize(window)) return;
+        if (GetWindowLongW(window, GWL_EXSTYLE) & (WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE)) return;
+        lastShown = window;
+        if (isOnTop) PutBehind(window);
+        return;
+    }
+
+    HWND before = lastFront;
+    lastFront = window;
+    if (window == cover)
+    {
+        RaiseCover();
+        return;
+    }
+    // The one that lets the game open in front
+    if (!HasSize(window)) return;
+
+    DWORD id = 0;
+    GetWindowThreadProcessId(window, &id);
+    HANDLE process = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, id);
+    BOOL isShell = process && IsShell(id, PathOf(process));
+    BOOL isExpected = !isShell && (!process || IsNew(process) || window == lastShown);
+    if (process) CloseHandle(process);
+    if (!isExpected)
+    {
+        // Windows chose it because the one in front was closed
+        if (before && !IsWindowVisible(before))
+        {
+            RaiseCover();
+            return;
+        }
+        // The user went to something else
+        if (isShell || !isOnTop)
+        {
+            DestroyWindow(cover);
+            return;
+        }
+    }
+    if (isOnTop) PutBehind(window);
+}
+
+static void Fade(BOOL isOut)
+{
+    isEnding = isOut;
+    fadeStart = GetTickCount64();
+    SetTimer(cover, 1, 10, NULL);
+}
+
+static LRESULT CALLBACK CoverProc(HWND window, UINT message, WPARAM first, LPARAM second)
+{
+    int size = MulDiv(80, GetDpiForWindow(window), 96);
+    switch (message)
+    {
+    case WM_TIMER:
+    {
+        ULONGLONG passed = GetTickCount64() - fadeStart;
+        BOOL isDone = passed >= FADE_MS;
+        BYTE part = isDone ? 255 : (BYTE)(passed * 255 / FADE_MS);
+        // It can end before it was all black
+        if (!isEnding) shade = part;
+        SetLayeredWindowAttributes(window, 0, isEnding ? (BYTE)(shade * (255 - part) / 255) : shade, LWA_ALPHA);
+        if (!isDone) return 0;
+        KillTimer(window, 1);
+        if (isEnding) DestroyWindow(window);
+        else Print(STD_OUTPUT_HANDLE, L"ready\n");
+        return 0;
+    }
+    case TO_FRONT:
+        isReturning = TRUE;
+        RaiseCover();
+        // Zero opens behind it
+        MoveToFront(window);
+        AllowSetForegroundWindow(ASFW_ANY);
+        Print(STD_OUTPUT_HANDLE, L"front\n");
+        return 0;
+    case END:
+        if (!isEnding) Fade(TRUE);
+        return 0;
+    case WM_DISPLAYCHANGE:
+    {
+        // Some games change the resolution
+        MONITORINFO monitor = {sizeof(monitor)};
+        if (GetMonitorInfoW(MonitorFromWindow(window, MONITOR_DEFAULTTONEAREST), &monitor))
+            SetWindowPos(window, NULL, monitor.rcMonitor.left, monitor.rcMonitor.top, monitor.rcMonitor.right - monitor.rcMonitor.left, monitor.rcMonitor.bottom - monitor.rcMonitor.top, SWP_NOZORDER | SWP_NOACTIVATE);
+        return 0;
+    }
+    case WM_MOUSEMOVE:
+    case WM_MOUSELEAVE:
+    {
+        POINT now;
+        GetCursorPos(&now);
+        // Windows also sends this without a movement
+        if (!hasMoved && now.x == mouse.x && now.y == mouse.y) return 0;
+        hasMoved = TRUE;
+        ScreenToClient(window, &now);
+        BOOL isIn = message == WM_MOUSEMOVE && now.x < size * 2 && now.y < size * 2;
+        if (isIn != isInCorner)
+        {
+            TRACKMOUSEEVENT track = {sizeof(track), TME_LEAVE, window, 0};
+            if (isIn) TrackMouseEvent(&track);
+            isInCorner = isIn;
+            InvalidateRect(window, NULL, TRUE);
+        }
+        return 0;
+    }
+    case WM_SETCURSOR:
+        SetCursor(hasMoved ? LoadCursorW(NULL, (LPCWSTR)IDC_ARROW) : NULL);
+        return TRUE;
+    case WM_MOUSEACTIVATE:
+        return MA_NOACTIVATE;
+    case WM_LBUTTONUP:
+        if (isInCorner) DestroyWindow(window);
+        return 0;
+    case WM_KEYDOWN:
+        if (first == VK_ESCAPE) DestroyWindow(window);
+        return 0;
+    case WM_SYSCOMMAND:
+        // Alt alone, which is also used to get to the front
+        if ((first & 0xFFF0) == SC_KEYMENU) return 0;
+        break;
+    case WM_PAINT:
+    {
+        PAINTSTRUCT paint;
+        HDC target = BeginPaint(window, &paint);
+        if (isInCorner)
+        {
+            HGDIOBJ old = SelectObject(target, CreatePen(PS_SOLID, size / 10, RGB(255, 255, 255)));
+            MoveToEx(target, size / 2, size / 2, NULL);
+            LineTo(target, size * 3 / 2, size * 3 / 2);
+            MoveToEx(target, size * 3 / 2, size / 2, NULL);
+            LineTo(target, size / 2, size * 3 / 2);
+            DeleteObject(SelectObject(target, old));
+        }
+        EndPaint(window, &paint);
+        return 0;
+    }
+    case WM_DESTROY:
+        PostQuitMessage(0);
+        return 0;
+    }
+    return DefWindowProcW(window, message, first, second);
+}
+
+static DWORD WINAPI ReadCommands(void *unused)
+{
+    char command;
+    DWORD length;
+    while (ReadFile(GetStdHandle(STD_INPUT_HANDLE), &command, 1, &length, NULL) && length) PostMessageW(cover, TO_FRONT, 0, 0);
+    // Zero closed it, or is gone
+    PostMessageW(cover, END, 0, 0);
+    return 0;
+}
+
+static int Cover(HINSTANCE instance)
+{
+    FILETIME start, end, kernel, user;
+    WNDCLASSW type = {0};
+    MONITORINFO monitor = {sizeof(monitor)};
+    MSG message;
+    SetThreadDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
+    GetProcessTimes(GetCurrentProcess(), &start, &end, &kernel, &user);
+    since = ((ULONGLONG)start.dwHighDateTime << 32) | start.dwLowDateTime;
+
+    // Zero is still in front
+    if (!GetMonitorInfoW(MonitorFromWindow(GetForegroundWindow(), MONITOR_DEFAULTTOPRIMARY), &monitor)) return 1;
+    RECT area = monitor.rcMonitor;
+    type.lpfnWndProc = CoverProc;
+    type.hInstance = instance;
+    type.hbrBackground = (HBRUSH)GetStockObject(BLACK_BRUSH);
+    type.lpszClassName = L"ZeroCover";
+    RegisterClassW(&type);
+    cover = CreateWindowExW(WS_EX_LAYERED | WS_EX_TOPMOST | WS_EX_TOOLWINDOW, type.lpszClassName, L"", WS_POPUP, area.left, area.top, area.right - area.left, area.bottom - area.top, NULL, NULL, instance, NULL);
+    if (!cover) return 1;
+    SetLayeredWindowAttributes(cover, 0, 0, LWA_ALPHA);
+    ShowWindow(cover, SW_SHOW);
+    MoveToFront(cover);
+    AllowSetForegroundWindow(ASFW_ANY);
+    RaiseCover();
+    SetWinEventHook(EVENT_SYSTEM_FOREGROUND, EVENT_SYSTEM_FOREGROUND, NULL, WhenOthersChanged, 0, 0, WINEVENT_OUTOFCONTEXT);
+    SetWinEventHook(EVENT_OBJECT_SHOW, EVENT_OBJECT_SHOW, NULL, WhenOthersChanged, 0, 0, WINEVENT_OUTOFCONTEXT);
+    CloseHandle(CreateThread(NULL, 0, ReadCommands, NULL, 0, NULL));
+    Fade(FALSE);
+    while (GetMessageW(&message, NULL, 0, 0) > 0)
+    {
+        TranslateMessage(&message);
+        DispatchMessageW(&message);
+    }
+    return 0;
+}
+
 int WINAPI wWinMain(HINSTANCE instance, HINSTANCE previous, WCHAR *command, int show)
 {
     WCHAR number[32];
@@ -555,6 +798,7 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE previous, WCHAR *command, int 
         }
         return 0;
     }
+    if (Same(mode, L"cover")) return Cover(instance);
     if (Same(mode, L"close")) return CloseSteam() ? 0 : 1;
     if (!Same(mode, L"watch")) return 1;
     Follow(TRUE, FALSE);

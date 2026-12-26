@@ -19,6 +19,7 @@ import {
   CheckForAppUpdates,
   HideChangelogOnStartup,
   MenuShortcuts,
+  BlackScreen,
   MinimizeOnGameLaunch,
   NoTrayIcon,
   PlaytimeSync,
@@ -210,6 +211,7 @@ export function GeneralSettings() {
 
       <SettingsCard glyph={Gamepad2} title={t('settings.section.gameplay')}>
         <MinimizeOnGameLaunch />
+        <BlackScreen />
         <LaunchDelay />
         <StartSteam />
         <PlaytimeSync />

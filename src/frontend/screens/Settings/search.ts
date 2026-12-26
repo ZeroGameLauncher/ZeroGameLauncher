@@ -89,6 +89,7 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     'settings.section.gameplay',
     undefined,
     ['setting.minimize-on-launch', 'minimizeOnLaunch'],
+    ['setting.black-screen', 'blackScreen', 'win32'],
     ['setting.launch-delay.label', 'launchDelay'],
     ['setting.start-steam', 'startSteam', 'win32'],
     ['setting.disablePlaytimeSync', 'disablePlaytimeSync'],

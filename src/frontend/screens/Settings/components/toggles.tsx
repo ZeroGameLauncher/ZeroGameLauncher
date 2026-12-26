@@ -327,6 +327,16 @@ export const RememberConsoleMode = toggle(
   { off: ({ isOn }) => isOn('startInConsoleMode') }
 )
 
+export const BlackScreen = toggle(
+  'blackScreen',
+  'blackScreen',
+  (t) => ({
+    title: t('setting.black-screen'),
+    description: t('setting.black-screen-description')
+  }),
+  { when: ({ isWin }) => isWin }
+)
+
 export const StartSteam = toggle(
   'startSteam',
   'startSteam',

@@ -4,6 +4,7 @@ import { setTimeout as sleep } from 'timers/promises'
 import { setFlagsFromString } from 'v8'
 import { runInNewContext } from 'vm'
 
+import { showBlackScreen } from './black_screen'
 import { isWindows } from './constants/environment'
 
 // The interface is the largest part of Zero's memory use and is not needed
@@ -106,11 +107,15 @@ async function putAway(gameWindow: BrowserWindow, toTray: boolean) {
  * if asked, and ends the interface without the usual delay.
  * @returns Function that brings the window back once the game ended
  */
-export async function releaseForGame(toTray: boolean): Promise<() => void> {
+export async function releaseForGame({
+  toTray = false,
+  isBlack = false
+}): Promise<() => void> {
   const gameWindow = window
   if (!gameWindow || gameWindow.isDestroyed()) return () => undefined
 
   const wasOpen = !isHidden()
+  const black = wasOpen && isBlack ? await showBlackScreen() : undefined
   if (wasOpen) await putAway(gameWindow, toTray)
   const wasMinimized = gameWindow.isMinimized()
 
@@ -128,11 +133,22 @@ export async function releaseForGame(toTray: boolean): Promise<() => void> {
     }
   }
 
-  return () => {
+  const comeBack = () => {
     if (!wasOpen || gameWindow.isDestroyed()) return
     if (gameWindow.isMinimized()) gameWindow.restore()
     // Not when the user moved it to the tray during the game
     else if (!wasMinimized && !gameWindow.isVisible()) gameWindow.show()
+  }
+  if (!black) return comeBack
+  return () => {
+    void black.toFront().then(() => {
+      const isLoading = suspended
+      comeBack()
+      // The interface loads behind it
+      if (isLoading && !gameWindow.isDestroyed() && !isHidden()) {
+        gameWindow.webContents.once('did-finish-load', black.end)
+      } else black.end()
+    })
   }
 }
 

@@ -200,6 +200,7 @@ export class GlobalConfig {
       preferSystemLibs: false,
       autoUpdateGames: false,
       startSteam: false,
+      blackScreen: false,
       checkForAppUpdates: true,
       backupSaves: true,
       maxSaveBackupSize: 1,

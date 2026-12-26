@@ -116,6 +116,7 @@ export interface AppSettings extends GameSettings {
   altAureliaBin: string
   autoUpdateGames: boolean
   startSteam: boolean
+  blackScreen: boolean
   checkForAppUpdates: boolean
   backupSaves: boolean
   maxSaveBackupSize: number

@@ -159,7 +159,8 @@ export const launchEventCallback = async ({
 
   const { title } = gameInfo
 
-  const { minimizeOnLaunch, noTrayIcon } = GlobalConfig.get().getSettings()
+  const { minimizeOnLaunch, noTrayIcon, blackScreen } =
+    GlobalConfig.get().getSettings()
 
   if (!tsStore.has(appName)) {
     tsStore.set(`${appName}.firstPlayed`, new Date().toISOString())
@@ -243,10 +244,15 @@ export const launchEventCallback = async ({
   logInfo('Preventing display from sleep', LogPrefix.Backend)
   const displayBlocker = powerSaveBlocker.start('prevent-display-sleep')
 
+  const programs = await getGamePrograms(game)
   // Browser games run inside Zero, there is nothing to make room for
   const restoreWindow = gameInfo.browserUrl
     ? undefined
-    : await releaseForGame(minimizeOnLaunch && !noTrayIcon)
+    : await releaseForGame({
+        toTray: minimizeOnLaunch && !noTrayIcon,
+        // Without its programs, nothing tells when a game is over
+        isBlack: blackScreen && !!programs
+      })
 
   const { launchDelay: ownDelay = -1 } = gameSettings
   const delay =
@@ -259,7 +265,6 @@ export const launchEventCallback = async ({
   let launchErrorMsg: string | undefined = undefined
   let launchedAt = new Date()
   let finishedPlayingDate = launchedAt
-  const programs = await getGamePrograms(game)
 
   const launch = async () => {
     await runLaunchScript(gameInfo, gameSettings, 'before', logWriter)
