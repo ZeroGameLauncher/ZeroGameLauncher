@@ -229,7 +229,10 @@ if ($Part -eq 'launch') {
   # A launcher that stays open, and notes the folder of its game like Ubisoft
   # Connect. Zero finds the game when the link is added, only the game counts.
   $store = New-Item -ItemType Directory "$root\Games\store"
-  Set-Content "$store\store.cs" "class P { static void Main() { System.Diagnostics.Process.Start(@`"$game\linked game.exe`"); System.Threading.Thread.Sleep(180000); } }"
+  # It runs another program of the game first, and starts the game a bit later.
+  Set-Content "$store\setup.cs" 'class P { static void Main() { System.Threading.Thread.Sleep(2000); } }'
+  & "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe" /nologo /target:winexe "/out:$game\game setup.exe" "$store\setup.cs"
+  Set-Content "$store\store.cs" "class P { static void Main() { System.Diagnostics.Process.Start(@`"$game\game setup.exe`").WaitForExit(); System.Threading.Thread.Sleep(4000); System.Diagnostics.Process.Start(@`"$game\linked game.exe`"); System.Threading.Thread.Sleep(180000); } }"
   & "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe" /nologo /target:winexe "/out:$store\store launcher.exe" "$store\store.cs"
   New-Item -Force 'HKCU:\Software\Classes\uplay\shell\open\command' -Value "`"$store\store launcher.exe`"" | Out-Null
   New-ItemProperty 'HKCU:\Software\Classes\uplay' 'URL Protocol' -Value '' | Out-Null
@@ -242,7 +245,7 @@ if ($Part -eq 'launch') {
   if (-not (WaitFor 60 { Get-Process 'linked game' -ErrorAction Ignore })) { Fail 'the launcher did not start the game' }
   if (-not (WaitFor 25 { (Renderers) -eq 0 })) { Fail 'the interface runs next to the game of a launcher' }
   Start-Sleep 5
-  if ((Renderers) -ne 0) { Fail 'Zero came back while the game of a launcher ran' }
+  if ((Renderers) -ne 0 -or -not (Get-Process zero_game -ErrorAction Ignore)) { Fail 'Zero came back while the game of a launcher ran' }
   Get-Process 'linked game' | Stop-Process
   WaitForInterface 'after the game of a launcher'
   if (-not (Get-Process 'store launcher' -ErrorAction Ignore)) { Fail 'the launcher was closed with its game' }
