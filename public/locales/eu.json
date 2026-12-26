@@ -1545,11 +1545,13 @@
         "label": "Dendaren eskualdea"
       },
       "tabs": {
+        "loot": "Doako harrapakina",
         "free": "Doako jokoak",
         "all": "Denda guztiak",
         "label": "Denda"
       },
       "free": {
+        "emptyLoot": "Une honetan ez dago doako harrapakinik.",
         "empty": "Une honetan ez dago doako jokorik.",
         "error": "Ezin izan dira doako jokoak kargatu. Saiatu berriro geroago.",
         "loading": "Doako jokoak kargatzen...",

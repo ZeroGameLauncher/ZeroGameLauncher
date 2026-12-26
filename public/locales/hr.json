@@ -1549,11 +1549,13 @@
         "label": "Regija trgovine"
       },
       "tabs": {
+        "loot": "Besplatan plijen",
         "free": "Besplatne igre",
         "all": "Sve trgovine",
         "label": "Trgovina"
       },
       "free": {
+        "emptyLoot": "Trenutačno nema besplatnog plijena.",
         "empty": "Trenutačno nema besplatnih igara.",
         "error": "Nije moguće učitati besplatne igre. Pokušaj ponovno kasnije.",
         "loading": "Učitavanje besplatnih igara...",

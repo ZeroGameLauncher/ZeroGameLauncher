@@ -1657,6 +1657,7 @@
       },
       "tabs": {
         "all": "Kaikki kaupat",
+        "loot": "Ilmainen saalis",
         "free": "Ilmaispelit",
         "label": "Kauppa"
       },
@@ -1674,6 +1675,7 @@
         "title": "Kumppanilinkit"
       },
       "free": {
+        "emptyLoot": "Juuri nyt ei ole ilmaista saalista.",
         "empty": "Juuri nyt ei ole ilmaispelejä.",
         "error": "Ilmaispelejä ei voitu ladata. Yritä myöhemmin uudelleen.",
         "loading": "Ladataan ilmaispelejä...",

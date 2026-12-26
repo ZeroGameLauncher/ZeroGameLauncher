@@ -12,12 +12,12 @@ import { getMainWindow } from 'backend/main_window'
 import {
   FREE_GAME_STORES,
   freeGamePage,
-  type FreeGame
+  type FreeGame,
+  type FreeGameKind
 } from 'common/types/discounts'
 
 // The official list for programs, https://www.gamerpower.com/api-read
-const LIST_URL =
-  'https://www.gamerpower.com/api/giveaways?platform=pc&type=game'
+const LIST_URL = 'https://www.gamerpower.com/api/giveaways?platform=pc&type='
 const CACHE_MS = 60 * 60_000
 const CHECK_MS = 6 * 60 * 60_000
 
@@ -36,18 +36,24 @@ interface Giveaway {
 }
 
 /** Titles look like "Name (Epic Games) Giveaway" */
-export function parseGiveaway(giveaway: Giveaway): FreeGame[] {
+export function parseGiveaway(
+  giveaway: Giveaway,
+  kind: FreeGameKind
+): FreeGame[] {
   const { id, title, platforms, image, open_giveaway_url, end_date } = giveaway
   const source = `${title.slice(title.lastIndexOf('('))} ${platforms}`
   const name = /\b(epic|gog|humble|steam)\b/i.exec(source)?.[1].toLowerCase()
   const store = FREE_GAME_STORES.find((known) => known === name)
-  if (!store || !open_giveaway_url.startsWith('https://')) return []
+  if (!store && kind === 'game') return []
+  if (!open_giveaway_url.startsWith('https://')) return []
   return [
     {
       id: `${id}`,
       store,
       url: open_giveaway_url,
-      title: title.replace(/ \([^()]*\)[^()]*$/, ''),
+      title: title
+        .replace(/ \([^()]*\)[^()]*$/, '')
+        .replace(/( Steam)?( Keys?| Codes?)? Giveaway$/, ''),
       image,
       // "2027-01-03 23:59:00" or "N/A"
       until: /^\d{4}-\d\d-\d\d/.exec(end_date)?.[0] ?? ''
@@ -70,23 +76,31 @@ async function withStoreLink(game: FreeGame): Promise<FreeGame> {
   }
 }
 
-let cached: { at: number; games: Promise<FreeGame[]> } | undefined
+const cached: {
+  [kind in FreeGameKind]?: { at: number; games: Promise<FreeGame[]> }
+} = {}
 
-async function fetchGames() {
-  const { data } = await axios.get<Giveaway[]>(LIST_URL, requestOptions())
+async function fetchGames(kind: FreeGameKind) {
+  const { data } = await axios.get<Giveaway[]>(
+    LIST_URL + kind,
+    requestOptions()
+  )
   // Without any giveaway it is a message
   const giveaways = Array.isArray(data) ? data : []
-  return Promise.all(giveaways.flatMap(parseGiveaway).map(withStoreLink))
+  const games = giveaways.flatMap((giveaway) => parseGiveaway(giveaway, kind))
+  // There is a lot of loot, its links are only followed when they are opened
+  return kind === 'loot' ? games : Promise.all(games.map(withStoreLink))
 }
 
-async function getFreeGames(): Promise<FreeGame[]> {
-  if (!cached || Date.now() - cached.at > CACHE_MS) {
-    const games = fetchGames()
-    cached = { at: Date.now(), games }
-    games.catch(() => (cached = undefined))
+async function getFreeGames(kind: FreeGameKind): Promise<FreeGame[]> {
+  let list = cached[kind]
+  if (!list || Date.now() - list.at > CACHE_MS) {
+    list = { at: Date.now(), games: fetchGames(kind) }
+    cached[kind] = list
+    list.games.catch(() => delete cached[kind])
   }
   const today = new Date().toISOString().slice(0, 10)
-  return (await cached.games).filter(({ until }) => !until || until >= today)
+  return (await list.games).filter(({ until }) => !until || until >= today)
 }
 
 const seenStore = new CacheStore<string[]>('free_giveaways', null, {
@@ -98,12 +112,12 @@ async function checkFreeGames(isSilent = false) {
   const stores = GlobalConfig.get().getSettings().freeGameNotifications
   if (!stores?.length) return
   try {
-    const games = await getFreeGames()
+    const games = await getFreeGames('game')
     const seen = seenStore.get('ids')
     if (seen && !isSilent) {
       for (const game of games) {
         const { id, store, title } = game
-        if (seen.includes(id) || !stores.includes(store)) continue
+        if (seen.includes(id) || !store || !stores.includes(store)) continue
         notify({ title, body: i18next.t('notify.free-game') }, () => {
           getMainWindow()?.show()
           sendFrontendMessage('openScreen', freeGamePage(game))
@@ -126,4 +140,4 @@ export function initFreeGames() {
   })
 }
 
-addHandler('getFreeGames', getFreeGames)
+addHandler('getFreeGames', async (event, kind) => getFreeGames(kind))

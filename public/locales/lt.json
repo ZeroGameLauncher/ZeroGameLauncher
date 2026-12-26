@@ -1655,6 +1655,7 @@
       "tabs": {
         "label": "Parduotuvė",
         "all": "Visos parduotuvės",
+        "loot": "Nemokamas grobis",
         "free": "Nemokami žaidimai"
       },
       "titleMulti": "Nemokami žaidimai ir nuolaidos",
@@ -1671,6 +1672,7 @@
         "title": "Partnerių nuorodos"
       },
       "free": {
+        "emptyLoot": "Šiuo metu nemokamo grobio nėra.",
         "empty": "Šiuo metu nemokamų žaidimų nėra.",
         "error": "Nepavyko įkelti nemokamų žaidimų. Bandykite vėliau.",
         "loading": "Įkeliami nemokami žaidimai...",

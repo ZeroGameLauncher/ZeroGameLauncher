@@ -1507,11 +1507,13 @@
         "label": "Oblasť obchodu"
       },
       "tabs": {
+        "loot": "Korisť zadarmo",
         "free": "Hry zadarmo",
         "all": "Všetky obchody",
         "label": "Obchod"
       },
       "free": {
+        "emptyLoot": "Momentálne nie je žiadna korisť zadarmo.",
         "empty": "Momentálne nie sú žiadne hry zadarmo.",
         "error": "Hry zadarmo sa nepodarilo načítať. Skús to neskôr.",
         "loading": "Načítavajú sa hry zadarmo...",

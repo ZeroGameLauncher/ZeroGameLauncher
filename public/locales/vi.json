@@ -1585,6 +1585,7 @@
       "sidebar": "Trò chơi miễn phí & ưu đãi",
       "tabs": {
         "label": "Cửa hàng",
+        "loot": "Vật phẩm miễn phí",
         "free": "Trò chơi miễn phí",
         "all": "Tất cả cửa hàng"
       },
@@ -1634,6 +1635,7 @@
         "label": "Khu vực cửa hàng"
       },
       "free": {
+        "emptyLoot": "Hiện không có vật phẩm miễn phí nào.",
         "empty": "Hiện không có trò chơi miễn phí nào.",
         "error": "Không thể tải danh sách trò chơi miễn phí. Vui lòng thử lại sau.",
         "loading": "Đang tải trò chơi miễn phí...",

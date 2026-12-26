@@ -28,7 +28,7 @@ export function useNewFreeGames(isEnabled: boolean) {
     if (!isEnabled) return
     const load = () =>
       void window.api
-        .getFreeGames()
+        .getFreeGames('game')
         .then((found) => useFreeGames.setState({ games: found }))
         .catch((error) => window.api.logError(`${error}`))
     load()

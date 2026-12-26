@@ -535,11 +535,13 @@
       },
       "tabs": {
         "all": "All stores",
+        "loot": "Free loot",
         "free": "Free games",
         "label": "Store"
       },
       "titleMulti": "Free Games & Deals",
       "free": {
+        "emptyLoot": "No free loot right now.",
         "empty": "No free games right now.",
         "error": "Could not load the free games. Please try again later.",
         "loading": "Loading free games...",

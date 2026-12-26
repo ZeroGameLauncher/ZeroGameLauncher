@@ -2,7 +2,11 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 
-import { freeGamePage, type FreeGame } from 'common/types/discounts'
+import {
+  freeGamePage,
+  type FreeGame,
+  type FreeGameKind
+} from 'common/types/discounts'
 import fallbackImage from 'frontend/assets/fallback_card.png'
 import EpicLogo from 'frontend/assets/epic-logo.svg?react'
 import GOGLogo from 'frontend/assets/gog-logo.svg?react'
@@ -22,14 +26,18 @@ const LOGOS = {
 function FreeGameCard({ game }: { game: FreeGame }) {
   const { t, i18n } = useTranslation()
   const navigate = useNavigate()
-  const { title, image, store, until } = game
-  const Logo = LOGOS[store]
+  const { title, image, store, until, url } = game
+  const Logo = store && LOGOS[store]
 
   return (
     <button
       type="button"
       className="discountCard discountCard--landscape"
-      onClick={() => void navigate(freeGamePage(game))}
+      onClick={() =>
+        store
+          ? void navigate(freeGamePage(game))
+          : window.api.openExternalUrl(url)
+      }
       title={title}
     >
       <div className="discountCard__cover">
@@ -39,9 +47,11 @@ function FreeGameCard({ game }: { game: FreeGame }) {
           fallback={fallbackImage}
           alt={title}
         />
-        <span className="discountCard__storeIcon">
-          <Logo />
-        </span>
+        {Logo && (
+          <span className="discountCard__storeIcon">
+            <Logo />
+          </span>
+        )}
       </div>
       <div className="discountCard__info">
         <span className="discountCard__title">{title}</span>
@@ -60,26 +70,30 @@ function FreeGameCard({ game }: { game: FreeGame }) {
   )
 }
 
-export default function FreeGames() {
+export default function FreeGames({ kind }: { kind: FreeGameKind }) {
   const { t } = useTranslation()
   const [games, setGames] = useState<FreeGame[]>()
   const [failed, setFailed] = useState(false)
 
   useEffect(() => {
     window.api
-      .getFreeGames()
+      .getFreeGames(kind)
       .then((found) => {
         setGames(found)
-        markFreeGamesSeen(found)
+        if (kind === 'game') markFreeGamesSeen(found)
       })
       .catch((error) => {
         window.api.logError(`${error}`)
         setFailed(true)
       })
-  }, [])
+  }, [kind])
 
   if (!games && !failed) {
-    return <UpdateComponent message={t('discounts.free.loading')} />
+    return (
+      <UpdateComponent
+        message={kind === 'game' ? t('discounts.free.loading') : undefined}
+      />
+    )
   }
 
   return (
@@ -93,7 +107,11 @@ export default function FreeGames() {
           </div>
         ) : (
           <p className="discountsScreen__message">
-            {failed ? t('discounts.free.error') : t('discounts.free.empty')}
+            {failed
+              ? t('discounts.free.error')
+              : kind === 'game'
+                ? t('discounts.free.empty')
+                : t('discounts.free.emptyLoot')}
           </p>
         )}
         <button
@@ -101,7 +119,7 @@ export default function FreeGames() {
           className="discountsScreen__source"
           onClick={() => window.api.openExternalUrl(SOURCE)}
         >
-          {t('discounts.free.source')}
+          {kind === 'game' ? t('discounts.free.source') : 'GamerPower.com'}
         </button>
       </div>
     </div>

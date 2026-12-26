@@ -38,10 +38,14 @@ export type DiscountStore = 'gog' | 'gmg' | 'humble'
 export const FREE_GAME_STORES = ['epic', 'gog', 'humble', 'steam'] as const
 export type FreeGameStore = (typeof FREE_GAME_STORES)[number]
 
+/** Loot is something for a game, like an outfit or a key for a DLC */
+export type FreeGameKind = 'game' | 'loot'
+
 export interface FreeGame {
   id: string
   title: string
-  store: FreeGameStore
+  /** Loot can also come from somewhere else */
+  store?: FreeGameStore
   url: string
   image: string
   /** Last day like 2027-01-03, empty if the end is not known */

@@ -1538,6 +1538,7 @@
       "sidebar": "Gratis games & aanbiedingen",
       "tabs": {
         "label": "Winkel",
+        "loot": "Gratis buit",
         "free": "Gratis games",
         "all": "Alle winkels"
       },
@@ -1587,6 +1588,7 @@
         "label": "Winkelregio"
       },
       "free": {
+        "emptyLoot": "Er is nu geen gratis buit.",
         "empty": "Er zijn nu geen gratis games.",
         "error": "De gratis games konden niet worden geladen. Probeer het later opnieuw.",
         "loading": "Gratis games laden...",

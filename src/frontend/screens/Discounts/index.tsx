@@ -120,7 +120,8 @@ export default function Discounts() {
   // The free games come first. The history keeps the other tabs, to get back to
   // them from the page of a deal.
   const navigate = useNavigate()
-  const showFree = useLocation().state !== 'deals'
+  const { state } = useLocation()
+  const freeTab = state === 'deals' ? null : state === 'loot' ? 'loot' : 'free'
 
   const updateFilters = (changed: Partial<Filters & View>) => {
     setFilters((previous) => ({ ...previous, ...changed }))
@@ -320,7 +321,7 @@ export default function Discounts() {
 
   return (
     <div className="discountsScreen">
-      {!showFree && (
+      {!freeTab && (
         <DismissibleBanner
           storageKey="deals-affiliate-notice-dismissed"
           title={t('discounts.affiliate.title')}
@@ -334,11 +335,14 @@ export default function Discounts() {
         <SegmentedControl
           className="discountsScreen__storeTabs"
           aria-label={t('discounts.tabs.label')}
-          value={showFree ? 'free' : storeTab}
+          value={freeTab ?? storeTab}
           onChange={(value) => {
-            const state = value === 'free' ? null : 'deals'
-            void navigate('.', { replace: true, state })
-            if (value === 'free') return
+            const isFree = value === 'free' || value === 'loot'
+            void navigate('.', {
+              replace: true,
+              state: isFree ? (value === 'loot' ? value : null) : 'deals'
+            })
+            if (isFree) return
             // each tab has its own scale of prices and years
             updateFilters({
               storeTab: value,
@@ -346,17 +350,23 @@ export default function Discounts() {
               releaseYearRange: null
             })
           }}
-          items={(['free', 'all', ...tab.stores] as const).map((value) => ({
-            value,
-            label:
-              value === 'all' || value === 'free'
-                ? t(`discounts.tabs.${value}`)
-                : STORE_LABELS[value]
-          }))}
+          items={(['free', 'loot', 'all', ...tab.stores] as const).map(
+            (value) => ({
+              value,
+              label:
+                value === 'all' || value === 'free' || value === 'loot'
+                  ? t(`discounts.tabs.${value}`)
+                  : STORE_LABELS[value]
+            })
+          )}
         />
       </div>
 
-      {showFree ? <FreeGames /> : getContent()}
+      {freeTab ? (
+        <FreeGames key={freeTab} kind={freeTab === 'loot' ? 'loot' : 'game'} />
+      ) : (
+        getContent()
+      )}
     </div>
   )
 }

@@ -1652,6 +1652,7 @@
       "tabs": {
         "label": "Butik",
         "all": "Alla butiker",
+        "loot": "Gratis byte",
         "free": "Gratisspel"
       },
       "titleMulti": "Gratisspel och erbjudanden",
@@ -1668,6 +1669,7 @@
         "title": "Affiliatelänkar"
       },
       "free": {
+        "emptyLoot": "Inget gratis byte just nu.",
         "empty": "Inga gratisspel just nu.",
         "error": "Det gick inte att läsa in gratisspelen. Försök igen senare.",
         "loading": "Läser in gratisspel...",
