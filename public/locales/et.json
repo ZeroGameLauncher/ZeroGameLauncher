@@ -42,11 +42,11 @@
       "checking": "Uue versiooni kontrollimine...",
       "downloading": "Zero uuendamine",
       "failed": "Zerot ei saanud uuendada",
-      "failed-message": "Kontrolli internetiühendust ja klõpsa uuesti nupul „Uuenda Zerot“. Zero töötab edasi nagu varem. Üksikasjad on logis.",
+      "failed-message": "Kontrollige internetiühendust ja klõpsake uuesti nupul „Uuenda Zerot“. Zero töötab edasi nagu varem. Üksikasjad on logis.",
       "manual": "Kuidas käsitsi uuendada",
       "new-version": "Uus versioon on saadaval. Külgriba nupp paigaldab selle.",
       "restart": "Taaskäivita uuendamiseks",
-      "unknown": "Uut versiooni ei saanud kontrollida. Kontrolli internetiühendust.",
+      "unknown": "Uut versiooni ei saanud kontrollida. Kontrollige internetiühendust.",
       "up-to-date": "Zero on ajakohane."
     },
     "box": {
@@ -60,7 +60,7 @@
       "choose-legendary-binary": "Valige Legendary binaarfail",
       "customWine": "Valige Wine'i või Protoni binaarfail",
       "default-install-path": "Valige Vaikimisi paigaldustee",
-      "default-steam-path": "Steami tee.",
+      "default-steam-path": "Valige Steami kaust",
       "downloadNow": "Lae alla nüüd",
       "error": {
         "add": {
@@ -96,10 +96,10 @@
         "moving": "Viga mängu teisaldamisel {{error}}",
         "legendary": {
           "generic": "Esines tõrge! Proovige oma Epic kontost välja logida ja uuesti sisse logida. {{newline}}  {{error}}",
-          "unreachable": "Epicu serveritega ei saa ühendust. Kontrolli internetiühendust ja proovi hiljem uuesti. Üksikasjad on logis."
+          "unreachable": "Epicu serveritega ei saa ühendust. Kontrollige internetiühendust ja proovige hiljem uuesti. Üksikasjad on logis."
         },
         "steam": {
-          "not-ready": "Steam ei käivitunud või ei loginud sisse, seega mängu ei käivitatud. Ava Steam, logi sisse ja proovi uuesti. Võid ka seadetes „{{option}}“ välja lülitada.",
+          "not-ready": "Steam ei käivitunud või ei loginud sisse, seega mängu ei käivitatud. Avage Steam, logige sisse ja proovige uuesti. Võite ka seadetes „{{option}}“ välja lülitada.",
           "running": "Steam töötab. Sulgege Steam ja proovige uuesti, või taaskäivitage Steam ühe korra, et Zero saaks hallata otseteid samal ajal, kui Steam töötab.",
           "running-gamemode": "Peate Steami ühe korra taaskäivitama, et Zero saaks sellel seadmel Steami otseteid hallata. Taaskäivitage Steam ja proovige uuesti.",
           "language-change": "Ei suutnud {{game}} keelt vahetada",
@@ -193,7 +193,7 @@
         },
         "itchio": {
           "installer": {
-            "message": "Zero tuvastas, et programmifail \"{{title}}\" jaoks on paigaldusprogramm ({{exe}})\n\nZero üritab programmi vaikselt käivitada ja paigaldada mängu asukohta:\n{{path}}\n\nKui mäng seejärel ei käivitu, avage mängu seaded > Täpsem > Vali alternatiivne exe käivitamiseks, ja siis valige tegelik käivitatav programm.\n\nJätkata käivitamisega?",
+            "message": "Zero tuvastas, et programmifail \"{{title}}\" jaoks on paigaldusprogramm ({{exe}}).\n\nZero üritab programmi vaikselt käivitada ja paigaldada mängu asukohta:\n{{path}}\n\nKui mäng seejärel ei käivitu, avage mängu seaded > Täpsem > Vali alternatiivne exe käivitamiseks, ja siis valige tegelik käivitatav programm.\n\nJätkata käivitamisega?",
             "title": "Paigaldusprogramm tuvastatud"
           }
         },
@@ -215,7 +215,7 @@
           "title": "Steami pilvesalvestuste konflikt",
           "keepCloud": "Kasuta pilvesalvestust",
           "keepLocal": "Kasuta kohalikku salvestust",
-          "message": "Pilve ja kohalikud salvestused {{game}} on lahknenud. Valige, milline koopia alles hoida\n\n{{files}}"
+          "message": "Pilve ja kohalikud salvestused {{game}} jaoks on lahknenud. Valige, milline koopia alles hoida:\n\n{{files}}"
         }
       },
       "choose-aurelia-binary": "Vali Aurelia binaarfail",
@@ -304,7 +304,7 @@
     },
     "epic": {
       "offline-notification-body": "Võrguteenused ei pruugi täielikult töötada, kuna Epic Gamesi serverid on võrguühenduseta!",
-      "offline-notification-title": "ühenduseta"
+      "offline-notification-title": "Ühenduseta"
     },
     "error": {
       "recovery": "Varamu värskendamine tavaliselt parandab selle. Muul juhul võivad aidata vahemälu tühjendamine või Zero lähtestamine.",
@@ -316,7 +316,7 @@
         "store": "Pood",
         "error": "Viga"
       },
-      "unknown-error": "Teadmata viga",
+      "unknown-error": "Tundmatu viga",
       "download-report": "Lae veateade alla",
       "install-info": {
         "trying-again": "Proovin uuesti…",
@@ -341,7 +341,7 @@
       },
       "page": {
         "subtitle": "Ülejäänud Zero veel töötab. Minge tagasi oma varamusse või proovige seda lehte uuesti.",
-        "title": "See leht ei suutnud laadida"
+        "title": "Seda lehte ei õnnestunud laadida"
       },
       "report-download-failed": "Ei suutnud teadet alla laadida. Proovige uuesti.",
       "open-log-folder": "Ava logi kaust",
@@ -494,7 +494,7 @@
       "umuGameId": "UMU kasutab GAMEID-d, et rakendada Protoni parandusi ja talletada metaandmeid. Sättige see vaid siis, kui mäng on UMU andmebaasist puudu, või kui rakendati valed parandused.",
       "disableNTSync": "NTSync on automaatselt lubatud kernelites 6.14 ja uuemates. Selle keelamine on kasulik vaid tõrkeotsingu jaoks spetsiifiliste mängude puhul.",
       "hdrMode": "Auto lubab mängul ja komposiitoril HDR-i suhtes kokku leppida. Sunni on kasulik komposiitorite puhul, mis ei anna teada HDR-i ulatuse varust (näiteks KDE Plasma või Hyprland). Väljas keelab HDR-i mängude puhul, millel on ähmane või katkine pilt.",
-      "aureliaLinuxRuntime": "Aurelia jooksutab Steami mänge konteineris, mida Steam kasutaks. Valige mõni teine runtime või mitte ükski, et jooksutada mäng juhtmasinal. Rakendub järgmisel käivitamisel.",
+      "aureliaLinuxRuntime": "Aurelia jooksutab Steami mänge konteineris, mida Steam kasutaks. Valige mõni teine runtime või „Puudub“, et jooksutada mäng otse masinal. Rakendub järgmisel käivitamisel.",
       "custom_themes_path": "Ära kasuta CSS-faile ebausaldusväärsetest allikatest.",
       "msync": "Msynci eesmärk on vähendada wineserveri koormust protsessorimahukates mängudes. Lubamine võib jõudlust parandada."
     },
@@ -553,7 +553,7 @@
     },
     "login": {
       "alternative_method": "Alternatiivne sisselogimine",
-      "message": "Logi sisse mis tahes poodi, kus teil on aktiivne konto, et näha kõiki mänge oma varamus. Võite olla neisse kõiki samaaegselt sisse logitud.",
+      "message": "Logige sisse mis tahes poodi, kus teil on konto, et näha kõiki oma mänge varamus. Võite olla kõigisse korraga sisse logitud.",
       "old-mac": "Teie macOS versioon on {{version}}. Sisselogimiseks on vajalik macOS 12 või uuem.",
       "button": "Logi sisse",
       "logout_confirm": {
@@ -629,7 +629,7 @@
       "import": {
         "failed": "Importimine nurjus"
       },
-      "free-game": "Praegu tasuta ja jääb sulle. Klõpsa poelehe avamiseks."
+      "free-game": "Praegu tasuta ja jääb teile. Klõpsake poelehe avamiseks."
     },
     "offline-message": {
       "hint": "Kontrollime ühenduvust domeenidega:{{newline}}github.com,{{newline}}gog.com,{{newline}}store.epicgames.com ja{{newline}}cloudflare-dns.com",
@@ -757,7 +757,7 @@
       "disable_controller": "Keela Zero mängupuldiga navigeerimine",
       "discordRPC": "Luba Discord Rich Presence",
       "download-no-https": "Mängude allalaadimine ilma HTTPS-ita (kasulik CDNide jaoks, nt LanCache)",
-      "egs-sync": "Sünkroonimine paigaldatud Epic Games'iga",
+      "egs-sync": "Sünkrooni paigaldatud Epic Gamesiga",
       "enableFSRHack": "Wine FSR 1 (fshack, ainult X11 aknaserver)",
       "eosOverlay": {
         "cancelInstall": "Tühista",
@@ -841,7 +841,7 @@
         "error": "Sisemine viga logifaili lugemisel",
         "jump-to-end": "Hüppa logi lõppu",
         "jump-to-start": "Hüppa logi algusesse",
-        "instructions": "Ava GitHubis teade, kirjelda, mis juhtus ja mida ootasid, ning lisa mängu või käivitaja logi.",
+        "instructions": "Avage GitHubis teade, kirjeldage, mis juhtus ja mida ootasite, ning lisage mängu või käivitaja logi.",
         "wrap-lines": "Murra pikad read"
       },
       "mangohud": "Luba Mangohud (Mangohud peab olema paigaldatud)",
@@ -854,7 +854,7 @@
         "title": "Käsitsi salvestuste sünkroonimine",
         "upload": "Laadi üles"
       },
-      "maxworkers": "Töötajate maksimaalne arv allalaadimisel",
+      "maxworkers": "Allalaadimise protsesside maksimaalne arv",
       "minimize-on-launch": "Minimeeri Zero pärast mängu käivitamist",
       "offlinemode": "Käivita mäng võrguühenduseta",
       "prefered_language": "Eelistatud keel (keelekood)",
@@ -909,7 +909,7 @@
       "frameless-window": {
         "confirmation": {
           "message": "See võimalus on veel eksperimentaalne. Kui kohtate probleeme, andke neist teada GitHubis.",
-          "title": "Eksperimentaalsed funktsioonid"
+          "title": "Eksperimentaalne funktsioon"
         },
         "description": "Kasuta ääretut akent (restart vajalik)"
       },
@@ -1032,7 +1032,7 @@
         "installRuntime": "Paigalda Windowsi Steam",
         "none": "Steam keelatud",
         "automatic": "Automaatne",
-        "fallback": "Seniks kasutab nupp Mängi",
+        "fallback": "Seniks kasutab nupp „Mängi“",
         "title": "Käivitatav mängu versioon",
         "host": "Selle masina Steam",
         "installDone": "Windowsi Steam paigaldatud. Logige sellesse sisse enne käivitamist.",
@@ -1045,13 +1045,13 @@
         "opening": "Windowsi Steami avamine…"
       },
       "addgamestosteam-real-description": "Lisage iga paigaldatud mäng oma Steami varamusse kui otsetee.",
-      "maxworkers-description": "Rohkemate töölistega on allalaadimised kiiremad, aga kasutavad rohkem CPU-d ja ribalaiust. Max kasutab kõiki tuumasid.",
+      "maxworkers-description": "Rohkemate protsessidega on allalaadimine kiirem, aga kasutab rohkem protsessorit ja ribalaiust. Maksimum kasutab kõiki tuumi.",
       "addgamestoapplications-description": "Looge äpi otsetee iga kord, kui mäng paigaldatakse.",
       "backups-restore-confirm": "Taasta salvestusfailid kuupäevast {{date}}?",
       "backups": "Salvestuste varukoopiad",
       "wineWayland-description": "Jooksutage mängu läbi eksperimentaalse Wine-Waylandi draiveri",
       "useOptiScaler": "Luba OptiScaler",
-      "backups-error-removed": "See varukoopia eemaldati suuruslimiidi poolt",
+      "backups-error-removed": "See varukoopia eemaldati suurusepiirangu tõttu",
       "disableNTSync": "Keela NTSync (tõrkeotsing)",
       "useOptiScaler-description": "Süsti OptiScaler, et ümber kaardistada DLSS, FSR ja XeSS ülesskaleerijad",
       "nvapiMode": {
@@ -1102,7 +1102,7 @@
       "units-option-mb": "{{unit}} (kümnendsüsteemis)",
       "units-option-mib": "{{unit}} (kahendsüsteemis)",
       "legendary-api-timeout": "Epic API ajalimiit (sekundites)",
-      "legendary-api-timeout-description": "Kui kaua Legendary ootab Epicu serverite järele enne allaandmist. Tõsta seda arvu, kui teie Epicu varamu laadimine ebaõnnestub timeout veaga, mis võib juhtuda suurte varamute puhul.",
+      "legendary-api-timeout-description": "Kui kaua Legendary ootab Epicu servereid enne loobumist. Suurendage, kui Epicu varamu laadimine aegub, mis võib juhtuda suurte varamute puhul.",
       "aureliaLinuxRuntime": {
         "none": "Puudub (otse masinal)",
         "host": "pole konteinerit",
@@ -1151,18 +1151,18 @@
       "aurelia-idle-timeout-never": "Mitte kunagi",
       "adddesktopshortcuts-description": "Loo töölauale otsetee iga kord, kui mäng paigaldatakse.",
       "check-for-app-updates": "Kontrolli Zero uusi versioone",
-      "check-for-app-updates-description": "Küsib käivitamisel GitHubist. Midagi ei laadita alla enne, kui klõpsad külgribal „Uuenda Zerot“.",
+      "check-for-app-updates-description": "Küsib käivitamisel GitHubist. Midagi ei laadita alla enne, kui klõpsate külgribal „Uuenda Zerot“.",
       "custom_css": {
-        "warning": "Hoiatus: see kehtib kogu liidesele. Vale stiil võib muuta Zero kasutuskõlbmatuks. Vajadusel saab seadet käsitsi muuta failis `config.json`. ÄRA kopeeri stiile allikatest, mida sa ei usalda."
+        "warning": "Hoiatus: see kehtib kogu liidesele. Vale stiil võib muuta Zero kasutuskõlbmatuks. Vajadusel saab seadet käsitsi muuta failis `config.json`. ÄRGE kopeerige stiile allikatest, mida te ei usalda."
       },
       "itchio-collections": {
         "default": "Automaatne: „zero“, „heroic“ ja „lutris“",
-        "description": "Nende mängud kuvatakse sinu omatavate mängude kõrval. Zeros lisatud tasuta mängud lähevad esimesse.",
-        "empty": "Kogude nägemiseks logi sisse itch.io-sse ja värskenda varamut",
+        "description": "Nende mängud kuvatakse teile kuuluvate mängude kõrval. Zeros lisatud tasuta mängud lähevad esimesse.",
+        "empty": "Kogude nägemiseks logige itch.io-sse sisse ja värskendage varamut",
         "label": "Kuvatavad itch.io kogud"
       },
       "launch-delay": {
-        "description": "Annab Zerole rohkem aega videomälu vabastamiseks. Suurenda, kui mäng valib madalad seaded, sest kontrollib mälu liiga vara.",
+        "description": "Annab Zerole rohkem aega videomälu vabastamiseks. Suurendage, kui mäng valib madalad seaded, sest kontrollib mälu liiga vara.",
         "general": "Sama mis üldine seade",
         "label": "Oota enne mängu käivitamist (sekundit)"
       },
@@ -1183,7 +1183,7 @@
         "title": "Programmi ikoon"
       },
       "game-program": {
-        "info": "Zero leiab töötava mängu ise, ka siis, kui selle käivitab link, skript või käivitaja. Kui see ootab vale programmi või mitte ühtegi, sisesta tegumihalduri vahekaardil „Üksikasjad“ näidatud nimi.",
+        "info": "Zero leiab töötava mängu ise, ka siis, kui selle käivitab link, skript või käivitaja. Kui see ootab vale programmi või mitte ühtegi, sisestage tegumihalduri vahekaardil „Üksikasjad“ näidatud nimi.",
         "label": "Mängu programm"
       },
       "free-games": {
@@ -1326,7 +1326,7 @@
         "gamescopeAdditionalOptions": "Muud seaded",
         "gamescopeDisplay": "Kuva",
         "legacyGraphics": "Graafika",
-        "anticheat": "Pettusevastased runtime'id",
+        "anticheat": "Sohivastased runtime'id",
         "eosOverlay": "EOS ülekate",
         "gamescopeUpscaling": "Ülesskaleerimine",
         "gamescopeLimiter": "Kaadrisageduse piiraja",
@@ -1341,7 +1341,7 @@
         "gamepad": "Kontrolleri navigatsioon, deadzone ja nuppude määramine",
         "importExport": "Tee varukoopia või taasta Zero seaded",
         "runners": "Poe integratsioonid ja jooksutajatele spetsiifilised valikud",
-        "systeminfo": "See Zero versioon, selle kasutatavad tööriistad ja sinu riistvara"
+        "systeminfo": "See Zero versioon, selle kasutatavad tööriistad ja teie riistvara"
       },
       "clear-images-cache": "Tühjenda piltide vahemälu",
       "gamepad": {
@@ -1983,15 +1983,15 @@
       "platform": "Platvorm",
       "heroic": {
         "title": "Impordi Heroicust",
-        "question": "Zero leidis Heroicu andmed. Kas soovid kopeerida sisselogimised, seaded, kogu ja mänguaja Zerosse? Heroic jätab oma andmed alles.",
+        "question": "Zero leidis Heroicu andmed. Kas soovite kopeerida sisselogimised, seaded, varamu ja mänguaja Zerosse? Heroic jätab oma andmed alles.",
         "replaces": "See asendab Zero praegused andmed. Vanad andmed jäävad kausta nimega data.backup.",
         "import": "Impordi",
         "open": "Ava Heroicu kaust",
         "later": "Mitte praegu",
         "never": "Ära enam küsi",
         "copying": "Heroicu andmeid kopeeritakse. See võib võtta mõne minuti, seejärel Zero taaskäivitub.",
-        "done": "Heroicu andmed on nüüd Zeros. Kui kõik on olemas ja sa Heroicut enam ei kasuta, võid selle kausta kustutada.",
-        "running": "Heroic töötab veel. Sulge see ja proovi uuesti.",
+        "done": "Heroicu andmed on nüüd Zeros. Kui kõik on olemas ja te Heroicut enam ei kasuta, võite selle kausta kustutada.",
+        "running": "Heroic töötab veel. Sulgege see ja proovige uuesti.",
         "failed": "Importimine ebaõnnestus",
         "none": "Heroicu andmeid ei leitud",
         "import-restart": "Impordi ja taaskäivita"
@@ -2205,7 +2205,7 @@
       "detailsSection": "Üksikasjad",
       "info": "Teave",
       "installation": "Paigaldus",
-      "backgroundAlt": "Mängu {{title}} taustapilt",
+      "backgroundAlt": "{{title}} pilt",
       "showMore": "Näita rohkem",
       "showLess": "Näita vähem",
       "openStorePage": "Ava mängu lehekülg",
@@ -2266,7 +2266,7 @@
       "wineversion": "Wine'i versioon",
       "anticheat-warning": {
         "cancel": "Ei",
-        "title": "Pettusevastane kaitse katkine/keelatud",
+        "title": "Sohivastane kaitse katkine/keelatud",
         "multiplayer_message": "Sohivastased meetmed on katkised või keelatud. Mäng võib käivituda, aga mitmikmängu funktsioonid ei toimi. Kas soovite seda siiski paigaldada?",
         "install_anyway": "Jah (ma saan aru, et mitmikmängu funktsioonid ei toimi)",
         "disabled_installation": "See mäng kasutab sohivastast tarkvara, mis ei ühildu teie operatsioonisüsteemiga, või mängu loojad ei ole selle tuge lubanud. See tähendab, et mitmikmängu funktsioonid ei toimi ning selle vastu pole teil (ega Zero tiimil) võimalik midagi teha.<br /><br />Et seda mängu siiski paigaldada ja käivitada, minge Seaded, Täpsem, ja pange linnuke sättele, mis lubab katkiste või keelatud sohivastaste meetmetega mängude paigaldamist.<br /><br />Pange tähele, et selle vastu ei ole lahendust ning mäng võib teie konto blokeerida.",
@@ -2307,7 +2307,7 @@
         "continue": "Jätka",
         "continue-no-again": "Jätka ja ära enam näita",
         "intro": "Humble Bundle'i paigaldajad võivad näidata oma viisardit või eirata Zeros valitud paigalduskohta.",
-        "pick_folder": "Kui paigaldaja küsib kausta, vali täpselt see asukoht, et Zero mängu hiljem leiaks:",
+        "pick_folder": "Kui paigaldaja küsib kausta, valige täpselt see asukoht, et Zero mängu hiljem leiaks:",
         "title": "Humble Bundle'i mängu paigaldamine"
       }
     },
@@ -2320,7 +2320,7 @@
         "start": "Mängi",
         "stop": "Mängib (Peata)",
         "start_with_logs": "Mängi logidega",
-        "start_with_logs_hint": "Käivitab mängu samaaegselt salvestades üksikasjalikku logi. Kasulik, kui pead probleemist teavitama"
+        "start_with_logs_hint": "Käivitab mängu ja salvestab üksikasjaliku logi. Kasulik, kui soovite probleemist teatada"
       },
       "saves": {
         "syncing": "Salvestuste sünkroonimine"
@@ -2548,7 +2548,7 @@
       "moving-preparing": "Ettevalmistamine",
       "moving-short": "Liigutamine",
       "delisted": "Poest eemaldatud",
-      "paused": "Peatatud"
+      "paused": "Pausil"
     },
     "submenu": {
       "addShortcut": "Lisa otsetee",
@@ -2644,13 +2644,13 @@
     },
     "steam": {
       "data": {
-        "achievements": "Saavutused",
+        "achievements": "saavutused",
         "installInfo": "Allalaadimise suurus",
-        "launchOptions": "Käivitusvalikud",
-        "storeInfo": "Poe teave"
+        "launchOptions": "käivitusvalikud",
+        "storeInfo": "poe teave"
       },
       "loggedOut": {
-        "failed": "{{data}} hankimine ebaõnnestus.",
+        "failed": "Andmete hankimine ebaõnnestus: {{data}}.",
         "message": "Online funktsioonid ei pruugi toimida.",
         "title": "Steami kontoga ei ole Zerosse sisse logitud"
       }
@@ -2669,7 +2669,7 @@
         "none": "Ühtegi uut mängu ei lisatud; need on juba teie varamus.",
         "message_one": "Mäng lisati teie varamusse."
       },
-      "empty": "Paigaldatud mänge ei leitud. Paigalda mäng läbi {{launcher}}, siis vali „Skaneeri uuesti“.",
+      "empty": "Paigaldatud mänge ei leitud. Paigaldage mäng läbi {{launcher}} ja valige siis „Skaneeri uuesti“.",
       "error": {
         "title": "Ei suutnud mänge lisada",
         "generic": "Ei suutnud skaneerida käivitaja prefiksi: {{error}}",
@@ -2704,9 +2704,9 @@
     "add-games": {
       "add_one": "Lisa {{count}} mäng",
       "add_other": "Lisa {{count}} mängu",
-      "added": "Juba sinu varamus:",
+      "added": "Juba teie varamus:",
       "files": "Vali failid",
-      "hint": "Lohista otseteed, programmid või skriptid Zero peale või vali need siin. Kaanepildid otsib Zero ise.",
+      "hint": "Lohistage otseteed, programmid või skriptid Zero peale või valige need siin. Kaanepildid otsib Zero ise.",
       "title": "Lisa mitu mängu"
     }
   },

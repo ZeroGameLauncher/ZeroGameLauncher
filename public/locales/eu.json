@@ -60,7 +60,7 @@
       "choose-legendary-binary": "Aukeratu Legendary-ren binarioa",
       "customWine": "Aukeratu Wine edo Proton binarioa",
       "default-install-path": "Aukeratu lehenetsitako instalazio-ibilbidea",
-      "default-steam-path": "Steam bide-izena.",
+      "default-steam-path": "Hautatu Steam karpeta",
       "downloadNow": "Deskargatu orain",
       "error": {
         "add": {
@@ -83,7 +83,7 @@
         "folder-not-found": {
           "title": "Joko karpeta ezabatu egin dela dirudi, jokoa instalatutako zerrendatik kendu nahi duzu?"
         },
-        "launchAborted": "Exekuzioa abortatu egin da",
+        "launchAborted": "Abiaraztea ezeztatu da",
         "title": "Errorea",
         "uncaught-exception": {
           "message": "Errore bat gertatu da: {{newLine}} {{error}} {{newLine}} {{newLine}} Eman errorea gure GitHub biltegian.",
@@ -373,7 +373,7 @@
         "refresh": "Freskatu liburutegia"
       },
       "uninstall": "Desinstalatu",
-      "abort": "Abortatu",
+      "abort": "Utzi",
       "install": "Instalatu"
     },
     "globalSettings": "Ezarpen globalak",
@@ -416,13 +416,13 @@
       "mangohud": "MangoHUD FPS, tenperatura, CPU/GPU karga eta sistemaren beste baliabide batzuk bistaratzen eta kontrolatzen dituen gainjartzea da.",
       "other": {
         "part4": "Erabili ",
-        "part5": "Jokoaren argudioak",
-        "part6": " jaurtiketa-komandoaren ondoren deitzeko, adibidez: ",
+        "part5": "jokoaren argumentuak",
+        "part6": " abiarazte-komandoaren ondoren gehitzeko, adibidez: ",
         "part7": " jaurtigailua ez erabiltzea joko batzuetan, etab."
       },
       "preferSystemLibs": "Wine bertsio pertsonalizatuak (Wine-GE, Wine-Lutris) beren liburutegiko mendekotasunekin bidaltzen dira. Aukera hau gaituz gero, bidaltzen diren liburutegi hauek ez ikusi egingo dira eta Wine-k sistemako liburutegiak kargatuko ditu ordez. Kontuz! Arazoak gerta daitezke mendekotasunak betetzen ez badira.",
       "sync": {
-        "part1": "Zero gordetakoen karpeta zuzena asmatzen saiatzen da, eta honek kasu gehienetan funtzionatuko du. Karpeta okerra bada, erabili baliogabetze-koadroa karpeta aldatzeko.",
+        "part1": "Zero gordetakoen karpeta zuzena asmatzen saiatzen da, eta kasu gehienetan asmatzen du. Karpeta okerra bada, aldatu beheko koadroan.",
         "part2": "Wine edo Protonen Prefix karpeta aldatuz gero, berriro egiaztatu beharko duzu ibilbidea, Proton-ek Prefix (/pfx) bat eta erabiltzaile-izen (steamuser) bat erabiltzen baititu. Beraz, uneko ibilbidea ezaba dezakezu, sinkronizazioko konfigurazio-orritik irten eta itzuli Zerok karpeta berriro ere Prefix zuzenarekin asma dezan.",
         "part3": "Eskuzko sinkronizazioa: Aukeratu «Deskargatu» hodeian gordetako jokoak deskargatzeko. «Igo» lokalak hodeira igotzeko. «Behartu deskarga» eta «Behartu igoera» ez dute kontuan hartuko tokiko bertsioa edo hodeiko bertsioa.",
         "part4": "Gordetako partidak automatikoki sinkronizatzeak gordetakoak sinkronizatuko ditu joko bat hasten den bakoitzean eta jolasten amaitu ondoren."
@@ -441,7 +441,7 @@
         "details": "Erabili txartel grafiko dedikatua jokoa errendatzeko GPU anitzeko sistemetan. Errendatzeko GPU bereizi bat erabiltzen duten joko-ordenagailu eramangarrietan edo mahaigainetan bakarrik behar da (NVIDIA Optimus, AMD Dynamic Switchable Graphics)",
         "link": "Ikusi xehetasun gehiago gure wikian"
       },
-      "aureliaLinuxRuntime": "Aureliak Steam jokoak Steamek erabiliko lukeen edukiontzian exekutatzen ditu. Aukeratu beste ingurune bat, edo bat ere ez jokoa zuzenean sisteman exekutatzeko. Hurrengo abiaraztetik aurrera aplikatzen da.",
+      "aureliaLinuxRuntime": "Aureliak Steam jokoak Steamek erabiliko lukeen edukiontzian exekutatzen ditu. Aukeratu beste ingurune bat, edo \"Bat ere ez\" jokoa zuzenean sisteman exekutatzeko. Hurrengo abiaraztetik aurrera aplikatzen da.",
       "backupSaves": "Babeskopiak inkrementalak dira eta Saves_Backup karpetan gordetzen dira, instalazio-bide lehenetsiaren barruan",
       "custom_themes_path": "Ez erabili iturri ez-fidagarrietako CSS fitxategirik.",
       "disableNTSync": "NTSync automatikoki gaitzen da 6.14 kernelean eta berriagoetan. Desgaitzeak joko jakin batzuen arazoak ikertzeko bakarrik balio du.",
@@ -549,7 +549,7 @@
       "website": "Webgunea kargatzen"
     },
     "login": {
-      "message": "Hasi saioa zure plataformetan. Saioa behin baino gehiagotan batera has dezakezu.",
+      "message": "Hasi saioa kontua duzun denda guztietan, zure joko guztiak liburutegian ikusteko. Guztietan batera has dezakezu saioa.",
       "browse_store": "Arakatu denda",
       "description_amazon": "Eskatu eta jokatu jokoak Amazon Prime Gamingekin.",
       "description_epic": "Erosi eta jokatu Epic Games Storeko jokoak.",
@@ -659,20 +659,20 @@
         "clear_all_confirm": "Ziur ingurune-aldagai guztiak ezabatu nahi dituzula?"
       },
       "gameargs": {
-        "placeholder": "Jarri hemen abiarazlearen argudioak",
-        "title": "Jokoaren argudioak (komandoaren ondoren exekutatzeko):",
+        "placeholder": "Jarri hemen abiarazlearen argumentuak",
+        "title": "Jokoaren argumentuak (komandoaren ondoren gehitzen dira):",
         "error": {
           "command": "Steameko %command% sintaxiak ez du joko-argumentu gisa balio.",
           "env": "Ingurune-aldagaiak beheko taulan konfiguratu behar dira."
         }
       },
-      "quote-args-with-spaces": "Abisua: jarri zuriuneak dituzten argudioak komatxo artean! Adib.: \"bidea/espazioekin/\"",
+      "quote-args-with-spaces": "Abisua: jarri zuriuneak dituzten argumentuak komatxo artean! Adib.: \"bidea/espazioekin/\"",
       "wrapper": {
-        "args": "Argudioak",
+        "args": "Argumentuak",
         "arguments_example": "Argumentuen adibidea: --arg; --extra-file=\"fitxategi-bidea/-rekin/espazioekin\"",
         "exe": "Bilgarri",
         "placeHolderKey": "Bilgarri berria",
-        "placeHolderValue": "Bilgarriaren argudioak",
+        "placeHolderValue": "Bilgarriaren argumentuak",
         "title": "Bilgarriaren komandoa:"
       },
       "gamescope": {
@@ -739,7 +739,7 @@
       "egs-sync": "Sinkronizatu instalatutako Epic Games-ekin",
       "enableFSRHack": "Wine FSR 1 (fshack, X11 soilik)",
       "eosOverlay": {
-        "cancelInstall": "Utzi",
+        "cancelInstall": "Ezeztatu",
         "checkForUpdates": "Egiaztatu eguneratzeak",
         "checkingForUpdates": "Eguneratzeak bilatzen...",
         "currentVersion": "Uneko bertsioa: {{version}}",
@@ -832,10 +832,10 @@
         "title": "Sinkronizatu gordetako partidak eskuz",
         "upload": "Igo"
       },
-      "maxworkers": "Gehienezko Langile kopurua deskargatzerakoan",
+      "maxworkers": "Deskargatzeko prozesuen gehieneko kopurua",
       "minimize-on-launch": "Minimizatu Zero jokoa abiarazi ondoren",
       "offlinemode": "Exekutatu jokoa lineaz kanpo",
-      "prefered_language": "Lehenetsitako hizkuntza (Hizkuntza-kodea)",
+      "prefered_language": "Hizkuntza hobetsia (hizkuntza-kodea)",
       "preferSystemLibs": "Sistemaren liburutegiak hobetsi",
       "runexe": {
         "title": "Exekutatu EXE aurrizkian",
@@ -1182,7 +1182,7 @@
       "copyToClipboard": "Kopiatu ezarpen guztiak arbelean",
       "eacRuntime": {
         "gameModeRequired": {
-          "message": "GameMode beharrezkoa da EAC exekuzio denbora Flatpak-en funtziona dezan. Orain gaitu nahi al duzu?",
+          "message": "GameMode beharrezkoa da EAC Runtimek Flatpaken funtziona dezan. Orain gaitu nahi duzu?",
           "title": "GameMode beharrezkoa da"
         },
         "installing": "EAC Runtime instalatzen...",
@@ -1191,8 +1191,8 @@
       },
       "gameMode": {
         "eacRuntimeEnabled": {
-          "message": "EAC exekuzio-denbora gaituta dago, eta horrek ez du behar bezala funtzionatuko GameMode gabe. EAC Runtime eta GameMode desgaitu nahi dituzu?",
-          "title": "EAC exekuzio-denbora gaituta"
+          "message": "EAC Runtime gaituta dago, baina ez du behar bezala funtzionatuko GameMode gabe. EAC Runtime eta GameMode desgaitu nahi dituzu?",
+          "title": "EAC Runtime gaituta dago"
         }
       },
       "log": {
@@ -1234,7 +1234,7 @@
           "help4": "GOG liburutegiaren informazioa (joko-zerrenda, instalazio-datuak, API informazioa, hala nola eskakizunak)",
           "help5": "Amazon liburutegiaren informazioa (joko-zerrenda, instalazio-datuak)",
           "help6": "Honek EZ du hau ezabatuko:",
-          "help7": "Dendako saioa",
+          "help7": "Dendetako saioak",
           "help9": "Jokoen ezarpenak",
           "help8": "Instalatutako jokoak"
         },
@@ -1794,7 +1794,7 @@
       "applying": "Aplikatzen...",
       "categories": "Kategoria pertsonalizatuak",
       "created": "Sortuta",
-      "different-platform": "unekoaren desberdina ({{current}})",
+      "different-platform": "unekoaz bestelakoa ({{current}})",
       "export": {
         "done": "Hemen gordeta",
         "failed": "Esportatzeak huts egin du",
@@ -2045,7 +2045,7 @@
         "message": "Honek denbora luzea eraman dezake, ziur zaude?",
         "path": "Aukeratu nora mugitu nahi duzun",
         "title": "Mugitu jokoaren instalazioa",
-        "steam-close": "Itxi Steam martxan badago. Lehenago martxan bazegoen bakarrik berrabiarazten da.",
+        "steam-close": "Steam ixten du martxan badago. Lehenago martxan bazegoen bakarrik berrabiarazten da.",
         "steam-destination": "Helburua",
         "steam-no-destination": "Ez dago jokoa eramateko beste Steam liburutegi-karpetarik. Gehitu lehenengo disko bat Steamen.",
         "steam-confirm": "Mugitu",
@@ -2068,7 +2068,7 @@
       },
       "stopInstall": {
         "keepInstalling": "Instalatzen jarraitu",
-        "message": "Fitxategiak deskargatuta MANTENDU nahi dituzu?",
+        "message": "Mantendu orain arte deskargatutako fitxategiak geroago jarraitzeko, edo ezabatu diskoan lekua egiteko.",
         "title": "Instalazioa gelditu?",
         "messageQueued": "Oraindik ez da ezer deskargatu, beraz ilaratik kentzeak ez du ezer ezabatzen.",
         "stopDeleteFiles": "Gelditu eta ezabatu fitxategiak",
@@ -2130,14 +2130,14 @@
       "hide_game": "Ezkutatu jokoa",
       "import": "Inportatu jokoa",
       "install": "Instalatu",
-      "remove_from_favourites": "Kendu gogokoenetik",
+      "remove_from_favourites": "Kendu gogokoetatik",
       "unhide_game": "Erakutsi jokoa",
       "uninstall": "Desinstalatu",
       "update": "Eguneratu",
       "details": "Xehetasunak",
       "changelog": "Aldaketak erakutsi",
       "favourite": "Gehitu gogokoetara",
-      "unfavourite": "Kendu gogokoenetik",
+      "unfavourite": "Kendu gogokoetatik",
       "backToLibrary": "Itzuli liburutegira",
       "browse_files": "Arakatu fitxategiak",
       "browse_wine_prefix": "Arakatu Wine aurrizkia",
@@ -2189,7 +2189,7 @@
         "password": "Ezarri kanal pribatuaren pasahitza"
       },
       "modify": "Aldatu Instalazioa",
-      "changelogFor": "{{gameTitle}}-(r)en aldaketak",
+      "changelogFor": "{{gameTitle}} jokoaren aldaketak",
       "detailsSection": "Xehetasunak",
       "appLogoAlt": "Zero Game Launcher logotipoa",
       "backgroundAlt": "{{title}} jokoaren irudia",
@@ -2248,7 +2248,7 @@
       "disk-space-left": "Espazio erabilgarria",
       "not-enough-disk-space": "Ez dago nahikoa leku diskoan",
       "path": "Aukeratu instalazio-ibilbidea",
-      "path-not-writtable": "Abisua: baliteke bide-izenean ezin idaztea.",
+      "path-not-writtable": "Abisua: baliteke bide honetan ezin idaztea.",
       "space-after-install": "Instalazioaren ondoren",
       "wineversion": "Wine bertsioa",
       "anticheat-warning": {
@@ -2524,16 +2524,16 @@
       "unavailable": "Ez dago eskuragarri"
     },
     "submenu": {
-      "addShortcut": "Sarbide zuzena gehitu",
+      "addShortcut": "Gehitu lasterbidea",
       "addToSteam": "Gehitu Steamera",
-      "change": "Instalazio-ibilbidea aldatu",
+      "change": "Aldatu instalazio-bidea",
       "disableEosOverlay": "Desgaitu EOS gainjartzea",
       "enableEosOverlay": "Gaitu EOS gainjartzea",
       "move": "Mugitu jokoa",
       "protondb": "Bateragarritasuna egiaztatu",
       "removeFromSteam": "Kendu Steametik",
-      "removeShortcut": "Sarbide zuzenak kendu",
-      "settings": "Konfigurazioa",
+      "removeShortcut": "Kendu lasterbideak",
+      "settings": "Ezarpenak",
       "store": "Dendaren orrialdea",
       "verify": "Egiaztatu eta konpondu",
       "options": "Aukerak"

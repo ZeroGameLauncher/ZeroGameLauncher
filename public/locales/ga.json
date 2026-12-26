@@ -59,7 +59,7 @@
       "choose-gogdl-binary": "Roghnaigh comhad inrite GOGDL (ní mór atosú a dhéanamh)",
       "customWine": "Roghnaigh comhad inrite Wine nó Proton",
       "default-install-path": "Roghnaigh an Cosán Suiteála Réamhshocraithe",
-      "default-steam-path": "Cosán Steam.",
+      "default-steam-path": "Roghnaigh an fillteán Steam",
       "dontShowAgain": "Ná taispeáin arís",
       "downloadNow": "Íoslódáil anois",
       "error": {
@@ -101,7 +101,7 @@
         },
         "title": "Earráid",
         "uncaught-exception": {
-          "message": "Tharla eisceacht neamhghafa:{{newLine}}{{error}}{{newLine}}{{newLine}} Tuairiscigh an eisceacht ar ár stór Github.",
+          "message": "Tharla eisceacht neamhghafa:{{newLine}}{{error}}{{newLine}}{{newLine}} Tuairiscigh an eisceacht ar ár stór GitHub.",
           "title": "Tharla eisceacht gan ghabháil!"
         },
         "winetricks": {
@@ -178,7 +178,7 @@
           "update": "Tá briseadh mór ar fhreastalaithe Epic faoi láthair, ní féidir an cluiche a nuashonrú!"
         },
         "rosetta": {
-          "message": "Éilíonn Zero Rosetta le go n-oibreoidh sé i gceart ar macOS le sceallóga Apple Silicon. Suiteáil é ón teirminéal macOS ag baint úsáide as an ordú seo a leanas: \"softwareupdate --install-rosetta\" agus atosú Zero.",
+          "message": "Éilíonn Zero Rosetta le go n-oibreoidh sé i gceart ar macOS le sceallóga Apple Silicon. Suiteáil é ón teirminéal macOS ag baint úsáide as an ordú seo a leanas: \"softwareupdate --install-rosetta\" agus atosaigh Zero.",
           "title": "Níor aimsíodh Rosetta"
         },
         "sideload": {
@@ -326,7 +326,7 @@
       "umuGameId": "Úsáideann UMU GAMEID chun ceartúcháin Proton a chur i bhfeidhm agus chun meiteashonraí a stóráil. Ná socraigh é seo ach amháin nuair atá an cluiche ar iarraidh ó bhunachar sonraí UMU, nó nuair atá na ceartúcháin míchearta curtha i bhfeidhm.",
       "disableNTSync": "Cuirtear NTSync i ngníomh go huathoibríoch ar eithne 6.14 agus níos nuaí. Ní bhíonn sé úsáideach é a dhíchumasú ach amháin chun fadhbanna a tháinig chun cinn i gcluichí áirithe a imscrúdú.",
       "hdrMode": "Le \"Uath\" socraíonn an cluiche agus an comhdhéanóir HDR eatarthu féin. Tá \"Fórsa\" úsáideach le comhdhéanóirí nach dtuairiscíonn raon HDR (mar shampla KDE Plasma nó Hyprland). Múchann \"As\" HDR do chluichí a bhfuil a n-íomhá tréigthe nó briste.",
-      "aureliaLinuxRuntime": "Ritheann Aurelia cluichí Steam sa choimeádán a d’úsáidfeadh Steam féin. Roghnaigh timpeallacht rite eile, nó ná roghnaigh ceann ar bith, chun an cluiche a rith ar an óstchóras. Tiocfaidh sé seo i bhfeidhm an chéad uair eile a sheoltar an cluiche.",
+      "aureliaLinuxRuntime": "Ritheann Aurelia cluichí Steam sa choimeádán a d’úsáidfeadh Steam féin. Roghnaigh timpeallacht rite eile, nó \"Ceann ar bith\", chun an cluiche a rith ar an óstchóras. Tiocfaidh sé seo i bhfeidhm an chéad uair eile a sheoltar an cluiche.",
       "custom_themes_path": "Ná húsáid comhaid CSS ó fhoinsí neamhiontaofa.",
       "msync": "Tá sé mar aidhm ag Msync forchostas wineserver a laghdú i gcluichí a éilíonn go leor ón LAP. D'fhéadfadh feabhas teacht ar fheidhmíocht ach é a chumasú."
     },
@@ -336,7 +336,7 @@
       "alt-legendary-bin": "Comhad inrite ionsuite Legendary in úsáid...",
       "custom_themes_path": "Roghnaigh an cosán chun comhaid CSS saincheaptha a lorg",
       "dxvkfpsvalue": "Luach slánuimhir dhearfach (m.sh. 30, 60, ...)",
-      "prefered_language": "Cód 2 charachtar nó 4 charachtar (i.e.: \"fr\" nó \"pt-BR\")",
+      "prefered_language": "Cód 2 charachtar nó 4 charachtar (m.sh.: \"ga\" nó \"pt-BR\")",
       "umuGameId": "Fág bán chun an luach ó bhunachar sonraí UMU a úsáid",
       "alt-aurelia-bin": "Comhad inrite ionsuite Aurelia in úsáid...",
       "alt-nile-bin": "Comhad inrite ionsuite Nile in úsáid..."
@@ -351,13 +351,13 @@
         "currentVersion": "Leagan Reatha: {{version}}",
         "install": "Suiteáil",
         "installed": "Tá an Forleagan EOS suiteáilte",
-        "installing": "Tá an EOS Overlay á shuiteáil...",
+        "installing": "Tá an Forleagan EOS á shuiteáil...",
         "latestVersion": "Leagan is Déanaí: {{version}}",
         "notInstalled": "Níl an Forleagan EOS suiteáilte",
-        "notInstalledMsg": "Níl an EOS Overlay suiteáilte. Ar mhaith leat é a shuiteáil anois?",
+        "notInstalledMsg": "Níl an Forleagan EOS suiteáilte. Ar mhaith leat é a shuiteáil anois?",
         "notInstalledTitle": "Forleagan gan suiteáil",
         "remove": "Díshuiteáil",
-        "removeConfirm": "An bhfuil tú cinnte gur mian leat an EOS Overlay a dhíshuiteáil?",
+        "removeConfirm": "An bhfuil tú cinnte gur mian leat an Forleagan EOS a dhíshuiteáil?",
         "removeConfirmTitle": "Deimhnigh baint an fhorleagan",
         "updateNow": "Nuashonrú",
         "updating": "Ag nuashonrú...",
@@ -430,7 +430,7 @@
         "enableLimiter": "Cumasaigh Teorannóir FPS",
         "enableUpscaling": "Cumasaigh uasscálú",
         "missingMsg": "Ní raibh muid in ann Gamescope a aimsiú ar an PATH. Suiteáil é nó cuir leis an PATH é.",
-        "warningFlatpak": "Ní bhfuaireamar leagan comhoiriúnach de Gamescope. Suiteáil pacáiste flatpak Gamescope le ham-rith {{runtimeVersion}} agus atosú Zero.",
+        "warningFlatpak": "Ní bhfuaireamar leagan comhoiriúnach de Gamescope. Suiteáil pacáiste flatpak Gamescope le ham-rith {{runtimeVersion}} agus atosaigh Zero.",
         "enableHDR": "Cumasaigh HDR",
         "additionalOptionsWarning": "Cuirtear roghanna ar aghaidh chuig gamescope mar atá siad. D’fhéadfadh sé nach n-éireoidh leis an gcluiche tosú má úsáidtear bratacha nach bhfuil bailí nó nach dtacaítear leo.",
         "additionalOptionsDocs": "Seiceáil doiciméadú gamescope",
@@ -901,7 +901,7 @@
     },
     "epic": {
       "offline-notification-body": "B’fhéidir nach n-oibreoidh seirbhísí ar líne go hiomlán mar go bhfuil freastalaithe Epic Games as líne!",
-      "offline-notification-title": "as líne"
+      "offline-notification-title": "As líne"
     },
     "error": {
       "recovery": "De ghnáth, réitíonn sé sin an fhadhb má dhéantar an leabharlann a athnuachan. Mura n-oibríonn sé sin, is iad na chéad chéimeanna eile ná an taisce a ghlanadh nó Zero a athshocrú.",
@@ -972,7 +972,7 @@
       },
       "install": "Suiteáil",
       "uninstall": "Díshuiteáil",
-      "abort": "Toirmisc"
+      "abort": "Cealaigh"
     },
     "globalSettings": "Socruithe Domhanda",
     "header": {
@@ -982,7 +982,7 @@
       "only": "amháin",
       "reset": "Athshocrú",
       "select_all": "Roghnaigh Uile",
-      "show_favourites_only": "Taispeáin Rogha amháin",
+      "show_favourites_only": "Taispeáin ceanáin amháin",
       "show_installed_only": "Taispeáin Suiteáilte amháin",
       "show_support_offline_only": "Taispeáin tacaíocht as líne amháin",
       "show_third_party_managed_only": "Taispeáin bainistithe tríú páirtí amháin",
@@ -1169,7 +1169,7 @@
         "info": "Socraigh athróga comhshaoil le cur leis an ordú.",
         "add_new": "Cuir athróg nua leis",
         "bulk_edit": "Mór-eagarthóireacht",
-        "bulk_edit_error": "Tá roinnt athróg mícheart. Déan cinn de go leanann gach líne an fhormáid EOCHAIR=LUACH.",
+        "bulk_edit_error": "Tá roinnt athróg mícheart. Déan cinn de go leanann gach líne an fhormáid AINM=LUACH.",
         "clear_all_confirm": "An bhfuil tú cinnte gur mhaith leat gach athróg timpeallachta a ghlanadh?"
       },
       "gameargs": {
@@ -1252,7 +1252,7 @@
           "help7": "Logálacha isteach siopa",
           "help8": "Cluichí suiteáilte",
           "help9": "Socruithe cluichí",
-          "description": "Scriosann sé na sonraí cluiche agus siopa atá i dtaisce, ionas go bhfaighidh Zero arís iad. Fanann do chluichí, do shonraí logála isteach agus do shocruithe slán."
+          "description": "Scriosann sé na sonraí cluiche, siopa agus brabhsálaí atá i dtaisce, ionas go bhfaighidh Zero arís iad. Fanann do chluichí, do shonraí logála isteach agus do shocruithe slán."
         },
         "resetApp": {
           "help": "Bainfidh sé seo na socruithe agus an taisce go léir, ach ní bhainfidh sé do chluichí suiteáilte ná do logálacha isteach siopa. Atosóidh Zero ina dhiaidh sin.",
@@ -1298,7 +1298,7 @@
         "searchMsg": "Ag cuardach comhad inrite gamescope."
       },
       "log": {
-        "long-log-hint": "Log gearrtha, taispeántar na 1000 líne dheireanacha!"
+        "long-log-hint": "Loga gearrtha, taispeántar na 1000 líne dheireanacha!"
       },
       "navbar": {
         "advanced": "Ardleibhéil",
@@ -1702,7 +1702,7 @@
         "hintSuffix": "le haghaidh 3s le cealú",
         "hintPrefix": "Coinnigh"
       },
-      "quit": "Scoir an Consól",
+      "quit": "Fág Mód Consóil",
       "card": {
         "needsUpdate": "Riachtanas nuashonraithe"
       },
@@ -1736,12 +1736,12 @@
       "launchErrorNotLoggedIn": "Theip ar an gcluiche a sheoladh. Caithfidh tú logáil isteach i Steam ar dtús.",
       "launchError": "Theip ar sheoladh an chluiche. Seiceáil na logaí le haghaidh sonraí.",
       "launchErrorPrefix": "Theip ar sheoladh an chluiche:",
-      "quitting": "Ag fágáil an chonsóil",
+      "quitting": "Ag fágáil Mhód Consóil",
       "close": {
         "hintSuffix": "le haghaidh 3s chun an cluiche a dhúnadh"
       },
       "quitHold": {
-        "hintSuffix": "do 3s éirí as"
+        "hintSuffix": "le haghaidh 3s chun scor"
       }
     },
     "steamgriddb": {
@@ -2126,7 +2126,7 @@
       "tabs": "Eolas faoin gcluiche",
       "dlcs": "DLCanna",
       "detailsSection": "Sonraí",
-      "appLogoAlt": "Lógó Thosaitheoir Cluichí Zero",
+      "appLogoAlt": "Lógó Zero Game Launcher",
       "installation": "Suiteáil",
       "logoAlt": "Lógó {{title}}",
       "info": "Eolas",
@@ -2150,7 +2150,7 @@
       "importpath": "Roghnaigh Fillteán Cluiche le hiompórtáil",
       "move": {
         "message": "D’fhéadfadh sé seo tamall fada a thógáil, an bhfuil tú cinnte?",
-        "path": "Roghnaigh cá háit ar mhaith leat bogadh",
+        "path": "Roghnaigh cá háit a mbogfar é",
         "title": "Bog suiteáil an chluiche",
         "steam-warning": "Tabhair faoi deara go bhféadfadh sé seo tamall fada a thógáil. Caithfear Steam a dhúnadh le linn an aistrithe.",
         "steam-duplicate": {
@@ -2517,7 +2517,7 @@
           "title": "Chuaigh rud éigin mícheart"
         },
         "running": {
-          "title": "Críochnaigh an tsuiteáil {{title}}",
+          "title": "Críochnaigh suiteáil {{title}}",
           "description": "Críochnaigh an próiseas suiteála sa fhuinneog a d’oscail díreach. Má sheolann an suiteálaí {{title}} ag an deireadh, dún é ionas gur féidir le Zero leanúint ar aghaidh. Is féidir leat leanúint ar aghaidh anois freisin agus an comhad inrite a roghnú de láimh.",
           "waiting-log": "Ag fanacht le haschur ón suiteálaí…"
         },
@@ -2530,7 +2530,7 @@
         "continue": "Lean ar aghaidh ar aon nós",
         "ea-app": {
           "description": "Lainseálaí Electronic Arts do chluichí EA.",
-          "note": "Teastaíonn leagan nua de Wine ón aip EA. Má theipeann ar an suiteálaí, bain triail as leagan eile de Wine nó de Proton le linn an chéim socraithe."
+          "note": "Teastaíonn leagan nua de Wine ón aip EA. Má theipeann ar an suiteálaí, bain triail as leagan eile de Wine nó de Proton le linn na céime socraithe."
         },
         "scan-platform-note": "Níl scanadh cluichí atá suiteáilte ar fáil faoi láthair ach ar Linux agus macOS. Ar Windows, bain úsáid as an bpróiseas saincheaptha chun cluichí a chur leis, ar an gcéad dul síos.",
         "disclaimer-short": "Íoslódálann na réamhshocruithe an suiteálaí oifigiúil go díreach ón díoltóir. Níl aon bhogearraí ó thríú páirtí san áireamh.",
