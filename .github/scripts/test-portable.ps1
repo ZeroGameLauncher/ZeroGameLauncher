@@ -46,7 +46,7 @@ Set-Content "$game\start game.bat" "@echo off`r`npowershell -NoProfile -Executio
   install = @{ executable = 'Q:\old place\Zero\Games\my game (test)\start game.bat'; platform = 'Windows'; is_dlc = $false }
   art_cover = ''; art_square = ''; is_installed = $true; canRunOffline = $true
 }, @{
-  runner = 'sideload'; app_name = 'ci-link'; title = 'CI link'; launchUrl = 'uplay://launch/4711/0'
+  runner = 'sideload'; app_name = 'ci-link'; title = 'CI link'; launchUrl = 'zerotest://start'
   install = @{ platform = 'Windows'; is_dlc = $false }
   art_cover = ''; art_square = ''; is_installed = $true; canRunOffline = $true
 }, @{
@@ -211,22 +211,28 @@ if ($Part -eq 'launch') {
   if (-not (WaitFor 20 { -not (Get-Process 'linked game' -ErrorAction Ignore) })) { Fail 'the program was not stopped' }
   Start-Sleep 3
 
-  # A stand-in for Ubisoft Connect, which notes the folder of the game
-  New-Item -Force 'HKCU:\Software\Classes\uplay\shell\open\command' -Value "`"$game\linked game.exe`"" | Out-Null
-  New-ItemProperty 'HKCU:\Software\Classes\uplay' 'URL Protocol' -Value '' | Out-Null
-  $installs = 'HKLM:\SOFTWARE\WOW6432Node\Ubisoft\Launcher\Installs\4711'
-  New-Item -Force $installs | Out-Null
-  New-ItemProperty $installs 'InstallDir' -Value $game.Replace('\', '/') | Out-Null
+  New-Item -Force 'HKCU:\Software\Classes\zerotest\shell\open\command' -Value "`"$game\linked game.exe`"" | Out-Null
+  New-ItemProperty 'HKCU:\Software\Classes\zerotest' 'URL Protocol' -Value '' | Out-Null
+  # Nothing was entered for it: it counts because the link started it
   Invoke-Interface "window.api.setSetting({ appName: 'default', key: 'blackScreen', value: true })"
+  Invoke-Interface "window.api.launch({ appName: 'ci-link', runner: 'sideload' })"
+  if (-not (WaitFor 60 { Get-Process 'linked game' -ErrorAction Ignore })) { Fail 'the link did not start anything' }
+  CheckFront 'what a link starts'
+  if ((Renderers) -ne 0) { Fail 'the interface runs next to what a link started' }
+  # One waits for the game, the other one is the black screen
+  if ($env:RUNNER_ARCH -ne 'ARM64' -and @(Get-Process zero_game).Count -ne 2) { Fail 'the black screen is not there after Play' }
+  Get-Process 'linked game' | Stop-Process
+  WaitForInterface 'after what a link started'
+  Note 'notice' 'ok  Zero comes back after what a link started'
+  Invoke-Interface "window.api.setSetting({ appName: 'default', key: 'blackScreen', value: false })"
+
+  Invoke-Interface "window.api.setSetting({ appName: 'ci-link', key: 'gameProgram', value: 'linked game' })"
   Invoke-Interface "window.api.launch({ appName: 'ci-link', runner: 'sideload' })"
   if (-not (WaitFor 60 { Get-Process 'linked game' -ErrorAction Ignore })) { Fail 'the link did not start the game' }
   CheckFront 'the game of a link'
   if ((Renderers) -ne 0) { Fail 'the interface runs next to the game of the link' }
-  # One waits for the game, the other one is the black screen
-  if ($env:RUNNER_ARCH -ne 'ARM64' -and @(Get-Process zero_game).Count -ne 2) { Fail 'the black screen is not there after Play' }
   Start-Process $exe
   WaitForInterface 'while the game of the link runs'
-  Invoke-Interface "window.api.setSetting({ appName: 'default', key: 'blackScreen', value: false })"
   Invoke-Interface "window.api.kill('ci-link', 'sideload')"
   if (-not (WaitFor 20 { -not (Get-Process 'linked game' -ErrorAction Ignore) })) { Fail 'the game of the link was not stopped' }
   Note 'notice' 'ok  the game behind a link is found and stopped'

@@ -36,8 +36,7 @@ import {
   setupWrapperEnvVars,
   setupWrappers
 } from '../../launcher'
-import { isLink, isStoreApp } from 'common/utils'
-import { spawn } from 'child_process'
+import { isLink } from 'common/utils'
 import { access, chmod } from 'fs/promises'
 import shlex from 'shlex'
 import { showDialogBoxModalAuto } from '../../dialog'
@@ -45,8 +44,8 @@ import {
   createAbortController,
   deleteAbortController
 } from '../../utils/aborthandler'
-import { getGamePrograms, waitForEnd, waitForGame } from 'backend/running_game'
-import { BrowserWindow, dialog, Menu, shell } from 'electron'
+import { getGamePrograms, waitForEnd } from 'backend/running_game'
+import { BrowserWindow, dialog, Menu } from 'electron'
 import { sendGameStatusUpdate, sendProgressUpdate } from 'backend/utils'
 import { isUmuSupported } from 'backend/utils/compatibility_layers'
 import { getUmuId } from 'backend/wiki_game_info/umu'
@@ -419,23 +418,6 @@ const openNewBrowserGameWindow = async ({
   })
 }
 
-/** Starts anything Windows can open: links, Store apps, shortcuts, any file */
-async function openWithWindows(target: string) {
-  if (isStoreApp(target) || /^shell:/i.test(target)) {
-    const path = isStoreApp(target) ? `shell:AppsFolder\\${target}` : target
-    const explorer = spawn('explorer.exe', [path], { stdio: 'ignore' })
-    await new Promise((resolve, reject) => {
-      explorer.on('spawn', resolve)
-      explorer.on('error', reject)
-    })
-  } else if (isLink(target)) {
-    await shell.openExternal(target)
-  } else {
-    const error = await shell.openPath(target)
-    if (error) throw new Error(error)
-  }
-}
-
 export async function launchGame(
   game: Game,
   logWriter: LogWriter,
@@ -460,35 +442,19 @@ export async function launchGame(
     }
   }
 
-  const programs = await getGamePrograms(game)
   // An executable takes precedence, so that one chosen in an edit is used
   const target = executable || launchUrl
-  // Zero can wait for programs and scripts, those are started further below
-  if (isWindows && target && !/\.(exe|com|bat|cmd|lnk)$/i.test(target)) {
+  if (!target) return false
+  if (!isWindows && !executable) {
     logInfo(`Opening ${target} for ${appName}`, LogPrefix.Backend)
-    const since = new Date()
-    await openWithWindows(target)
-    if (programs) {
-      // From here on it can be stopped, also when the game never comes
-      sendGameStatusUpdate({ appName, runner, status: 'playing' })
-      const stop = createAbortController(appName).signal
-      await waitForGame(programs, since, stop)
-      deleteAbortController(appName)
-    }
-    return true
-  }
-  if (launchUrl && !executable) {
-    logInfo(`Opening ${launchUrl} for ${appName}`, LogPrefix.Backend)
     await runWineCommand({
       gameSettings: settings,
-      commandParts: ['start', launchUrl],
+      commandParts: ['start', target],
       wait: false,
       protonVerb: 'run'
     })
     return true
   }
-  if (!executable) return false
-
   const preset =
     runner === 'sideload' && gameInfo.presetId
       ? getSideloadPreset(gameInfo.presetId)
@@ -503,24 +469,25 @@ export async function launchGame(
   if (!prepared) return false
   const { gameSettings, isNative, rpcClient, env, wrappers } = prepared
 
+  const programs = await getGamePrograms(game)
   const since = new Date()
   sendGameStatusUpdate({ appName, runner, status: 'playing' })
   logInfo(
-    `launching ${isNative ? '' : 'non-'}native: ${executable} ${commandParts.join(' ')}`,
+    `launching ${isNative ? '' : 'non-'}native: ${target} ${commandParts.join(' ')}`,
     LogPrefix.Backend
   )
 
   if (isNative) {
     try {
-      await access(executable, FS_CONSTANTS.X_OK)
+      if (!isWindows) await access(target, FS_CONSTANTS.X_OK)
     } catch {
       logWarning(
         'File not executable, changing permissions temporarily',
         LogPrefix.Backend
       )
       // On Mac, it gives an error when changing the permissions of the file inside the app bundle. But we need it for other executables like scripts.
-      if (isLinux || (isMac && !executable.endsWith('.app'))) {
-        await chmod(executable, 0o775)
+      if (isLinux || (isMac && !target.endsWith('.app'))) {
+        await chmod(target, 0o775)
       }
     }
 
@@ -529,8 +496,8 @@ export async function launchGame(
       {
         name: runner,
         logPrefix: LogPrefix.Backend,
-        bin: basename(executable),
-        dir: dirname(executable)
+        bin: isLink(target) ? target : basename(target),
+        dir: isLink(target) ? undefined : dirname(target)
       },
       {
         env,
@@ -544,11 +511,11 @@ export async function launchGame(
     )
   } else {
     await runWineCommand({
-      commandParts: [executable, ...commandParts],
+      commandParts: [target, ...commandParts],
       gameSettings,
       wait: true,
       protonVerb: 'waitforexitandrun',
-      startFolder: dirname(executable),
+      startFolder: dirname(target),
       options: {
         wrappers,
         logWriters: [logWriter],
