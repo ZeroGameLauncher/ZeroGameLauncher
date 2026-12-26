@@ -1715,18 +1715,7 @@ export async function callRunner(
   const since = new Date()
   // Not there when Zero runs from its source
   const hasHelper = isWindows && isGame && existsSync(windowsHelper)
-  // Next to a known game, launchers do not count
-  const isKnown =
-    programs?.storeApp ||
-    /\.exe$/i.test(programs?.program ?? '') ||
-    (programs?.folder && isLink(fullRunnerPath))
-  const helperMode = !programs
-    ? 'start'
-    : !isScript
-      ? 'run'
-      : isKnown
-        ? 'order'
-        : 'script'
+  const helperMode = !programs ? 'start' : isScript ? 'script' : 'run'
   if (hasHelper) {
     commandParts = [bin, ...commandParts]
     bin = windowsHelper

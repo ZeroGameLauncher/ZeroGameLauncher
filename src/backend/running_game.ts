@@ -111,11 +111,10 @@ export const windowsHelper = join(dirname(process.execPath), 'zero_game.exe')
 
 /**
  * `run` starts a game and waits for it, `script` also for all else it starts.
- * `order` starts something that makes a store or launcher start the game.
  * `start` only starts it, `watch` waits for one that something else starts.
  */
 export function helperEnvironment(
-  mode: 'run' | 'script' | 'order' | 'start' | 'watch' | 'end',
+  mode: 'run' | 'script' | 'start' | 'watch' | 'end',
   { folder, program, storeApp, steam }: GamePrograms,
   since: Date
 ) {

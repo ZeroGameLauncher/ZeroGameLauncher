@@ -227,7 +227,7 @@ if ($Part -eq 'launch') {
   Invoke-Interface "window.api.setSetting({ appName: 'default', key: 'blackScreen', value: false })"
 
   # A launcher that stays open, and notes the folder of its game like Ubisoft
-  # Connect. Zero finds the game when the link is added, only the game counts.
+  # Connect. All that the link starts counts, so Zero waits for both.
   $store = New-Item -ItemType Directory "$root\Games\store"
   # It runs another program of the game first, and starts the game a bit later.
   Set-Content "$store\setup.cs" 'class P { static void Main() { System.Threading.Thread.Sleep(2000); } }'
@@ -247,10 +247,12 @@ if ($Part -eq 'launch') {
   Start-Sleep 5
   if ((Renderers) -ne 0 -or -not (Get-Process zero_game -ErrorAction Ignore)) { Fail 'Zero came back while the game of a launcher ran' }
   Get-Process 'linked game' | Stop-Process
-  WaitForInterface 'after the game of a launcher'
+  Start-Sleep 5
   if (-not (Get-Process 'store launcher' -ErrorAction Ignore)) { Fail 'the launcher was closed with its game' }
+  if ((Renderers) -ne 0) { Fail 'Zero did not wait for the launcher' }
   Get-Process 'store launcher' | Stop-Process
-  Note 'notice' 'ok  Zero comes back after the game, its launcher stays open'
+  WaitForInterface 'after the game and its launcher'
+  Note 'notice' 'ok  Zero comes back after the game and its launcher'
   Invoke-Interface "window.api.launch({ appName: 'ci-link', runner: 'sideload' })"
   if (-not (WaitFor 60 { Get-Process 'linked game' -ErrorAction Ignore })) { Fail 'the link did not start the game' }
   CheckFront 'the game of a link'

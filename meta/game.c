@@ -197,13 +197,6 @@ static BOOL ShowGame(const Programs *games)
     return !!search.window;
 }
 
-static BOOL HasWindow(const Programs *games)
-{
-    Search search = {games, NULL};
-    EnumWindows(IsWindowOfGame, (LPARAM)&search);
-    return !!search.window;
-}
-
 static HWND holder;
 // Those which something else started, they do not get to the front by themselves
 static Programs expected;
@@ -268,9 +261,6 @@ static HANDLE port, group;
 static BOOL isSeen;
 // What a script starts can be anywhere, so all of it counts
 static BOOL isScript;
-// What asks a launcher for the game. That can run other programs of the game
-// first, or start it twice, so the game is the one with a window.
-static HANDLE order;
 
 static BOOL IsGroupActive(void)
 {
@@ -391,13 +381,6 @@ static void Follow(BOOL isOrdered, BOOL isInFront)
         // Steam can run a setup from the folder of the game first, and says
         // which program is the game
         BOOL isGame = !isOrdered || !steam[0] || SteamGame() == wcstoul(steamId, NULL, 10);
-        if (isOrdered && order)
-        {
-            DWORD code;
-            if (GetExitCodeProcess(order, &code) && code && code != STILL_ACTIVE) return;
-            Programs games = Find();
-            isGame = HasWindow(&games);
-        }
         if ((isRunning && isGame) || (isOrdered && steam[0] && !IsSteamOpen())) isOrdered = FALSE;
         if (!isInFront && !isOrdered && isRunning)
         {
@@ -406,7 +389,7 @@ static void Follow(BOOL isOrdered, BOOL isInFront)
             BringToFront(&games);
         }
 
-        DWORD time = isOrdered && order ? 1000 : INFINITE;
+        DWORD time = INFINITE;
         if (!runningCount)
         {
             // Windows does not report programs with more rights, nor those
@@ -531,15 +514,13 @@ static int Run(void)
     ResumeThread(first.hThread);
     CloseHandle(first.hThread);
 
-    // The windows of Store apps belong to Windows
-    if (Same(mode, L"order") && !storeApp[0]) order = first.hProcess;
-    Follow(!!order, TRUE);
+    Follow(FALSE, TRUE);
 
     GetExitCodeProcess(first.hProcess, &code);
-    // The start of a known game can be left to Windows or to a store
+    // A script or shortcut can leave the start of a known game to Windows
     size_t length = wcslen(program);
     BOOL isKnown = storeApp[0] || (length > 4 && Same(program + length - 4, L".exe"));
-    if (!code && !isSeen && !order && isKnown) Follow(TRUE, TRUE);
+    if (!code && !isSeen && isKnown) Follow(TRUE, TRUE);
     return (int)code;
 }
 
@@ -800,7 +781,7 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE previous, WCHAR *command, int 
     port = CreateIoCompletionPort(INVALID_HANDLE_VALUE, NULL, 0, 1);
 
     isScript = Same(mode, L"script");
-    if (isScript || Same(mode, L"order") || Same(mode, L"run") || Same(mode, L"start")) return Run();
+    if (isScript || Same(mode, L"run") || Same(mode, L"start")) return Run();
     if (Same(mode, L"end"))
     {
         Programs found = Find();
