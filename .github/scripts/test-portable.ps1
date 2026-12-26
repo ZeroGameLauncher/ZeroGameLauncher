@@ -292,6 +292,13 @@ class P {
     if (-not $helper.WaitForExit(5000)) { Fail "the helper did not end after the game: $what" }
     Note 'notice' "ok  ${what}: ended $('{0:N2}' -f ((Get-Date) - $over).TotalSeconds) s after the game, $used"
   }
+  # Commands of stores must not open a window
+  Set-Content "$steam\console.cs" 'class P { [System.Runtime.InteropServices.DllImport("kernel32")] static extern System.IntPtr GetConsoleWindow(); static void Main() { System.Console.Write("window " + GetConsoleWindow()); } }'
+  & "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe" /nologo "/out:$steam\console.exe" "$steam\console.cs"
+  (StartHelper 'run' "`"$steam\console.exe`"").WaitForExit()
+  if ((Get-Content -Raw "$steam\out.txt") -ne 'window 0') { Fail "a command opens a window: $(Get-Content -Raw "$steam\out.txt")" }
+  Note 'notice' 'ok  commands open no window'
+
   $open = Start-Process "$steam\steam.exe" -PassThru
   CheckHelper (StartHelper 'run' "cmd.exe /c `"`"$steam\settings.bat`" -applaunch 4711`"") 'settings that ask an open Steam'
 

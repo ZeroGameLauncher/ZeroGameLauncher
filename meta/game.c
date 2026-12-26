@@ -433,7 +433,10 @@ static int Run(void)
     startup.hStdOutput = GetStdHandle(STD_OUTPUT_HANDLE);
     startup.hStdError = GetStdHandle(STD_ERROR_HANDLE);
     HoldFront();
-    if (!CreateProcessW(NULL, Arguments(), NULL, NULL, TRUE, CREATE_SUSPENDED, NULL, NULL, &startup, &first))
+    WCHAR *line = Arguments();
+    // Commands of stores and scripts open no window, a game made of text needs it
+    DWORD hide = line && StartsWith(line[0] == L'"' ? line + 1 : line, folder) ? 0 : CREATE_NO_WINDOW;
+    if (!CreateProcessW(NULL, line, NULL, NULL, TRUE, CREATE_SUSPENDED | hide, NULL, NULL, &startup, &first))
     {
         WCHAR text[512] = L"";
         FormatMessageW(FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS, NULL, GetLastError(), 0, text, 512, NULL);
