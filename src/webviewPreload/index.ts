@@ -16,24 +16,12 @@
 
 // eslint-disable-next-line no-restricted-imports
 import { ipcRenderer } from 'electron'
+import { onHistoryStep } from 'common/history_step'
 import { NavigateDirection, WebviewCommand } from 'frontend/helpers/gamepad'
 
-// --- Mouse back/forward buttons ---
-// https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/button
-document.addEventListener('mouseup', (ev) => {
-  switch (ev.button) {
-    case 3:
-      if (history.length > 1) {
-        history.back()
-        ev.preventDefault()
-      }
-      break
-    case 4:
-      history.forward()
-      ev.preventDefault()
-      break
-  }
-})
+// --- Back and forward keys and mouse buttons ---
+// Zero goes back itself once this page cannot
+onHistoryStep((step) => ipcRenderer.sendToHost('zero-history', step))
 
 // --- Virtual cursor ---
 // A custom highlight decoupled from native focus (see file header). Stores hide

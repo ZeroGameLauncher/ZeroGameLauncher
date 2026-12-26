@@ -24,6 +24,7 @@ import {
   setWebviewInputTarget,
   toggleWebviewFocus
 } from 'frontend/helpers/gamepad'
+import { goInHistory } from 'frontend/helpers/history'
 import ContextProvider from 'frontend/state/ContextProvider'
 
 // A Cloudflare challenge is not worth coming back to
@@ -407,20 +408,13 @@ export default function WebView() {
     }
   }, [webview, gameInputMode])
 
-  // Handle back/forward mouse buttons to navigate inside webview
+  // The keys and mouse buttons to go back, pressed inside of the page
   useEffect(() => {
     if (!webview) return
 
-    return listen(document, {
-      mouseup: (event: MouseEvent) => {
-        // 3 and 4 are the usual back and forward buttons
-        if (event.button === 3 && webview.canGoBack()) {
-          event.preventDefault()
-          webview.goBack()
-        } else if (event.button === 4 && webview.canGoForward()) {
-          event.preventDefault()
-          webview.goForward()
-        }
+    return listen(webview, {
+      'ipc-message': ({ channel, args }: Electron.IpcMessageEvent) => {
+        if (channel === 'zero-history') goInHistory(Number(args[0]))
       }
     })
   }, [webview])

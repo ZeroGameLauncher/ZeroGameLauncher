@@ -18,6 +18,8 @@ import WindowControls from './components/UI/WindowControls'
 import classNames from 'classnames'
 import LogFileUploadDialog from './components/UI/LogFileUploadDialog'
 import UploadedLogFilesList from './screens/Settings/sections/LogSettings/UploadedLogFilesList'
+import { onHistoryStep } from 'common/history_step'
+import { goInHistory } from './helpers/history'
 import { useAddGames, useGameDrop } from './state/AddGames'
 import { useInstallGameModal } from './state/InstallGameModal'
 import useGlobalState from './state/GlobalStateV2'
@@ -88,6 +90,8 @@ function Root() {
       ),
     []
   )
+
+  useEffect(() => onHistoryStep(goInHistory), [])
 
   return (
     <div
