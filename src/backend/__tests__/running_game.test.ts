@@ -5,7 +5,7 @@ import { join } from 'path'
 import type { Game } from 'common/types/game_manager'
 import { callRunner } from '../launcher'
 import { LogPrefix } from '../logger'
-import { getGamePrograms, waitForEnd, waitForGame } from '../running_game'
+import { getGamePrograms, waitForEnd } from '../running_game'
 import { callAbortController } from '../utils/aborthandler'
 
 jest.mock('../logger', () => ({
@@ -76,22 +76,6 @@ describeUnix('a running game', () => {
     const stopped = new Date()
     await waitForEnd({ folder }, since, none)
     expect(seconds(stopped)).toBeLessThan(1.5)
-  })
-
-  it('can start later', async () => {
-    const since = new Date()
-    const onStart = jest.fn()
-    const game = waitForGame({
-      programs: { program: 'play' },
-      since,
-      stop: none,
-      onStart
-    })
-    await new Promise((resolve) => setTimeout(resolve, 1000))
-    expect(onStart).not.toHaveBeenCalled()
-    spawn(play, ['-c', 'sleep 1.5; :'])
-    await expect(game).resolves.toBe(true)
-    expect(onStart).toHaveBeenCalledTimes(1)
   })
 
   it('does not count what ran before', async () => {

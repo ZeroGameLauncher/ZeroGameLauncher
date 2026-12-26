@@ -1,5 +1,4 @@
 import {
-  buildPowerShellCommand,
   callRunner,
   endStoreCommands,
   getRunnerCallWithoutCredentials
@@ -32,46 +31,6 @@ describe('callRunner', () => {
 
     expect((await download).abort).toBe(true)
     expect((await game).exitCode).toBe(4)
-  })
-})
-
-describe('buildPowerShellCommand', () => {
-  it('builds the exact Start-Process invocation with quoting and ExitCode handling', () => {
-    const runnerPath = 'C:\\Program Files & Games\\gogdl.exe'
-    const args = `'"download"','"1207664643"','"C:\\Games & Stuff"'`
-    const expectedScript =
-      `$process = Start-Process '"${runnerPath}"' -Wait -NoNewWindow -PassThru ` +
-      `-ArgumentList ${args}; if ($null -eq $process) { exit 1 }; exit $process.ExitCode`
-
-    expect(
-      buildPowerShellCommand(
-        ['download', '1207664643', 'C:\\Games & Stuff'],
-        runnerPath
-      )
-    ).toEqual(['-NoProfile', '-Command', expectedScript])
-  })
-
-  it('passes special characters through unchanged', () => {
-    const [, , script] = buildPowerShellCommand(
-      ['$HOME `n', 'say "hi"', "it's", 'C:\\Games\\'],
-      'game.exe'
-    )
-
-    expect(script).toContain(
-      `'"$HOME \`n"','"say \\"hi\\""','"it''s"','"C:\\Games\\\\"'`
-    )
-  })
-
-  it('keeps credentials in the command that is executed', () => {
-    const command = buildPowerShellCommand(
-      ['auth', '--code', 'secret-code', '--password', 'secret-branch-password'],
-      'gogdl.exe'
-    )
-
-    expect(command[2]).toContain('--code')
-    expect(command[2]).toContain('secret-code')
-    expect(command[2]).toContain('--password')
-    expect(command[2]).toContain('secret-branch-password')
   })
 })
 

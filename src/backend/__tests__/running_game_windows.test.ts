@@ -12,6 +12,10 @@ jest.mock('../logger', () => ({
   logWarning: jest.fn(),
   LogPrefix: { Backend: 'Backend' }
 }))
+const mockSettings = { disableGameTracking: false }
+jest.mock('backend/config', () => ({
+  GlobalConfig: { get: () => ({ getSettings: () => mockSettings }) }
+}))
 jest.mock('backend/constants/environment', () => ({
   isWindows: true,
   isLinux: false
@@ -54,4 +58,12 @@ it.each([0, 1])(
 it('does not know the game of an empty shortcut', async () => {
   writeFileSync(shortcut, Buffer.alloc(100))
   await expect(programsOf(shortcut)).resolves.toBeUndefined()
+})
+
+it('follows no game when the user does not want it', async () => {
+  const game = 'Microsoft.OpusPG_8wekyb3d8bbwe!OpusReleaseFinal'
+  await expect(programsOf(game)).resolves.toBeDefined()
+  mockSettings.disableGameTracking = true
+  await expect(programsOf(game)).resolves.toBeUndefined()
+  mockSettings.disableGameTracking = false
 })

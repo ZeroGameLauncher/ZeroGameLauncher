@@ -858,6 +858,8 @@
       "maxworkers": "Maksymalna liczba procesów przy pobieraniu",
       "black-screen": "Czarny ekran przed grami i po nich",
       "black-screen-description": "Ukrywa pulpit podczas uruchamiania gry i po jej zakończeniu. Aby go zamknąć, przesuń mysz w lewy górny róg i kliknij krzyżyk lub naciśnij Esc.",
+      "disable-tracking": "Nie śledź uruchomionych gier",
+      "disable-tracking-description": "Zero tylko uruchamia gry. Czas gry nie jest liczony, Zero nie wraca samo po grze i nie ma przycisku zatrzymania. Steam pozostaje otwarty, skrypty po grze nie są uruchamiane, a zapisy są wysyłane przed następnym uruchomieniem.",
       "minimize-on-launch": "Minimalizuj do zasobnika systemowego podczas gry",
       "offlinemode": "Uruchom grę w trybie bez dostępu do Internetu",
       "prefered_language": "Preferowany język (kod języka)",

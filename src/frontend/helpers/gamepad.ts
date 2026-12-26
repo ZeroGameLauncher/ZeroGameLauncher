@@ -248,11 +248,16 @@ const cardKey = (card: HTMLElement) =>
     card.querySelector<HTMLElement>('[data-app-name]')?.dataset.appName
   ].join()
 
-function rememberGame({ target }: FocusEvent) {
+let lastGame = localStorage.getItem(LAST_GAME)
+
+/** Written to the disk only when a game is opened or started */
+function rememberGame({ target, type }: Event) {
   const card = (target as HTMLElement | null)?.closest<HTMLElement>(
     '.gameCardWrapper'
   )
-  if (card) localStorage.setItem(LAST_GAME, cardKey(card))
+  if (!card) return
+  lastGame = cardKey(card)
+  if (type === 'click') localStorage.setItem(LAST_GAME, lastGame)
 }
 
 /**
@@ -267,9 +272,8 @@ function returnToGame(): boolean {
   }
   if (document.querySelector('.listing > .UpdateComponent')) return true
   const cards = getCards()
-  const last = localStorage.getItem(LAST_GAME)
   const card =
-    cards.find((one) => cardKey(one) === last) ??
+    cards.find((one) => cardKey(one) === lastGame) ??
     cards.find((one) => one.getBoundingClientRect().top >= LIBRARY_HEADER) ??
     cards[0]
   if (!card) return false
@@ -859,6 +863,7 @@ export const initGamepad = () => {
   window.addEventListener('keydown', onKeyboardInput, true)
   document.addEventListener('focusin', onModalFocus, true)
   document.addEventListener('focusin', rememberGame)
+  document.addEventListener('click', rememberGame, true)
 
   function onMouseMove() {
     clearGamepadActive()

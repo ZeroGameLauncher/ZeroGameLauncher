@@ -544,16 +544,18 @@ export default class GOGGame implements Game {
 
     sendGameStatusUpdate({ appName: this.id, runner: 'gog', status: 'playing' })
     const comet = this.startComet()
+    const programs = await getGamePrograms(this)
 
     const { error, abort } = await this.library.runRunnerCommand(commandParts, {
       abortId: this.id,
       env,
       logMessagePrefix: `Launching ${gameInfo.title}`,
       logWriters: [logWriter],
-      programs: await getGamePrograms(this)
+      programs
     })
 
-    if (comet) {
+    // It also ends by itself, some time after the game
+    if (comet && (programs || !isWindows)) {
       logInfo(`Killing Comet!`, LogPrefix.Gog)
       comet.kill()
     }

@@ -18,13 +18,7 @@ import {
   BrowserWindow,
   session
 } from 'electron'
-import {
-  type ChildProcess,
-  exec,
-  spawn,
-  SpawnOptions,
-  spawnSync
-} from 'child_process'
+import { exec, spawn, SpawnOptions, spawnSync } from 'child_process'
 import {
   existsSync,
   readdirSync,
@@ -1066,56 +1060,6 @@ export const isMacSonomaOrHigher = () =>
 export function sendGameStatusUpdate(payload: GameStatus) {
   sendFrontendMessage('gameStatusUpdate', payload)
   backendEvents.emit('gameStatusUpdate', payload)
-
-  // Bring the game window to the foreground once it starts playing.
-  if (payload.status === 'playing') {
-    focusedGame = payload.appName
-    focusGameWindow()
-  } else if (
-    payload.appName === focusedGame &&
-    (payload.status === 'done' || payload.status === 'error')
-  ) {
-    activeFocusProcess?.kill()
-  }
-}
-
-let activeFocusProcess: ChildProcess | undefined
-let focusedGame: string | undefined
-
-const FOCUS_NEWEST_WINDOW = [
-  'Add-Type -AssemblyName Microsoft.VisualBasic;',
-  '$since = [DateTime]::Now.AddSeconds(-20);',
-  '$deadline = [DateTime]::Now.AddSeconds(60);',
-  'while ([DateTime]::Now -lt $deadline) {',
-  '  $p = Get-Process | Where-Object {',
-  '    $_.MainWindowHandle -ne 0 -and $_.StartTime -gt $since -and',
-  '    $_.ProcessName -notin "Zero", "steam", "steamwebhelper"',
-  '  } | Sort-Object StartTime -Descending | Select-Object -First 1;',
-  '  if ($p) { try { [Microsoft.VisualBasic.Interaction]::AppActivate($p.Id); break } catch {} };',
-  '  Start-Sleep -Milliseconds 500',
-  '}'
-].join('')
-
-/**
- * Brings the window of the game which just started to the foreground, once. It
- * waits up to a minute for that window, as a store may have to prepare the game
- * first. Programs which were running before are left alone. Linux and macOS do
- * this by themselves.
- *
- * Only one polling loop runs at a time, starting a new one cancels any
- * in-progress focus attempt to prevent overlapping loops from activating the
- * wrong window.
- */
-function focusGameWindow() {
-  if (!isWindows) return
-  activeFocusProcess?.kill()
-  activeFocusProcess = spawn(
-    'powershell',
-    ['-NoProfile', '-Command', FOCUS_NEWEST_WINDOW],
-    { timeout: 65000, stdio: 'ignore', windowsHide: true }
-  )
-  // The game also runs without it
-  activeFocusProcess.on('error', () => undefined)
 }
 
 export function sendProgressUpdate(payload: GameStatus) {

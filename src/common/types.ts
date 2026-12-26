@@ -117,6 +117,7 @@ export interface AppSettings extends GameSettings {
   autoUpdateGames: boolean
   startSteam: boolean
   blackScreen: boolean
+  disableGameTracking: boolean
   checkForAppUpdates: boolean
   backupSaves: boolean
   maxSaveBackupSize: number
@@ -600,7 +601,10 @@ export interface CallRunnerOptions {
   ) => void
   abortId?: string
   cwd?: string
-  /** For games: wait until none of them runs, not just the started one */
+  /**
+   * For games: wait until none of them runs, not just the started one. When it
+   * is there but undefined, Windows only starts the game.
+   */
   programs?: GamePrograms
   // Keep all of stdout, untrimmed
   fullOutput?: boolean

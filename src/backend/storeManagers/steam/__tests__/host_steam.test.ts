@@ -32,8 +32,8 @@ const kill = jest.fn()
 const end = (appName: string) =>
   backendEvents.emit('gameStatusUpdate', { appName, status: 'done' })
 
-const start = async (appName: string) =>
-  openSteamFor(appName, new AbortController().signal)
+const start = async (appName: string, isTracked = true) =>
+  openSteamFor(appName, new AbortController().signal, isTracked)
 
 beforeEach(() => {
   jest.useFakeTimers()
@@ -105,10 +105,16 @@ describe('opening Steam for a game', () => {
     await expect(start('10')).resolves.toBe(false)
   })
 
+  it('leaves it open for a game that is not tracked', async () => {
+    await start('10', false)
+    end('10')
+    expect(calls).toEqual(['-silent'])
+  })
+
   it('stops waiting when the start is cancelled', async () => {
     values.ActiveUser = '0x0'
     const stop = new AbortController()
-    const cancelled = openSteamFor('10', stop.signal)
+    const cancelled = openSteamFor('10', stop.signal, true)
     stop.abort()
     await jest.advanceTimersByTimeAsync(1000)
     await expect(cancelled).resolves.toBe(false)

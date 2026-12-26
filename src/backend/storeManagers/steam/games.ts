@@ -1616,6 +1616,9 @@ export default class SteamGame implements Game {
       await this.keepAureliaFromSyncing(logWriter)
     }
 
+    const programs = await getGamePrograms(this)
+    const isTracked = !!programs || !isWindows
+
     // Sync before starting a game
     const startSteam = await this.shouldStartSteam()
     const launchOptionId = isMacWindows
@@ -1628,6 +1631,8 @@ export default class SteamGame implements Game {
     if (startSteam) {
       await logWriter.logInfo('Steam is open and takes care of the saves')
     } else if (syncSaves) {
+      // Those of the last time, nothing told when that was over
+      if (!isTracked) await this.syncCloudSaves('up', logWriter)
       await this.syncCloudSaves('down', logWriter)
     } else if (isMacWindows) {
       await logWriter.logInfo(
@@ -1637,13 +1642,14 @@ export default class SteamGame implements Game {
       await logWriter.logInfo('Steam Cloud sync skipped (disabled or offline)')
     }
 
-    const programs = await getGamePrograms(this)
     if (isWindows && programs) {
       programs.steam = { program: steamProgram(), id: this.id }
     }
+    // From here on it can be stopped, also when Steam or the game never comes
     const { signal } = createAbortController(this.id)
+    this.sendStatus('playing')
     if (startSteam) {
-      const isReady = await openSteamFor(this.id, signal)
+      const isReady = await openSteamFor(this.id, signal, !!programs)
       if (signal.aborted) {
         launchCleanup(prep.rpcClient)
         return false
@@ -1654,7 +1660,6 @@ export default class SteamGame implements Game {
         )
       }
     }
-    if (!isSteamPlaying) this.sendStatus('playing')
 
     // Host and in-Wine Steam own presence
     const hidePresence =
@@ -1720,14 +1725,7 @@ export default class SteamGame implements Game {
         const args = parseSteamLaunchLine(line)?.args ?? splitArgs(line)
         const since = new Date()
         const isAsked = playInSteam(this.id, args)
-        if (isAsked && programs) {
-          await waitForGame({
-            programs,
-            since,
-            stop: signal,
-            onStart: () => this.sendStatus('playing')
-          })
-        }
+        if (isAsked && programs) await waitForGame(programs, since, signal)
         deleteAbortController(this.id)
         launchCleanup(prep.rpcClient)
         if (!isAsked) return false
@@ -1779,7 +1777,7 @@ export default class SteamGame implements Game {
     }
 
     // Sync after game stopped
-    if (syncSaves && isOnline()) {
+    if (syncSaves && isTracked && isOnline()) {
       await this.syncCloudSaves('up', logWriter)
     }
 

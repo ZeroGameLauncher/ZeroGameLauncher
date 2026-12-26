@@ -854,6 +854,8 @@
       "maxworkers": "Número máximo de procesos al descargar",
       "black-screen": "Pantalla negra antes y después de los juegos",
       "black-screen-description": "Oculta el escritorio mientras se inicia un juego y cuando termina. Para cerrarla, mueve el ratón a la esquina superior izquierda y haz clic en la cruz, o pulsa Esc.",
+      "disable-tracking": "No seguir los juegos en ejecución",
+      "disable-tracking-description": "Zero solo inicia los juegos. El tiempo de juego no se cuenta, Zero no vuelve solo después de un juego y no hay botón para detenerlo. Steam queda abierto, los scripts posteriores al juego no se ejecutan y las partidas se suben antes del siguiente inicio.",
       "minimize-on-launch": "Minimizar a la bandeja del sistema al jugar",
       "offlinemode": "Ejecutar juego sin conexión",
       "prefered_language": "Idioma preferido (código de idioma)",

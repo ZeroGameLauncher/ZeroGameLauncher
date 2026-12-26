@@ -92,6 +92,7 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     ['setting.black-screen', 'blackScreen', 'win32'],
     ['setting.launch-delay.label', 'launchDelay'],
     ['setting.start-steam', 'startSteam', 'win32'],
+    ['setting.disable-tracking', 'disableGameTracking', 'win32'],
     ['setting.disablePlaytimeSync', 'disablePlaytimeSync'],
     ['setting.backupSaves', 'backupSaves'],
     ['setting.adddesktopshortcuts', 'shortcutsToDesktop', 'linux', 'win32'],

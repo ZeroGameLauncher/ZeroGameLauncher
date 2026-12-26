@@ -238,13 +238,12 @@ static DWORD WINAPI FrontWindow(void *isReady)
 
 // Windows only shows a new program in front if the one in front started it.
 // Zero is minimized by then, so this takes its place until the game opens.
-static void HoldFront(void)
+static HANDLE HoldFront(void)
 {
     HANDLE isReady = CreateEventW(NULL, TRUE, FALSE, NULL);
     HANDLE thread = CreateThread(NULL, 0, FrontWindow, isReady, 0, NULL);
-    if (!thread) return;
-    WaitForSingleObject(isReady, 2000);
-    CloseHandle(thread);
+    if (thread) WaitForSingleObject(isReady, 2000);
+    return thread;
 }
 
 static void BringToFront(const Programs *games)
@@ -256,17 +255,17 @@ static void BringToFront(const Programs *games)
     HoldFront();
 }
 
-// Everything started by the programs in these is reported to the port
-static HANDLE port, gameJob, steamJob;
+// Everything started by the programs in the group is reported to the port
+static HANDLE port, group;
 // A program of the game ran
 static BOOL isSeen;
+// What a script starts can be anywhere, so all of it counts
+static BOOL isScript;
 
-static HANDLE CreateReportingJob(void)
+static BOOL IsGroupActive(void)
 {
-    HANDLE job = CreateJobObjectW(NULL, NULL);
-    JOBOBJECT_ASSOCIATE_COMPLETION_PORT jobPort = {job, port};
-    SetInformationJobObject(job, JobObjectAssociateCompletionPortInformation, &jobPort, sizeof(jobPort));
-    return job;
+    JOBOBJECT_BASIC_ACCOUNTING_INFORMATION info;
+    return QueryInformationJobObject(group, JobObjectBasicAccountingInformation, &info, sizeof(info), NULL) && info.ActiveProcesses;
 }
 
 static struct {
@@ -311,45 +310,26 @@ static void RemoveEnded(void)
 
 static BOOL IsSteam(HANDLE process) { return Same(PathOf(process), steam); }
 
-typedef enum { CLOSED, NOT_REPORTED, REPORTED } SteamState;
-
-// Steam may have been open before, then it has to be added
-static SteamState FollowSteam(void)
+// The port hears when it closes
+static BOOL IsSteamOpen(void)
 {
-    static BOOL isRefused = FALSE;
-    SteamState state = CLOSED;
-    if (!steam[0]) return NOT_REPORTED;
-    Programs open = FindAll(IsSteam);
-    for (int i = 0; i < open.count; i++)
+    static HANDLE process, wait;
+    if (process)
     {
-        BOOL isIn = FALSE;
-        HANDLE process = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, open.ids[i]);
-        if (!process) continue;
-        if (state == CLOSED) state = NOT_REPORTED;
-        if (gameJob) IsProcessInJob(process, gameJob, &isIn);
-        if (!isIn && steamJob) IsProcessInJob(process, steamJob, &isIn);
+        if (WaitForSingleObject(process, 0) == WAIT_TIMEOUT) return TRUE;
+        UnregisterWaitEx(wait, INVALID_HANDLE_VALUE);
         CloseHandle(process);
-        if (!isIn && (process = OpenProcess(PROCESS_SET_QUOTA | PROCESS_TERMINATE, FALSE, open.ids[i])))
-        {
-            if (!steamJob)
-            {
-                // Steam keeps the right to start something outside of it
-                JOBOBJECT_EXTENDED_LIMIT_INFORMATION limits = {0};
-                limits.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_BREAKAWAY_OK;
-                steamJob = CreateReportingJob();
-                SetInformationJobObject(steamJob, JobObjectExtendedLimitInformation, &limits, sizeof(limits));
-            }
-            isIn = AssignProcessToJobObject(steamJob, process);
-            CloseHandle(process);
-        }
-        if (isIn) state = REPORTED;
+        process = NULL;
     }
-    if (state == NOT_REPORTED && !isRefused)
+    Programs open = FindAll(IsSteam);
+    for (int i = 0; i < open.count && !process; i++)
     {
-        isRefused = TRUE;
-        Print(STD_ERROR_HANDLE, L"Zero: Windows does not report what Steam starts\n");
+        process = OpenProcess(SYNCHRONIZE, FALSE, open.ids[i]);
+        if (!process || RegisterWaitForSingleObject(&wait, process, WhenEnded, NULL, INFINITE, WT_EXECUTEONLYONCE)) continue;
+        CloseHandle(process);
+        process = NULL;
     }
-    return state;
+    return open.count > 0;
 }
 
 static volatile LONG isWatched;
@@ -380,7 +360,7 @@ static DWORD SteamGame(void)
 }
 
 // Waits until no program of the game runs and none is to come
-static void Follow(BOOL isOrdered, BOOL isAnnounced)
+static void Follow(BOOL isOrdered, BOOL isInFront)
 {
     for (;;)
     {
@@ -400,14 +380,12 @@ static void Follow(BOOL isOrdered, BOOL isAnnounced)
         }
         // Steam can run a setup from the folder of the game first, and says
         // which program is the game
-        SteamState state = isOrdered ? FollowSteam() : CLOSED;
         BOOL isGame = !isOrdered || !steam[0] || SteamGame() == wcstoul(steamId, NULL, 10);
-        if (state == CLOSED || (isRunning && isGame)) isOrdered = FALSE;
-        if (!isAnnounced && !isOrdered && isRunning)
+        if ((isRunning && isGame) || (isOrdered && steam[0] && !IsSteamOpen())) isOrdered = FALSE;
+        if (!isInFront && !isOrdered && isRunning)
         {
             Programs games = Find();
-            isAnnounced = TRUE;
-            Print(STD_OUTPUT_HANDLE, L"started\n");
+            isInFront = TRUE;
             BringToFront(&games);
         }
 
@@ -415,9 +393,9 @@ static void Follow(BOOL isOrdered, BOOL isAnnounced)
         if (!runningCount)
         {
             // Windows does not report programs with more rights, nor those
-            // which an unknown program starts
-            if (isRunning || state == NOT_REPORTED) time = 1000;
-            else if (!isOrdered) time = 0;
+            // which something else starts. Steam says when it is about to.
+            if (isRunning || (isOrdered && isGame)) time = 1000;
+            else if (!isOrdered && !(isScript && IsGroupActive())) time = 0;
         }
 
         DWORD message;
@@ -500,7 +478,7 @@ static int Run(void)
     startup.hStdInput = GetStdHandle(STD_INPUT_HANDLE);
     startup.hStdOutput = GetStdHandle(STD_OUTPUT_HANDLE);
     startup.hStdError = GetStdHandle(STD_ERROR_HANDLE);
-    HoldFront();
+    HANDLE front = HoldFront();
     WCHAR *line = Arguments();
     // Commands of stores and scripts open no window, a game made of text needs it
     DWORD hide = line && StartsWith(line[0] == L'"' ? line + 1 : line, folder) ? 0 : CREATE_NO_WINDOW;
@@ -512,8 +490,21 @@ static int Run(void)
         return 1;
     }
 
-    gameJob = CreateReportingJob();
-    AssignProcessToJobObject(gameJob, first.hProcess);
+    DWORD code = 0;
+    if (Same(mode, L"start"))
+    {
+        // Nothing is followed: it ends with an error, or once a window opens
+        HANDLE ends[] = {first.hProcess, front};
+        ResumeThread(first.hThread);
+        if (WaitForMultipleObjects(2, ends, FALSE, INFINITE) == WAIT_OBJECT_0) GetExitCodeProcess(first.hProcess, &code);
+        if (!code) WaitForSingleObject(front, INFINITE);
+        return (int)code;
+    }
+
+    group = CreateJobObjectW(NULL, NULL);
+    JOBOBJECT_ASSOCIATE_COMPLETION_PORT groupPort = {group, port};
+    SetInformationJobObject(group, JobObjectAssociateCompletionPortInformation, &groupPort, sizeof(groupPort));
+    AssignProcessToJobObject(group, first.hProcess);
     // The command of a store ends with Zero, a game does not
     isSeen = IsGame(first.hProcess);
     if (!isSeen) EndWithThis(first.hProcess);
@@ -525,7 +516,6 @@ static int Run(void)
 
     Follow(FALSE, TRUE);
 
-    DWORD code = 0;
     GetExitCodeProcess(first.hProcess, &code);
     // A script or shortcut can leave the start of a known game to Windows
     size_t length = wcslen(program);
@@ -790,7 +780,8 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE previous, WCHAR *command, int 
     since = _wcstoui64(number, NULL, 10);
     port = CreateIoCompletionPort(INVALID_HANDLE_VALUE, NULL, 0, 1);
 
-    if (Same(mode, L"run")) return Run();
+    isScript = Same(mode, L"script");
+    if (isScript || Same(mode, L"run") || Same(mode, L"start")) return Run();
     if (Same(mode, L"end"))
     {
         Programs found = Find();

@@ -20,6 +20,7 @@ import {
   HideChangelogOnStartup,
   MenuShortcuts,
   BlackScreen,
+  DisableGameTracking,
   MinimizeOnGameLaunch,
   NoTrayIcon,
   PlaytimeSync,
@@ -214,6 +215,7 @@ export function GeneralSettings() {
         <BlackScreen />
         <LaunchDelay />
         <StartSteam />
+        <DisableGameTracking />
         <PlaytimeSync />
         <BackupSaves />
         <DesktopShortcuts />

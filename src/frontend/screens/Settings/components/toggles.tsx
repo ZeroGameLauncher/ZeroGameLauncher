@@ -334,6 +334,19 @@ export const BlackScreen = toggle(
     title: t('setting.black-screen'),
     description: t('setting.black-screen-description')
   }),
+  {
+    when: ({ isWin }) => isWin,
+    off: ({ isOn }) => isOn('disableGameTracking')
+  }
+)
+
+export const DisableGameTracking = toggle(
+  'disableGameTracking',
+  'disableGameTracking',
+  (t) => ({
+    title: t('setting.disable-tracking'),
+    description: t('setting.disable-tracking-description')
+  }),
   { when: ({ isWin }) => isWin }
 )
 

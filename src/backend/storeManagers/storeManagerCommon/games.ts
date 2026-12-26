@@ -469,13 +469,10 @@ export async function launchGame(
     const since = new Date()
     await openWithWindows(target)
     if (programs) {
-      await waitForGame({
-        programs,
-        since,
-        stop: createAbortController(appName).signal,
-        onStart: () =>
-          sendGameStatusUpdate({ appName, runner, status: 'playing' })
-      })
+      // From here on it can be stopped, also when the game never comes
+      sendGameStatusUpdate({ appName, runner, status: 'playing' })
+      const stop = createAbortController(appName).signal
+      await waitForGame(programs, since, stop)
       deleteAbortController(appName)
     }
     return true

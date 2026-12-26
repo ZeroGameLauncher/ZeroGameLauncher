@@ -856,6 +856,8 @@
       "maxworkers": "다운로드할 때 최대 프로세스 수",
       "black-screen": "게임 전후에 검은 화면 표시",
       "black-screen-description": "게임이 시작되고 끝날 때 바탕 화면을 숨깁니다. 닫으려면 마우스를 왼쪽 위 모서리로 옮겨 X 표시를 클릭하거나 Esc 키를 누르세요.",
+      "disable-tracking": "실행 중인 게임 추적 안 함",
+      "disable-tracking-description": "Zero는 게임을 시작하기만 합니다. 플레이 시간이 기록되지 않고, 게임이 끝나도 Zero가 자동으로 돌아오지 않으며, 중지 버튼이 없습니다. Steam은 열린 상태로 유지되고, 게임 후 스크립트는 실행되지 않으며, 세이브는 다음 시작 전에 업로드됩니다.",
       "minimize-on-launch": "게임 중 시스템 트레이로 최소화",
       "offlinemode": "게임 오프라인으로 실행",
       "prefered_language": "선호 언어 (언어 코드)",

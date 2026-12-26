@@ -6,8 +6,9 @@ import { basename, dirname, isAbsolute, join, parse, sep } from 'path'
 import { setTimeout as sleep } from 'timers/promises'
 import type { Game } from 'common/types/game_manager'
 import { isStoreApp } from 'common/utils'
+import { GlobalConfig } from 'backend/config'
 import { isLinux, isWindows } from 'backend/constants/environment'
-import { logInfo, logWarning, LogPrefix } from 'backend/logger'
+import { logWarning, LogPrefix } from 'backend/logger'
 
 // A game runs as long as a program from its folder runs. It does not matter
 // who started that program: Zero, a store, a launcher or the settings of a game.
@@ -77,10 +78,14 @@ function readStoreApp(shortcut: string) {
 
 const programsOfStoreApp = (id: string) => ({ storeApp: id.split('!')[0] })
 
-/** Undefined for links and documents, unless their program was entered in the settings */
+/**
+ * Undefined for links and documents, unless their program was entered in the
+ * settings, and for every game when the user does not want them followed
+ */
 export async function getGamePrograms(
   game: Game
 ): Promise<GamePrograms | undefined> {
+  if (isWindows && GlobalConfig.get().getSettings().disableGameTracking) return
   const { runner, install, launchUrl } = game.getGameInfo()
   const { gameProgram, targetExe } = await game.getSettings()
 
@@ -117,9 +122,12 @@ export async function getGamePrograms(
 /** Made from meta/game.c, it is next to the program */
 export const windowsHelper = join(dirname(process.execPath), 'zero_game.exe')
 
-/** `run` starts a game, `watch` waits for one that something else starts */
+/**
+ * `run` starts a game and waits for it, `script` also for all else it starts.
+ * `start` only starts it, `watch` waits for one that something else starts.
+ */
 export function helperEnvironment(
-  mode: 'run' | 'watch' | 'end',
+  mode: 'run' | 'script' | 'start' | 'watch' | 'end',
   { folder, program, storeApp, steam }: GamePrograms,
   since: Date
 ) {
@@ -135,14 +143,25 @@ export function helperEnvironment(
   }
 }
 
-const runHelper = (
+const runHelper = async (
   mode: 'watch' | 'end',
   programs: GamePrograms,
-  since: Date
+  since: Date,
+  stop?: AbortSignal
 ) =>
-  spawn(windowsHelper, {
-    env: { ...process.env, ...helperEnvironment(mode, programs, since) },
-    stdio: ['ignore', 'pipe', 'ignore']
+  new Promise<void>((resolve) => {
+    const child = spawn(windowsHelper, {
+      env: { ...process.env, ...helperEnvironment(mode, programs, since) },
+      stdio: 'ignore',
+      signal: stop
+    })
+    child.on('close', () => resolve())
+    child.on('error', (error) => {
+      if (!stop?.aborted) {
+        logWarning(['Could not follow the game:', error], LogPrefix.Backend)
+      }
+      resolve()
+    })
   })
 
 /** The ids of the programs on Linux and macOS */
@@ -199,14 +218,7 @@ function findOnUnix({ folder, program }: GamePrograms, since: Date): number[] {
 
 /** Ends every program of the game which started after the given time */
 export async function endGame(programs: GamePrograms, since: Date) {
-  if (isWindows) {
-    const child = runHelper('end', programs, since)
-    await new Promise((resolve) => {
-      child.on('close', resolve)
-      child.on('error', resolve)
-    })
-    return
-  }
+  if (isWindows) return runHelper('end', programs, since)
   for (const id of findOnUnix(programs, since)) {
     try {
       process.kill(id)
@@ -214,16 +226,6 @@ export async function endGame(programs: GamePrograms, since: Date) {
       // It ended by itself
     }
   }
-}
-
-interface Options {
-  programs: GamePrograms
-  /** Only programs started after this belong to this session */
-  since: Date
-  /** Ends the game */
-  stop: AbortSignal
-  /** Called once it runs */
-  onStart: () => void
 }
 
 /** Waits until no program of the game runs, on Linux and macOS */
@@ -236,42 +238,12 @@ export async function waitForEnd(
   if (stop.aborted) await endGame(programs, since)
 }
 
-/**
- * Waits for a game that something else starts, and then until it is over.
- * @returns Whether it was running
- */
-export async function waitForGame(options: Options): Promise<boolean> {
-  const { programs, since, stop, onStart } = options
-  let isFound = false
-  const onFound = () => {
-    if (isFound) return
-    isFound = true
-    logInfo('The game runs', LogPrefix.Backend)
-    onStart()
-  }
-
-  if (isWindows) {
-    const child = runHelper('watch', programs, since)
-    const cancel = () => child.kill()
-    stop.addEventListener('abort', cancel)
-    child.stdout.on('data', onFound)
-    await new Promise<void>((resolve) => {
-      child.on('close', () => resolve())
-      child.on('error', (error) => {
-        logWarning(['Could not look for the game:', error], LogPrefix.Backend)
-        resolve()
-      })
-      if (stop.aborted) cancel()
-    })
-    stop.removeEventListener('abort', cancel)
-  } else {
-    while (!stop.aborted) {
-      if (findOnUnix(programs, since).length) onFound()
-      else if (isFound) break
-      await sleep(1000)
-    }
-  }
-
+/** On Windows, waits for a game that something else starts until it is over */
+export async function waitForGame(
+  programs: GamePrograms,
+  since: Date,
+  stop: AbortSignal
+) {
+  await runHelper('watch', programs, since, stop)
   if (stop.aborted) await endGame(programs, since)
-  return isFound
 }

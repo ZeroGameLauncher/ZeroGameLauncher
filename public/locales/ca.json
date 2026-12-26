@@ -846,6 +846,8 @@
       "maxworkers": "Nombre màxim de processos en baixar",
       "black-screen": "Pantalla negra abans i després dels jocs",
       "black-screen-description": "Amaga l'escriptori mentre s'inicia un joc i quan s'acaba. Per tancar-la, mou el ratolí a la cantonada superior esquerra i fes clic a la creu, o prem Esc.",
+      "disable-tracking": "No facis el seguiment dels jocs en execució",
+      "disable-tracking-description": "Zero només inicia els jocs. El temps de joc no es compta, Zero no torna tot sol després d'un joc i no hi ha botó per aturar-lo. Steam es queda obert, els scripts de després del joc no s'executen i les partides es pugen abans del següent inici.",
       "minimize-on-launch": "Minimitza a la safata del sistema mentre jugues",
       "offlinemode": "Executa el joc sense connexió",
       "prefered_language": "Idioma preferit (codi de l'idioma)",

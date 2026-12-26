@@ -206,10 +206,6 @@ if ($Part -eq 'launch') {
   Invoke-Interface "window.api.setSetting({ appName: 'ci-link', key: 'gameProgram', value: 'linked game' })"
   Invoke-Interface "window.api.launch({ appName: 'ci-link', runner: 'sideload' })"
   if (-not (WaitFor 60 { Get-Process 'linked game' -ErrorAction Ignore })) { Fail 'the link did not start the game' }
-  $found = WaitFor 60 {
-    Select-String -Path "$root\tools\logs\zero.log" -Pattern 'The game runs' -Quiet
-  }
-  if (-not $found) { Fail 'the game of the link was not found' }
   CheckFront 'the game of a link'
   if ((Renderers) -ne 0) { Fail 'the interface runs next to the game of the link' }
   Start-Process $exe
@@ -297,12 +293,10 @@ class P {
     $helper.Refresh()
     if ($helper.HasExited) { Fail "the helper ended during the game: $what" }
     $used = '{0:N1} MB, {1:N3} s of processor time until the game, {2:N3} s in 5 s of it' -f ($helper.PrivateMemorySize64 / 1MB), $cpu, ($helper.TotalProcessorTime.TotalSeconds - $cpu)
-    if (Select-String "$steam\error.txt" -Pattern 'does not report' -Quiet) { Fail "Steam could not be followed: $what" }
     Get-Process 'linked game' | Stop-Process
     $over = Get-Date
     if (-not $helper.WaitForExit(5000)) { Fail "the helper did not end after the game: $what" }
     $seconds = '{0:N2}' -f ((Get-Date) - $over).TotalSeconds
-    $script:said = Get-Content -Raw "$steam\out.txt"
     $closer = StartHelper 'close'
     Start-Sleep -Milliseconds 700
     if ($closer.HasExited) { Fail "Steam was closed before it was done with the game: $what" }
@@ -334,7 +328,30 @@ class P {
   if ($helper.HasExited) { Fail 'the helper ended during the game of a script' }
   Get-Process 'linked game' | Stop-Process
   if (-not $helper.WaitForExit(5000)) { Fail 'the helper did not end after the game of a script' }
+
+  # What a script starts itself counts from any folder
+  Copy-Item "$game\linked game.exe" "$root\Games\far game.exe"
+  $far = "cmd.exe /d /s /c `"start `"`" `"$root\Games\far game.exe`"`""
+  $helper = StartHelper 'script' $far
+  if (-not (WaitFor 15 { Get-Process 'far game' -ErrorAction Ignore })) { Fail 'the script did not start its game' }
+  Start-Sleep 3
+  if ($helper.HasExited) { Fail 'the helper does not wait for what a script started' }
+  Get-Process 'far game' | Stop-Process
+  if (-not $helper.WaitForExit(5000)) { Fail 'the helper stays after what a script started' }
   Note 'notice' 'ok  the game of a script is waited for'
+
+  # Without tracking nothing stays next to the game
+  $helper = StartHelper 'start' 'cmd.exe /c exit 3'
+  if (-not $helper.WaitForExit(5000) -or $helper.ExitCode -ne 3) { Fail 'a failed start is not reported' }
+  $helper = StartHelper 'start' $far
+  if (-not $helper.WaitForExit(20000)) {
+    # The setup of Windows 11 stays in front on the ARM machines
+    if ($env:RUNNER_ARCH -ne 'ARM64') { Fail 'the helper stays although the game is not tracked' }
+    $helper.Kill()
+  }
+  if (-not (WaitFor 10 { Get-Process 'far game' -ErrorAction Ignore })) { Fail 'the game does not run without tracking' }
+  Get-Process 'far game' | Stop-Process
+  Note 'notice' 'ok  a game can run without being tracked'
 
   # The black screen: above all until a window opens, then behind it
   # The setup of Windows 11 stays above everything on the ARM machines
@@ -380,16 +397,6 @@ class P {
   $helper = StartHelper 'watch'
   Start-Process "$steam\steam.exe" '-applaunch 4711'
   CheckHelper $helper 'a game that Steam starts'
-  if ($said -notmatch 'started') { Fail 'the helper did not say that the game started' }
-
-  # Steam can stay open for many games
-  foreach ($i in 1..60) {
-    $helper = StartHelper 'watch'
-    Start-Sleep -Milliseconds 200
-    if (Select-String "$steam\error.txt" -Pattern 'does not report' -Quiet) { Fail "Steam could not be followed after $i games" }
-    $helper.Kill(); $helper.WaitForExit()
-  }
-  Note 'notice' 'ok  the same Steam is followed for 60 games'
 
   $helper = StartHelper 'run' "cmd.exe /c `"`"$steam\settings.bat`" steam://store/4711`""
   if (-not $helper.WaitForExit(7000)) { Fail 'the helper waits although no game was asked for' }

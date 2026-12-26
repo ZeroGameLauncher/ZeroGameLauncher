@@ -30,7 +30,6 @@ import {
   errorHandler,
   removeQuoteIfNecessary,
   memoryLog,
-  quotePowerShell,
   quoteWindowsArg,
   sendGameStatusUpdate,
   checkWineBeforeLaunch,
@@ -200,6 +199,11 @@ export const launchEventCallback = async ({
       )
     }
   }
+  const programs = await getGamePrograms(game)
+  // Otherwise nothing tells when it is over
+  const isTracked = !!programs || !!gameInfo.browserUrl || !isWindows
+  // Those of the last time, nothing told when that was over
+  if (!isTracked) await syncSaves('upload')
   await syncSaves('download')
 
   sendStatus('launching')
@@ -244,14 +248,12 @@ export const launchEventCallback = async ({
   logInfo('Preventing display from sleep', LogPrefix.Backend)
   const displayBlocker = powerSaveBlocker.start('prevent-display-sleep')
 
-  const programs = await getGamePrograms(game)
   // Browser games run inside Zero, there is nothing to make room for
   const restoreWindow = gameInfo.browserUrl
     ? undefined
     : await releaseForGame({
         toTray: minimizeOnLaunch && !noTrayIcon,
-        // Without its programs, nothing tells when a game is over
-        isBlack: blackScreen && !!programs
+        isBlack: blackScreen && isTracked
       })
 
   const { launchDelay: ownDelay = -1 } = gameSettings
@@ -300,12 +302,13 @@ export const launchEventCallback = async ({
     })
     .then(async (started) => {
       finishedPlayingDate = new Date()
-      // The window would cover the game of a link, which could still run
-      const isOver = programs || gameInfo.browserUrl || !isWindows || !started
-      if (isOver) restoreWindow?.()
-      await runLaunchScript(gameInfo, gameSettings, 'after', logWriter).catch(
-        (error) => logError(error, LogPrefix.Backend)
-      )
+      // The window would cover a game that could still run
+      if (isTracked || !started) {
+        restoreWindow?.()
+        await runLaunchScript(gameInfo, gameSettings, 'after', logWriter).catch(
+          (error) => logError(error, LogPrefix.Backend)
+        )
+      }
       await logWriter.close()
       return started
     })
@@ -324,10 +327,12 @@ export const launchEventCallback = async ({
     (finishedPlayingDate.getTime() - launchedAt.getTime()) / 1000 / 60
   const totalPlaytime =
     sessionPlaytime + tsStore.get(`${appName}.totalPlayed`, 0)
-  tsStore.set(`${appName}.totalPlayed`, Math.round(totalPlaytime))
+  if (isTracked) {
+    tsStore.set(`${appName}.totalPlayed`, Math.round(totalPlaytime))
+  }
 
   const { disablePlaytimeSync } = GlobalConfig.get().getSettings()
-  if (!disablePlaytimeSync) {
+  if (!disablePlaytimeSync && isTracked) {
     if (runner === 'gog') {
       await libraryManagerMap['gog']
         .getGame(appName)
@@ -339,13 +344,13 @@ export const launchEventCallback = async ({
     }
   } else if (runner === 'gog' || runner === 'legendary') {
     logWarning(
-      'Posting playtime session to server skipped - playtime sync disabled',
+      'Posting playtime session to server skipped - playtime sync or tracking disabled',
       { prefix: LogPrefix.Backend }
     )
   }
   addRecentGame(gameInfo)
 
-  await syncSaves('upload')
+  if (isTracked) await syncSaves('upload')
 
   sendStatus('done')
 
@@ -1600,8 +1605,6 @@ interface RunnerProps {
 
 const commandsRunning: Record<string, Promise<ExecResult>> = {}
 
-let hasPowerShell: boolean | undefined
-
 function appNameFromCommandParts(commandParts: string[], runner: Runner) {
   const after = (commands: string[], distance = 1) => {
     const index = commandParts.findIndex((part) => commands.includes(part))
@@ -1624,24 +1627,6 @@ function appNameFromCommandParts(commandParts: string[], runner: Runner) {
     default:
       return ''
   }
-}
-
-export function buildPowerShellCommand(
-  commandParts: string[],
-  fullRunnerPath: string
-): string[] {
-  const isShortcut = fullRunnerPath.toLowerCase().endsWith('.lnk')
-  const file = isShortcut ? 'cmd.exe' : `"${fullRunnerPath}"`
-  const args = isShortcut
-    ? [`/c ""${fullRunnerPath}""`]
-    : commandParts.map(quoteWindowsArg)
-  let script =
-    `$process = Start-Process ${quotePowerShell(file)} ` +
-    '-Wait -NoNewWindow -PassThru'
-  if (args.length)
-    script += ` -ArgumentList ${args.map(quotePowerShell).join(',')}`
-  script += '; if ($null -eq $process) { exit 1 }; exit $process.ExitCode'
-  return ['-NoProfile', '-Command', script]
 }
 
 // What can be ended when Zero quits: a started game keeps running, and Steam's
@@ -1682,8 +1667,7 @@ export async function callRunner(
     bin = './' + bin
   }
 
-  // Build the redacted command before any PowerShell rewriting: the
-  // sensitive flags are part of the original arguments, not the wrapper.
+  // The text for the log, without what is added below
   const safeCommand = getRunnerCallWithoutCredentials(
     [...commandParts],
     options?.env,
@@ -1693,14 +1677,12 @@ export async function callRunner(
   // Only the full path is found when the command runs in another folder
   if (isWindows) bin = fullRunnerPath
 
-  // Windows can't start scripts and shortcuts as a program. This waits for
-  // everything they start.
-  if (isWindows && /\.(bat|cmd|lnk)$/i.test(fullRunnerPath)) {
-    hasPowerShell ??= !!(await searchForExecutableOnPath('powershell'))
-    if (hasPowerShell) {
-      commandParts = buildPowerShellCommand(commandParts, fullRunnerPath)
-      bin = 'powershell'
-    }
+  // Windows can't start scripts and shortcuts as a program
+  const isScript = isWindows && /\.(bat|cmd|lnk)$/i.test(fullRunnerPath)
+  if (isScript) {
+    const line = [fullRunnerPath, ...commandParts].map(quoteWindowsArg)
+    commandParts = ['/d', '/s', '/c', `"${line.join(' ')}"`]
+    bin = 'cmd.exe'
   }
 
   const prefix = `${options.logMessagePrefix ?? 'Running command'}:`
@@ -1721,9 +1703,11 @@ export async function callRunner(
   if (!isLaunch && runner.name !== 'steam') endedOnExit.add(abortController)
 
   const { programs } = options
+  const isGame = 'programs' in options
   const since = new Date()
   // Not there when Zero runs from its source
-  const hasHelper = isWindows && !!programs && existsSync(windowsHelper)
+  const hasHelper = isWindows && isGame && existsSync(windowsHelper)
+  const helperMode = !programs ? 'start' : isScript ? 'script' : 'run'
   if (hasHelper) {
     commandParts = [bin, ...commandParts]
     bin = windowsHelper
@@ -1747,8 +1731,10 @@ export async function callRunner(
         // legendary and gogdl unpack a part of themselves into this folder
         ...(!isWindows && portableRoot && { XDG_CACHE_HOME: toolsCachePath }),
         ...options?.env,
-        ...(hasHelper && helperEnvironment('run', programs, since))
+        ...(hasHelper && helperEnvironment(helperMode, programs ?? {}, since))
       },
+      // The quotes for a script are complete
+      ...(isScript && { windowsVerbatimArguments: true, argv0: `"${bin}"` }),
       signal: abortController.signal
     })
 
@@ -1771,10 +1757,10 @@ export async function callRunner(
 
     const closed = new Promise((resolve) => child.on('close', resolve))
     child.on('exit', async (code, signal) => {
-      if (programs) {
+      if (hasHelper || programs) {
         const stop = abortController.signal
         // On Windows it only ends once the game is over
-        if (!isWindows) await waitForEnd(programs, since, stop)
+        if (!isWindows && programs) await waitForEnd(programs, since, stop)
         // Something that is not part of the game can keep its output open
         await Promise.race([closed, sleep(1000)])
         child.stdout.removeAllListeners('data').resume()

@@ -87,16 +87,21 @@ function listen() {
 
 /**
  * Starts Steam for this game, and closes it after the game if it was not open.
+ * It stays when nothing tells that the game is over.
  * Says whether Steam is signed in.
  */
-export async function openSteamFor(appId: string, signal: AbortSignal) {
+export async function openSteamFor(
+  appId: string,
+  signal: AbortSignal,
+  isTracked: boolean
+) {
   if (!isListening) listen()
   games.add(appId)
   if (closing) {
     // Steam was not asked to quit yet
     closing.kill()
     closingId = closing = undefined
-    isOurs = true
+    isOurs = isTracked
   }
   // It can only start again once it is gone
   for (let i = 0; i < SIGN_IN_SECONDS && !signal.aborted && isClosing(); i++) {
@@ -104,7 +109,7 @@ export async function openSteamFor(appId: string, signal: AbortSignal) {
   }
   if (!isSteamRunning('')) {
     if (!callSteam('-silent')) return false
-    isOurs = true
+    isOurs = isTracked
   }
   for (let i = 0; i < SIGN_IN_SECONDS && !signal.aborted; i++) {
     const user = Number(readSteamValue('ActiveUser', '\\ActiveProcess'))
