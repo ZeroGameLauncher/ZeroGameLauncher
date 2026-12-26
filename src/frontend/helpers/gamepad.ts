@@ -396,7 +396,14 @@ export const initGamepad = () => {
             // Opens the select or picks the option, a synthetic click would not
             action = 'enter'
           } else if (isGameCard()) {
-            break
+            // Without this button, for example while it runs, A opens the game
+            const button = el?.parentElement?.querySelector<HTMLButtonElement>(
+              '.GameActionButton--play, .GameActionButton--install'
+            )
+            if (button) {
+              button.click()
+              return
+            }
           } else if (VirtualKeyboardController.isButtonFocused()) {
             action = 'keyboardClick'
           } else if (isTextInput()) {
@@ -422,16 +429,9 @@ export const initGamepad = () => {
           break
         case 'altAction':
           if (isGameCard()) {
-            // launch game on pressing Y
-            const card = el?.parentElement
-            const isInstalled = card?.classList.contains('installed')
-            card
-              ?.querySelector<HTMLButtonElement>(
-                isInstalled
-                  ? '.GameActionButton--play'
-                  : '.GameActionButton--install'
-              )
-              ?.click()
+            // The game page
+            el?.click()
+            return
           } else if (VirtualKeyboardController.isActive()) {
             VirtualKeyboardController.space()
             return
@@ -546,7 +546,8 @@ export const initGamepad = () => {
     const el = currentElement()
     return el instanceof HTMLInputElement && el.type === 'text'
   }
-  const isGameCard = () => parentHasClass('gameCard')
+  const isGameCard = () =>
+    parentHasClass('gameCard') || parentHasClass('gameListItem')
   const isOption = () => currentElement()?.tagName === 'OPTION'
   const isSlider = () => hasClass('Slider')
 

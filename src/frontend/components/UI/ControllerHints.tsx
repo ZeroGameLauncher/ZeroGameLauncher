@@ -79,9 +79,9 @@ export default function ControllerHints() {
         return { main: install, context }
       }
       return {
-        main: t('controller.hints.game_details'),
+        main: card.classList.contains('installed') ? play : install,
         context,
-        alt: card.classList.contains('installed') ? play : install
+        alt: t('controller.hints.game_details')
       }
     }
     if (target.closest('.ToggleSwitch')) {
