@@ -1,12 +1,7 @@
-import { mkdtempSync, rmSync, writeFileSync } from 'fs'
-import { tmpdir } from 'os'
-import { join } from 'path'
 import type { Game } from 'common/types/game_manager'
 import { getGamePrograms } from '../running_game'
 
-jest.mock('electron', () => ({
-  shell: { readShortcutLink: () => ({ target: '' }) }
-}))
+jest.mock('electron', () => ({ app: { getPath: () => '' } }))
 jest.mock('../logger', () => ({
   logInfo: jest.fn(),
   logWarning: jest.fn(),
@@ -21,52 +16,42 @@ jest.mock('backend/constants/environment', () => ({
   isLinux: false
 }))
 
-const folder = mkdtempSync(join(tmpdir(), 'zero-shortcut-'))
-const shortcut = join(folder, 'Game.lnk')
-afterAll(() => rmSync(folder, { recursive: true }))
-
-const programsOf = async (executable: string) =>
+const programsOf = async (executable?: string, info = {}) =>
   getGamePrograms({
-    getGameInfo: () => ({ runner: 'sideload', install: { executable } }),
+    getGameInfo: () => ({
+      runner: 'sideload',
+      install: { executable },
+      ...info
+    }),
     getSettings: async () => Promise.resolve({})
   } as unknown as Game)
 
-const utf16 = (text: string) => Buffer.from(`${text}\0`, 'utf16le')
+const storeApp = {
+  launchUrl: 'Microsoft.OpusPG_8wekyb3d8bbwe!OpusReleaseFinal'
+}
 
-it.each([0, 1])(
-  'finds the Store app of a shortcut, shifted by %i',
-  async (shift) => {
-    const id = 'Microsoft.OpusPG_8wekyb3d8bbwe!OpusReleaseFinal'
-    const length = Buffer.alloc(4)
-    length.writeUInt32LE(id.length + 1)
-    writeFileSync(
-      shortcut,
-      Buffer.concat([
-        Buffer.alloc(77 + shift, 1),
-        utf16('C:\\Program Files\\WindowsApps'),
-        length,
-        utf16(id),
-        utf16('Forza!')
-      ])
-    )
-    await expect(programsOf(shortcut)).resolves.toEqual({
-      storeApp: 'Microsoft.OpusPG_8wekyb3d8bbwe'
-    })
-  }
-)
+it('knows the Store app', async () => {
+  await expect(programsOf(undefined, storeApp)).resolves.toEqual({
+    storeApp: 'Microsoft.OpusPG_8wekyb3d8bbwe'
+  })
+})
 
-it.each([shortcut, 'uplay://launch/1/0', 'C:\\guide.pdf'])(
-  'only follows what is started by %s',
-  async (file) => {
-    writeFileSync(shortcut, Buffer.alloc(100))
-    await expect(programsOf(file)).resolves.toEqual({})
+it('knows the folder that was found for a link', async () => {
+  const launchUrl = 'uplay://launch/1/0'
+  await expect(
+    programsOf(undefined, { launchUrl, folder_name: '/no/game' })
+  ).resolves.toEqual({ folder: '/no/game' })
+  await expect(programsOf(undefined, { launchUrl })).resolves.toEqual({})
+})
+
+it('does not take the folder of a shortcut or document', async () => {
+  for (const file of ['/no/Game.lnk', '/no/guide.pdf']) {
+    await expect(programsOf(file, { folder_name: '/no' })).resolves.toEqual({})
   }
-)
+})
 
 it('follows no game when the user does not want it', async () => {
-  const game = 'Microsoft.OpusPG_8wekyb3d8bbwe!OpusReleaseFinal'
-  await expect(programsOf(game)).resolves.toBeDefined()
   mockSettings.disableGameTracking = true
-  await expect(programsOf(game)).resolves.toBeUndefined()
+  await expect(programsOf(undefined, storeApp)).resolves.toBeUndefined()
   mockSettings.disableGameTracking = false
 })

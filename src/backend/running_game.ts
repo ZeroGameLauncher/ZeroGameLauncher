@@ -1,5 +1,5 @@
 import { execFileSync, spawn } from 'child_process'
-import { app, shell } from 'electron'
+import { app } from 'electron'
 import { readdirSync, readFileSync, readlinkSync, realpathSync } from 'fs'
 import { homedir } from 'os'
 import { basename, dirname, isAbsolute, join, parse, sep } from 'path'
@@ -67,15 +67,6 @@ function realPath(path: string) {
   }
 }
 
-/** Shortcuts to Store apps have no path, only the id of the app as UTF-16 */
-function readStoreApp(shortcut: string) {
-  const content = readFileSync(shortcut, 'latin1')
-  return content
-    .match(/(?:[\w.-]\0)+!\0(?:[\w.-]\0)+/g)
-    ?.map((text) => text.replaceAll('\0', ''))
-    .find(isStoreApp)
-}
-
 const programsOfStoreApp = (id: string) => ({ storeApp: id.split('!')[0] })
 
 /** Undefined when the user does not want games to be followed */
@@ -83,7 +74,7 @@ export async function getGamePrograms(
   game: Game
 ): Promise<GamePrograms | undefined> {
   if (isWindows && GlobalConfig.get().getSettings().disableGameTracking) return
-  const { runner, install, launchUrl } = game.getGameInfo()
+  const { runner, install, launchUrl, folder_name } = game.getGameInfo()
   const { gameProgram, targetExe } = await game.getSettings()
 
   const entered = gameProgram?.trim()
@@ -96,20 +87,19 @@ export async function getGamePrograms(
     return { folder: realPath(install.install_path) }
   }
 
-  let file = targetExe || install.executable || launchUrl
-  if (!file) return
-  if (isStoreApp(file)) return programsOfStoreApp(file)
-  if (isWindows && /\.lnk$/i.test(file)) {
-    try {
-      const storeApp = readStoreApp(file)
-      if (storeApp) return programsOfStoreApp(storeApp)
-      file = shell.readShortcutLink(file).target || file
-    } catch (error) {
-      logWarning([`Could not read ${file}:`, error], LogPrefix.Backend)
+  let file = targetExe || install.executable
+  // Links, shortcuts and documents, see sideload/find_game.ts
+  if (!file || (isWindows && !/\.(exe|com|bat|cmd)$/i.test(file))) {
+    if (!file && launchUrl && isStoreApp(launchUrl)) {
+      return programsOfStoreApp(launchUrl)
     }
+    // The one of the shortcut or document itself says nothing
+    if (folder_name && (!file || folder_name !== dirname(file))) {
+      const found = baseFolder(realPath(folder_name))
+      if (!isShared(found)) return { folder: found }
+    }
+    return isWindows ? {} : undefined
   }
-  // Windows opens anything else with a program that is not in its folder
-  if (isWindows && !/\.(exe|com|bat|cmd)$/i.test(file)) return {}
   if (!isAbsolute(file)) return
   file = realPath(file)
   const folder = file.endsWith('.app') ? file : baseFolder(dirname(file))
@@ -121,10 +111,11 @@ export const windowsHelper = join(dirname(process.execPath), 'zero_game.exe')
 
 /**
  * `run` starts a game and waits for it, `script` also for all else it starts.
+ * `order` starts something that makes a store or launcher start the game.
  * `start` only starts it, `watch` waits for one that something else starts.
  */
 export function helperEnvironment(
-  mode: 'run' | 'script' | 'start' | 'watch' | 'end',
+  mode: 'run' | 'script' | 'order' | 'start' | 'watch' | 'end',
   { folder, program, storeApp, steam }: GamePrograms,
   since: Date
 ) {

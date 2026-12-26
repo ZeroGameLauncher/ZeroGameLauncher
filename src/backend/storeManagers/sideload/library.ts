@@ -4,14 +4,44 @@ import { libraryStore, sideloadLibraryPath } from './electronStores'
 import { logWarning, LogPrefix } from 'backend/logger'
 import { addShortcuts } from 'backend/shortcuts/shortcuts'
 import { sendFrontendMessage } from 'backend/ipc'
-import { isMac } from 'backend/constants/environment'
+import { isMac, isWindows } from 'backend/constants/environment'
 import { LibraryManager, RunnerBackupPaths } from 'common/types/game_manager'
 import { BACKUP_PATHS, countInFile } from 'backend/importExport/constants'
 import SideloadGame from './games'
+import { findGame } from './find_game'
 import { resolveAppBundleExecutable } from '../itchio/executables'
 
 export default class SideloadLibraryManager implements LibraryManager {
-  init = () => Promise.resolve()
+  // Games can be moved or installed again
+  init = async () => this.findGames()
+
+  /** Finds out where the games of links and shortcuts are, of one or of all */
+  private async findGames(appName?: string) {
+    if (!isWindows) return
+    let isNew = false
+    for (const game of libraryStore.get('games', [])) {
+      if (appName && game.app_name !== appName) continue
+      const found = await findGame(game).catch((error) =>
+        logWarning([`Could not find ${game.title}:`, error], LogPrefix.Sideload)
+      )
+      if (
+        !found ||
+        (found.folder_name === game.folder_name && !found.launchUrl)
+      ) {
+        continue
+      }
+      isNew = true
+      libraryStore.set(
+        'games',
+        libraryStore
+          .get('games', [])
+          .map((entry) =>
+            entry.app_name === game.app_name ? { ...entry, ...found } : entry
+          )
+      )
+    }
+    if (isNew) sendFrontendMessage('refreshLibrary', 'sideload')
+  }
 
   getGame(id: string): SideloadGame {
     return new SideloadGame(id)
@@ -89,6 +119,7 @@ export default class SideloadLibraryManager implements LibraryManager {
     }
 
     sendFrontendMessage('refreshLibrary', 'sideload')
+    void this.findGames(app_name)
   }
 
   // Added games are only in the store above, there is nothing to ask elsewhere

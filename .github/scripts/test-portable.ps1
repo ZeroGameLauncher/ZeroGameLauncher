@@ -226,7 +226,28 @@ if ($Part -eq 'launch') {
   Note 'notice' 'ok  Zero comes back after what a link started'
   Invoke-Interface "window.api.setSetting({ appName: 'default', key: 'blackScreen', value: false })"
 
-  Invoke-Interface "window.api.setSetting({ appName: 'ci-link', key: 'gameProgram', value: 'linked game' })"
+  # A launcher that stays open, and notes the folder of its game like Ubisoft
+  # Connect. Zero finds the game when the link is added, only the game counts.
+  $store = New-Item -ItemType Directory "$root\Games\store"
+  Set-Content "$store\store.cs" "class P { static void Main() { System.Diagnostics.Process.Start(@`"$game\linked game.exe`"); System.Threading.Thread.Sleep(180000); } }"
+  & "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe" /nologo /target:winexe "/out:$store\store launcher.exe" "$store\store.cs"
+  New-Item -Force 'HKCU:\Software\Classes\uplay\shell\open\command' -Value "`"$store\store launcher.exe`"" | Out-Null
+  New-ItemProperty 'HKCU:\Software\Classes\uplay' 'URL Protocol' -Value '' | Out-Null
+  $installs = 'HKLM:\SOFTWARE\WOW6432Node\Ubisoft\Launcher\Installs\4711'
+  New-Item -Force $installs | Out-Null
+  New-ItemProperty $installs 'InstallDir' -Value $game.Replace('\', '/') | Out-Null
+  Invoke-Interface "window.api.addNewApp({ runner: 'sideload', app_name: 'ci-link', title: 'CI link', launchUrl: 'uplay://launch/4711/0', install: { platform: 'Windows' }, art_cover: '', art_square: '', is_installed: true, canRunOffline: true })"
+  Start-Sleep 5
+  Invoke-Interface "window.api.launch({ appName: 'ci-link', runner: 'sideload' })"
+  if (-not (WaitFor 60 { Get-Process 'linked game' -ErrorAction Ignore })) { Fail 'the launcher did not start the game' }
+  if (-not (WaitFor 25 { (Renderers) -eq 0 })) { Fail 'the interface runs next to the game of a launcher' }
+  Start-Sleep 5
+  if ((Renderers) -ne 0) { Fail 'Zero came back while the game of a launcher ran' }
+  Get-Process 'linked game' | Stop-Process
+  WaitForInterface 'after the game of a launcher'
+  if (-not (Get-Process 'store launcher' -ErrorAction Ignore)) { Fail 'the launcher was closed with its game' }
+  Get-Process 'store launcher' | Stop-Process
+  Note 'notice' 'ok  Zero comes back after the game, its launcher stays open'
   Invoke-Interface "window.api.launch({ appName: 'ci-link', runner: 'sideload' })"
   if (-not (WaitFor 60 { Get-Process 'linked game' -ErrorAction Ignore })) { Fail 'the link did not start the game' }
   CheckFront 'the game of a link'
@@ -235,6 +256,8 @@ if ($Part -eq 'launch') {
   WaitForInterface 'while the game of the link runs'
   Invoke-Interface "window.api.kill('ci-link', 'sideload')"
   if (-not (WaitFor 20 { -not (Get-Process 'linked game' -ErrorAction Ignore) })) { Fail 'the game of the link was not stopped' }
+  if (-not (Get-Process 'store launcher' -ErrorAction Ignore)) { Fail 'Stop closed the launcher' }
+  Get-Process 'store launcher' | Stop-Process
   Note 'notice' 'ok  the game behind a link is found and stopped'
 
   # 5. Launch link that hides the window

@@ -517,9 +517,9 @@ static int Run(void)
     Follow(FALSE, TRUE);
 
     GetExitCodeProcess(first.hProcess, &code);
-    // A script or shortcut can leave the start of a known game to Windows
+    // The start of a known game can be left to Windows or to a store
     size_t length = wcslen(program);
-    BOOL isKnown = storeApp[0] || (length > 4 && Same(program + length - 4, L".exe"));
+    BOOL isKnown = Same(mode, L"order") || storeApp[0] || (length > 4 && Same(program + length - 4, L".exe"));
     if (!code && !isSeen && isKnown) Follow(TRUE, TRUE);
     return (int)code;
 }
@@ -781,7 +781,7 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE previous, WCHAR *command, int 
     port = CreateIoCompletionPort(INVALID_HANDLE_VALUE, NULL, 0, 1);
 
     isScript = Same(mode, L"script");
-    if (isScript || Same(mode, L"run") || Same(mode, L"start")) return Run();
+    if (isScript || Same(mode, L"order") || Same(mode, L"run") || Same(mode, L"start")) return Run();
     if (Same(mode, L"end"))
     {
         Programs found = Find();
