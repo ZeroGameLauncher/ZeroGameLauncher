@@ -312,6 +312,8 @@ $leaks = @("$env:APPDATA\heroic", "$env:APPDATA\Heroic Games Launcher", "$env:LO
 if ($leaks) { Get-ChildItem -Recurse $leaks -ErrorAction Ignore | Select-Object -First 20 | Out-String | Write-Host; Fail "written outside the app folder: $leaks" }
 if (Test-Path "$data\heroic") { Fail 'the old folder was not sorted' }
 if (-not (Test-Path "$data\stores\sideload_apps\library.json") -or -not (Test-Path "$data\settings\config.json")) { Fail 'the old data is not at its new place' }
+foreach ($file in 'location.txt', 'icon.ico') { if (Test-Path "$data\$file") { Fail "$file is still in data" } }
+foreach ($file in 'settings\location.txt', 'icons\zero_launcher.ico') { if (-not (Test-Path "$data\$file")) { Fail "$file is missing" } }
 if ($Part -ne 'move' -and -not (Test-Path "$data\settings\interface.json")) { Fail 'the settings of the interface are not kept' }
 if (-not (Test-Path "$root\data.backup-*\heroic\store\config.json")) { Fail 'there is no copy of the old data' }
 $caches = Get-ChildItem $data, "$data\browser" -Directory -ErrorAction Ignore | Where-Object Name -CMatch 'Cache$'

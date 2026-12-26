@@ -153,10 +153,10 @@ describe('TrayIcon', () => {
     // the mock returns the icon path, the width, and the height
     it('shows different size per platform', () => {
       let icon = testingExportsTrayIcon.getIcon('linux')
-      expect(icon).toMatch(/.*icon.png width=32 height=32/)
+      expect(icon).toMatch(/.*zero_launcher.png width=32 height=32/)
 
       icon = testingExportsTrayIcon.getIcon('darwin')
-      expect(icon).toMatch(/.*icon.png width=20 height=20/)
+      expect(icon).toMatch(/.*zero_launcher.png width=20 height=20/)
     })
   })
 })

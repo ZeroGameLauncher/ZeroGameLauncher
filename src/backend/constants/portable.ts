@@ -144,8 +144,11 @@ function updatePaths(folder: string, moves: Move[]) {
  * changed since the last start, they are rewritten to the new location.
  */
 function followMovedRoot(root: string, data: string) {
-  const marker = join(data, 'location.txt')
-  const lastRoot = existsSync(marker) ? readFileSync(marker, 'utf-8') : root
+  const marker = join(data, 'settings', 'location.txt')
+  // Where it was in the first builds of 0.5.0
+  const oldMarker = join(data, 'location.txt')
+  const lastMarker = [oldMarker, marker].find((file) => existsSync(file))
+  const lastRoot = lastMarker ? readFileSync(lastMarker, 'utf-8') : root
 
   if (lastRoot !== root) {
     isMoved = true
@@ -158,7 +161,9 @@ function followMovedRoot(root: string, data: string) {
     updatePaths(data, moves)
     updatePaths(join(root, 'tools', 'store_cache'), moves)
   }
+  mkdirSync(dirname(marker), { recursive: true })
   writeFileSync(marker, root)
+  rmSync(oldMarker, { force: true })
 }
 
 const STORE_FOLDERS = [
@@ -183,7 +188,7 @@ const DROPPED =
 /** Can be downloaded again, and would make the copy large */
 const NOT_COPIED = /^(images-cache|manifests|metadata|store_cache|tools)$/
 /** Stay in the data folder when an import replaces the rest */
-const NOT_REPLACED = /^(heroic.*|icon\..*|location\.txt)$/
+const NOT_REPLACED = /^heroic/
 
 /**
  * Heroic and Zero until 0.5.0 have everything in one folder, `data/heroic`. It
@@ -247,7 +252,7 @@ export function sortHeroicFolder(root: string) {
 
   try {
     if (!existsSync(unfinished)) {
-      if (existsSync(join(data, 'settings'))) {
+      if (existsSync(join(data, 'settings', 'config.json'))) {
         // An import on top of data that is sorted already
         for (const name of readdirSync(data)) {
           if (!NOT_REPLACED.test(name))
@@ -316,7 +321,11 @@ if (portableRoot && portableData && portableTools) {
     }
     mkdirSync(portableData, { recursive: true })
     followMovedRoot(portableRoot, portableData)
-    if (sortHeroicFolder(portableRoot)) isMoved = true
+    if (sortHeroicFolder(portableRoot)) {
+      isMoved = true
+      // An import moves the last one into the backup
+      followMovedRoot(portableRoot, portableData)
+    }
     app.setPath('userData', portableData)
     // For its caches. The store pages are in `browserData`
     const caches = join(portableTools, 'electron')

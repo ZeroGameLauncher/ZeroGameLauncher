@@ -360,7 +360,8 @@ if (!isMac) {
 if (existsSync(join(data, 'heroic'))) fail('the old folder was not sorted')
 for (const file of [
   'stores/sideload_apps/library.json',
-  'settings/interface.json'
+  'settings/interface.json',
+  'settings/location.txt'
 ]) {
   if (!existsSync(join(data, file))) fail(`${file} is not at its new place`)
 }

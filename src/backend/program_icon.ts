@@ -14,7 +14,7 @@ import { backendEvents } from './backend_events'
 import { GlobalConfig } from './config'
 import { appId, isMac, isWindows } from './constants/environment'
 import { configStore } from './constants/key_value_stores'
-import { appFolder, windowIcon } from './constants/paths'
+import { appFolder, shortcutIconsFolder, windowIcon } from './constants/paths'
 import { portableData, portableRoot, zeroExe } from './constants/portable'
 import { logInfo, LogPrefix, logWarning } from './logger'
 import { removeAll } from './utils/filesystem'
@@ -176,10 +176,8 @@ function redrawIcon() {
   execFile('ie4uinit.exe', ['-show'], () => undefined)
 }
 
-const iconFile = join(
-  portableData ?? appFolder,
-  isWindows ? 'icon.ico' : 'icon.png'
-)
+const iconType = isWindows ? 'ico' : 'png'
+const iconFile = join(shortcutIconsFolder, `zero_launcher.${iconType}`)
 
 /** The icon for the window and the tray */
 export const programIcon = () => (isMac ? windowIcon : iconFile)
@@ -220,6 +218,9 @@ export function initProgramIcon(mainWindow: BrowserWindow) {
     })
     return images
   }
+
+  // Where it was in the first builds of 0.5.0
+  rmSync(join(appFolder, `icon.${iconType}`), { force: true })
 
   // Zero.exe follows at the next start, the settings say so
   const images = update()

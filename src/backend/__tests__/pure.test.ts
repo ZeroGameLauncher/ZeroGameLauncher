@@ -335,6 +335,15 @@ describe('sortHeroicFolder', () => {
     expect(existsSync(join(copy, 'tools'))).toBe(false)
   })
 
+  it('does not take a first start for an import', () => {
+    write('data/settings/location.txt', root)
+    setUp()
+    sortHeroicFolder(root)
+    expect(read('data/settings/config.json')).toBe('own')
+    expect(existsSync(at(backup(), 'heroic'))).toBe(true)
+    expect(existsSync(at(backup(), 'settings'))).toBe(false)
+  })
+
   it('replaces sorted data by an import and keeps both tools', () => {
     write('data/settings/config.json', 'before')
     write('tools/logs/zero.log')
