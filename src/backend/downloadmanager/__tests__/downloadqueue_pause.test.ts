@@ -28,7 +28,8 @@ jest.mock('backend/utils/aborthandler', () => ({
   callAbortController: jest.fn()
 }))
 jest.mock('backend/storeManagers/gog/redist', () => ({
-  createRedistDMQueueElement: jest.fn()
+  createRedistDMQueueElement: jest.fn(),
+  isRedistNeeded: () => true
 }))
 jest.mock('backend/storeManagers/gog/constants', () => ({
   gogRedistPath: '/nonexistent'

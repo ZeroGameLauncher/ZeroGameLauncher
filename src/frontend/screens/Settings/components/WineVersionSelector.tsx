@@ -16,8 +16,8 @@ import CachyOSLogo from 'frontend/assets/cachyos-logo.svg?react'
 
 /** Where installed Wine and Proton versions are looked for */
 const WINE_FOLDERS = [
-  'data/heroic/tools/wine (Zero)',
-  'data/heroic/tools/proton (Zero)',
+  'tools/wine (Zero)',
+  'tools/proton (Zero)',
   '~/.steam/root/compatibilitytools.d',
   '~/.steam/steamapps/common',
   '~/.local/share/lutris/runners/wine',

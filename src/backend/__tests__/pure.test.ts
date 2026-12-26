@@ -1,4 +1,12 @@
-import { existsSync } from 'graceful-fs'
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync
+} from 'graceful-fs'
+import { tmpdir } from 'os'
 import { join, resolve } from 'path'
 import {
   SIDELOAD_PRESETS,
@@ -14,7 +22,12 @@ import {
   getPresetSearchRoots,
   getPresetWinePrefix
 } from 'backend/storeManagers/sideload/presets'
-import { macRootOf, replacePathPrefix, rootOf } from '../constants/portable'
+import {
+  macRootOf,
+  moveTools,
+  replacePathPrefix,
+  rootOf
+} from '../constants/portable'
 import {
   httpStatus,
   summarizeError,
@@ -248,6 +261,37 @@ describe('getPresetWinePrefix', () => {
         'preset-ea-app'
       )
     ).toBe('/prefixes/ea')
+  })
+})
+
+describe('moveTools', () => {
+  const setUp = () => {
+    const root = mkdtempSync(join(tmpdir(), 'zero-tools-'))
+    const data = join(root, 'data')
+    const old = join(data, 'heroic', 'tools')
+    const settings = join(data, 'heroic', 'config.json')
+    mkdirSync(join(old, 'wine'), { recursive: true })
+    writeFileSync(settings, JSON.stringify({ bin: join(old, 'wine', 'a') }))
+    const bin = () => JSON.parse(readFileSync(settings, 'utf-8')).bin
+    return { root, data, old, tools: join(root, 'tools'), bin }
+  }
+
+  it('moves them out of the data folder with the stored paths', () => {
+    const { root, data, old, tools, bin } = setUp()
+    expect(moveTools(data, tools)).toBe(tools)
+    expect(existsSync(join(tools, 'wine'))).toBe(true)
+    expect(existsSync(old)).toBe(false)
+    expect(bin()).toBe(join(tools, 'wine', 'a'))
+    expect(moveTools(data, tools)).toBe(tools)
+    rmSync(root, { recursive: true })
+  })
+
+  it('keeps using the old ones when they cannot be moved', () => {
+    const { root, data, old, tools, bin } = setUp()
+    mkdirSync(join(tools, 'other'), { recursive: true })
+    expect(moveTools(data, tools)).toBe(old)
+    expect(bin()).toBe(join(old, 'wine', 'a'))
+    rmSync(root, { recursive: true })
   })
 })
 

@@ -4,6 +4,7 @@ import {
   mkdirSync,
   readFileSync,
   readdirSync,
+  renameSync,
   writeFileSync
 } from 'graceful-fs'
 import { basename, dirname, join, parse } from 'path'
@@ -43,8 +44,14 @@ export const zeroExe = () =>
     ? join(portableRoot, isWindows ? 'Zero.exe' : 'Zero')
     : app.getPath('exe')
 
-/** Folder holding everything Zero itself writes */
+/** Folder holding everything of the user */
 export const portableData = portableRoot ? join(portableRoot, 'data') : null
+
+/** Folder holding the programs Zero downloads */
+export let portableTools = portableRoot ? join(portableRoot, 'tools') : null
+
+/** Programs outside of Zero can still look for its files where they were */
+export let isMoved = false
 
 const skippedFolders = new Set([
   'images-cache',
@@ -105,6 +112,14 @@ function* jsonFiles(folder: string): Generator<string> {
   }
 }
 
+function updatePaths(folder: string, from: string, to: string) {
+  for (const file of jsonFiles(folder)) {
+    const text = readFileSync(file, 'utf-8')
+    const updated = replacePathPrefix(text, from, to)
+    if (updated !== text) writeFileSync(file, updated)
+  }
+}
+
 /**
  * Stored paths are absolute. When the folder got moved or the drive letter
  * changed since the last start, they are rewritten to the new location.
@@ -114,21 +129,33 @@ function followMovedRoot(root: string, data: string) {
   const lastRoot = existsSync(marker) ? readFileSync(marker, 'utf-8') : root
 
   if (lastRoot !== root) {
+    isMoved = true
     const lastDrive = parse(lastRoot).root
     const drive = parse(root).root
     const driveIsGone = lastDrive !== drive && !existsSync(lastDrive)
 
-    for (const file of jsonFiles(data)) {
-      const text = readFileSync(file, 'utf-8')
-      let updated = replacePathPrefix(text, lastRoot, root)
-      if (driveIsGone) updated = replacePathPrefix(updated, lastDrive, drive)
-      if (updated !== text) writeFileSync(file, updated)
-    }
+    updatePaths(data, lastRoot, root)
+    if (driveIsGone) updatePaths(data, lastDrive, drive)
   }
   writeFileSync(marker, root)
 }
 
-if (portableRoot && portableData) {
+/** Until 0.5.0 the tools were in the data folder */
+export function moveTools(data: string, tools: string) {
+  const old = join(data, 'heroic', 'tools')
+  if (!existsSync(old)) return tools
+  try {
+    renameSync(old, tools)
+  } catch {
+    // A game uses them, or there are some at the new place
+    return old
+  }
+  isMoved = true
+  updatePaths(data, old, tools)
+  return tools
+}
+
+if (portableRoot && portableData && portableTools) {
   try {
     // macOS runs downloaded programs from a random folder that is read-only
     if (portableRoot.includes('/AppTranslocation/')) {
@@ -139,6 +166,7 @@ if (portableRoot && portableData) {
     const userData = join(portableData, 'heroic')
     mkdirSync(userData, { recursive: true })
     followMovedRoot(portableRoot, portableData)
+    portableTools = moveTools(portableData, portableTools)
     app.setPath('userData', userData)
     app.setPath('sessionData', userData)
     app.setPath('crashDumps', join(portableData, 'crashes'))

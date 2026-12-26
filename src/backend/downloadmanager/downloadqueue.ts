@@ -15,7 +15,10 @@ import { sendFrontendMessage } from '../ipc'
 import { callAbortController } from 'backend/utils/aborthandler'
 import { notify } from '../dialog'
 import i18next from 'i18next'
-import { createRedistDMQueueElement } from 'backend/storeManagers/gog/redist'
+import {
+  createRedistDMQueueElement,
+  isRedistNeeded
+} from 'backend/storeManagers/gog/redist'
 import {
   forgetSteamInstall,
   pruneSteamBacklog
@@ -338,7 +341,9 @@ export async function addToQueue(
         manifest &&
         'dependencies' in manifest
       ) {
-        const dependencies = manifest.dependencies || []
+        const dependencies = (manifest.dependencies || []).filter((id) =>
+          isRedistNeeded(id)
+        )
         if (dependencies.length || !existsSync(gogRedistPath)) {
           redistElement = createRedistDMQueueElement()
           redistElement.params.dependencies = dependencies

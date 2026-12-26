@@ -2,6 +2,7 @@
 // as Galaxy Common Redistributables
 
 import path from 'path'
+import { hostname } from 'os'
 import { existsSync } from 'fs'
 import { readdir, readFile } from 'fs/promises'
 import { logError, logInfo, LogPrefix } from 'backend/logger'
@@ -23,7 +24,39 @@ import { isOnline } from 'backend/online_monitor'
 import { axiosClient } from 'backend/utils'
 import { gogdlConfigPath, gogRedistPath } from './constants'
 import { gamesConfigPath } from 'backend/constants/paths'
+import { configStore } from 'backend/constants/key_value_stores'
+import { isWindows } from 'backend/constants/environment'
 import LogWriter from '../../logger/log_writer'
+
+/** Only of this computer, the folder of Zero can move to another one */
+function getInstalledRedists() {
+  const stored = configStore.get_nodefault('gogRedists')
+  return stored?.computer === hostname() ? stored.installed : {}
+}
+
+/** Windows keeps what they install, a Wine prefix is new for every game */
+export function isRedistNeeded(id: string, version?: string) {
+  const installed = getInstalledRedists()[id]
+  return !isWindows || !installed || (!!version && version !== installed)
+}
+
+export function rememberRedist(id: string, version: string) {
+  configStore.set('gogRedists', {
+    computer: hostname(),
+    installed: { ...getInstalledRedists(), [id]: version }
+  })
+}
+
+/** Deletes the installers, unless another game in the queue is about to use them */
+export async function removeUsedRedists(appName: string) {
+  const isWaiting = getQueueInformation().elements.some(
+    ({ params }) =>
+      params.runner === 'gog' &&
+      params.appName !== appName &&
+      params.appName !== 'gog-redist'
+  )
+  if (!isWaiting) await updateRedist(await getRequiredRedistList())
+}
 
 export async function checkForRedistUpdates() {
   if (!GOGUser.isLoggedIn() || !isOnline()) return
@@ -85,6 +118,9 @@ export function createRedistDMQueueElement(): DMQueueElement {
 }
 
 export async function getRequiredRedistList(): Promise<string[]> {
+  // The others are only there while a game is installed
+  if (isWindows) return ['ISI']
+
   // Scan manifests in gogdl directory to obtain list of redist that will be
   // required
   const manifestsDir = path.join(gogdlConfigPath, 'manifests')

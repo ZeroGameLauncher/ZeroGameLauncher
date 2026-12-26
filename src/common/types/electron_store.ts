@@ -53,6 +53,8 @@ export interface StoreStructure {
     consoleModeOpen: boolean
     settings: AppSettings
     skipVcRuntime: boolean
+    /** What installers of GOG put into this Windows, with their versions */
+    gogRedists: { computer: string; installed: Record<string, string> }
     starterDate: number
   }
   wineDownloaderInfoStore: {

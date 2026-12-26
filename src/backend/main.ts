@@ -1,4 +1,4 @@
-import { portableRoot } from './constants/portable'
+import { isMoved, portableRoot } from './constants/portable'
 import './cli_version'
 import { initImagesCache, clearImagesCache } from './images_cache'
 import { fetchLatestReleases } from './community_data'
@@ -36,6 +36,7 @@ import {
 import 'backend/discounts'
 import { initFreeGames } from 'backend/discounts/free_games'
 import { initUpdater } from 'backend/updater'
+import { followMovedOverlay } from 'backend/storeManagers/legendary/eos_overlay'
 import 'backend/importExport/ipc_handler'
 import { cpus } from 'os'
 import { existsSync, readdirSync, readFileSync } from 'graceful-fs'
@@ -534,6 +535,7 @@ addOneTimeListener('frontendReady', () => {
 
   initFreeGames()
   initUpdater()
+  if (isWindows && isMoved) void followMovedOverlay()
   setTimeout(() => {
     logInfo('Starting the Download Queue', LogPrefix.Backend)
     initQueue()

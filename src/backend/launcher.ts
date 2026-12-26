@@ -101,7 +101,10 @@ import { gameAnticheatInfo, getKnownFixesFor } from './community_data'
 
 import type { PartialDeep } from 'type-fest'
 import type LogWriter from './logger/log_writer'
-import { isEnabled } from './storeManagers/legendary/eos_overlay'
+import {
+  followMovedOverlay,
+  isEnabled
+} from './storeManagers/legendary/eos_overlay'
 import { stopAureliaDaemonOnExit } from './storeManagers/steam/aurelia'
 import { Game } from 'common/types/game_manager'
 import { unquotePath } from 'common/utils'
@@ -807,6 +810,7 @@ export async function prepareWineLaunch(
   // On windows, the overlay is installed globally
   // On mac, the overlay doesn't work
   if (gameInfo.runner === 'legendary' && isLinux) {
+    await followMovedOverlay(gameInfo.app_name)
     const checkEOSOverlayStatusPromise = isEnabled(gameInfo.app_name)
 
     // The first time a game runs, the overlay is not enabled yet at this point

@@ -5,7 +5,7 @@ import { join, resolve } from 'path'
 import { env } from 'process'
 
 import { isFlatpak } from './environment'
-import { portableData, portableRoot } from './portable'
+import { portableData, portableRoot, portableTools } from './portable'
 
 const configFolder = portableData ?? app.getPath('appData')
 
@@ -15,7 +15,7 @@ export const flatpakHome =
 
 export const appFolder = join(configFolder, 'heroic')
 export const userDataPath = app.getPath('userData')
-export const toolsPath = join(appFolder, 'tools')
+export const toolsPath = portableTools ?? join(appFolder, 'tools')
 /** For programs on Linux and macOS, which use the home folder otherwise */
 export const toolsCachePath = join(toolsPath, 'cache')
 export const runtimePath = join(toolsPath, 'runtimes')

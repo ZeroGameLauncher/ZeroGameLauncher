@@ -192,6 +192,38 @@ export async function enable(
   return { wasEnabled }
 }
 
+/**
+ * Windows and Wine prefixes know where the overlay is, which has to follow Zero
+ * @param appName required on Linux, does nothing on Windows
+ */
+export async function followMovedOverlay(appName?: string) {
+  if (!isInstalled() || !(await isAtOldPlace(appName))) return
+  await runForGame('enable', appName, {
+    logMessagePrefix: 'Enabling the EOS Overlay at its new place'
+  })
+}
+
+/** False if it is not enabled at all */
+async function isAtOldPlace(appName?: string): Promise<boolean> {
+  const prefix = await getWinePrefixFolder(appName)
+  if (prefix) {
+    // Faster than asking Legendary, as this is for every start of a game
+    const registry = readFileSync(join(prefix, 'user.reg'), 'utf-8')
+    const path = registry.match(/"OverlayPath"="Z:([^"]+)"/)?.[1]
+    return !!path && !existsSync(path)
+  }
+
+  let info = ''
+  await runForGame('info', appName, {
+    logMessagePrefix: 'Checking where the EOS Overlay is',
+    onOutput: (output) => (info += output)
+  })
+  return (
+    info.includes('Overlay enabled: No') &&
+    /Enabled Overlay path: (?!None)\S/.test(info)
+  )
+}
+
 // If we don't have a valid prefix anymore, we have nothing to disable
 export const disable = async (appName: string) => {
   await runForGame('disable', appName, {

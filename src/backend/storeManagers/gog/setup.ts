@@ -14,7 +14,13 @@ import {
   GOGv2Manifest
 } from 'common/types/gog'
 import { gogdlConfigPath, gogRedistPath, gogSupportPath } from './constants'
-import { getManifestDependencies } from './redist'
+import {
+  getManifestDependencies,
+  isRedistNeeded,
+  rememberRedist,
+  removeUsedRedists,
+  updateRedist
+} from './redist'
 import { isWindows } from 'backend/constants/environment'
 
 /** Older manifests have names like `English` in place of codes like `en-US` */
@@ -27,6 +33,9 @@ function languageName(language?: string): string {
     return language
   }
 }
+
+/** Done, a newer one is there already, and done after a restart (twice) */
+const INSTALLED_CODES: unknown[] = [0, 1638, 1641, 3010]
 
 /** Asks for administrator rights on Windows, uses Wine elsewhere */
 async function runSetupCommand(wineArgs: WineCommandArgs) {
@@ -225,6 +234,7 @@ async function setup(
       return
     }
 
+    const redists: GOGRedistManifest['depots'] = []
     for (const dep of dependencies) {
       const foundDep = gogRedistManifestData.depots.find(
         (depot) => depot.dependencyId === dep
@@ -241,7 +251,18 @@ async function setup(
         logInfo(['SETUP: skipping redist', dep], LogPrefix.Gog)
         continue
       }
+      if (isRedistNeeded(dep, foundDep.manifest)) redists.push(foundDep)
+    }
 
+    const isMissing = ({ executable }: (typeof redists)[number]) =>
+      executable.path.startsWith('__redist') &&
+      !existsSync(path.join(gogRedistPath, executable.path))
+    if (isWindows && redists.some(isMissing)) {
+      await updateRedist(['ISI', ...redists.map((dep) => dep.dependencyId)])
+    }
+
+    for (const foundDep of redists) {
+      const dep = foundDep.dependencyId
       const exePath = path.join(gogRedistPath, foundDep.executable.path)
       const commandParts = [
         exePath,
@@ -262,8 +283,12 @@ async function setup(
       )
 
       sendRedistStatus(foundDep.readableName)
-      await runCommand(commandParts, gogRedistPath)
+      const { code } = await runCommand(commandParts, gogRedistPath)
+      if (isWindows && INSTALLED_CODES.includes(code)) {
+        rememberRedist(dep, foundDep.manifest)
+      }
     }
+    if (isWindows && redists.length) await removeUsedRedists(appName)
   }
 
   logInfo('Setup: Finished', LogPrefix.Gog)

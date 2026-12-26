@@ -53,6 +53,7 @@ import {
   PositiveInteger,
   LegendaryCommand
 } from './commands'
+import { removeOldManifests } from './manifests'
 import { isRetryableStatus } from './playtime'
 import { LegendaryUser } from './user'
 import thirdParty, { formatEpicTags } from './thirdParty'
@@ -403,9 +404,9 @@ export default class LegendaryGame implements Game {
       manifest?.download_size
     )
     if (res.abort) return { status: 'abort' }
-    return res.error
-      ? { status: 'error', error: res.error }
-      : { status: 'done' }
+    if (res.error) return { status: 'error', error: res.error }
+    await removeOldManifests(this.appName)
+    return { status: 'done' }
   }
 
   /**
@@ -534,6 +535,7 @@ export default class LegendaryGame implements Game {
       this.library.installState(this.appName, false)
       await removeShortcuts(this)
       await removeNonSteamGame(this)
+      await removeOldManifests(this.appName)
     }
     sendFrontendMessage('refreshLibrary', 'legendary')
     return res
