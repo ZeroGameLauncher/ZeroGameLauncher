@@ -976,6 +976,8 @@
         "steamExperimentalSupport": "在 macOS 和 Flatpak 上启用 Steam 集成。该功能仍不稳定，可能无法正常工作。"
       },
       "autoUpdateGames-description": "及时下载游戏更新",
+      "start-steam": "为需要 Steam 的游戏启动 Steam",
+      "start-steam-description": "先在托盘中启动 Steam，让这些游戏能找到存档和在线功能。之后 Steam 会保持打开。",
       "nvidiaPrime": {
         "description": "使用 NVIDIA 独立显卡而不是集成显卡运行游戏"
       },

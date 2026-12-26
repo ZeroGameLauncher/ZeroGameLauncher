@@ -1089,7 +1089,7 @@ const FOCUS_NEWEST_WINDOW = [
   'while ([DateTime]::Now -lt $deadline) {',
   '  $p = Get-Process | Where-Object {',
   '    $_.MainWindowHandle -ne 0 -and $_.StartTime -gt $since -and',
-  '    $_.ProcessName -ne "Zero"',
+  '    $_.ProcessName -notin "Zero", "steam", "steamwebhelper"',
   '  } | Sort-Object StartTime -Descending | Select-Object -First 1;',
   '  if ($p) { try { [Microsoft.VisualBasic.Interaction]::AppActivate($p.Id); break } catch {} };',
   '  Start-Sleep -Milliseconds 500',

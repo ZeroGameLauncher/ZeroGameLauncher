@@ -979,6 +979,8 @@
         "steamExperimentalSupport": "macOS ve Flatpak'ta Steam entegrasyonunu etkinleştir. Hâlâ kararsızdır ve düzgün çalışmayabilir."
       },
       "autoUpdateGames-description": "Oyun güncellemelerini yayınlanır yayınlanmaz indir",
+      "start-steam": "Steam'e ihtiyaç duyan oyunlar için Steam'i başlat",
+      "start-steam-description": "Bu oyunların kayıtlarını ve çevrimiçi özelliklerini bulması için önce Steam'i sistem tepsisinde başlatır. Steam sonrasında açık kalır.",
       "nvidiaPrime": {
         "description": "Oyunu tümleşik GPU yerine ayrık NVIDIA GPU'da çalıştır"
       },

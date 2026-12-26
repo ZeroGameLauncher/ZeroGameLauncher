@@ -980,6 +980,8 @@
       "autodxvk-description": "DirectX 9、10、11 の呼び出しを Vulkan に変換し、パフォーマンスを向上させます",
       "autodxvknvapi-description": "DXVK で動作するゲームで、DLSS などの NVIDIA の機能を使えるようにします",
       "autoUpdateGames-description": "ゲームのアップデートを公開後すぐにダウンロードします",
+      "start-steam": "Steam が必要なゲームでは Steam を起動する",
+      "start-steam-description": "先に Steam をトレイで起動し、ゲームがセーブデータとオンライン機能を見つけられるようにします。Steam はその後も起動したままです。",
       "autovkd3d-description": "DirectX 12 の呼び出しを Vulkan に変換します",
       "backups": "セーブデータのバックアップ",
       "backups-already-current-body": "このバックアップは現在のセーブデータと同じです",

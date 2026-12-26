@@ -90,6 +90,7 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     undefined,
     ['setting.minimize-on-launch', 'minimizeOnLaunch'],
     ['setting.launch-delay.label', 'launchDelay'],
+    ['setting.start-steam', 'startSteam', 'win32'],
     ['setting.disablePlaytimeSync', 'disablePlaytimeSync'],
     ['setting.backupSaves', 'backupSaves'],
     ['setting.adddesktopshortcuts', 'shortcutsToDesktop', 'linux', 'win32'],

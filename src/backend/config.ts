@@ -199,6 +199,7 @@ export class GlobalConfig {
       addSteamShortcuts: false,
       preferSystemLibs: false,
       autoUpdateGames: false,
+      startSteam: false,
       checkForAppUpdates: true,
       backupSaves: true,
       maxSaveBackupSize: 1,

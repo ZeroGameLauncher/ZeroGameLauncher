@@ -971,6 +971,8 @@
         "steamExperimentalSupport": "Aktivera Steam-integrering på macOS och Flatpak. Den är fortfarande instabil och fungerar kanske inte korrekt."
       },
       "autoUpdateGames-description": "Hämta speluppdateringar så snart de släpps",
+      "start-steam": "Starta Steam för spel som behöver det",
+      "start-steam-description": "Startar först Steam i meddelandefältet, så att spelen hittar sina sparfiler och onlinefunktioner. Steam förblir öppet efteråt.",
       "nvidiaPrime": {
         "description": "Kör spelet på det separata grafikkortet från NVIDIA i stället för den integrerade grafiken"
       },

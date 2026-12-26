@@ -327,6 +327,16 @@ export const RememberConsoleMode = toggle(
   { off: ({ isOn }) => isOn('startInConsoleMode') }
 )
 
+export const StartSteam = toggle(
+  'startSteam',
+  'startSteam',
+  (t) => ({
+    title: t('setting.start-steam'),
+    description: t('setting.start-steam-description')
+  }),
+  { when: ({ isWin }) => isWin }
+)
+
 export const CheckForAppUpdates = toggle(
   'checkForAppUpdates',
   'checkForAppUpdates',

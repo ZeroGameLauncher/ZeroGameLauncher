@@ -32,7 +32,7 @@ import {
   sendProgressUpdate
 } from 'backend/utils'
 import { sendFrontendMessage } from 'backend/ipc'
-import { isLinux, isMac } from 'backend/constants/environment'
+import { isLinux, isMac, isWindows } from 'backend/constants/environment'
 import { libraryManagerMap } from '..'
 import { isOnline } from 'backend/online_monitor'
 import {
@@ -815,6 +815,13 @@ export default class SteamGame implements Game {
       return unscanned
     }
     return detectSteamDrm(installPath, executable)
+  }
+
+  /** Whether Steam has to be started for this game, other systems ask per game */
+  private async shouldStartSteam(): Promise<boolean> {
+    if (!isWindows || !GlobalConfig.get().getSettings().startSteam) return false
+    const { steamDrm, steamworks } = await this.getSteamDrmInfo()
+    return steamDrm || steamworks
   }
 
   async getExtraInfo(lang = 'en-US'): Promise<ExtraInfo> {
@@ -1614,10 +1621,13 @@ export default class SteamGame implements Game {
 
     this.sendStatus('playing')
 
+    const startSteam = await this.shouldStartSteam()
+
     // Host and in-Wine Steam own presence
     const hidePresence =
       !!gameSettings.offlineMode &&
       !useWindowsSteam &&
+      !startSteam &&
       target?.steam_mode !== 'host'
     if (gameSettings.offlineMode && !hidePresence) {
       await logWriter.logInfo(
@@ -1679,6 +1689,10 @@ export default class SteamGame implements Game {
           await logWriter.logInfo(`Launch target: ${target.id}`)
           playCommand.push(...(await this.applyPlatformPin(target, logWriter)))
         }
+        if (startSteam && !playCommand.includes('--steam')) {
+          await logWriter.logInfo('Starting Steam, this game needs it')
+          playCommand.push('--steam')
+        }
         const { wineVersion } = gameSettings
         if (usesProton && wineVersion?.type === 'proton' && wineVersion.bin) {
           playCommand.push('--proton', dirname(wineVersion.bin))
@@ -1704,7 +1718,8 @@ export default class SteamGame implements Game {
             abortId: this.id,
             logWriters: [logWriter],
             onOutput: platformInstall.onOutput,
-            waitForChildProcesses: true
+            // Steam stays open after the game
+            waitForChildProcesses: !startSteam
           }
         )
         await platformInstall.settle()

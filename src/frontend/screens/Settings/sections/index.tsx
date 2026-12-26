@@ -25,6 +25,7 @@ import {
   RememberConsoleMode,
   StartInConsoleMode,
   StartInTray,
+  StartSteam,
   SteamShortcuts,
   UseFramelessWindow
 } from '../components/toggles'
@@ -210,6 +211,7 @@ export function GeneralSettings() {
       <SettingsCard glyph={Gamepad2} title={t('settings.section.gameplay')}>
         <MinimizeOnGameLaunch />
         <LaunchDelay />
+        <StartSteam />
         <PlaytimeSync />
         <BackupSaves />
         <DesktopShortcuts />
