@@ -12,8 +12,10 @@ on:
       run:
         description: Number of the run with the build
         required: true
-      machine:
-        default: macos-latest
+      archs:
+        default: '["arm64", "x64"]'
+      newest:
+        default: 'false'
       attempt:
         default: '1'
 
@@ -32,17 +34,28 @@ env:
 jobs:
   test:
     if: inputs.run || github.event.workflow_run.conclusion == 'success'
-    runs-on: ${{ inputs.machine || 'macos-latest' }}
+    # Each on its own kind of Mac, which have separate queues
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: ${{ fromJSON(inputs.archs || '["arm64", "x64"]') }}
+    runs-on: ${{ matrix.arch == 'x64' && (inputs.newest == 'true' && 'macos-26-intel' || 'macos-15-intel') || (inputs.newest == 'true' && 'macos-26' || 'macos-15') }}
     timeout-minutes: 20
     permissions:
       contents: read
       actions: read
       statuses: write
+    env:
+      BUILD_ARCH: ${{ matrix.arch }}
+      SYSTEM: macOS-${{ matrix.arch == 'x64' && 'x64' || 'ARM64' }}
     outputs:
-      started: ${{ steps.build.outputs.commit }}
+      arm64: ${{ steps.build.outputs.arm64 }}
+      x64: ${{ steps.build.outputs.x64 }}
     steps:
       - id: build
-        run: echo "commit=$(gh api "repos/$GH_REPO/actions/runs/$RUN" --jq .head_sha)" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "${{ matrix.arch }}=started" >> "$GITHUB_OUTPUT"
+          echo "commit=$(gh api "repos/$GH_REPO/actions/runs/$RUN" --jq .head_sha)" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v6
         with:
           ref: ${{ steps.build.outputs.commit }}
@@ -51,42 +64,37 @@ jobs:
           runtime: node
       - uses: actions/download-artifact@v7
         with:
-          pattern: Zero-macOS-*-tar.gz
-          merge-multiple: true
+          name: Zero-${{ env.SYSTEM }}-tar.gz
           run-id: ${{ env.RUN }}
           github-token: ${{ github.token }}
-      - name: Install Rosetta, which runs Intel programs
-        run: softwareupdate --install-rosetta --agree-to-license
-      # One after the other, so that one Mac is enough. find-builds.sh reads the
-      # results at the commit.
-      - name: Test the packaged apps
+      # find-builds.sh reads the result at the commit
+      - name: Test the packaged app
         run: |
-          failed=0
-          for arch in arm64 x64; do
-            system=macOS-$([ $arch = arm64 ] && echo ARM64 || echo x64)
-            file=Zero-$system-Portable.tar.gz
-            mkdir -p signed/$arch /tmp/$arch
-            state=success
-            tar -xf $file -C signed/$arch &&
-              codesign --verify --deep --strict signed/$arch/Zero.app &&
-              BUILD_ARCH=$arch TMPDIR=/tmp/$arch node .github/scripts/test-portable-unix.mjs $file ||
-              { state=failure; failed=1; echo "::error::$system did not pass"; }
-            gh api "repos/$GH_REPO/statuses/${{ steps.build.outputs.commit }}" -f context=$system -f state=$state -f description='Tested on a Mac' --silent
-          done
-          exit $failed
+          file=Zero-$SYSTEM-Portable.tar.gz
+          mkdir signed
+          state=success
+          tar -xf $file -C signed &&
+            codesign --verify --deep --strict signed/Zero.app &&
+            TMPDIR=/tmp node .github/scripts/test-portable-unix.mjs $file ||
+            state=failure
+          gh api "repos/$GH_REPO/statuses/${{ steps.build.outputs.commit }}" -f context=$SYSTEM -f state=$state -f description='Tested on a Mac' --silent
+          [ $state = success ]
 
   # GitHub gives up after 15 minutes without a free Mac
   again:
     needs: test
-    if: ${{ !cancelled() && needs.test.result != 'skipped' && !needs.test.outputs.started }}
+    if: ${{ !cancelled() && needs.test.result != 'skipped' && !(needs.test.outputs.arm64 && needs.test.outputs.x64) }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       actions: write
     env:
       ATTEMPT: ${{ inputs.attempt || '1' }}
+      ARCHS: ${{ inputs.archs || '["arm64", "x64"]' }}
+      STARTED: ${{ needs.test.outputs.arm64 && 'arm64' }} ${{ needs.test.outputs.x64 && 'x64' }}
     steps:
       - run: |
           [ "$ATTEMPT" -lt 16 ] || { echo '::warning::GitHub had no free Mac for hours'; exit; }
-          machines=(macos-latest macos-15 macos-26)
-          gh workflow run macos.yml -f run=$RUN -f machine=${machines[ATTEMPT % 3]} -f attempt=$((ATTEMPT + 1))
+          left=$(jq -c --arg started "$STARTED" '. - ($started | split(" "))' <<< "$ARCHS")
+          [ "$left" != '[]' ] || exit 0
+          gh workflow run macos.yml -f run=$RUN -f archs="$left" -f newest=$([ $((ATTEMPT % 2)) = 1 ] && echo true || echo false) -f attempt=$((ATTEMPT + 1))
