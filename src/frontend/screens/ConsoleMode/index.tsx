@@ -244,6 +244,8 @@ export default function ConsoleMode() {
   const { connected, layout } = useGamepadInfo()
   const cardRefs = useRef<Array<HTMLButtonElement | null>>([])
   const topBarRef = useRef<HTMLDivElement | null>(null)
+  // A smooth scroll would fall behind while pages are turned
+  const isTurningPage = useRef(false)
 
   useEffect(() => {
     window.api.setFullscreen(true)
@@ -334,8 +336,9 @@ export default function ConsoleMode() {
     if (document.activeElement !== card) card.focus({ preventScroll: true })
     card.scrollIntoView({
       block: 'nearest',
-      behavior: disableAnimations ? 'auto' : 'smooth'
+      behavior: disableAnimations || isTurningPage.current ? 'auto' : 'smooth'
     })
+    isTurningPage.current = false
   }, [focusedIndex, visibleGames.length, idle, disableAnimations])
 
   const cycleStore = (delta: 1 | -1) => {
@@ -357,6 +360,7 @@ export default function ConsoleMode() {
     const { clientHeight } = card.closest('.consoleStage')!
     const rows = Math.max(1, Math.floor(clientHeight / card.offsetHeight))
     const next = index + direction * rows * columns
+    isTurningPage.current = true
     setFocusedIndex(Math.max(0, Math.min(next, visibleGames.length - 1)))
   }
 

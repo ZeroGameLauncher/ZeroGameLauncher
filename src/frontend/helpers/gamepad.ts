@@ -22,7 +22,9 @@ import {
 } from './settingsFocus'
 
 const SCROLL_REPEAT_DELAY = 50
-const PAGE_REPEAT_DELAY = 300
+/** L2/R2 turn pages while they are held, slower at first */
+export const PAGE_REPEAT_START = 300
+export const PAGE_REPEAT_DELAY = 100
 /** Height the header of the library covers, see its `scroll-margin` */
 const LIBRARY_HEADER = 220
 
@@ -398,7 +400,9 @@ export const initGamepad = () => {
         action.startsWith('rightStick') ||
         (isTab && isInLibrary()))
     ) {
-      let delay = isTab ? PAGE_REPEAT_DELAY : SCROLL_REPEAT_DELAY
+      let delay = SCROLL_REPEAT_DELAY
+      if (isTab)
+        delay = data.hasRepeated ? PAGE_REPEAT_DELAY : PAGE_REPEAT_START
       if (isNavigation) delay = repeatDelay
       if (isNavigation && !data.hasRepeated) delay += initialRepeatDelay
       if (now - triggeredAt > delay) {

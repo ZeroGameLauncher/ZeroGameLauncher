@@ -9,7 +9,9 @@ import { useNavigate } from 'react-router-dom'
 
 import {
   isConsoleEntryDisabled,
-  isControllerNavDisabled
+  isControllerNavDisabled,
+  PAGE_REPEAT_DELAY,
+  PAGE_REPEAT_START
 } from 'frontend/helpers/gamepad'
 import {
   BTN_R2,
@@ -121,9 +123,13 @@ export function useGamepadButtonRepeat(
   useEffect(() => {
     if (!enabled) setIsHeld(false)
     if (!enabled || !isHeld) return
-    latest.current()
-    const timer = window.setInterval(() => latest.current(), 300)
-    return () => window.clearInterval(timer)
+    let timer: number
+    const press = (delay: number) => {
+      latest.current()
+      timer = window.setTimeout(press, delay, PAGE_REPEAT_DELAY)
+    }
+    press(PAGE_REPEAT_START)
+    return () => window.clearTimeout(timer)
   }, [isHeld, enabled])
 }
 
