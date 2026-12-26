@@ -37,6 +37,9 @@ interface Hints {
   alt?: string // Y / Triangle
 }
 
+/** What it does, and the buttons for it */
+type Hint = [label: string | undefined, ...buttons: (number | null)[]]
+
 export default function ControllerHints() {
   const { activeController } = useContext(ContextProvider)
   const [hints, setHints] = useState<Hints>({})
@@ -167,44 +170,63 @@ export default function ControllerHints() {
     hasTablist &&
     (boundButtons.prevTab !== null || boundButtons.nextTab !== null)
 
-  const buttonHints: [number | null, string | undefined][] = [
-    [boundButtons.main, hints.main],
+  // Each entry is one place in the bar, two hints in it are above each other
+  const buttonHints: Hint[][] = [
+    [[hints.main, boundButtons.main]],
     [
-      boundButtons.back,
-      hints.back || (canGoBack ? t('controller.hints.back') : '')
+      [
+        hints.back || (canGoBack ? t('controller.hints.back') : ''),
+        boundButtons.back
+      ]
     ],
-    [boundButtons.context, hints.context],
-    [boundButtons.alt, hints.alt]
+    [[hints.context, boundButtons.context]],
+    [[hints.alt, boundButtons.alt]]
   ]
   if (inWebview) {
-    buttonHints.push(
-      [boundButtons.prev, t('controller.hints.previous_page')],
-      [boundButtons.next, t('controller.hints.next_page')]
-    )
+    buttonHints.push([
+      [t('controller.hints.previous_page'), boundButtons.prev],
+      [t('controller.hints.next_page'), boundButtons.next]
+    ])
   } else if (location.pathname === '/' && !hasTablist) {
     buttonHints.push(
-      [boundButtons.prev, t('library.backToTop')],
-      [boundButtons.next, t('header.filters')],
-      [boundButtons.prevTab, t('controller.hints.previous_page')],
-      [boundButtons.nextTab, t('controller.hints.next_page')]
+      [
+        [t('library.backToTop'), boundButtons.prev],
+        [t('header.filters'), boundButtons.next]
+      ],
+      [
+        [
+          t('console.hints.change_page'),
+          boundButtons.prevTab,
+          boundButtons.nextTab
+        ]
+      ]
     )
   }
+  const shownHints = buttonHints
+    .map((stack) =>
+      stack.filter(
+        ([label, ...buttons]) =>
+          label && buttons.some((button) => button !== null)
+      )
+    )
+    .filter((stack) => stack.length)
 
   return (
     <div
-      className={`controller-hints ${detectControllerLayout(activeController)}${
-        inWebview ? ' in-webview' : ''
-      }`}
+      className={`controller-hints ${detectControllerLayout(activeController)}`}
     >
-      {buttonHints.map(
-        ([button, hint], index) =>
-          button !== null && (
-            <div className="hint" key={index}>
-              <Bound button={button} />
-              {hint || '-'}
+      {shownHints.map((stack, place) => (
+        <div className="hintStack" key={place}>
+          {stack.map(([label, ...buttons]) => (
+            <div className="hint" key={label}>
+              {buttons.map((button, index) => (
+                <Bound button={button} key={index} />
+              ))}
+              {label}
             </div>
-          )
-      )}
+          ))}
+        </div>
+      ))}
       {showTabHint ? (
         <div className="hint">
           <Bound button={boundButtons.prevTab} />
