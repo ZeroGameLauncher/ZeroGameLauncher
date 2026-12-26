@@ -6,17 +6,20 @@ import { logInfo, logWarning, LogPrefix } from 'backend/logger'
 // launchers hand over to a program which Zero did not start and can't wait for.
 // Such a game is the new program whose window is in front.
 
-// Can be in front while a game starts or after it, but are never the game
-const NOT_GAMES = [
+// These can take their time to start the game
+const STORES = [
   'steam|steamwebhelper|upc|UbisoftConnect|UbisoftGameLauncher|UplayWebCore',
   'EADesktop|EALauncher|EALaunchHelper|Origin|Battle\\.net|EpicGamesLauncher',
   'EpicWebHelper|GalaxyClient|GalaxyClient Helper|RiotClientServices',
-  'RiotClientUx|SocialClubHelper|XboxPcApp|Zero|WindowsTerminal|OpenConsole',
-  'chrome|msedge|firefox|brave|opera|vivaldi|Discord'
+  'RiotClientUx|SocialClubHelper|XboxPcApp'
 ].join('|')
 
+// Can be in front while a game starts or after it, but are never the game
+const NOT_GAMES = `${STORES}|Zero|WindowsTerminal|OpenConsole|chrome|msedge|firefox|brave|opera|vivaldi|Discord`
+
 // Prints the id of the program it waits for, and 0 once that has ended.
-// Programs which end within a minute may have started the real game.
+// Programs which end within a minute may have started the real game. Without a
+// store that would do so within seconds, and the player wants Zero back.
 const SCRIPT = `
 $ErrorActionPreference = 'SilentlyContinue'
 Add-Type -Namespace Zero -Name Front -MemberDefinition '
@@ -43,7 +46,11 @@ function Get-Game {
   if ($env:ZERO_PROGRAM) { Get-CimInstance Win32_Process | Where-Object Name -EQ $env:ZERO_PROGRAM | Select-Object -First 1 }
   else { Get-New "ProcessId=$([Zero.Front]::Id())" }
 }
-$deadline = (Get-Date).AddSeconds($env:ZERO_SECONDS)
+function Get-Deadline($seconds) {
+  if (Get-Process | Where-Object Name -match '^(${STORES})$') { $seconds = [Math]::Max($seconds, 45) }
+  (Get-Date).AddSeconds($seconds)
+}
+$deadline = Get-Deadline ([int]$env:ZERO_SECONDS)
 while ((Get-Date) -lt $deadline) {
   $game = Get-Game
   if (-not $game) { Start-Sleep 1; continue }
@@ -56,13 +63,13 @@ while ((Get-Date) -lt $deadline) {
   }
   [Console]::WriteLine('0')
   if ((Get-Date) -gt $found.AddMinutes(1)) { break }
-  $deadline = (Get-Date).AddSeconds(30)
+  $deadline = Get-Deadline 10
 }`
 
 interface Options {
   /** Only programs started after this can be the game */
   since: Date
-  /** How long to look for the game */
+  /** How long to look for the game, longer if a store is open */
   seconds: number
   /** Name of the program, for games which are not found by themselves */
   program?: string

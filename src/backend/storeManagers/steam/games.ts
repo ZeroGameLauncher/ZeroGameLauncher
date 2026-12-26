@@ -618,6 +618,13 @@ export default class SteamGame implements Game {
     return id
   }
 
+  /** Steam itself can't be told to start another one */
+  private async isFirstLaunchOption(id?: string): Promise<boolean> {
+    if (!id) return true
+    const options = await libraryManagerMap['steam'].getLaunchOptions(this.id)
+    return steamLaunchId(options[0]) === id
+  }
+
   /** The programs Steam can start for this game */
   private async fetchLaunchEntries(): Promise<AureliaLaunchOption[]> {
     const { launch_options = [] } =
@@ -1607,9 +1614,14 @@ export default class SteamGame implements Game {
 
     // Sync before starting a game
     const startSteam = await this.shouldStartSteam()
+    const launchOptionId = isMacWindows
+      ? undefined
+      : await this.resolveLaunchOptionId(launchArguments, logWriter)
+    const isSteamPlaying =
+      startSteam && (await this.isFirstLaunchOption(launchOptionId))
     const syncSaves =
-      !isMacWindows && !startSteam && (await this.shouldAutoSyncSaves())
-    if (startSteam) {
+      !isMacWindows && !isSteamPlaying && (await this.shouldAutoSyncSaves())
+    if (isSteamPlaying) {
       await logWriter.logInfo('Steam starts this game and syncs its saves')
     } else if (syncSaves) {
       await this.syncCloudSaves('down', logWriter)
@@ -1633,9 +1645,8 @@ export default class SteamGame implements Game {
           t('box.error.steam.not-ready', { option: t('setting.start-steam') })
         )
       }
-    } else {
-      this.sendStatus('playing')
     }
+    if (!isSteamPlaying) this.sendStatus('playing')
 
     // Host and in-Wine Steam own presence
     const hidePresence =
@@ -1696,7 +1707,7 @@ export default class SteamGame implements Game {
           launchCleanup(prep.rpcClient)
         }
         if (!launched) return false
-      } else if (startSteam) {
+      } else if (isSteamPlaying) {
         const line = gameSettings.launcherArgs ?? ''
         const isStarted = await playInSteam({
           appId: this.id,
@@ -1719,10 +1730,6 @@ export default class SteamGame implements Game {
           playCommand.push('--proton', dirname(wineVersion.bin))
         }
 
-        const launchOptionId = await this.resolveLaunchOptionId(
-          launchArguments,
-          logWriter
-        )
         if (launchOptionId) {
           await logWriter.logInfo(`Launch option: ${launchOptionId}`)
           playCommand.push('--launch-option', launchOptionId)
@@ -1763,12 +1770,10 @@ export default class SteamGame implements Game {
       await this.syncCloudSaves('up', logWriter)
     }
 
-    // The pre-launch update tracking
-    try {
-      await refreshLibrary()
-    } catch (error) {
+    // The pre-launch update tracking. The game is over without it.
+    void refreshLibrary().catch((error) =>
       warn(`Failed to refresh Steam library after ${this.id} stopped`, error)
-    }
+    )
 
     logInfo(`${gameInfo.title} (${this.id}) has stopped`, LogPrefix.Steam)
     return true

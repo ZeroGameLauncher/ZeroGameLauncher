@@ -299,7 +299,10 @@ export const launchEventCallback = async ({
     })
     .then(async (started) => {
       finishedPlayingDate = new Date()
-      const isShort = +finishedPlayingDate - +launchedAt < 60_000
+      // With this option Steam says when the game is over
+      const isShort =
+        +finishedPlayingDate - +launchedAt < 60_000 &&
+        !(runner === 'steam' && GlobalConfig.get().getSettings().startSteam)
       const { gameProgram, targetExe } = gameSettings
       // Links and scripts always start something else
       const isProgram =
@@ -316,7 +319,7 @@ export const launchEventCallback = async ({
       ) {
         const ended = await followGame({
           since: launchedAt,
-          seconds: !isShort ? 10 : isProgram ? 45 : 120,
+          seconds: !isShort || isProgram ? 10 : 120,
           program: gameProgram,
           signal: stop.signal
         })
