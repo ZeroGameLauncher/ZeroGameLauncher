@@ -58,7 +58,7 @@
       "choose-gogdl-binary": "GOGDL Binary seçin (yenidən başlamalıdır)",
       "customWine": "Wine və ya Proton ikili faylını seçin",
       "default-install-path": "Defolt quraşdırma yolunu seçin",
-      "default-steam-path": "Steam yolu",
+      "default-steam-path": "Steam qovluğunu seç",
       "downloadNow": "İndi yüklə",
       "error": {
         "add": {
@@ -413,7 +413,7 @@
         "details": "Multi-GPU sistemlərində oyunu göstərmək üçün xüsusi qrafik kartdan istifadə edin. Yalnız göstərmə üçün ayrıca GPU istifadə edən oyun noutbukları və ya stolüstü kompüterlərdə lazımdır (NVIDIA Optimus, AMD Dynamic Switchable Graphics)",
         "link": "Ətraflı məlumat vikimizdə"
       },
-      "aureliaLinuxRuntime": "Aurelia Steam oyunlarını Steam-in istifadə edəcəyi konteynerdə işlədir. Başqa mühit seç və ya oyunu birbaşa sistemdə işlətmək üçün heç birini seçmə. Növbəti başlatmada tətbiq olunur.",
+      "aureliaLinuxRuntime": "Aurelia Steam oyunlarını Steam-in istifadə edəcəyi konteynerdə işlədir. Başqa mühit seç və ya oyunu birbaşa sistemdə işlətmək üçün \"Heç biri\" seç. Növbəti başlatmada tətbiq olunur.",
       "backupSaves": "Ehtiyat nüsxələr artımlıdır və defolt quraşdırma yolundakı Saves_Backup qovluğunda saxlanılır",
       "custom_themes_path": "Etibarsız mənbələrdən CSS fayllarını istifadə etmə.",
       "disableNTSync": "NTSync 6.14 və daha yeni nüvələrdə avtomatik aktiv olur. Onu söndürmək yalnız konkret oyunlardakı problemləri araşdırmaq üçün faydalıdır.",
@@ -1064,7 +1064,7 @@
         "title": "Proqram ikonu"
       },
       "game-program": {
-        "info": "Zero işləyən oyunu özü tapır, onu keçid, skript və ya başladıcı işə salanda da. Səhv proqramı gözləyirsə və ya heç birini tapmırsa, Tapşırıq Meneceri-nin Təfərrüatlar vərəqindəki adı yaz.",
+        "info": "Zero işləyən oyunu özü tapır, onu keçid, skript və ya başladıcı işə salanda da. Səhv proqramı gözləyirsə və ya heç birini tapmırsa, Tapşırıq Menecerinin Təfərrüatlar vərəqindəki adı yaz.",
         "label": "Oyunun proqramı"
       },
       "free-games": {
@@ -1143,7 +1143,7 @@
           "title": "GameMode tələb olunur"
         },
         "installing": "EAC Runtime quraşdırılır...",
-        "name": "EasyAntiCheat Runtime",
+        "name": "EasyAntiCheat mühiti (köhnə)",
         "hint": "EasyAntiCheat ilə qorunan oyunlar üçün köhnə mühit"
       },
       "gameMode": {
@@ -1942,7 +1942,7 @@
         "end": {
           "intro": "Bu qədər! Kitabxanan hazırdır. Yaxşı oyunlar!"
         },
-        "gameCard": "Oyunun səhifəsini açmaq üçün kartı kliklə; orada onu quraşdıra, oynaya və tənzimləyə bilərsən. Sağ klik quraşdırma, redaktə, seçilmişlər, gizlətmə və digərləri ilə sürətli menyu açır.",
+        "gameCard": "Oyunun səhifəsini açmaq üçün kartı kliklə; orada onu quraşdıra, oynaya və tənzimləyə bilərsən. Sağ klik quraşdırma, redaktə, sevimlilər, gizlətmə və digərləri ilə sürətli menyu açır.",
         "search": "Axtarış yazdıqca kitabxananı filtrləyir və oyunları ada görə təklif edir. Sahəyə keçmək üçün kitabxananın istənilən yerində / düyməsini, çıxmaq üçün Esc düyməsini bas.",
         "welcome": {
           "intro": "Kitabxanan qoşulmuş bütün mağazaları birləşdirir. Ən çox istifadə edəcəyin idarəetmələr bunlardır."
@@ -2065,7 +2065,7 @@
       },
       "stopInstall": {
         "keepInstalling": "Quraşdırmağa davam edin",
-        "message": "Endirilmiş faylları SAXLAMAQ istəyirsiniz?",
+        "message": "İndiyədək yüklənmiş faylları sonra davam etmək üçün saxla və ya diskdə yer açmaq üçün sil.",
         "title": "Quraşdırma dayandırılsın?",
         "messageQueued": "Hələ heç nə yüklənməyib, ona görə növbədən silmək heç nəyi silməyəcək.",
         "stopDeleteFiles": "Dayandır və faylları sil",
@@ -2150,7 +2150,7 @@
       },
       "skip-waiting": "Gözləməni ötür",
       "steamStore": "Steam səhifəsini aç",
-      "favourite": "Seçilmişlərə əlavə et",
+      "favourite": "Sevimlilərə əlavə et",
       "finish": "Bitir",
       "force-innstall": "Məcburi quraşdır",
       "no-path-selected": "Yol seçilməyib",
@@ -2159,7 +2159,7 @@
       },
       "remove_from_recent": "Son oynananlardan sil",
       "running-setup": "Quraşdırıcı işləyir...",
-      "unfavourite": "Seçilmişlərdən sil",
+      "unfavourite": "Sevimlilərdən sil",
       "next": "Növbəti",
       "back": "Geri"
     },
@@ -2245,7 +2245,7 @@
       "syncsaves": "Saxlamaları sinxronlaşdır"
     },
     "install": {
-      "disk-space-left": "Yer Mövcuddur",
+      "disk-space-left": "Boş yer",
       "not-enough-disk-space": "Disk sahəsi kifayət deyil",
       "path": "Quraşdırma yolunu seçin",
       "path-not-writtable": "Xəbərdarlıq: yol yazıla bilən olmaya bilər.",

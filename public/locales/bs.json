@@ -283,7 +283,7 @@
         "store": "Trgovina",
         "error": "Greška"
       },
-      "copy-failed": "Kopiranje nije uspjelo. Pokušaj ponovo ili otvori mapu s zapisnicima.",
+      "copy-failed": "Kopiranje nije uspjelo. Pokušaj ponovo ili otvori mapu sa zapisnicima.",
       "install-info": {
         "description": "Zero nije mogao učitati podatke o instalaciji za {{game}} iz trgovine {{store}}.",
         "still-unavailable": "I dalje nedostupno. Pokušaj osvježiti biblioteku ili očistiti predmemoriju u meniju Više.",
@@ -292,7 +292,7 @@
         "trying-again": "Ponovni pokušaj…"
       },
       "more-actions": "Više radnji",
-      "open-log-folder": "Otvori mapu s zapisnicima",
+      "open-log-folder": "Otvori mapu sa zapisnicima",
       "page": {
         "subtitle": "Ostatak Zeroa i dalje radi. Vrati se u biblioteku ili ponovo pokušaj otvoriti ovu stranicu.",
         "title": "Ovu stranicu nije moguće učitati"
@@ -415,7 +415,7 @@
         "details": "Koristite namjensku grafičku karticu za renderiranje igre na multi-GPU sistemima. Potrebno samo na laptop računarima ili desktop računarima koji koriste zaseban GPU za renderovanje (NVIDIA Optimus, AMD Dynamic Switchable Graphics)",
         "link": "Više detalja na našem wikiju"
       },
-      "aureliaLinuxRuntime": "Aurelia pokreće Steam igre u kontejneru koji bi koristio Steam. Odaberi drugo okruženje ili nijedno za pokretanje igre izravno na sistemu. Vrijedi od sljedećeg pokretanja.",
+      "aureliaLinuxRuntime": "Aurelia pokreće Steam igre u kontejneru koji bi koristio Steam. Odaberi drugo okruženje ili \"Ništa\" za pokretanje igre izravno na sistemu. Vrijedi od sljedećeg pokretanja.",
       "backupSaves": "Sigurnosne kopije su inkrementalne i spremaju se u mapu Saves_Backup unutar zadane staze instalacije",
       "custom_themes_path": "Nemoj koristiti CSS datoteke iz nepouzdanih izvora.",
       "disableNTSync": "NTSync se automatski uključuje na jezgrama 6.14 i novijima. Isključivanje je korisno samo za otkrivanje problema u pojedinim igrama.",
@@ -892,7 +892,7 @@
       "disableUMU-description": "Pokreni Proton izravno umjesto putem umua",
       "discordRPC-description": "Prikaži igru koju igraš na svom Discord profilu",
       "dlssUpgrade": "Nadogradi DLSS / Streamline",
-      "dlssUpgrade-description": "Koristi novije DLSS i Streamline DLL-ove, uključujući pravinje više sličica",
+      "dlssUpgrade-description": "Koristi novije DLSS i Streamline DLL-ove, uključujući pravljenje više sličica",
       "download-no-https-description": "Preuzimaj datoteke igara bez HTTPS-a, korisno uz lokalnu CDN predmemoriju",
       "dxfpslimit-description": "Ograniči broj sličica u DirectX igrama radi manje topline i potrošnje",
       "enable-controller-in-console-mode": "Uvijek omogući kontroler u načinu rada konzole",
@@ -1618,7 +1618,7 @@
         "title": "Otkazati instalaciju?"
       },
       "cancelUpdate": {
-        "message": "Ova se igra trenutno preuzima. Otkazati ažuriranje u tijeku?",
+        "message": "Ova se igra trenutno preuzima. Otkazati ažuriranje u toku?",
         "title": "Otkazati ažuriranje?"
       },
       "card": {
@@ -2007,7 +2007,7 @@
       "loading-available": "Učitavanje dostupnih komponenti ...",
       "no-components": "Nema dostupnih komponenti",
       "installed": "Instalirane komponente:",
-      "installing": "Instalacija u tijeku: {{component}}",
+      "installing": "Instalacija u toku: {{component}}",
       "nothingYet": "Winetricks još ništa nije instalirao",
       "openGUI": "Otvori winetricks interfejs",
       "search": "Pretraži fontove ili komponente",
@@ -2082,7 +2082,7 @@
       },
       "stopInstall": {
         "keepInstalling": "Nastavite instalaciju",
-        "message": "Želite li ZADRŽATI preuzete datoteke?",
+        "message": "Zadrži dosad preuzete datoteke da nastaviš kasnije ili ih izbriši da oslobodiš prostor na disku.",
         "title": "Zaustaviti instalaciju?",
         "messageQueued": "Još ništa nije preuzeto, pa uklanjanje iz reda neće ništa izbrisati.",
         "stopDeleteFiles": "Zaustavi i izbriši datoteke",
@@ -2779,7 +2779,7 @@
       "username": "Korisničko ime",
       "welcome": "Prijavi se na Steam",
       "password": "Lozinka",
-      "signingIn": "Prijava u tijeku…",
+      "signingIn": "Prijava u toku…",
       "submitCode": "Pošalji kod"
     }
   }

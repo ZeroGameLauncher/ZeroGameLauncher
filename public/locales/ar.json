@@ -60,7 +60,7 @@
       "choose-legendary-binary": "اختر ملف Legendary التنفيذي",
       "customWine": "اختر ملف Wine أو Proton التنفيذي",
       "default-install-path": "اختر مسار التثبيت الافتراضي",
-      "default-steam-path": "مسار Steam.",
+      "default-steam-path": "اختر مجلد Steam",
       "downloadNow": "نزل الآن",
       "error": {
         "add": {
@@ -411,7 +411,7 @@
       "show_free_only": "مجاني"
     },
     "help": {
-      "amdfsr": "يعمل FSR 1.0 لملء الشاشة من AMD مع GE-Proton/TKG فقط وعلى X11. وهو غير متوفر في Proton من فالف ولا في Wine الأصلي، ولا يتوافق مع Wine-Wayland.",
+      "amdfsr": "يعمل FSR 1.0 لملء الشاشة من AMD مع GE-Proton/TKG فقط وعلى X11. وهو غير متوفر في Proton من Valve ولا في Wine الأصلي، ولا يتوافق مع Wine-Wayland.",
       "custom_themes_wiki": "تحقق من الويكي لمزيد من التفاصيل حول إضافة سمات مخصصة. انقر هنا.",
       "dxvk": "DXVK هي طبقة ترجمة تعتمد على Vulkan لألعاب DirectX 9 و 10 و 11. قد يحسن التمكين التوافق وقد يتسبب في حدوث مشكلات لألعاب DirectX القديمة.",
       "esync": "Esync مهم فقط لـ Proton 10 والإصدارات الأقدم المعدّلة من Wine. أُزيل من Proton 11 ويتجاهله Wine الأصلي.",
@@ -431,7 +431,7 @@
       },
       "preferSystemLibs": "تُشحن إصدارات Wine المخصصة (Wine-GE، Wine-Lutris) مع تبعيات المكتبات الخاصة بهم. من خلال تمكين هذا الخيار، سيتم تجاهل هذه المكتبات المشحونة وسيقوم Wine بتحميل مكتبات النظام بدلًا منها. تحذير! قد تحدث مشكلات إذا لم تُستوف التبعيات.",
       "steam_path": {
-        "info": "يتيح هذا المسار لـ Zero معرفة إصدار Proton الذي يستخدمه ستيم، لإضافة ألعاب من خارج Steam إلى Steam."
+        "info": "يتيح هذا المسار لـ Zero معرفة إصدار Proton الذي يستخدمه Steam، لإضافة ألعاب من خارج Steam إلى Steam."
       },
       "sync": {
         "part1": "يحاول Zero تخمين مجلد الحفظ الصحيح، وينجح ذلك في معظم الحالات. إذا كان المجلد خاطئًا، فاستخدم مربع التجاوز لتغييره.",
@@ -523,7 +523,7 @@
         "message": "يستخدم Wine ما يسمى بادئة Wine (WINEPREFIX) لعزل تطبيقات ويندوز. تحتوي هذه البادئة على ملفات إعداد Wine ونسخة من بنية الملفات في القرص :C (القرص الرئيس في ويندوز). تُخزن في هذه النسخة من القرص :C ملفات حفظ ألعابك والاعتماديات المثبتة عبر winetricks."
       },
       "wine-path-invalid": "مسار Wine غير صالح، حدِّد مسارًا آخر.",
-      "wine-path-none-found": "لم يُعثر على إصدار واين، وعليك تحميل إصدار له من مدير Wine",
+      "wine-path-none-found": "لم يُعثر على إصدار Wine، وعليك تحميل إصدار له من مدير Wine",
       "steam-wineprefix": "يحفظ Proton البادئة في مجلد pfx داخل هذا المجلد. اتركه فارغًا لاستخدام المجلد الذي يستخدمه Steam لهذه اللعبة، داخل مكتبة Steam المثبتة فيها."
     },
     "install": {
@@ -713,8 +713,8 @@
     },
     "other": {
       "gogdl-version": "إصدار GOGDL: ",
-      "legendary-version": "إصدار لِجَندَرِي: ",
-      "nile-version": "إصدار نيل: ",
+      "legendary-version": "إصدار Legendary: ",
+      "nile-version": "إصدار Nile: ",
       "aurelia-version": "إصدار Aurelia: "
     },
     "Other": "آخر",
@@ -1256,7 +1256,7 @@
       "systemInformation": {
         "cpu": "المعالج",
         "gpuWithNumber": "معالج الرسوميات {{number}}",
-        "steamDeck": "لوح Steam {{model}}",
+        "steamDeck": "Steam Deck {{model}}",
         "gpuDriver": "التعريف: {{driverVersion}}",
         "os": "نظام التشغيل",
         "gpu": "معالج الرسوميات",
@@ -1446,7 +1446,7 @@
     },
     "two_col_table": {
       "save_hint": "لا تُحفظ التغييرات في هذا الجدول تلقائيًا. انقر فوق زر +",
-      "add": "أضيف",
+      "add": "أضف",
       "edit": "تعديل",
       "remove": "إزالة"
     },
@@ -2154,10 +2154,10 @@
       },
       "stopInstall": {
         "keepInstalling": "تابع التثبيت",
-        "message": "هل تريد إبقاء الملفات المُنزّلة؟",
+        "message": "أبقِ الملفات التي نُزّلت حتى الآن لتتابع لاحقًا، أو احذفها لتوفير مساحة على القرص.",
         "title": "إيقاف التثبيت؟",
         "removeFromQueue": "أزل من قائمة الانتظار",
-        "titleQueued": "إزالة من قائمة الانتظار؟",
+        "titleQueued": "أزل من قائمة الانتظار",
         "messageQueued": "لم يُنزّل شيء بعد، لذا لن تحذف الإزالة من القائمة أي شيء.",
         "stopDeleteFiles": "أوقف واحذف الملفات",
         "stopKeepFiles": "أوقف وأبقِ الملفات"
