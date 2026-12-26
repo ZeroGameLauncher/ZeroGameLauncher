@@ -27,10 +27,12 @@ export const epicPlaytimeSyncQueue = new CacheStore<
 >(
   'legendary_playtime_sync_queue',
   // Sessions wait here until they could be sent, however long that takes
-  null
+  null,
+  { isUserData: true }
 )
 
 export const epicPlaytimeMachineId = new CacheStore<string>(
   'legendary_playtime_machine_id',
-  null
+  null,
+  { isUserData: true }
 )

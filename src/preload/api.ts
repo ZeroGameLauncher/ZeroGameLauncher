@@ -5,6 +5,10 @@ import { makeListenerCaller, makeHandlerInvoker, frontendListenerSlot, getFilePa
 
 const stores: Record<string, CachedStore> = {}
 
+// The backend decides where the lists of games are
+const CACHE_FLAG = '--store-cache='
+const storeCachePath = process.argv.find((flag) => flag.startsWith(CACHE_FLAG))?.slice(CACHE_FLAG.length)
+
 export default {
   // misc
   clearCache: makeListenerCaller('clearCache'),
@@ -91,7 +95,8 @@ export default {
     getHeroes: makeHandlerInvoker('steamgriddb.getHeroes')
   },
   storeNew: (storeName: string, options: Store.Options<Record<string, unknown>>) => {
-    stores[storeName] = new CachedStore(options)
+    const cwd = options.cwd === 'store_cache' ? storeCachePath : options.cwd
+    stores[storeName] = new CachedStore({ ...options, cwd })
   },
   storeSet: (storeName: string, key: string, value?: unknown) => stores[storeName].set(key, value),
   storeHas: (storeName: string, key: string) => stores[storeName].has(key),

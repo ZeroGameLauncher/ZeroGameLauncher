@@ -1,14 +1,14 @@
 import { homedir } from 'os'
 import { join } from 'path'
 import { isMac, isWindows } from '../constants/environment'
-import { portableData } from '../constants/portable'
+import { portableTools } from '../constants/portable'
 import type { Runner } from 'common/types'
 
 /**
  * Returns the base directory to store all logs
  */
 function getBaseLogPath(): string {
-  if (portableData) return join(portableData, 'logs')
+  if (portableTools) return join(portableTools, 'logs')
   if (isWindows) {
     const localAppData =
       process.env.LOCALAPPDATA ?? join(homedir(), 'AppData', 'Local')

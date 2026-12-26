@@ -78,7 +78,7 @@ Set-Content "$game\start game.bat" "@echo off`r`npowershell -NoProfile -Executio
 function Fail($text) {
   $running = @(Get-CimInstance Win32_Process -Filter "Name='Zero.exe'").CommandLine -join "`n"
   Note 'error' "$text`nrunning:`n$running`ndata: $((Get-ChildItem $data -ErrorAction Ignore).Name -join ', ')"
-  Get-ChildItem -Recurse "$data\logs" -Filter *.log -ErrorAction Ignore | Select-Object -First 5 | ForEach-Object {
+  Get-ChildItem -Recurse "$root\tools\logs" -Filter *.log -ErrorAction Ignore | Select-Object -First 5 | ForEach-Object {
     Note 'warning' "$($_.FullName)`n$((Get-Content $_.FullName -Tail 45) -join "`n")"
   }
   Get-Process Zero -ErrorAction Ignore | Stop-Process -Force
@@ -153,6 +153,11 @@ if ($Part -eq 'start') {
   $firstGraphics = (Graphics).ProcessId
   Note 'notice' "graphics process $firstGraphics, $('{0:N0}' -f ((Graphics | Measure-Object PrivatePageCount -Sum).Sum / 1MB)) MB, mode: $(if ($firstMode) { $firstMode } else { 'default' })"
 
+  # The login of a store page belongs to the user, unlike the caches of Zero
+  Invoke-Interface "document.body.insertAdjacentHTML('beforeend', '<webview partition=`"persist:ci`" src=`"data:text/html,ok`"></webview>')"
+  if (-not (WaitFor 20 { Test-Path "$data\browser\Partitions\ci" })) { Fail 'a store page does not use the data folder' }
+  Note 'notice' 'ok  store pages keep their logins in the data folder'
+
   # 3. Minimizing ends the interface, opening the app brings it back
   Invoke-Interface 'window.api.minimizeWindow()'
   if (-not (WaitFor 25 { (Renderers) -eq 0 })) { Fail 'the minimized interface kept running' }
@@ -211,14 +216,14 @@ class P {
   # The setup of Windows 11 and its search stay in front on the ARM machines
   $found = WaitFor 60 {
     Get-Process WWAHost, SearchHost, StartMenuExperienceHost -ErrorAction Ignore | Stop-Process -Force -ErrorAction Ignore
-    Select-String -Path "$data\logs\zero.log" -Pattern 'Waiting for the game: \d+ linked game.exe' -Quiet
+    Select-String -Path "$root\tools\logs\zero.log" -Pattern 'Waiting for the game: \d+ linked game.exe' -Quiet
   }
   if (-not $found) {
     Add-Type -Namespace Test -Name Front -MemberDefinition '[DllImport("user32")] public static extern IntPtr GetForegroundWindow(); [DllImport("user32")] public static extern uint GetWindowThreadProcessId(IntPtr window, out uint id);'
     $front = 0
     [Test.Front]::GetWindowThreadProcessId([Test.Front]::GetForegroundWindow(), [ref]$front) | Out-Null
     $windows = Get-Process | Where-Object MainWindowTitle | ForEach-Object { "$($_.Id) $($_.Name): $($_.MainWindowTitle)" }
-    $followed = (Select-String -Path "$data\logs\zero.log" -Pattern 'Waiting for the game: .*').Matches.Value -join ', '
+    $followed = (Select-String -Path "$root\tools\logs\zero.log" -Pattern 'Waiting for the game: .*').Matches.Value -join ', '
     Fail "the game of the link was not found. Zero: $followed. In front: $front $((Get-Process -Id $front).Name)`n$($windows -join "`n")"
   }
   if ((Renderers) -ne 0) { Fail 'the interface runs next to the game of the link' }
@@ -248,10 +253,10 @@ class P {
     Start-Process $exe
     WaitForInterface "after launch $start"
   }
-  if (-not (Select-String -Path "$data\logs\zero.log" -Pattern 'Waiting 5 s before the game starts' -Quiet)) { Fail 'the launch delay was not used' }
+  if (-not (Select-String -Path "$root\tools\logs\zero.log" -Pattern 'Waiting 5 s before the game starts' -Quiet)) { Fail 'the launch delay was not used' }
   Note 'notice' 'ok  launch delay'
   if (-not (WaitFor 20 { @(Graphics).Count -ge 1 })) { Fail 'no graphics process after many launches' }
-  $accel = @(Select-String -Path "$data\logs\zero.log" -Pattern 'Hardware acceleration:.*' | ForEach-Object { $_.Matches[0].Value })
+  $accel = @(Select-String -Path "$root\tools\logs\zero.log" -Pattern 'Hardware acceleration:.*' | ForEach-Object { $_.Matches[0].Value })
   $history = "$($modes -join "`n")`nlog:`n$($accel -join "`n")"
   # Chromium gives up on acceleration once this counter gets too high. The mode
   # itself says nothing here, since the build machine has no graphics card.
@@ -266,7 +271,7 @@ Stop-Zero
 if ($Part -eq 'update') {
   # 7. The icon from the settings ends up in Zero.exe, which still works
   $before = (Get-FileHash $exe).Hash
-  $settings = "$data\heroic\config.json"
+  $settings = "$data\config.json"
   $config = if (Test-Path $settings) { Get-Content -Raw $settings | ConvertFrom-Json -AsHashtable } else { @{ version = 'v0'; defaultSettings = @{} } }
   $config.defaultSettings.iconColor = '#2f7fe0'
   $config | ConvertTo-Json -Depth 20 | Set-Content $settings
@@ -305,6 +310,12 @@ if ($Part -eq 'update') {
 $leaks = @("$env:APPDATA\heroic", "$env:APPDATA\Heroic Games Launcher", "$env:LOCALAPPDATA\Heroic", "$env:APPDATA\Zero*", "$env:LOCALAPPDATA\Zero*",
   "$env:USERPROFILE\Games\Heroic", 'HKCU:\Software\Classes\heroic') | Where-Object { Test-Path $_ }
 if ($leaks) { Get-ChildItem -Recurse $leaks -ErrorAction Ignore | Select-Object -First 20 | Out-String | Write-Host; Fail "written outside the app folder: $leaks" }
+if (Test-Path "$data\heroic") { Fail 'the old folder was not sorted' }
+if (-not (Test-Path "$data\stores\sideload_apps\library.json") -or -not (Test-Path "$data\settings\config.json")) { Fail 'the old data is not at its new place' }
+if (-not (Test-Path "$root\data.backup-*\heroic\store\config.json")) { Fail 'there is no copy of the old data' }
+$caches = Get-ChildItem $data, "$data\browser" -Directory -ErrorAction Ignore | Where-Object Name -Match 'Cache$'
+if ($caches) { Fail "caches in data: $($caches.FullName -join ', ')" }
+Note 'notice' "data: $((Get-ChildItem $data).Name -join ', ')`ndata\browser: $((Get-ChildItem "$data\browser" -ErrorAction Ignore).Name -join ', ')`ntools: $((Get-ChildItem "$root\tools" -ErrorAction Ignore).Name -join ', ')`ntools\browser: $((Get-ChildItem "$root\tools\browser" -ErrorAction Ignore).Name -join ', ')"
 if (Test-Path "$root\zero_files\data") { Fail 'data was written into zero_files' }
 Note 'notice' 'ok  nothing written outside the app folder'
 exit 0

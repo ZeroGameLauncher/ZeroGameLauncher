@@ -18,7 +18,7 @@ import {
   formatTime,
   sendProgressUpdate
 } from 'backend/utils'
-import { appFolder } from 'backend/constants/paths'
+import { storesPath } from 'backend/constants/paths'
 import { configStore } from './electronStores'
 import { logError, logInfo, logWarning, LogPrefix } from 'backend/logger'
 import type {
@@ -61,7 +61,7 @@ export class AureliaError extends Error {
 }
 
 /** Keeps Aurelia's session, config and cache under Zero's own config folder */
-const aureliaConfigDir = join(appFolder, 'aurelia')
+const aureliaConfigDir = join(storesPath, 'aurelia')
 
 /** Sockets can't have long paths, which a portable folder may well have */
 function socketFolder(): string {

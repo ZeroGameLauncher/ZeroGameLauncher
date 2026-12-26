@@ -7,7 +7,7 @@ next=zero_update/ready
 old=zero_update/old
 
 # Zero needs links there, and ends without a word when it cannot make them
-if ! { mkdir -p data/heroic && ln -sfn . data/heroic/test && rm data/heroic/test; } 2>/dev/null; then
+if ! { mkdir -p data && ln -sfn . data/test && rm data/test; } 2>/dev/null; then
   text="Zero cannot use this folder:
 $root
 
@@ -25,10 +25,10 @@ fi
 
 # While it runs there is a link to the names of its computer and process. One
 # from another computer was left behind, and would keep Zero from starting.
-lock=$(readlink data/heroic/SingletonLock)
-[ "${lock%-*}" = "$(uname -n)" ] || rm -f data/heroic/Singleton*
+lock=$(readlink data/SingletonLock)
+[ "${lock%-*}" = "$(uname -n)" ] || rm -f data/Singleton*
 is_running() {
-  lock=$(readlink data/heroic/SingletonLock) && kill -0 "${lock##*-}" 2>/dev/null
+  lock=$(readlink data/SingletonLock) && kill -0 "${lock##*-}" 2>/dev/null
 }
 
 # Puts one item of the new version in place, or keeps the one that is there

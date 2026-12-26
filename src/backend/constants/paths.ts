@@ -7,13 +7,12 @@ import { env } from 'process'
 import { isFlatpak } from './environment'
 import { portableData, portableRoot, portableTools } from './portable'
 
-const configFolder = portableData ?? app.getPath('appData')
-
 export const userHome = homedir()
 export const flatpakHome =
   (isFlatpak && env.XDG_DATA_HOME?.replace('/data', '')) || userHome
 
-export const appFolder = join(configFolder, 'heroic')
+export const appFolder = portableData ?? join(app.getPath('appData'), 'heroic')
+export const storesPath = join(appFolder, 'stores')
 export const userDataPath = app.getPath('userData')
 export const toolsPath = portableTools ?? join(appFolder, 'tools')
 /** For programs on Linux and macOS, which use the home folder otherwise */
@@ -21,7 +20,7 @@ export const toolsCachePath = join(toolsPath, 'cache')
 export const runtimePath = join(toolsPath, 'runtimes')
 export const defaultUmuPath = join(runtimePath, 'umu', 'umu_run.py')
 export const configPath = join(appFolder, 'config.json')
-export const gamesConfigPath = join(appFolder, 'GamesConfig')
+export const gamesConfigPath = join(appFolder, 'settings', 'GamesConfig')
 export const shortcutIconsFolder = join(appFolder, 'icons')
 export const defaultInstallFolder = portableRoot
   ? join(portableRoot, 'Games')

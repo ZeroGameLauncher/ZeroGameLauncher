@@ -8,6 +8,7 @@ import {
   LaunchOption,
   Runner
 } from 'common/types'
+import { pagesSession } from 'backend/browser_data'
 import {
   getSideloadPreset,
   getSideloadPresetLaunchArgs,
@@ -317,6 +318,7 @@ const openNewBrowserGameWindow = async ({
   launchFullScreen
 }: BrowserGameOptions): Promise<boolean> => {
   const hostname = new URL(browserUrl).hostname
+  pagesSession(hostname)
 
   return new Promise((res) => {
     const browserGame = new BrowserWindow({

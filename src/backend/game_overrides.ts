@@ -8,7 +8,7 @@ import { join } from 'node:path'
 export const gameOverridesStore = new TypeCheckedStoreBackend(
   'gameOverridesStore',
   {
-    cwd: join(userDataPath, 'store'),
+    cwd: join(userDataPath, 'settings'),
     name: 'game-overrides',
     clearInvalidConfig: true
   }

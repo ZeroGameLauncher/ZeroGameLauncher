@@ -9,7 +9,7 @@ import { readBytes } from '../utils/filesystem'
 import type { UploadedLogData } from 'common/types'
 
 const uploadedLogFileStore = new TypeCheckedStoreBackend('uploadedLogs', {
-  cwd: 'store',
+  cwd: 'settings',
   name: 'uploadedLogs',
   accessPropertiesByDotNotation: false
 })

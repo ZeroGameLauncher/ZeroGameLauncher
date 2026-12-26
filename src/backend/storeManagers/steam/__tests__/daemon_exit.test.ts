@@ -27,7 +27,7 @@ jest.mock('backend/logger', () => ({
   logWarning: jest.fn(),
   LogPrefix: { Steam: 'Steam' }
 }))
-jest.mock('backend/constants/paths', () => ({ appFolder: mockAppFolder }))
+jest.mock('backend/constants/paths', () => ({ storesPath: mockAppFolder }))
 jest.mock('../electronStores', () => ({
   configStore: {
     get: (key: string, fallback: unknown) => mockStore.get(key) ?? fallback,

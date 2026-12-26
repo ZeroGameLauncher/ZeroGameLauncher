@@ -1,4 +1,4 @@
-import './constants/portable'
+import { storeCachePath } from './constants/portable'
 import Store from 'common/cached_store'
 
 export default class CacheStore<ValueType, KeyType extends string = string> {
@@ -16,10 +16,14 @@ export default class CacheStore<ValueType, KeyType extends string = string> {
   constructor(
     filename: string,
     max_value_lifespan: number | null = 60 * 6,
-    options?: { invalidateCheck?: (data: ValueType) => boolean }
+    options?: {
+      invalidateCheck?: (data: ValueType) => boolean
+      /** Cannot be downloaded again */
+      isUserData?: boolean
+    }
   ) {
     this.store = new Store({
-      cwd: 'store_cache',
+      cwd: options?.isUserData ? 'settings' : storeCachePath,
       name: filename,
       clearInvalidConfig: true
     })

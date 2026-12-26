@@ -6,8 +6,8 @@ trap { Write-Host "::error::benchmark ${Name}, line $($_.InvocationInfo.ScriptLi
 $root = Join-Path $env:RUNNER_TEMP 'benchmark\Zero'
 New-Item -ItemType Directory -Force (Split-Path $root) | Out-Null
 Copy-Item -Recurse $App $root
-$data = "$root\data\heroic"
-New-Item -ItemType Directory -Force "$data\sideload_apps", "$data\store", "$root\covers" | Out-Null
+$data = "$root\data"
+New-Item -ItemType Directory -Force "$data\stores\sideload_apps", "$data\settings", "$root\covers" | Out-Null
 
 # Every game gets its own address, so that each cover is decoded separately
 Add-Type -AssemblyName System.Drawing
@@ -32,8 +32,8 @@ $library = foreach ($n in 1..$Games) {
     art_cover = $cover; art_square = $cover; is_installed = $true; canRunOffline = $true
   }
 }
-@{ games = @($library) } | ConvertTo-Json -Depth 5 -Compress | Set-Content "$data\sideload_apps\library.json"
-'{"skipVcRuntime": true}' | Set-Content "$data\store\config.json"
+@{ games = @($library) } | ConvertTo-Json -Depth 5 -Compress | Set-Content "$data\stores\sideload_apps\library.json"
+'{"skipVcRuntime": true}' | Set-Content "$data\settings\config.json"
 
 function Evaluate($code) {
   try {

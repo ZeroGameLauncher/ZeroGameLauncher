@@ -10,13 +10,13 @@ import {
 export const installedGamesStore = new TypeCheckedStoreBackend(
   'gogInstalledGamesStore',
   {
-    cwd: 'gog_store',
+    cwd: 'stores/gog_store',
     name: 'installed'
   }
 )
 
 export const configStore = new TypeCheckedStoreBackend('gogConfigStore', {
-  cwd: 'gog_store'
+  cwd: 'stores/gog_store'
 })
 
 export const apiInfoCache = new CacheStore<GamesDBData>('gog_api_info')
@@ -29,7 +29,7 @@ export const achievementStore = new CacheStore<{
   achievements: GameAchievement[]
 }>('gog_achievements', null)
 export const syncStore = new TypeCheckedStoreBackend('gogSyncStore', {
-  cwd: 'gog_store',
+  cwd: 'stores/gog_store',
   name: 'saveTimestamps',
   clearInvalidConfig: true
 })
@@ -41,7 +41,7 @@ export const installInfoStore = new CacheStore<GogInstallInfo>(
 export const privateBranchesStore = new TypeCheckedStoreBackend(
   'gogPrivateBranches',
   {
-    cwd: 'gog_store',
+    cwd: 'stores/gog_store',
     name: 'privateBranches',
     clearInvalidConfig: true
   }
@@ -50,5 +50,6 @@ export const privateBranchesStore = new TypeCheckedStoreBackend(
 export const playtimeSyncQueue = new CacheStore<Array<GOGSessionSyncQueueItem>>(
   'gog_playtime_sync_queue',
   // Sessions wait here until they could be sent, however long that takes
-  null
+  null,
+  { isUserData: true }
 )

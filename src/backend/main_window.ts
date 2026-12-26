@@ -7,6 +7,7 @@ import {
   type MenuItemConstructorOptions
 } from 'electron'
 import { mainPreloadPath } from './constants/paths'
+import { storeCachePath } from './constants/portable'
 import { configStore } from './constants/key_value_stores'
 
 let mainWindow: BrowserWindow | null = null
@@ -104,7 +105,8 @@ export const createMainWindow = () => {
       contextIsolation: true,
       // The preload script reads the stores
       sandbox: false,
-      preload: mainPreloadPath
+      preload: mainPreloadPath,
+      additionalArguments: [`--store-cache=${storeCachePath}`]
     }
   })
 

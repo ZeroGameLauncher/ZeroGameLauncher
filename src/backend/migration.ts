@@ -51,7 +51,7 @@ const migrations: Record<string, () => Promise<void>> = {
 
 export async function applyMigrations() {
   const store = new TypeCheckedStoreBackend('migrationsStore', {
-    cwd: 'store',
+    cwd: 'settings',
     name: 'migrations'
   })
   const applied = store.get('appliedMigrations', [])

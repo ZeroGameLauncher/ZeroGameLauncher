@@ -1,4 +1,5 @@
 import { isMoved, portableRoot } from './constants/portable'
+import { pagesSession } from './browser_data'
 import './cli_version'
 import { initImagesCache, clearImagesCache } from './images_cache'
 import { fetchLatestReleases } from './community_data'
@@ -22,9 +23,9 @@ import {
   app,
   dialog,
   powerSaveBlocker,
-  protocol,
   screen,
   clipboard,
+  protocol,
   session
 } from 'electron'
 import {
@@ -280,6 +281,14 @@ async function initializeWindow(): Promise<BrowserWindow> {
     Menu.setApplicationMenu(null)
     mainWindow.loadFile(join(publicDir, 'index.html'), { hash: startHash })
   }
+
+  // Creates the session of a page before the page does
+  mainWindow.webContents.on(
+    'will-attach-webview',
+    (_event, _preferences, { partition }) => {
+      if (partition) pagesSession(partition.replace('persist:', ''))
+    }
+  )
 
   // Changelog links workaround
   const isOwnPage = (url: string) =>

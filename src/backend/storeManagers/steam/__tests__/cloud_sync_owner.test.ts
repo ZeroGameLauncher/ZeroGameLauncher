@@ -17,7 +17,7 @@ jest.mock('backend/logger', () => ({
   logWarning: jest.fn(),
   LogPrefix: { Steam: 'Steam' }
 }))
-jest.mock('backend/constants/paths', () => ({ appFolder: '/tmp/zero' }))
+jest.mock('backend/constants/paths', () => ({ storesPath: '/tmp/zero' }))
 
 const runner = callRunner as jest.MockedFunction<typeof callRunner>
 

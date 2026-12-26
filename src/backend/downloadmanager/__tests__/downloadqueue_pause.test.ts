@@ -75,7 +75,7 @@ let install: jest.Mock
 let sendGameStatusUpdate: jest.Mock
 
 beforeEach(async () => {
-  new Store({ cwd: 'store', name: 'download-manager' }).clear()
+  new Store({ cwd: 'settings', name: 'download-manager' }).clear()
   resolveInstall = null
   jest.resetModules()
 

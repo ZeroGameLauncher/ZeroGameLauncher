@@ -89,6 +89,7 @@ import { readdir, lstat, rename } from 'fs/promises'
 import { backendEvents } from './backend_events'
 import { wikiGameInfoStore } from './wiki_game_info/electronStore'
 import { clearImagesCache } from './images_cache'
+import { pagesSession, partitionsPath } from './browser_data'
 import { cleanStorePages } from './store_pages'
 import { removeAll } from './utils/filesystem'
 import { withTimeout } from './utils/with_timeout'
@@ -333,12 +334,9 @@ export function clearCache(runner?: Runner, fromVersionChange = false) {
 
 /** Empties the browser caches of Zero and the store pages, logins stay */
 async function clearBrowserCaches() {
-  const folder = join(app.getPath('sessionData'), 'Partitions')
+  const folder = partitionsPath()
   const stores = existsSync(folder) ? readdirSync(folder) : []
-  const sessions = [
-    session.defaultSession,
-    ...stores.map((name) => session.fromPartition(`persist:${name}`))
-  ]
+  const sessions = [session.defaultSession, ...stores.map(pagesSession)]
   try {
     await Promise.all(
       sessions.flatMap((store) => [
@@ -353,7 +351,7 @@ async function clearBrowserCaches() {
 
 /** Signs the login window of a store out */
 export async function clearStoreSession(name: string) {
-  const store = session.fromPartition(`persist:${name}`)
+  const store = pagesSession(name)
   try {
     await Promise.all([
       store.clearStorageData(),

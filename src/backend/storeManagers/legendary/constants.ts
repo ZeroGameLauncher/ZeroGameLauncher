@@ -1,8 +1,8 @@
-import { appFolder, toolsPath } from 'backend/constants/paths'
+import { storesPath, toolsPath } from 'backend/constants/paths'
 import { join } from 'path'
 
 export const legendaryConfigPath = join(
-  appFolder,
+  storesPath,
   'legendaryConfig',
   'legendary'
 )

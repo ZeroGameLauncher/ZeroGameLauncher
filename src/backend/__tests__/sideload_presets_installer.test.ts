@@ -29,6 +29,7 @@ jest.mock('backend/constants/environment', () => ({ isWindows: false }))
 jest.mock('backend/constants/paths', () => ({
   gamesConfigPath: '/tmp/zero/gamesConfig',
   publicDir: '/tmp/zero/public',
+  storesPath: '/tmp/zero/stores',
   toolsPath: '/tmp/zero/tools',
   userDataPath: '/tmp/zero/userData'
 }))

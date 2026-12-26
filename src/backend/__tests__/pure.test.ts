@@ -3,11 +3,12 @@ import {
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  readdirSync,
   rmSync,
   writeFileSync
 } from 'graceful-fs'
 import { tmpdir } from 'os'
-import { join, resolve } from 'path'
+import { dirname, join, resolve } from 'path'
 import {
   SIDELOAD_PRESETS,
   getPresetInstallerArgs,
@@ -24,9 +25,9 @@ import {
 } from 'backend/storeManagers/sideload/presets'
 import {
   macRootOf,
-  moveTools,
   replacePathPrefix,
-  rootOf
+  rootOf,
+  sortHeroicFolder
 } from '../constants/portable'
 import {
   httpStatus,
@@ -264,34 +265,110 @@ describe('getPresetWinePrefix', () => {
   })
 })
 
-describe('moveTools', () => {
+describe('sortHeroicFolder', () => {
+  let root: string
+  const at = (...parts: string[]) => join(root, ...parts)
+  const write = (path: string, content: unknown = '') => {
+    mkdirSync(dirname(at(path)), { recursive: true })
+    writeFileSync(at(path), JSON.stringify(content))
+  }
+  const read = (path: string) => JSON.parse(readFileSync(at(path), 'utf-8'))
+  const backup = () =>
+    readdirSync(root).find((name) => name.startsWith('data.backup-'))!
+
+  beforeEach(() => (root = mkdtempSync(join(tmpdir(), 'zero-sort-'))))
+  afterEach(() => rmSync(root, { recursive: true }))
+
   const setUp = () => {
-    const root = mkdtempSync(join(tmpdir(), 'zero-tools-'))
-    const data = join(root, 'data')
-    const old = join(data, 'heroic', 'tools')
-    const settings = join(data, 'heroic', 'config.json')
-    mkdirSync(join(old, 'wine'), { recursive: true })
-    writeFileSync(settings, JSON.stringify({ bin: join(old, 'wine', 'a') }))
-    const bin = () => JSON.parse(readFileSync(settings, 'utf-8')).bin
-    return { root, data, old, tools: join(root, 'tools'), bin }
+    write('data/heroic/config.json', {
+      bin: at('data/heroic/tools/wine/a'),
+      icon: at('data/heroic/icons/a.png')
+    })
+    write('data/heroic/store/config.json', 'own')
+    write('data/heroic/tools/wine/a')
+    write('data/heroic/gog_store/auth.json', 'login')
+    write('data/heroic/GamesConfig/a.json', at('data/heroic/gog_store/x'))
+    write('data/heroic/store_cache/gog_playtime_sync_queue.json', 'queue')
+    write('data/heroic/store_cache/gog_library.json', at('data/heroic/icons/b'))
+    write('data/heroic/Partitions/gog/Network/Cookies', 'cookies')
+    write('data/heroic/images-cache/1/cover')
+    write('data/heroic/GrShaderCache/index')
+    write('data/heroic/.updaterId')
+    write('data/logs/zero.log')
   }
 
-  it('moves them out of the data folder with the stored paths', () => {
-    const { root, data, old, tools, bin } = setUp()
-    expect(moveTools(data, tools)).toBe(tools)
-    expect(existsSync(join(tools, 'wine'))).toBe(true)
-    expect(existsSync(old)).toBe(false)
-    expect(bin()).toBe(join(tools, 'wine', 'a'))
-    expect(moveTools(data, tools)).toBe(tools)
-    rmSync(root, { recursive: true })
+  it('puts everything at its place, with the stored paths', () => {
+    setUp()
+    expect(sortHeroicFolder(root)).toBe(true)
+    expect(readdirSync(at('data')).sort()).toEqual([
+      'browser',
+      'config.json',
+      'images-cache',
+      'settings',
+      'stores'
+    ])
+    expect(read('data/config.json')).toEqual({
+      bin: at('tools/wine/a'),
+      icon: at('data/icons/a.png')
+    })
+    expect(read('data/settings/config.json')).toBe('own')
+    expect(read('data/settings/gog_playtime_sync_queue.json')).toBe('queue')
+    expect(read('data/settings/GamesConfig/a.json')).toBe(
+      at('data/stores/gog_store/x')
+    )
+    expect(read('data/stores/gog_store/auth.json')).toBe('login')
+    expect(read('data/browser/Partitions/gog/Network/Cookies')).toBe('cookies')
+    expect(read('tools/store_cache/gog_library.json')).toBe(at('data/icons/b'))
+    expect(existsSync(at('tools/wine/a'))).toBe(true)
+    expect(sortHeroicFolder(root)).toBe(false)
   })
 
-  it('keeps using the old ones when they cannot be moved', () => {
-    const { root, data, old, tools, bin } = setUp()
-    mkdirSync(join(tools, 'other'), { recursive: true })
-    expect(moveTools(data, tools)).toBe(old)
-    expect(bin()).toBe(join(old, 'wine', 'a'))
-    rmSync(root, { recursive: true })
+  it('keeps a copy without what can be downloaded', () => {
+    setUp()
+    sortHeroicFolder(root)
+    const copy = at(backup(), 'heroic')
+    expect(existsSync(join(copy, 'gog_store', 'auth.json'))).toBe(true)
+    expect(
+      existsSync(join(copy, 'Partitions', 'gog', 'Network', 'Cookies'))
+    ).toBe(true)
+    expect(existsSync(join(copy, 'images-cache'))).toBe(false)
+    expect(existsSync(join(copy, 'tools'))).toBe(false)
+  })
+
+  it('replaces sorted data by an import and keeps both tools', () => {
+    write('data/settings/config.json', 'before')
+    write('tools/logs/zero.log')
+    write('tools/wine/b')
+    setUp()
+    sortHeroicFolder(root)
+    expect(read('data/settings/config.json')).toBe('own')
+    expect(read(`${backup()}/settings/config.json`)).toBe('before')
+    expect(existsSync(at('tools/logs/zero.log'))).toBe(true)
+    expect(readdirSync(at('tools/wine')).sort()).toEqual(['a', 'b'])
+  })
+
+  it('finishes after a power cut', () => {
+    setUp()
+    write('data/settings/config.json', 'own')
+    rmSync(at('data/heroic/store'), { recursive: true })
+    write('data/heroic.unfinished')
+    sortHeroicFolder(root)
+    expect(read('data/settings/config.json')).toBe('own')
+    expect(read('data/stores/gog_store/auth.json')).toBe('login')
+    expect(backup()).toBeUndefined()
+  })
+
+  it('puts everything back when something fails', () => {
+    setUp()
+    // Not a folder, so the caches cannot move into it
+    write('tools')
+    rmSync(at('data/heroic/tools'), { recursive: true })
+    expect(() => sortHeroicFolder(root)).toThrow()
+    expect(read('data/heroic/store_cache/gog_playtime_sync_queue.json')).toBe(
+      'queue'
+    )
+    expect(read('data/heroic/store/config.json')).toBe('own')
+    expect(existsSync(at('data/heroic.unfinished'))).toBe(false)
   })
 })
 

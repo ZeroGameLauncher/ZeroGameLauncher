@@ -1,8 +1,8 @@
 import { existsSync } from 'graceful-fs'
 import { join } from 'path'
-import { app, session } from 'electron'
 
 import { STORE_DOMAINS } from 'common/utils'
+import { pagesSession, partitionsPath } from 'backend/browser_data'
 import { logWarning, LogPrefix } from 'backend/logger'
 
 /**
@@ -18,13 +18,13 @@ export async function cleanStorePages() {
     steam: [STORE_DOMAINS.steam, 'steamcommunity.com'],
     other: []
   }
-  const folder = join(app.getPath('sessionData'), 'Partitions')
+  const folder = partitionsPath()
 
   await Promise.all(
     Object.entries(domains)
       .filter(([name]) => existsSync(join(folder, name)))
       .map(async ([name, keep]) => {
-        const pages = session.fromPartition(`persist:${name}`)
+        const pages = pagesSession(name)
         try {
           await pages.clearData({
             dataTypes: [

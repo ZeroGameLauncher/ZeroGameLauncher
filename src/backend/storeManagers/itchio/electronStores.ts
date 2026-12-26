@@ -12,5 +12,5 @@ export const libraryStore = new CacheStore<GameInfo[], 'library'>(
 )
 
 export const configStore = new TypeCheckedStoreBackend('itchioConfigStore', {
-  cwd: 'itchio_store'
+  cwd: 'stores/itchio_store'
 })

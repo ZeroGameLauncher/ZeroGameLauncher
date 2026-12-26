@@ -4,13 +4,13 @@ import { GameInfo } from 'common/types'
 import { HumbleLibraryItem } from 'common/types/humble_bundle'
 
 export const configStore = new TypeCheckedStoreBackend('humbleConfigStore', {
-  cwd: 'humble_bundle_store'
+  cwd: 'stores/humble_bundle_store'
 })
 
 export const installedStore = new TypeCheckedStoreBackend(
   'humbleBundleInstalledStore',
   {
-    cwd: 'humble_bundle_installed'
+    cwd: 'stores/humble_bundle_installed'
   }
 )
 

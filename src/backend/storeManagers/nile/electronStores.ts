@@ -10,5 +10,5 @@ export const libraryStore = new CacheStore<GameInfo[], 'library'>(
 )
 
 export const configStore = new TypeCheckedStoreBackend('nileConfigStore', {
-  cwd: 'nile_store'
+  cwd: 'stores/nile_store'
 })

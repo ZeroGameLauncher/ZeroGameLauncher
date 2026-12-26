@@ -1,5 +1,5 @@
 import { mapLimit } from 'backend/utils/with_timeout'
-import { session } from 'electron'
+import { pagesSession } from 'backend/browser_data'
 import {
   HumbleActionIds,
   HumbleDownloadVariant,
@@ -19,8 +19,7 @@ import {
 } from './flight'
 import { configStore } from './electronStores'
 
-export const humbleSession = () =>
-  session.fromPartition('persist:humble-bundle')
+export const humbleSession = () => pagesSession('humble-bundle')
 
 async function fetchText(url: string, init?: RequestInit): Promise<string> {
   const response = await humbleSession().fetch(url, init)

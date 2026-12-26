@@ -90,7 +90,7 @@ type Queue = typeof import('../downloadqueue')
 let dm: Queue
 
 beforeEach(async () => {
-  new Store({ cwd: 'store', name: 'download-manager' }).clear()
+  new Store({ cwd: 'settings', name: 'download-manager' }).clear()
   pending.clear()
   jest.resetModules()
   // Fresh registry: refetch the mocks.
@@ -398,7 +398,7 @@ describe('GOG redistributables', () => {
 
   it('drops duplicated redist entries left in the queue', async () => {
     const { default: Store } = await import('electron-store')
-    new Store({ cwd: 'store', name: 'download-manager' }).set('queue', [
+    new Store({ cwd: 'settings', name: 'download-manager' }).set('queue', [
       element('gog-redist', 'update', 'gog', 'windows'),
       element('gog-game', 'install', 'gog', 'windows'),
       element('gog-redist', 'update', 'gog', 'windows')

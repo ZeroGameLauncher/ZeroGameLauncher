@@ -13,8 +13,8 @@ import { pathToFileURL } from 'node:url'
 
 const root = join(process.env.RUNNER_TEMP, 'profile', 'Zero')
 cpSync(resolve(process.argv[2]), root, { recursive: true })
-const data = join(root, 'data', 'heroic')
-for (const dir of ['sideload_apps', 'store'])
+const data = join(root, 'data')
+for (const dir of ['stores/sideload_apps', 'settings'])
   mkdirSync(join(data, dir), { recursive: true })
 copyFileSync('src/frontend/assets/fallback_card.png', join(root, 'cover.jpg'))
 const cover = pathToFileURL(join(root, 'cover.jpg')).href
@@ -33,10 +33,10 @@ const games = Array.from({ length: 1500 }, (_, n) => ({
   canRunOffline: true
 }))
 writeFileSync(
-  join(data, 'sideload_apps', 'library.json'),
+  join(data, 'stores', 'sideload_apps', 'library.json'),
   JSON.stringify({ games })
 )
-writeFileSync(join(data, 'store', 'config.json'), '{"skipVcRuntime": true}')
+writeFileSync(join(data, 'settings', 'config.json'), '{"skipVcRuntime": true}')
 
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms))
 const start = Date.now()
@@ -166,7 +166,7 @@ await evaluate(
 times.push(`scrolled in ${((Date.now() - before) / 1000).toFixed(1)} s`)
 await stop('backend, scrolling', backend)
 await stop('interface, scrolling', page)
-const log = readFileSync(join(root, 'data', 'logs', 'zero.log'), 'utf8').split(
+const log = readFileSync(join(root, 'tools', 'logs', 'zero.log'), 'utf8').split(
   /\r?\n/
 )
 note('timeline', [

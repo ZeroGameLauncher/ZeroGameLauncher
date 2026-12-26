@@ -73,7 +73,7 @@ class LibraryStore<KeyType extends string> {
 }
 
 export const configStore = new TypeCheckedStoreFrontend('configStore', {
-  cwd: 'store'
+  cwd: 'settings'
 })
 
 export const libraryStore = new LibraryStore<'library'>('legendary_library')
@@ -81,7 +81,7 @@ export const libraryStore = new LibraryStore<'library'>('legendary_library')
 export const wineDownloaderInfoStore = new TypeCheckedStoreFrontend(
   'wineDownloaderInfoStore',
   {
-    cwd: 'store',
+    cwd: 'settings',
     name: 'wine-downloader-info'
   }
 )
@@ -90,24 +90,24 @@ export const gogLibraryStore = new LibraryStore<'games'>('gog_library')
 export const gogInstalledGamesStore = new TypeCheckedStoreFrontend(
   'gogInstalledGamesStore',
   {
-    cwd: 'gog_store',
+    cwd: 'stores/gog_store',
     name: 'installed'
   }
 )
 export const gogConfigStore = new TypeCheckedStoreFrontend('gogConfigStore', {
-  cwd: 'gog_store'
+  cwd: 'stores/gog_store'
 })
 
 export const zoomLibraryStore = new LibraryStore<'games'>('zoom_library')
 export const zoomInstalledGamesStore = new TypeCheckedStoreFrontend(
   'zoomInstalledGamesStore',
   {
-    cwd: 'zoom_store',
+    cwd: 'stores/zoom_store',
     name: 'installed'
   }
 )
 export const zoomConfigStore = new TypeCheckedStoreFrontend('zoomConfigStore', {
-  cwd: 'zoom_store'
+  cwd: 'stores/zoom_store'
 })
 export const humbleBundleLibraryStore = new LibraryStore<'games'>(
   'humble_bundle_library'
@@ -115,7 +115,7 @@ export const humbleBundleLibraryStore = new LibraryStore<'games'>(
 export const humbleBundleConfigStore = new TypeCheckedStoreFrontend(
   'humbleConfigStore',
   {
-    cwd: 'humble_bundle_store'
+    cwd: 'stores/humble_bundle_store'
   }
 )
 
@@ -123,44 +123,44 @@ export const steamLibraryStore = new LibraryStore<'games'>('steam_library')
 export const steamInstalledGamesStore = new TypeCheckedStoreFrontend(
   'steamInstalledGamesStore',
   {
-    cwd: 'steam_store',
+    cwd: 'stores/steam_store',
     name: 'installed'
   }
 )
 export const steamConfigStore = new TypeCheckedStoreFrontend(
   'steamConfigStore',
   {
-    cwd: 'steam_store'
+    cwd: 'stores/steam_store'
   }
 )
 
 export const nileLibraryStore = new LibraryStore<'library'>('nile_library')
 export const nileConfigStore = new TypeCheckedStoreFrontend('nileConfigStore', {
-  cwd: 'nile_store'
+  cwd: 'stores/nile_store'
 })
 
 export const itchioLibraryStore = new LibraryStore<'library'>('itchio_library')
 export const itchioConfigStore = new TypeCheckedStoreFrontend(
   'itchioConfigStore',
   {
-    cwd: 'itchio_store'
+    cwd: 'stores/itchio_store'
   }
 )
 
 export const timestampStore = new TypeCheckedStoreFrontend('timestampStore', {
-  cwd: 'store',
+  cwd: 'settings',
   name: 'timestamp'
 })
 
 export const sideloadLibrary = new TypeCheckedStoreFrontend('sideloadedStore', {
-  cwd: 'sideload_apps',
+  cwd: 'stores/sideload_apps',
   name: 'library'
 })
 
 export const downloadManagerStore = new TypeCheckedStoreFrontend(
   'downloadManager',
   {
-    cwd: 'store',
+    cwd: 'settings',
     name: 'download-manager'
   }
 )
@@ -168,7 +168,7 @@ export const downloadManagerStore = new TypeCheckedStoreFrontend(
 export const gameOverridesStore = new TypeCheckedStoreFrontend(
   'gameOverridesStore',
   {
-    cwd: 'store',
+    cwd: 'settings',
     name: 'game-overrides'
   }
 )

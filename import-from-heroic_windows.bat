@@ -60,6 +60,11 @@ try {
   Write-Host ''
   Write-Host "DONE. $count files copied from Heroic to Zero." -ForegroundColor Green
   Write-Host 'Start Zero.exe. You do not need to run this file again.' -ForegroundColor Green
+  if (Test-Path -LiteralPath (Join-Path $data 'settings')) {
+    Write-Host ''
+    Write-Host 'Zero already had data. Its next start replaces it, and keeps the old data in'
+    Write-Host "a folder named data.backup next to $data"
+  }
   if ($backup) {
     Write-Host ''
     Write-Host 'Zero already had data. It was replaced, and the old data was kept in:'

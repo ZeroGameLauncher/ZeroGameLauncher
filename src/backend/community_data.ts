@@ -11,14 +11,14 @@ import type {
 import { storeMap } from 'common/utils'
 import { backendEvents } from 'backend/backend_events'
 import { isMac, isWindows } from 'backend/constants/environment'
-import { appFolder } from 'backend/constants/paths'
+import { toolsPath } from 'backend/constants/paths'
 import { logDebug, logInfo, LogPrefix, logWarning } from 'backend/logger'
 import { runOnceWhenOnline } from 'backend/online_monitor'
 import { axiosClient } from 'backend/utils'
 
 const RAW_GITHUB = 'https://raw.githubusercontent.com'
-const fixesPath = join(appFolder, 'known_fixes.json')
-const anticheatDataPath = join(appFolder, 'areweanticheatyet.json')
+const fixesPath = join(toolsPath, 'known_fixes.json')
+const anticheatDataPath = join(toolsPath, 'areweanticheatyet.json')
 
 /** Learns the latest versions of wine/proton/gptk and of the files below */
 export const fetchLatestReleases = () => {

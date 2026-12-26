@@ -24,6 +24,7 @@ const userData = join(tmpRoot, 'userData')
 
 jest.mock('backend/constants/paths', () => ({
   appFolder,
+  storesPath: appFolder,
   userDataPath: userData,
   configPath: join(appFolder, 'config.json'),
   gamesConfigPath: join(appFolder, 'GamesConfig'),
@@ -138,13 +139,13 @@ describe('exportBackup', () => {
       game1: { winePrefix: '/custom' }
     })
     write(join(appFolder, 'GamesConfig', 'game2.json'))
-    write(join(appFolder, 'fixes', 'game1-epic.json'))
+    write(join(userData, 'settings', 'fixes', 'game1-epic.json'))
     for (const name of ['user', 'installed', 'itchio', 'sideload']) {
       write(join(userData, `${name}.json`))
     }
     write(join(userData, 'metadata', 'game1.json'))
     write(join(userData, 'token'))
-    write(join(userData, 'store', 'wine-downloader-info.json'), {
+    write(join(userData, 'settings', 'wine-downloader-info.json'), {
       'wine-releases': [{ isInstalled: true }, { isInstalled: false }]
     })
   })

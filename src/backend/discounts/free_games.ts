@@ -89,7 +89,9 @@ async function getFreeGames(): Promise<FreeGame[]> {
   return (await cached.games).filter(({ until }) => !until || until >= today)
 }
 
-const seenStore = new CacheStore<string[]>('free_giveaways', null)
+const seenStore = new CacheStore<string[]>('free_giveaways', null, {
+  isUserData: true
+})
 
 /** Shows a notification for every game which was not there the last time */
 async function checkFreeGames(isSilent = false) {

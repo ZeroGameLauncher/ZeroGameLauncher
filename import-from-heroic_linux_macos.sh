@@ -80,6 +80,9 @@ find "$dst" -type f -name '*.json' -exec grep -lF "$src/" {} + |
 
 printf '\nDONE. %s files copied from Heroic to Zero.\n' "$(find "$dst" -type f | wc -l | tr -d ' ')"
 echo 'Start Zero. You do not need to run this file again.'
+if [ -d "$data/settings" ]; then
+  printf '\nZero already had data. Its next start replaces it, and keeps the old data in\na folder named data.backup next to %s\n' "$data"
+fi
 if [ -n "$backup" ]; then
   printf '\nZero already had data. It was replaced, and the old data was kept in:\n  %s\n' "$backup"
 fi

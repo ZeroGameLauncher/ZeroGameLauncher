@@ -67,7 +67,7 @@ const renderers = () => processes('--type=renderer').length
 function fail(text) {
   const running = processes().map(({ command }) => command.slice(0, 300))
   note('error', `${text}\nrunning:\n${running.join('\n')}`)
-  const logs = join(data, 'logs')
+  const logs = join(root, 'tools', 'logs')
   if (existsSync(logs)) {
     for (const name of readdirSync(logs, { recursive: true })) {
       if (!name.endsWith('.log')) continue
@@ -187,6 +187,7 @@ writeFileSync(
 )
 // What a crash on another computer leaves behind
 symlinkSync('another-computer-1', join(data, 'heroic', 'SingletonLock'))
+symlinkSync('another-computer-1', join(data, 'SingletonLock'))
 /** Every start adds a line with the number of interface processes */
 const starts = () =>
   existsSync(marker) ? readFileSync(marker, 'utf-8').trim().split('\n') : []
@@ -235,6 +236,15 @@ for (const name of names) {
     note('notice', `${name} needs a newer system than this one`)
   }
 }
+
+// The login of a store page belongs to the user, unlike the caches of Zero
+await inInterface(
+  `document.body.insertAdjacentHTML('beforeend', '<webview partition="persist:ci" src="data:text/html,ok"></webview>')`
+)
+await waitFor(20, 'a store page does not use the data folder', () =>
+  existsSync(join(data, 'browser/Partitions/ci'))
+)
+note('notice', 'ok  store pages keep their logins in the data folder')
 
 // 3. Minimizing ends the interface, opening Zero brings it back
 await inInterface('window.api.minimizeWindow()')
@@ -345,6 +355,22 @@ if (!isMac) {
   if (!stderr.includes('cannot use this folder')) fail(`no message: ${stderr}`)
   note('notice', 'ok  a folder that cannot be used gives a message')
 }
+
+// The old folder was sorted
+if (existsSync(join(data, 'heroic'))) fail('the old folder was not sorted')
+for (const file of ['stores/sideload_apps/library.json', 'settings']) {
+  if (!existsSync(join(data, file))) fail(`${file} is not at its new place`)
+}
+const list = (folder) => (existsSync(folder) ? readdirSync(folder) : [])
+const browser = join(data, 'browser')
+const caches = [...list(data), ...list(browser)].filter((name) =>
+  name.endsWith('Cache')
+)
+if (caches.length) fail(`caches in data: ${caches}`)
+note(
+  'notice',
+  `data: ${list(data)}\nbrowser: ${list(browser)}\ntools: ${list(join(root, 'tools'))}\ntools/browser: ${list(join(root, 'tools/browser'))}`
+)
 
 // 8. Nothing written outside the folder
 const leaks = [

@@ -1,18 +1,18 @@
 import { existsSync } from 'graceful-fs'
 import { join } from 'path'
 import { app } from 'electron'
-import { appFolder, configPath, gamesConfigPath } from 'backend/constants/paths'
+import { configPath, gamesConfigPath } from 'backend/constants/paths'
 import { GlobalConfig } from 'backend/config'
 
 const userData = () => app.getPath('userData')
 
-const storeDir = () => join(userData(), 'store')
+const storeDir = () => join(userData(), 'settings')
 
 export const sourcePaths = {
   globalConfig: () => configPath,
   gamesConfigDir: () => gamesConfigPath,
   // Keep the legacy directory available for older backups.
-  fixesDir: () => join(appFolder, 'fixes'),
+  fixesDir: () => join(storeDir(), 'fixes'),
   customThemesDir: () => {
     const { customThemesPath } = GlobalConfig.get().getSettings()
     return customThemesPath && existsSync(customThemesPath)
