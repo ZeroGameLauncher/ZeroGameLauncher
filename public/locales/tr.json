@@ -99,6 +99,7 @@
           "unreachable": "Epic sunucularına ulaşılamıyor. İnternet bağlantınızı kontrol edip daha sonra yeniden deneyin. Ayrıntılar günlükte."
         },
         "steam": {
+          "not-ready": "Steam başlamadı veya oturum açmadı, bu yüzden oyun başlatılmadı. Steam'i açıp oturum açın, sonra tekrar deneyin. Ayarlardan \"{{option}}\" seçeneğini de kapatabilirsiniz.",
           "running": "Steam çalışıyor. Steam'i kapatıp tekrar deneyin, ya da Steam çalışırken Zero'nun kısayolları yönetebilmesi için Steam'i bir kez yeniden başlatın.",
           "running-gamemode": "Zero'nun bu cihazdaki kısayolları yönetebilmesi için tek seferliğine Steam'in yeniden başlatılması gerekiyor. Steam'i yeniden başlatıp tekrar deneyin.",
           "language-change": "{{game}} dili değiştirilemedi",

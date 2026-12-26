@@ -98,6 +98,7 @@
           "unreachable": "Nie można połączyć się z serwerami Epic. Sprawdź połączenie z internetem i spróbuj ponownie później. Szczegóły znajdziesz w logu."
         },
         "steam": {
+          "not-ready": "Steam nie uruchomił się lub nie zalogował, więc gra nie została uruchomiona. Otwórz Steam, zaloguj się i spróbuj ponownie. Możesz też wyłączyć „{{option}}” w ustawieniach.",
           "running": "Uruchomiono Steama. Zamknij go i spróbuj ponownie bądź zrestartuj Steama, aby pozwolić Zero na zarządzanie skrótami, gdy Steam jest uruchomiony.",
           "running-gamemode": "Zanim Zero będzie w stanie zarządzać skrótami Steama na tym urządzeniu, konieczny jest jednorazowy restart Steama. Wykonaj tę czynność i spróbuj ponownie.",
           "language-change": "Nie udało się zmienić języka: {{game}}",

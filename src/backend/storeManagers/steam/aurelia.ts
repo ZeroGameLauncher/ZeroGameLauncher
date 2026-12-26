@@ -388,10 +388,10 @@ export function hasAureliaSession(): boolean {
 }
 
 /** What Steam keeps in the registry on Windows, like where it is installed */
-export function readSteamValue(name: string): string | undefined {
+export function readSteamValue(name: string, subkey = ''): string | undefined {
   const { stdout } = spawnSync(
     'reg',
-    ['query', 'HKCU\\Software\\Valve\\Steam', '/v', name],
+    ['query', `HKCU\\Software\\Valve\\Steam${subkey}`, '/v', name],
     { encoding: 'utf-8', windowsHide: true }
   )
   return stdout?.match(/REG_\w+\s+(.+)/)?.[1].trim()

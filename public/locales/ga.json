@@ -90,6 +90,7 @@
         },
         "moving": "Earráid ag Bogadh Cluiche {{error}}",
         "steam": {
+          "not-ready": "Níor thosaigh Steam nó níor shínigh sé isteach, mar sin níor tosaíodh an cluiche. Oscail Steam, sínigh isteach agus bain triail eile as. Is féidir leat \"{{option}}\" a mhúchadh sna socruithe freisin.",
           "running": "Tá Steam ag rith. Dún Steam agus déan iarracht arís, nó athsheol Steam uair amháin chun ligean do Zero na aicearraí a bhainistiú agus Steam ag rith.",
           "running-gamemode": "Caithfear Steam a atosú uair amháin sula mbeidh Zero in ann aicearraí Steam a bhainistiú ar an bhfeiste seo. Atosaigh Steam agus bain triail as arís.",
           "exe-not-found": "Níor aimsíodh comhad inrite an chluiche ag {{path}}",

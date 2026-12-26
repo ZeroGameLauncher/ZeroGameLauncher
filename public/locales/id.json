@@ -111,6 +111,7 @@
           }
         },
         "steam": {
+          "not-ready": "Steam tidak berjalan atau tidak masuk, jadi game tidak dimulai. Buka Steam, masuk, lalu coba lagi. Anda juga dapat mematikan \"{{option}}\" di pengaturan.",
           "running": "Steam sedang berjalan. Tutup Steam dan coba lagi, atau mulai ulang Steam satu kali agar Zero dapat mengelola pintasan saat Steam berjalan.",
           "running-gamemode": "Steam perlu dimulai ulang satu kali agar Zero dapat mengelola pintasan Steam di perangkat ini. Mulai ulang Steam dan coba lagi.",
           "exe-not-found": "Berkas program gim tidak ditemukan di {{path}}",

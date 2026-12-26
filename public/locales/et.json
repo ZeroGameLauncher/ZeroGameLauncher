@@ -99,6 +99,7 @@
           "unreachable": "Epicu serveritega ei saa ühendust. Kontrolli internetiühendust ja proovi hiljem uuesti. Üksikasjad on logis."
         },
         "steam": {
+          "not-ready": "Steam ei käivitunud või ei loginud sisse, seega mängu ei käivitatud. Ava Steam, logi sisse ja proovi uuesti. Võid ka seadetes „{{option}}“ välja lülitada.",
           "running": "Steam töötab. Sulgege Steam ja proovige uuesti, või taaskäivitage Steam ühe korra, et Zero saaks hallata otseteid samal ajal, kui Steam töötab.",
           "running-gamemode": "Peate Steami ühe korra taaskäivitama, et Zero saaks sellel seadmel Steami otseteid hallata. Taaskäivitage Steam ja proovige uuesti.",
           "language-change": "Ei suutnud {{game}} keelt vahetada",

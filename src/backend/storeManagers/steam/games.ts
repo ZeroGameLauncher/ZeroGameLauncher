@@ -54,7 +54,8 @@ import {
   ensureSteamWineRunner,
   scheduleSteamWineStop
 } from './launch_options'
-import { keepSteamFor } from './host_steam'
+import { createAbortController } from 'backend/utils/aborthandler'
+import { openSteamFor } from './host_steam'
 import { userHome } from 'backend/constants/paths'
 import {
   syncDirectionFromArg,
@@ -1620,9 +1621,23 @@ export default class SteamGame implements Game {
       await logWriter.logInfo('Steam Cloud sync skipped (disabled or offline)')
     }
 
-    this.sendStatus('playing')
-
     const startSteam = await this.shouldStartSteam()
+    if (startSteam) {
+      await logWriter.logInfo('Starting Steam, this game needs it')
+      const { signal } = createAbortController(this.id)
+      const isReady = await openSteamFor(this.id, signal)
+      if (signal.aborted) {
+        launchCleanup(prep.rpcClient)
+        return false
+      }
+      if (!isReady) {
+        return abortLaunch(
+          t('box.error.steam.not-ready', { option: t('setting.start-steam') })
+        )
+      }
+    }
+
+    this.sendStatus('playing')
 
     // Host and in-Wine Steam own presence
     const hidePresence =
@@ -1685,16 +1700,14 @@ export default class SteamGame implements Game {
         if (!launched) return false
       } else {
         const playCommand = ['play', this.id, '--json']
-        if (target) {
+        if (startSteam) {
+          // Not with the flags of the target, they can say to go without Steam
+          playCommand.push('--platform', 'windows', '--steam-mode', 'host')
+        } else if (target) {
           // Target flags pick build and Steam mode
           await logWriter.logInfo(`Launch target: ${target.id}`)
           playCommand.push(...(await this.applyPlatformPin(target, logWriter)))
         }
-        if (startSteam && !playCommand.includes('--steam')) {
-          await logWriter.logInfo('Starting Steam, this game needs it')
-          playCommand.push('--steam')
-        }
-        if (startSteam) keepSteamFor(this.id)
         const { wineVersion } = gameSettings
         if (usesProton && wineVersion?.type === 'proton' && wineVersion.bin) {
           playCommand.push('--proton', dirname(wineVersion.bin))

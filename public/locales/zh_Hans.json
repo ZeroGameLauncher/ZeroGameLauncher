@@ -99,6 +99,7 @@
           "unreachable": "无法连接 Epic 服务器。请检查网络连接，稍后再试。详细信息见日志。"
         },
         "steam": {
+          "not-ready": "Steam 未能启动或登录，因此没有启动游戏。请打开 Steam 并登录，然后重试。你也可以在设置中关闭“{{option}}”。",
           "running": "Steam 正在运行。请退出 Steam 后重试，或者重启一次 Steam，以便 Zero 在 Steam 运行时管理游戏快捷方式。",
           "running-gamemode": "Zero 需要重启一次 Steam 才能管理此设备上的 Steam 快捷方式。请重启 Steam 后重试。",
           "exe-not-found": "当前路径 {{path}} 未找到游戏可执行文件",

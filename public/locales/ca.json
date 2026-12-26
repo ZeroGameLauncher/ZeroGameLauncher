@@ -98,6 +98,7 @@
           "unreachable": "No es pot contactar amb els servidors d'Epic. Comprova la connexió a internet i torna-ho a provar més tard. Els detalls són al registre."
         },
         "steam": {
+          "not-ready": "Steam no s'ha iniciat o no ha iniciat la sessió, així que el joc no s'ha iniciat. Obre Steam, inicia la sessió i torna-ho a provar. També pots desactivar «{{option}}» a la configuració.",
           "running": "Steam s'està executant. Tanca'l i torna a provar-ho, o reinicia'l una vegada per a permetre que el Zero gestioni les dreceres mentre Steam s'executa.",
           "running-gamemode": "Cal un reinici puntual del Steam abans que el Zero pugui gestionar les dreceres de Steam en el dispositiu. Reinicia Steam i torna a provar-ho.",
           "exe-not-found": "No s'ha trobat l'executable del joc a {{path}}",

@@ -98,6 +98,7 @@
           "unreachable": "Epics servere kan ikke nås. Sjekk internettforbindelsen og prøv igjen senere. Detaljene står i loggen."
         },
         "steam": {
+          "not-ready": "Steam startet ikke eller logget ikke inn, så spillet ble ikke startet. Åpne Steam, logg inn og prøv igjen. Du kan også slå av «{{option}}» i innstillingene.",
           "running": "Steam kjører. Lukk Steam og prøv igjen, eller start Steam på nytt en gang for å la Zero håndtere snarveier mens Steam kjører.",
           "running-gamemode": "Steam må startes på nytt en gang før Zero kan håndtere Steam-snarveier på denne enheten. Start Steam på nytt og prøv igjen.",
           "exe-not-found": "Spillets kjørbare fil ble ikke funnet på {{path}}",

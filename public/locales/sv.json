@@ -110,6 +110,7 @@
           }
         },
         "steam": {
+          "not-ready": "Steam startade inte eller loggade inte in, så spelet startades inte. Öppna Steam, logga in och försök igen. Du kan också stänga av ”{{option}}” i inställningarna.",
           "running": "Steam körs. Stäng Steam och försök igen, eller starta om Steam en gång så att Zero kan hantera genvägar medan Steam körs.",
           "running-gamemode": "Steam måste startas om en gång innan Zero kan hantera Steam-genvägar på den här enheten. Starta om Steam och försök igen.",
           "exe-not-found": "Spelets körbara fil hittades inte på {{path}}",

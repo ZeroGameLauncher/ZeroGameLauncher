@@ -105,6 +105,7 @@
           "language-change": "無法變更 {{game}} 的語言",
           "language-change-unknown": "Aurelia 未提供原因。詳細資訊請見 Steam 日誌。",
           "no-windows-build": "這款 Steam 遊戲沒有可啟動的 Windows 項目。",
+          "not-ready": "Steam 未能啟動或登入，因此沒有啟動遊戲。請開啟 Steam 並登入，然後再試一次。你也可以在設定中關閉「{{option}}」。",
           "wine-not-ready": "此遊戲的 Wine 設定不正確。",
           "running": "Steam 正在執行。請關閉 Steam 後再試一次，或重新啟動 Steam 一次，讓 Zero 能在 Steam 執行時管理捷徑。",
           "running-gamemode": "Zero 要在此裝置上管理 Steam 捷徑，必須先重新啟動 Steam 一次。請重新啟動 Steam 後再試一次。"

@@ -114,6 +114,7 @@
           "language-change": "Impossibile cambiare la lingua di {{game}}",
           "language-change-unknown": "Aurelia non ha indicato il motivo. Il log di Steam contiene i dettagli.",
           "no-windows-build": "Questo gioco Steam non ha una voce di avvio per Windows.",
+          "not-ready": "Steam non si è avviato o non ha effettuato l'accesso, quindi il gioco non è stato avviato. Apri Steam, accedi e riprova. Puoi anche disattivare \"{{option}}\" nelle impostazioni.",
           "wine-not-ready": "Wine non è configurato correttamente per questo gioco.",
           "running": "Steam è in esecuzione. Chiudilo e riprova, oppure riavvia Steam una volta per permettere a Zero di gestire i collegamenti mentre Steam è aperto.",
           "running-gamemode": "Prima che Zero possa gestire i collegamenti di Steam su questo dispositivo, Steam va riavviato una volta. Riavvia Steam e riprova."

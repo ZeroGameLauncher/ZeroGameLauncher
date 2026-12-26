@@ -99,6 +99,7 @@
           "unreachable": "Az Epic szerverei nem érhetők el. Ellenőrizd az internetkapcsolatot, és próbáld újra később. A részletek a naplóban vannak."
         },
         "steam": {
+          "not-ready": "A Steam nem indult el vagy nem jelentkezett be, ezért a játék nem indult el. Nyisd meg a Steamet, jelentkezz be, és próbáld újra. A „{{option}}” beállítást ki is kapcsolhatod.",
           "running": "A Steam fut. Zárd be és próbáld újra, vagy indítsd újra egyszer, hogy a Zero futás közben is kezelni tudja a parancsikonokat.",
           "running-gamemode": "A Steam egyszeri újraindítása szükséges, mielőtt a Zero kezelhetné a Steam-parancsikonokat ezen az eszközön. Indítsd újra a Steamet, majd próbáld újra.",
           "language-change": "Nem sikerült megváltoztatni a(z) {{game}} nyelvét",

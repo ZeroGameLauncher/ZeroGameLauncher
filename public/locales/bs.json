@@ -100,6 +100,7 @@
           "language-change": "Nije moguće promijeniti jezik igre {{game}}",
           "language-change-unknown": "Aurelia nije navela razlog. Detalji su u Steamovu zapisniku.",
           "no-windows-build": "Ova Steam igra nema stavku za pokretanje na Windowsu.",
+          "not-ready": "Steam se nije pokrenuo ili prijavio, pa igra nije pokrenuta. Otvorite Steam i prijavite se, zatim pokušajte ponovo. Možete i isključiti \"{{option}}\" u postavkama.",
           "wine-not-ready": "Wine nije ispravno postavljen za ovu igru.",
           "running": "Steam je pokrenut. Zatvori Steam i pokušaj ponovo ili ga jednom ponovo pokreni da Zero može upravljati prečicama dok Steam radi.",
           "running-gamemode": "Potrebno je jednom ponovo pokrenuti Steam prije nego što Zero može upravljati Steam prečicama na ovom uređaju. Ponovo pokreni Steam i pokušaj opet."

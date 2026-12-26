@@ -86,6 +86,7 @@
           "language-change": "De taal van {{game}} kon niet worden gewijzigd",
           "language-change-unknown": "Aurelia gaf geen reden op. Het Steam-logboek bevat details.",
           "no-windows-build": "Deze Steam-game heeft geen startoptie voor Windows.",
+          "not-ready": "Steam is niet gestart of niet ingelogd, dus de game is niet gestart. Open Steam, log in en probeer het opnieuw. Je kunt ook \"{{option}}\" uitzetten in de instellingen.",
           "wine-not-ready": "Wine is niet goed ingesteld voor deze game.",
           "running": "Steam is actief. Sluit Steam en probeer het opnieuw, of herstart Steam één keer zodat Zero snelkoppelingen kan beheren terwijl Steam actief is.",
           "running-gamemode": "Steam moet één keer worden herstart voordat Zero de Steam-snelkoppelingen op dit apparaat kan beheren. Herstart Steam en probeer het opnieuw."

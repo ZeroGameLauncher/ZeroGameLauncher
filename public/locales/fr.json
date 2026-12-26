@@ -98,6 +98,7 @@
           "unreachable": "Les serveurs d'Epic sont injoignables. Vérifiez votre connexion Internet et réessayez plus tard. Les détails sont dans le rapport."
         },
         "steam": {
+          "not-ready": "Steam n'a pas démarré ou ne s'est pas connecté, le jeu n'a donc pas été lancé. Ouvrez Steam, connectez-vous, puis réessayez. Vous pouvez aussi désactiver « {{option}} » dans les paramètres.",
           "running": "Steam est en fonctionnement. Fermer Steam et réessayer, ou relancer Steam pour permettre à Zero de gérer les raccourcis lorsque Steam fonctionne.",
           "running-gamemode": "Un unique redémarrage de Steam est nécessaire pour que Zero puisse gérer les raccourcis Steam sur cet appareil. Redémarrer Steam et réessayez.",
           "exe-not-found": "L'exécutable du jeu est introuvable dans {{path}}",

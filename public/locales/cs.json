@@ -98,6 +98,7 @@
           "unreachable": "Servery Epicu nejsou dostupné. Zkontrolujte připojení k internetu a zkuste to později. Podrobnosti jsou v protokolu."
         },
         "steam": {
+          "not-ready": "Steam se nespustil nebo nepřihlásil, proto hra nebyla spuštěna. Otevřete Steam, přihlaste se a zkuste to znovu. Můžete také vypnout „{{option}}“ v nastavení.",
           "running": "Steam je spuštěn. Zavřete Steam a zkuste to znovu, nebo Steam jednou restartujte, aby mohl Zero spravovat zástupce i při spuštěném Steamu.",
           "running-gamemode": "Aby aplikace Zero mohla spravovat zástupce Steamu na tomto zařízení, je nutné Steam jednou restartovat. Restartujte Steam a zkuste to znovu.",
           "exe-not-found": "Spustitelný soubor hry nebyl nalezen v {{path}}",

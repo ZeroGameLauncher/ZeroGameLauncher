@@ -64,6 +64,7 @@
           }
         },
         "steam": {
+          "not-ready": "Steam nepasileido arba neprisijungė, todėl žaidimas nebuvo paleistas. Atidarykite Steam, prisijunkite ir bandykite dar kartą. Taip pat galite nustatymuose išjungti „{{option}}“.",
           "running": "„Steam“ veikia. Uždarykite „Steam“ ir bandykite dar kartą, arba iš naujo paleiskite „Steam“ vienam kartui, kad „Zero“ galėtų valdyti nuorodas, kol jis veikia.",
           "exe-not-found": "Žaidimo vykdomasis failas nerastas: {{path}}",
           "language-change": "Nepavyko pakeisti „{{game}}“ kalbos",

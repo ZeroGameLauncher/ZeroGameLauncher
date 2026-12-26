@@ -98,6 +98,7 @@
           "unreachable": "Die Server von Epic sind nicht erreichbar. Prüfe deine Internetverbindung und versuche es später erneut. Einzelheiten stehen im Log."
         },
         "steam": {
+          "not-ready": "Steam wurde nicht gestartet oder nicht angemeldet, daher wurde das Spiel nicht gestartet. Öffne Steam, melde dich an und versuche es erneut. Du kannst auch „{{option}}“ in den Einstellungen ausschalten.",
           "running": "Steam ist derzeit geöffnet. Schließen Sie Steam und versuchen Sie es erneut, oder starten Sie Steam einmal neu, damit Zero die Verknüpfungen verwalten kann, während Steam läuft.",
           "running-gamemode": "Bevor Zero die Steam-Verknüpfungen auf diesem Gerät verwalten kann, muss Steam einmal neu gestartet werden. Starte Steam neu und versuche es erneut.",
           "language-change": "Die Sprache von {{game}} konnte nicht geändert werden",

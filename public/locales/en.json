@@ -111,6 +111,7 @@
           "language-change": "Could not change the language of {{game}}",
           "language-change-unknown": "Aurelia gave no reason. The Steam log has details.",
           "no-windows-build": "This Steam game has no Windows launch entry to start.",
+          "not-ready": "Steam did not start or sign in, so the game was not started. Open Steam and sign in, then try again. You can also turn off \"{{option}}\" in the settings.",
           "running": "Steam is running. Close Steam and try again, or restart Steam once to let Zero manage shortcuts while Steam is running.",
           "running-gamemode": "A one-time Steam restart is required before Zero can manage Steam shortcuts on this device. Restart Steam and try again.",
           "wine-not-ready": "Wine is not configured correctly for this game."

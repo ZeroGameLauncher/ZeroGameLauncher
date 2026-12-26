@@ -99,6 +99,7 @@
           "unreachable": "Non se pode contactar cos servidores de Epic. Comproba a conexión a Internet e téntao de novo máis tarde. Os detalles están no rexistro."
         },
         "steam": {
+          "not-ready": "Steam non se iniciou ou non iniciou sesión, polo que o xogo non se iniciou. Abre Steam, inicia sesión e téntao de novo. Tamén podes desactivar «{{option}}» nos axustes.",
           "running": "Steam estase a executar. Cerre Steam e inténteo de novo, o reinicie Steam para permitir que Zero administre os ataxos mentres Steam execútase.",
           "running-gamemode": "Un reinicio de Steam é precisado antes de que Zero poda manexar os seus ataxos. Reinicie Steam e inténteo de novo.",
           "exe-not-found": "Non se atopou o executable do xogo en {{path}}",

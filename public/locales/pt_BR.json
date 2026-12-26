@@ -114,6 +114,7 @@
           "language-change": "Não foi possível mudar o idioma de {{game}}",
           "language-change-unknown": "O Aurelia não informou o motivo. O log da Steam tem os detalhes.",
           "no-windows-build": "Este jogo da Steam não tem uma opção de inicialização para Windows.",
+          "not-ready": "O Steam não iniciou ou não fez login, por isso o jogo não foi iniciado. Abra o Steam, faça login e tente de novo. Você também pode desativar \"{{option}}\" nas configurações.",
           "wine-not-ready": "O Wine não está configurado corretamente para este jogo.",
           "running": "A Steam está em execução. Feche-a e tente novamente, ou reinicie a Steam uma vez para que o Zero possa gerenciar os atalhos com ela aberta.",
           "running-gamemode": "É preciso reiniciar a Steam uma vez para que o Zero possa gerenciar os atalhos dela neste dispositivo. Reinicie a Steam e tente novamente."
