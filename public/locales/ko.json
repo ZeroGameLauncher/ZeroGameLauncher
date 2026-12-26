@@ -1951,7 +1951,21 @@
       "summaryProperty": "속성",
       "validating": "확인 중...",
       "wizard-title": "Zero 백업 가져오기",
-      "next": "다음"
+      "next": "다음",
+      "heroic": {
+        "title": "Heroic에서 가져오기",
+        "question": "Heroic 데이터를 찾았습니다. 로그인, 설정, 라이브러리, 플레이 시간을 Zero로 복사할까요? Heroic의 데이터는 그대로 유지됩니다.",
+        "replaces": "Zero의 현재 데이터가 교체됩니다. 이전 데이터는 data.backup이라는 폴더에 보관됩니다.",
+        "import": "가져오기",
+        "open": "Heroic 폴더 열기",
+        "later": "나중에",
+        "never": "다시 묻지 않기",
+        "copying": "Heroic 데이터를 복사하고 있습니다. 몇 분 정도 걸릴 수 있으며, 이후 Zero가 다시 시작됩니다.",
+        "done": "이제 Heroic 데이터가 Zero에 있습니다. 모두 정상이고 Heroic을 더 이상 사용하지 않는다면 해당 폴더를 삭제해도 됩니다.",
+        "running": "Heroic이 아직 실행 중입니다. 종료한 후 다시 시도하세요.",
+        "failed": "가져오기 실패",
+        "none": "Heroic 데이터를 찾을 수 없음"
+      }
     },
     "uncategorized": "분류되지 않음",
     "zoom": {

@@ -1934,7 +1934,21 @@
       "per-game": "Setări per joc",
       "platform": "Platformă",
       "summaryValue": "Valoare",
-      "version": "Versiune Zero"
+      "version": "Versiune Zero",
+      "heroic": {
+        "title": "Importă din Heroic",
+        "question": "Zero a găsit date din Heroic. Vrei să copiezi autentificările, setările, biblioteca și timpul de joc în Zero? Heroic își păstrează propriile date.",
+        "replaces": "Aceasta înlocuiește datele pe care Zero le are acum. Datele vechi sunt păstrate într-un dosar numit data.backup.",
+        "import": "Importă",
+        "open": "Deschide dosarul Heroic",
+        "later": "Nu acum",
+        "never": "Nu mai întreba",
+        "copying": "Se copiază datele din Heroic. Poate dura câteva minute, apoi Zero repornește.",
+        "done": "Datele din Heroic sunt acum în Zero. Dacă totul este acolo și nu mai folosești Heroic, îi poți șterge dosarul.",
+        "running": "Heroic încă rulează. Închide-l și încearcă din nou.",
+        "failed": "Importul a eșuat",
+        "none": "Nu s-au găsit date din Heroic"
+      }
     },
     "zoom": {
       "collections": {

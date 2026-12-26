@@ -1879,7 +1879,21 @@
       "wine-versions": "Wine bertsioak",
       "platform": "Plataforma",
       "summaryValue": "Balioa",
-      "back": "Itzuli"
+      "back": "Itzuli",
+      "heroic": {
+        "title": "Inportatu Heroic-etik",
+        "question": "Zerok Heroic-en datuak aurkitu ditu. Saio-hasierak, ezarpenak, liburutegia eta jokatutako denbora Zerora kopiatu nahi dituzu? Heroic-ek bere datuak gordetzen ditu.",
+        "replaces": "Honek Zerok orain dituen datuak ordezten ditu. Datu zaharrak data.backup izeneko karpetan gordetzen dira.",
+        "import": "Inportatu",
+        "open": "Ireki Heroic-en karpeta",
+        "later": "Orain ez",
+        "never": "Ez galdetu berriro",
+        "copying": "Heroic-en datuak kopiatzen. Minutu batzuk behar izan ditzake, eta gero Zero berrabiaraziko da.",
+        "done": "Heroic-en datuak Zeron daude orain. Dena badago eta Heroic gehiago erabiltzen ez baduzu, haren karpeta ezaba dezakezu.",
+        "running": "Heroic oraindik martxan dago. Itxi eta saiatu berriro.",
+        "failed": "Inportatzeak huts egin du",
+        "none": "Ez da Heroic-en daturik aurkitu"
+      }
     },
     "zoom": {
       "collections": {

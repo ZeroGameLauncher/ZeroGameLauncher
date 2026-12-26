@@ -1866,7 +1866,21 @@
       "summaryValue": "Hodnota",
       "platform": "Platforma",
       "back": "Späť",
-      "version": "Verzia Zero"
+      "version": "Verzia Zero",
+      "heroic": {
+        "title": "Import z Heroicu",
+        "question": "Zero našiel dáta z Heroicu. Chcete do Zero skopírovať prihlásenia, nastavenia, knižnicu a herný čas? Heroic si svoje dáta ponechá.",
+        "replaces": "Tým sa nahradia súčasné dáta v Zero. Staré dáta zostanú v priečinku data.backup.",
+        "import": "Importovať",
+        "open": "Otvoriť priečinok Heroicu",
+        "later": "Teraz nie",
+        "never": "Už sa nepýtať",
+        "copying": "Kopírujú sa dáta z Heroicu. Môže to trvať niekoľko minút, potom sa Zero reštartuje.",
+        "done": "Dáta z Heroicu sú teraz v Zero. Ak je všetko na mieste a Heroic už nepoužívate, môžete jeho priečinok odstrániť.",
+        "running": "Heroic stále beží. Ukončite ho a skúste to znova.",
+        "failed": "Import zlyhal",
+        "none": "Nenašli sa žiadne dáta z Heroicu"
+      }
     },
     "uncategorized": "Nekategorizované",
     "zoom": {

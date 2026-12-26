@@ -1979,7 +1979,21 @@
       },
       "summaryProperty": "Egenskap",
       "validating": "Kontrollerar...",
-      "wizard-title": "Importera säkerhetskopia av Zero"
+      "wizard-title": "Importera säkerhetskopia av Zero",
+      "heroic": {
+        "title": "Importera från Heroic",
+        "question": "Zero hittade data från Heroic. Vill du kopiera dina inloggningar, inställningar, bibliotek och speltid till Zero? Heroic behåller sina egna data.",
+        "replaces": "Detta ersätter de data Zero har nu. De gamla sparas i en mapp som heter data.backup.",
+        "import": "Importera",
+        "open": "Öppna Heroics mapp",
+        "later": "Inte nu",
+        "never": "Fråga inte igen",
+        "copying": "Kopierar data från Heroic. Det kan ta några minuter, sedan startar Zero om.",
+        "done": "Data från Heroic finns nu i Zero. Om allt är på plats och du inte längre använder Heroic kan du ta bort dess mapp.",
+        "running": "Heroic körs fortfarande. Avsluta det och försök igen.",
+        "failed": "Importen misslyckades",
+        "none": "Inga data från Heroic hittades"
+      }
     },
     "uncategorized": "Okategoriserad",
     "zoom": {

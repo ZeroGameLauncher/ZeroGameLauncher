@@ -2009,7 +2009,21 @@
       },
       "summaryProperty": "Savybė",
       "validating": "Tikrinama...",
-      "wizard-title": "Importuoti Zero atsarginę kopiją"
+      "wizard-title": "Importuoti Zero atsarginę kopiją",
+      "heroic": {
+        "title": "Importuoti iš Heroic",
+        "question": "Zero rado Heroic duomenis. Ar norite nukopijuoti prisijungimus, nustatymus, biblioteką ir žaidimo laiką į Zero? Heroic pasilieka savo duomenis.",
+        "replaces": "Tai pakeis dabartinius Zero duomenis. Seni duomenys lieka aplanke data.backup.",
+        "import": "Importuoti",
+        "open": "Atidaryti Heroic aplanką",
+        "later": "Ne dabar",
+        "never": "Daugiau neklausti",
+        "copying": "Kopijuojami Heroic duomenys. Tai gali užtrukti kelias minutes, tada Zero pasileis iš naujo.",
+        "done": "Heroic duomenys dabar yra Zero. Jei viskas vietoje ir Heroic nebenaudojate, galite ištrinti jo aplanką.",
+        "running": "Heroic vis dar veikia. Uždarykite jį ir bandykite dar kartą.",
+        "failed": "Importuoti nepavyko",
+        "none": "Heroic duomenų nerasta"
+      }
     },
     "uncategorized": "Be kategorijos",
     "zoom": {

@@ -5,6 +5,7 @@ import { handleExit } from 'backend/utils'
 import { userHome } from 'backend/constants/paths'
 import { exportBackup } from './export'
 import { discoverBackups } from './discover'
+import { findHeroic, importHeroic } from './heroic'
 import { validateBackup } from './validate'
 import {
   applyBackup,
@@ -30,5 +31,9 @@ addHandler('getRollbackSnapshot', () => {
 })
 
 addHandler('rollbackBackup', () => rollbackLastImport())
+
+addHandler('findHeroic', (_e, isStart) => findHeroic(isStart))
+
+addHandler('importHeroic', (_e, folder) => importHeroic(folder))
 
 addHandler('restartApp', async () => handleExit({}))

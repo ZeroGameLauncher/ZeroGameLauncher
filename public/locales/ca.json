@@ -1963,7 +1963,21 @@
       },
       "summaryProperty": "Propietat",
       "validating": "S'està comprovant...",
-      "wizard-title": "Importa una còpia de seguretat de Zero"
+      "wizard-title": "Importa una còpia de seguretat de Zero",
+      "heroic": {
+        "title": "Importa des de Heroic",
+        "question": "Zero ha trobat dades de Heroic. Voleu copiar els inicis de sessió, la configuració, la biblioteca i el temps de joc a Zero? Heroic conserva les seves dades.",
+        "replaces": "Això substitueix les dades que Zero té ara. Les dades antigues es conserven en una carpeta anomenada data.backup.",
+        "import": "Importa",
+        "open": "Obre la carpeta de Heroic",
+        "later": "Ara no",
+        "never": "No ho tornis a preguntar",
+        "copying": "S'estan copiant les dades de Heroic. Pot trigar uns minuts i després Zero es reinicia.",
+        "done": "Les dades de Heroic ja són a Zero. Si hi és tot i ja no feu servir Heroic, podeu suprimir-ne la carpeta.",
+        "running": "Heroic encara s'està executant. Tanqueu-lo i torneu-ho a provar.",
+        "failed": "La importació ha fallat",
+        "none": "No s'han trobat dades de Heroic"
+      }
     },
     "uncategorized": "Sense categoria",
     "zoom": {

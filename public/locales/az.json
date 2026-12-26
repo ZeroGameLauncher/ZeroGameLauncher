@@ -1735,7 +1735,21 @@
       "platform": "Platforma",
       "summaryValue": "Dəyər",
       "back": "Geri",
-      "version": "Zero versiyası"
+      "version": "Zero versiyası",
+      "heroic": {
+        "title": "Heroic-dən idxal et",
+        "question": "Zero Heroic məlumatlarını tapdı. Girişlərinizi, ayarlarınızı, kitabxananızı və oyun vaxtınızı Zero-ya köçürmək istəyirsiniz? Heroic öz məlumatlarını saxlayır.",
+        "replaces": "Bu, Zero-dakı indiki məlumatları əvəz edir. Köhnə məlumatlar data.backup adlı qovluqda saxlanılır.",
+        "import": "İdxal et",
+        "open": "Heroic qovluğunu aç",
+        "later": "İndi yox",
+        "never": "Bir daha soruşma",
+        "copying": "Heroic məlumatları köçürülür. Bu, bir neçə dəqiqə çəkə bilər, sonra Zero yenidən başlayır.",
+        "done": "Heroic məlumatları indi Zero-dadır. Hər şey yerindədirsə və Heroic-dən artıq istifadə etmirsinizsə, onun qovluğunu silə bilərsiniz.",
+        "running": "Heroic hələ də işləyir. Onu bağlayın və yenidən cəhd edin.",
+        "failed": "İdxal uğursuz oldu",
+        "none": "Heroic məlumatları tapılmadı"
+      }
     },
     "zoom": {
       "collections": {

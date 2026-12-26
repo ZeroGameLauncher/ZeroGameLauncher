@@ -1978,7 +1978,21 @@
       },
       "pick-backup": "Válassz egy Zero-biztonságimentés-archívumot",
       "different-platform": "eltér a jelenlegitől ({{current}})",
-      "platform": "Platform"
+      "platform": "Platform",
+      "heroic": {
+        "title": "Importálás a Heroicból",
+        "question": "A Zero megtalálta a Heroic adatait. Átmásolod a bejelentkezéseidet, a beállításaidat, a könyvtáradat és a játékidődet a Zeróba? A Heroic megtartja a saját adatait.",
+        "replaces": "Ez lecseréli a Zero jelenlegi adatait. A régi adatok egy data.backup nevű mappában maradnak.",
+        "import": "Importálás",
+        "open": "A Heroic mappájának megnyitása",
+        "later": "Most nem",
+        "never": "Ne kérdezze többé",
+        "copying": "A Heroic adatainak másolása. Ez eltarthat néhány percig, utána a Zero újraindul.",
+        "done": "A Heroic adatai már a Zeróban vannak. Ha minden megvan, és már nem használod a Heroicot, törölheted a mappáját.",
+        "running": "A Heroic még fut. Lépj ki belőle, és próbáld újra.",
+        "failed": "Az importálás nem sikerült",
+        "none": "Nem találhatók Heroic-adatok"
+      }
     },
     "carousel": {
       "pause": "Diavetítés szüneteltetése",

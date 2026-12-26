@@ -1954,7 +1954,21 @@
       "validating": "正在驗證...",
       "wizard-title": "匯入 Zero 備份",
       "next": "下一步",
-      "platform": "平台"
+      "platform": "平台",
+      "heroic": {
+        "title": "從 Heroic 匯入",
+        "question": "Zero 找到了 Heroic 的資料。要將您的登入資訊、設定、遊戲庫和遊戲時間複製到 Zero 嗎？Heroic 會保留自己的資料。",
+        "replaces": "這將取代 Zero 目前的資料。舊資料會保留在名為 data.backup 的資料夾中。",
+        "import": "匯入",
+        "open": "開啟 Heroic 資料夾",
+        "later": "暫時不要",
+        "never": "不再詢問",
+        "copying": "正在複製 Heroic 的資料。這可能需要幾分鐘，之後 Zero 會重新啟動。",
+        "done": "Heroic 的資料現在已在 Zero 中。如果一切齊全且您不再使用 Heroic，可以刪除它的資料夾。",
+        "running": "Heroic 仍在執行。請結束後再試一次。",
+        "failed": "匯入失敗",
+        "none": "找不到 Heroic 的資料"
+      }
     },
     "uncategorized": "未分類",
     "zoom": {

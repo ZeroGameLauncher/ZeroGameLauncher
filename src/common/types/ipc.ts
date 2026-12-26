@@ -78,7 +78,9 @@ import type {
   BackupValidationReport,
   BackupExportOptions,
   BackupExportResult,
-  BackupRollbackSnapshot
+  BackupRollbackSnapshot,
+  HeroicData,
+  HeroicImportError
 } from './importExport'
 import type {
   SteamAccount,
@@ -482,6 +484,8 @@ export interface AsyncIPCFunctions {
   getRollbackSnapshot: () => Promise<BackupRollbackSnapshot | null>
   rollbackBackup: () => Promise<BackupApplyResult>
   restartApp: () => Promise<void>
+  findHeroic: (isStart: boolean) => Promise<HeroicData>
+  importHeroic: (folder: string) => Promise<HeroicImportError>
   getStoreApps: () => Promise<StoreApp[]>
   readGameFiles: (paths: string[]) => Promise<GameTarget[]>
   findCover: (title: string) => Promise<string | undefined>

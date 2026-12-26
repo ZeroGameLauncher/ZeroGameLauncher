@@ -1896,7 +1896,21 @@
       "next": "Dalje",
       "summaryValue": "Vrijednost",
       "platform": "Platforma",
-      "back": "Natrag"
+      "back": "Natrag",
+      "heroic": {
+        "title": "Uvoz iz Heroica",
+        "question": "Zero je pronašao podatke Heroica. Želite li kopirati prijave, postavke, biblioteku i vrijeme igranja u Zero? Heroic zadržava svoje podatke.",
+        "replaces": "Ovo zamjenjuje podatke koje Zero sada ima. Stari podaci ostaju u mapi data.backup.",
+        "import": "Uvezi",
+        "open": "Otvori mapu Heroica",
+        "later": "Ne sada",
+        "never": "Ne pitaj više",
+        "copying": "Kopiranje podataka iz Heroica. To može potrajati nekoliko minuta, a zatim se Zero ponovno pokreće.",
+        "done": "Podaci iz Heroica sada su u Zerou. Ako je sve tu i više ne koristite Heroic, možete izbrisati njegovu mapu.",
+        "running": "Heroic je još pokrenut. Zatvorite ga i pokušajte ponovno.",
+        "failed": "Uvoz nije uspio",
+        "none": "Nisu pronađeni podaci Heroica"
+      }
     },
     "zoom": {
       "collections": {

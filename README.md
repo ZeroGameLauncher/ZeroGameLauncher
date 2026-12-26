@@ -374,15 +374,23 @@ Coming from a version without `zero_files`? Delete everything in the folder exce
 <dl><dd>
 
 <details>
-	<summary>One script, run once</summary>
+	<summary>One click when Zero starts, or one script</summary>
 
 <dl><dd>
 
-**It is fully automated: run one script, once, and you are done.** Nothing to copy,
+**It is fully automated: click Import once, and you are done.** Nothing to copy,
 edit or set up by hand.
 
-Quit Heroic from the tray icon, then run the script for your system. It is in
-the `zero_files` folder:
+1. Quit Heroic from the tray icon.
+2. Start Zero. It finds the data of Heroic and asks whether to import it. Click
+	**Import**.
+3. Zero copies the data and restarts with it.
+
+The same import is in the settings, under Import / Export. The question also has a
+button that opens Heroic's folder, before and after the import.
+
+There is a script for it as well, in the `zero_files` folder. Quit Heroic and Zero
+before you run it:
 
 | System | Script | How to run it | Copies from |
 |---|---|---|---|
@@ -390,12 +398,12 @@ the `zero_files` folder:
 | Linux | `import-from-heroic_linux_macos.sh` | `sh import-from-heroic_linux_macos.sh` | `~/.config/heroic`, or the Flatpak's folder |
 | macOS | `import-from-heroic_macos.command` | Double-click it | `~/Library/Application Support/heroic` |
 
-It copies your Heroic logins, settings, library and playtime into Zero's `data` folder,
-and corrects the saved paths. It shows what it copies, from where and to where.
+Both copy your Heroic logins, settings, library and playtime into Zero's `data` folder,
+and correct the saved paths.
 
 - Your Heroic setup is only read. Heroic keeps working as before.
-- If Zero already has data, it is renamed to `heroic.backup-<date>` first, so
-	you can go back to it.
+- If Zero already has data, it is kept in a `data.backup-<date>` folder next to
+	`data`, so you can go back to it.
 - Your games are not moved or downloaded again. Zero starts them from the folder
 	they are already in.
 - New games keep going to the folder you used in Heroic. To use Zero's `Games`

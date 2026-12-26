@@ -127,7 +127,7 @@ function* jsonFiles(folder: string): Generator<string> {
 
 type Move = [from: string, to: string]
 
-function updatePaths(folder: string, moves: Move[]) {
+export function updatePaths(folder: string, moves: Move[]) {
   if (!existsSync(folder)) return
   for (const file of jsonFiles(folder)) {
     const text = readFileSync(file, 'utf-8')
@@ -183,12 +183,14 @@ const STORE_FOLDERS = [
   'zoom_store'
 ]
 /** Nobody needs these, or the browser writes them again */
-const DROPPED =
+export const DROPPED =
   /^(\.updaterId|.*Cache|blob_storage|Crashpad|declarative_performance_observer.*|DIPS.*|Extension State|IndexedDB|lockfile|logs|Network|Service Worker|Session Storage|Shared Dictionary|shared_proto_db|SharedStorage|Singleton.*|VideoDecodeStats|WebStorage)$/
 /** Can be downloaded again, and would make the copy large */
 const NOT_COPIED = /^(images-cache|manifests|metadata|store_cache|tools)$/
 /** Stay in the data folder when an import replaces the rest */
 const NOT_REPLACED = /^heroic/
+
+const stamp = new Date().toISOString().replace(/\D/g, '').slice(0, 14)
 
 /**
  * Heroic and Zero until 0.5.0 have everything in one folder, `data/heroic`. It
@@ -200,7 +202,6 @@ export function sortHeroicFolder(root: string) {
   const old = join(data, 'heroic')
   if (!existsSync(old)) return false
 
-  const stamp = new Date().toISOString().replace(/\D/g, '').slice(0, 14)
   const backup = join(root, `data.backup-${stamp}`)
   // Exists while this runs, so the next start can finish it after a power cut
   const unfinished = join(data, 'heroic.unfinished')
@@ -298,6 +299,19 @@ export function sortHeroicFolder(root: string) {
   return true
 }
 
+/** After a restart, Windows can need a moment to let go of the files */
+function sortWhenFree(root: string) {
+  for (let tries = isWindows ? 20 : 0; ; tries--) {
+    try {
+      return sortHeroicFolder(root)
+    } catch (error) {
+      const { code = '' } = error as NodeJS.ErrnoException
+      if (!tries || !['EACCES', 'EBUSY', 'EPERM'].includes(code)) throw error
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 250)
+    }
+  }
+}
+
 /**
  * Electron's key for the stored SteamGridDB key is with its caches, so there is
  * a copy for the day somebody deletes them.
@@ -321,7 +335,7 @@ if (portableRoot && portableData && portableTools) {
     }
     mkdirSync(portableData, { recursive: true })
     followMovedRoot(portableRoot, portableData)
-    if (sortHeroicFolder(portableRoot)) {
+    if (sortWhenFree(portableRoot)) {
       isMoved = true
       // An import moves the last one into the backup
       followMovedRoot(portableRoot, portableData)

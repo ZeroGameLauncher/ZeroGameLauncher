@@ -1972,7 +1972,21 @@
       },
       "summaryProperty": "Özellik",
       "validating": "Doğrulanıyor...",
-      "wizard-title": "Zero yedeğini içe aktar"
+      "wizard-title": "Zero yedeğini içe aktar",
+      "heroic": {
+        "title": "Heroic'ten içe aktar",
+        "question": "Zero, Heroic verilerini buldu. Girişlerinizi, ayarlarınızı, kütüphanenizi ve oynama sürenizi Zero'ya kopyalamak ister misiniz? Heroic kendi verilerini korur.",
+        "replaces": "Bu, Zero'nun şu anki verilerinin yerini alır. Eski veriler data.backup adlı bir klasörde saklanır.",
+        "import": "İçe aktar",
+        "open": "Heroic klasörünü aç",
+        "later": "Şimdi değil",
+        "never": "Bir daha sorma",
+        "copying": "Heroic verileri kopyalanıyor. Bu birkaç dakika sürebilir, ardından Zero yeniden başlar.",
+        "done": "Heroic verileri artık Zero'da. Her şey yerindeyse ve Heroic'i artık kullanmıyorsanız klasörünü silebilirsiniz.",
+        "running": "Heroic hâlâ çalışıyor. Kapatıp tekrar deneyin.",
+        "failed": "İçe aktarma başarısız",
+        "none": "Heroic verisi bulunamadı"
+      }
     },
     "uncategorized": "Sınıflandırılmamış",
     "zoom": {

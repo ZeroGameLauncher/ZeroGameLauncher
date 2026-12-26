@@ -1935,7 +1935,21 @@
         "wine-progress-title": "Wine-/Proton-Version wird installiert ({{current}}/{{total}})"
       },
       "summaryProperty": "Eigenschaft",
-      "validating": "Wird geprüft..."
+      "validating": "Wird geprüft...",
+      "heroic": {
+        "title": "Aus Heroic importieren",
+        "question": "Zero hat Daten von Heroic gefunden. Möchtest du deine Anmeldungen, Einstellungen, Bibliothek und Spielzeit nach Zero kopieren? Heroic behält seine eigenen Daten.",
+        "replaces": "Das ersetzt die Daten, die Zero jetzt hat. Die alten Daten bleiben in einem Ordner namens data.backup.",
+        "import": "Importieren",
+        "open": "Heroic-Ordner öffnen",
+        "later": "Nicht jetzt",
+        "never": "Nie wieder fragen",
+        "copying": "Die Daten von Heroic werden kopiert. Das kann ein paar Minuten dauern, danach startet Zero neu.",
+        "done": "Die Daten von Heroic sind jetzt in Zero. Wenn alles da ist und du Heroic nicht mehr benutzt, kannst du seinen Ordner löschen.",
+        "running": "Heroic läuft noch. Beende es und versuche es erneut.",
+        "failed": "Der Import ist fehlgeschlagen",
+        "none": "Keine Daten von Heroic gefunden"
+      }
     },
     "uncategorized": "Unkategorisiert",
     "zoom": {

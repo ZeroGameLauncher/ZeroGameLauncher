@@ -1918,7 +1918,21 @@
       "version": "Zero-versie",
       "platform": "Platform",
       "installed-games": "Geïnstalleerde spellen",
-      "back": "Terug"
+      "back": "Terug",
+      "heroic": {
+        "title": "Importeren uit Heroic",
+        "question": "Zero heeft gegevens van Heroic gevonden. Wil je je aanmeldingen, instellingen, bibliotheek en speeltijd naar Zero kopiëren? Heroic behoudt zijn eigen gegevens.",
+        "replaces": "Dit vervangt de gegevens die Zero nu heeft. De oude gegevens blijven in een map met de naam data.backup.",
+        "import": "Importeren",
+        "open": "Heroic-map openen",
+        "later": "Niet nu",
+        "never": "Niet meer vragen",
+        "copying": "De gegevens van Heroic worden gekopieerd. Dit kan een paar minuten duren, daarna start Zero opnieuw.",
+        "done": "De gegevens van Heroic staan nu in Zero. Als alles er is en je Heroic niet meer gebruikt, kun je de map ervan verwijderen.",
+        "running": "Heroic is nog actief. Sluit het af en probeer het opnieuw.",
+        "failed": "Importeren mislukt",
+        "none": "Geen gegevens van Heroic gevonden"
+      }
     },
     "uncategorized": "Zonder categorie",
     "zoom": {

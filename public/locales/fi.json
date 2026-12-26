@@ -1980,7 +1980,21 @@
       },
       "summaryProperty": "Ominaisuus",
       "validating": "Tarkistetaan...",
-      "wizard-title": "Tuo Zeron varmuuskopio"
+      "wizard-title": "Tuo Zeron varmuuskopio",
+      "heroic": {
+        "title": "Tuo Heroicista",
+        "question": "Zero löysi Heroicin tietoja. Haluatko kopioida kirjautumiset, asetukset, kirjaston ja peliajan Zeroon? Heroic säilyttää omat tietonsa.",
+        "replaces": "Tämä korvaa Zeron nykyiset tiedot. Vanhat tiedot säilyvät kansiossa nimeltä data.backup.",
+        "import": "Tuo",
+        "open": "Avaa Heroicin kansio",
+        "later": "Ei nyt",
+        "never": "Älä kysy enää",
+        "copying": "Kopioidaan Heroicin tietoja. Tämä voi kestää muutaman minuutin, minkä jälkeen Zero käynnistyy uudelleen.",
+        "done": "Heroicin tiedot ovat nyt Zerossa. Jos kaikki on tallella etkä enää käytä Heroicia, voit poistaa sen kansion.",
+        "running": "Heroic on vielä käynnissä. Sulje se ja yritä uudelleen.",
+        "failed": "Tuonti epäonnistui",
+        "none": "Heroicin tietoja ei löytynyt"
+      }
     },
     "uncategorized": "Luokittelemattomat",
     "zoom": {

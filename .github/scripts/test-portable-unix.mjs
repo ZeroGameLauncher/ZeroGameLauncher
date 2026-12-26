@@ -9,6 +9,7 @@ import {
   readFileSync,
   readlinkSync,
   realpathSync,
+  rmSync,
   symlinkSync,
   writeFileSync
 } from 'node:fs'
@@ -305,7 +306,64 @@ await waitFor(
 await stop()
 note('notice', 'ok  an update waits for Zero to end and keeps the data')
 
-// 6. The import script, with a made up home folder
+// 6. The popup for the data of an installed Heroic
+const installed = isMac
+  ? join(homedir(), 'Library/Application Support/heroic')
+  : join(process.env.XDG_CONFIG_HOME || join(homedir(), '.config'), 'heroic')
+const heroicFile = (name, content) => {
+  mkdirSync(join(installed, name, '..'), { recursive: true })
+  writeFileSync(join(installed, name), JSON.stringify(content))
+}
+heroicFile('store/config.json', {})
+heroicFile('sideload_apps/library.json', {
+  games: [
+    {
+      runner: 'sideload',
+      app_name: 'ci-imported',
+      title: 'CI imported',
+      install: {
+        executable: join(installed, 'tools/a.sh'),
+        platform: isMac ? 'Mac' : 'linux',
+        is_dlc: false
+      },
+      art_cover: '',
+      art_square: '',
+      is_installed: true,
+      canRunOffline: true
+    }
+  ]
+})
+const library = join(data, 'stores/sideload_apps/library.json')
+start(`--remote-debugging-port=${port}`)
+await showsGames('before the import')
+const popup = (code) => inInterface(code).catch(() => undefined)
+await waitFor(20, 'there is no question about the data of Heroic', () =>
+  popup("!!document.querySelector('.heroicImport__folder button')")
+)
+await popup("document.querySelector('.heroicImport__folder button').click()")
+await waitFor(60, 'the data of Heroic was not imported', () =>
+  existsSync(library)
+    ? readFileSync(library, 'utf-8').includes('ci-imported')
+    : false
+)
+await showsGames('after the import')
+// One folder, and only the button which opens it
+await waitFor(20, 'nothing says that the import is done', () =>
+  popup(
+    "document.querySelectorAll('.heroicImport__folder button').length === 1"
+  )
+)
+if (!readFileSync(library, 'utf-8').includes(join(root, 'tools/a.sh'))) {
+  fail(`wrong paths after the import: ${readFileSync(library, 'utf-8')}`)
+}
+if (!existsSync(join(installed, 'store/config.json'))) {
+  fail('the import changed Heroic')
+}
+await stop()
+rmSync(installed, { recursive: true })
+note('notice', 'ok  the popup imports the data of Heroic')
+
+// 7. The import script, with a made up home folder
 const home = join(tmpdir(), 'fake home')
 const heroic = isMac ? 'Library/Application Support/heroic' : '.config/heroic'
 const store = join(home, heroic, 'store')
@@ -342,7 +400,7 @@ if (JSON.parse(imported).icon !== join(copy, 'data/heroic/icons/a.png')) {
 }
 note('notice', 'ok  settings of Heroic are imported')
 
-// 7. A folder that cannot be used gives a message
+// 8. A folder that cannot be used gives a message
 if (!isMac) {
   const broken = join(tmpdir(), 'broken')
   mkdirSync(broken)
@@ -376,7 +434,7 @@ note(
   `data: ${list(data)}\nbrowser: ${list(browser)}\ntools: ${list(join(root, 'tools'))}\ntools/electron: ${list(join(root, 'tools/electron'))}`
 )
 
-// 8. Nothing written outside the folder
+// 9. Nothing written outside the folder
 const leaks = [
   '.config',
   '.cache',

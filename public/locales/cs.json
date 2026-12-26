@@ -2006,7 +2006,21 @@
       "summaryProperty": "Vlastnost",
       "validating": "Ověřování...",
       "wizard-title": "Načíst zálohu Zero",
-      "platform": "Platforma"
+      "platform": "Platforma",
+      "heroic": {
+        "title": "Import z Heroicu",
+        "question": "Zero našel data z Heroicu. Chcete do Zero zkopírovat přihlášení, nastavení, knihovnu a herní čas? Heroic si svá data ponechá.",
+        "replaces": "Tím se nahradí současná data v Zero. Stará data zůstanou ve složce data.backup.",
+        "import": "Importovat",
+        "open": "Otevřít složku Heroicu",
+        "later": "Teď ne",
+        "never": "Už se neptat",
+        "copying": "Kopírují se data z Heroicu. Může to trvat několik minut, poté se Zero restartuje.",
+        "done": "Data z Heroicu jsou nyní v Zero. Pokud je vše na místě a Heroic už nepoužíváte, můžete jeho složku smazat.",
+        "running": "Heroic stále běží. Ukončete ho a zkuste to znovu.",
+        "failed": "Import se nezdařil",
+        "none": "Žádná data z Heroicu nebyla nalezena"
+      }
     },
     "uncategorized": "Nezařazeno",
     "zoom": {

@@ -273,6 +273,8 @@ export default {
   getRollbackSnapshot: makeHandlerInvoker('getRollbackSnapshot'),
   rollbackBackup: makeHandlerInvoker('rollbackBackup'),
   restartApp: makeHandlerInvoker('restartApp'),
+  findHeroic: makeHandlerInvoker('findHeroic'),
+  importHeroic: makeHandlerInvoker('importHeroic'),
   onWineImportProgress: frontendListenerSlot('wineImportProgress'),
 
   // steam

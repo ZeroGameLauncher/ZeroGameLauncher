@@ -1981,7 +1981,21 @@
       "validating": "A verificar...",
       "wizard-title": "Importar uma cópia de segurança do Zero",
       "summaryValue": "Valor",
-      "version": "Versão do Zero"
+      "version": "Versão do Zero",
+      "heroic": {
+        "title": "Importar do Heroic",
+        "question": "O Zero encontrou dados do Heroic. Quer copiar os seus inícios de sessão, definições, biblioteca e tempo de jogo para o Zero? O Heroic mantém os seus próprios dados.",
+        "replaces": "Isto substitui os dados que o Zero tem agora. Os dados antigos ficam numa pasta chamada data.backup.",
+        "import": "Importar",
+        "open": "Abrir a pasta do Heroic",
+        "later": "Agora não",
+        "never": "Não voltar a perguntar",
+        "copying": "A copiar os dados do Heroic. Pode demorar alguns minutos e depois o Zero reinicia.",
+        "done": "Os dados do Heroic estão agora no Zero. Se estiver tudo lá e já não usar o Heroic, pode eliminar a pasta dele.",
+        "running": "O Heroic ainda está aberto. Feche-o e tente novamente.",
+        "failed": "A importação falhou",
+        "none": "Não foram encontrados dados do Heroic"
+      }
     },
     "uncategorized": "Sem Categoria",
     "zoom": {

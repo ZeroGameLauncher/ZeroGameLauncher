@@ -1976,7 +1976,21 @@
       "validating": "Kontrollerer...",
       "wizard-title": "Importer sikkerhetskopi av Zero",
       "per-game": "Innstillinger per spill",
-      "summaryValue": "Verdi"
+      "summaryValue": "Verdi",
+      "heroic": {
+        "title": "Importer fra Heroic",
+        "question": "Zero fant data fra Heroic. Vil du kopiere innlogginger, innstillinger, bibliotek og spilletid til Zero? Heroic beholder sine egne data.",
+        "replaces": "Dette erstatter dataene Zero har nå. De gamle dataene beholdes i en mappe som heter data.backup.",
+        "import": "Importer",
+        "open": "Åpne Heroic-mappen",
+        "later": "Ikke nå",
+        "never": "Ikke spør igjen",
+        "copying": "Kopierer dataene fra Heroic. Dette kan ta noen minutter, deretter starter Zero på nytt.",
+        "done": "Dataene fra Heroic er nå i Zero. Hvis alt er på plass og du ikke lenger bruker Heroic, kan du slette mappen.",
+        "running": "Heroic kjører fortsatt. Avslutt det og prøv igjen.",
+        "failed": "Importen mislyktes",
+        "none": "Fant ingen data fra Heroic"
+      }
     },
     "uncategorized": "Ukategorisert",
     "zoom": {

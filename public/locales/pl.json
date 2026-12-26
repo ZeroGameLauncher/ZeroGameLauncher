@@ -1998,7 +1998,21 @@
       },
       "summaryProperty": "Właściwość",
       "validating": "Sprawdzanie poprawności...",
-      "wizard-title": "Importuj kopię zapasową Zero"
+      "wizard-title": "Importuj kopię zapasową Zero",
+      "heroic": {
+        "title": "Importuj z Heroic",
+        "question": "Zero znalazł dane Heroic. Czy chcesz skopiować swoje loginy, ustawienia, bibliotekę i czas gry do Zero? Heroic zachowa własne dane.",
+        "replaces": "To zastąpi obecne dane Zero. Stare dane zostaną zachowane w folderze o nazwie data.backup.",
+        "import": "Importuj",
+        "open": "Otwórz folder Heroic",
+        "later": "Nie teraz",
+        "never": "Nie pytaj ponownie",
+        "copying": "Kopiowanie danych z Heroic. Może to potrwać kilka minut, potem Zero uruchomi się ponownie.",
+        "done": "Dane z Heroic są teraz w Zero. Jeśli wszystko się zgadza i nie używasz już Heroic, możesz usunąć jego folder.",
+        "running": "Heroic nadal działa. Zamknij go i spróbuj ponownie.",
+        "failed": "Nie udało się zaimportować",
+        "none": "Nie znaleziono danych Heroic"
+      }
     },
     "carousel": {
       "pause": "Wstrzymaj pokaz slajdów",

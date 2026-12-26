@@ -12,6 +12,7 @@ import {
   SettingsCard
 } from 'frontend/components/UI'
 import { Checkbox } from 'frontend/components/UI/fields'
+import { HeroicImportDialog } from 'frontend/components/UI/HeroicImport'
 import ImportExportWizard from 'frontend/components/UI/ImportExportWizard'
 import ContextProvider from 'frontend/state/ContextProvider'
 import {
@@ -50,6 +51,9 @@ export default function ImportExportSettings() {
     null
   )
 
+  const [heroicFolders, setHeroicFolders] = useState<string[]>([])
+  const [isHeroicOpen, setIsHeroicOpen] = useState(false)
+
   const [wizardOpen, setWizardOpen] = useState(openImportFromNav)
 
   const [rollbackSnapshot, setRollbackSnapshot] =
@@ -60,6 +64,9 @@ export default function ImportExportSettings() {
 
   useEffect(() => {
     refreshRollback().catch(() => null)
+    void window.api
+      .findHeroic(false)
+      .then(({ folders }) => setHeroicFolders(folders))
     window.api
       .getHomeDir()
       .then(setOutputDir)
@@ -214,6 +221,23 @@ export default function ImportExportSettings() {
           </Button>
         </SettingRow>
 
+        <SettingRow
+          label={t('import-export.heroic.title')}
+          description={
+            heroicFolders.length
+              ? heroicFolders.join('\n')
+              : t('import-export.heroic.none')
+          }
+        >
+          <Button
+            variant="primary"
+            disabled={!heroicFolders.length}
+            onClick={() => setIsHeroicOpen(true)}
+          >
+            {t('import-export.heroic.import')}
+          </Button>
+        </SettingRow>
+
         {rollbackSnapshot && (
           <SettingRow
             label={t('import-export.rollback.run')}
@@ -254,6 +278,14 @@ export default function ImportExportSettings() {
           </Alert>
         )}
       </SettingsCard>
+
+      {isHeroicOpen && (
+        <HeroicImportDialog
+          folders={heroicFolders}
+          isImported={false}
+          onClose={() => setIsHeroicOpen(false)}
+        />
+      )}
 
       <ImportExportWizard
         open={wizardOpen}

@@ -1977,7 +1977,21 @@
       },
       "pick-backup": "Valige Zero varukoopia arhiiv",
       "different-platform": "erineb praegusest ({{current}})",
-      "platform": "Platvorm"
+      "platform": "Platvorm",
+      "heroic": {
+        "title": "Import Heroicust",
+        "question": "Zero leidis Heroicu andmed. Kas soovid kopeerida sisselogimised, seaded, kogu ja mänguaja Zerosse? Heroic jätab oma andmed alles.",
+        "replaces": "See asendab Zero praegused andmed. Vanad andmed jäävad kausta nimega data.backup.",
+        "import": "Impordi",
+        "open": "Ava Heroicu kaust",
+        "later": "Mitte praegu",
+        "never": "Ära enam küsi",
+        "copying": "Heroicu andmeid kopeeritakse. See võib võtta mõne minuti, seejärel Zero taaskäivitub.",
+        "done": "Heroicu andmed on nüüd Zeros. Kui kõik on olemas ja sa Heroicut enam ei kasuta, võid selle kausta kustutada.",
+        "running": "Heroic töötab veel. Sulge see ja proovi uuesti.",
+        "failed": "Importimine ebaõnnestus",
+        "none": "Heroicu andmeid ei leitud"
+      }
     },
     "uncategorized": "Kategooriata",
     "zoom": {

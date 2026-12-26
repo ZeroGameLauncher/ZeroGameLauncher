@@ -5304,6 +5304,23 @@ body.isRTL .dropdownContainer .dropdown {
   opacity: 0.7;
 }
 
+.heroicImport p {
+  margin: 0 0 12px;
+}
+
+.heroicImport__folder {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+
+  code {
+    flex: 1 1 100%;
+    overflow-wrap: anywhere;
+  }
+}
+
 .ImportExportWizard {
   width: min(820px, 95vw);
   text-align: start;

@@ -1953,7 +1953,21 @@
       "per-game": "Cài đặt riêng của trò chơi",
       "platform": "Nền tảng",
       "summaryValue": "Giá Trị",
-      "back": "Lùi"
+      "back": "Lùi",
+      "heroic": {
+        "title": "Nhập từ Heroic",
+        "question": "Zero đã tìm thấy dữ liệu của Heroic. Bạn có muốn sao chép thông tin đăng nhập, cài đặt, thư viện và thời gian chơi sang Zero không? Heroic vẫn giữ dữ liệu của mình.",
+        "replaces": "Việc này sẽ thay thế dữ liệu hiện có của Zero. Dữ liệu cũ được giữ trong thư mục có tên data.backup.",
+        "import": "Nhập",
+        "open": "Mở thư mục Heroic",
+        "later": "Để sau",
+        "never": "Không hỏi lại",
+        "copying": "Đang sao chép dữ liệu từ Heroic. Việc này có thể mất vài phút, sau đó Zero sẽ khởi động lại.",
+        "done": "Dữ liệu từ Heroic hiện đã có trong Zero. Nếu mọi thứ đầy đủ và bạn không còn dùng Heroic, bạn có thể xóa thư mục của nó.",
+        "running": "Heroic vẫn đang chạy. Hãy thoát rồi thử lại.",
+        "failed": "Nhập thất bại",
+        "none": "Không tìm thấy dữ liệu của Heroic"
+      }
     },
     "uncategorized": "Chưa được phân loại",
     "zoom": {

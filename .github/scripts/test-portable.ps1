@@ -306,7 +306,35 @@ if ($Part -eq 'update') {
   Note 'notice' 'ok  an update waits for Zero to end, replaces the program and keeps the data'
 }
 
-# 9. Nothing written outside the folder
+if ($Part -eq 'start') {
+  # 9. The popup for the data of an installed Heroic
+  Stop-Zero
+  $heroic = "$env:APPDATA\heroic"
+  $library = "$data\stores\sideload_apps\library.json"
+  New-Item -ItemType Directory -Force "$heroic\store", "$heroic\sideload_apps" | Out-Null
+  '{"skipVcRuntime": true}' | Set-Content "$heroic\store\config.json"
+  @{ games = @(@{
+    runner = 'sideload'; app_name = 'ci-imported'; title = 'CI imported'
+    install = @{ executable = "$heroic\tools\a.bat"; platform = 'Windows'; is_dlc = $false }
+    art_cover = ''; art_square = ''; is_installed = $true; canRunOffline = $true
+  }) } | ConvertTo-Json -Depth 5 | Set-Content "$heroic\sideload_apps\library.json"
+  function PopupButtons { try { Invoke-Interface "document.querySelectorAll('.heroicImport__folder button').length" } catch { 0 } }
+  Start-Process $exe '--remote-debugging-port=9333'
+  WaitForInterface 'before the import'
+  if (-not (WaitFor 20 { (PopupButtons) -eq 2 })) { Fail 'there is no question about the data of Heroic' }
+  Invoke-Interface "document.querySelector('.heroicImport__folder button').click()"
+  if (-not (WaitFor 60 { (Test-Path $library) -and (Get-Content -Raw $library) -match 'ci-imported' })) { Fail 'the data of Heroic was not imported' }
+  WaitForInterface 'after the import'
+  if (-not (WaitFor 20 { (PopupButtons) -eq 1 })) { Fail 'nothing says that the import is done' }
+  $imported = (Get-Content -Raw $library | ConvertFrom-Json).games[0].install.executable
+  if ($imported -ne "$root\tools\a.bat") { Fail "wrong path after the import: $imported" }
+  if (-not (Test-Path "$heroic\store\config.json")) { Fail 'the import changed Heroic' }
+  Stop-Zero
+  Remove-Item -Recurse -Force $heroic
+  Note 'notice' 'ok  the popup imports the data of Heroic'
+}
+
+# 10. Nothing written outside the folder
 $leaks = @("$env:APPDATA\heroic", "$env:APPDATA\Heroic Games Launcher", "$env:LOCALAPPDATA\Heroic", "$env:APPDATA\Zero*", "$env:LOCALAPPDATA\Zero*",
   "$env:USERPROFILE\Games\Heroic", 'HKCU:\Software\Classes\heroic') | Where-Object { Test-Path $_ }
 if ($leaks) { Get-ChildItem -Recurse $leaks -ErrorAction Ignore | Select-Object -First 20 | Out-String | Write-Host; Fail "written outside the app folder: $leaks" }

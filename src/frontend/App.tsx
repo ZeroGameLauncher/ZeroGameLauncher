@@ -14,6 +14,7 @@ import Sidebar from './components/UI/Sidebar'
 import ContextProvider from './state/ContextProvider'
 import { ControllerHints, Help, OfflineMessage } from './components/UI'
 import DialogHandler from './components/UI/DialogHandler'
+import HeroicImport from './components/UI/HeroicImport'
 import WindowControls from './components/UI/WindowControls'
 import classNames from 'classnames'
 import LogFileUploadDialog from './components/UI/LogFileUploadDialog'
@@ -117,6 +118,7 @@ function Root() {
       <main
         className={classNames('content', { consoleContent: isConsoleMode })}
       >
+        <HeroicImport />
         <DialogHandler />
         <LazyModals />
         <StoreStatusWarning />

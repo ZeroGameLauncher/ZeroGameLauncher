@@ -1953,7 +1953,21 @@
       "summaryProperty": "項目",
       "validating": "確認中...",
       "wizard-title": "Zero のバックアップをインポート",
-      "installed-games": "インストール済みのゲーム"
+      "installed-games": "インストール済みのゲーム",
+      "heroic": {
+        "title": "Heroic からインポート",
+        "question": "Heroic のデータが見つかりました。ログイン情報、設定、ライブラリ、プレイ時間を Zero にコピーしますか？Heroic のデータはそのまま残ります。",
+        "replaces": "Zero の現在のデータは置き換えられます。古いデータは data.backup という名前のフォルダに残ります。",
+        "import": "インポート",
+        "open": "Heroic のフォルダを開く",
+        "later": "今はしない",
+        "never": "今後表示しない",
+        "copying": "Heroic のデータをコピーしています。数分かかることがあり、その後 Zero が再起動します。",
+        "done": "Heroic のデータが Zero に入りました。すべて揃っていて Heroic をもう使わない場合は、そのフォルダを削除できます。",
+        "running": "Heroic がまだ実行中です。終了してからもう一度お試しください。",
+        "failed": "インポートに失敗しました",
+        "none": "Heroic のデータが見つかりません"
+      }
     },
     "uncategorized": "未分類",
     "zoom": {

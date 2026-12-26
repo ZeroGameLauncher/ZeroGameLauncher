@@ -2020,7 +2020,21 @@
         "title": "Achoimre ar chúltaca"
       },
       "pick-backup": "Roghnaigh cartlann chúltaca Zero",
-      "different-platform": "difriúil ón gceann reatha ({{current}})"
+      "different-platform": "difriúil ón gceann reatha ({{current}})",
+      "heroic": {
+        "title": "Iompórtáil ó Heroic",
+        "question": "Fuair Zero sonraí ó Heroic. Ar mhaith leat do logálacha isteach, socruithe, leabharlann agus am imeartha a chóipeáil go Zero? Coinníonn Heroic a shonraí féin.",
+        "replaces": "Cuireann sé seo na sonraí in ionad a bhfuil ag Zero anois. Coinnítear na seansonraí i bhfillteán darb ainm data.backup.",
+        "import": "Iompórtáil",
+        "open": "Oscail fillteán Heroic",
+        "later": "Ní anois",
+        "never": "Ná fiafraigh arís",
+        "copying": "Sonraí Heroic á gcóipeáil. D'fhéadfadh sé cúpla nóiméad a thógáil, ansin atosaíonn Zero.",
+        "done": "Tá sonraí Heroic in Zero anois. Má tá gach rud ann agus mura n-úsáideann tú Heroic a thuilleadh, is féidir leat a fhillteán a scriosadh.",
+        "running": "Tá Heroic fós ag rith. Dún é agus bain triail eile as.",
+        "failed": "Theip ar an iompórtáil",
+        "none": "Níor aimsíodh sonraí ó Heroic"
+      }
     },
     "uncategorized": "Gan catagóir",
     "zoom": {

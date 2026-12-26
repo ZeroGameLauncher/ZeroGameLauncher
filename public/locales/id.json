@@ -1964,7 +1964,21 @@
       },
       "summaryProperty": "Properti",
       "validating": "Memeriksa...",
-      "wizard-title": "Impor cadangan Zero"
+      "wizard-title": "Impor cadangan Zero",
+      "heroic": {
+        "title": "Impor dari Heroic",
+        "question": "Zero menemukan data Heroic. Salin login, pengaturan, pustaka, dan waktu bermain Anda ke Zero? Heroic tetap menyimpan datanya sendiri.",
+        "replaces": "Ini menggantikan data Zero saat ini. Data lama disimpan di folder bernama data.backup.",
+        "import": "Impor",
+        "open": "Buka folder Heroic",
+        "later": "Jangan sekarang",
+        "never": "Jangan tanya lagi",
+        "copying": "Menyalin data dari Heroic. Ini bisa memakan waktu beberapa menit, lalu Zero dimulai ulang.",
+        "done": "Data dari Heroic kini ada di Zero. Jika semuanya sudah ada dan Anda tidak lagi memakai Heroic, Anda dapat menghapus foldernya.",
+        "running": "Heroic masih berjalan. Tutup lalu coba lagi.",
+        "failed": "Impor gagal",
+        "none": "Data Heroic tidak ditemukan"
+      }
     },
     "uncategorized": "Tidak dikategorikan",
     "zoom": {

@@ -139,3 +139,12 @@ export interface BackupRollbackSnapshot {
   sourceManifest: BackupManifest
   wineVersionsInstalled?: string[]
 }
+
+export interface HeroicData {
+  folders: string[]
+  /** The last start brought the data to Zero */
+  isImported: boolean
+}
+
+/** Only answers when Zero does not restart */
+export type HeroicImportError = 'running' | { error: string }

@@ -1975,6 +1975,20 @@
       },
       "step2": {
         "title": "备份摘要"
+      },
+      "heroic": {
+        "title": "从 Heroic 导入",
+        "question": "Zero 找到了 Heroic 的数据。要将您的登录信息、设置、游戏库和游戏时间复制到 Zero 吗？Heroic 会保留自己的数据。",
+        "replaces": "这将替换 Zero 当前的数据。旧数据会保留在名为 data.backup 的文件夹中。",
+        "import": "导入",
+        "open": "打开 Heroic 文件夹",
+        "later": "暂不",
+        "never": "不再询问",
+        "copying": "正在复制 Heroic 的数据。这可能需要几分钟，之后 Zero 会重新启动。",
+        "done": "Heroic 的数据现已在 Zero 中。如果一切齐全且您不再使用 Heroic，可以删除它的文件夹。",
+        "running": "Heroic 仍在运行。请退出后重试。",
+        "failed": "导入失败",
+        "none": "未找到 Heroic 的数据"
       }
     },
     "uncategorized": "未分类",

@@ -56,6 +56,8 @@ export interface StoreStructure {
     /** What installers of GOG put into this Windows, with their versions */
     gogRedists: { computer: string; installed: Record<string, string> }
     starterDate: number
+    /** `done` until the user was told */
+    heroicImport: 'done' | 'never'
   }
   wineDownloaderInfoStore: {
     'wine-releases': WineVersionInfo[]
