@@ -1280,9 +1280,14 @@
           "description": "Tar bort cachelagrade spel-, butiks- och webbläsardata så att Zero hämtar dem igen. Dina spel, inloggningar och inställningar behålls."
         },
         "title": {
+          "refreshGames": "Uppdatera alla spel",
           "resetApp": "Återställ Zero",
           "clearCache": "Rensa cache",
           "clearImagesCache": "Rensa bildcache"
+        },
+        "refreshGames": {
+          "confirm": "Det kan ta några minuter med många spel. Dina spel, sparfiler och inställningar ändras inte. Fortsätta?",
+          "description": "Frågar varje butik igen vilka spel som är installerade och var. Använd det om spel har flyttats."
         },
         "resetApp": {
           "help": "Alla inställningar och cachen tas bort, men installerade spel och butiksinloggningar behålls. Zero startar sedan om.",
@@ -2148,6 +2153,7 @@
       "queue": {
         "remove": "Ta bort från kön"
       },
+      "refresh_location": "Uppdatera plats",
       "remove_from_favourites": "Ta bort från favoriter",
       "remove_from_recent": "Ta bort från nyligen spelade",
       "running-setup": "Installationsprogrammet körs...",

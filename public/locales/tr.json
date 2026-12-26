@@ -1277,9 +1277,14 @@
           "description": "Önbelleğe alınmış oyun, mağaza ve tarayıcı verilerini siler, böylece Zero bunları yeniden alır. Oyunlarınız, oturumlarınız ve ayarlarınız korunur."
         },
         "title": {
+          "refreshGames": "Tüm oyunları yenile",
           "resetApp": "Zero'yu Sıfırla",
           "clearCache": "Önbelleği Temizle",
           "clearImagesCache": "Görsel önbelleğini temizle"
+        },
+        "refreshGames": {
+          "confirm": "Çok oyun varsa bu birkaç dakika sürebilir. Oyunlarınız, kayıtlarınız ve ayarlarınız değişmez. Devam edilsin mi?",
+          "description": "Her mağazaya hangi oyunların nerede kurulu olduğunu yeniden sorar. Oyunlar taşındıysa kullanın."
         },
         "resetApp": {
           "help": "Bu, tüm ayarları ve önbelleği kaldırır ancak kurulu oyunlarınızı ve mağaza oturumlarınızı kaldırmaz. Ardından Zero yeniden başlar.",
@@ -2141,6 +2146,7 @@
       "queue": {
         "remove": "Kuyruktan Çıkar"
       },
+      "refresh_location": "Konumu yenile",
       "remove_from_favourites": "Favorilerden Kaldır",
       "remove_from_recent": "Son Oynananlardan Kaldır",
       "running-setup": "Yükleyici çalıştırılıyor...",

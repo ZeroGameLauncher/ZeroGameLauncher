@@ -1705,6 +1705,10 @@
         "clearImagesCache": {
           "description": "Drops only the downloaded cover artwork so it is re-downloaded, with rate limiting."
         },
+        "refreshGames": {
+          "confirm": "This can take a few minutes with many games. Your games, saves and settings are not changed. Continue?",
+          "description": "Asks every store again which games are installed and where. Use it when games were moved."
+        },
         "resetApp": {
           "description": "Restores Zero to its defaults. Installed games and store logins are kept.",
           "help": "This will remove all settings and caching but won't remove your installed games or your store logins. Zero restarts afterwards."
@@ -1712,6 +1716,7 @@
         "title": {
           "clearCache": "Clear cache",
           "clearImagesCache": "Clear images cache",
+          "refreshGames": "Refresh all games",
           "resetApp": "Reset Zero"
         }
       },
@@ -2187,6 +2192,7 @@
       "queue": {
         "remove": "Remove from Queue"
       },
+      "refresh_location": "Refresh location",
       "remove_from_favourites": "Remove From Favourites",
       "remove_from_recent": "Remove From Recent",
       "run-installer": {

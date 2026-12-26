@@ -1180,6 +1180,7 @@
       "reset-app": "Resetujte Zero",
       "advanced": {
         "title": {
+          "refreshGames": "Osvježi sve igre",
           "resetApp": "Resetujte Zero",
           "clearImagesCache": "Očisti predmemoriju slika",
           "clearCache": "Očisti predmemoriju"
@@ -1199,6 +1200,10 @@
         },
         "clearImagesCache": {
           "description": "Briše samo preuzete naslovnice, koje se zatim postupno ponovo preuzimaju."
+        },
+        "refreshGames": {
+          "confirm": "Uz mnogo igara ovo može potrajati nekoliko minuta. Vaše igre, spremljene igre i postavke se ne mijenjaju. Nastaviti?",
+          "description": "Ponovo pita svaku prodavnicu koje su igre instalirane i gdje. Koristite kada su igre premještene."
         },
         "resetApp": {
           "description": "Vraća Zero na zadane postavke. Instalirane igre i prijave u trgovine ostaju.",
@@ -2153,6 +2158,7 @@
       "hide_game": "Sakrij igru",
       "import": "Uvezi igru",
       "install": "Instaliraj",
+      "refresh_location": "Osvježi lokaciju",
       "remove_from_favourites": "Ukloni iz favorita",
       "unhide_game": "Prikaži igru",
       "uninstall": "Deinstaliraj",

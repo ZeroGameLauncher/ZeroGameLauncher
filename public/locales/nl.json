@@ -1208,9 +1208,14 @@
           "description": "Verwijdert game-, winkel- en browsergegevens uit de cache zodat Zero ze opnieuw ophaalt. Je games, aanmeldingen en instellingen blijven behouden."
         },
         "title": {
+          "refreshGames": "Alle games vernieuwen",
           "resetApp": "Zero herstellen",
           "clearCache": "Cache wissen",
           "clearImagesCache": "Afbeeldingencache wissen"
+        },
+        "refreshGames": {
+          "confirm": "Dit kan met veel games enkele minuten duren. Je games, saves en instellingen worden niet gewijzigd. Doorgaan?",
+          "description": "Vraagt elke winkel opnieuw welke games waar zijn geïnstalleerd. Gebruik dit als games zijn verplaatst."
         },
         "resetApp": {
           "help": "Dit verwijdert alle instellingen en de cache, maar niet je geïnstalleerde games of winkelaanmeldingen. Daarna start Zero opnieuw.",
@@ -2144,6 +2149,7 @@
       "queue": {
         "remove": "Uit wachtrij verwijderen"
       },
+      "refresh_location": "Locatie vernieuwen",
       "remove_from_favourites": "Verwijder uit favorieten",
       "remove_from_recent": "Verwijder uit recent",
       "running-setup": "Installatieprogramma wordt uitgevoerd...",

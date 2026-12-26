@@ -1258,12 +1258,17 @@
           "help9": "Socruithe cluichí",
           "description": "Scriosann sé na sonraí cluiche, siopa agus brabhsálaí atá i dtaisce, ionas go bhfaighidh Zero arís iad. Fanann do chluichí, do shonraí logála isteach agus do shocruithe slán."
         },
+        "refreshGames": {
+          "confirm": "D'fhéadfadh sé seo cúpla nóiméad a thógáil le go leor cluichí. Ní athraítear do chluichí, do shábhálacha ná do shocruithe. Lean ar aghaidh?",
+          "description": "Fiafraíonn sé de gach siopa arís cé na cluichí atá suiteáilte agus cá háit. Úsáid é má bogadh cluichí."
+        },
         "resetApp": {
           "help": "Bainfidh sé seo na socruithe agus an taisce go léir, ach ní bhainfidh sé do chluichí suiteáilte ná do logálacha isteach siopa. Atosóidh Zero ina dhiaidh sin.",
           "description": "Athchóiríonn sé Zero go dtí na socruithe réamhshocraithe. Fanann cluichí atá suiteáilte agus sonraí logála isteach sa siopa slán."
         },
         "title": {
           "clearCache": "Glan an Taisce",
+          "refreshGames": "Athnuaigh gach cluiche",
           "resetApp": "Athshocraigh Zero",
           "clearImagesCache": "Glan an taisce íomhánna"
         },
@@ -2252,6 +2257,7 @@
       "queue": {
         "remove": "Bain den Scuaine"
       },
+      "refresh_location": "Athnuaigh an suíomh",
       "remove_from_favourites": "Bain de Cheanáin",
       "remove_from_recent": "Bain de na cinn is déanaí",
       "running-setup": "Ag rith an suiteálaí...",

@@ -1264,9 +1264,14 @@
           "description": "Elimina os datos de xogos, tendas e navegador da caché para que Zero os obteña de novo. Consérvanse os xogos, as sesións e a configuración."
         },
         "title": {
+          "refreshGames": "Actualizar todos os xogos",
           "resetApp": "Restablecer Zero",
           "clearCache": "Limpar caché",
           "clearImagesCache": "Limpar a caché de imaxes"
+        },
+        "refreshGames": {
+          "confirm": "Con moitos xogos isto pode tardar uns minutos. Os teus xogos, partidas e axustes non cambian. Continuar?",
+          "description": "Volve preguntar a cada tenda que xogos están instalados e onde. Úsao se se moveron xogos."
         },
         "resetApp": {
           "help": "Isto vai eliminar toda a configuración e a caché, pero non os xogos instalados nin os inicios de sesión nas tendas. Despois, Zero reiniciarase.",
@@ -2152,6 +2157,7 @@
       "queue": {
         "remove": "Eliminar da cola"
       },
+      "refresh_location": "Actualizar a localización",
       "remove_from_favourites": "Eliminar dos favoritos",
       "remove_from_recent": "Eliminar de recentes",
       "running-setup": "Executando o instalador...",

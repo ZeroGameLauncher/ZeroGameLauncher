@@ -1249,9 +1249,14 @@
           "description": "Verwirft zwischengespeicherte Spiel-, Store- und Browserdaten, damit Zero sie neu abruft. Deine Spiele, Anmeldungen und Einstellungen bleiben erhalten."
         },
         "title": {
+          "refreshGames": "Alle Spiele aktualisieren",
           "resetApp": "Zero zurücksetzen",
           "clearCache": "Cache leeren",
           "clearImagesCache": "Bilder-Cache leeren"
+        },
+        "refreshGames": {
+          "confirm": "Das kann bei vielen Spielen einige Minuten dauern. Deine Spiele, Spielstände und Einstellungen werden nicht verändert. Fortfahren?",
+          "description": "Fragt jeden Store erneut, welche Spiele wo installiert sind. Hilft, wenn Spiele verschoben wurden."
         },
         "resetApp": {
           "help": "Dadurch werden alle Einstellungen und der Cache gelöscht, deine installierten Spiele und Shop-Anmeldungen bleiben aber erhalten. Zero startet danach neu.",
@@ -2113,6 +2118,7 @@
       "queue": {
         "remove": "Aus Warteschlange entfernen"
       },
+      "refresh_location": "Speicherort aktualisieren",
       "remove_from_favourites": "Aus Favoriten entfernen",
       "remove_from_recent": "Aus „Zuletzt gespielt“ entfernen",
       "running-setup": "Installationsprogramm wird ausgeführt...",

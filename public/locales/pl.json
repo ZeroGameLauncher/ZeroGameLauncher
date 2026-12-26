@@ -1280,9 +1280,14 @@
           "description": "Usuwa dane o grach i sklepach z pamięci podręcznej, co wymusi ich ponowne pobranie przez Zero. Nie stracisz swoich gier, danych logowania ani ustawień."
         },
         "title": {
+          "refreshGames": "Odśwież wszystkie gry",
           "resetApp": "Zresetuj Zero",
           "clearCache": "Wyczyść pamięć podręczną",
           "clearImagesCache": "Wyczyść pamięć podręczną obrazów"
+        },
+        "refreshGames": {
+          "confirm": "Przy wielu grach może to potrwać kilka minut. Twoje gry, zapisy i ustawienia się nie zmienią. Kontynuować?",
+          "description": "Ponownie pyta każdy sklep, które gry są zainstalowane i gdzie. Użyj, jeśli gry zostały przeniesione."
         },
         "resetApp": {
           "help": "Ta akcja usunie wszystkie ustawienia i pamięć podręczną, ale nie usunie zainstalowanych gier ani danych logowania do sklepów. Zero uruchomi się potem ponownie.",
@@ -2168,6 +2173,7 @@
       "queue": {
         "remove": "Usuń z kolejki"
       },
+      "refresh_location": "Odśwież lokalizację",
       "remove_from_favourites": "Usuń z ulubionych",
       "remove_from_recent": "Usuń z ostatnio uruchamianych",
       "running-setup": "Uruchamianie instalatora...",

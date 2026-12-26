@@ -1273,9 +1273,14 @@
           "description": "Descarta os dados de jogos, lojas e navegador em cache para que o Zero os busque de novo. Seus jogos, logins e configurações são mantidos."
         },
         "title": {
+          "refreshGames": "Atualizar todos os jogos",
           "resetApp": "Redefinir o Zero",
           "clearCache": "Limpar cache",
           "clearImagesCache": "Limpar o cache de imagens"
+        },
+        "refreshGames": {
+          "confirm": "Com muitos jogos, isso pode levar alguns minutos. Seus jogos, saves e configurações não são alterados. Continuar?",
+          "description": "Pergunta de novo a cada loja quais jogos estão instalados e onde. Use se algum jogo foi movido."
         },
         "resetApp": {
           "help": "Isso removerá todas as configurações e o cache, mas não os jogos instalados nem os logins das lojas. Depois, o Zero reinicia.",
@@ -2136,6 +2141,7 @@
       "queue": {
         "remove": "Remover da fila"
       },
+      "refresh_location": "Atualizar local",
       "remove_from_favourites": "Remover dos favoritos",
       "remove_from_recent": "Remover dos recentes",
       "running-setup": "Executando o instalador...",

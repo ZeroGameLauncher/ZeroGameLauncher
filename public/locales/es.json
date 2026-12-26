@@ -1279,9 +1279,14 @@
           "description": "Borra los datos de juegos, tiendas y navegador en caché para que Zero los obtenga de nuevo. Se conservan sus juegos, sesiones y ajustes."
         },
         "title": {
+          "refreshGames": "Actualizar todos los juegos",
           "resetApp": "Restablecer Zero",
           "clearCache": "Borrar caché",
           "clearImagesCache": "Borrar la caché de imágenes"
+        },
+        "refreshGames": {
+          "confirm": "Con muchos juegos puede tardar unos minutos. Tus juegos, partidas y ajustes no cambian. ¿Continuar?",
+          "description": "Vuelve a preguntar a cada tienda qué juegos están instalados y dónde. Úsalo si se han movido juegos."
         },
         "resetApp": {
           "help": "Esto eliminará toda la configuración y la caché, pero no los juegos instalados ni las sesiones iniciadas en las tiendas. Después, Zero se reiniciará.",
@@ -2139,6 +2144,7 @@
       "queue": {
         "remove": "Quitar de la cola"
       },
+      "refresh_location": "Actualizar ubicación",
       "remove_from_favourites": "Eliminar de favoritos",
       "remove_from_recent": "Eliminar de recientes",
       "running-setup": "Ejecutando el instalador...",

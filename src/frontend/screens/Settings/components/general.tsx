@@ -33,7 +33,7 @@ import {
 import SettingsContext from '../SettingsContext'
 import { useDisplayUnits } from 'frontend/state/DisplayUnits'
 import { type DisplayUnits, MEBIBYTES, MEGABYTES } from 'common/format'
-import { Brush, Trash2 } from 'lucide-react'
+import { Brush, RefreshCw, Trash2 } from 'lucide-react'
 
 export const DefaultInstallPath = () => {
   const { t } = useTranslation()
@@ -530,6 +530,42 @@ export const ClearCache = () => {
         </Button>
       </SettingRow>
     </>
+  )
+}
+
+export const RefreshGames = () => {
+  const { refreshing, refreshLibrary, showDialogModal } =
+    useContext(ContextProvider)
+  const { t } = useTranslation()
+  const title = t('settings.advanced.title.refreshGames')
+
+  const askFirst = () =>
+    showDialogModal({
+      title,
+      message: t('settings.advanced.refreshGames.confirm'),
+      buttons: [
+        {
+          text: t('box.yes'),
+          onClick: async () => refreshLibrary({ runInBackground: true })
+        },
+        { text: t('box.no') }
+      ]
+    })
+
+  return (
+    <SettingRow
+      label={title}
+      description={t('settings.advanced.refreshGames.description')}
+    >
+      <Button
+        variant="ghost"
+        icon={<Icon glyph={RefreshCw} size="md" />}
+        disabled={refreshing}
+        onClick={askFirst}
+      >
+        {title}
+      </Button>
+    </SettingRow>
   )
 }
 

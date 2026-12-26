@@ -1229,6 +1229,10 @@
           "help7": "Autentificările în magazine",
           "help9": "Setările jocurilor"
         },
+        "refreshGames": {
+          "confirm": "Cu multe jocuri poate dura câteva minute. Jocurile, salvările și setările tale nu se schimbă. Continui?",
+          "description": "Întreabă din nou fiecare magazin ce jocuri sunt instalate și unde. Folosește dacă au fost mutate jocuri."
+        },
         "resetApp": {
           "help": "Aceasta va elimina toate setările și memoria cache, dar nu și jocurile instalate sau autentificările în magazine. Apoi Zero repornește.",
           "description": "Readuce Zero la valorile implicite. Jocurile instalate și autentificările în magazine se păstrează."
@@ -1239,6 +1243,7 @@
         "title": {
           "clearImagesCache": "Golește memoria cache a imaginilor",
           "clearCache": "Golește memoria cache",
+          "refreshGames": "Reîmprospătează toate jocurile",
           "resetApp": "Resetează Zero"
         }
       },
@@ -2159,6 +2164,7 @@
       "queue": {
         "remove": "Elimină din coadă"
       },
+      "refresh_location": "Reîmprospătează locația",
       "remove_from_favourites": "Elimină din favorite",
       "remove_from_recent": "Elimină din recente",
       "running-setup": "Se rulează programul de instalare...",

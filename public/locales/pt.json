@@ -1284,9 +1284,14 @@
           "description": "Elimina os dados de jogos, lojas e navegador em cache para o Zero os obter novamente. Os jogos, sessões e definições são mantidos."
         },
         "title": {
+          "refreshGames": "Atualizar todos os jogos",
           "resetApp": "Repor o Zero",
           "clearCache": "Limpar a cache",
           "clearImagesCache": "Limpar a cache de imagens"
+        },
+        "refreshGames": {
+          "confirm": "Com muitos jogos, isto pode demorar alguns minutos. Os seus jogos, gravações e definições não são alterados. Continuar?",
+          "description": "Pergunta de novo a cada loja que jogos estão instalados e onde. Use se houver jogos movidos."
         },
         "resetApp": {
           "help": "Isto vai remover todas as definições e o cache, mas não os jogos instalados nem as sessões iniciadas nas lojas. Depois, o Zero reinicia.",
@@ -2153,6 +2158,7 @@
       "queue": {
         "remove": "Remover da Fila"
       },
+      "refresh_location": "Atualizar localização",
       "remove_from_favourites": "Remover dos Favoritos",
       "remove_from_recent": "Remover dos Recentes",
       "running-setup": "A executar o instalador...",

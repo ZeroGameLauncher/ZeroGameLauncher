@@ -25,6 +25,7 @@ import {
   LoaderCircle,
   MonitorX,
   PictureInPicture,
+  RefreshCw,
   ShoppingCart,
   Trash2,
   Wine
@@ -60,8 +61,13 @@ export default function GamesSubmenu({
   onShowModifyInstall,
   gameInfo
 }: Props) {
-  const { refreshLibrary, platform, libraryStatus, showDialogModal } =
-    useContext(ContextProvider)
+  const {
+    refreshing,
+    refreshLibrary,
+    platform,
+    libraryStatus,
+    showDialogModal
+  } = useContext(ContextProvider)
   const { is, gameSettings } = useContext(GameContext)
   const isLinux = platform === 'linux'
 
@@ -253,6 +259,11 @@ export default function GamesSubmenu({
     !is.native &&
     gameSettings?.wineVersion.type !== 'crossover'
 
+  // Zero can look these up again, the others are where it installed them
+  const canRefreshLocation =
+    isInstalled &&
+    (runner === 'steam' || (is.win && !!gameInfo.launchUrl?.includes('://')))
+
   const open = (path?: string) => {
     if (path) window.api.openFolder(path)
   }
@@ -388,6 +399,17 @@ export default function GamesSubmenu({
             {t('button.browse_files')}
           </MenuItem>
         )}
+        {canRefreshLocation &&
+          (refreshing ? (
+            refreshCircle
+          ) : (
+            <MenuItem
+              glyph={RefreshCw}
+              onClick={async () => refreshLibrary({ library: runner })}
+            >
+              {t('button.refresh_location')}
+            </MenuItem>
+          ))}
         {hasWine && (
           <MenuItem glyph={Wine} onClick={onBrowsePrefix}>
             {t('button.browse_wine_prefix')}

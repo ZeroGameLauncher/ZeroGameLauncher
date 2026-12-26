@@ -1110,6 +1110,7 @@
         "title": {
           "clearCache": "Vymazať vyrovnávaciu pamäť",
           "clearImagesCache": "Vymazať vyrovnávaciu pamäť obrázkov",
+          "refreshGames": "Obnoviť všetky hry",
           "resetApp": "Obnoviť predvolený stav Zero"
         },
         "clearCache": {
@@ -1127,6 +1128,10 @@
         },
         "clearImagesCache": {
           "description": "Vymaže iba stiahnuté obálky, ktoré sa potom postupne stiahnu znova."
+        },
+        "refreshGames": {
+          "confirm": "Pri mnohých hrách to môže trvať niekoľko minút. Vaše hry, uložené pozície a nastavenia sa nezmenia. Pokračovať?",
+          "description": "Znova sa opýta každého obchodu, ktoré hry sú nainštalované a kde. Použite, ak boli hry presunuté."
         },
         "resetApp": {
           "description": "Vráti Zero do predvoleného stavu. Nainštalované hry a prihlásenia do obchodov zostanú.",
@@ -2178,6 +2183,7 @@
       "queue": {
         "remove": "Odstrániť z frontu"
       },
+      "refresh_location": "Obnoviť umiestnenie",
       "remove_from_favourites": "Odstrániť z obľúbených",
       "remove_from_recent": "Odstrániť z nedávnych",
       "running-setup": "Spúšťa sa inštalátor...",

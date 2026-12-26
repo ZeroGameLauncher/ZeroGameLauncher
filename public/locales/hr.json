@@ -1219,12 +1219,17 @@
         "clearImagesCache": {
           "description": "Briše samo preuzete naslovnice, koje se zatim postupno ponovno preuzimaju."
         },
+        "refreshGames": {
+          "confirm": "Uz mnogo igara ovo može potrajati nekoliko minuta. Vaše igre, spremljene igre i postavke ne mijenjaju se. Nastaviti?",
+          "description": "Ponovno pita svaku trgovinu koje su igre instalirane i gdje. Koristite kada su igre premještene."
+        },
         "resetApp": {
           "description": "Vraća Zero na zadane postavke. Instalirane igre i prijave u trgovine ostaju.",
           "help": "Ovo uklanja sve postavke i predmemoriju, ali ne i instalirane igre ni prijave u trgovine. Zero se nakon toga ponovno pokreće."
         },
         "title": {
           "clearImagesCache": "Očisti predmemoriju slika",
+          "refreshGames": "Osvježi sve igre",
           "resetApp": "Resetiraj Zero",
           "clearCache": "Očisti predmemoriju"
         }
@@ -2156,6 +2161,7 @@
       "import": "Uvezi igru",
       "install": "Instaliraj",
       "no-path-selected": "Nijedna staza nije odabrana",
+      "refresh_location": "Osvježi lokaciju",
       "remove_from_favourites": "Makni iz omiljenih",
       "unhide_game": "Prikaži igru",
       "uninstall": "Deinstaliraj",

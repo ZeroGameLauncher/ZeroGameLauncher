@@ -1259,9 +1259,14 @@
           "description": "Kukutab vahemälus olevad mängu- ja poeandmed, et Zero saaks need uuesti tõmmata. Teie mängud, sisselogimised ja seaded jäävad alles."
         },
         "title": {
+          "refreshGames": "Värskenda kõiki mänge",
           "resetApp": "Lähtesta Zero",
           "clearCache": "Tühjenda vahemälu",
           "clearImagesCache": "Tühjenda piltide vahemälu"
+        },
+        "refreshGames": {
+          "confirm": "Paljude mängude korral võib see võtta mõne minuti. Sinu mängud, salvestused ja seaded ei muutu. Kas jätkata?",
+          "description": "Küsib igalt poelt uuesti, millised mängud on paigaldatud ja kus. Kasuta seda, kui mänge on teisaldatud."
         },
         "resetApp": {
           "help": "See eemaldab kõik seaded ja vahemälu, aga mitte paigaldatud mänge ega poodide sisselogimisi. Seejärel Zero taaskäivitub.",
@@ -2147,6 +2152,7 @@
       "queue": {
         "remove": "Eemalda järjekorrast"
       },
+      "refresh_location": "Värskenda asukohta",
       "remove_from_favourites": "Eemalda lemmikutest",
       "remove_from_recent": "Eemalda hiljutistest",
       "running-setup": "Paigaldusprogrammi käitamine...",

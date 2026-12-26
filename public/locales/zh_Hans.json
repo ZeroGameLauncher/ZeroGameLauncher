@@ -1277,12 +1277,17 @@
           "help8": "已安装游戏",
           "description": "清除缓存的游戏、商店和浏览器数据，Zero 会重新获取。您的游戏、登录信息和设置将被保留。"
         },
+        "refreshGames": {
+          "confirm": "游戏较多时可能需要几分钟。您的游戏、存档和设置不会更改。是否继续？",
+          "description": "重新向每个商店查询已安装的游戏及其位置。游戏被移动后可使用。"
+        },
         "resetApp": {
           "help": "这将清除所有设置和缓存，但不会删除已安装的游戏或商店登录信息。随后 Zero 会重新启动。",
           "description": "恢复 Zero 默认设置。已安装的游戏和商店登录信息将被保留。"
         },
         "title": {
           "clearCache": "清理缓存",
+          "refreshGames": "刷新所有游戏",
           "resetApp": "重置 Zero",
           "clearImagesCache": "清理图片缓存"
         },
@@ -2145,6 +2150,7 @@
       "queue": {
         "remove": "从队列中移除"
       },
+      "refresh_location": "刷新位置",
       "remove_from_favourites": "从收藏移除",
       "remove_from_recent": "从最近游玩中移除",
       "running-setup": "正在运行安装程序...",

@@ -1255,9 +1255,14 @@
           "description": "캐시된 게임, 스토어, 브라우저 데이터를 지워 Zero가 다시 가져오게 합니다. 게임, 로그인, 설정은 유지됩니다."
         },
         "title": {
+          "refreshGames": "모든 게임 새로 고침",
           "resetApp": "Zero 재설정",
           "clearCache": "캐시 지우기",
           "clearImagesCache": "이미지 캐시 지우기"
+        },
+        "refreshGames": {
+          "confirm": "게임이 많으면 몇 분 걸릴 수 있습니다. 게임, 세이브, 설정은 변경되지 않습니다. 계속할까요?",
+          "description": "설치된 게임과 그 위치를 각 스토어에 다시 확인합니다. 게임을 옮겼을 때 사용하세요."
         },
         "resetApp": {
           "help": "모든 설정과 캐시가 제거되지만 설치된 게임이나 스토어 로그인은 제거되지 않습니다. 이후 Zero가 다시 시작됩니다.",
@@ -2135,6 +2140,7 @@
       "queue": {
         "remove": "대기열에서 제거"
       },
+      "refresh_location": "위치 새로 고침",
       "remove_from_favourites": "즐겨찾기에서 제거",
       "remove_from_recent": "최근 기록에서 제거",
       "running-setup": "설치 프로그램 실행 중...",

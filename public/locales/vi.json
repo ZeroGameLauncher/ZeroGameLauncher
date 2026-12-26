@@ -1255,9 +1255,14 @@
           "description": "Xóa dữ liệu trò chơi, cửa hàng và trình duyệt trong bộ nhớ đệm để Zero lấy lại. Trò chơi, đăng nhập và cài đặt được giữ nguyên."
         },
         "title": {
+          "refreshGames": "Làm mới tất cả trò chơi",
           "resetApp": "Đặt Lại Zero",
           "clearCache": "Xóa Bộ Nhớ Đệm",
           "clearImagesCache": "Xóa bộ nhớ đệm hình ảnh"
+        },
+        "refreshGames": {
+          "confirm": "Việc này có thể mất vài phút nếu có nhiều trò chơi. Trò chơi, bản lưu và cài đặt của bạn không thay đổi. Tiếp tục?",
+          "description": "Hỏi lại từng cửa hàng xem trò chơi nào đã được cài đặt và ở đâu. Dùng khi trò chơi đã được di chuyển."
         },
         "resetApp": {
           "help": "Thao tác này sẽ xóa tất cả cài đặt và bộ nhớ đệm nhưng không xóa trò chơi đã cài đặt hoặc đăng nhập cửa hàng. Sau đó Zero sẽ khởi động lại.",
@@ -2129,6 +2134,7 @@
       "queue": {
         "remove": "Xóa khỏi hàng đợi"
       },
+      "refresh_location": "Làm mới vị trí",
       "remove_from_favourites": "Xóa Khỏi Ưa Thích",
       "remove_from_recent": "Xóa Khỏi Gần Đây",
       "running-setup": "Đang chạy trình cài đặt...",

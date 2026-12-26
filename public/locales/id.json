@@ -1261,7 +1261,12 @@
         "title": {
           "clearCache": "Hapus Cache",
           "clearImagesCache": "Bersihkan tembolok gambar",
+          "refreshGames": "Segarkan semua gim",
           "resetApp": "Setel Ulang Zero"
+        },
+        "refreshGames": {
+          "confirm": "Ini bisa memakan beberapa menit jika gim banyak. Gim, simpanan, dan pengaturan Anda tidak berubah. Lanjutkan?",
+          "description": "Menanyakan lagi ke setiap toko gim mana yang terpasang dan di mana. Gunakan jika gim telah dipindahkan."
         },
         "resetApp": {
           "help": "Ini akan menghapus semua pengaturan dan cache, tetapi tidak menghapus gim yang terinstal atau login toko Anda. Zero dimulai ulang setelahnya.",
@@ -2136,6 +2141,7 @@
       "queue": {
         "remove": "Hapus dari antrean"
       },
+      "refresh_location": "Segarkan lokasi",
       "remove_from_favourites": "Hapus Dari Favorit",
       "remove_from_recent": "Hapus dari Terbaru",
       "running-setup": "Menjalankan penginstal...",

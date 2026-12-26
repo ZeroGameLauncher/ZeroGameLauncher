@@ -1230,6 +1230,10 @@
         "clearImagesCache": {
           "description": "Yalnız yüklənmiş üz qabıqlarını silir, onlar sonra tədricən yenidən yüklənir."
         },
+        "refreshGames": {
+          "confirm": "Oyun çoxdursa, bu bir neçə dəqiqə çəkə bilər. Oyunlarınız, yaddaşlarınız və ayarlarınız dəyişmir. Davam edilsin?",
+          "description": "Hər mağazadan hansı oyunların quraşdırıldığını və harada olduğunu yenidən soruşur. Oyunlar köçürülübsə istifadə edin."
+        },
         "resetApp": {
           "description": "Zero-nu defolt vəziyyətə qaytarır. Quraşdırılmış oyunlar və mağaza girişləri qalır.",
           "help": "Bu, bütün parametrləri və keşi siləcək, amma quraşdırılmış oyunlar və mağaza girişləri qalacaq. Sonra Zero yenidən başlayır."
@@ -1237,6 +1241,7 @@
         "title": {
           "clearImagesCache": "Şəkil keşini təmizlə",
           "clearCache": "Keşi təmizlə",
+          "refreshGames": "Bütün oyunları yenilə",
           "resetApp": "Zero-nu sıfırlayın"
         }
       },
@@ -2136,6 +2141,7 @@
       "hide_game": "Oyunu Gizlət",
       "import": "Oyunu idxal et",
       "install": "Quraşdır",
+      "refresh_location": "Yeri yenilə",
       "remove_from_favourites": "Sevimlilərdən Sil",
       "unhide_game": "Oyunu göstər",
       "uninstall": "Silin",

@@ -12,7 +12,6 @@ import { findGame } from './find_game'
 import { resolveAppBundleExecutable } from '../itchio/executables'
 
 export default class SideloadLibraryManager implements LibraryManager {
-  // Games can be moved or installed again
   init = async () => this.findGames()
 
   /** Finds out where the games of links and shortcuts are, of one or of all */
@@ -122,8 +121,11 @@ export default class SideloadLibraryManager implements LibraryManager {
     void this.findGames(app_name)
   }
 
-  // Added games are only in the store above, there is nothing to ask elsewhere
-  refresh = async () => null
+  // Added games are only in the store above, but can be moved
+  refresh = async () => {
+    await this.findGames()
+    return null
+  }
   listUpdateableGames = async () => []
   getInstallInfo = async () => undefined
   getGameInfo = (appName: string) =>

@@ -237,6 +237,7 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     'settings.section.maintenance',
     undefined,
     ['settings.custom_css.title', 'customCSSArea'],
+    ['settings.advanced.title.refreshGames'],
     ['settings.advanced.title.clearCache'],
     ['settings.advanced.title.clearImagesCache'],
     ['settings.advanced.title.resetApp']

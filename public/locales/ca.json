@@ -1257,6 +1257,7 @@
       },
       "advanced": {
         "title": {
+          "refreshGames": "Actualitza tots els jocs",
           "resetApp": "Restableix el Zero",
           "clearCache": "Buida la memòria cau",
           "clearImagesCache": "Buida la memòria cau d'imatges"
@@ -1273,6 +1274,10 @@
           "help9": "Configuració dels jocs",
           "help2": "Informació del joc de tercers (puntuació, compatibilitat amb el Steam, howlongtobeat, pcgamingwiki, applegamingwiki)",
           "description": "Elimina les dades de jocs, botigues i navegador de la memòria cau perquè Zero les torni a obtenir. Es conserven els jocs, les sessions i la configuració."
+        },
+        "refreshGames": {
+          "confirm": "Amb molts jocs això pot trigar uns minuts. Els jocs, les partides i la configuració no canvien. Voleu continuar?",
+          "description": "Torna a preguntar a cada botiga quins jocs hi ha instal·lats i on. Feu-ho servir si s'han mogut jocs."
         },
         "resetApp": {
           "help": "Se suprimirà tota la configuració i la memòria cau, però no els jocs instal·lats ni els inicis de sessió a les botigues. Després, el Zero es reiniciarà.",
@@ -2146,6 +2151,7 @@
       "queue": {
         "remove": "Suprimeix de la cua"
       },
+      "refresh_location": "Actualitza la ubicació",
       "remove_from_favourites": "Suprimeix dels preferits",
       "remove_from_recent": "Suprimeix dels recents",
       "running-setup": "S'està executant l'instal·lador...",

@@ -1253,9 +1253,14 @@
           "help6": "這不會刪除："
         },
         "title": {
+          "refreshGames": "重新整理所有遊戲",
           "resetApp": "重設 Zero",
           "clearCache": "清除快取",
           "clearImagesCache": "清除圖片快取"
+        },
+        "refreshGames": {
+          "confirm": "遊戲較多時可能需要幾分鐘。您的遊戲、存檔和設定不會變更。是否繼續？",
+          "description": "重新向每個商店查詢已安裝的遊戲及其位置。遊戲被移動後可使用。"
         },
         "resetApp": {
           "help": "這會移除所有設定和快取，但不會移除已安裝的遊戲或商店登入資訊。之後 Zero 會重新啟動。",
@@ -2146,6 +2151,7 @@
       "queue": {
         "remove": "從佇列中移除"
       },
+      "refresh_location": "重新整理位置",
       "remove_from_favourites": "自我的最愛移除",
       "remove_from_recent": "從最近遊玩中移除",
       "running-setup": "正在執行安裝程式...",

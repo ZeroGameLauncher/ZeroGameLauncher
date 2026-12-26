@@ -1278,9 +1278,14 @@
           "description": "A játékokkal és áruházakkal kapcsolatos gyorsítótárazott adatok törlése, hogy a Zero újra letöltse őket. A játékaid, bejelentkezési adataid és beállításaid megmaradnak."
         },
         "title": {
+          "refreshGames": "Összes játék frissítése",
           "resetApp": "A Zero visszaállítása",
           "clearCache": "Gyorsítótár törlése",
           "clearImagesCache": "Képek gyorsítótárának törlése"
+        },
+        "refreshGames": {
+          "confirm": "Sok játéknál ez néhány percig tarthat. A játékaid, mentéseid és beállításaid nem változnak. Folytatod?",
+          "description": "Újra megkérdezi minden áruháztól, mely játékok vannak telepítve és hol. Akkor hasznos, ha játékokat helyeztek át."
         },
         "resetApp": {
           "help": "Ez eltávolítja az összes beállítást és a gyorsítótárat, de a telepített játékokat és az áruházi bejelentkezéseket nem. Ezután a Zero újraindul.",
@@ -2147,6 +2152,7 @@
       "queue": {
         "remove": "Eltávolítás a sorból"
       },
+      "refresh_location": "Hely frissítése",
       "remove_from_favourites": "Eltávolítás a kedvencek közül",
       "remove_from_recent": "Eltávolítás a legutóbbiak közül",
       "running-setup": "Telepítő futtatása…",

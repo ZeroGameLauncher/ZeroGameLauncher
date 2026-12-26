@@ -2,6 +2,7 @@ import {
   ClearCache,
   CustomCSS,
   ExperimentalFeatures,
+  RefreshGames,
   ResetApp,
   SteamGridDbApiKey
 } from '../components/general'
@@ -237,6 +238,7 @@ export default function AdvancedSetting({
               : t('settings.copySettings.button')}
           </Button>
         </SettingRow>
+        <RefreshGames />
         <ClearCache />
         <ResetApp />
       </SettingsCard>

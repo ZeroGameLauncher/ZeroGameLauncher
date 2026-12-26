@@ -988,8 +988,13 @@
         },
         "title": {
           "clearCache": "Išvalyti podėlį",
+          "refreshGames": "Atnaujinti visus žaidimus",
           "resetApp": "Atstatyti „Zero“",
           "clearImagesCache": "Išvalyti vaizdų podėlį"
+        },
+        "refreshGames": {
+          "confirm": "Jei žaidimų daug, tai gali užtrukti kelias minutes. Jūsų žaidimai, išsaugojimai ir nustatymai nesikeičia. Tęsti?",
+          "description": "Iš naujo klausia kiekvienos parduotuvės, kurie žaidimai įdiegti ir kur. Naudokite, jei žaidimai buvo perkelti."
         },
         "resetApp": {
           "help": "Bus pašalinti visi nustatymai ir podėlis, bet ne įdiegti žaidimai ar prisijungimai prie parduotuvių. Po to „Zero“ bus paleista iš naujo.",
@@ -2181,6 +2186,7 @@
     },
     "button": {
       "add_to_favourites": "Pridėti prie mėgstamiausių",
+      "refresh_location": "Atnaujinti vietą",
       "uninstall": "Išdiegti",
       "running-setup": "Vykdoma diegimo programa...",
       "unhide_game": "Nebeslėpti žaidimo",

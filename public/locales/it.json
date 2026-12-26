@@ -1268,7 +1268,12 @@
         "title": {
           "clearCache": "Pulisci cache",
           "clearImagesCache": "Svuota la cache delle immagini",
+          "refreshGames": "Aggiorna tutti i giochi",
           "resetApp": "Reimposta Zero"
+        },
+        "refreshGames": {
+          "confirm": "Con molti giochi può richiedere alcuni minuti. Giochi, salvataggi e impostazioni non vengono modificati. Continuare?",
+          "description": "Chiede di nuovo a ogni negozio quali giochi sono installati e dove. Da usare se dei giochi sono stati spostati."
         },
         "resetApp": {
           "help": "Saranno rimosse tutte le impostazioni e la cache, ma non i giochi installati né gli accessi ai negozi. In seguito Zero si riavvia.",
@@ -2139,6 +2144,7 @@
       "queue": {
         "remove": "Rimuovi dalla coda"
       },
+      "refresh_location": "Aggiorna posizione",
       "remove_from_favourites": "Rimuovi Dai Preferiti",
       "remove_from_recent": "Rimuovi da Recenti",
       "running-setup": "Programma di installazione in esecuzione...",

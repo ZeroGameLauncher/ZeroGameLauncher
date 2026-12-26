@@ -1221,9 +1221,14 @@
       "reset-app": "Berrezarri Zero",
       "advanced": {
         "title": {
+          "refreshGames": "Freskatu joko guztiak",
           "resetApp": "Berrezarri Zero",
           "clearImagesCache": "Garbitu irudien cachea",
           "clearCache": "Garbitu cachea"
+        },
+        "refreshGames": {
+          "confirm": "Joko askorekin minutu batzuk har ditzake. Zure jokoak, gordetako partidak eta ezarpenak ez dira aldatzen. Jarraitu?",
+          "description": "Denda bakoitzari berriro galdetzen dio zein joko dauden instalatuta eta non. Erabili jokoak lekuz aldatu badira."
         },
         "resetApp": {
           "help": "Honek ezarpen guztiak eta cachea ezabatuko ditu, baina ez instalatutako jokoak edo dendetako saioak. Ondoren, Zero berrabiaraziko da.",
@@ -2136,6 +2141,7 @@
       "hide_game": "Ezkutatu jokoa",
       "import": "Inportatu jokoa",
       "install": "Instalatu",
+      "refresh_location": "Freskatu kokalekua",
       "remove_from_favourites": "Kendu gogokoetatik",
       "unhide_game": "Erakutsi jokoa",
       "uninstall": "Desinstalatu",

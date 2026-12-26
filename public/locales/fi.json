@@ -1280,9 +1280,14 @@
           "description": "Poistaa välimuistiin tallennetut peli-, kauppa- ja selaintiedot, jolloin Zero hakee ne uudelleen. Pelit, kirjautumiset ja asetukset säilyvät."
         },
         "title": {
+          "refreshGames": "Päivitä kaikki pelit",
           "resetApp": "Nollaa Zero",
           "clearCache": "Tyhjennä välimuisti",
           "clearImagesCache": "Tyhjennä kuvien välimuisti"
+        },
+        "refreshGames": {
+          "confirm": "Tämä voi kestää muutaman minuutin, jos pelejä on paljon. Pelisi, tallennuksesi ja asetuksesi eivät muutu. Jatketaanko?",
+          "description": "Kysyy jokaiselta kaupalta uudelleen, mitkä pelit on asennettu ja minne. Käytä tätä, jos pelejä on siirretty."
         },
         "resetApp": {
           "help": "Tämä poistaa kaikki asetukset ja välimuistin, mutta ei asennettuja pelejä eikä kauppojen kirjautumisia. Zero käynnistyy sen jälkeen uudelleen.",
@@ -2152,6 +2157,7 @@
       "queue": {
         "remove": "Poista jonosta"
       },
+      "refresh_location": "Päivitä sijainti",
       "remove_from_favourites": "Poista suosikeista",
       "remove_from_recent": "Poista viimeisimmistä",
       "running-setup": "Suoritetaan asennusohjelmaa...",
