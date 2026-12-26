@@ -256,8 +256,9 @@ class P {
   }
   Start-Sleep 5
   if ((Renderers) -ne 0) { Fail 'the interface came back while the game runs' }
-  $helper = Get-Process zero_game
-  Note 'notice' "helper while a game runs: $('{0:N1}' -f ($helper | Measure-Object PrivateMemorySize64 -Sum | ForEach-Object { $_.Sum / 1MB })) MB, $(($helper | Measure-Object CPU -Sum).Sum) s of processor time"
+  $helpers = @(Get-Process zero_game | ForEach-Object { '{0:N1} MB, {1:N2} s of processor time' -f ($_.PrivateMemorySize64 / 1MB), $_.CPU })
+  Note 'notice' "helpers while a game runs:`n$($helpers -join "`n")"
+  if (Get-Process zero_game | Where-Object PrivateMemorySize64 -GT 10MB) { Fail "a helper needs too much memory: $helpers" }
   Get-Process 'linked game' | Stop-Process
   $over = Get-Date
   WaitForInterface 'after the game a launcher asked for'

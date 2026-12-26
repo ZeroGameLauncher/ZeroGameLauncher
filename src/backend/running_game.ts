@@ -86,7 +86,7 @@ export async function getGamePrograms(
   return isShared(folder) ? { program: file } : { folder }
 }
 
-/** Made from meta/game.cs, it is next to the program */
+/** Made from meta/game.c, it is next to the program */
 export const windowsHelper = join(dirname(process.execPath), 'zero_game.exe')
 
 /** `run` starts a game, `watch` waits for one that something else starts */

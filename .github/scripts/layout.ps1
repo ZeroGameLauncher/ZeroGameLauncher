@@ -14,5 +14,10 @@ if ($LASTEXITCODE) { Write-Host '::error::The licences were not compressed'; exi
 $csc = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -find '**\Roslyn\csc.exe' | Select-Object -First 1
 & $csc /nologo /target:winexe /optimize /deterministic /win32icon:public\program.ico /reference:System.Windows.Forms.dll "/out:$To\Zero.exe" meta\starter.cs
 if ($LASTEXITCODE) { Write-Host '::error::The starter did not compile'; exit 1 }
-& $csc /nologo /target:winexe /optimize /deterministic "/out:$To\zero_files\zero_game.exe" meta\game.cs
+# In C, since it stays open during a game and .NET would need far more memory
+$tools = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -find 'VC\Auxiliary\Build\vcvarsall.bat' | Select-Object -First 1
+$target = if ($env:RUNNER_ARCH -eq 'ARM64') { 'arm64' } else { 'x64' }
+$output = (Resolve-Path "$To/zero_files").Path
+Set-Content "$env:RUNNER_TEMP\game.bat" "@call `"$tools`" $target`r`n@cl /nologo /O1 /MT /W3 /utf-8 /Brepro `"/Fo$env:RUNNER_TEMP\game.obj`" `"/Fe$output\zero_game.exe`" meta\game.c user32.lib /link /subsystem:windows /Brepro"
+& "$env:RUNNER_TEMP\game.bat"
 if ($LASTEXITCODE) { Write-Host '::error::The helper for games did not compile'; exit 1 }
