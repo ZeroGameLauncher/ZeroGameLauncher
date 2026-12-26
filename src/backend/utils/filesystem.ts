@@ -34,7 +34,7 @@ export function readBytes(path: string, position: number, length: number) {
  * .asar file is a folder, so it stays, and all folders around it as well.
  */
 export const removeAll = async (path: string) =>
-  originalFs.rm(path, { recursive: true, force: true, maxRetries: 5 })
+  originalFs.rm(path, { recursive: true, force: true, maxRetries: 10 })
 
 export interface DiskInfo {
   freeSpace: number
