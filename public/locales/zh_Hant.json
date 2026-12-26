@@ -7,7 +7,7 @@
       "zoom": "縮放",
       "titles_always_visible": "總是在遊戲庫中顯示標題",
       "disable_dialog_backdrop_close": "停用在對話框外點擊關閉",
-      "content_font_family_default": "內容字型家族（預設：{{fontFamily}})",
+      "content_font_family_default": "內容字型家族（預設：{{fontFamily}}）",
       "section": {
         "library": "遊戲庫",
         "appearance": "外觀",
@@ -25,7 +25,7 @@
       "source": "來源",
       "status": "狀態",
       "title": "此遊戲包含反作弊軟體",
-      "multiplayer_may_not_work": "由於拒絕或破壞的反作弊支持，它可能無法運作。",
+      "multiplayer_may_not_work": "反作弊支援已損壞或遭拒絕，多人遊戲功能可能無法運作。",
       "fortnite_linux": {
         "body": "Epic 已在《要塞英雄》啟用 Linux 版 Easy Anti-Cheat。只要系統符合 Epic 的要求，《要塞英雄》就能在 Zero 中透過 Proton 執行：Secure Boot（使用發行版的金鑰）、TPM 2.0，並啟用 IOMMU。",
         "caveat": "《要塞英雄》目前尚未支援 Steam Deck 與 SteamOS。",
@@ -42,7 +42,7 @@
       "checking": "正在檢查新版本...",
       "downloading": "正在更新 Zero",
       "failed": "無法更新 Zero",
-      "failed-message": "請檢查網路連線，然後再次點選「更新 Zero」。Zero 仍可照常使用。詳細資訊請查看記錄。",
+      "failed-message": "請檢查網路連線，然後再次點選「更新 Zero」。Zero 仍可照常使用。詳細資訊請查看日誌。",
       "manual": "如何手動更新",
       "new-version": "有新版本可用。點選側邊欄中的按鈕即可安裝。",
       "restart": "重新啟動以更新",
@@ -51,16 +51,16 @@
     },
     "box": {
       "cache-cleared": {
-        "message": "Zero 快取已清理。",
-        "title": "快取已清理"
+        "message": "Zero 快取已清除。",
+        "title": "快取已清除"
       },
       "choose": "請選擇",
-      "choose-egs-prefix": "選擇已安裝 EGS 的 Prefix",
-      "choose-gogdl-binary": "選擇 GOGDL 二進位檔案（需要重啟）",
-      "choose-legendary-binary": "選擇 Legendary 二進位檔案",
-      "customWine": "選擇 Wine 或 Proton 二進位檔案",
+      "choose-egs-prefix": "選擇已安裝 EGS 的 prefix",
+      "choose-gogdl-binary": "選擇 GOGDL 執行檔（需要重新啟動）",
+      "choose-legendary-binary": "選擇 Legendary 執行檔",
+      "customWine": "選擇 Wine 或 Proton 執行檔",
       "default-install-path": "選擇預設安裝路徑",
-      "default-steam-path": "Steam 路徑。",
+      "default-steam-path": "選擇 Steam 資料夾",
       "downloadNow": "現在下載",
       "error": {
         "add": {
@@ -73,7 +73,7 @@
           "message": "您的憑證已過期，請登出並重新登入。"
         },
         "cx-bottle-not-found": {
-          "message": "CrossOver 容器 \"{{bottle_name}}\" 不存在，無法啟動！",
+          "message": "CrossOver 容器「{{bottle_name}}」不存在，無法啟動！",
           "title": "未找到 CrossOver 容器"
         },
         "dxvk": {
@@ -91,7 +91,7 @@
         },
         "moving": "移動遊戲時發生錯誤 {{error}}",
         "legendary": {
-          "generic": "發生錯誤！嘗試登出並登入您的 Epic 帳戶。{{newline}} {{error}}",
+          "generic": "發生錯誤！嘗試登出並登入您的 Epic 帳號。{{newline}} {{error}}",
           "unreachable": "無法連線至 Epic 伺服器。請檢查網路連線，稍後再試。詳細資訊請見日誌。"
         },
         "remove": {
@@ -105,8 +105,8 @@
           "language-change": "無法變更 {{game}} 的語言",
           "language-change-unknown": "Aurelia 未提供原因。詳細資訊請見 Steam 日誌。",
           "no-windows-build": "這款 Steam 遊戲沒有可啟動的 Windows 項目。",
-          "not-ready": "Steam 未能啟動或登入，因此沒有啟動遊戲。請開啟 Steam 並登入，然後再試一次。你也可以在設定中關閉「{{option}}」。",
-          "wine-not-ready": "此遊戲的 Wine 設定不正確。",
+          "not-ready": "Steam 未能啟動或登入，因此沒有啟動遊戲。請開啟 Steam 並登入，然後再試一次。您也可以在設定中關閉「{{option}}」。",
+          "wine-not-ready": "Wine 的設定與此遊戲不相容。",
           "running": "Steam 正在執行。請關閉 Steam 後再試一次，或重新啟動 Steam 一次，讓 Zero 能在 Steam 執行時管理捷徑。",
           "running-gamemode": "Zero 要在此裝置上管理 Steam 捷徑，必須先重新啟動 Steam 一次。請重新啟動 Steam 後再試一次。"
         },
@@ -139,7 +139,7 @@
       },
       "reset-app": {
         "question": {
-          "title": "重置 Zero",
+          "title": "重設 Zero",
           "message": "確定要重設 Zero 嗎？這會移除所有設定與快取，但不會移除您已安裝的遊戲或商店登入。之後 Zero 會重新啟動。"
         }
       },
@@ -173,7 +173,7 @@
       },
       "warning": {
         "epic": {
-          "import": "Epic 伺服器出現大故障，無法導入遊戲！",
+          "import": "Epic 伺服器出現大故障，無法匯入遊戲！",
           "install": "Epic 伺服器出現大故障，無法安裝遊戲！",
           "update": "Epic 伺服器出現大故障，無法更新遊戲！"
         },
@@ -202,10 +202,10 @@
           "title": "找不到 Rosetta"
         }
       },
-      "wineprefix": "選擇 WinePrefix 資料夾",
+      "wineprefix": "選擇 Wine prefix 資料夾",
       "yes": "是",
       "dontShowAgain": "不再顯示",
-      "choose-nile-binary": "選擇 Nile 二進位檔案",
+      "choose-nile-binary": "選擇 Nile 執行檔",
       "cancel": "取消",
       "saveConflict": {
         "cancel": "取消",
@@ -385,8 +385,8 @@
       "categories": "分類",
       "filters": "篩選",
       "select_all": "全選",
-      "reset": "重置",
-      "only": "僅",
+      "reset": "重設",
+      "only": "僅此項",
       "platforms": "平台",
       "categories_selected_one": "已選擇 {{count}} 個分類",
       "categories_selected_other": "已選擇 {{count}} 個分類",
@@ -403,36 +403,36 @@
       "no_categories": "沒有自訂分類。請使用每款遊戲的選單新增分類。"
     },
     "help": {
-      "amdfsr": "AMD FSR 通過在全螢幕模式下提高較低解析度來提高畫面幀率。影像品質從 5 提高到 1，但代價是效能稍有下降。啟用可能會提高效能。",
+      "amdfsr": "AMD 的全螢幕 FSR 1.0 僅能在 X11 下搭配 GE-Proton/TKG 使用。Valve Proton 和原版 Wine 不提供此功能，且與 Wine-Wayland 不相容。",
       "dxvk": "DXVK 是一個基於 Vulkan 的轉譯層，用於 DirectX 9、10 和 11 遊戲。啟用也許會提高相容性。但可能會導致問題，特別是對老舊的 DirectX 遊戲。",
-      "esync": "Esync 的目標是在 CPU 消耗很大的遊戲中減少 wineserver 的開銷。啟用可能會提高效能。",
+      "esync": "Esync 僅對 Proton 10 及更舊的修改版 Wine 有意義。Proton 11 已將其移除，原版 Wine 會忽略它。",
       "game_language": {
         "fallback": "留空使用 Zero 的語言。",
         "in_game_config": "不是所有遊戲都支援此設定，一些遊戲內有語言設定。",
         "valid_codes": "有效語言代碼取決於遊戲。"
       },
       "gamemode": "執行遊戲時，Feral GameMode 使用自動和臨時的系統調整。啟用可能會提高效能。",
-      "general": "與 Epic Games 啟動器同步，如果您在其它地方安裝了 Epic Games 啟動器，而且想要導入您的遊戲，以免再次下載它們。",
-      "mangohud": "MangoHUD 是一個內嵌介面，顯示和監控 FPS、溫度、CPU/GPU 負載和其它系統資源。",
+      "general": "如果您在其他地方安裝了 Epic Games 啟動器，並想匯入遊戲以免重新下載，請與它同步。",
+      "mangohud": "MangoHUD 是一個覆蓋介面，可顯示和監控 FPS、溫度、CPU/GPU 負載和其他系統資源。",
       "other": {
         "part4": "使用 ",
         "part5": "遊戲參數",
-        "part6": " 在執行啟動命令後調用，例如： ",
-        "part7": " 在某些遊戲中跳過啟動器等。"
+        "part6": " 會加在啟動命令之後，例如： ",
+        "part7": " 可在某些遊戲中跳過啟動器等。"
       },
-      "preferSystemLibs": "自訂 Wine 版本（Wine-GE、Wine-Lutris）隨它們的庫依賴項一起發布。啟用此選項，這些附帶的庫將被忽略，Wine 將載入系統庫。警告！如果不滿足依賴關係，可能會出現問題。",
+      "preferSystemLibs": "自訂 Wine 版本（Wine-GE、Wine-Lutris）附帶所需的程式庫。啟用此選項後，會忽略這些附帶的程式庫，改為載入系統程式庫。警告！若缺少所需的程式庫，可能會發生問題。",
       "sync": {
-        "part1": "大多數情況下，Zero 啟動器會正確猜測存檔的位置。但如果位置是錯誤的，請使用覆蓋框更改。",
-        "part2": "如果您改變了 Wine 或 Proton 的資料夾，將需要再次檢查路徑，因為 Proton 使用不同的前綴（/pfx）和使用者名稱（steamuser）。很簡單，您可以直接刪除目前的路徑，離開同步設定頁面再回來，Zero 會去重新猜測正確 Prefix 的資料夾。",
-        "part3": "手動同步：選擇下載以下載儲存在雲端的存檔。選擇上傳將會把本地存檔上傳到雲端。強制下載將會忽略本地版本，強制上傳將會忽略雲端版本。",
-        "part4": "自動同步將在您每次開始遊戲時和結束遊戲後同步存檔。"
+        "part1": "大多數情況下，Zero 能正確猜出存檔資料夾。如果資料夾不正確，請使用覆寫欄位更改。",
+        "part2": "如果您變更了 Wine 或 Proton 的 prefix 資料夾，就需要再次檢查路徑，因為 Proton 使用不同的 prefix（/pfx）和使用者名稱（steamuser）。請刪除目前的路徑，離開同步設定頁面再回來，Zero 會以正確的 prefix 重新尋找資料夾。",
+        "part3": "手動同步：選擇「下載」取得雲端存檔，選擇「上傳」將本機存檔傳送到雲端。「強制下載」與「強制上傳」會忽略哪一份較新。",
+        "part4": "「自動同步存檔」會在您每次開始遊戲時和結束遊戲後同步存檔。"
       },
       "vkd3d": "VKD3D 是一個基於 Vulkan 的轉換層，用於 DirectX 12 遊戲。啟用可能會顯著提高相容性。對老舊的 DirectX 遊戲沒有效果。",
       "wine": {
-        "part1": "Zero 啟動器會在以下資料夾中搜尋現有的 Wine/Proton/CrossOver：",
-        "part2": "如果在其它位置，請使用軟鏈接連接到這些中的一個資料夾"
+        "part1": "Zero 會在以下資料夾中搜尋 Wine、Proton 與 CrossOver 版本：",
+        "part2": "其他位置請使用符號連結連到其中一個資料夾"
       },
-      "disable_logs": "將此核取方塊切換為“開啟”可停用對日誌檔案的大部分寫入（始終記錄關鍵訊息）。請確保在報告任何問題之前關閉此設定。",
+      "disable_logs": "將此核取方塊切換為「開啟」可停用大部分的日誌檔寫入（重要資訊一律會記錄）。回報任何問題之前，請先關閉此設定。",
       "title": {
         "login": "登入",
         "settings": "設定",
@@ -441,8 +441,8 @@
         "library": "遊戲庫"
       },
       "button": {
-        "open": "開啟幫助",
-        "close": "關閉幫助"
+        "open": "開啟說明",
+        "close": "關閉說明"
       },
       "aureliaLinuxRuntime": "Aurelia 會在 Steam 所用的容器中執行 Steam 遊戲。您可以選擇其他執行環境，或選擇無以直接在系統上執行。下次啟動時生效。",
       "backupSaves": "備份為增量備份，儲存在預設安裝路徑內的 Saves_Backup 資料夾",
@@ -509,10 +509,10 @@
       }
     },
     "infobox": {
-      "help": "幫助",
+      "help": "說明",
       "wine-path": "Wine 路徑",
       "wine-path-invalid": "Wine 路徑無效，請選擇另一個。",
-      "wine-path-none-found": "沒有找到 Wine 版本，從 Wine Manager 下載一個",
+      "wine-path-none-found": "沒有找到 Wine 版本，請從 Wine 管理員下載",
       "steam-wineprefix": "Proton 會將 prefix 存放在此資料夾內的 pfx 資料夾。留空則使用 Steam 為此遊戲所用的資料夾，位於遊戲所在的 Steam 遊戲庫中。",
       "wine-repfix": {
         "message": "Wine 使用所謂的 WINEPREFIX 來封裝 Windows 應用程式。此 prefix 包含 Wine 設定檔，並重現 C:（Windows 作業系統主磁碟）的檔案階層。您的遊戲存檔與透過 winetricks 安裝的相依元件都儲存在這個重現的 C: 磁碟中。"
@@ -552,13 +552,13 @@
       "website": "載入網站"
     },
     "login": {
-      "alternative_method": "其它登入方式",
-      "message": "登入您的平台。您可以同時登入多個平台。",
+      "alternative_method": "其他登入方式",
+      "message": "登入您擁有帳號的任何商店，即可在遊戲庫中查看所有遊戲。您可以同時登入所有商店。",
       "old-mac": "您的 macOS 版本是 {{version}}。需要 macOS 12 或以上版本才能登入。",
       "button": "登入",
       "logout_confirm": {
         "message": "您確定要登出 {{store}} 嗎？",
-        "title": "登出"
+        "title": "要登出嗎？"
       },
       "title_amazon": "Amazon 遊戲",
       "browse_store": "瀏覽商店",
@@ -577,7 +577,7 @@
     },
     "message": {
       "sync": "同步完成",
-      "unsync": "取消同步完成"
+      "unsync": "已取消同步"
     },
     "notify": {
       "error": {
@@ -609,7 +609,7 @@
         "canceled": "安裝已取消",
         "error": "安裝失敗",
         "finished": "已完成安裝",
-        "imported": "遊戲已導入",
+        "imported": "遊戲已匯入",
         "startInstall": "安裝開始",
         "failed": "安裝失敗",
         "paused": "安裝已暫停"
@@ -617,7 +617,7 @@
       "moved": "移動完成",
       "moving": "移動遊戲中",
       "refresh": {
-        "error": "不能從上遊獲取releases，可能是因為 Github API 的限制！請稍後再試。"
+        "error": "無法取得版本清單，可能是因為 GitHub API 的限制！請稍後再試。"
       },
       "uninstalled": "已解除安裝",
       "update": {
@@ -633,7 +633,7 @@
       }
     },
     "offline-message": {
-      "hint": "我們正在檢查下列域名的連結狀態：{{newline}}github.com，{{newline}}gog.com，{{newline}}store.epicgames.com 及 {{newline}}cloudflare-dns.com",
+      "hint": "正在檢查下列網域的連線狀態：{{newline}}github.com{{newline}}gog.com{{newline}}store.epicgames.com{{newline}}cloudflare-dns.com",
       "retrying": "重試中",
       "hint-label": "連線檢查詳細資訊",
       "ignore": "忽略",
@@ -645,12 +645,12 @@
         "key": "變數名稱",
         "placeHolderKey": "名稱",
         "title": "環境變數",
-        "value": "數值",
+        "value": "值",
         "placeHolderV": "值"
       },
       "gameargs": {
         "placeholder": "將啟動參數放在這裡",
-        "title": "遊戲參數（在命令後執行）：",
+        "title": "遊戲參數（附加在啟動命令之後）",
         "error": {
           "command": "Steam 的 %command% 語法不能作為遊戲參數。",
           "env": "環境變數必須在下方表格中設定。"
@@ -658,12 +658,12 @@
       },
       "quote-args-with-spaces": "警告：包含空格的參數請務必用引號括起來！例：\"path/with spaces/\"",
       "wrapper": {
-        "args": "引數",
-        "arguments_example": "引數例子： --arg; --extra-file=\"file-path/ with/spaces\"",
-        "exe": "包裝容器",
-        "placeHolderKey": "新的包裝容器",
-        "placeHolderValue": "包裝容器參數",
-        "title": "包裝容器命令："
+        "args": "參數",
+        "arguments_example": "參數例子： --arg; --extra-file=\"file-path/ with/spaces\"",
+        "exe": "包裝程式",
+        "placeHolderKey": "新的包裝程式",
+        "placeHolderValue": "包裝程式參數",
+        "title": "包裝程式命令："
       },
       "gamescope": {
         "borderless": "無邊框",
@@ -679,14 +679,14 @@
         "nis": "NVIDIA 影像縮放（NIS）",
         "fpsLimiterNoFocus": "FPS 限制器（未取得焦點）",
         "interger": "整數倍升頻",
-        "stretch": "延展圖片",
+        "stretch": "延展",
         "upscaleHeight": "升頻高度",
         "upscaleWidth": "升頻寬度"
       },
       "env_variables": {
         "add_new": "新增變數",
         "bulk_edit": "批次編輯",
-        "bulk_edit_error": "部分變數不正確。請確認每一行都符合 KEY=VALUE 格式。",
+        "bulk_edit_error": "部分變數不正確。請確認每一行都符合 名稱=值 的格式。",
         "clear_all_confirm": "確定要清除所有環境變數嗎？",
         "error": {
           "duplicate_key": "已有同名的變數",
@@ -699,19 +699,19 @@
       }
     },
     "other": {
-      "gogdl-version": "GOGDL 版本: ",
-      "legendary-version": "Legendary 版本: ",
+      "gogdl-version": "GOGDL 版本： ",
+      "legendary-version": "Legendary 版本： ",
       "nile-version": "Nile 版本： ",
-      "aurelia-version": "Aurelia 版本："
+      "aurelia-version": "Aurelia 版本： "
     },
-    "Other": "其它",
+    "Other": "其他",
     "placeholder": {
-      "alt-gogdl-bin": "使用內建 GOGDL 二進位檔案…",
-      "alt-legendary-bin": "使用內建 Legendary 二進位檔案…",
-      "egs-prefix": "EGS 安裝位置",
-      "prefered_language": "雙字元代碼（如：\"en\" 或 \"fr\"）",
-      "alt-nile-bin": "使用內建 Nile 二進位檔案…",
-      "alt-aurelia-bin": "使用內建 Aurelia 二進位檔案…",
+      "alt-gogdl-bin": "使用內建 GOGDL 執行檔…",
+      "alt-legendary-bin": "使用內建 Legendary 執行檔…",
+      "egs-prefix": "已安裝 EGS 的 prefix",
+      "prefered_language": "2 或 4 字元代碼（例如：「fr」或「pt-BR」）",
+      "alt-nile-bin": "使用內建 Nile 執行檔…",
+      "alt-aurelia-bin": "使用內建 Aurelia 執行檔…",
       "umuGameId": "留空以使用 UMU 資料庫的值",
       "custom_themes_path": "選擇尋找自訂 CSS 檔案的路徑",
       "dxvkfpsvalue": "正整數值（例如 30、60、...）"
@@ -727,7 +727,7 @@
       "label": {
         "clear": "清除列表",
         "downloading": "下載中",
-        "empty": "無待下載項目",
+        "empty": "沒有可下載的項目",
         "finished": "已完成",
         "queued": "佇列中",
         "downloaded": "已下載",
@@ -743,23 +743,23 @@
       "adddesktopshortcuts": "自動新增桌面捷徑",
       "addgamestostartmenu": "自動新增捷徑到開始功能表",
       "addgamestosteam": "自動新增遊戲到 Steam",
-      "alt-gogdl-bin": "選擇要使用的替代 GOGDL 二進位檔案",
-      "alt-legendary-bin": "選擇替代的 Legendary 二進位檔案",
-      "autodxvk": "自動在 Prefix 中安裝/更新 DXVK",
+      "alt-gogdl-bin": "選擇要使用的替代 GOGDL 執行檔",
+      "alt-legendary-bin": "選擇替代的 Legendary 執行檔",
+      "autodxvk": "自動在 prefix 中安裝/更新 DXVK",
       "autosync": "自動同步存檔",
-      "autovkd3d": "自動在 Prefix 中安裝/更新 VKD3D",
+      "autovkd3d": "自動在 prefix 中安裝/更新 VKD3D",
       "change-target-exe": "選擇要執行的替代 EXE",
       "crossover-version": "Crossover/Wine 版本",
       "custom_themes_path": "自訂主題路徑",
       "customWineProton": "自訂 Wine/Proton 路徑",
       "default-install-path": "預設安裝路徑",
       "default-steam-path": "預設 Steam 路徑",
-      "defaultWinePrefix": "為新的 Wine Prefix 設定資料夾",
+      "defaultWinePrefix": "為新的 Wine prefix 設定資料夾",
       "disable_controller": "停用控制器操作 Zero",
       "discordRPC": "啟用 Discord 的 Rich Presence（活動狀態）",
       "download-no-https": "不使用 HTTPS 下載遊戲 （對 LanCache 等 CDN 有用）",
       "egs-sync": "與已安裝的 Epic Games 同步",
-      "enableFSRHack": "啟用 FSR（需要支援的 Wine 版本）",
+      "enableFSRHack": "Wine FSR 1（fshack，僅限 X11）",
       "eosOverlay": {
         "cancelInstall": "取消",
         "checkForUpdates": "檢查更新",
@@ -768,23 +768,23 @@
         "disable": "停用",
         "enable": "啟用",
         "install": "安裝",
-        "installed": "已安裝 EOS 內嵌介面",
-        "installing": "正在安裝 EOS 內嵌介面...",
+        "installed": "已安裝 EOS 覆蓋介面",
+        "installing": "正在安裝 EOS 覆蓋介面...",
         "latestVersion": "最新版本： {{version}}",
-        "notInstalled": "未安裝 EOS 內嵌介面",
-        "notInstalledMsg": "未安裝 EOS 內嵌介面。是否現在安裝？",
-        "notInstalledTitle": "未安裝內嵌介面",
+        "notInstalled": "未安裝 EOS 覆蓋介面",
+        "notInstalledMsg": "未安裝 EOS 覆蓋介面。是否現在安裝？",
+        "notInstalledTitle": "未安裝 EOS 覆蓋介面",
         "remove": "解除安裝",
-        "removeConfirm": "確定要現在解除安裝 EOS 內嵌介面嗎？",
-        "removeConfirmTitle": "確認移除內嵌介面",
+        "removeConfirm": "確定要現在解除安裝 EOS 覆蓋介面嗎？",
+        "removeConfirmTitle": "確認移除 EOS 覆蓋介面",
         "updateNow": "更新",
         "updating": "更新中...",
         "description": "Epic 的遊戲內覆蓋介面，部分 Epic 遊戲的好友與成就功能需要它"
       },
-      "esync": "啟用 Esync",
-      "exit-to-tray": "縮小到系統列",
+      "esync": "啟用 Esync（舊版）",
+      "exit-to-tray": "結束時最小化到系統匣",
       "FsrSharpnessStrenght": "FSR 銳利度",
-      "fsync": "啟用 Fsync",
+      "fsync": "以 Fsync 作為備援",
       "gamemode": "使用 GameMode（需要已安裝 Feral Game Mode）",
       "hideChangelogsOnStartup": "啟動時不顯示更新日誌",
       "language": "選擇 Zero 語言",
@@ -798,7 +798,7 @@
       "log": {
         "instructions_title": "如何回報問題？",
         "no-file": "未找到日誌檔案",
-        "show-in-folder": "顯示日誌所在資料夾",
+        "show-in-folder": "在資料夾中顯示日誌檔",
         "upload": {
           "actions": "操作",
           "done": {
@@ -811,7 +811,7 @@
           },
           "upload-date": "上傳日期",
           "error": {
-            "manual_upload": "請點擊在資料夾中顯示日誌檔的按鈕，然後手動將「launch.log」檔案上傳至任何線上檔案分享服務。",
+            "manual_upload": "請點擊「在資料夾中顯示日誌檔」按鈕，然後手動將「launch.log」檔案上傳至任何線上檔案分享服務。",
             "content": "上傳日誌檔失敗。詳細資訊請查看 Zero 的一般日誌",
             "title": "上傳失敗"
           },
@@ -824,7 +824,7 @@
           "hours-ago": "{{hoursAgo, relativetime(hours)}}上傳",
           "minutes-ago": "{{minutesAgo, relativetime(minutes)}}上傳",
           "no-files": "尚未上傳任何日誌檔",
-          "open": "開啟日誌檔上傳",
+          "open": "開啟已上傳的日誌檔",
           "title": "日誌標題"
         },
         "descriptiveNames": {
@@ -845,7 +845,7 @@
         "error": "讀取日誌檔時發生內部錯誤",
         "show-uploads": "顯示已上傳的日誌檔"
       },
-      "mangohud": "啟用 MangoHud（需要已安裝 Mangohud）",
+      "mangohud": "啟用 MangoHud（需要已安裝 MangoHud）",
       "manualsync": {
         "download": "下載",
         "forcedownload": "強制下載",
@@ -855,13 +855,13 @@
         "title": "手動同步存檔",
         "upload": "上傳"
       },
-      "maxworkers": "下載時的最大 Worker 數量",
+      "maxworkers": "下載時的最大工作程序數量",
       "minimize-on-launch": "遊戲啟動後最小化 Zero",
       "offlinemode": "離線執行遊戲",
       "prefered_language": "偏好語言（語言代碼）",
-      "preferSystemLibs": "偏好系統庫",
+      "preferSystemLibs": "偏好系統程式庫",
       "runexe": {
-        "title": "在 Prefix 上執行 EXE 檔案",
+        "title": "在 prefix 上執行 EXE 檔案",
         "description": "在此 prefix 內執行任何程式，例如安裝程式"
       },
       "savefolder": {
@@ -873,18 +873,18 @@
         "warning": "請再次確認路徑是否正確"
       },
       "select_theme": "選擇主題",
-      "showfps": "顯示幀數（Directx 9，10 和 11）",
+      "showfps": "顯示 FPS（DirectX 9、10 和 11）",
       "start-in-tray": "啟動時最小化",
       "winecrossoverbottle": "CrossOver 容器",
-      "wineprefix": "WinePrefix 資料夾",
+      "wineprefix": "Wine prefix 資料夾",
       "wineversion": "Wine 版本",
       "autoUpdateGames": "自動更新遊戲",
       "ignoreGameUpdates": "忽略遊戲更新",
       "disable_logs": "停用日誌",
       "addgamestoapplications": "自動將遊戲新增到應用程式",
-      "showMetalOverlay": "顯示統計數據疊加",
-      "alt-nile-bin": "選擇替代的 Nile 二進位檔案",
-      "autodxvknvapi": "自動在 Prefix 中安裝/更新 DXVK-NVAPI",
+      "showMetalOverlay": "啟用統計數據覆蓋介面",
+      "alt-nile-bin": "選擇替代的 Nile 執行檔",
+      "autodxvknvapi": "自動在 prefix 中安裝/更新 DXVK-NVAPI",
       "msync": "啟用 Msync",
       "before-launch-script-path": "選擇遊戲啟動前要執行的指令碼",
       "disablePlaytimeSync": "停用遊戲時數同步",
@@ -902,7 +902,7 @@
         "missingMsg": "在 PATH 中找不到 gamescope。請安裝它或將其加入 PATH。"
       },
       "experimental_features": {
-        "enableHelp": "幫助元件",
+        "enableHelp": "說明元件",
         "steamExperimentalSupport": "Steam 整合（實驗性）",
         "cometSupport": "Comet 支援"
       },
@@ -922,7 +922,7 @@
         "description": "使用無邊框視窗（需要重新啟動）"
       },
       "steamRuntime": {
-        "label": "使用 Steam 執行環境",
+        "label": "Steam 執行環境（Linux 遊戲）",
         "defaultLabel": "預設 Steam 執行環境（Linux 遊戲）",
         "noRuntimeOption": "無（直接在系統上執行）"
       },
@@ -931,7 +931,7 @@
         "selectExe": "選擇 EXE",
         "running": "執行中..."
       },
-      "alt-aurelia-bin": "選擇替代的 Aurelia 二進位檔案",
+      "alt-aurelia-bin": "選擇替代的 Aurelia 執行檔",
       "steamLaunchTarget": {
         "downloadBuild": "下載",
         "automatic": "自動",
@@ -1181,7 +1181,7 @@
       },
       "start-in-console-mode": "以主機模式啟動",
       "wineWayland": "強制 Wine-Wayland（實驗性）",
-      "WoW64": "強制新的 WoW64 模式",
+      "WoW64": "強制使用新的 WoW64 模式",
       "after-launch-script-path": "選擇遊戲結束後要執行的指令碼",
       "nvapiMode": {
         "auto": "自動（建議）",
@@ -1192,26 +1192,26 @@
     },
     "settings": {
       "battlEyeRuntime": {
-        "installing": "安裝 BattlEye Runtime 中...",
+        "installing": "安裝 BattlEye 執行環境 中...",
         "hint": "供受 BattlEye 保護的遊戲使用的舊版執行環境",
         "name": "BattlEye 反作弊執行環境（舊版）"
       },
-      "clear-cache": "清理 Zero 快取",
+      "clear-cache": "清除 Zero 快取",
       "copiedToClipboard": "已複製到剪貼簿！",
       "copyToClipboard": "複製所有設定至剪貼簿",
       "eacRuntime": {
         "gameModeRequired": {
-          "message": "需要 GameMode 才能讓 EAC runtime 在 Flatpak 上執行。您想馬上啟用它嗎？",
+          "message": "EAC 執行環境需要 GameMode 才能在 Flatpak 上運作。您想馬上啟用它嗎？",
           "title": "需要啟用 GameMode"
         },
-        "installing": "安裝 EAC Runtime 中...",
+        "installing": "安裝 EAC 執行環境 中...",
         "hint": "供受 EasyAntiCheat 保護的遊戲使用的舊版執行環境",
         "name": "EasyAntiCheat 執行環境（舊版）"
       },
       "gameMode": {
         "eacRuntimeEnabled": {
-          "message": "EAC runtime 已啟用，但沒有 GameMode 它無法正常運作。您想停用 EAC Runtime 和 GameMode 嗎？",
-          "title": "已啟用 EAC runtime"
+          "message": "EAC 執行環境 已啟用，但沒有 GameMode 它無法正常運作。您想停用 EAC 執行環境 和 GameMode 嗎？",
+          "title": "已啟用 EAC 執行環境"
         }
       },
       "log": {
@@ -1222,7 +1222,7 @@
         "games_settings_defaults": "遊戲預設",
         "general": "一般",
         "log": "日誌",
-        "other": "其它",
+        "other": "其他",
         "sync": "同步雲端存檔",
         "categories": "分類",
         "gamepad": "控制器",
@@ -1232,8 +1232,8 @@
         "legacy": "舊版",
         "about": "關於"
       },
-      "open-config-file": "開啟配置檔案",
-      "reset-app": "重置 Zero",
+      "open-config-file": "開啟設定檔",
+      "reset-app": "重設 Zero",
       "advanced": {
         "clearCache": {
           "help8": "已安裝的遊戲",
@@ -1249,8 +1249,8 @@
           "help6": "這不會刪除："
         },
         "title": {
-          "resetApp": "重置 Zero",
-          "clearCache": "清理快取",
+          "resetApp": "重設 Zero",
+          "clearCache": "清除快取",
           "clearImagesCache": "清除圖片快取"
         },
         "resetApp": {
@@ -1410,7 +1410,7 @@
     },
     "toolbox": {
       "settings": {
-        "wineprefix": "為新的 Wine Prefix 選擇資料夾"
+        "wineprefix": "為新的 Wine prefix 選擇資料夾"
       }
     },
     "tooltip": {
@@ -1501,13 +1501,13 @@
       "title": "管理分類",
       "add-placeholder": "新增分類",
       "add": "新增",
-      "cancel-remove": "取消移除\"{{name}}\"",
-      "cancel-rename": "取消重新命名\"{{name}}\"",
-      "confirm-remove": "確認移除\"{{name}}\"",
-      "confirm-rename": "確認將\"{{oldName}}\"重新命名為\"{{newName}}\"",
-      "rename": "重新命名\"{{name}}\"",
+      "cancel-remove": "取消移除「{{name}}」",
+      "cancel-rename": "取消重新命名「{{name}}」",
+      "confirm-remove": "確認移除「{{name}}」",
+      "confirm-rename": "確認將「{{oldName}}」重新命名為「{{newName}}」",
+      "rename": "重新命名「{{name}}」",
       "no-categories": "尚未分類。",
-      "remove": "移除\"{{name}}\""
+      "remove": "移除「{{name}}」"
     },
     "tour": {
       "back": "返回",
@@ -1566,7 +1566,7 @@
           "PT": "葡萄牙",
           "NL": "荷蘭",
           "AU": "澳洲",
-          "TW": "臺灣地區",
+          "TW": "台灣",
           "IL": "以色列",
           "JP": "日本",
           "DK": "丹麥",
@@ -1609,8 +1609,8 @@
         "showMature": "顯示成人內容",
         "ageRating": "適合年齡",
         "ageRatingOption": "PEGI {{age}} 或以下",
-        "features": "功能",
-        "featuresPlaceholder": "任何功能",
+        "features": "特色",
+        "featuresPlaceholder": "所有特色",
         "genresPlaceholder": "任何類型",
         "hideDlcs": "隱藏 DLC",
         "hideOwned": "隱藏已擁有",
@@ -1681,7 +1681,7 @@
       },
       "launching": "啟動中",
       "filter": {
-        "sideload": "其它",
+        "sideload": "其他",
         "all": "全部"
       },
       "games": "已安裝的遊戲",
@@ -1714,11 +1714,11 @@
       },
       "cancelInstall": {
         "message": "此遊戲正在安裝。要取消安裝嗎？",
-        "title": "取消安裝？"
+        "title": "要取消安裝嗎？"
       },
       "cancelUpdate": {
         "message": "此遊戲正在下載。要取消進行中的更新嗎？",
-        "title": "取消更新？"
+        "title": "要取消更新嗎？"
       },
       "card": {
         "needsUpdate": "需要更新"
@@ -2045,12 +2045,12 @@
         "title": "更改遊戲安裝路徑"
       },
       "choose": "選擇",
-      "importpath": "選擇要導入的遊戲資料夾",
+      "importpath": "選擇要匯入的遊戲資料夾",
       "move": {
         "message": "這可能需要很長的時間，確定？",
         "path": "選擇要移動的目的地",
         "title": "移動遊戲安裝",
-        "steam-close": "若 Steam 正在執行，請將其關閉。只有原本在執行時才會重新啟動。",
+        "steam-close": "若 Steam 正在執行，會將其關閉。只有原本在執行時才會重新啟動。",
         "steam-destination": "目的地",
         "steam-no-destination": "沒有其他 Steam 遊戲庫資料夾可移動此遊戲。請先在 Steam 中新增磁碟機。",
         "steam-confirm": "移動",
@@ -2076,15 +2076,15 @@
         "image": "選擇圖片"
       },
       "sideload": {
-        "exe": "選擇可執行檔",
+        "exe": "選擇執行檔",
         "launcher-exe": "選擇啟動器執行檔"
       },
       "stopInstall": {
         "keepInstalling": "繼續安裝",
-        "message": "要保留已下載的檔案嗎？",
-        "title": "停止安裝？",
+        "message": "保留目前已下載的檔案以便稍後繼續，或刪除它們以釋放磁碟空間。",
+        "title": "要停止安裝嗎？",
         "removeFromQueue": "從佇列中移除",
-        "titleQueued": "從佇列中移除？",
+        "titleQueued": "要從佇列中移除嗎？",
         "messageQueued": "尚未下載任何內容，因此從佇列移除不會刪除任何東西。",
         "stopDeleteFiles": "停止並刪除檔案",
         "stopKeepFiles": "停止並保留檔案"
@@ -2092,10 +2092,10 @@
       "uninstall": {
         "message": "您要解除安裝「{{title}}」嗎？",
         "title": "解除安裝",
-        "prefix_warning": "此遊戲的 Wine 前綴是預設前綴。如果您真的想刪除它，必須手動進行。",
-        "dlc": "您要解除安裝「{{title}}」 DLC 嗎？",
-        "cannotUninstallEpic": "安裝 Epic 遊戲時不能解除安裝其它 Epic 遊戲。",
-        "gameIsRunning": "{{title}} 執行中。關閉遊戲以將其解除安裝。",
+        "prefix_warning": "此遊戲的 Wine prefix是預設prefix。如果您真的想刪除它，必須手動進行。",
+        "dlc": "您要解除安裝「{{title}}」（DLC）嗎？",
+        "cannotUninstallEpic": "安裝 Epic 遊戲時不能解除安裝其他 Epic 遊戲。",
+        "gameIsRunning": "{{title}} 正在執行。請關閉遊戲後再解除安裝。",
         "steam_restart": "移除遊戲時會關閉 Steam，若原本在執行則會重新啟動。",
         "shared_prefix_warning": "此遊戲使用啟動器的 prefix，其他掃描到的遊戲可能也在使用。請移除啟動器本身以刪除該 prefix。",
         "checkbox": "移除 prefix：{{prefix}}{{newLine}}注意：此操作無法復原，且會一併移除未備份的存檔。",
@@ -2105,7 +2105,7 @@
         "message": "此遊戲有更新，您希望現在更新嗎？",
         "title": "遊戲需要更新"
       },
-      "wineprefix": "選擇 WinePrefix 資料夾",
+      "wineprefix": "選擇 Wine prefix 資料夾",
       "yes": "是",
       "close": "關閉",
       "warning": {
@@ -2141,7 +2141,7 @@
         "remove": "從佇列中移除"
       },
       "remove_from_favourites": "自我的最愛移除",
-      "remove_from_recent": "從最近移除",
+      "remove_from_recent": "從最近遊玩中移除",
       "running-setup": "正在執行安裝程式...",
       "unhide_game": "取消隱藏遊戲",
       "uninstall": "解除安裝",
@@ -2240,7 +2240,7 @@
       "clickToOpen": "點擊開啟",
       "game-scores": "遊戲評分",
       "protondb-compatibility-info": "Proton 相容性等級",
-      "steamdeck-compatibility-info": "SteamDeck 相容性",
+      "steamdeck-compatibility-info": "Steam Deck 相容性",
       "third-party-app": "第三方管理器",
       "steamdeck": {
         "unsupported": "不支援",
@@ -2277,7 +2277,7 @@
         "components": "元件",
         "dlcs": "DLC"
       },
-      "free": "免費",
+      "free": "可用",
       "humble-windows-warning": {
         "continue": "繼續",
         "continue-no-again": "繼續且不再顯示",
@@ -2353,7 +2353,7 @@
         "title": "標題"
       },
       "info": {
-        "exe": "選擇可執行檔",
+        "exe": "選擇執行檔",
         "broser": "瀏覽器網址",
         "game-executable": "遊戲執行檔",
         "launcher-exe": "Zero 已識別此 prefix 中的執行檔，但此項目必須啟動啟動器本身（{{title}}）。請勿在此選擇遊戲執行檔；已安裝的遊戲可稍後在啟動器頁面使用「掃描遊戲」新增。",
@@ -2508,7 +2508,7 @@
     "specs": {
       "minimum": "最低配備",
       "recommended": "建議配備",
-      "other": "其它",
+      "other": "其他",
       "notes": "備註"
     },
     "status": {
@@ -2548,8 +2548,8 @@
       "addShortcut": "新增捷徑",
       "addToSteam": "新增到 Steam",
       "change": "更改安裝路徑",
-      "disableEosOverlay": "停用 EOS 內嵌介面",
-      "enableEosOverlay": "啟用 EOS 內嵌介面",
+      "disableEosOverlay": "停用 EOS 覆蓋介面",
+      "enableEosOverlay": "啟用 EOS 覆蓋介面",
       "move": "移動遊戲",
       "protondb": "檢查相容性",
       "removeFromSteam": "從 Steam 移除",
@@ -2639,7 +2639,7 @@
         "title": "無法新增遊戲",
         "unsupported-platform": "僅能掃描 Wine/Proton prefix 中已安裝的遊戲。"
       },
-      "launch-direct": "直接執行檔",
+      "launch-direct": "直接執行執行檔",
       "launch-via": "透過 {{launcher}} 啟動",
       "loading": "正在掃描 prefix…",
       "missing": {
@@ -2719,9 +2719,9 @@
       "itchio_error": "錯誤，請嘗試其他 API 金鑰"
     },
     "message": {
-      "part1": "為了讓您能夠登入並安裝您的遊戲，您首先需要按照以下步驟操作：",
+      "part1": "為了登入並安裝您的遊戲，請先按照以下步驟操作：",
       "part2": "開啟",
-      "part3": "Epic Games 商店",
+      "part3": "Epic Games Store",
       "part4": "，登入您的帳號，複製您的",
       "part5": "授權碼",
       "part6": "貼上您的",

@@ -100,8 +100,8 @@
         },
         "steam": {
           "not-ready": "Steam non se iniciou ou non iniciou sesión, polo que o xogo non se iniciou. Abre Steam, inicia sesión e téntao de novo. Tamén podes desactivar «{{option}}» nos axustes.",
-          "running": "Steam estase a executar. Cerre Steam e inténteo de novo, o reinicie Steam para permitir que Zero administre os ataxos mentres Steam execútase.",
-          "running-gamemode": "Un reinicio de Steam é precisado antes de que Zero poda manexar os seus ataxos. Reinicie Steam e inténteo de novo.",
+          "running": "Steam estase a executar. Peche Steam e inténteo de novo, ou reinicie Steam para permitir que Zero administre os ataxos mentres Steam se executa.",
+          "running-gamemode": "Cómpre reiniciar Steam unha vez antes de que Zero poida manexar os seus ataxos. Reinicie Steam e inténteo de novo.",
           "exe-not-found": "Non se atopou o executable do xogo en {{path}}",
           "language-change": "Non se puido cambiar o idioma de {{game}}",
           "language-change-unknown": "Aurelia non indicou ningún motivo. O rexistro de Steam contén os detalles.",
@@ -116,7 +116,7 @@
         },
         "remove": {
           "steam": {
-            "title": "Error ao Eliminar o Xogo dende Steam",
+            "title": "Erro ao eliminar o xogo de Steam",
             "body": "Non se puido eliminar {{game}} de Steam:{{newLine}} {{error}}"
           }
         },
@@ -134,12 +134,12 @@
         }
       },
       "quit": {
-        "message": "Hai operacións pendentes, ¿estás seguro?",
+        "message": "Hai operacións pendentes, estás seguro?",
         "title": "Saír"
       },
       "reset-app": {
         "question": {
-          "message": "Seguro que queres reiniciar Zero? Isto eliminará todos os axustes e a caché pero non borrará os teus xogos instalados ou as túas credenciais de Epic.",
+          "message": "Seguro que queres reiniciar Zero? Isto vai eliminar toda a configuración e a caché, pero non os xogos instalados nin os inicios de sesión nas tendas. Despois, Zero reiniciarase.",
           "title": "Restabelecer Zero"
         }
       },
@@ -173,7 +173,7 @@
       },
       "warning": {
         "epic": {
-          "import": "Os servidores de Epic están tendo unha grande interrupción neste momento. ¡O xogo non pode importarse!",
+          "import": "Os servidores de Epic están tendo unha grande interrupción neste momento. O xogo non pode importarse!",
           "install": "Os servidores de Epic están sufrindo unha caída masiva nestes momentos, o xogo non se puido instalar!",
           "update": "Os servidores de Epic están sufrindo unha caída masiva nestes momentos, o xogo non se puido actualizar!"
         },
@@ -203,7 +203,7 @@
         }
       },
       "wineprefix": "Seleccione o cartafol co Prefixo de Wine",
-      "yes": "Sí",
+      "yes": "Si",
       "dontShowAgain": "Non volver a amosar",
       "choose-nile-binary": "Seleccione o binario de Nile",
       "cancel": "Cancelar",
@@ -259,7 +259,7 @@
         "move_focus": "Mover o foco",
         "next_page": "Seguinte Páxina",
         "previous_page": "Anterior Páxina",
-        "search": "Búsqueda",
+        "search": "Buscar",
         "url_bar": "Barra de URL",
         "backspace": "Borrar",
         "options": "Opcións",
@@ -405,10 +405,10 @@
       "show_free_only": "Gratis"
     },
     "help": {
-      "amdfsr": "O FSR de AMD axuda a mellorar os fotogramas por segundo mediante o reescalado desde resolucións máis baixas no modo de pantalla completa. A calidade da imaxe aumenta desde 5 ata 1 a consta dun lixeiro impacto no rendemento. Activalo pode aumentar o rendemento.",
+      "amdfsr": "O FSR 1.0 de AMD a pantalla completa só funciona con GE-Proton/TKG en X11. Non está dispoñible en Valve Proton nin no Wine orixinal e non é compatible con Wine-Wayland.",
       "custom_themes_wiki": "Revisa a Wiki para máis información sobre como engadir temas personalizados. Fai clic aquí.",
       "dxvk": "DXVK é unha capa de tradución baseada en Vulkan para xogos de DirectX 9, 10 e 11. Habilitalo pode mellorar a compatibilidade. Pode causar problemas, especialmente en xogos DirectX máis antigos.",
-      "esync": "Esync ten como obxectivo reducir a sobrecarga de wineserver en xogos intensivos na CPU. Activalo pode mellorar o rendemento.",
+      "esync": "Esync só é relevante para Proton 10 e versións modificadas antigas de Wine. Eliminouse de Proton 11 e o Wine orixinal ignórao.",
       "game_language": {
         "fallback": "Déixao baleiro para usar a lingua de Zero.",
         "in_game_config": "Non todos os xogos son compatibles con esta configuración, algúns teñen a configuración dentro do xogo.",
@@ -423,7 +423,7 @@
         "part6": " para ser chamados despois da orde de lanzamento, por exemplo: ",
         "part7": " para omitir o lanzador dalgúns xogos, etc."
       },
-      "preferSystemLibs": "As versións personalizadas de Wine (Wine-GE, Wine-Lutris) inclúen as súas propias librarías para as dependencias. Ao activar esta opción, ignoraranse esas librarías e Wine cargará as librarías do sistema no seu lugar. Advertencia! Poden ocorrer problemas se as dependencias non se cumpren.",
+      "preferSystemLibs": "As versións personalizadas de Wine (Wine-GE, Wine-Lutris) inclúen as súas propias bibliotecas para as dependencias. Ao activar esta opción, ignoraranse esas bibliotecas e Wine cargará as bibliotecas do sistema no seu lugar. Advertencia! Poden ocorrer problemas se as dependencias non se cumpren.",
       "steam_path": {
         "info": "Esta ruta permítelle a Zero determinar que versión de Proton usa Steam, para engadir a Steam xogos que non son de Steam."
       },
@@ -431,9 +431,9 @@
         "part1": "Zero intenta adiviñar o cartafol de gardado correcto e isto funcionará na maioría dos casos. No caso de que o cartafol sexa incorrecto, use a caixa de sobrescritura para cambialo.",
         "part2": "En caso de que cambie o cartafol de Prefix para Wine ou Proton, deberá verificar a ruta novamente, xa que Proton usa un Prefix (/pfx) e un nome de usuario (steamuser) diferentes. Polo tanto, pode borrar a ruta actual, saír da páxina de configuración de sincronización e volver para que Zero adiviñe o cartafol unha vez máis co Prefix correcto.",
         "part3": "Sincronización manual: elixa Descargar para descargar os xogos gardados na nube. Subir para subir os locais á nube. Forzar descarga e Forzar subida ignorarán a versión local ou na nube.",
-        "part4": "Sincronizar gardados automáticamente sincronizará os gardados cada vez que inicie un xogo e despois de terminar de xogar."
+        "part4": "Sincronizar gardados automaticamente sincronizará os gardados cada vez que inicie un xogo e despois de terminar de xogar."
       },
-      "vkd3d": "VKD3D é unha capa de traducción baseada en Vulkan para xogos de DirectX 12. Habilitalo pode mellorar a compatibilidade significativamente. Non fai efecto en xogos DirectX máis antigos, require DXVK.",
+      "vkd3d": "VKD3D é unha capa de tradución baseada en Vulkan para xogos de DirectX 12. Habilitalo pode mellorar a compatibilidade significativamente. Non fai efecto en xogos DirectX máis antigos, require DXVK.",
       "wine": {
         "part1": "Zero busca versións de Wine, Proton e CrossOver nos seguintes cartafoles:",
         "part2": "Para outros lugares, use unha ligazón simbólica a un destos cartafoles"
@@ -452,7 +452,7 @@
         "close": "Pechar Axuda"
       },
       "content": {
-        "customThemesPath": "Bótalle un vistazo á nosa wiki.",
+        "customThemesPath": "Bótalle unha ollada á nosa wiki.",
         "defaultInstallPath": "Esta é a localización por defecto para instalar xogos.",
         "downloadManager": "Amosa as descargas actuais e as pasadas.",
         "library": "Amosa todos os xogos.",
@@ -479,7 +479,7 @@
         "windowType": "Como amosa gamescope a xanela do xogo."
       },
       "wine-wayland": "O driver experimental Wine-Wayland permite aos xogos executarse nativamente usando o protocolo de Wayland. Activalo pode causar problemas en algúns xogos.",
-      "WoW64": "O modo WoW64 de Wine permite executar xogos de Windows de 32-bits no Wine de 64-bits. Habilitalo pode mellorar o rendemento, mais podería corromper xogos de 32-bits máis vellos.",
+      "WoW64": "O modo WoW64 de Wine permite executar xogos de Windows de 32-bits no Wine de 64-bits. Habilitalo pode mellorar o rendemento, mais podería estragar xogos de 32-bits máis vellos.",
       "nvidiaprime": {
         "details": "Usa a tarxeta gráfica dedicada para renderizar o xogo en sistemas con múltiples GPU. Só é necesario en porátiles para xogos ou de sobremesa que teñen unha GPU \"headless\" para renderizar (NVIDIA Optimus, AMD Dynamic Switchable Graphics)",
         "link": "Consulta máis detalles na nosa wiki"
@@ -643,7 +643,7 @@
     },
     "options": {
       "advanced": {
-        "title": "Variables de entorno",
+        "title": "Variables de contorno",
         "value": "Valor",
         "placeHolderV": "VALOR",
         "placeHolderKey": "NOME",
@@ -661,14 +661,14 @@
         "add_new": "Engadir Nova Variable",
         "bulk_edit": "Edición en Masa",
         "bulk_edit_error": "Algunhas variables son incorrectas. Comprobe que todas as liñas seguen o formato CHAVE=VALOR.",
-        "clear_all_confirm": "Está seguro de eliminar todas as variables de entorno?"
+        "clear_all_confirm": "Está seguro de eliminar todas as variables de contorno?"
       },
       "gameargs": {
         "placeholder": "Escribe aquí os argumentos de lanzamento",
         "title": "Argumentos do xogo (engadidos aos comandos de inicio):",
         "error": {
           "command": "A sintaxe %command% de Steam non é válida como argumento para o xogo.",
-          "env": "As variables do entorno deben configurarse na táboa de abaixo."
+          "env": "As variables do contorno deben configurarse na táboa de abaixo."
         }
       },
       "quote-args-with-spaces": "Advertencia: Asegúrate de poñer os parámetros que conteñan espazos entre comiñas! ex.: \"ruta/con espazos/\"",
@@ -757,10 +757,10 @@
       "default-steam-path": "Ruta de Steam por defecto",
       "defaultWinePrefix": "Estabelecer cartafol para os prefixos de Wine",
       "disable_controller": "Desactivar a navegación de Zero co controlador",
-      "discordRPC": "Activar a presencia enriquecida de Discord",
+      "discordRPC": "Activar a presenza enriquecida de Discord",
       "download-no-https": "Descargar xogos sen HTTPS (útil para CDNs, ex. LanCache)",
       "egs-sync": "Sincronizar cos xogos instalados de Epic",
-      "enableFSRHack": "Activar o hack de FSR (A versión de Wine debe soportalo)",
+      "enableFSRHack": "Wine FSR 1 (fshack, só X11)",
       "eosOverlay": {
         "cancelInstall": "Cancelar",
         "checkForUpdates": "Buscar actualizacións",
@@ -782,10 +782,10 @@
         "description": "A capa de Epic no xogo, que algúns títulos de Epic precisan para amigos e logros",
         "updateNow": "Actualizar"
       },
-      "esync": "Activar Esync",
+      "esync": "Activar Esync (antigo)",
       "exit-to-tray": "Saír á bandexa do sistema",
       "FsrSharpnessStrenght": "Forza da nitidez de FSR",
-      "fsync": "Activar Fsync",
+      "fsync": "Fsync como alternativa",
       "gamemode": "Usar GameMode (Feral Game Mode debe estar instalado)",
       "hideChangelogsOnStartup": "Non amosar os rexistros de cambios ao inicio",
       "language": "Seleccionar o idioma da aplicación",
@@ -814,7 +814,7 @@
           "error": {
             "content": "Fallou a subida do arquivo de rexistros. Comproba o rexistro xeral de Zero para os detalles",
             "title": "Fallou a subida",
-            "manual_upload": "Clicar no botón «MOSTRAR FICHEIRO DE REXISTROS NO CARTAFOL» e subir manualmente o ficheiro «launch.log» nun servizo online para compartir ficheiros."
+            "manual_upload": "Clicar no botón «AMOSAR ARQUIVO DE REXISTROS NO CARTAFOL» e subir manualmente o ficheiro «launch.log» nun servizo online para compartir ficheiros."
           },
           "header": "Arquivos de rexistros subidos",
           "hours-ago": "Subido {{hoursAgo, relativetime(hours)}}",
@@ -860,15 +860,15 @@
       "minimize-on-launch": "Minimizar Zero ao lanzar un xogo",
       "offlinemode": "Executar xogo sen conexión",
       "prefered_language": "Lingua preferida (código de idioma)",
-      "preferSystemLibs": "Preferir librerías do sistema",
+      "preferSystemLibs": "Preferir bibliotecas do sistema",
       "runexe": {
         "title": "Executar EXE en Prefix",
         "description": "Executar calquera programa neste prefixo, por exemplo un instalador"
       },
       "savefolder": {
-        "not-found": "Non se atopou o cartafol de gardados. Por favor, selecciónao manualmente (fai clic para volvelo a intentar)",
+        "not-found": "Non se atopou o cartafol de gardados. Por favor, selecciónao manualmente",
         "placeholder": "Seleccionar o cartafol exacto para gardar xogos",
-        "warning": "Por favor, verifica se a ruta é correcta (fai clic para volvelo a intentar)",
+        "warning": "Por favor, verifica se a ruta é correcta",
         "detect-failed": "Non se puido detectar automaticamente o cartafol de partidas. Selecciónao abaixo ou consulta o rexistro de Zero.",
         "retry": "Detectar de novo",
         "title": "Cartafol de partidas"
@@ -947,16 +947,16 @@
       "WoW64": "Activar WoW64 (Experimental)",
       "scripts": "Scripts",
       "start-in-console-mode": "Iniciar en Modo Consola",
-      "disable_gog_presence": "Deshabilitar Actualizacións de Presencia de GOG",
+      "disable_gog_presence": "Desactivar as actualizacións de presenza de GOG",
       "steamRuntime": {
-        "label": "Usar o Runtime de Steam",
+        "label": "Steam Runtime (xogos nativos de Linux)",
         "defaultLabel": "Contorno de Steam predeterminado (xogos nativos de Linux)",
         "noRuntimeOption": "Ningún (executar directamente no sistema)"
       },
       "gamepad-repeat-frequency": "Frecuencia de Repetición da Entrada do Gamepad",
       "hide-window-on-protocol-launch": "Ocultar Zero cando un atallo inicia un xogo",
       "nvidiaprime": {
-        "description": "Forzar o uso de NVIDIA Optimus or AMD Dynamic Switchable Graphics dGPU. SÓ usar isto para xogos de OpenGL e Vulkan."
+        "description": "Forzar o uso de NVIDIA Optimus ou AMD Dynamic Switchable Graphics dGPU. SÓ usar isto para xogos de OpenGL e Vulkan."
       },
       "tools": {
         "open": "Abrir",
@@ -1204,7 +1204,7 @@
       "clear-cache": "Limpar caché de Zero",
       "copiedToClipboard": "Copiado ao portapapeis!",
       "copyToClipboard": "Copiar todas as configuracións ao portapapeis",
-      "default_hint": "Os cambios nesta sección só se aplican aos valores predefinidos cando se instala un xogo. Se queres cambiar a configuración de un xogo xa instalado, usa o botón de Configuración na páxina do xogo.",
+      "default_hint": "Os cambios nesta sección só se aplican aos valores predefinidos cando se instala un xogo. Se queres cambiar a configuración dun xogo xa instalado, usa o botón de Configuración na páxina do xogo.",
       "eacRuntime": {
         "gameModeRequired": {
           "message": "Necesítase GameMode para que o runtime de EAC funcione en Flatpak. Queres activalo agora?",
@@ -1512,7 +1512,7 @@
         "welcome": {
           "intro": "Benvido/a á biblioteca de Zero! Aquí é onde podes ver todos os teus xogos das diferentes tendas."
         },
-        "searchTitle": "Búsqueda",
+        "searchTitle": "Busca",
         "actions": "Esta barra cambia entre grade e lista, ordena da A á Z, amosa primeiro os xogos instalados, activa a barra alfabética, actualiza a biblioteca e repite esta visita.",
         "actionsTitle": "Accións da biblioteca",
         "empty": "Agora mesmo a túa biblioteca está baleira. Usa «Tendas» na barra lateral para iniciar sesión, «Engadir xogo» para engadir o que queiras, ou restaura unha copia de Zero desde a configuración.",
@@ -1662,7 +1662,7 @@
         "rating": "Puntuación {{rating}} de 10"
       },
       "error": "Non se puideron cargar os descontos. Téntao de novo máis tarde.",
-      "empty": "Non hay xogos en desconto dispoñibles agora mesmo.",
+      "empty": "Non hai xogos en desconto dispoñibles agora mesmo.",
       "loading": "Cargando xogos con desconto…",
       "pagination": {
         "prev": "Anterior"
@@ -1716,7 +1716,7 @@
       },
       "cancel": {
         "hintSuffix": "durante 3 segundos para cancelar",
-        "hintPrefix": "Mantenga"
+        "hintPrefix": "Mantén premido"
       },
       "quit": "Saír da consola",
       "card": {
@@ -2070,7 +2070,7 @@
       },
       "no": "NON",
       "repair": {
-        "message": "Queres tentar reparar o xogo? Esto pode levar moito tempo.",
+        "message": "Queres tentar reparar o xogo? Isto pode levar moito tempo.",
         "title": "Verificar e reparar"
       },
       "runexe": {
@@ -2107,7 +2107,7 @@
         "shared_prefix_warning": "Este xogo usa o prefixo do launcher, que pode compartir con outros xogos atopados. Para eliminar ese prefixo, elimina o propio launcher."
       },
       "update": {
-        "message": "Este xogo ten unha actualización, ¿desexas actualizar agora?",
+        "message": "Este xogo ten unha actualización, desexas actualizar agora?",
         "title": "O xogo precisa unha actualización"
       },
       "wineprefix": "Seleccione o cartafol co Prefixo de Wine",
@@ -2306,7 +2306,7 @@
         "pick_folder": "Se o instalador pide un cartafol, escolle exactamente esta ruta para que Zero atope despois o xogo:",
         "title": "Instalación dun xogo de Humble Bundle"
       },
-      "free": "gratis",
+      "free": "libres",
       "steam-windows-library": "Windows Steam",
       "components": {
         "required": "Obrigatorio"
@@ -2355,7 +2355,7 @@
     "setting": {
       "winecrossoverbottle": "Botella de CrossOver",
       "show-wine-settings": "Amosar a configuración de Wine",
-      "warn-use-shared-wine-config": "Utiliza esta opción unicamente se sabes o que estás facendo.<br/>Compartir o mesmo prefixo para varios xogos pode crear problemas se as súas dependencias son incompatibles.",
+      "warn-use-shared-wine-config": "Utiliza esta opción unicamente se sabes o que estás facendo.<br />Compartir o mesmo prefixo para varios xogos pode crear problemas se as súas dependencias son incompatibles.",
       "use-shared-wine-config": "Empregar prefixo compartido de Wine"
     },
     "sideload": {
@@ -2385,7 +2385,7 @@
         "target": "Que iniciar: un programa, un script, un atallo ou unha ligazón"
       },
       "placeholder": {
-        "image": "Inserta a URL dunha imaxe ou selecciona unha do teu ordenador",
+        "image": "Insire a URL dunha imaxe ou selecciona unha do teu ordenador",
         "title": "Engade un título ao teu xogo/aplicación",
         "url": "Pega aquí o URL do xogo",
         "useragent": "Escribe aquí un axente de usuario personalizado que se usará nesta aplicación/xogo de navegador",
@@ -2662,7 +2662,7 @@
       "launch-via": "Iníciase mediante {{launcher}}",
       "loading": "Examinando o prefixo…",
       "missing": {
-        "banner": "Aínda están na túa biblioteca de Zero, pero xa non instalados por {{launcher}}:",
+        "banner": "Aínda están na túa biblioteca de Zero, pero {{launcher}} xa non os ten instalados:",
         "confirm-message": "Estes xogos elimináronse de {{launcher}} pero aínda están na túa biblioteca de Zero:",
         "confirm-title": "Eliminar de Zero?",
         "failed": "Non se puideron eliminar os xogos de Zero: {{error}}",
@@ -2737,7 +2737,7 @@
       "part7": "código de autorización",
       "part8": "no cadro de entrada de abaixo e fai clic no botón de inicio de sesión."
     },
-    "welcome": "Benvida!",
+    "welcome": "Benvido/a!",
     "itchio": {
       "instructions": "Se o inicio de sesión normal de itch.io non funciona, podes conectarte cunha clave API persoal. Visita a páxina de claves API de itch.io, xera unha clave e pégaa abaixo.",
       "paste_and_login": "Pegar do portapapeis e iniciar sesión",

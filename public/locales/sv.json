@@ -137,7 +137,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Är du säker på att du vill återställa Zero? Alla inställningar och cachedata tas bort, men installerade spel och dina Epic-inloggningsuppgifter behålls.",
+          "message": "Är du säker på att du vill återställa Zero? Alla inställningar och cachen tas bort, men installerade spel och butiksinloggningar behålls. Zero startar sedan om.",
           "title": "Återställ Zero"
         }
       },
@@ -402,10 +402,10 @@
       "show_itchio_software_only": "Programvara och resurser från itch.io"
     },
     "help": {
-      "amdfsr": "AMD:s FSR kan höja bildfrekvensen genom att skala upp en bild med lägre upplösning i helskärmsläge. När du går från nivå 5 till 1 ökar bildkvaliteten på bekostnad av lite prestanda.",
+      "amdfsr": "AMD:s FSR 1.0 för helskärm fungerar bara med GE-Proton/TKG under X11. Det finns inte i Valve Proton eller original-Wine och är inte kompatibelt med Wine-Wayland.",
       "custom_themes_wiki": "Läs wikin för mer information om hur du lägger till anpassade teman. Klicka här.",
       "dxvk": "DXVK är ett Vulkan-baserat översättningslager för spel som använder DirectX 9, 10 eller 11. Det kan förbättra kompatibiliteten men också orsaka problem, särskilt i äldre DirectX-spel.",
-      "esync": "Esync kan minska den processorbelastning som wineserver orsakar i processorkrävande spel och därmed förbättra prestandan.",
+      "esync": "Esync har bara betydelse för Proton 10 och äldre anpassade Wine-versioner. Det togs bort från Proton 11 och ignoreras av original-Wine.",
       "game_language": {
         "fallback": "Lämna fältet tomt för att använda samma språk som Zero.",
         "in_game_config": "Alla spel stöder inte den här inställningen. I vissa spel väljer du språk direkt i spelet.",
@@ -472,7 +472,7 @@
         "open": "Öppna hjälpen",
         "close": "Stäng hjälpen"
       },
-      "dxfpslimit": "Ställer in en gräns för bildfrekvensen i DirectX-spel (9–12).",
+      "dxfpslimit": "Ställer in en gräns för bildfrekvensen i DirectX-spel (9 till 12).",
       "advertiseAvxForRosetta": "Aktiverar stöd för instruktionsuppsättningen AVX när Windows-spel körs via Rosetta på Mac-datorer med Apple Silicon. Vissa spel, till exempel Death Stranding, behöver AVX.",
       "download_proton_steam": "När alternativet är aktiverat hämtas GE-Proton till Steams mapp för kompatibilitetsverktyg i stället för till Zeros standardmapp. Mappen utgår från ”Standardsökväg för Steam” ovan.",
       "wine-wayland": "Med Wines experimentella Wayland-drivrutin kan spel köras direkt under Wayland. Vissa spel kan sluta fungera om du aktiverar drivrutinen.",
@@ -862,9 +862,9 @@
         "description": "Kör valfri körbar fil i det här prefixet, till exempel ett installationsprogram"
       },
       "savefolder": {
-        "not-found": "Mappen för sparfiler hittades inte. Välj den manuellt (klicka för att försöka igen).",
+        "not-found": "Mappen för sparfiler hittades inte. Välj den manuellt.",
         "placeholder": "Välj den mapp där spelets sparfiler finns",
-        "warning": "Kontrollera noga att sökvägen är rätt (klicka för att försöka igen)",
+        "warning": "Kontrollera noga att sökvägen är rätt",
         "retry": "Identifiera igen",
         "title": "Mapp för sparfiler",
         "detect-failed": "Sparmappen kunde inte hittas automatiskt. Välj den nedan eller läs mer i Zero-loggen."
@@ -1659,9 +1659,9 @@
         "label": "Valuta"
       },
       "storeBadge": {
-        "gmgDrmHint": "Green Man Gaming – {{drm}}-nyckel som löses in utanför Zero",
-        "gmgHint": "Green Man Gaming – nyckel till en annan butik. Spelet kan inte installeras via Zero.",
-        "humbleHint": "Humble Bundle – nyckel till en annan butik. Spelet kan inte installeras via Zero."
+        "gmgDrmHint": "Green Man Gaming: {{drm}}-nyckel som löses in utanför Zero",
+        "gmgHint": "Green Man Gaming: nyckel till en annan butik. Spelet kan inte installeras via Zero.",
+        "humbleHint": "Humble Bundle: nyckel till en annan butik. Spelet kan inte installeras via Zero."
       },
       "affiliate": {
         "message": "Den här listan kommer från Heroic. Länkarna till Green Man Gaming och Humble är Heroics affiliatelänkar: köp via dem ger pengar till Heroic, inte till Zero.",

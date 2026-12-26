@@ -109,7 +109,7 @@
           "language-change": "Não foi possível alterar o idioma de {{game}}",
           "language-change-unknown": "O Aurelia não indicou o motivo. O registo da Steam contém os detalhes.",
           "no-windows-build": "Este jogo da Steam não tem uma opção de arranque para Windows.",
-          "not-ready": "O Steam não iniciou ou não iniciou sessão, por isso o jogo não foi iniciado. Abre o Steam, inicia sessão e tenta novamente. Também podes desativar \"{{option}}\" nas definições.",
+          "not-ready": "O Steam não iniciou ou não iniciou sessão, por isso o jogo não foi iniciado. Abra o Steam, inicie sessão e tente novamente. Também pode desativar \"{{option}}\" nas definições.",
           "wine-not-ready": "O Wine não está configurado corretamente para este jogo.",
           "running": "A Steam está em execução. Feche-a e tente novamente, ou reinicie-a uma vez para o Zero poder gerir os atalhos com a Steam aberta.",
           "running-gamemode": "É necessário reiniciar a Steam uma vez para o Zero poder gerir os atalhos da Steam neste dispositivo. Reinicie a Steam e tente novamente."
@@ -138,7 +138,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Tem a certeza de que pretende restaurar o Zero? Isto irá remover todas as definições e o cache, mas não irá remover os jogos instalados nem as suas credenciais da Epic.",
+          "message": "Tem a certeza de que pretende restaurar o Zero? Isto vai remover todas as definições e o cache, mas não os jogos instalados nem as sessões iniciadas nas lojas. Depois, o Zero reinicia.",
           "title": "Restaurar Zero"
         }
       },
@@ -252,7 +252,7 @@
         "install_game": "Instalar jogo",
         "move_cursor": "Mover o cursor",
         "open_virtual_keyboard": "Abrir o teclado virtual",
-        "options": "Preferencias",
+        "options": "Preferências",
         "play_game": "Jogar",
         "scroll": "Deslocar",
         "select": "Selecione",
@@ -405,10 +405,10 @@
       "show_free_only": "Grátis"
     },
     "help": {
-      "amdfsr": "O FSR da AMD ajuda a impulsionar os fotogramas por segundo (FPS) ao aumentar a escala de resoluções mais baixas (upscaling) no modo de Ecrã Inteiro. A qualidade da imagem aumenta de 5 a 1 com um pequeno custo a nível do desempenho. O desempenho pode aumentar se ativar esta opção.",
+      "amdfsr": "O FSR 1.0 da AMD em ecrã inteiro só funciona com GE-Proton/TKG em X11. Não está disponível no Valve Proton nem no Wine original e não é compatível com o Wine-Wayland.",
       "custom_themes_wiki": "Consulte a Wiki para obter mais informações sobre como adicionar temas personalizados. Clique aqui.",
       "dxvk": "O DXVK é uma camada de tradução baseada no Vulkan para jogos DirectX 9, 10 e 11. A compatibilidade pode aumentar se ativar esta opção. Pode causar problemas especialmente em jogos DirectX mais antigos.",
-      "esync": "O Esync tem como objetivo reduzir a carga no 'wineserver' em jogos que usam o CPU intensivamente. Ativar esta opção pode melhorar o desempenho.",
+      "esync": "O Esync só é relevante para o Proton 10 e versões modificadas mais antigas do Wine. Foi removido do Proton 11 e é ignorado pelo Wine original.",
       "game_language": {
         "fallback": "Deixar em branco para usar o idioma do Zero.",
         "in_game_config": "Nem todos os jogos suportam esta configuração, alguns têm a definição de idioma dentro do próprio.",
@@ -423,13 +423,13 @@
         "part6": " para que seja invocado após o comando de arranque, por exemplo: ",
         "part7": " para não usar o lançador em alguns jogos, etc."
       },
-      "preferSystemLibs": "As versões personalizadas do Wine (Wine-GE, Wine-Lutris) são distribuidas com as suas próprias bibliotecas de dependências. Ao ativar esta opção, estas bibliotecas vão ser ignoradas e o Wine vai carregar as bibliotecas do sistema. Aviso! Podem ocorrer problemas se as dependências não estiverem satisfeitas.",
+      "preferSystemLibs": "As versões personalizadas do Wine (Wine-GE, Wine-Lutris) são distribuídas com as suas próprias bibliotecas de dependências. Ao ativar esta opção, estas bibliotecas vão ser ignoradas e o Wine vai carregar as bibliotecas do sistema. Aviso! Podem ocorrer problemas se as dependências não estiverem satisfeitas.",
       "steam_path": {
         "info": "Este caminho permite que o Zero consiga determinar qual é a versão do Proton que o Steam usa, para adicionar jogos ao Steam que não sejam provenientes deste."
       },
       "sync": {
         "part1": "O Zero tenta adivinhar a pasta correta para as gravações de jogos (saves), o que deve funcionar na maioria dos casos. Caso a pasta esteja errada, faça a alteração da pasta manualmente.",
-        "part2": "Caso altere a pasta do prefixo do Wine ou Proton, vai ter que verificar novamente o caminho já que o Proton usa um prefixo (/pfx) e um nome de utilizador (steamuser) diferente. Neste caso basta só apagar o caminho atual, sair da pagina de sincronização das definições e voltar novamente para que o Zero tente, uma vez mais, adivinhar a pasta com o prefixo correto.",
+        "part2": "Caso altere a pasta do prefixo do Wine ou Proton, vai ter que verificar novamente o caminho já que o Proton usa um prefixo (/pfx) e um nome de utilizador (steamuser) diferente. Neste caso basta só apagar o caminho atual, sair da página de sincronização das definições e voltar novamente para que o Zero tente, uma vez mais, adivinhar a pasta com o prefixo correto.",
         "part3": "Sincronização Manual: Escolha Transferir para fazer a transferência dos jogos guardados (saves) que estão armazenados na Nuvem. Escolha Enviar para fazer o envio destes para a nuvem. As opções Forçar Transferência e Forçar Envio, vão ignorar a versão dos jogos guardados que estão armazenados localmente ou na nuvem.",
         "part4": "Sincronizar Automaticamente os Jogos Guardados (Saves) vai fazer a sincronização destes sempre que Iniciar um Jogo e depois de o fechar."
       },
@@ -484,7 +484,7 @@
         "details": "Usar a placa gráfica dedicada para renderizar o jogo em sistemas multi-GPU. Necessário apenas em portáteis ou desktops que usam um GPU separada para renderização (NVIDIA Optimus, AMD Dynamic Switchable Graphics)",
         "link": "Consulte mais detalhes na nossa wiki"
       },
-      "hide-window-on-protocol-launch": "Mantém a janela da Zero oculta quando um jogo é iniciado por um atalho externo, como a funcionalidade ‘Adicionar a Steam’.",
+      "hide-window-on-protocol-launch": "Mantém a janela do Zero oculta quando um jogo é iniciado por um atalho externo, como a funcionalidade ‘Adicionar a Steam’.",
       "aureliaLinuxRuntime": "O Aurelia executa os jogos da Steam no contentor que a Steam usaria. Escolha outro ambiente, ou nenhum para executar o jogo diretamente no sistema. Aplica-se no próximo arranque.",
       "backupSaves": "As cópias de segurança são incrementais e guardadas na pasta Saves_Backup dentro do caminho de instalação predefinido",
       "custom_themes_path": "Não use ficheiros CSS de fontes não fidedignas.",
@@ -554,13 +554,13 @@
       "website": "A carregar Website"
     },
     "login": {
-      "alternative_method": "Método Alternativo de Inicio de Sessão",
-      "message": "Faça o inicio de sessão na sua plataforma. Pode fazê-lo em mais do que uma plataforma ao mesmo tempo.",
+      "alternative_method": "Método Alternativo de Início de Sessão",
+      "message": "Faça o início de sessão na sua plataforma. Pode fazê-lo em mais do que uma plataforma ao mesmo tempo.",
       "old-mac": "A sua versão do macOS é {{version}}. É necessária a versão macOS 12 ou mais recente para iniciar sessão.",
       "button": "Iniciar sessão",
       "logout_confirm": {
         "message": "Tem a certeza de que quer terminar a sessão em {{store}}?",
-        "title": "Terminar sessão?"
+        "title": "Terminar sessão"
       },
       "title_amazon": "Jogos da Amazon",
       "browse_store": "Ver a loja",
@@ -858,7 +858,7 @@
         "title": "Sincronização Manual de Jogos Guardados (Saves)",
         "upload": "Enviar"
       },
-      "maxworkers": "Número Máximo de Instancias para transferências",
+      "maxworkers": "Número Máximo de Instâncias para transferências",
       "minimize-on-launch": "Minimizar o Zero Depois de Iniciar um Jogo",
       "offlinemode": "Executar o Jogo em Modo Offline",
       "prefered_language": "Idioma Preferido (Código de Idioma)",
@@ -868,9 +868,9 @@
         "description": "Executar qualquer programa neste prefixo, por exemplo um instalador"
       },
       "savefolder": {
-        "not-found": "Não foi encontrada a pasta de jogos guardados (saves), selecione-a manualmente, por favor (clique para tentar novamente)",
+        "not-found": "Não foi encontrada a pasta de jogos guardados (saves), selecione-a manualmente, por favor",
         "placeholder": "Selecione a pasta exata dos jogos guardados (saves)",
-        "warning": "Certifique-se de que o caminho está correto, por favor (clicar para tentar novamente)",
+        "warning": "Certifique-se de que o caminho está correto, por favor",
         "detect-failed": "Não foi possível detetar automaticamente a pasta dos jogos gravados. Selecione-a abaixo ou consulte o registo do Zero.",
         "retry": "Detetar novamente",
         "title": "Pasta dos jogos gravados"
@@ -1275,7 +1275,7 @@
           "help1": "Esta ação vai limpar os caches seguintes:",
           "help3": "Informação da biblioteca Legendary (lista de jogos, informação da janela de diálogo de instalação, informação do jogo)",
           "help5": "Informação da biblioteca Amazon (lista de jogos, informação da janela de diálogo de instalação)",
-          "help7": "Inicio de Sessão da loja",
+          "help7": "Início de Sessão da loja",
           "help4": "Informação da biblioteca GOG (lista de jogos, informação da janela de diálogo de instalação, informação da api, exemplo: requisitos)",
           "description": "Elimina os dados de jogos, lojas e navegador em cache para o Zero os obter novamente. Os jogos, sessões e definições são mantidos."
         },
@@ -1412,7 +1412,7 @@
       "installing": "A Instalar",
       "logging": "A Iniciar Sessão...",
       "processing": "A processar os ficheiros, aguarde por favor",
-      "preparing_login": "A Preparar o Inicio de Sessão...",
+      "preparing_login": "A Preparar o Início de Sessão...",
       "installed": "Instalado",
       "preparing": "A preparar…"
     },
@@ -1714,9 +1714,9 @@
         "hold_quit": "Manter premido para sair",
         "toggle_installed": "Mostrar/ocultar instalados"
       },
-      "launching": "Iniciando",
+      "launching": "A iniciar",
       "card": {
-        "needsUpdate": "Precisa atualizaçao"
+        "needsUpdate": "Precisa de atualização"
       },
       "filter": {
         "all": "Tudo",
@@ -1736,7 +1736,7 @@
       },
       "install": {
         "title": "Instalar jogo",
-        "wineLoading": "Carregando…",
+        "wineLoading": "A carregar…",
         "path": "Instalar em",
         "wineMissing": "Não selecionado",
         "platform": "Plataforma"
@@ -2208,7 +2208,7 @@
       "hoursPlayedShort": "{{hours}} horas",
       "about": "Sobre",
       "detailsSection": "Detalhes",
-      "appLogoAlt": "Lançador de Jogos Zero",
+      "appLogoAlt": "Logótipo do Zero Game Launcher",
       "info": "Informações",
       "installation": "Instalação",
       "backgroundAlt": "Ilustração de {{title}}",
@@ -2279,7 +2279,7 @@
         "ok": "OK"
       },
       "flatpak-path-not-writtable": "Erro: a sandbox não tem acesso a este caminho, ocorrerá perda de dados.",
-      "free": "livre",
+      "free": "livres",
       "steam-no-libraries": "Não foram encontradas pastas da biblioteca do Steam. Adicione primeiro uma unidade no Steam.",
       "steam-path": "Caminho de instalação (biblioteca do Steam)",
       "linux-arm-native-warning": "Os jogos nativos para Linux são criados para x86_64 e precisam de um emulador como o FEX para funcionar em ARM. Recomenda-se a instalação da versão para Windows.",
@@ -2356,7 +2356,7 @@
     "setting": {
       "winecrossoverbottle": "Garrafa do CrossOver",
       "show-wine-settings": "Mostrar as Definições do Wine",
-      "warn-use-shared-wine-config": "Só selecione esta opção se souber o que está a fazer.<br/>Partilhar o mesmo prefixo para vários jogos pode criar problemas se as dependências forem incompatíveis.",
+      "warn-use-shared-wine-config": "Só selecione esta opção se souber o que está a fazer.<br />Partilhar o mesmo prefixo para vários jogos pode criar problemas se as dependências forem incompatíveis.",
       "use-shared-wine-config": "Usar o prefixo Wine partilhado"
     },
     "sideload": {

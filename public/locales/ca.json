@@ -81,7 +81,7 @@
           "title": "Error del DXVK/VKD3D"
         },
         "folder-not-found": {
-          "title": "Sembla que s'ha suprimit carpeta del joc. Vols suprimir el joc de la llista de jocs instal·lats?"
+          "title": "Sembla que s'ha suprimit la carpeta del joc. Vols suprimir el joc de la llista de jocs instal·lats?"
         },
         "launchAborted": "S'ha interromput l'execució",
         "uncaught-exception": {
@@ -138,7 +138,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Segur que vols restablir el Zero? Se suprimirà tota la configuració i la memòria cau, però no suprimirà els jocs instal·lats ni les credencials de l'Epic.",
+          "message": "Segur que vols restablir el Zero? Se suprimirà tota la configuració i la memòria cau, però no els jocs instal·lats ni els inicis de sessió a les botigues. Després, el Zero es reiniciarà.",
           "title": "Restableix el Zero"
         }
       },
@@ -402,10 +402,10 @@
       "show_free_only": "Gratuït"
     },
     "help": {
-      "amdfsr": "L'FSR d'AMD ajuda a augmentar els fotogrames per segon emprant resolucions més baixes en el mode de pantalla completa i després escalant-les. La qualitat d'imatge augmenta de 5 a 1 a costa d'un petit increment de rendiment. Si s'activa, podria millorar el rendiment.",
+      "amdfsr": "L'FSR 1.0 d'AMD a pantalla completa només funciona amb GE-Proton/TKG sota X11. No està disponible al Proton de Valve ni al Wine original i no és compatible amb Wine-Wayland.",
       "custom_themes_wiki": "Llegeix la Wiki per a més detalls sobre com afegir temes personalitzats. Fes clic aquí.",
       "dxvk": "DXVK és una capa de traducció basada en Vulkan per a jocs que emprin DirectX 9, 10 i 11. Si s'activa, podria millorar la compatibilitat. Pot causar problemes, especialment per als jocs que facin servir versions del DirectX més antigues.",
-      "esync": "Esync té com a objectiu reduir sobrecàrregues del Wineserver en jocs intensius en CPU. Si s'activa, podria millorar el rendiment.",
+      "esync": "L'Esync només és útil per al Proton 10 i versions modificades antigues del Wine. Es va eliminar del Proton 11 i el Wine original l'ignora.",
       "game_language": {
         "fallback": "Deixa-ho en blanc per a utilitzar la llengua del Zero.",
         "in_game_config": "No tots els jocs són compatibles amb aquesta configuració. En alguns s'ha de configurar la llengua quan s'executa el programa.",
@@ -541,7 +541,7 @@
       "website": "S'està carregant el lloc web"
     },
     "login": {
-      "alternative_method": "(Mètode d'inici de sessió alternatiu)",
+      "alternative_method": "Mètode d'inici de sessió alternatiu",
       "message": "Inicia la sessió. Pots iniciar sessió a més d'una plataforma alhora.",
       "old-mac": "La vostra versió del macOS és {{version}}. Cal el macOS 12 o posterior per a iniciar la sessió.",
       "button": "Inicia la sessió",
@@ -602,7 +602,7 @@
         "failed": "La instal·lació ha fallat",
         "paused": "Instal·lació en pausa"
       },
-      "moved": "Ha finalitzat el desplaçament",
+      "moved": "S'ha mogut el joc",
       "moving": "S'està movent el joc...",
       "refresh": {
         "error": "No s'ha pogut aconseguir el llistat de versions, potser per les restriccions de l'API del GitHub. Prova-ho més tard."
@@ -747,7 +747,7 @@
       "discordRPC": "Activa la Discord Rich Presence",
       "download-no-https": "Baixa jocs sense HTTPS (útil per a CDNs com ara LanCache)",
       "egs-sync": "Sincronitza amb l'Epic Games instal·lat",
-      "enableFSRHack": "Activa el FSR Hack (cal que la versió del Wine en sigui compatible)",
+      "enableFSRHack": "Wine FSR 1 (fshack, només X11)",
       "eosOverlay": {
         "cancelInstall": "Cancel·la",
         "checkForUpdates": "Comprova si hi ha actualitzacions",
@@ -769,10 +769,10 @@
         "updating": "S'està actualitzant…",
         "description": "La capa d'Epic dins del joc, necessària en alguns títols d'Epic per a amics i assoliments"
       },
-      "esync": "Activa l'Esync",
+      "esync": "Activa l'Esync (antic)",
       "exit-to-tray": "Surt a la safata del sistema",
       "FsrSharpnessStrenght": "Força de la nitidesa de l'FSR",
-      "fsync": "Activa l'Fsync",
+      "fsync": "Fsync com a alternativa",
       "gamemode": "Utilitza el GameMode (cal que el Feral Game Mode estigui instal·lat)",
       "hideChangelogsOnStartup": "No mostris el registre de canvis a l'inici",
       "language": "Tria la llengua de l'aplicació",
@@ -853,9 +853,9 @@
         "description": "Executa qualsevol programa dins d'aquest prefix, com ara un instal·lador"
       },
       "savefolder": {
-        "not-found": "No s'ha trobat la carpeta de partides desades. Selecciona-la manualment (fes clic per a intentar-ho de nou)",
+        "not-found": "No s'ha trobat la carpeta de partides desades. Selecciona-la manualment",
         "placeholder": "Selecciona el directori exacte on es desen els jocs",
-        "warning": "Comprova si la ruta és correcta (fes clic per a provar-ho de nou)",
+        "warning": "Comprova si la ruta és correcta",
         "detect-failed": "No s'ha pogut detectar automàticament la carpeta de partides. Selecciona-la a sota o consulta el registre de Zero.",
         "retry": "Torna a detectar",
         "title": "Carpeta de partides"
@@ -942,7 +942,7 @@
       "gamepad-initial-repeat-delay": "Retard en la repetició de l'entrada inicial del comandament",
       "gamepad-repeat-frequency": "Freqüència de repetició de l'entrada del comandament",
       "steamRuntime": {
-        "label": "Utilitza el Runtime del Steam",
+        "label": "Steam Runtime (jocs natius de Linux)",
         "defaultLabel": "Entorn de Steam per defecte (jocs natius de Linux)",
         "noRuntimeOption": "Cap (executa directament al sistema)"
       },
@@ -1488,7 +1488,7 @@
     "category-settings": {
       "cancel": "Cancel·la",
       "warning": "Atenció",
-      "remove-category": "Trau la categoria",
+      "remove-category": "Suprimeix la categoria",
       "delete-question": "Si continues, es traurà la categoria i les seves assignacions de jocs permanentment. Vols continuar?",
       "new-category": "Categoria nova",
       "add-new-category": "Afegeix una categoria"
@@ -2267,7 +2267,7 @@
         "multiplayer_message": "El suport antitrampes està trencat o s'ha blocat. El joc pot executar-se, però les característiques multijugador no funcionaran. Vols instal·lar-lo igualment?",
         "install_anyway": "Sí (entenc que les funcions multijugador no funcionaran)",
         "ok": "D'acord",
-        "disabled_installation": "Aquest joc fa servir programari antitrampes que no és compatible amb el teu sistema operatiu, o els desenvolupadors del joc no n'han activat la compatibilitat. Això significa que les funcions multijugador no funcionaran i no hi ha res que pugues fer per a resoldre-ho, ni tan sols l'equip del Zero.<br /><br />Per a instal·lar aquest joc i provar-lo de totes maneres, ves a Configuració → Avançat i selecciona l'opció d'instal·lar jocs amb antitrampes trencat o denegat.<br /><br />Tingues en compte que no hi ha manera de resoldre-ho i t'arrisques a què t'expulsin de les partides."
+        "disabled_installation": "Aquest joc fa servir programari antitrampes que no és compatible amb el teu sistema operatiu, o els desenvolupadors del joc no n'han activat la compatibilitat. Això significa que les funcions multijugador no funcionaran i no hi ha res que puguis fer per a resoldre-ho, ni tan sols l'equip del Zero.<br /><br />Per a instal·lar aquest joc i provar-lo de totes maneres, ves a Configuració → Avançat i selecciona l'opció d'instal·lar jocs amb antitrampes trencat o denegat.<br /><br />Tingues en compte que no hi ha manera de resoldre-ho i t'arrisques a què t'expulsin de les partides."
       },
       "flatpak-path-not-writtable": "Error: l'entorn aïllat no té accés a aquesta ruta, es perdran dades.",
       "tabs": {
@@ -2298,7 +2298,7 @@
         "pick_folder": "Si l'instal·lador demana una carpeta, tria exactament aquesta ruta perquè després Zero trobi el joc:",
         "title": "Instal·lació d'un joc de Humble Bundle"
       },
-      "free": "gratuït",
+      "free": "lliures",
       "steam-windows-library": "Windows Steam",
       "components": {
         "required": "Obligatori"
@@ -2338,7 +2338,7 @@
       "login": "Inicia la sessió",
       "title": "No has iniciat sessió",
       "amazon": "No has iniciat sessió amb un compte d'Amazon al Zero. No facis servir la pàgina de la botiga per a iniciar-la, fes-ho millor amb aquest botó:",
-      "zoom": "No has iniciat sessió amb un compte Zoom a Zero. No utilitzes la pàgina de la botiga per iniciar la sessió, en compte d'això fes clic al botó següent:",
+      "zoom": "No has iniciat sessió amb un compte Zoom a Zero. No facis servir la pàgina de la botiga per a iniciar-la, fes-ho millor amb aquest botó:",
       "humble-bundle": "No has iniciat sessió amb un compte d'Humble Bundle al Zero. No facis servir la pàgina de la botiga per a iniciar-la, fes-ho millor amb aquest botó:"
     },
     "report_problem": "Informa d'un problema quan s'executa el joc",
@@ -2347,7 +2347,7 @@
     },
     "setting": {
       "winecrossoverbottle": "Ampolla CrossOver",
-      "warn-use-shared-wine-config": "Fes servir aquesta opció només si saps què fas.<br/>Si es comparteix el mateix prefix per a diversos jocs, poden produir-se alguns problemes si les seves dependències no són compatibles.",
+      "warn-use-shared-wine-config": "Fes servir aquesta opció només si saps què fas.<br />Si es comparteix el mateix prefix per a diversos jocs, poden produir-se alguns problemes si les seves dependències no són compatibles.",
       "show-wine-settings": "Mostra la configuració del Wine",
       "use-shared-wine-config": "Usa el prefix del Wine compartit"
     },
@@ -2605,7 +2605,7 @@
         "canceled": "Cancel·lat",
         "remove": "Suprimeix de les baixades",
         "pause": "Posa la baixada en pausa",
-        "resume": "Reprèn la descàrrega"
+        "resume": "Reprèn la baixada"
       }
     },
     "open-saves-folder": "Obre la carpeta de partides",

@@ -138,7 +138,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Kas olete kindel, et soovite Zero lähtestada? See eemaldab kõik seaded ja vahemällu salvestamise, kuid ei eemalda teie paigaldatud mänge ega Epicu sisselogimise seisundit.",
+          "message": "Kas olete kindel, et soovite Zero lähtestada? See eemaldab kõik seaded ja vahemälu, aga mitte paigaldatud mänge ega poodide sisselogimisi. Seejärel Zero taaskäivitub.",
           "title": "Lähtesta Zero"
         }
       },
@@ -430,7 +430,7 @@
       "sync": {
         "part1": "Zero üritab ära arvata õige salvestuskausta ja see toimib enamikul juhtudel. Juhul kui kaust on vale, kasutage selle muutmiseks override-kasti.",
         "part2": "Kui te muudate Wine'i või Protoni prefiksi kausta, peate te tee uuesti kontrollima, kuna Proton kasutab teistsugust prefiksit (/pfx) ja kasutajanime (steamuser). Nii et võite lihtsalt kustutada praeguse faili koha, lahkuda sünkroonimise seadete lehelt ja minna uuesti tagasi, et Zero saaks arvata veelkord kausta õige eesliitega.",
-        "part3": "Manuaalne sünkroonimine: Valige Download, et laadida alla pilve salvestatud mängude salvestused. Upload, et laadida kohalikud pilve üles. Force Download ja Force Upload ignoreerivad lokaalselt või pilves olevat versiooni.",
+        "part3": "Manuaalne sünkroonimine: Valige Laadi alla, et laadida alla pilve salvestatud mängude salvestused. Laadi üles, et laadida kohalikud pilve üles. Sunni allalaadimine ja Sunni üleslaadimine ignoreerivad lokaalselt või pilves olevat versiooni.",
         "part4": "Automaatne salvestuste sünkroonimine sünkroonib salvestused iga kord, kui alustate mängu ja pärast mängimise lõpetamist."
       },
       "vkd3d": "VKD3D on Vulkanil põhinev tõlkekiht DirectX 12 mängude jaoks. Selle lubamine võib ühilduvust oluliselt parandada. Ei mõjuta vanemaid DirectX mänge, nõuab DXVK-d.",
@@ -616,7 +616,7 @@
       "moved": "Teisaldamine on lõpule viidud",
       "moving": "Mängu liigutamine",
       "refresh": {
-        "error": "Ei saanud hankida väljalaskeid upstream'ist, võib-olla Githubi API piirangute tõttu! Proovige hiljem uuesti."
+        "error": "Ei saanud hankida väljalaskeid allikast, võib-olla Githubi API piirangute tõttu! Proovige hiljem uuesti."
       },
       "uninstalled": "Desinstalleeritud",
       "update": {
@@ -778,7 +778,7 @@
         "removeConfirmTitle": "Ülekatte eemaldamise kinnitamine",
         "updateNow": "Uuenda",
         "updating": "Uuendamine...",
-        "description": "Epicu mängisisene ülekate, mida mõned Epicu mängud nõuavad sõprade ja saavutuste jaoks"
+        "description": "Epicu mängusisene ülekate, mida mõned Epicu mängud nõuavad sõprade ja saavutuste jaoks"
       },
       "esync": "Luba Esync (igand)",
       "exit-to-tray": "Välju süsteemisalve",
@@ -793,7 +793,7 @@
         "recently_played": "Hiljuti mängitud mängud",
         "recently_played_installed": "Hiljuti mängitud mängud (ainult paigaldatud)"
       },
-      "library_top_section": "Teegi ülemine osa",
+      "library_top_section": "Varamu ülemine osa",
       "log": {
         "instructions_title": "Kuidas teatada probleemist?",
         "no-file": "Logifaili ei leitud",
@@ -847,7 +847,7 @@
       "mangohud": "Luba Mangohud (Mangohud peab olema paigaldatud)",
       "manualsync": {
         "download": "Laadi alla",
-        "forcedownload": "Sunni alla laadima",
+        "forcedownload": "Sunni allalaadimine",
         "forceupload": "Sunni üleslaadimine",
         "sync": "Sünkrooni",
         "syncing": "Sünkroonimine",
@@ -864,9 +864,9 @@
         "description": "Käivita mis tahes programmifail selles prefiksis, näiteks paigaldusprogramm"
       },
       "savefolder": {
-        "not-found": "Salvestuste kausta ei leitud, palun valige see käsitsi (klikkige, et uuesti proovida)",
+        "not-found": "Salvestuste kausta ei leitud, palun valige see käsitsi",
         "placeholder": "Valige täpne mängude salvestiste kaust",
-        "warning": "Palun kontrollige veelkord, kas tee on õige (klikkige, et uuesti proovida)",
+        "warning": "Palun kontrollige veelkord, kas tee on õige",
         "retry": "Tuvasta uuesti",
         "title": "Salvestuste kaust",
         "detect-failed": "Ei suutnud automaatselt salvestuste kausta tuvastada. Valige see alt käsitsi või kontrollige üksikasjade jaoks Zero logisid."
@@ -895,7 +895,7 @@
         "additionalOptionsDocs": "Vaadake gamescope'i dokumentatsiooni",
         "enableLimiter-description": "Pane limiit kaadrisagedusele läbi gamescope-i",
         "enableAdaptiveSync": "Luba adaptiivne sünkroonimine (VRR)",
-        "enableUpscaling-description": "Skaleeri mäng väiksemaks kui süsteemi kuvasuhe ja skaleeri see suureks"
+        "enableUpscaling-description": "Käita mängu ekraani eraldusvõimest väiksemana ja skaleeri see suuremaks"
       },
       "after-launch-script-path": "Vali skript, mida käitada pärast mängu sulgemist",
       "msync": "Luba Msync",
@@ -1073,16 +1073,16 @@
       },
       "backups-empty": "Salvestuste varukoopiaid veel pole",
       "wineprefix-save-warning": "Wine prefiksi või Wine/Proton versiooni muutmise puhul võib Zerole jääda ebaselgeks, kus see mäng oma andmeid salvestab. Kontrollige pilvesalvestuste vahelehte, enne kui mängu käivitate.",
-      "backups-current": "Vastab teie praeguste salvestustega",
+      "backups-current": "Vastab teie praeguste salvestustele",
       "disableNTSync-description": "Lange tagasi fsync/wineserver peale, kui mäng hangub või väriseb NTSync-i kasutades",
       "disableProtonFixes": "Keela UMU mänguparandused",
       "backups-summary": "{{changed}} muudetud, {{deleted}} kustutatud",
       "backups-open-folder": "Ava varukoopiate kaust",
       "backups-error-failed": "Ei suutnud luua turvavarukoopiat enne taastamist",
-      "backupSaves": "Varunda salvestusted igal sünkroonimisel",
+      "backupSaves": "Varunda salvestused igal sünkroonimisel",
       "backups-already-current-title": "Salvestused on juba ajakohased",
       "enable-controller-in-console-mode": "Alati luba kontroller konsoolirežiimis",
-      "backups-already-current-body": "See varukoopia vastab teie praeguste salvestustega",
+      "backups-already-current-body": "See varukoopia vastab teie praeguste salvestustele",
       "backups-restored-body": "Salvestusfailid taastati valitud varukoopiast",
       "gamepad-deadzone": "Pulga deadzone",
       "fsr4Upgrade-description": "Asenda mängu FSR 3.1 DLL FSR 4-ga, kui võimalik",
@@ -1800,7 +1800,7 @@
         "discardCloud": "Heidab kõrvale pilvekoopia ajast: {{when}}",
         "fileCount_one": "{{count}} fail · {{size}}",
         "cloudEmpty": "Steami pilves pole veel midagi",
-        "fileCount_other": "{{count}} failid · {{size}}"
+        "fileCount_other": "{{count}} faili · {{size}}"
       },
       "state": {
         "ok": "Steami pilvesalvestused on ajakohased",
@@ -1892,8 +1892,8 @@
         "prefixPath": "Wine prefiks",
         "wine-downloadable": "Allalaaditav",
         "wine-unavailable": "Ei ole saadaval",
-        "prefixPathsHint": "Valige, mida teha iga prefiksiga eraldi — vaikimisi-prefiksile ümber vahetamine on tavaliselt kõige lihtsam parandus.",
-        "installedOKHint": "Need mängud paigaldati algsele süsteemile ja nende kaustad on sellel masinal veel olemas — need registreeritakse nii, nagu nad on.",
+        "prefixPathsHint": "Valige, mida teha iga prefiksiga eraldi. Vaikimisi-prefiksile ümber vahetamine on tavaliselt kõige lihtsam parandus.",
+        "installedOKHint": "Need mängud paigaldati algsele süsteemile ja nende kaustad on sellel masinal veel olemas. Need registreeritakse nii, nagu nad on.",
         "prefixPathsSummary_other": "Mängud puuduvate Wine'i prefiksidega ({{count}})",
         "prefixPathsSummary_one": "Mängud puuduvate Wine'i prefiksidega ({{count}})",
         "installPathsHint": "Paigalduskaustu, mida need mängud kasutasid, ei ole sellel süsteemil. Laadige uuesti alla need, mida tahate tagasi; valimata mängud jäävad nimekirja oma algsete (katkiste) paigaldusteedega.",
@@ -1931,7 +1931,7 @@
         "success": "Varukoopia rakendatud",
         "failure": "Mõned sammud ei viidud lõpuni",
         "restart-btn": "Taaskäivita kohe",
-        "wine-progress-body": "Palun oodake — taaskäivitamine ja sulgemine on keelatud, kuni kõik valitud versioonid on lõpuni paigaldatud."
+        "wine-progress-body": "Palun oodake. Taaskäivitamine ja sulgemine on keelatud, kuni kõik valitud versioonid on lõpuni paigaldatud."
       },
       "invalid-backup": "See fail ei ole korralik Zero varukoopia.",
       "step1": {
@@ -1965,9 +1965,9 @@
       "platform-limitations": {
         "paths": "Paigaldusteed teiselt operatsioonisüsteemilt on tavaliselt kehtetud, nii et järgmistel sammudel võib tekkida vajadus imporditud mänge uuesti paigaldada või parandada nende paigaldusteid.",
         "works": "Poodide sisselogimised, mängude varamu, kõrvalt lisatud sissekanded ja kohandatud kategooriad töötavad igal platvormil.",
-        "settings": "Globaalsed seaded võivad viidata tööriistadele ja kaustadele, mida siin olemas pole — vaadake need järele, enne kui kirjutate praegused seaded üle.",
+        "settings": "Globaalsed seaded võivad viidata tööriistadele ja kaustadele, mida siin olemas pole. Vaadake need järele, enne kui kirjutate praegused seaded üle.",
         "title": "Importimisel üle platvormide on piirangud",
-        "wine": "Wine/Proton versioonid, prefiksid ja seotud seaded rakenduvad vaid Linuxi ja macOS-i puhul — Windowsi puhul neid eiratakse."
+        "wine": "Wine/Proton versioonid, prefiksid ja seotud seaded rakenduvad vaid Linuxi ja macOS-i puhul. Windowsi puhul neid eiratakse."
       },
       "applying": "Rakendan...",
       "summaryProperty": "Omadus",
@@ -1982,7 +1982,7 @@
       "different-platform": "erineb praegusest ({{current}})",
       "platform": "Platvorm",
       "heroic": {
-        "title": "Import Heroicust",
+        "title": "Impordi Heroicust",
         "question": "Zero leidis Heroicu andmed. Kas soovid kopeerida sisselogimised, seaded, kogu ja mänguaja Zerosse? Heroic jätab oma andmed alles.",
         "replaces": "See asendab Zero praegused andmed. Vanad andmed jäävad kausta nimega data.backup.",
         "import": "Impordi",

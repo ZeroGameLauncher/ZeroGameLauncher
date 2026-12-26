@@ -127,7 +127,7 @@
         "launchAborted": "Lansare întreruptă"
       },
       "no": "NU",
-      "ok": "O.K",
+      "ok": "OK",
       "protocol": {
         "install": {
           "not_installed": "Nu este instalat, doriți să îl instalați?"
@@ -139,7 +139,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Sigur doriți să resetați Zero? Acest lucru va elimina toate setările și stocarea în cache, dar nu va elimina jocurile dvs. instalate sau acreditările Epic.",
+          "message": "Sigur doriți să resetați Zero? Aceasta va elimina toate setările și memoria cache, dar nu și jocurile instalate sau autentificările în magazine. Apoi Zero repornește.",
           "title": "Resetează Zero"
         }
       },
@@ -189,7 +189,7 @@
           }
         },
         "rosetta": {
-          "message": "Zero are nevoie de Rosetta pentru a rula corect pe macOS cu chip-urile Apple Silicon. Te rugăm să-l instalezi din terminalul macOS folosing următoarea comandă : \"softwareupdate --install-rosetta\"  și repornește Zero.",
+          "message": "Zero are nevoie de Rosetta pentru a rula corect pe macOS cu chip-urile Apple Silicon. Te rugăm să-l instalezi din terminalul macOS folosind următoarea comandă: \"softwareupdate --install-rosetta\" și repornește Zero.",
           "title": "Rosetta nu a fost găsit"
         },
         "itchio": {
@@ -235,7 +235,7 @@
       "cancel": "Anulare"
     },
     "button": {
-      "continue": "Continua",
+      "continue": "Continuă",
       "close": "Închide",
       "backToLibrary": "Înapoi la bibliotecă",
       "cancel": "Anulare"
@@ -250,7 +250,7 @@
         "install_game": "Instalează jocul",
         "move_cursor": "Mutați cursorul",
         "open_virtual_keyboard": "Deschideți tastatura virtuală",
-        "play_game": "Joaca jocul",
+        "play_game": "Joacă",
         "scroll": "Derulare",
         "space": "Spaţiu",
         "update_game": "Actualizați jocul",
@@ -379,7 +379,7 @@
     "globalSettings": "Setări Globale",
     "header": {
       "show_favourites_only": "Afișați numai Favoritele",
-      "filters": "Filtru",
+      "filters": "Filtre",
       "categories": "Categorii",
       "platforms": "Platforme",
       "categories_selected_one": "{{count}} categorie selectată",
@@ -405,9 +405,9 @@
       "show_third_party_managed_only": "Arată doar cele gestionate de terți"
     },
     "help": {
-      "amdfsr": "FSR de la AMD ajută la creșterea ratei de cadre prin creșterea rezoluțiilor mai mici în modul Ecran complet. Calitatea imaginii crește de la 5 la 1 cu prețul unei ușoare atingeri de performanță. Activarea poate îmbunătăți performanța.",
+      "amdfsr": "FSR 1.0 de la AMD pentru ecran complet funcționează doar cu GE-Proton/TKG sub X11. Nu este disponibil în Valve Proton sau în Wine original și nu este compatibil cu Wine-Wayland.",
       "dxvk": "DXVK este un strat translațional bazat pe Vulkan pentru jocurile DirectX 9, 10 și 11. Activarea poate îmbunătăți compatibilitatea. Poate cauza probleme în special pentru jocurile DirectX mai vechi.",
-      "esync": "Esync își propune să reducă supraîncărcarea wineserver în jocurile care solicită intens procesorul. Activarea poate îmbunătăți performanța.",
+      "esync": "Esync contează doar pentru Proton 10 și versiunile Wine modificate mai vechi. A fost eliminat din Proton 11 și este ignorat de Wine original.",
       "game_language": {
         "fallback": "Lăsați necompletat pentru a folosi limba din Zero.",
         "in_game_config": "Nu toate jocurile acceptă această configurație, unele au setări de limbă în joc.",
@@ -444,12 +444,12 @@
       },
       "advertiseAvxForRosetta": "Activează suportul de instrucțiuni AVX când rulezi jocuri Windows prin Rosetta pe chip-uri Apple Silicon. Acestea ar putea fi necesare pentru unele jocuri precum Death Stranding care necesită suport AVX.",
       "button": {
-        "close": "Închide Help",
-        "open": "Deschide Help"
+        "close": "Închide ajutorul",
+        "open": "Deschide ajutorul"
       },
       "content": {
         "customThemesPath": "Verifică wiki-ul nostru.",
-        "defaultInstallPath": "Aceasta este calea implicita selectată pentru instalat jocuri.",
+        "defaultInstallPath": "Aceasta este calea implicită selectată pentru instalat jocuri.",
         "downloadManager": "Arată descărcările actuale și din trecut",
         "library": "Arată toate jocurile deținute.",
         "login": "Conectați-vă la diferitele magazine.",
@@ -457,7 +457,7 @@
         "wineManager": "Instalează diferite versiuni pentru Wine, Proton, Crossover, etc."
       },
       "disablePlaytimeSync": "Dezactivează sincronizarea timpului de joc cu serverele magazinului",
-      "download_proton_steam": "Atunci când este activat, GE-Proton va fi descărcat direct in directorul uneltelor de compatibilitate Steam in locul căii implicite a Zero. Va utiliza calea Steam setată în 'Cale Steam implicită' mai sus.",
+      "download_proton_steam": "Atunci când este activat, GE-Proton va fi descărcat direct în directorul uneltelor de compatibilitate Steam în locul căii implicite a Zero. Va utiliza calea Steam setată în 'Cale Steam implicită' mai sus.",
       "dxvknvapi": "DXVK-NVAPI este o implementare a NVAPI construită peste DXVK și nativul linux NVAPI, el permite utilizarea DLSS pe plăcile video Nvidia.",
       "gamescope": {
         "additionalOptions": "Flag-uri din linia de comandă adiționale de pasat în gamescope.",
@@ -555,7 +555,7 @@
       "button": "Autentificare",
       "logout_confirm": {
         "message": "Sigur doriți să vă deconectați de la {{store}}?",
-        "title": "Deconectare"
+        "title": "Te deconectezi?"
       },
       "browse_store": "Răsfoiește magazinul",
       "description_amazon": "Revendică și joacă jocuri cu Amazon Prime Gaming.",
@@ -616,7 +616,7 @@
       "moved": "Mutare Finalizată",
       "moving": "Se mută jocul",
       "refresh": {
-        "error": "Nu s-au putut prelua versiunile din amonte, poate din cauza restricțiilor API-ului Github! Încercați mai târziu."
+        "error": "Nu s-au putut prelua versiunile, poate din cauza limitelor API-ului GitHub! Încercați mai târziu."
       },
       "uninstalled": "Dezinstalat",
       "update": {
@@ -642,11 +642,11 @@
       "env_variables": {
         "error": {
           "empty_key": "Numele variabilelor nu pot fi goale",
-          "equal_sign_in_key": "Numele variabilelor nu pot conține semnul „=\"",
+          "equal_sign_in_key": "Numele variabilelor nu pot conține semnul „=”",
           "space_in_key": "Numele variabilelor nu pot conține spații",
           "duplicate_key": "Există deja o variabilă cu acest nume"
         },
-        "example": "NU includeți semnul „=\", de exemplu: pentru o setare precum „MY_FLAG=123”, setați MY_FLAG în NUME și 123 în VALUE.",
+        "example": "NU includeți semnul „=”, de exemplu: pentru o setare precum „MY_FLAG=123”, setați MY_FLAG în NUME și 123 în VALOARE.",
         "info": "Setați variabilele de mediu pentru a le adăuga la comandă.",
         "add_new": "Adaugă o variabilă nouă",
         "bulk_edit": "Editare în bloc",
@@ -699,7 +699,7 @@
       "alt-gogdl-bin": "Se utilizează binarul GOGDL încorporat...",
       "alt-legendary-bin": "Folosind binarul Legendary încorporat...",
       "egs-prefix": "Prefixul unde este instalat EGS",
-      "prefered_language": "Cod de 2 caractere (adică: „en” sau „fr”)",
+      "prefered_language": "Cod de 2 sau 4 caractere (de ex. „fr” sau „pt-BR”)",
       "alt-nile-bin": "Folosind binarul Nile încorporat...",
       "alt-aurelia-bin": "Folosind binarul Aurelia încorporat...",
       "umuGameId": "Lasă gol pentru a folosi valoarea din baza de date UMU",
@@ -733,7 +733,7 @@
       "discordRPC": "Activați Discord Rich Presence",
       "download-no-https": "Descărcați jocuri fără HTTPS (util pentru CDN-uri, de exemplu, LanCache)",
       "egs-sync": "Sincronizare cu Epic Games instalat",
-      "enableFSRHack": "Activați FSR Hack (versiunea Wine trebuie să o accepte)",
+      "enableFSRHack": "Wine FSR 1 (fshack, doar X11)",
       "eosOverlay": {
         "cancelInstall": "Anulare",
         "checkForUpdates": "Verifică pentru actualizări",
@@ -755,10 +755,10 @@
         "updating": "Se actualizează...",
         "description": "Suprapunerea Epic din joc, necesară unor jocuri Epic pentru prieteni și realizări"
       },
-      "esync": "Activați Esync",
-      "exit-to-tray": "Ieșiți în System Tray",
+      "esync": "Activează Esync (vechi)",
+      "exit-to-tray": "Închide în zona de notificare",
       "FsrSharpnessStrenght": "Forța de claritate FSR",
-      "fsync": "Activați Fsync",
+      "fsync": "Fsync ca rezervă",
       "gamemode": "Utilizați GameMode (Feral GameMode trebuie instalat)",
       "language": "Alegeți Limba aplicației",
       "library_top_option": {
@@ -773,7 +773,7 @@
         "no-file": "Nu a fost găsit niciun fișier jurnal",
         "show-in-folder": "Afișați fișierul jurnal în dosar",
         "upload": {
-          "actions": "Action",
+          "actions": "Acțiuni",
           "uploading": {
             "title": "Se încarcă",
             "content": "Se încarcă fișierul jurnal..."
@@ -826,7 +826,7 @@
         "sync": "Sincronizare",
         "syncing": "Sincronizare în curs",
         "title": "Sincronizare manuală a salvărilor",
-        "upload": "Încărcați"
+        "upload": "Încarcă"
       },
       "maxworkers": "Numărul maxim de lucrători la descărcare",
       "minimize-on-launch": "Minimizați Zero după lansarea jocului",
@@ -851,7 +851,7 @@
       "wineprefix": "Dosar WinePrefix",
       "wineversion": "Versiune Wine",
       "autoUpdateGames": "Actualizați automat jocurile",
-      "ignoreGameUpdates": "Ignora actualizările jocului",
+      "ignoreGameUpdates": "Ignoră actualizările jocului",
       "disable_logs": "Dezactivați jurnalele",
       "addgamestoapplications": "Adăugați automat jocuri la Aplicații",
       "showMetalOverlay": "Afișați statistici suprapuse",
@@ -1192,7 +1192,7 @@
         }
       },
       "log": {
-        "long-log-hint": "Jurnalul trunchiat, sunt afișate ultimele 1000 de linii!"
+        "long-log-hint": "Jurnal trunchiat, sunt afișate ultimele 1000 de linii!"
       },
       "navbar": {
         "advanced": "Avansat",
@@ -1719,7 +1719,7 @@
       "back": "Înapoi",
       "button": {
         "sync": "Sincronizare",
-        "upload": "Încărcați",
+        "upload": "Încarcă",
         "keep": "Păstrează",
         "view": "Vezi",
         "download": "Descarcă"
@@ -2109,7 +2109,7 @@
         "prefix_warning": "Prefixul Wine pentru acest joc este prefixul implicit. Dacă vrei cu adevărat să-l ștergi, trebuie să o faci manual.",
         "dlc": "Doriți să dezinstalați „{{title}}” (DLC)?",
         "cannotUninstallEpic": "Jocurile Epic nu pot fi dezinstalate în timp ce alt joc Epic este în curs de instalare.",
-        "gameIsRunning": "{{title}} rulează. Inchide jocul pentru a-l dezinstala.",
+        "gameIsRunning": "{{title}} rulează. Închide jocul pentru a-l dezinstala.",
         "steam_restart": "Steam se închide cât timp jocul este eliminat și repornește dacă rula înainte.",
         "shared_prefix_warning": "Acest joc folosește prefixul lansatorului, care poate fi folosit și de alte jocuri scanate. Elimină lansatorul pentru a șterge acel prefix."
       },
@@ -2203,7 +2203,7 @@
       "builds": {
         "version": "Versiune",
         "buildsSelector": "Selectează versiunea jocului",
-        "toggle": "Pastrează jocul la o versiune specifică"
+        "toggle": "Păstrează jocul la o versiune specifică"
       },
       "changelogFor": "Jurnalul modificărilor pentru {{gameTitle}}",
       "extra_info": "Informații extra",
@@ -2272,7 +2272,7 @@
       "anticheat-warning": {
         "cancel": "Nu",
         "disabled_installation": "Acest joc folosește software anticheat care nu este compatibil cu sistemul tău de operare sau suportul nu a fost activat de dezvoltatorii jocului. Asta înseamnă că funcțiile multiplayer nu vor funcționa, iar tu (sau echipa Zero) nu puteți face nimic în privința asta. <br /><br /> Pentru a instala acest joc și a-l încerca oricum, mergi la Setări, Avansat și bifează opțiunea de a permite instalarea jocurilor cu anticheat defect sau refuzat. <br /><br />Reține că nu există nicio soluție pentru asta și vei risca să fii restricționat (Ban Permanent) în joc.",
-        "install_anyway": "Da (Ințeleg că funcțiile multiplayer nu vor funcționa)",
+        "install_anyway": "Da (Înțeleg că funcțiile multiplayer nu vor funcționa)",
         "multiplayer_message": "Suportul pentru anti-cheat este defect sau refuzat. Jocul se poate deschide, dar funcțiile multiplayer nu vor funcționa. Doriți să îl instalați oricum?",
         "title": "Anti-cheat defect/refuzat",
         "ok": "OK"
@@ -2298,7 +2298,7 @@
         "sign-in-windows-steam": "Autentificare în Windows Steam",
         "windows-steam-open": "Windows Steam este deschis. Autentifică-te în acea fereastră."
       },
-      "free": "gratuit",
+      "free": "liberi",
       "humble-windows-warning": {
         "continue": "Continuă",
         "continue-no-again": "Continuă și nu mai arăta",

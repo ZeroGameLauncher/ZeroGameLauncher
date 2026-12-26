@@ -55,11 +55,11 @@
       },
       "choose": "Velg",
       "choose-egs-prefix": "Velg Wine-prefiks der EGS er installert",
-      "choose-gogdl-binary": "Velg GOGDL Binary (trenger omstart)",
+      "choose-gogdl-binary": "Velg kjørbar GOGDL-fil (krever omstart)",
       "choose-legendary-binary": "Velg kjørbar Legendary-fil",
       "customWine": "Velg kjørbar Wine- eller Proton-fil",
       "default-install-path": "Velg forvalgt installasjonssted",
-      "default-steam-path": "Steam sti.",
+      "default-steam-path": "Steam-sti.",
       "downloadNow": "Last ned nå",
       "error": {
         "add": {
@@ -137,7 +137,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Er du sikker på at du vil tilbakestille Zero? Dette vil fjerne alle innstillinger og hurtigbufring, men vil ikke fjerne de installerte spillene dine eller Epic-legitimasjonen din.",
+          "message": "Er du sikker på at du vil tilbakestille Zero? Dette fjerner alle innstillinger og hurtigbufferen, men ikke installerte spill eller butikkpålogginger. Zero starter på nytt etterpå.",
           "title": "Tilbakestill Zero"
         }
       },
@@ -187,7 +187,7 @@
           }
         },
         "rosetta": {
-          "message": "Zero krevet at Rosetta er installert for å fungere på Apple Silicon-maskiner. Vennligst installer det fra macOS-terminalen med følgende kommando: «softwareupdate --install-rosetta». Start deretter Zero på nytt.",
+          "message": "Zero krever at Rosetta er installert for å fungere på Apple Silicon-maskiner. Vennligst installer det fra macOS-terminalen med følgende kommando: «softwareupdate --install-rosetta». Start deretter Zero på nytt.",
           "title": "Rosetta ble ikke funnet"
         },
         "itchio": {
@@ -203,7 +203,7 @@
       "wineprefix": "Velg Wine-prefiksmappe",
       "yes": "Ja",
       "dontShowAgain": "Ikke vis igjen",
-      "choose-nile-binary": "Velg Nile binær",
+      "choose-nile-binary": "Velg kjørbar Nile-fil",
       "cancel": "Avbryt",
       "saveConflict": {
         "cancel": "Avbryt",
@@ -235,7 +235,7 @@
     },
     "button": {
       "cancel": "Avbryt",
-      "continue": "Fortsette",
+      "continue": "Fortsett",
       "backToLibrary": "Tilbake til biblioteket",
       "close": "Lukk"
     },
@@ -261,7 +261,7 @@
         "next_page": "Neste side",
         "previous_page": "Forrige side",
         "search": "Søk",
-        "url_bar": "Addresselinje",
+        "url_bar": "Adresselinje",
         "options": "Valg",
         "switch_tab": "Bytt fane",
         "toggle": "Slå av/på"
@@ -277,7 +277,7 @@
         "status": "Status",
         "type": "Type"
       },
-      "title": "Nedlastninger",
+      "title": "Nedlastinger",
       "empty": {
         "current": "Spill som installeres eller oppdateres vises her.",
         "queue": {
@@ -403,10 +403,10 @@
       "show_free_only": "Gratis"
     },
     "help": {
-      "amdfsr": "AMDs FSR bidrar til å øke bildefrekvensen ved å oppskalere lavere oppløsninger i fullskjermmodus. Bildekvaliteten øker fra 5 til 1 på bekostning av et lite ytelsestreff. Aktivering kan forbedre ytelsen.",
+      "amdfsr": "AMDs FSR 1.0 for fullskjerm fungerer bare med GE-Proton/TKG under X11. Den finnes ikke i Valve Proton eller original Wine og er ikke kompatibel med Wine-Wayland.",
       "custom_themes_wiki": "Sjekk wikien vår for mer info om hvordan man legger til egendefinerte tema. Klikk her.",
       "dxvk": "DXVK er et Vulkan-basert translasjonslag for DirectX 9, 10 og 11-spill. Aktivering kan forbedre kompatibiliteten. Kan forårsake problemer spesielt for eldre DirectX-spill.",
-      "esync": "Esync har som mål å redusere wineserver-overhead i CPU-intensive spill. Aktivering kan forbedre ytelsen.",
+      "esync": "Esync har bare betydning for Proton 10 og eldre tilpassede Wine-versjoner. Den ble fjernet fra Proton 11 og ignoreres av original Wine.",
       "game_language": {
         "fallback": "La stå tomt for å bruke Zeros språk.",
         "in_game_config": "Ikke alle spill støtter denne konfigurasjonen, noen har språkinnstilling i spillet.",
@@ -427,7 +427,7 @@
       },
       "sync": {
         "part1": "Zero prøver å gjette riktig lagringsmappe, og dette vil fungere i de fleste tilfeller. I tilfelle mappen er feil, bruk overstyringsboksen for å endre den.",
-        "part2": "Hvis du endrer prefiksmappen for Wine eller Proton, må du sjekke banen på nytt siden Proton bruker et annet prefiks (/pfx) og brukernavn (steamuser). Så du kan enkelt slette den gjeldende banen gå ut av siden med synkroniseringsinnstillinger og komme tilbake igjen for Zero å gjette mappen en gang til med riktig prefiks.",
+        "part2": "Hvis du endrer prefiksmappen for Wine eller Proton, må du sjekke banen på nytt siden Proton bruker et annet prefiks (/pfx) og brukernavn (steamuser). Så du kan enkelt slette den gjeldende banen, gå ut av siden med synkroniseringsinnstillinger og komme tilbake igjen for Zero å gjette mappen en gang til med riktig prefiks.",
         "part3": "Manuell synkronisering: Velg Last ned for å laste ned spill som er lagret i nettskyen. Last opp for å laste opp de lokale til skyen. Tving nedlasting og Tving opplasting vil ignorere versjonen som er lokalt eller på skyen.",
         "part4": "Synkroniser lagrer Automatisk vil synkronisere lagrene hver gang du starter et spill og etter endt spill."
       },
@@ -652,11 +652,11 @@
           "empty_key": "Variabelnavn kan ikke være tomme",
           "equal_sign_in_key": "Variabelnavn kan ikke inneholde \"=\"-tegnet",
           "space_in_key": "Variabelnavn kan ikke inneholde mellomrom",
-          "duplicate_key": "Et variabel med dette navnet finnes allerede"
+          "duplicate_key": "En variabel med dette navnet finnes allerede"
         },
         "example": "IKKE ta med \"=\"-tegnet, f.eks. for en innstilling som \"MY_FLAG=123\", sett MY_FLAG i NAVN og 123 i VERDI.",
         "info": "Angi miljøvariabler som skal legges til kommandoen.",
-        "add_new": "Legg til nytt variabel",
+        "add_new": "Legg til ny variabel",
         "bulk_edit": "Rediger flere samtidig",
         "bulk_edit_error": "Noen variabler er stilt feil. Sjekk at alle linjer bruker NØKKEL=VERDI-formatet.",
         "clear_all_confirm": "Er du sikker på at du vil slette alle miljøvariabler?"
@@ -798,7 +798,7 @@
         "no-file": "Ingen loggfil funnet",
         "show-in-folder": "Vis loggfil i mappe",
         "upload": {
-          "actions": "Action",
+          "actions": "Handlinger",
           "error": {
             "content": "Klarte ikke å laste opp loggfilen. Sjekk Zero sin generelle logg for detaljer",
             "title": "Opplasting feilet",
@@ -863,9 +863,9 @@
         "description": "Kjør et hvilket som helst program i dette prefikset, for eksempel et installasjonsprogram"
       },
       "savefolder": {
-        "not-found": "Lagringsmappe ikke funnet, vennligst velg den manuelt (klikk for å prøve på nytt)",
+        "not-found": "Lagringsmappe ikke funnet, vennligst velg den manuelt",
         "placeholder": "Velg den nøyaktige mappen for lagring av spill",
-        "warning": "Kontroller en ekstra gang at stien er riktig (klikk for å prøve på nytt)",
+        "warning": "Kontroller en ekstra gang at stien er riktig",
         "retry": "Finn på nytt",
         "detect-failed": "Kunne ikke finne lagringsmappen automatisk. Velg den nedenfor eller se Zero-loggen for detaljer.",
         "title": "Lagringsmappe"
@@ -880,7 +880,7 @@
       "disable_logs": "Deaktiver logger",
       "showMetalOverlay": "Vis statistikkoverlegg",
       "addgamestoapplications": "Legg spill til applikasjoner automatisk",
-      "alt-nile-bin": "Velg en alternativ Nile Binær",
+      "alt-nile-bin": "Velg en alternativ kjørbar fil for Nile",
       "autodxvknvapi": "Installer/oppdater DXVK-NVAPI automatisk i prefikset",
       "disablePlaytimeSync": "Skru av spilletidssynkronisering",
       "gamescope": {
@@ -901,7 +901,7 @@
         "confirmation": {
           "title": "Er du sikker?",
           "understand": "Jeg forstår",
-          "message": "Spill med ødelagt eller nektet anticheat kan kjøres, men flerspillersfunksjoner vil ikke fungere. Ikke spør om støtte hvis du installerer de."
+          "message": "Spill med ødelagt eller nektet anticheat kan kjøres, men flerspillersfunksjoner vil ikke fungere. Ikke spør om støtte hvis du installerer dem."
         },
         "label": "Tillat installasjon av spill med ødelagt eller nektet anticheat"
       },
@@ -967,7 +967,7 @@
         "description": "Ikke vis vennene dine hvilket GOG-spill du spiller"
       },
       "disableController": {
-        "description": "Hindre Zero fra bli styrt av kontrollere"
+        "description": "Hindre Zero fra å bli styrt av kontrollere"
       },
       "experimental_features_description": {
         "cometSupport": "Aktiver GOG Galaxys funksjonalitet, blant annet utmerkelser og flerspiller",
@@ -1307,7 +1307,7 @@
       "open-game-settings-file-hint": "Klikk for å åpne filen med spillinnstillinger",
       "section": {
         "appearance": "Utseende",
-        "downloads": "Nedlastninger",
+        "downloads": "Nedlastinger",
         "experimental": "Eksperimentelle funksjoner",
         "launch": "Startalternativer",
         "gamescopeAdditionalOptions": "Ytterligere alternativer",
@@ -1501,7 +1501,7 @@
     "emptyLibrary": {
       "noResults": "De nåværende filtrene ga ingen resultater.",
       "noResultsTitle": "Ingen spill funnet.",
-      "description": "<0>Logg inn</0> med kontoen din hos Epic, GOG.com, Amazon eller Zoom, så vil spillene dine dukke opp her. Du kan også legge til spill fra andre kilder manuelt.",
+      "description": "<0>Logg inn</0> med kontoen din hos Epic, GOG.com, Amazon, itch.io eller Zoom, så vil spillene dine dukke opp her. Du kan også legge til spill fra andre kilder manuelt.",
       "title": "Biblioteket ditt er tomt.",
       "backupHint": "Har du en sikkerhetskopi av Zero? <2>Gjenopprett den for å fortsette der du slapp</2>."
     },
@@ -2174,9 +2174,9 @@
     "disabled": "Deaktivert",
     "enabled": "Aktivert",
     "game": {
-      "downloadSize": "Nedlastningsstørrelse",
+      "downloadSize": "Nedlastingsstørrelse",
       "firstPlayed": "Først spilt",
-      "getting-download-size": "Henter nedlastningsstørrelse",
+      "getting-download-size": "Henter nedlastingsstørrelse",
       "getting-install-size": "Henter installasjonsstørrelse",
       "installSize": "Installasjonsstørrelse",
       "language": "Språk",
@@ -2351,7 +2351,7 @@
     },
     "setting": {
       "show-wine-settings": "Vis Wine-innstillinger",
-      "warn-use-shared-wine-config": "Bruk kun dette alternativet hvis du vet hva du gjør.<br/>Å dele samme prefiks for flere spill kan skape problemer hvis avhengighetene deres er inkompatible.",
+      "warn-use-shared-wine-config": "Bruk kun dette alternativet hvis du vet hva du gjør.<br />Å dele samme prefiks for flere spill kan skape problemer hvis avhengighetene deres er inkompatible.",
       "use-shared-wine-config": "Bruk delt Wine-prefiks"
     },
     "sideload": {
@@ -2572,7 +2572,7 @@
         "gamePage": "Spillside"
       },
       "content": {
-        "gamePage": "Vis alle spilledetaljer og handlinger. Bruk menyen med de 3 prikkene for flere alternativer."
+        "gamePage": "Vis alle spilldetaljer og handlinger. Bruk menyen med de 3 prikkene for flere alternativer."
       }
     },
     "modifyInstall": {
@@ -2646,7 +2646,7 @@
     "steam": {
       "data": {
         "achievements": "Prestasjoner",
-        "installInfo": "Nedlastningsstørrelse",
+        "installInfo": "Nedlastingsstørrelse",
         "launchOptions": "Startalternativer",
         "storeInfo": "Butikkinformasjon"
       },
@@ -2714,7 +2714,7 @@
   "login": {
     "button": {
       "login": "Logg inn",
-      "open": "Åpen lenke",
+      "open": "Åpne lenke",
       "copy": "Kopier",
       "copied": "Kopiert!",
       "loading": "Laster",

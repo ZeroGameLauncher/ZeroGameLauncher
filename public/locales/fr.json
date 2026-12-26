@@ -138,7 +138,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Êtes-vous certain(e) de vouloir réinitialiser Zero ? Cette action supprimera tous les paramètres et le cache, mais ne supprimera pas vos jeux installés ou vos identifiants Epic.",
+          "message": "Êtes-vous certain(e) de vouloir réinitialiser Zero ? Cette action supprimera tous les paramètres et les données en cache, mais pas vos jeux installés ni vos connexions aux boutiques. Zero redémarre ensuite.",
           "title": "Réinitialiser Zero"
         }
       },
@@ -860,7 +860,7 @@
       "savefolder": {
         "not-found": "Dossier de sauvegarde introuvable, veuillez le sélectionner manuellement",
         "placeholder": "Sélectionnez le dossier de sauvegarde exact des jeux",
-        "warning": "Veuillez par deux fois vous assurer de l'exactitude du chemin choisi (cliquez pour réessayer)",
+        "warning": "Veuillez par deux fois vous assurer de l'exactitude du chemin choisi",
         "detect-failed": "Impossible de détecter automatiquement le dossier des sauvegardes. Sélectionnez-le ci-dessous ou consultez le rapport de Zero.",
         "retry": "Détecter à nouveau",
         "title": "Dossier des sauvegardes"
@@ -2260,7 +2260,7 @@
         "required": "Requis"
       },
       "steam-single-library": "Ce jeu sera installé dans votre bibliothèque Steam",
-      "free": "gratuit",
+      "free": "libres",
       "humble-windows-warning": {
         "continue": "Continuer",
         "continue-no-again": "Continuer et ne plus afficher",
@@ -2324,7 +2324,7 @@
     "setting": {
       "winecrossoverbottle": "Bouteille CrossOver",
       "show-wine-settings": "Afficher les paramètres de Wine",
-      "warn-use-shared-wine-config": "Utilisez cette option uniquement si vous savez ce que vous faites.<br/>Partager le même préfixe avec plusieurs jeux peut causer des problèmes si leurs dépendances sont incompatibles.",
+      "warn-use-shared-wine-config": "Utilisez cette option uniquement si vous savez ce que vous faites.<br />Partager le même préfixe avec plusieurs jeux peut causer des problèmes si leurs dépendances sont incompatibles.",
       "use-shared-wine-config": "Utiliser le préfixe Wine partagé"
     },
     "sideload": {

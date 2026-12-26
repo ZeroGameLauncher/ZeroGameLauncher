@@ -137,7 +137,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Sei sicuro di voler resettare Zero? Saranno rimosse tutte le Impostazioni e la Cache ma non saranno rimossi i giochi installati e le credenziali di Epic.",
+          "message": "Sei sicuro di voler resettare Zero? Saranno rimosse tutte le impostazioni e la cache, ma non i giochi installati né gli accessi agli store. In seguito Zero si riavvia.",
           "title": "Ripristina Zero"
         }
       },
@@ -187,7 +187,7 @@
           }
         },
         "rosetta": {
-          "message": "Zero richiede Rosetta per funzionare correttamente su macOs con i chip Apple Silicon. Installa Rosetta dal terminale usando il seguente comando: \"softwareupdate --install-rosetta\" e riavvia Zero.",
+          "message": "Zero richiede Rosetta per funzionare correttamente su macOS con i chip Apple Silicon. Installa Rosetta dal terminale usando il seguente comando: \"softwareupdate --install-rosetta\" e riavvia Zero.",
           "title": "Rosetta non trovato"
         },
         "itchio": {
@@ -201,7 +201,7 @@
         }
       },
       "wineprefix": "Seleziona la cartella WinePrefix",
-      "yes": "SI",
+      "yes": "SÌ",
       "dontShowAgain": "Non mostrare più",
       "choose-nile-binary": "Seleziona binario di Nile",
       "cancel": "Annulla",
@@ -397,10 +397,10 @@
       "show_free_only": "Gratis"
     },
     "help": {
-      "amdfsr": "FSR di AMD aiuta a incrementare il framerate grazie all'upscaling delle risoluzioni più basse in modalità schermo intero. La qualità dell'immagine aumenta da 5 a 1 al costo di un leggero calo delle prestazioni. L'attivazione può migliorare le prestazioni.",
+      "amdfsr": "L'FSR 1.0 di AMD a schermo intero funziona solo con GE-Proton/TKG su X11. Non è disponibile in Valve Proton né nel Wine originale e non è compatibile con Wine-Wayland.",
       "custom_themes_wiki": "Controlla la Wiki per ulteriori dettagli su come aggiungere temi personalizzati. Clicca qui.",
       "dxvk": "DXVK è uno strato di traduzione basato su Vulkan per giochi DirectX 9, 10 e 11. L'attivazione può migliorare la compatibilità. Potrebbe causare problemi soprattutto per i vecchi giochi DirectX.",
-      "esync": "Esync mira a ridurre il sovraccarico del wineserver nei giochi ad alta intensità di CPU. L'abilitazione può migliorare le prestazioni.",
+      "esync": "Esync serve solo per Proton 10 e versioni modificate meno recenti di Wine. È stato rimosso da Proton 11 e il Wine originale lo ignora.",
       "game_language": {
         "fallback": "Lascia vuoto per usare la lingua di Zero.",
         "in_game_config": "Non tutti i giochi supportano questa configurazione, alcuni hanno un'impostazione della lingua di gioco.",
@@ -421,7 +421,7 @@
       },
       "sync": {
         "part1": "Zero proverà ad indovinare la giusta cartella di salvataggio e funzionerà nella maggior parte dei casi. Se la cartella dovesse essere sbagliata, usa la casella di override per cambiarla.",
-        "part2": "Nel caso tu cambiassi la cartella del prefix per Wine o Proton, dovrai controllare di nuovo il percorso, in quanto Proton utilizza un prefix differente (/pfx) cosi' come il nome utente (steamuser). Basterà cancellare il percorso attuale, uscire dalla pagina delle impostazioni della sincronizzazione e tornarci in modo da permettere ad Zero di indovinare la cartella con il giusto prefisso.",
+        "part2": "Nel caso tu cambiassi la cartella del prefix per Wine o Proton, dovrai controllare di nuovo il percorso, in quanto Proton utilizza un prefix differente (/pfx) così come il nome utente (steamuser). Basterà cancellare il percorso attuale, uscire dalla pagina delle impostazioni della sincronizzazione e tornarci in modo da permettere a Zero di indovinare la cartella con il giusto prefisso.",
         "part3": "Sincronizzazione manuale: Seleziona Download per scaricare i salvataggi dei giochi presenti sul cloud. Upload per caricare quelli locali sul cloud. Forza Download e Forza Upload ignoreranno la versione che è presente localmente o sul cloud.",
         "part4": "Sincronizza i salvataggi automaticamente sincronizzerà i salvataggi ogni volta che andrai ad avviare un gioco e dopo che avrai finito di giocarci."
       },
@@ -647,7 +647,7 @@
           "space_in_key": "I nomi delle variabili non possono contenere spazi",
           "duplicate_key": "Esiste già una variabile con questo nome"
         },
-        "example": "NON includere il simbolo \"=\", es: Per un'impostazione tipo \"MY_FLAG=123\", inserire MY_FLAG in NAME e 123 in VALUE.",
+        "example": "NON includere il simbolo \"=\", es: Per un'impostazione tipo \"MY_FLAG=123\", inserire MY_FLAG in NOME e 123 in VALORE.",
         "info": "Imposta le variabili di ambiente da aggiungere al comando.",
         "add_new": "Aggiungi una variabile",
         "bulk_edit": "Modifica in blocco",
@@ -753,7 +753,7 @@
         "cancelInstall": "Annulla",
         "checkForUpdates": "Verifica la presenza di aggiornamenti",
         "checkingForUpdates": "Verificando la presenza di aggiornamenti...",
-        "currentVersion": "Version Attuale: {{version}}",
+        "currentVersion": "Versione attuale: {{version}}",
         "disable": "Disabilita",
         "enable": "Abilita",
         "installed": "EOS Overlay è installato",
@@ -789,7 +789,7 @@
         "no-file": "Nessun file di log trovato",
         "show-in-folder": "Mostra il file di log nella cartella",
         "upload": {
-          "actions": "Action",
+          "actions": "Azione",
           "button": "Carica file log",
           "confirm": {
             "content": "Vuoi davvero caricare \"{{name}}\"?",
@@ -854,9 +854,9 @@
         "description": "Esegue qualsiasi programma in questo prefix, per esempio un programma di installazione"
       },
       "savefolder": {
-        "not-found": "La cartella dei salvataggi non è stata trovata, per favore selezionala manualmente (clicca qui per riprovare)",
+        "not-found": "La cartella dei salvataggi non è stata trovata, per favore selezionala manualmente",
         "placeholder": "Seleziona l'esatta cartella dei salvataggi dei giochi",
-        "warning": "Per favore assicurati che il percorso sia corretto (clicca qui per riprovare)",
+        "warning": "Per favore assicurati che il percorso sia corretto",
         "detect-failed": "Impossibile rilevare automaticamente la cartella dei salvataggi. Selezionala qui sotto o controlla il log di Zero per i dettagli.",
         "retry": "Rileva di nuovo",
         "title": "Cartella dei salvataggi"
@@ -1476,10 +1476,10 @@
       "nothingYet": "Ancora nulla installato da Winetricks",
       "search": "Cerca font o componenti",
       "installing": "Installazione in corso: {{component}}",
-      "installed": "Componenti installate:",
+      "installed": "Componenti installati:",
       "openGUI": "Apri GUI Winetricks",
       "no-components": "Nessun componente disponibile",
-      "loading-available": "Caricamento delle componenti disponibili..."
+      "loading-available": "Caricamento dei componenti disponibili..."
     },
     "category-settings": {
       "cancel": "Annulla",
@@ -2270,7 +2270,7 @@
         "ariaLabel": "Sezioni dell'installazione",
         "components": "Componenti"
       },
-      "free": "gratis",
+      "free": "liberi",
       "humble-windows-warning": {
         "continue": "Continua",
         "continue-no-again": "Continua e non mostrare più",

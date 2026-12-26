@@ -72,7 +72,7 @@
           "message": "Suas credenciais expiraram, por favor desconecte sua conta e entre novamente."
         },
         "cx-bottle-not-found": {
-          "message": "A Garrafa do CrossOver com o nome \"{{bottle_name}}\" não existe, então não poderá ser iniciado!",
+          "message": "A Garrafa do CrossOver com o nome \"{{bottle_name}}\" não existe, então não pode ser iniciada!",
           "title": "Garrafa do CrossOver não encontrada"
         },
         "dxvk": {
@@ -137,7 +137,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Tem certeza que deseja reconfigurar o Zero? Isso removerá todas as configurações e cache, mas não irá remover seus jogos instalados nem suas credenciais da Epic.",
+          "message": "Tem certeza que deseja reconfigurar o Zero? Isso removerá todas as configurações e o cache, mas não os jogos instalados nem os logins das lojas. Depois, o Zero reinicia.",
           "title": "Redefinir Zero"
         }
       },
@@ -188,7 +188,7 @@
         },
         "rosetta": {
           "title": "Rosetta não encontrado",
-          "message": "O Zero necessita do Rosetta para funcionar corretamente no MacOS com chips Apple Silicon. Instale-o através do terminal macOS usando o seguinte comando: \"softwareupdate --install-rosetta\" e reinicie o Zero."
+          "message": "O Zero necessita do Rosetta para funcionar corretamente no macOS com chips Apple Silicon. Instale-o através do terminal macOS usando o seguinte comando: \"softwareupdate --install-rosetta\" e reinicie o Zero."
         },
         "itchio": {
           "installer": {
@@ -395,10 +395,10 @@
       "show_free_only": "Grátis"
     },
     "help": {
-      "amdfsr": "O FSR da AMD ajuda a aumentar a taxa de quadros aumentando as resoluções mais baixas no modo de tela cheia. A qualidade da imagem aumenta de 5 para 1 ao custo de um pequeno impacto no desempenho. A ativação pode melhorar o desempenho.",
+      "amdfsr": "O FSR 1.0 da AMD em tela cheia só funciona com GE-Proton/TKG no X11. Ele não está disponível no Valve Proton nem no Wine original e não é compatível com o Wine-Wayland.",
       "custom_themes_wiki": "Cheque a Wiki para mais detalhes sobre adicionar temas personalizados. Clique aqui.",
       "dxvk": "DXVK é uma camada de tradução baseada em Vulkan para jogos DirectX 9, 10 e 11. A ativação pode melhorar a compatibilidade. Pode causar problemas especialmente para jogos DirectX mais antigos.",
-      "esync": "O Esync visa reduzir a sobrecarga do wineserver em jogos com uso intensivo de CPU. A ativação pode melhorar o desempenho.",
+      "esync": "O Esync só é relevante para o Proton 10 e versões modificadas mais antigas do Wine. Ele foi removido do Proton 11 e é ignorado pelo Wine original.",
       "game_language": {
         "fallback": "Deixe em branco para usar o idioma do Zero.",
         "in_game_config": "Nem todos os jogos suportam essa configuração, alguns têm configuração interna de idioma.",
@@ -854,9 +854,9 @@
         "description": "Executa qualquer programa dentro deste prefixo, como um instalador"
       },
       "savefolder": {
-        "not-found": "Pasta de saves não encontrada, selecione manualmente (Clique para tentar novamente)",
+        "not-found": "Pasta de saves não encontrada, selecione manualmente",
         "placeholder": "Selecione a pasta exata com os saves",
-        "warning": "Verifique duas vezes se o caminho está correto (Clique para tentar novamente)",
+        "warning": "Verifique duas vezes se o caminho está correto",
         "detect-failed": "Não foi possível detectar a pasta de saves automaticamente. Selecione-a abaixo ou veja os detalhes no log do Zero.",
         "retry": "Detectar novamente",
         "title": "Pasta de saves"
@@ -1570,7 +1570,7 @@
           "ES": "Espanha",
           "FI": "Finlândia",
           "GR": "Grécia",
-          "RO": "Romenia",
+          "RO": "Romênia",
           "NO": "Noruega",
           "KR": "Coreia do Sul",
           "US": "Estados Unidos",
@@ -1601,7 +1601,7 @@
         "ageRating": "Idade recomendada",
         "price": "Preço",
         "hideDlcs": "Esconder DLCs",
-        "ageRatingOption": "Mostrar jogos com classificação {{age}} ou menor",
+        "ageRatingOption": "Mostrar jogos com classificação PEGI {{age}} ou menor",
         "genres": "Gêneros",
         "rating": "Nota",
         "sort": "Ordenar por",
@@ -2290,7 +2290,7 @@
         "pick_folder": "Se o instalador pedir uma pasta, escolha exatamente este caminho para que o Zero encontre o jogo depois:",
         "title": "Instalação de um jogo da Humble Bundle"
       },
-      "free": "grátis",
+      "free": "livres",
       "steam-windows-library": "Windows Steam",
       "components": {
         "required": "Obrigatório"
@@ -2338,7 +2338,7 @@
     },
     "setting": {
       "show-wine-settings": "Mostrar configurações do Wine",
-      "warn-use-shared-wine-config": "Somente use essa opção se souber o que está fazendo.<br/>Compartilhar o mesmo prefixo para múltiplos jogos pode gerar problemas se as dependências forem incompatíveis.",
+      "warn-use-shared-wine-config": "Somente use essa opção se souber o que está fazendo.<br />Compartilhar o mesmo prefixo para múltiplos jogos pode gerar problemas se as dependências forem incompatíveis.",
       "use-shared-wine-config": "Usar prefixo Wine compartilhado",
       "winecrossoverbottle": "Bottle do CrossOver"
     },

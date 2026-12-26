@@ -5,7 +5,7 @@
       "fonts": "Fontovi",
       "title": "Pristupačnost",
       "zoom": "Uvečaj",
-      "titles_always_visible": "Uvijek prikazuj naslove u knjižnici",
+      "titles_always_visible": "Uvijek prikazuj naslove u biblioteci",
       "section": {
         "library": "Biblioteka",
         "appearance": "Izgled",
@@ -34,7 +34,7 @@
       "status": "Status",
       "anticheats": "Zaštite od varanja",
       "multiplayer_may_not_work": "Igra za više igrača možda neće raditi zbog odbijene ili neispravne podrške za zaštitu od varanja.",
-      "reference": "Izvor"
+      "reference": "Referenca"
     },
     "app-update": {
       "available": "Ažuriraj Zero",
@@ -42,7 +42,7 @@
       "checking": "Provjera nove verzije...",
       "downloading": "Ažuriranje Zero",
       "failed": "Zero nije moguće ažurirati",
-      "failed-message": "Provjerite internetsku vezu i ponovno kliknite na „Ažuriraj Zero“. Zero i dalje radi kao prije. Pojedinosti su u zapisniku.",
+      "failed-message": "Provjerite internetsku vezu i ponovno kliknite na „Ažuriraj Zero“. Zero i dalje radi kao prije. Pojedinosti su u dnevniku.",
       "manual": "Kako ručno ažurirati",
       "new-version": "Dostupna je nova verzija. Instalira se gumbom u bočnoj traci.",
       "restart": "Ponovno pokreni za ažuriranje",
@@ -58,7 +58,7 @@
       "choose-egs-prefix": "Odaberite Prefix gdje je EGS instaliran",
       "choose-gogdl-binary": "Odaberi GOGDL Binary (treba ponovno pokrenuti)",
       "default-install-path": "Odaberi zadanu stazu instalacije",
-      "default-steam-path": "Steam putanja.",
+      "default-steam-path": "Odaberi mapu Steama",
       "downloadNow": "Preuzmi sada",
       "error": {
         "add": {
@@ -71,7 +71,7 @@
           "message": "Vaša prijava je istekla, ponovno se prijavite."
         },
         "dxvk": {
-          "message": "Greška prilikom instalinanja DXVK/VKD3D! Provjeri vezu!",
+          "message": "Greška prilikom instaliranja DXVK/VKD3D! Provjeri vezu!",
           "title": "DXVK/VKD3D greška"
         },
         "folder-not-found": {
@@ -147,9 +147,9 @@
       },
       "warning": {
         "epic": {
-          "import": "Epic Serveri imaju velike probleme, igra se ne može importati",
+          "import": "Epic Serveri imaju velike probleme, igra se ne može uvesti",
           "install": "Epic Serveri imaju velike probleme, igra se ne može instalirati!",
-          "update": "Epic Serveri imaju velike probleme, igra se ne može ažurirati"
+          "update": "Epic Serveri imaju velike probleme, igra se ne može ažurirati!"
         },
         "wine-change": {
           "title": "Wine nije pronađen!",
@@ -319,7 +319,7 @@
     "game": {
       "store": "Trgovina",
       "title": "Naslov igre",
-      "modify": "Promjeni instalaciju",
+      "modify": "Promijeni instalaciju",
       "settings": "Postavke igre",
       "drm": {
         "none": "DRM nije pronađen",
@@ -335,14 +335,14 @@
     },
     "generic": {
       "library": {
-        "refresh": "Osviježi knjižnicu"
+        "refresh": "Osvježi biblioteku"
       },
       "abort": "Prekini",
       "uninstall": "Deinstaliraj",
       "install": "Instaliraj"
     },
     "header": {
-      "filters": "Filter",
+      "filters": "Filtri",
       "categories": "Kategorije",
       "platforms": "Platforme",
       "categories_selected_one": "Odabrana je {{count}} kategorija",
@@ -528,7 +528,7 @@
       "description_humble_bundle": "Igraj igre iz svoje Humble Bundle biblioteke.",
       "description_itchio": "Otkrij i igraj nezavisne igre s itch.io.",
       "description_steam": "Kupi i igraj igre sa Steama.",
-      "description_zoom": "Kupi i igraj igre bez DRM-a sa Zoom Platforma.",
+      "description_zoom": "Kupi i igraj igre bez DRM-a sa Zoom Platforme.",
       "status": {
         "connected": "Povezano",
         "connected_as": "Povezano kao {{user}}",
@@ -549,7 +549,7 @@
         "uninstall": "Pogreška pri deinstalaciji"
       },
       "finished": {
-        "reparing": "Zavšen popravak",
+        "reparing": "Popravak završen",
         "add": {
           "steam": {
             "already": "{{game}} je već dodano u Steam.",
@@ -572,7 +572,7 @@
         "canceled": "Instaliranje je prekinuto",
         "error": "Instalacija Neuspjela",
         "finished": "Instaliranje je završeno",
-        "imported": "Igrica učitana",
+        "imported": "Igra uvezena",
         "startInstall": "Instalacija pokrenuta",
         "failed": "Instalacija Neuspjela",
         "paused": "Instaliranje pauzirano"
@@ -669,7 +669,7 @@
     },
     "placeholder": {
       "custom_themes_path": "Odaberi stazu za traženje prilagođenih CSS datoteka",
-      "egs-prefix": "Put gdje je EGS instaliran",
+      "egs-prefix": "Prefiks u kojem je EGS instaliran",
       "alt-nile-bin": "Koristi se ugrađeni Nile program...",
       "alt-aurelia-bin": "Koristi se ugrađeni Aurelia program...",
       "umuGameId": "Ostavi prazno za vrijednost iz UMU baze",
@@ -695,13 +695,13 @@
       "default-install-path": "Zadana staza instalacije",
       "default-steam-path": "Zadana staza Steama",
       "egs-sync": "Sinkroniziraj s instaliranim Epic igrama",
-      "exit-to-tray": "Izađi u ikonu na sistemsku ladicu",
+      "exit-to-tray": "Izađi u sistemsku traku",
       "gamemode": "Koristi GameMode(Feral Game Mode mora biti instaliran)",
       "language": "Odaberi Jezik",
       "log": {
         "no-file": "Nije pronađena nijedna datoteka dnevnika",
         "upload": {
-          "actions": "Action",
+          "actions": "Radnje",
           "uploading": {
             "title": "Prebacivanje",
             "content": "Prenošenje dnevnika..."
@@ -766,7 +766,7 @@
       },
       "savefolder": {
         "placeholder": "Odaberi točnu mapu za spremanje igara",
-        "warning": "Provjeri je li staza točna (pritisni za ponovni pokušaj)",
+        "warning": "Provjeri je li staza točna",
         "detect-failed": "Mapu sa spremanjima nije moguće automatski otkriti. Odaberi je ispod ili pogledaj Zeroov dnevnik.",
         "retry": "Otkrij ponovno",
         "title": "Mapa sa spremanjima",
@@ -779,13 +779,13 @@
       "wineversion": "Wine verzija",
       "ignoreGameUpdates": "Ignorirajte ažuriranja igre",
       "autoUpdateGames": "Automatski ažuriraj igre",
-      "disable_logs": "Onemogući zapisnike",
+      "disable_logs": "Onemogući dnevnike",
       "addgamestoapplications": "Automatski dodajte igre u aplikacije",
       "showMetalOverlay": "Prikaži preklapanje statistike",
       "alt-nile-bin": "Odaberite alternativni Nile Binary",
       "msync": "Omogući Msync",
       "steamRuntime": {
-        "label": "Koristi Steam Runtime",
+        "label": "Steam okruženje (Linux igre)",
         "defaultLabel": "Zadano Steam okruženje (Linux igre)",
         "noRuntimeOption": "Ništa (izravno na sustavu)"
       },
@@ -1475,7 +1475,7 @@
       "options": "Opcije za pokretanje..."
     },
     "emptyLibrary": {
-      "noResultsTitle": "Igrice nisu pronađene",
+      "noResultsTitle": "Igre nisu pronađene",
       "backupHint": "Imaš sigurnosnu kopiju Zeroa? <2>Vrati je i nastavi od mjesta gdje je stalo</2>.",
       "description": "<0>Prijavi se</0> svojim Epic, GOG.com, Amazon, itch.io ili Zoom računima i tvoje će se igre pojaviti ovdje. Možeš i ručno dodati igre iz drugih izvora.",
       "title": "Tvoja biblioteka je prazna.",
@@ -2261,12 +2261,12 @@
       "scoreNotAvailable": "Nije dostupno"
     },
     "install": {
-      "disk-space-left": "Prostora dostupno",
+      "disk-space-left": "Dostupan prostor",
       "not-enough-disk-space": "Nema dovoljno prostora na disku",
       "path": "Odaberi stazu instalacije",
       "path-not-writtable": "Upozorenje: u stazu se možda ne može pisati.",
       "space-after-install": "Nakon Instalacije",
-      "wineversion": "Verzija Wine-a",
+      "wineversion": "Verzija Winea",
       "tabs": {
         "installation": "Instalacija",
         "ariaLabel": "Dijelovi instalacije",
@@ -2281,7 +2281,7 @@
         "multiplayer_message": "Podrška za zaštitu od varanja je neispravna ili odbijena. Igra se možda otvara, ali igra za više igrača neće raditi. Želiš li je svejedno instalirati?",
         "title": "Zaštita od varanja neispravna/odbijena"
       },
-      "free": "besplatno",
+      "free": "slobodno",
       "humble-windows-warning": {
         "continue": "Nastavi",
         "continue-no-again": "Nastavi i ne prikazuj više",
@@ -2537,8 +2537,8 @@
       "addShortcut": "Dodaj prečac",
       "addToSteam": "Dodaj Steamu",
       "change": "Promijeni stazu instalacije",
-      "disableEosOverlay": "Isključi EOS prekrivanje",
-      "enableEosOverlay": "Uključi EOS prekrivanje",
+      "disableEosOverlay": "Isključi EOS sloj",
+      "enableEosOverlay": "Uključi EOS sloj",
       "move": "Premjesti igru",
       "protondb": "Provjeri Kompatibilnost",
       "removeFromSteam": "Ukloni iz Steama",

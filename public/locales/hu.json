@@ -42,7 +42,7 @@
       "checking": "Új verzió keresése...",
       "downloading": "A Zero frissül",
       "failed": "A Zero frissítése nem sikerült",
-      "failed-message": "Ellenőrizd az internetkapcsolatot, majd kattints újra „A Zero frissítése” gombra. A Zero továbbra is úgy működik, mint eddig. A részletek a naplóban vannak.",
+      "failed-message": "Ellenőrizd az internetkapcsolatot, majd kattints újra az „A Zero frissítése” gombra. A Zero továbbra is úgy működik, mint eddig. A részletek a naplóban vannak.",
       "manual": "Frissítés kézzel",
       "new-version": "Új verzió érhető el. Az oldalsáv gombjával telepítheted.",
       "restart": "Újraindítás a frissítéshez",
@@ -138,7 +138,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Biztos, hogy visszaállítod a Zerót? Ez törölni fogja a gyorsítótárat és az összes beállítást, de a telepített játékokat vagy az Epic-fiókodat nem.",
+          "message": "Biztos, hogy visszaállítod a Zerót? Ez eltávolítja az összes beállítást és a gyorsítótárat, de a telepített játékokat és az áruházi bejelentkezéseket nem. Ezután a Zero újraindul.",
           "title": "Zero visszaállítása"
         }
       },
@@ -407,7 +407,7 @@
       "custom_themes_wiki": "Nézd meg a Wikit az egyéni témák hozzáadásával kapcsolatos további részletekért. Kattints ide.",
       "dxvk": "A DXVK egy Vulkanon alapuló fordítási szoftverréteg a DirectX 9, 10 és 11 játékoknak. Engedélyezése növelheti a kompatibilitást. Okozhat problémákat, különösen a régebbi DirectX játékok esetén.",
       "esync": "Az Esync csak a Proton 10 és a régebbi, módosított Wine-verziók esetében releváns. A Proton 11-ből már eltávolították, a hivatalos Wine pedig figyelmen kívül hagyja.",
-      "fsync": "Az Fsync csak tartalékmegoldásként használatos, amikor az NTSync nem érhető el – például a 6.14-esnél régebbi kerneleken, vagy ha a /dev/ntsync nem áll rendelkezésre.",
+      "fsync": "Az Fsync csak tartalékmegoldásként használatos, amikor az NTSync nem érhető el, például a 6.14-esnél régebbi kerneleken, vagy ha a /dev/ntsync nem áll rendelkezésre.",
       "game_language": {
         "fallback": "Hagyd üresen a Zero nyelvének használatához",
         "in_game_config": "Nem minden játék támogatja ezt a konfigurációt, néhánynak játékbeli nyelvi beállításai vannak.",
@@ -476,7 +476,7 @@
         "login": "Bejelentkezés a különböző áruházakba."
       },
       "dxfpslimit": "Képkockaszám-korlátot állít be a DirectX-játékokhoz (9-12)",
-      "advertiseAvxForRosetta": "Engedélyezi az AVX utasításkészlet támogatását, amikor windowsos játékokat futtatsz Rosettán keresztül Apple Silicon chippel szerelt Maceken. Erre szükség lehet egyes játékoknál – például a Death Stranding esetében –, amelyek igénylik az AVX támogatását.",
+      "advertiseAvxForRosetta": "Engedélyezi az AVX utasításkészlet támogatását, amikor windowsos játékokat futtatsz Rosettán keresztül Apple Silicon chippel szerelt Maceken. Erre szükség lehet egyes játékoknál, például a Death Stranding esetében, amelyek igénylik az AVX támogatását.",
       "download_proton_steam": "Ha engedélyezve van, a GE-Proton közvetlenül a Steam kompatibilitási eszközök könyvtárába lesz letöltve és nem a Zero alapértelmezett elérési útjára. A fenti „Alapértelmezett Steam útvonal” beállításban megadott Steam elérési utat fogja használni.",
       "wine-wayland": "A Wine-Wayland illesztőprogram lehetővé teszi, hogy a játékok natívan a Wayland megjelenítési protokoll alatt fussanak. Ez még kísérleti funkció, és egyes játékoknál hibákat okozhat. A GE-Proton és a Proton-CachyOS esetében a PROTON_ENABLE_WAYLAND változót használja; a Valve Proton figyelmen kívül hagyhatja.",
       "WoW64": "Az új WoW64 mód 64 bites Wine-környezetben futtatja a 32 bites windowsos játékokat, a gazdagép 32 bites könyvtárai nélkül. A Wine 11 már teljes mértékben támogatja, a Protonban azonban még külön engedélyezni kell.",
@@ -865,9 +865,9 @@
         "description": "Bármely futtatható fájl futtatása ebben a prefixben, például egy telepítő"
       },
       "savefolder": {
-        "not-found": "A mentési mappa nem található, válaszd ki kézileg (kattints az újrapróbálkozáshoz)",
+        "not-found": "A mentési mappa nem található, válaszd ki kézileg",
         "placeholder": "Pontos játékmentési mappa kiválasztása",
-        "warning": "Ellenőrizd még egyszer, hogy az elérési út helyes-e (kattints az újrapróbálkozáshoz)",
+        "warning": "Ellenőrizd még egyszer, hogy az elérési út helyes-e",
         "retry": "Újbóli keresés",
         "title": "Mentési mappa",
         "detect-failed": "Nem sikerült automatikusan felismerni a mentési mappát. Válaszd ki kézileg alább, vagy ellenőrizd a Zero naplófájlját a részletekért."
@@ -1033,7 +1033,7 @@
         "installRuntime": "Windowsos Steam telepítése",
         "none": "Steam nélkül",
         "automatic": "Automatikus",
-        "fallback": "Addig is a Játék gomb ezt használja:",
+        "fallback": "Addig is a Játék indítása gomb ezt használja:",
         "title": "Indítandó játékverzió",
         "host": "Gazdagép Steamje",
         "installDone": "A windowsos Steam telepítve van. Jelentkezz be, mielőtt elindítanád.",
@@ -1122,7 +1122,7 @@
         "loginOpened": "Jelentkezz be a windowsos Steam ablakában. Ez az oldal automatikusan frissül.",
         "notInstalled": "A windowsos Steam nincs telepítve. Telepítsd, hogy Steam-DRM-mel védett Windows-játékokkal játszhass macOS-en.",
         "running": "A windowsos Steam meg van nyitva. Jelentkezz be abban az ablakban.",
-        "notSignedIn": "A Windowsos Steam telepítve van, de nem vagy bejelentkezve.",
+        "notSignedIn": "A windowsos Steam telepítve van, de nem vagy bejelentkezve.",
         "install": "Windowsos Steam telepítése",
         "opening": "Windowsos Steam megnyitása…",
         "signIn": "Jelentkezz be a windowsos Steambe",
@@ -1152,7 +1152,7 @@
       "aurelia-idle-timeout-minutes_one": "{{count}} perc",
       "aurelia-idle-timeout-minutes_other": "{{count}} perc",
       "check-for-app-updates": "A Zero új verzióinak keresése",
-      "check-for-app-updates-description": "Induláskor lekérdezi a GitHubot. Semmi sem töltődik le, amíg az oldalsávon rá nem kattintasz „A Zero frissítése” gombra.",
+      "check-for-app-updates-description": "Induláskor lekérdezi a GitHubot. Semmi sem töltődik le, amíg az oldalsávon rá nem kattintasz az „A Zero frissítése” gombra.",
       "custom_css": {
         "warning": "Figyelem: ez a teljes felületre érvényes. Egy hibás stílus használhatatlanná teheti a Zerót. Szükség esetén a beállítás kézzel módosítható a `config.json` fájlban. NE másolj stílusokat olyan forrásból, amelyben nem bízol."
       },
@@ -1893,8 +1893,8 @@
         "prefixPath": "Wine-környezet",
         "wine-downloadable": "Letölthető",
         "wine-unavailable": "Nem érhető el",
-        "prefixPathsHint": "Minden környezet esetében külön válaszd ki, mit szeretnél tenni – általában az alapértelmezett környezet használata a legegyszerűbb megoldás.",
-        "installedOKHint": "Ezek a játékok telepítve voltak a forrásrendszeren, és a mappáik ezen a számítógépen is megvannak – változtatás nélkül újra bekerülnek a nyilvántartásba.",
+        "prefixPathsHint": "Minden környezet esetében külön válaszd ki, mit szeretnél tenni. Általában az alapértelmezett környezet használata a legegyszerűbb megoldás.",
+        "installedOKHint": "Ezek a játékok telepítve voltak a forrásrendszeren, és a mappáik ezen a számítógépen is megvannak. Változtatás nélkül újra bekerülnek a nyilvántartásba.",
         "prefixPathsSummary_other": "Hiányzó Wine-környezetű játékok ({{count}})",
         "prefixPathsSummary_one": "Hiányzó Wine-környezetű játékok ({{count}})",
         "installPathsHint": "Ezeknek a játékoknak a telepítési mappái nem találhatók ezen a rendszeren. Töltsd le újra azokat, amelyekre szükséged van. A ki nem jelölt játékok az eredeti, érvénytelen útvonalukkal maradnak a listában.",
@@ -1932,7 +1932,7 @@
         "success": "A biztonsági mentés alkalmazása sikerült",
         "failure": "Néhány lépést nem sikerült befejezni",
         "restart-btn": "Újraindítás most",
-        "wine-progress-body": "Kérjük, várj – az Újraindítás és a Bezárás gomb a kiválasztott verziók telepítésének befejezéséig nem használható."
+        "wine-progress-body": "Kérjük, várj. Az Újraindítás és a Bezárás gomb a kiválasztott verziók telepítésének befejezéséig nem használható."
       },
       "invalid-backup": "Ez a fájl nem érvényes Zero-biztonsági mentés.",
       "step1": {
@@ -1968,7 +1968,7 @@
         "works": "Az áruházi bejelentkezések, a könyvtár, a külsőleg hozzáadott játékok és az egyéni kategóriák minden platformon működnek.",
         "settings": "A Globális beállítások nem létező eszközökre és mappákra hivatkozhatnak. A jelenlegi beállítások felülírása előtt ellenőrizd őket.",
         "title": "A platformok közötti importálásnak vannak korlátai",
-        "wine": "A Wine-/Proton-verziók, környezetek és kapcsolódó beállítások csak Linuxon és macOS-en használhatók – Windows alatt kimaradnak."
+        "wine": "A Wine-/Proton-verziók, környezetek és kapcsolódó beállítások csak Linuxon és macOS-en használhatók. Windows alatt kimaradnak."
       },
       "applying": "Alkalmazás…",
       "summaryProperty": "Tulajdonság",
@@ -2210,7 +2210,7 @@
       "logoAlt": "{{title}} logója",
       "screenshotAlt": "{{title}} {{index}}. képernyőképe",
       "screenshots": "Képernyőképek",
-      "hiddenAchievement": "Rejtett teljesítmény",
+      "hiddenAchievement": "Rejtett eredmény",
       "info": "Információ",
       "openStorePage": "Játék oldalának megnyitása",
       "showLess": "Kevesebb megjelenítése",
@@ -2350,7 +2350,7 @@
     "setting": {
       "winecrossoverbottle": "CrossOver palack",
       "show-wine-settings": "Wine-beállítások megjelenítése",
-      "warn-use-shared-wine-config": "Csak akkor használd ezt, ha tudod, hogy mit csinálsz.<br/>Ha azonos Wine-környezetet használsz több játékhoz, akkor az problémákat okozhat, ha a függőségeik nem kompatibilisek.",
+      "warn-use-shared-wine-config": "Csak akkor használd ezt, ha tudod, hogy mit csinálsz.<br />Ha azonos Wine-környezetet használsz több játékhoz, akkor az problémákat okozhat, ha a függőségeik nem kompatibilisek.",
       "use-shared-wine-config": "Megosztott Wine-környezet használata"
     },
     "sideload": {
@@ -2447,7 +2447,7 @@
           "install": "Telepítés",
           "options": "Opciók",
           "options-desc": "Futtatható fájl és indítási opciók",
-          "setup-desc": "Wine-környzezet és verzió",
+          "setup-desc": "Wine-környezet és verzió",
           "setup": "Beállítás",
           "install-desc": "A telepítő letöltése és futtatása",
           "install-options": "Telepítési beállítások",
@@ -2681,7 +2681,7 @@
       "launch-via": "Indítás ezzel: {{launcher}}",
       "loading": "Prefix átvizsgálása…",
       "missing": {
-        "banner": "Még a Zero-könyvtáradban vannak, de a(z) {{launcher}} már nem telepíti őket:",
+        "banner": "Még a Zero-könyvtáradban vannak, de már nincsenek telepítve itt: {{launcher}}",
         "confirm-message": "Ezeket a játékokat eltávolították innen: {{launcher}}, de még a Zero-könyvtáradban vannak:",
         "confirm-title": "Eltávolítod a Zeróból?",
         "failed": "Nem sikerült eltávolítani a játékokat a Zeróból: {{error}}",

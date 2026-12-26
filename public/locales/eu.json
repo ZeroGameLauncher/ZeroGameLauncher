@@ -51,11 +51,11 @@
     },
     "box": {
       "cache-cleared": {
-        "message": "Zero-en catxea garbitu da.",
+        "message": "Zeroren cachea garbitu da.",
         "title": "Cachea ezabatuta"
       },
       "choose": "Aukeratu",
-      "choose-egs-prefix": "Aukeratu EGS instalatuta dagoen Wine-Preferx",
+      "choose-egs-prefix": "Aukeratu EGS instalatuta dagoen aurrizkia",
       "choose-gogdl-binary": "Hautatu GOGDL binarioa (berrabiarazi behar da)",
       "choose-legendary-binary": "Aukeratu Legendary-ren binarioa",
       "customWine": "Aukeratu Wine edo Proton binarioa",
@@ -127,7 +127,7 @@
         "executableNotFoundMessage": "Zerok ezin izan du joko honen exekutagarria aurkitu. Ezarri eskuz jokoaren ezarpenetan."
       },
       "no": "EZ",
-      "ok": "Adoz",
+      "ok": "Ados",
       "protocol": {
         "install": {
           "not_installed": "Ez dago instalatuta. Instalatu?"
@@ -139,7 +139,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Ziur zaude Zero berrabiarazi nahi duzula? Horrek ezarpen guztiak eta cacheko biltegiratzea ezabatuko ditu, baina ez ditu zure instalatutako jokoak edo Epic-eko kredentzialak ezabatuko.",
+          "message": "Ziur zaude Zero berrezarri nahi duzula? Honek ezarpen guztiak eta cachea ezabatuko ditu, baina ez instalatutako jokoak edo dendetako saioak. Ondoren, Zero berrabiaraziko da.",
           "title": "Berrezarri Zero"
         }
       },
@@ -379,7 +379,7 @@
     "globalSettings": "Ezarpen globalak",
     "header": {
       "show_favourites_only": "Erakutsi gogokoenak soilik",
-      "filters": "Iragazkiarekin",
+      "filters": "Iragazkiak",
       "platforms": "Plataformak",
       "categories_selected_one": "Kategoria {{count}} hautatuta",
       "categories_selected_other": "{{count}} kategoria hautatuta",
@@ -403,16 +403,16 @@
       "show_third_party_managed_only": "Erakutsi hirugarrenek kudeatutakoak soilik"
     },
     "help": {
-      "amdfsr": "AMD-ren FSR-k fotograma-tasa areagotzen laguntzen du pantaila osoko moduan bereizmen baxuagoak igoz. Irudiaren kalitatea 5etik 1era igotzen da errendimendu txiki baten truke. Gaitzeak errendimendua hobetu dezake.",
+      "amdfsr": "AMDren pantaila osoko FSR 1.0 GE-Proton/TKG-rekin eta X11 azpian bakarrik dabil. Ez dago Valve Proton-en ez jatorrizko Wine-n, eta ez da Wine-Wayland-ekin bateragarria.",
       "dxvk": "DXVK DirectX 9, 10 eta 11 jokoetarako Vulkan-en oinarritutako translazio-geruza da. Gaitzeak bateragarritasuna hobetu dezake. Arazoak sor ditzake bereziki DirectX joko zaharretan.",
-      "esync": "Esync-ek wineserver-aren gainkostua murriztea du helburu PUZa asko erabiltzen duten jokoetan. Gaitzeak errendimendua hobe dezake.",
+      "esync": "Esync Proton 10erako eta Wine bertsio moldatu zaharretarako bakarrik da garrantzitsua. Proton 11tik kendu zuten, eta jatorrizko Wine-k ez du aintzat hartzen.",
       "game_language": {
-        "fallback": "Utzi hutsik Zero-en hizkuntza erabiltzeko.",
+        "fallback": "Utzi hutsik Zeroren hizkuntza erabiltzeko.",
         "in_game_config": "Joko guztiek ez dute konfigurazio hau onartzen, batzuek jokoaren hizkuntza ezarpena dute.",
         "valid_codes": "Baliozko hizkuntza-kodeak jokoaren araberakoak dira."
       },
       "gamemode": "Feral GameMode-k sistemari doikuntza automatikoak eta aldi baterakoak aplikatzen dizkio jokoak exekutatzen direnean. Gaitzeak errendimendua hobe dezake.",
-      "general": "Sinkronizatu EGLrekin, Epic Games Launcher-en instalazio funtzional bat beste nonbait baduzu eta bere jokoak inportatu nahi baditu berriro deskargatzea saihesteko.",
+      "general": "Sinkronizatu EGLrekin, Epic Games Launcher-en instalazio funtzional bat beste nonbait baduzu eta bere jokoak inportatu nahi badituzu berriro deskargatzea saihesteko.",
       "mangohud": "MangoHUD FPS, tenperatura, CPU/GPU karga eta sistemaren beste baliabide batzuk bistaratzen eta kontrolatzen dituen gainjartzea da.",
       "other": {
         "part4": "Erabili ",
@@ -422,10 +422,10 @@
       },
       "preferSystemLibs": "Wine bertsio pertsonalizatuak (Wine-GE, Wine-Lutris) beren liburutegiko mendekotasunekin bidaltzen dira. Aukera hau gaituz gero, bidaltzen diren liburutegi hauek ez ikusi egingo dira eta Wine-k sistemako liburutegiak kargatuko ditu ordez. Kontuz! Arazoak gerta daitezke mendekotasunak betetzen ez badira.",
       "sync": {
-        "part1": "Zero ondo gordetzeko karpeta asmatzen saiatzen da, eta honek kasu gehienetan funtzionatuko du. Karpeta okerra bada, erabili baliogabetze-koadroa karpeta aldatzeko.",
-        "part2": "Prefix karpeta Wine edo Proton karpeta erabiliz gero, berriro egiaztatu beharko duzu ibilbidea, Proton-ek Prefix (/pfx) bat eta erabiltzaile-izen (steamuser) bat erabiltzen baititu. Beraz, uneko ibilbidea ezaba dezakezu, sinkronizazioko konfigurazio-orritik irten eta itzuli Zero-ek karpeta berriro ere Prefix zuzenarekin asma dezan.",
-        "part3": "Eskuzko sinkronizazioa: Aukeratu «Deskargatu» hodeian gordetako jokoak deskargatzeko. «Igo» lokalak hodeira igotzeko. «Behartu deskarga» eta «Karga behartua» ez dute kontuan hartuko tokiko bertsioa edo hodeiko bertsioa.",
-        "part4": "Automatikoki gordetako sinkronizatzeak gordeak sinkronizatuko ditu joko bat hasten den bakoitzean eta jolasten amaitu ondoren."
+        "part1": "Zero gordetakoen karpeta zuzena asmatzen saiatzen da, eta honek kasu gehienetan funtzionatuko du. Karpeta okerra bada, erabili baliogabetze-koadroa karpeta aldatzeko.",
+        "part2": "Wine edo Protonen Prefix karpeta aldatuz gero, berriro egiaztatu beharko duzu ibilbidea, Proton-ek Prefix (/pfx) bat eta erabiltzaile-izen (steamuser) bat erabiltzen baititu. Beraz, uneko ibilbidea ezaba dezakezu, sinkronizazioko konfigurazio-orritik irten eta itzuli Zerok karpeta berriro ere Prefix zuzenarekin asma dezan.",
+        "part3": "Eskuzko sinkronizazioa: Aukeratu «Deskargatu» hodeian gordetako jokoak deskargatzeko. «Igo» lokalak hodeira igotzeko. «Behartu deskarga» eta «Behartu igoera» ez dute kontuan hartuko tokiko bertsioa edo hodeiko bertsioa.",
+        "part4": "Gordetako partidak automatikoki sinkronizatzeak gordetakoak sinkronizatuko ditu joko bat hasten den bakoitzean eta jolasten amaitu ondoren."
       },
       "vkd3d": "VKD3D DirectX 12 jokoetarako Vulkan-en oinarritutako translazio-geruza bat da. Gaitzeak bateragarritasuna nabarmen hobetu dezake. Ez du eraginik DirectX joko zaharretan.",
       "wine": {
@@ -515,7 +515,7 @@
         "message": "Wine-k WINEPREFIX deritzona erabiltzen du Windows aplikazioak kapsulatzeko. Aurrizki honek Wine konfigurazio-fitxategiak eta C:-ren fitxategi-hierarkiaren erreprodukzioa ditu (Windows OS bateko disko nagusia). C: diskoaren erreprodukzio honetan, zure jokoa gordetzeko fitxategiak eta winetricks bidez instalatutako mendekotasunak gordetzen dira."
       },
       "wine-path-invalid": "Wine bidea baliogabea da, hautatu beste bat.",
-      "wine-path-none-found": "Ez da Wine bertsiorik aurkitu, deskargatu bat Wine Manager-etik",
+      "wine-path-none-found": "Ez da Wine bertsiorik aurkitu, deskargatu bat Wine kudeatzailetik",
       "steam-wineprefix": "Protonek aurrizkia karpeta honen barruko pfx karpetan gordetzen du. Utzi hutsik Steamek joko honetarako erabiltzen duen karpeta erabiltzeko, instalatuta dagoen Steam liburutegian."
     },
     "install": {
@@ -613,14 +613,14 @@
       "moved": "Mugitzen amaitu",
       "moving": "Jokoa mugitzen",
       "refresh": {
-        "error": "Ezin izan dira igoko bertsioak eskuratu, agian Github APIaren murrizketak direla eta! Saiatu berriro geroago."
+        "error": "Ezin izan dira bertsioak eskuratu, agian Github APIaren murrizketak direla eta! Saiatu berriro geroago."
       },
       "uninstalled": "Desinstalatua",
       "update": {
         "canceled": "Eguneraketa bertan behera utzi da",
         "finished": "Eguneraketa bukatu da",
         "started": "Eguneratzea hasi da",
-        "failed": "Eguneratzea huts egin du",
+        "failed": "Eguneratzeak huts egin du",
         "paused": "Eguneratzea pausatu da"
       },
       "free-game": "Orain doan eta betiko zurea. Egin klik dendako orria irekitzeko.",
@@ -651,11 +651,11 @@
           "space_in_key": "Aldagaien izenek ezin dute zuriunerik izan",
           "duplicate_key": "Izen hori duen aldagaia badago jada"
         },
-        "example": "EZ sartu \"=\" ikurra, adibidez: \"MY_FLAG=123\" bezalako ezarpen baterako, ezarri MY_FLAG IZENA atalean eta 123 VALUE atalean.",
+        "example": "EZ sartu \"=\" ikurra, adibidez: \"MY_FLAG=123\" bezalako ezarpen baterako, ezarri MY_FLAG IZENA atalean eta 123 BALIOA atalean.",
         "info": "Ezarri ingurune-aldagaiak komandoari eransteko.",
         "add_new": "Gehitu aldagai berria",
         "bulk_edit": "Editatu multzoka",
-        "bulk_edit_error": "Aldagai batzuk okerrak dira. Egiaztatu lerro guztiek KEY=VALUE formatua dutela.",
+        "bulk_edit_error": "Aldagai batzuk okerrak dira. Egiaztatu lerro guztiek GAKOA=BALIOA formatua dutela.",
         "clear_all_confirm": "Ziur ingurune-aldagai guztiak ezabatu nahi dituzula?"
       },
       "gameargs": {
@@ -673,7 +673,7 @@
         "exe": "Bilgarri",
         "placeHolderKey": "Bilgarri berria",
         "placeHolderValue": "Bilgarriaren argudioak",
-        "title": "Wrapper komandoa:"
+        "title": "Bilgarriaren komandoa:"
       },
       "gamescope": {
         "monitorResolution": "Monitorea",
@@ -703,7 +703,7 @@
     "placeholder": {
       "alt-gogdl-bin": "GOGDL bitarra integratua erabiltzen...",
       "egs-prefix": "EGS instalatuta dagoen aurrizkia",
-      "prefered_language": "2 karaktere kodea (hau da: \"en\" edo \"fr\")",
+      "prefered_language": "2 edo 4 karaktereko kodea (adibidez: «fr» edo «pt-BR»)",
       "alt-nile-bin": "Nile bitarra integratua erabiltzen...",
       "umuGameId": "Utzi hutsik UMU datu-baseko balioa erabiltzeko",
       "alt-aurelia-bin": "Barneko Aurelia erabiltzen...",
@@ -737,7 +737,7 @@
       "discordRPC": "Gaitu Discord presentzia aberatsa",
       "download-no-https": "Deskargatu jokoak HTTPS gabe (CDNetarako erabilgarria, adibidez, LanCache)",
       "egs-sync": "Sinkronizatu instalatutako Epic Games-ekin",
-      "enableFSRHack": "Gaitu FSR Hack (Wine bertsioak onartu behar du)",
+      "enableFSRHack": "Wine FSR 1 (fshack, X11 soilik)",
       "eosOverlay": {
         "cancelInstall": "Utzi",
         "checkForUpdates": "Egiaztatu eguneratzeak",
@@ -751,7 +751,7 @@
         "latestVersion": "Azken bertsioa: {{version}}",
         "notInstalled": "EOS Overlay ez dago instalatuta",
         "notInstalledMsg": "EOS Overlay ez dago instalatuta. Orain instalatu nahi duzu?",
-        "notInstalledTitle": "Gainjarri ez da instalatu",
+        "notInstalledTitle": "Gainjartzea ez dago instalatuta",
         "remove": "Desinstalatu",
         "removeConfirm": "Ziur EOS Overlay desinstalatu nahi duzula?",
         "removeConfirmTitle": "Berretsi gainjartzea kentzea",
@@ -759,10 +759,10 @@
         "updating": "Eguneratzen...",
         "description": "Epicen joko barruko gainjartzea, Epic joko batzuek lagunetarako eta lorpenetarako behar dutena"
       },
-      "esync": "Gaitu Esync",
+      "esync": "Gaitu Esync (zaharra)",
       "exit-to-tray": "Irten sistemaren erretilura",
       "FsrSharpnessStrenght": "FSR zorroztasunaren indarra",
-      "fsync": "Gaitu Fsync",
+      "fsync": "Fsync ordezko gisa",
       "gamemode": "Erabili GameMode (Feral Game Mode instalatu behar da)",
       "language": "Aukeratu aplikazioaren hizkuntza",
       "library_top_option": {
@@ -777,7 +777,7 @@
         "no-file": "Ez da aurkitu erregistro-fitxategirik",
         "show-in-folder": "Erakutsi erregistro-fitxategia karpetan",
         "upload": {
-          "actions": "Action",
+          "actions": "Ekintzak",
           "error": {
             "manual_upload": "Sakatu erregistroa karpetan erakusten duen botoia eta igo eskuz \"launch.log\" fitxategia fitxategiak partekatzeko zerbitzu batera.",
             "content": "Ezin izan da erregistroa igo. Begiratu Zeroren erregistro orokorra xehetasunetarako",
@@ -825,12 +825,12 @@
       "mangohud": "Gaitu Mangohud (Mangohud instalatu behar da)",
       "manualsync": {
         "download": "Deskargatu",
-        "forcedownload": "Deskargatu behartu",
-        "forceupload": "Behartu kargatzea",
+        "forcedownload": "Behartu deskarga",
+        "forceupload": "Behartu igoera",
         "sync": "Sinkronizatu",
         "syncing": "Sinkronizatzen",
         "title": "Sinkronizatu gordetako partidak eskuz",
-        "upload": "Kargatu"
+        "upload": "Igo"
       },
       "maxworkers": "Gehienezko Langile kopurua deskargatzerakoan",
       "minimize-on-launch": "Minimizatu Zero jokoa abiarazi ondoren",
@@ -1204,7 +1204,7 @@
         "log": "Erregistroa",
         "other": "Bestelakoak",
         "sync": "Hodeiko gordetzeen sinkronizazioa",
-        "gamepad": "Gamepad",
+        "gamepad": "Kontrolagailua",
         "importExport": "Inportatu / Esportatu",
         "runners": "Exekutatzaileak",
         "tabs": "Ezarpenen atalak",
@@ -1678,7 +1678,7 @@
         "keep": "Mantendu",
         "view": "Ikusi",
         "download": "Deskargatu",
-        "upload": "Kargatu"
+        "upload": "Igo"
       },
       "column": {
         "file": "Fitxategia",
@@ -1845,7 +1845,7 @@
         "title": "Babeskopiaren laburpena"
       },
       "step4": {
-        "deselectAll": "Desautatu guztiak",
+        "deselectAll": "Deshautatu guztiak",
         "filter": "Iragazi jokoak",
         "selectAllGames": "Hautatu joko guztiak",
         "selected": "{{selected}} / {{total}} hautatuta",
@@ -2074,7 +2074,7 @@
         "stopDeleteFiles": "Gelditu eta ezabatu fitxategiak",
         "stopKeepFiles": "Gelditu eta mantendu fitxategiak",
         "removeFromQueue": "Kendu ilaratik",
-        "titleQueued": "Kendu ilaratik"
+        "titleQueued": "Ilaratik kendu?"
       },
       "uninstall": {
         "checkbox": "Kendu aurrizkia: {{prefix}}{{newLine}}Oharra: Hau ezin da desegin eta babeskopiarik ez duten gordetze fitxategiak kenduko ditu ere.",
@@ -2095,7 +2095,7 @@
       "wineprefix": "Hautatu WinePrefix karpeta",
       "yes": "BAI",
       "close": "Itxi",
-      "ok": "Adoz",
+      "ok": "Ados",
       "cancel": "Ezeztatu",
       "sideload": {
         "launcher-exe": "Hautatu abiarazlearen exekutagarria",
@@ -2253,8 +2253,8 @@
       "wineversion": "Wine bertsioa",
       "anticheat-warning": {
         "cancel": "Ez",
-        "title": "Antiiruzurra hautsita/ukatua",
-        "multiplayer_message": "Anticheat euskarria hautsita dago edo ukatu egin da. Jokoa ireki daiteke, baina jokalari anitzeko funtzioek ez dute funtzionatuko. Instalatu nahi duzu hala ere?",
+        "title": "Antitranpa hautsita/ukatua",
+        "multiplayer_message": "Antitranpa euskarria hautsita dago edo ukatu egin da. Jokoa ireki daiteke, baina jokalari anitzeko funtzioek ez dute funtzionatuko. Instalatu nahi duzu hala ere?",
         "ok": "Ados",
         "disabled_installation": "Joko honek zure sistema eragilearekin bateraezina den antitranpa erabiltzen du, edo garatzaileek ez dute euskarria gaitu. Horregatik jokalari anitzekoa ez da ibiliko eta ez zuk ez Zero taldeak ezin duzue ezer egin.<br /><br />Hala ere instalatu eta probatu nahi baduzu, ireki Ezarpenak, Aurreratua eta markatu antitranpa hautsia edo ukatua duten jokoak instalatzen uzteko aukera.<br /><br />Ez dago konponbiderik, eta jokotik kanporatua izateko arriskua ere baduzu.",
         "install_anyway": "Bai (ulertzen dut jokalari anitzekoa ez dela ibiliko)"
@@ -2272,7 +2272,7 @@
         "pick_folder": "Instalatzaileak karpeta eskatzen badu, aukeratu bide hau bera, Zerok jokoa gero aurki dezan:",
         "title": "Humble Bundle joko bat instalatzera zoaz"
       },
-      "free": "doan",
+      "free": "libre",
       "steam": {
         "checking-windows-steam": "Windows Steam egiaztatzen…",
         "install-steam": "Instalatu Steam",
@@ -2311,7 +2311,7 @@
       "saves": {
         "syncing": "Gordetakoak sinkronizatzen"
       },
-      "launching": "Abian jartzea",
+      "launching": "Abiarazten",
       "steam-family-share": "Steam familia-partekatzea",
       "redist": "Banagarriak instalatzen",
       "winetricks": "Winetricks paketeak instalatzen",
@@ -2502,7 +2502,7 @@
       "updating": "Jokoa eguneratzen",
       "playing": "Jolasten",
       "syncingSaves": "Gordetakoak sinkronizatzen",
-      "launching": "Abian jartzea",
+      "launching": "Abiarazten",
       "extracting": "Erauzten",
       "gog-goodie": "Joko hau ez dirudi instalagarria denik. Egiaztatu deskarga daitekeen edukia https://gog.com/account helbidean",
       "goodie": "Ez da instalagarria",
@@ -2714,7 +2714,7 @@
       "itchio_error": "Errorea, saiatu beste API gako batekin"
     },
     "message": {
-      "part1": "Saioa hasteko eta jolasak instalatzeko, lehenik eta behin, jarraitu beharreko pausoak:",
+      "part1": "Saioa hasteko eta jokoak instalatzeko, lehenik eta behin, jarraitu beharreko pausoak:",
       "part2": "Ireki",
       "part3": "Epic Store hemen",
       "part4": ", saioa hasi zure kontuan eta kopiatu",

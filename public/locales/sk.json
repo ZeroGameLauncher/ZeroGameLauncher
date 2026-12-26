@@ -313,7 +313,7 @@
       "reset": "Resetovať",
       "select_all": "Vybrať Všetko",
       "filters": "Filtre",
-      "no_categories": "Žiadne vlastné kategórie. Pridajte kategórie použitím každého zoznamu hry.",
+      "no_categories": "Žiadne vlastné kategórie. Pridajte kategórie cez ponuku jednotlivých hier.",
       "only": "iba",
       "show_installed_only": "Zobraziť iba nainštalované",
       "show_support_offline_only": "Zobraziť iba podporované offline",
@@ -348,7 +348,7 @@
       },
       "sync": {
         "part1": "Zero sa snaží uhádnuť správny priečinok na uloženie a to bude fungovať vo väčšine prípadov. Ak je priečinok nesprávny, zmeňte ho pomocou poľa prepísať.",
-        "part2": "V prípade, že zmeníte priečinok s predponou pre Wine alebo Proton, budete musieť znova skontrolovať cestu, pretože Proton používa inú predponu (/pfx) a používateľské meno (steamuser). Môžete teda jednoducho vymazať aktuálnu cestu, dostať sa zo stránky nastavení synchronizácie a vrátiť sa späť, aby Zero uhádol priečinok ešte raz so správnou predponou.",
+        "part2": "V prípade, že zmeníte priečinok prefixu pre Wine alebo Proton, budete musieť znova skontrolovať cestu, pretože Proton používa iný prefix (/pfx) a používateľské meno (steamuser). Môžete teda jednoducho vymazať aktuálnu cestu, dostať sa zo stránky nastavení synchronizácie a vrátiť sa späť, aby Zero uhádol priečinok ešte raz so správnym prefixom.",
         "part3": "Manuálna synchronizácia: Ak chcete stiahnuť uložené hry uložené v cloude, vyberte možnosť Stiahnuť. Nahrať na nahranie miestnych do cloudu. Vynútiť stiahnutie a Vynútiť odovzdanie bude ignorovať verziu, ktorá je lokálne alebo v cloude.",
         "part4": "Automatická synchronizácia uloženia synchronizuje uložené položky pri každom spustení hry a po dokončení hry."
       },
@@ -382,7 +382,7 @@
         "additionalOptions": "Dodatočné príznaky príkazového riadku na prechod do gamescope.",
         "fpsLimiter": "Počet snímok, na ktorý má gamescope obmedziť hru, napr. 60",
         "gameWidth": "Rozlíšenie šírky používané hrou. Gamescope predpokladá pomer strán 16:9.",
-        "upscaleMethod": "Spôsob upscalingu, Ktorý by mal používať Gamescope.",
+        "upscaleMethod": "Spôsob upscalingu, ktorý by mal používať Gamescope.",
         "upscaleWidth": "Rozlíšenie šírky používané gamescope. Predpokladá sa pomer strán 16:9.",
         "adaptiveSync": "Zapne premenlivú obnovovaciu frekvenciu okna hry, ak ju obrazovka podporuje.",
         "hdr": "Požiada gamescope o výstup HDR. HDR musí podporovať obrazovka, kompozitor aj hra.",
@@ -526,11 +526,11 @@
         "imported": "Hra importovaná",
         "startInstall": "Inštalácia sa začala"
       },
-      "moved": "Dokončené sťahovanie",
+      "moved": "Presun dokončený",
       "uninstalled": "Odinštalované",
       "update": {
         "canceled": "Aktualizácia Zrušená",
-        "failed": "Aktualizacia neuspešná",
+        "failed": "Aktualizácia neúspešná",
         "paused": "Aktualizácia pozastavená",
         "finished": "Aktualizácia dokončená",
         "started": "Aktualizácia sa začala"
@@ -616,7 +616,7 @@
       "quote-args-with-spaces": "Upozornenie: argumenty s medzerami daj do úvodzoviek! Napr.: \"cesta/s medzerami/\""
     },
     "placeholder": {
-      "egs-prefix": "Predpona, kde je nainštalovaný EGS",
+      "egs-prefix": "Prefix, kde je nainštalovaný EGS",
       "umuGameId": "Nechaj prázdne pre hodnotu z databázy UMU",
       "alt-gogdl-bin": "Používa sa vstavaný GOGDL...",
       "alt-legendary-bin": "Používa sa vstavaný Legendary...",
@@ -719,7 +719,7 @@
       "addgamestoapplications": "Automaticky pridávajte hry do aplikácií",
       "showMetalOverlay": "Zobraziť prekrytie štatistík",
       "gamescope": {
-        "missingMsg": "Na PATH sa nám nepodarilo nájsť gamescope. Nainštalujte ho alebo pridajte do PATH.",
+        "missingMsg": "V PATH sa nám nepodarilo nájsť gamescope. Nainštalujte ho alebo pridajte do PATH.",
         "enableUpscaling": "Zapnúť upscaling",
         "enableLimiter": "Zapnúť Limiter FPS",
         "additionalOptionsDocs": "Pozri dokumentáciu gamescope",
@@ -861,7 +861,7 @@
         "removeConfirmTitle": "Potvrdiť odstránenie prekrytia",
         "updating": "Aktualizuje sa...",
         "install": "Inštalovať",
-        "updateNow": "Pokračovať v sťahovaní",
+        "updateNow": "Aktualizovať",
         "remove": "Odinštalovať",
         "cancelInstall": "Zrušiť"
       },
@@ -1366,7 +1366,7 @@
     },
     "category-settings": {
       "add-new-category": "Pridať novú kategóriu",
-      "delete-question": "Ak budete pokračovať, natrvalo sa odstráni táto kategória a zruší sa jej priradenie k všetkým hrám. Ďalej?",
+      "delete-question": "Ak budete pokračovať, natrvalo sa odstráni táto kategória a zruší sa jej priradenie k všetkým hrám. Pokračovať?",
       "new-category": "Nová Kategória",
       "remove-category": "Vymazať Kategóriu",
       "cancel": "Zrušiť",
@@ -1979,7 +1979,7 @@
         "status": "Stav"
       },
       "install-type": {
-        "update": "Pokračovať v sťahovaní",
+        "update": "Aktualizovať",
         "install": "Inštalovať"
       },
       "title": "Sťahovania"
@@ -2309,7 +2309,7 @@
         "ariaLabel": "Časti inštalácie",
         "components": "Súčasti"
       },
-      "free": "zadarmo",
+      "free": "voľné",
       "humble-windows-warning": {
         "continue": "Pokračovať",
         "continue-no-again": "Pokračovať a už nezobrazovať",
@@ -2376,7 +2376,7 @@
     "setting": {
       "winecrossoverbottle": "Fľaša CrossOver",
       "show-wine-settings": "Zobraziť nastavenia Wine",
-      "warn-use-shared-wine-config": "Túto možnosť použite iba vtedy, ak viete, čo robíte.<br/>Zdieľanie rovnakého prefixu pre viacero hier môže spôsobiť problémy, ak sú ich závislosti nekompatibilné.",
+      "warn-use-shared-wine-config": "Túto možnosť použite iba vtedy, ak viete, čo robíte.<br />Zdieľanie rovnakého prefixu pre viacero hier môže spôsobiť problémy, ak sú ich závislosti nekompatibilné.",
       "use-shared-wine-config": "Použiť spoločný prefix Wine"
     },
     "sideload": {
@@ -2556,7 +2556,7 @@
       "reparing": "Oprava hry, čakajte prosím",
       "this-game-uses-third-party": "Táto hra používa spúšťač tretej strany a zatiaľ nie je podporovaná",
       "totalDownloaded": "Celkom stiahnuté",
-      "uninstalling": "Odinštaluje sa",
+      "uninstalling": "Odinštalováva sa",
       "updating": "Hra sa aktualizuje",
       "playing": "Hrá sa",
       "syncingSaves": "Synchronizujú sa uloženia",

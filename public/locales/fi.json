@@ -25,7 +25,7 @@
       "source": "Lähde",
       "status": "Tila",
       "title": "Tämä peli sisältää huijauksenesto-ohjelmistoa",
-      "multiplayer_may_not_work": "Moninpeliin tarkoitetut ominaisuudet eivät mahdollisesti toimi estetyn- tai rikkinäisen huijauksenestotuen uupumisen takia.",
+      "multiplayer_may_not_work": "Moninpeliominaisuudet eivät ehkä toimi, koska huijaukseneston tuki on evätty tai rikki.",
       "fortnite_linux": {
         "body": "Epic on ottanut Easy Anti-Cheatin käyttöön Fortnitessa Linuxille. Fortnite toimii Zerossa Protonin kautta järjestelmissä, jotka täyttävät Epicin vaatimukset: Secure Boot (jakelusi avaimilla), TPM 2.0 ja IOMMU käytössä.",
         "caveat": "Steam Deckiä ja SteamOS:ää ei vielä tueta Fortnitessa.",
@@ -55,26 +55,26 @@
         "title": "Välimuisti tyhjennetty"
       },
       "choose": "Valitse",
-      "choose-egs-prefix": "Valitse etuliite, johon EGS on asennettu",
-      "choose-gogdl-binary": "Valitse GOGDL-binääri (vaatii uudelleenkäynnistyksen)",
-      "choose-legendary-binary": "Valitse ajettava Legendary-binääritiedosto",
-      "customWine": "Valitse Wine- tai Proton-binääritiedosto",
+      "choose-egs-prefix": "Valitse prefix, johon EGS on asennettu",
+      "choose-gogdl-binary": "Valitse GOGDL-suoritustiedosto (vaatii uudelleenkäynnistyksen)",
+      "choose-legendary-binary": "Valitse Legendary-suoritustiedosto",
+      "customWine": "Valitse Wine- tai Proton-suoritustiedosto",
       "default-install-path": "Valitse oletusasennuspolku",
       "default-steam-path": "Steam-polku.",
       "downloadNow": "Lataa nyt",
       "error": {
         "add": {
           "steam": {
-            "body": "Pelin {{game}} lisääminen Steam-kauppaan epäonnistui tämän virheen johdosta:{{newLine}} {{error}}",
+            "body": "Pelin {{game}} lisääminen Steamiin epäonnistui tämän virheen johdosta:{{newLine}} {{error}}",
             "title": "Lisäysvirhe"
           }
         },
         "credentials": {
-          "message": "Kirjautumistietosi ovat vanhentuneet, kirjaudu ulos- ja takaisin sisään."
+          "message": "Kirjautumistietosi ovat vanhentuneet, kirjaudu ulos ja takaisin sisään."
         },
         "cx-bottle-not-found": {
           "message": "CrossOver-säiliötä \"{{bottle_name}}\" ei ole olemassa, käynnistys ei onnistu!",
-          "title": "CrossOver bottle-säiliötä ei löytynyt"
+          "title": "CrossOver-säiliötä ei löytynyt"
         },
         "dxvk": {
           "message": "Virhe DXVK/VKD3D:n asennuksessa! Tarkista internet-yhteytesi!",
@@ -139,7 +139,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Oletko varma Zeron asetusten nollaamisesta? Tämä poistaa kaikki asetukset sekä välimuistin, mutta ei kuitenkaan asentamiasi pelejä eikä Epic -kirjautumisiasi.",
+          "message": "Oletko varma Zeron asetusten nollaamisesta? Tämä poistaa kaikki asetukset ja välimuistin, mutta ei asennettuja pelejä eikä kauppojen kirjautumisia. Zero käynnistyy sen jälkeen uudelleen.",
           "title": "Nollaa Zero"
         }
       },
@@ -149,13 +149,13 @@
       "select": {
         "button": "Valitse",
         "exe": "Valitse EXE",
-        "script": "Valitse komentosyöte ..."
+        "script": "Valitse skripti ..."
       },
       "shortcuts": {
         "message": "Pikakuvakkeet luotiin työpöydälle ja Käynnistä-valikkoon",
-        "message-mac": "Oikopolut luotiin Ohjelmistot -kansioon",
+        "message-mac": "Oikopolut luotiin Ohjelmistot-kansioon",
         "message-remove": "Oikopolut poistettiin työpöydältä ja käynnistysvalikosta",
-        "message-remove-mac": "Oikopolut poistettiin Ohjelmistot -kansiosta",
+        "message-remove-mac": "Oikopolut poistettiin Ohjelmistot-kansiosta",
         "title": "Oikopolut"
       },
       "sync": {
@@ -194,7 +194,7 @@
         },
         "itchio": {
           "installer": {
-            "message": "Zero havaitsi, että pelin \"{{title}}\" suoritustiedosto on asennusohjelma ({{exe}}).\n\nZero yrittää ajaa sen hiljaisesti ja asentaa pelin kansioon:\n{{path}}\n\nJos peli ei sen jälkeen käynnisty, avaa pelin asetukset > lisäasetukset > vaihtoehtoinen EXE ja valitse pelin varsinainen suoritustiedosto.\n\nJatketaanko käynnistystä?",
+            "message": "Zero havaitsi, että pelin \"{{title}}\" suoritustiedosto on asennusohjelma ({{exe}}).\n\nZero yrittää ajaa sen hiljaisesti ja asentaa pelin kansioon:\n{{path}}\n\nJos peli ei sen jälkeen käynnisty, avaa pelin asetukset > Edistyneet > vaihtoehtoinen EXE ja valitse pelin varsinainen suoritustiedosto.\n\nJatketaanko käynnistystä?",
             "title": "Asennusohjelma havaittu"
           }
         },
@@ -202,10 +202,10 @@
           "dlcChangeFailed": "Steam ei voinut ottaa DLC-muutosta käyttöön ({{ids}}) {{attempts}} yrityksen jälkeen. Vaihda DLC:n tilaa uudelleen yrittääksesi uudestaan."
         }
       },
-      "wineprefix": "Valitse WinePrefix-kansio",
+      "wineprefix": "Valitse Wine-prefixin kansio",
       "yes": "KYLLÄ",
       "dontShowAgain": "Älä näytä uudelleen",
-      "choose-nile-binary": "Valitse Nile-ajotiedosto",
+      "choose-nile-binary": "Valitse Nile-suoritustiedosto",
       "cancel": "Peruuta",
       "saveConflict": {
         "cancel": "Peruuta",
@@ -378,18 +378,18 @@
       "install": "Asenna",
       "uninstall": "Poista asennus"
     },
-    "globalSettings": "Yleisvaikutteiset asetukset",
+    "globalSettings": "Yleiset asetukset",
     "header": {
       "show_favourites_only": "Näytä ainoastaan suosikit",
       "filters": "Suodata",
-      "categories": "Kategoria",
+      "categories": "Luokat",
       "only": "vain",
       "reset": "Nollaa",
       "show_support_offline_only": "Näytä vain verkkoyhteyttä vaatimattomat",
       "select_all": "Valitse kaikki",
       "show_installed_only": "Näytä vain asennetut",
       "show_third_party_managed_only": "Näytä vain kolmansien osapuolten ylläpitämät",
-      "no_categories": "Muovattuja luokituksia ei ole. Lisää luokkia käyttäen pelivalikkoja.",
+      "no_categories": "Omia luokkia ei ole. Lisää luokkia kunkin pelin valikosta.",
       "show_updates_only": "Näytä vain pelit joihin on päivityksiä",
       "platforms": "Alustat",
       "categories_selected_one": "{{count}} luokka valittu",
@@ -405,10 +405,10 @@
       "show_free_only": "Ilmainen"
     },
     "help": {
-      "amdfsr": "AMD FSR auttaa parantamaan ruudunpäivitysnopeutta ylösskaalaamalla alemman resoluution kuvaa koko näytön tilassa. Kuvanlaatu paranee asteikolla 5–1 pienen suorituskykyvaikutuksen kustannuksella. Käyttöönotto saattaa parantaa suorituskykyä.",
+      "amdfsr": "AMD:n koko näytön FSR 1.0 toimii vain GE-Protonilla/TKG:llä X11:ssä. Sitä ei ole Valven Protonissa eikä alkuperäisessä Winessä, eikä se ole yhteensopiva Wine-Waylandin kanssa.",
       "custom_themes_wiki": "Lue Wiki-tietokantaa saadaksesi lisätietoja räätälöityjen teemojen lisäämiseksi. Napsauta tässä.",
       "dxvk": "DXVK on Vulkan-pohjainen tulkki DirectX 9-, 10- ja 11-peleille. Päällekytkentä voi parantaa yhteensopivuutta. Tämä voi aiheuttaa ongelmia erityisesti vanhemmissa DirectX-peleissä.",
-      "esync": "Esync pyrkii vähentämään Wine-palvelimen taakkaa suoritinta kuormittavissa peleissä. Päällekytkentä voi parantaa suorituskykyä.",
+      "esync": "Esyncillä on merkitystä vain Proton 10:ssä ja vanhemmissa muokatuissa Wine-versioissa. Se poistettiin Proton 11:stä, ja alkuperäinen Wine ohittaa sen.",
       "game_language": {
         "fallback": "Jätä tyhjäksi käyttääksesi Zeron kieltä.",
         "in_game_config": "Kaikki pelit eivät tue tätä asetusta, joissakin peleissä on sisäiset kieliasetusmahdollisuudet.",
@@ -416,14 +416,14 @@
       },
       "gamemode": "Feral GameMode asettaa käyttöön automaattisia ja tilapäisiä säätöjä pelejä ajettaessa. Päällekytkentä voi parantaa suorituskykyä.",
       "general": "Synkronisoi EGL:n kanssa mikäli sinulla on toimiva Epic Games Launcher:in asennus toisaalla ja haluat tuoda pelisi välttääksesi niiden uudelleenlatauksen.",
-      "mangohud": "MangoHUD on päällinen joka näyttää ruudunpäivityksen, lämpötilat, suorittimen/näytönohjaimen kuormituksen ja muita resursseja.",
+      "mangohud": "MangoHUD on peittokuva, joka näyttää ruudunpäivityksen, lämpötilat, suorittimen/näytönohjaimen kuormituksen ja muita resursseja.",
       "other": {
         "part4": "Käytä ",
         "part5": "Pelin lisävivut",
         "part6": " jotka lisätään käynnistyskomennon perään, esimerkiksi: ",
         "part7": " ohittaa käynnistys joissakin peleissä jne."
       },
-      "preferSystemLibs": "Räätälöidyt Wine-versiot (Wine-GE, Wine-Lutris) toimitetaan niiden kirjastoriippuvaisuuksien kera. Kun kytketä tämän toiminnon päälle, nämä toimitetut kirjastot ohitetaan ja Wine lataa niiden sijasta järjestelmäkirjastot. Varoitus! Ilmenee ongelmia mikäli riippuvaisuudet eivät täyty.",
+      "preferSystemLibs": "Räätälöidyt Wine-versiot (Wine-GE, Wine-Lutris) toimitetaan niiden kirjastoriippuvaisuuksien kera. Kun kytket tämän toiminnon päälle, nämä toimitetut kirjastot ohitetaan ja Wine lataa niiden sijasta järjestelmäkirjastot. Varoitus! Ilmenee ongelmia mikäli riippuvaisuudet eivät täyty.",
       "steam_path": {
         "info": "Tämä polku määrittää Zerolle mitä Proton-versiota Steam käyttää, muiden kuin Steam-pelien lisäämiseksi."
       },
@@ -433,13 +433,13 @@
         "part3": "Manuaalinen synkronointi: valitse \"Lataa\" ladataksesi pelien tallennukset pilvipalvelusta. Valitse \"Lähetä\" lähettääksesi paikalliset tallennukset pilvipalveluun. \"Pakota Lataus\" ja \"Pakota Lähetys\" jättävät huomiotta version, jota säilytetään joko paikallisesti tai pilvipalvelussa.",
         "part4": "\"Synkronoi tallennukset automaattisesti\" synkronoi tallennukset joka kerta kun käynnistät pelin ja suljet sen."
       },
-      "vkd3d": "VKD3D on Vulkan-pohjainen tulkki DirectX 12 -peleille. Päällekytkeminen saattaa parantaa merkittävästi yhteensopivuutta. Vaikutusta ei tule olemaan vanhempien DirectX-pelien kohdalla; se vaatii DXVK:n.",
+      "vkd3d": "VKD3D on Vulkan-pohjainen tulkki DirectX 12 -peleille. Päällekytkeminen saattaa parantaa merkittävästi yhteensopivuutta. Vaikutusta ei tule olemaan vanhempien DirectX-pelien kohdalla; ne vaativat DXVK:n.",
       "wine": {
         "part1": "Zero etsii Wine, Proton- ja CrossOver -versioita seuraavista kansioista:",
         "part2": "Muille sijainneille käytä symbolista linkkiä johonkin näistä kansioista"
       },
       "disable_logs": "Ota tämä valintaruutu PÄÄLLE, jos haluat poistaa suurimman osan kirjoituksista lokitiedostoihin (kriittiset tiedot kirjataan aina). Muista poistaa tämä asetus käytöstä ennen kuin ilmoitat ongelmasta.",
-      "dxvknvapi": "DXVK-NVAPI on NVAPI:n sulautus joka on rakennettu DXVK:n ja kotoperäisen Linux-NVAPI:n päälle, ja se mahdollistaa DLSS:n käytön Nvidian näytönohjaimilla.",
+      "dxvknvapi": "DXVK-NVAPI on NVAPI:n toteutus, joka on rakennettu DXVK:n ja kotoperäisen Linux-NVAPI:n päälle, ja se mahdollistaa DLSS:n käytön Nvidian näytönohjaimilla.",
       "disablePlaytimeSync": "Kytkee pois päältä peliaikojen synkronisoinnin kauppojen palvelimien kanssa",
       "title": {
         "login": "Kirjaudu",
@@ -478,8 +478,8 @@
       "dxfpslimit": "Asettaa DirectX-pelien (9-12) kuvanopeudelle ylärajan",
       "advertiseAvxForRosetta": "Ottaa käyttöön AVX-käskykannan tuen ajettaessa Windows-pelejä Rosettan kautta Apple Silicon -Maceilla. Tämä saattaa olla välttämätöntä peleissä, kuten Death Stranding, jotka vaativat AVX-tukea.",
       "download_proton_steam": "Kun asetus on käytössä, GE-Proton ladataan suoraan Steamin yhteensopivuustyökalujen hakemistoon Zeron oletussijainnin sijasta. Latauksessa käytetään ylempänä kohdassa ”Steamin oletuspolku” määritettyä polkua.",
-      "WoW64": "Wine WoW64 -tila mahdollistaa 32-bittisten Windows-pelien käytön 64-bittisessä Winessä. Tämä voi parantaa suorituskykyä, mutta voi myös rikkoa 32-bittisiä pelejä.",
-      "wine-wayland": "Wine-Wayland-kokeellinen ajuri sallii pelien toimia natiivisti Wayland-näyttöprotokollan alla. Tämä ajuri saattaa rikkoa joitakin pelejä.",
+      "WoW64": "Uusi WoW64-tila ajaa 32-bittiset Windows-pelit 64-bittisessä Wine-prefixissä ilman järjestelmän 32-bittisiä kirjastoja. Wine 11 tukee sitä täysin, Protonissa se on yhä otettava itse käyttöön.",
+      "wine-wayland": "Wine-Wayland-ajuri antaa pelien toimia natiivisti Wayland-näyttöprotokollalla. Se on yhä kokeellinen ja voi aiheuttaa ongelmia joissakin peleissä. GE-Proton ja Proton-CachyOS käyttävät PROTON_ENABLE_WAYLAND-muuttujaa, mutta Valven Proton voi ohittaa sen.",
       "nvidiaprime": {
         "details": "Käytä omistautunutta tehokkaampaa grafiikkakorttia pelin hahmontamiseen moninäytönohjaimisissa järjestelmissä. Tarvitaan vain kannettavissa tietokoneissa tai työpöytäkonessa, jotka käyttävät vaihtelevaa näytönohjainmallia (NVIDIA Optimus, AMD Dynamic Switchable Graphics)",
         "link": "Lue lisää yksityiskohtia wikistämme"
@@ -514,10 +514,10 @@
       "help": "Apua",
       "wine-path": "Wine-polku",
       "wine-repfix": {
-        "message": "Wine käyttää WINEPREFIX:iksi kutsuttua etuastetta kapseloidakseen Windows-sovelluksia. Kyseinen etuaste sisältää Wine:n asetustiedostot ja aseman (kuten C: Windows-käyttöjärjestelmässä) uudelleentuotannon. Kun tämä vaikkapa C-aseman uudelleentuotanto tehdään, pelitallennukset ja riippuvaisuudet jotka on asennettu Winetricks:in kautta tallettuvat."
+        "message": "Wine käyttää niin sanottua WINEPREFIXiä Windows-sovellusten erottamiseen. Prefix sisältää Winen asetustiedostot ja jäljennöksen C:-aseman (Windowsin pääaseman) tiedostorakenteesta. Tässä C:-aseman jäljennöksessä ovat pelitallennukset ja winetricksillä asennetut riippuvuudet."
       },
       "wine-path-invalid": "Wine:n kohdepolku on virheellinen, valitse toinen.",
-      "wine-path-none-found": "Wine-versiota ei löytynyt, lataa se Wine Managerista",
+      "wine-path-none-found": "Wine-versiota ei löytynyt, lataa se Wine-hallinnasta",
       "steam-wineprefix": "Proton säilyttää prefixin tämän kansion pfx-alikansiossa. Jätä tyhjäksi, jos haluat käyttää Steamin tälle pelille käyttämää kansiota siinä Steam-kirjastossa, johon peli on asennettu."
     },
     "install": {
@@ -560,7 +560,7 @@
       "button": "Kirjaudu sisään",
       "logout_confirm": {
         "message": "Haluatko varmasti kirjautua ulos: {{store}}?",
-        "title": "Kirjaudu ulos"
+        "title": "Kirjaudutaanko ulos?"
       },
       "title_amazon": "Amazon-pelit",
       "browse_store": "Selaa kauppaa",
@@ -590,7 +590,7 @@
       "finished": {
         "add": {
           "steam": {
-            "corrupt": "{{game}} ei lisäytynyt kaikille Steam-käyttäjille. Lue lokikirjaukset lisätietoja varten. Steam pitää uudelleenkäynnistä jotta muutokset astuvat voimaan.",
+            "corrupt": "{{game}} ei lisäytynyt kaikille Steam-käyttäjille. Lue lokikirjaukset lisätietoja varten. Steam pitää käynnistää uudelleen, jotta muutokset astuvat voimaan.",
             "success": "{{game}} lisättiin Steamiin onnistuneesti. Steam pitää uudelleenkäynnistää jotta muutokset astuvat voimaan.",
             "title": "Lisätty Steamiin",
             "already": "{{game}} on jo lisätty Steamiin.",
@@ -599,7 +599,7 @@
         },
         "remove": {
           "steam": {
-            "corrupt": "{{game}} ei poistunut kaikilta löytyneiltä Steam-käyttäjiltä. Lue lokikirjaukset lisätietoja varten. Steam pitää uudelleenkäynnistä jotta muutokset astuvat voimaan.",
+            "corrupt": "{{game}} ei poistunut kaikilta löytyneiltä Steam-käyttäjiltä. Lue lokikirjaukset lisätietoja varten. Steam pitää käynnistää uudelleen, jotta muutokset astuvat voimaan.",
             "success": "{{game}} poistettiin Steamista onnistuneesti. Steam pitää uudelleenkäynnistää jotta muutokset astuvat voimaan.",
             "title": "Poistettu Steamista",
             "success-no-restart": "{{game}} poistettiin Steamista."
@@ -619,7 +619,7 @@
       "moved": "Siirto valmis",
       "moving": "Peliä siirretään",
       "refresh": {
-        "error": "Päätahon julkaisutietoja ei saatu noudettua, mahdollisesti Github:in API-rajoitusten takia! Kokeile myöhemmin uudelleen."
+        "error": "Julkaisuluetteloa ei voitu hakea, mahdollisesti GitHubin API-rajoitusten takia! Yritä myöhemmin uudelleen."
       },
       "uninstalled": "Poistettu",
       "update": {
@@ -627,7 +627,7 @@
         "finished": "Päivitys valmis",
         "started": "Päivitys aloitettu",
         "failed": "Päivitys epäonnistui",
-        "paused": "Päivitys keskeytetty"
+        "paused": "Päivitys tauotettu"
       },
       "import": {
         "failed": "Tuonti epäonnistui"
@@ -657,11 +657,11 @@
           "space_in_key": "Muuttujien nimet eivät voi sisältää välilyöntejä",
           "duplicate_key": "Tämänniminen muuttuja on jo olemassa"
         },
-        "example": "ÄLÄ sisällytä \"=\" -merkkiä, esim.: asetukselle kuten \"MINUN_LIPPUNI=123\", aseta MINUN_LIPPUNI NIMEEN ja 123 arvoon.",
+        "example": "ÄLÄ sisällytä \"=\" -merkkiä, esim.: asetukselle kuten \"MINUN_LIPPUNI=123\", aseta MINUN_LIPPUNI NIMEEN ja 123 ARVOON.",
         "info": "Aseta komentoon lisättävät ympäristömuuttujat.",
         "add_new": "Lisää uusi muuttuja",
         "bulk_edit": "Muokkaa kerralla",
-        "bulk_edit_error": "Jotkin muuttujat ovat virheellisiä. Tarkista, että kaikki rivit ovat muodossa KEY=VALUE.",
+        "bulk_edit_error": "Jotkin muuttujat ovat virheellisiä. Tarkista, että kaikki rivit ovat muodossa NIMI=ARVO.",
         "clear_all_confirm": "Haluatko varmasti tyhjentää kaikki ympäristömuuttujat?"
       },
       "gameargs": {
@@ -676,17 +676,17 @@
       "wrapper": {
         "args": "Argumentit",
         "arguments_example": "Esimerkki argumenteista: --arg; --extra-file=\"tiedostopolku/ jossa/välejä\"",
-        "exe": "Käärin",
-        "placeHolderKey": "Uusi käärin",
-        "placeHolderValue": "Käärimen argumentit",
-        "title": "Käärimen käsky:"
+        "exe": "Kääre",
+        "placeHolderKey": "Uusi kääre",
+        "placeHolderValue": "Kääreen argumentit",
+        "title": "Kääreen komento:"
       },
       "gamescope": {
         "upscaleWidth": "Leveyden ylösskaalaus",
         "fullscreen": "Koko näyttö",
         "windowed": "Ikkunoitu",
         "nis": "NVIDIA kuvaskaalaus (NIS)",
-        "additionalOptions": "Lisämuuttujat",
+        "additionalOptions": "Lisävalinnat",
         "borderless": "Reunaton",
         "fpsLimiter": "FPS-rajoitin",
         "gameHeight": "Pelin korkeus",
@@ -708,14 +708,14 @@
     },
     "Other": "Muu",
     "placeholder": {
-      "alt-gogdl-bin": "Käytetään sisäänrakennettua GOGDL-binääriä...",
-      "alt-legendary-bin": "Käytetään sisäänrakennettua Legendary-binääriä...",
+      "alt-gogdl-bin": "Käytetään sisäänrakennettua GOGDL-suoritustiedostoa...",
+      "alt-legendary-bin": "Käytetään sisäänrakennettua Legendary-suoritustiedostoa...",
       "custom_themes_path": "Valitse polku jonka kautta etsitään omia räätälöityjä CSS-tiedostoja",
       "dxvkfpsvalue": "Positiivinen kokonaislukuarvo (esim. 30, 60, ...)",
-      "egs-prefix": "Etuaste johon EGS on asennettu",
+      "egs-prefix": "Prefix, johon EGS on asennettu",
       "prefered_language": "2- tai 4-merkkinen kielikoodi (kuten: \"fi\" tai \"pt-BR\")",
-      "alt-nile-bin": "Käytetään sisäänrakennettua Nile-binääriä...",
-      "alt-aurelia-bin": "Käytetään sisäänrakennettua Aurelia-binääriä...",
+      "alt-nile-bin": "Käytetään sisäänrakennettua Nile-suoritustiedostoa...",
+      "alt-aurelia-bin": "Käytetään sisäänrakennettua Aurelia-suoritustiedostoa...",
       "umuGameId": "Jätä tyhjäksi käyttääksesi UMU-tietokannan arvoa"
     },
     "platforms": {
@@ -735,7 +735,7 @@
         "queued": "Jonossa",
         "downloaded": "Ladattu",
         "failed": "Epäonnistui",
-        "paused": "Keskeytetty",
+        "paused": "Tauotettu",
         "preparing": "Valmistellaan",
         "updated": "Päivitetty"
       }
@@ -746,21 +746,21 @@
       "adddesktopshortcuts": "Lisää työpöydän pikakuvakkeet automaattisesti",
       "addgamestostartmenu": "Lisää pelit aloitusvalikkoon automaattisesti",
       "addgamestosteam": "Lisää pelit Steamiin automaattisesti",
-      "autodxvk": "Asenna automaattisesti/päivitä DXVK etuasteessa",
+      "autodxvk": "Asenna automaattisesti/päivitä DXVK prefixissä",
       "autosync": "Synkronoi tallennukset automaattisesti",
-      "autovkd3d": "VKD3D:n automaattinen asennus/päivitys etuasteeseen",
+      "autovkd3d": "VKD3D:n automaattinen asennus/päivitys prefixiin",
       "change-target-exe": "Valitse vaihtoehtoinen EXE-tiedosto joka ajetaan",
       "crossover-version": "Crossover/Wine-versio",
       "custom_themes_path": "Omien teemojen polku",
       "customWineProton": "Mukautetut Wine/Proton sijainnit",
-      "default-install-path": "Oletus asennussijainti",
+      "default-install-path": "Oletusasennussijainti",
       "default-steam-path": "Vakio Steam-polku",
-      "defaultWinePrefix": "Aseta kansio uusille Wine-etuasteille",
-      "disable_controller": "Poiskytke Zero-navigaatio käyttäen peliohjainta",
+      "defaultWinePrefix": "Aseta kansio uusille Wine-prefixeille",
+      "disable_controller": "Poista Zeron ohjaaminen peliohjaimella käytöstä",
       "discordRPC": "Ota käyttöön Discord Rich Presence",
       "download-no-https": "Lataa pelit ilman HTTPS:ää (hyödyllinen CDN:ille kuten LanCache)",
       "egs-sync": "Synkronoi asennettujen Epic Games -pelien kanssa",
-      "enableFSRHack": "Ota käyttöön FSR Hack (Wine-version pitää tukea sitä)",
+      "enableFSRHack": "Wine FSR 1 (fshack, vain X11)",
       "eosOverlay": {
         "cancelInstall": "Peruuta",
         "checkForUpdates": "Tarkista päivitykset",
@@ -769,23 +769,23 @@
         "disable": "Poista käytöstä",
         "enable": "Ota käyttöön",
         "install": "Asenna",
-        "installed": "EOS-päällinen on asennettu",
-        "installing": "EOS-päällistä asennetaan...",
+        "installed": "EOS-peittokuva on asennettu",
+        "installing": "EOS-peittokuvaa asennetaan...",
         "latestVersion": "Viimeisin julkaisu: {{version}}",
-        "notInstalled": "EOS-päällistä ei ole asennettu",
-        "notInstalledMsg": "EOS-päällinen ei ole asennettuna. Haluatko asentaa sen nyt?",
-        "notInstalledTitle": "Päällinen ei ole asennettuna",
+        "notInstalled": "EOS-peittokuvaa ei ole asennettu",
+        "notInstalledMsg": "EOS-peittokuvaa ei ole asennettu. Haluatko asentaa sen nyt?",
+        "notInstalledTitle": "Peittokuvaa ei ole asennettu",
         "remove": "Poista asennus",
-        "removeConfirm": "Haluatko varmasti poistaa EOS-päällisen asennuksen?",
-        "removeConfirmTitle": "Vahvista päällisen poisto",
+        "removeConfirm": "Haluatko varmasti poistaa EOS-peittokuvan asennuksen?",
+        "removeConfirmTitle": "Vahvista peittokuvan poisto",
         "updateNow": "Päivitä",
         "updating": "Päivitetään...",
         "description": "Epicin pelinsisäinen peittokuva, jonka jotkin Epic-pelit vaativat kavereita ja saavutuksia varten"
       },
-      "esync": "Ota Esync käyttöön",
-      "exit-to-tray": "Sulje ilmaisinalueelle",
+      "esync": "Ota Esync käyttöön (vanha)",
+      "exit-to-tray": "Sulje ilmoitusalueelle",
       "FsrSharpnessStrenght": "FSR-terävyyden voimakkuus",
-      "fsync": "Ota Fsync käyttöön",
+      "fsync": "Fsync varalla",
       "gamemode": "Käytä GameModea (Feral Game Mode tulee olla asennettu)",
       "hideChangelogsOnStartup": "Älä näytä muutoskirjauksia käynnistyksen yhteydessä",
       "language": "Valitse sovelluksen kieli",
@@ -803,12 +803,12 @@
         "upload": {
           "actions": "Toiminnot",
           "hours-ago": "Lähetetty {{hoursAgo, relativetime(hours)}}",
-          "title": "Lokitiedon otsikko",
+          "title": "Lokin otsikko",
           "upload-date": "Lähetyspäivämäärä",
           "error": {
             "title": "Lähetys epäonnistui",
             "manual_upload": "Klikkaa \"NÄYTÄ LOKITIEDOSTO KANSIOSSA\" -painiketta ja lähetä \"launch.log\" -tiedosto manuaalisesti mihin tahansa tiedostojen jakamispalveluun.",
-            "content": "Lokitiedon lähettäminen epäonnistui. Tarkista Zeron yleislokitiedot tarkempaa kuvausta varten"
+            "content": "Lokitiedoston lähettäminen epäonnistui. Tarkista Zeron yleisestä lokista tarkemmat tiedot"
           },
           "uploading": {
             "title": "Lähetetään",
@@ -819,7 +819,7 @@
           "no-files": "Lokitiedostoja ei lähetetty",
           "confirm": {
             "content": "Haluatko varmasti lähettää \"{{name}}\"?",
-            "title": "Lähetä lokitieto?"
+            "title": "Lähetä lokitiedosto?"
           },
           "minutes-ago": "Lähetetty {{minutesAgo, relativetime(minutes)}}",
           "done": {
@@ -829,17 +829,17 @@
           "button": "Lähetä lokitiedosto"
         },
         "descriptiveNames": {
-          "legendary": "Epic Games / Legendary lokitiedot",
-          "nile": "Amazon / Nile lokitiedot",
-          "gog": "GOG lokitiedot",
-          "zoom": "Zoom lokitiedot",
-          "game-log": "Pelin {{gameTitle}} lokitiedot",
-          "app": "Yleiset Zero lokitiedot",
+          "legendary": "Epic Games / Legendary -loki",
+          "nile": "Amazon / Nile -loki",
+          "gog": "GOG-loki",
+          "zoom": "Zoom-loki",
+          "game-log": "Pelin {{gameTitle}} loki",
+          "app": "Zeron yleinen loki",
           "humble": "Humble Bundle -loki",
           "itchio": "itch.io-loki",
-          "steam": "Steam-/Aurelia-loki"
+          "steam": "Steam / Aurelia -loki"
         },
-        "show-uploads": "Näytä lähetetyt lokitiedot",
+        "show-uploads": "Näytä lähetetyt lokitiedostot",
         "instructions": "Avaa ilmoitus GitHubissa, kerro mitä tapahtui ja mitä odotit, ja liitä mukaan pelin tai käynnistimen loki.",
         "jump-to-end": "Siirry lokin loppuun",
         "jump-to-start": "Siirry lokin alkuun",
@@ -856,19 +856,19 @@
         "title": "Manuaalinen tallennusten synkronointi",
         "upload": "Lähetä"
       },
-      "maxworkers": "Työstäjien enimmäismäärä ladattaessa",
+      "maxworkers": "Prosessien enimmäismäärä ladattaessa",
       "minimize-on-launch": "Pienennä Zero palkkiin pelin käynnistämisen jälkeen",
       "offlinemode": "Käynnistä peli offline-tilassa",
       "prefered_language": "Mitä kieltä suositaan (kielikoodi)",
       "preferSystemLibs": "Suosi järjestelmäkirjastoja",
       "runexe": {
-        "title": "Aja EXE etuasteessa",
+        "title": "Aja EXE prefixissä",
         "description": "Aja mikä tahansa ohjelma tässä prefixissä, esimerkiksi asennusohjelma"
       },
       "savefolder": {
-        "not-found": "Tallennuskansiota ei löytynyt, valitsethan sen itse (napsauta uudelleenyritystä vasten)",
+        "not-found": "Tallennuskansiota ei löytynyt, valitsethan sen itse",
         "placeholder": "Valitse täsmällinen pelitallennuksien kansio",
-        "warning": "Tarkista kaksikin kertaa että polku on oikein (napsauta uudelleenyritystä varten)",
+        "warning": "Tarkista kaksikin kertaa että polku on oikein",
         "detect-failed": "Tallennuskansiota ei voitu havaita automaattisesti. Valitse se alta tai katso lisätietoja Zeron lokista.",
         "retry": "Etsi uudelleen",
         "title": "Tallennuskansio"
@@ -876,15 +876,15 @@
       "select_theme": "Valitse teema",
       "showfps": "Näytä ruudunpäivitys (DX9, 10 ja 11)",
       "start-in-tray": "Käynnistä minimoituna ilmoitusalueelle",
-      "wineprefix": "WinePrefix-kansio",
+      "wineprefix": "Wine-prefixin kansio",
       "wineversion": "Wine-versio",
       "autoUpdateGames": "Päivitä pelit automaattisesti",
       "ignoreGameUpdates": "Ohita pelipäivitykset",
       "disable_logs": "Poista lokikirjaukset käytöstä",
       "addgamestoapplications": "Lisää pelejä automaattisesti sovelluksiin",
-      "showMetalOverlay": "Näytä tilastopäällinen",
-      "alt-nile-bin": "Valitse vaihtoehtoinen Nile-binääri",
-      "autodxvknvapi": "Asenna automaattisesti/päivitä DXVK-NVAPI etuasteessa",
+      "showMetalOverlay": "Näytä tilastojen peittokuva",
+      "alt-nile-bin": "Valitse vaihtoehtoinen Nile-suoritustiedosto",
+      "autodxvknvapi": "Asenna automaattisesti/päivitä DXVK-NVAPI prefixissä",
       "experimental_features": {
         "cometSupport": "Comet-tuki",
         "enableHelp": "Apukomponentti",
@@ -914,7 +914,7 @@
           "show": "Ymmärrän, näytä ne",
           "dont_show": "Älä näytä"
         },
-        "wine_selector_warning": "Valven Proton-versiot sivuutetaan oletuksena, voit sallia ne globaaleista lisäasetuksista",
+        "wine_selector_warning": "Valven Proton-versiot sivuutetaan oletuksena, voit sallia ne yleisten asetusten Edistyneet-osiosta",
         "label": "Salli pelien suoritus Valven Proton-buildeillä",
         "info_label": "Valven Proton-versiot sivuutetaan"
       },
@@ -954,7 +954,7 @@
       "gamepad-repeat-frequency": "Peliohjaimen painikesyötteen toistamisen tiheys",
       "hide-window-on-protocol-launch": "Piilota Zero, kun pikakuvake käynnistää pelin",
       "steamRuntime": {
-        "label": "Käytä Steam Runtimea",
+        "label": "Steam-ajoympäristö (Linux-pelit)",
         "defaultLabel": "Steamin oletusajoympäristö (Linux-pelit)",
         "noRuntimeOption": "Ei mitään (aja suoraan järjestelmässä)"
       },
@@ -963,7 +963,7 @@
         "selectExe": "Valitse EXE",
         "running": "Käynnissä..."
       },
-      "alt-aurelia-bin": "Valitse vaihtoehtoinen Aurelia-binääri",
+      "alt-aurelia-bin": "Valitse vaihtoehtoinen Aurelia-suoritustiedosto",
       "aurelia-idle-timeout-never": "Ei koskaan",
       "adddesktopshortcuts-description": "Luo työpöydän pikakuvake aina, kun peli asennetaan.",
       "addgamestoapplications-description": "Luo sovelluksen pikakuvake aina, kun peli asennetaan.",
@@ -1119,7 +1119,7 @@
         },
         "installDone": "Windows Steam on asennettu. Kirjaudu siihen ennen pelin käynnistystä.",
         "installRuntime": "Asenna Windows Steam",
-        "native": "Natiivi",
+        "native": "Linux-versio",
         "none": "Ilman Steamia",
         "opening": "Avataan Windows Steamia…",
         "openingFailed": "Windows Steam ei avautunut. Tarkista loki ja yritä uudelleen.",
@@ -1217,7 +1217,7 @@
       },
       "gameMode": {
         "eacRuntimeEnabled": {
-          "message": "EAC-ajoympäristö on kytketty päälle, mutta joka ei toimi oikein ilman GameModea. Haluatko kytkeä EAC-ajoympäristön ja GameModen päältä pois?",
+          "message": "EAC-ajoympäristö on käytössä, mutta se ei toimi oikein ilman GameModea. Haluatko poistaa EAC-ajoympäristön ja GameModen käytöstä?",
           "title": "EAC-ajoympäristö kytketty päälle"
         }
       },
@@ -1232,7 +1232,7 @@
         "other": "Muut",
         "sync": "Pilvitallennusten synkronointi",
         "legacy": "Vanhentuneet",
-        "categories": "Kategoriat",
+        "categories": "Luokat",
         "about": "Tietoja",
         "gamepad": "Peliohjain",
         "gamescope": "Gamescope",
@@ -1269,7 +1269,7 @@
           "help1": "Tämä toiminto tyhjentää seuraavat välimuistit:",
           "help3": "Legendaryn kirjastotiedot (pelilista, asennuskehotteen tiedot, pelin tiedot)",
           "help10": "Zero asetukset",
-          "help7": "Kaupan kirjautuminen",
+          "help7": "Kauppojen kirjautumiset",
           "help5": "Amazon kirjastotiedot (pelilista, asennuskehotteen tiedot)",
           "help6": "Tämä EI poista:",
           "help4": "GOG:n kirjastotiedot (pelilista, asennuskehotteen tiedot, rajapintatiedot, kuten vaatimukset)",
@@ -1421,7 +1421,7 @@
     },
     "toolbox": {
       "settings": {
-        "wineprefix": "Valitse kansio uusille Wine-etuasteille"
+        "wineprefix": "Valitse kansio uusille Wine-prefixeille"
       }
     },
     "tooltip": {
@@ -1504,16 +1504,16 @@
       "cancel": "Peruuta",
       "warning": "Varoitus",
       "add-new-category": "Lisää uusi luokka",
-      "delete-question": "Jatkaminen poistaa tämän luokituksen pysyvästi ja se riisutaan pois kaikista peleistä. Jatketaanko?",
+      "delete-question": "Jatkaminen poistaa tämän luokan pysyvästi ja irrottaa sen kaikista peleistä. Jatketaanko?",
       "new-category": "Uusi luokka",
       "remove-category": "Poista luokka"
     },
     "categories-manager": {
       "add": "Lisää",
       "cancel-remove": "Peru \"{{name}}\" poistaminen",
-      "cancel-rename": "Peru uudelleennimeäminen \"{{name}}\"",
+      "cancel-rename": "Peru uudelleennimeäminen: \"{{name}}\"",
       "confirm-remove": "Vahvista \"{{name}}\" poistaminen",
-      "confirm-rename": "Vahvista uudelleennimeäminen \"{{oldName}}\" josta \"{{newName}}\"",
+      "confirm-rename": "Vahvista uudelleennimeäminen: \"{{oldName}}\", uusi nimi \"{{newName}}\"",
       "no-categories": "Luokkia ei vielä ole.",
       "add-placeholder": "Lisää uusi luokka",
       "title": "Hallinnoi luokkia",
@@ -1610,7 +1610,7 @@
           "AU": "Australia",
           "RO": "Romania"
         },
-        "auto": "Auto {{code}}",
+        "auto": "Automaattinen ({{code}})",
         "label": "Kaupan alue"
       },
       "filters": {
@@ -1665,7 +1665,7 @@
         "label": "Valuutta"
       },
       "storeBadge": {
-        "gmgDrmHint": "Green Man Gaming: {{drm}} avain, hankittu Zeron ulkopuolelta",
+        "gmgDrmHint": "Green Man Gaming: {{drm}} avain, lunastetaan Zeron ulkopuolella",
         "gmgHint": "Green Man Gaming: ulkoisen kaupan avain, ei voida asentaa Zeron kautta",
         "humbleHint": "Humble Bundle: ulkoisen kaupan avain, ei voida asentaa Zeron kautta"
       },
@@ -1703,7 +1703,7 @@
         "hintSuffix": "3s peruuttaaksesi",
         "hintPrefix": "Pidä"
       },
-      "quit": "Sulje konsoli",
+      "quit": "Poistu konsolitilasta",
       "hints": {
         "launch": "Käynnistä",
         "sort": "Lajittele",
@@ -1713,7 +1713,7 @@
         "hold_quit": "Pidä pohjassa poistuaksesi",
         "toggle_installed": "Näytä/piilota asennetut"
       },
-      "launching": "Käynnistää",
+      "launching": "Käynnistetään",
       "card": {
         "needsUpdate": "Tarvitsee päivityksen"
       },
@@ -1726,7 +1726,7 @@
       "quitApp": "Sulje ohjelma",
       "loading": "Ladataan kirjastoasi…",
       "cancelUpdate": {
-        "title": "Peruuta Päivitys",
+        "title": "Peruutetaanko päivitys?",
         "message": "Tälle pelille on käynnissä lataus. Peruutetaanko päivittäminen?"
       },
       "install": {
@@ -1838,7 +1838,7 @@
       "next": "Seuraava",
       "per-game": "Peliasetukset",
       "stage": {
-        "credentials": "Kaupan kirjautuminen",
+        "credentials": "Kauppojen kirjautumiset",
         "globalSettings": "Yleiset asetukset",
         "perGameSettings": "Peliasetukset",
         "categories": "Omat luokat",
@@ -1870,14 +1870,14 @@
         "title": "Tuotavat pelikohtaiset asetukset"
       },
       "step5": {
-        "title": "Kaupan kirjautuminen",
+        "title": "Kauppojen kirjautumiset",
         "found": "Löytyy varmuuskopiosta",
         "hint": "Kirjautumistiedot tuodaan sellaisinaan. Jos kirjautuminen on vanhentunut, sinua pyydetään kirjautumaan uudelleen, kun avaat kaupan seuraavan kerran.",
         "include": "Sisällytä",
         "missing": "Ei varmuuskopiossa"
       },
       "step6": {
-        "prefixPath": "Wine-etuaste",
+        "prefixPath": "Wine-prefixit",
         "wine-downloadable": "Ladattavissa",
         "wine-unavailable": "Ei saatavilla",
         "allGood": "Kaikki asennuspolut ja Wine-versiot ovat tässä järjestelmässä.",
@@ -1897,7 +1897,7 @@
         "wineSummary_other": "Puuttuvat Wine-/Proton-versiot ({{count}})"
       },
       "steps": {
-        "credentials": "Kaupan kirjautuminen",
+        "credentials": "Kauppojen kirjautumiset",
         "done": "Valmis",
         "global-settings": "Yleiset asetukset",
         "per-game": "Peliasetukset",
@@ -2101,7 +2101,7 @@
         "title": "Poista asennus",
         "prefix_warning": "Tämän pelin Wine-prefix on oletusprefix. Jos todella haluat poistaa sen, sinun on tehtävä se manuaalisesti.",
         "dlc": "Haluatko poistaa \"{{title}}\" (DLC) asennuksen?",
-        "cannotUninstallEpic": "Epic–peliasennusta ei voi poistaa samaan aikaan, kun toista Epic–peliä asennetaan.",
+        "cannotUninstallEpic": "Epic-peliä ei voi poistaa samaan aikaan, kun toista Epic-peliä asennetaan.",
         "gameIsRunning": "{{title}} on ajossa. Sulje peli jotta voit poistaa sen asennuksen.",
         "steam_restart": "Steam suljetaan pelin poiston ajaksi ja käynnistetään uudelleen, jos se oli käynnissä.",
         "shared_prefix_warning": "Tämä peli käyttää käynnistimen prefixiä, joka voi olla yhteinen muiden löydettyjen pelien kanssa. Poista itse käynnistin, jos haluat poistaa prefixin."
@@ -2110,7 +2110,7 @@
         "message": "Tälle pelille on saatavilla päivitys, haluatko asentaa sen nyt?",
         "title": "Peli vaatii päivityksen"
       },
-      "wineprefix": "Valitse WinePrefix-kansio",
+      "wineprefix": "Valitse Wine-prefixin kansio",
       "yes": "KYLLÄ",
       "close": "Sulje",
       "warning": {
@@ -2272,7 +2272,7 @@
         "title": "Huijauksenesto rikki/evätty",
         "install_anyway": "Kyllä (ymmärrän että moninpeliominaisuudet eivät tule toimimaan)",
         "multiplayer_message": "Huijaukseneston tuki on rikki tai evätty. Peli voi käynnistyä mutta moninpeliominaisuudet eivät tule toimimaan. Haluatko asentaa pelin tästä huolimatta?",
-        "disabled_installation": "Tämä peli käyttää huijauksenestojärjestelmää joka ei ole yhteensopiva käyttöjärjestelmäsi kanssa, tai pelinkehittäjät eivät ole aktivoineet sitä. Tämä tarkoittaa, että moninpeliominaisuudet eivät toimi, etkä sinä (tai Zero-tiimi) voi asialle mitään.<br /><br />Asentaaksesi tämän pelin jokatapauksessa, mene asetuksiin, sieltä lisäasetuksiin ja salli niiden pelien asennus joissa huijauksenesto on rikki tai muutoin estetty.<br /><br />Huomaa, että tähän ei ole ratkaisua ja saatat saada peliin pelikiellon.",
+        "disabled_installation": "Tämä peli käyttää huijauksenestojärjestelmää joka ei ole yhteensopiva käyttöjärjestelmäsi kanssa, tai pelinkehittäjät eivät ole aktivoineet sitä. Tämä tarkoittaa, että moninpeliominaisuudet eivät toimi, etkä sinä (tai Zero-tiimi) voi asialle mitään.<br /><br />Asentaaksesi tämän pelin jokatapauksessa, mene asetuksiin, sieltä Edistyneet-osioon ja salli niiden pelien asennus joissa huijauksenesto on rikki tai muutoin estetty.<br /><br />Huomaa, että tähän ei ole ratkaisua ja saatat saada peliin pelikiellon.",
         "ok": "OK"
       },
       "flatpak-path-not-writtable": "Virhe: hiekkalaatikolla ei ole pääsyä tähän polkuun, tietoja menetetään.",
@@ -2282,7 +2282,7 @@
         "components": "Osat",
         "dlcs": "DLC:t"
       },
-      "free": "ilmainen",
+      "free": "vapaana",
       "humble-windows-warning": {
         "continue": "Jatka",
         "continue-no-again": "Jatka äläkä näytä uudelleen",
@@ -2353,10 +2353,10 @@
       "title": "Valitse asennettavat komponentit"
     },
     "setting": {
-      "warn-use-shared-wine-config": "Käytä tätä vaihtoehtoa vain, jos tiedät, mitä olet tekemässä.<br/>Saman prefiksin käyttäminen useissa peleissä voi aiheuttaa ongelmia, jos niiden riippuvuudet eivät ole yhteensopivia.",
+      "warn-use-shared-wine-config": "Käytä tätä vaihtoehtoa vain, jos tiedät, mitä olet tekemässä.<br />Saman prefixin käyttäminen useissa peleissä voi aiheuttaa ongelmia, jos niiden riippuvuudet eivät ole yhteensopivia.",
       "show-wine-settings": "Näytä Wine-asetukset",
-      "use-shared-wine-config": "Käytä jaettua Wine-prefiksiä",
-      "winecrossoverbottle": "CrossOver-pullo"
+      "use-shared-wine-config": "Käytä jaettua Wine-prefixiä",
+      "winecrossoverbottle": "CrossOver-säiliö"
     },
     "sideload": {
       "field": {
@@ -2552,15 +2552,15 @@
       "moving-short": "Siirretään",
       "delisted": "Poistettu myynnistä",
       "moving-preparing": "Valmistellaan",
-      "paused": "Keskeytetty",
+      "paused": "Tauotettu",
       "removed": "Poistettu"
     },
     "submenu": {
       "addShortcut": "Lisää pikakuvake",
       "addToSteam": "Lisää Steamiin",
       "change": "Vaihda asennussijaintia",
-      "disableEosOverlay": "Poista EOS-päällys käytöstä",
-      "enableEosOverlay": "Ota EOS-päällys käyttöön",
+      "disableEosOverlay": "Poista EOS-peittokuva käytöstä",
+      "enableEosOverlay": "Ota EOS-peittokuva käyttöön",
       "move": "Siirrä peli",
       "protondb": "Tarkista yhteensopivuus",
       "removeFromSteam": "Poista Steamista",
@@ -2662,7 +2662,7 @@
       "launch-via": "Käynnistyy ohjelmalla {{launcher}}",
       "loading": "Tutkitaan prefixiä…",
       "missing": {
-        "banner": "Yhä Zero-kirjastossasi, mutta ei enää asennettuna käynnistimellä {{launcher}}:",
+        "banner": "Yhä Zero-kirjastossasi, mutta ei enää asennettuna ohjelmassa {{launcher}}:",
         "confirm-message": "Nämä pelit poistettiin käynnistimestä {{launcher}}, mutta ne ovat yhä Zero-kirjastossasi:",
         "confirm-title": "Poistetaanko Zerosta?",
         "failed": "Pelejä ei voitu poistaa Zerosta: {{error}}",

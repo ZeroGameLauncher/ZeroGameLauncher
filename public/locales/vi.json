@@ -4,7 +4,7 @@
       "all_tiles_in_color": "Hiển thị tất cả các ô trò chơi có màu",
       "fonts": "Phông Chữ",
       "title": "Khả Năng Tiếp Cận",
-      "zoom": "Phóng",
+      "zoom": "Thu phóng",
       "actions_font_family_default": "Họ Phông Chữ Hành Động (Mặc Định: {{fontFamily}})",
       "content_font_family_default": "Họ Phông Chữ Nội Dung (Mặc Định: {{fontFamily}})",
       "disable_animations": "Tắt hoạt ảnh UI",
@@ -55,10 +55,10 @@
         "title": "Đã xoá bộ nhớ đệm"
       },
       "choose": "Chọn",
-      "choose-egs-prefix": "Tiền tố nơi EGS được cài đặt",
-      "choose-gogdl-binary": "Chọn GOGDL Binary (cần khởi động lại)",
-      "choose-legendary-binary": "Chọn Legendary binary",
-      "customWine": "Chọn Wine hoặc Proton binary",
+      "choose-egs-prefix": "Chọn prefix nơi EGS được cài đặt",
+      "choose-gogdl-binary": "Chọn tệp thực thi GOGDL (cần khởi động lại)",
+      "choose-legendary-binary": "Chọn tệp thực thi Legendary",
+      "customWine": "Chọn tệp thực thi Wine hoặc Proton",
       "default-install-path": "Chọn Đường Dẫn Cài Mặc Định",
       "default-steam-path": "Đường dẫn Steam.",
       "downloadNow": "Tải xuống ngay bây giờ",
@@ -73,7 +73,7 @@
           "message": "Thông tin đăng nhập của bạn đã hết hạn, vui lòng đăng xuất và đăng nhập lại."
         },
         "cx-bottle-not-found": {
-          "message": "CrossOver Bottle \"{{bottle_name}}\" không tồn tại, không thể khởi chạy!",
+          "message": "CrossOver bottle \"{{bottle_name}}\" không tồn tại, không thể khởi chạy!",
           "title": "Không tìm thấy CrossOver bottle"
         },
         "dxvk": {
@@ -138,7 +138,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Bạn có chắc chắn muốn thiết lập lại Zero không? Thao tác này sẽ xóa tất cả Cài Đặt và Bộ Nhớ Đệm nhưng sẽ không xóa Trò chơi đã cài đặt hoặc thông tin xác thực Epic của bạn.",
+          "message": "Bạn có chắc chắn muốn thiết lập lại Zero không? Thao tác này sẽ xóa tất cả cài đặt và bộ nhớ đệm nhưng không xóa trò chơi đã cài đặt hoặc đăng nhập cửa hàng. Sau đó Zero sẽ khởi động lại.",
           "title": "Đặt Lại Zero"
         }
       },
@@ -178,7 +178,7 @@
         },
         "title": "Cảnh báo",
         "wine-change": {
-          "message": "Chúng tôi không thể tìm thấy phiên bản wine đã chọn để ra mắt tựa game này ({{selectedWine}}). {{newline}} Chúng tôi đã tìm thấy một phiên bản khác, bạn có muốn tiếp tục khởi chạy bằng cách sử dụng {{foundWine}} không?",
+          "message": "Không tìm thấy phiên bản Wine đã chọn để chạy trò chơi này ({{selectedWine}}). {{newline}} Chúng tôi đã tìm thấy một phiên bản khác, bạn có muốn tiếp tục khởi chạy bằng {{foundWine}} không?",
           "title": "Không tìm thấy Wine!"
         },
         "sideload": {
@@ -188,7 +188,7 @@
           }
         },
         "rosetta": {
-          "message": "Zero cần Rosetta để chạy đúng trên macOS với chip Apple Silicon. Vui lòng cài đặt nó từ thiết bị đầu cuối macOS bằng lệnh sau: \"softwareupdate --install-rosetta\" và khởi động lại Zero.",
+          "message": "Zero cần Rosetta để chạy đúng trên macOS với chip Apple Silicon. Vui lòng cài đặt nó từ Terminal của macOS bằng lệnh sau: \"softwareupdate --install-rosetta\" và khởi động lại Zero.",
           "title": "Không tìm thấy Rosetta"
         },
         "itchio": {
@@ -204,7 +204,7 @@
       "wineprefix": "Chọn thư mục WinePrefix",
       "yes": "CÓ",
       "dontShowAgain": "Không hiển thị lại",
-      "choose-nile-binary": "Chọn Nile binary",
+      "choose-nile-binary": "Chọn tệp thực thi Nile",
       "apply": "Áp dụng",
       "choose-aurelia-binary": "Chọn tệp thực thi Aurelia",
       "move": {
@@ -401,10 +401,10 @@
       "show_free_only": "Miễn phí"
     },
     "help": {
-      "amdfsr": "FSR của AMD giúp tăng tốc độ khung hình bằng cách nâng cấp độ phân giải thấp hơn ở Chế độ toàn màn hình. Chất lượng hình ảnh tăng từ 5 lên 1 với cái giá phải trả là hiệu suất bị giảm nhẹ. Việc kích hoạt có thể cải thiện hiệu suất.",
+      "amdfsr": "FSR 1.0 toàn màn hình của AMD chỉ hoạt động với GE-Proton/TKG trên X11. Tính năng này không có trong Valve Proton hay Wine gốc và không tương thích với Wine-Wayland.",
       "custom_themes_wiki": "Kiểm tra Wiki để biết thêm chi tiết về cách thêm chủ đề tùy chỉnh. Bấm vào đây.",
-      "dxvk": "DXVK là lớp dịch thuật dựa trên Vulkan dành cho các trò chơi DirectX 9, 10 và 11. Việc kích hoạt có thể cải thiện khả năng tương thích. Có thể gây ra sự cố đặc biệt đối với các trò chơi DirectX cũ hơn.",
-      "esync": "Esync nhằm mục đích giảm chi phí sử dụng wineserver trong các trò chơi sử dụng nhiều CPU. Việc kích hoạt có thể cải thiện hiệu suất.",
+      "dxvk": "DXVK là lớp chuyển đổi dựa trên Vulkan dành cho các trò chơi DirectX 9, 10 và 11. Việc bật có thể cải thiện khả năng tương thích. Có thể gây ra sự cố, đặc biệt với các trò chơi DirectX cũ hơn.",
+      "esync": "Esync chỉ cần cho Proton 10 và các bản Wine tùy chỉnh cũ hơn. Nó đã bị gỡ khỏi Proton 11 và Wine gốc bỏ qua nó.",
       "game_language": {
         "fallback": "Để trống để sử dụng ngôn ngữ của Zero.",
         "in_game_config": "Không phải trò chơi nào cũng hỗ trợ cấu hình này, một số có cài đặt ngôn ngữ trong trò chơi.",
@@ -419,17 +419,17 @@
         "part6": " được gọi sau lệnh khởi chạy, ví dụ: ",
         "part7": " để bỏ qua trình khởi chạy trong một số trò chơi, v.v."
       },
-      "preferSystemLibs": "Các phiên bản Wine tùy chỉnh (Wine-GE, Wine-Lutris) được cung cấp cùng với các phần phụ thuộc vào thư viện của chúng. Bằng cách bật tùy chọn này, các thư viện đã vận chuyển này sẽ bị bỏ qua và thay vào đó Wine sẽ tải các thư viện hệ thống. Cảnh báo! Các vấn đề có thể xảy ra nếu sự phụ thuộc không được đáp ứng.",
+      "preferSystemLibs": "Các phiên bản Wine tùy chỉnh (Wine-GE, Wine-Lutris) đi kèm các thư viện phụ thuộc của chúng. Khi bật tùy chọn này, các thư viện đi kèm sẽ bị bỏ qua và Wine sẽ tải thư viện hệ thống. Cảnh báo! Có thể xảy ra sự cố nếu thiếu phần phụ thuộc.",
       "steam_path": {
         "info": "Đường dẫn này cho phép Zero xác định phiên bản Proton Steam sử dụng để thêm các trò chơi không phải Steam vào Steam."
       },
       "sync": {
         "part1": "Zero cố gắng đoán đúng thư mục lưu và điều này sẽ có tác dụng trong phần lớn các trường hợp. Trong trường hợp thư mục sai, hãy sử dụng hộp ghi đè để thay đổi.",
-        "part2": "Trong trường hợp bạn thay đổi thư mục tiền tố cho Wine hoặc Proton, bạn sẽ cần kiểm tra lại đường dẫn vì Proton sử dụng tiền tố (/pfx) và tên người dùng (steamuser) khác. Vì vậy, bạn có thể đơn giản xóa đường dẫn hiện tại ra khỏi trang cài đặt đồng bộ hóa và quay lại để Zero đoán thư mục một lần nữa với tiền tố phù hợp.",
-        "part3": "Đồng Bộ Hóa Thủ Công: Chọn Tải Xuống để tải xuống các trò chơi đã lưu được lưu trữ trên Đám Mây. Tải lên để tải những cái cục bộ lên đám mây. Buộc Tải Xuống và Buộc Tải Lên sẽ bỏ qua phiên bản cục bộ hoặc trên đám mây.",
-        "part4": "Đồng Bộ Hóa Tự Động Lưu sẽ đồng bộ các bản sao lưu mỗi lần bạn bắt đầu và kết thúc chơi game."
+        "part2": "Nếu bạn đổi thư mục prefix cho Wine hoặc Proton, bạn cần kiểm tra lại đường dẫn vì Proton dùng prefix (/pfx) và tên người dùng (steamuser) khác. Bạn có thể xóa đường dẫn hiện tại, rời trang cài đặt đồng bộ rồi quay lại để Zero đoán lại thư mục với đúng prefix.",
+        "part3": "Đồng bộ thủ công: chọn Tải Xuống để tải các bản lưu trên đám mây về. Chọn Tải Lên để đưa các bản lưu cục bộ lên đám mây. Buộc Tải Xuống và Buộc Tải Lên sẽ bỏ qua phiên bản cục bộ hoặc trên đám mây.",
+        "part4": "Tự động đồng bộ sẽ đồng bộ các bản lưu mỗi lần bạn bắt đầu và kết thúc chơi."
       },
-      "vkd3d": "VKD3D là lớp dịch dựa trên Vulkan dành cho trò chơi DirectX 12. Việc kích hoạt có thể cải thiện đáng kể khả năng tương thích. Không có tác dụng với các game DirectX cũ hơn, nó yêu cầu DXVK.",
+      "vkd3d": "VKD3D là lớp chuyển đổi dựa trên Vulkan dành cho trò chơi DirectX 12. Việc bật có thể cải thiện đáng kể khả năng tương thích. Không có tác dụng với các trò chơi DirectX cũ hơn, chúng cần DXVK.",
       "wine": {
         "part1": "Zero tìm kiếm các phiên bản Wine, Proton và CrossOver trong các thư mục sau:",
         "part2": "Đối với những nơi khác, hãy sử dụng liên kết tượng trưng đến một trong các thư mục này"
@@ -474,8 +474,8 @@
         "hdr": "Yêu cầu gamescope bật đầu ra HDR. Màn hình, trình tổng hợp và trò chơi đều phải hỗ trợ HDR.",
         "windowType": "Cách gamescope hiển thị cửa sổ trò chơi."
       },
-      "wine-wayland": "Trình điều khiển thử nghiệm Wine-Wayland cho phép trò chơi chạy nguyên bản theo giao thức hiển thị Wayland. Việc kích hoạt có thể làm hỏng một số trò chơi.",
-      "WoW64": "Chế độ Wine WoW64 cho phép các trò chơi Windows 32 bit chạy trên Wine 64 bit. Việc kích hoạt có thể cải thiện hiệu suất nhưng cũng có thể làm hỏng các trò chơi 32 bit cũ hơn.",
+      "wine-wayland": "Trình điều khiển Wine-Wayland cho phép trò chơi chạy trực tiếp trên giao thức hiển thị Wayland. Tính năng này vẫn đang thử nghiệm và có thể gây lỗi ở một số trò chơi. GE-Proton và Proton-CachyOS dùng PROTON_ENABLE_WAYLAND, còn Valve Proton có thể bỏ qua.",
+      "WoW64": "Chế độ WoW64 mới chạy trò chơi Windows 32-bit trong Wine prefix 64-bit mà không cần thư viện 32-bit của hệ thống. Wine 11 hỗ trợ đầy đủ, còn với Proton vẫn phải tự bật.",
       "aureliaLinuxRuntime": "Aurelia chạy trò chơi Steam trong container mà Steam sẽ dùng. Chọn runtime khác, hoặc không chọn để chạy trực tiếp trên hệ thống. Áp dụng từ lần khởi chạy sau.",
       "backupSaves": "Bản sao lưu là dạng tăng dần và được lưu trong thư mục Saves_Backup tại đường dẫn cài đặt mặc định",
       "custom_themes_path": "Không dùng tệp CSS từ nguồn không đáng tin.",
@@ -510,7 +510,7 @@
       "help": "Trợ Giúp",
       "wine-path": "Đường Dẫn Wine",
       "wine-repfix": {
-        "message": "Wine sử dụng cái được gọi là WINEPREFIX để đóng gói các ứng dụng Windows. Tiền tố này chứa các tệp cấu hình Wine và bản sao phân cấp tệp của C: (đĩa chính trên HĐH Windows). Trong quá trình tái tạo ổ C: này, các tệp lưu trò chơi của bạn và các tệp phụ thuộc được cài đặt qua winetricks sẽ được lưu trữ."
+        "message": "Wine sử dụng cái được gọi là WINEPREFIX để đóng gói các ứng dụng Windows. Prefix này chứa các tệp cấu hình Wine và bản sao cấu trúc tệp của ổ C: (ổ đĩa chính trên Windows). Trong bản sao ổ C: này có các tệp lưu trò chơi của bạn và các phần phụ thuộc được cài qua winetricks."
       },
       "wine-path-invalid": "Đường Dẫn Wine không hợp lệ, vui lòng chọn một đường dẫn khác.",
       "wine-path-none-found": "Không tìm thấy phiên bản Wine nào, hãy tải xuống một phiên bản từ Trình Quản Lý Wine",
@@ -554,7 +554,7 @@
       "old-mac": "Phiên bản macOS của bạn là {{version}}. Cần có macOS 12 hoặc mới hơn để đăng nhập.",
       "logout_confirm": {
         "message": "Xác nhận đăng xuất khỏi {{store}}?",
-        "title": "Đăng xuất"
+        "title": "Đăng xuất?"
       },
       "title_amazon": "Trò Chơi Amazon",
       "browse_store": "Duyệt cửa hàng",
@@ -614,7 +614,7 @@
       "moved": "Đã Di Chuyển Xong",
       "moving": "Đang Di Chuyển Trò Chơi",
       "refresh": {
-        "error": "Không thể tìm nạp các bản phát hành từ thượng nguồn, có thể do các hạn chế của API Github! Hãy thử lại sau."
+        "error": "Không thể tải danh sách bản phát hành, có thể do giới hạn của API GitHub! Hãy thử lại sau."
       },
       "uninstalled": "Đã gỡ cài đặt",
       "update": {
@@ -652,11 +652,11 @@
           "space_in_key": "Tên biến không được chứa dấu cách",
           "duplicate_key": "Đã có biến với tên này"
         },
-        "example": "KHÔNG bao gồm dấu \"=\", ví dụ: đối với cài đặt như \"MY_FLAG=123\", hãy đặt MY_FLAG trong TÊN và 123 trong VALUE.",
+        "example": "KHÔNG bao gồm dấu \"=\", ví dụ: đối với cài đặt như \"MY_FLAG=123\", hãy đặt MY_FLAG trong TÊN và 123 trong GIÁ TRỊ.",
         "info": "Đặt các biến môi trường để thêm vào lệnh.",
         "add_new": "Thêm biến mới",
         "bulk_edit": "Chỉnh sửa hàng loạt",
-        "bulk_edit_error": "Một số biến không đúng. Hãy kiểm tra mọi dòng đều theo dạng KEY=VALUE.",
+        "bulk_edit_error": "Một số biến không đúng. Hãy kiểm tra mọi dòng đều theo dạng TÊN=GIÁ TRỊ.",
         "clear_all_confirm": "Bạn có chắc muốn xóa mọi biến môi trường không?"
       },
       "gameargs": {
@@ -671,9 +671,9 @@
       "wrapper": {
         "args": "Đối Số",
         "arguments_example": "Ví dụ về đối số: --arg; --extra-file=\"đường dẫn tập tin/với/dấu cách\"",
-        "placeHolderKey": "Wrapper Mới",
-        "placeHolderValue": "Đối Số Wrapper",
-        "title": "Lệnh Wrapper:",
+        "placeHolderKey": "Trình bao bọc mới",
+        "placeHolderValue": "Đối số của trình bao bọc",
+        "title": "Lệnh của trình bao bọc:",
         "exe": "Trình bao bọc"
       },
       "gamescope": {
@@ -703,14 +703,14 @@
     },
     "Other": "Khác",
     "placeholder": {
-      "alt-gogdl-bin": "Sử dụng GOGDL binary tích hợp sẵn...",
-      "alt-legendary-bin": "Sử dụng Legendary binary tích hợp sẵn...",
+      "alt-gogdl-bin": "Đang dùng tệp thực thi GOGDL tích hợp sẵn...",
+      "alt-legendary-bin": "Đang dùng tệp thực thi Legendary tích hợp sẵn...",
       "custom_themes_path": "Chọn đường dẫn tìm file CSS tùy chỉnh",
       "dxvkfpsvalue": "Giá trị nguyên dương (ví dụ: 30, 60, ...)",
-      "egs-prefix": "Tiền tố nơi EGS được cài đặt",
-      "prefered_language": "Mã 2 ký tự (tức là: \"en\" hoặc \"fr\")",
-      "alt-nile-bin": "Sử dụng Nile binary tích hợp sẵn...",
-      "alt-aurelia-bin": "Sử dụng Aurelia binary tích hợp sẵn...",
+      "egs-prefix": "Prefix nơi EGS được cài đặt",
+      "prefered_language": "Mã 2 hoặc 4 ký tự (ví dụ: “fr” hoặc “pt-BR”)",
+      "alt-nile-bin": "Đang dùng tệp thực thi Nile tích hợp sẵn...",
+      "alt-aurelia-bin": "Đang dùng tệp thực thi Aurelia tích hợp sẵn...",
       "umuGameId": "Để trống để dùng giá trị từ cơ sở dữ liệu UMU"
     },
     "platforms": {
@@ -741,23 +741,23 @@
       "adddesktopshortcuts": "Tự động thêm lối tắt trên màn hình",
       "addgamestostartmenu": "Thêm trò chơi vào start menu tự động",
       "addgamestosteam": "Thêm trò chơi vào Steam tự động",
-      "alt-gogdl-bin": "Chọn một GOGDL Binary thay thế để sử dụng",
-      "alt-legendary-bin": "Chọn một Legendary Binary thay thế",
-      "autodxvk": "Tự Động Cài Đặt/Cập Nhật DXVK trên Tiền Tố",
+      "alt-gogdl-bin": "Chọn tệp thực thi GOGDL khác để sử dụng",
+      "alt-legendary-bin": "Chọn tệp thực thi Legendary khác để sử dụng",
+      "autodxvk": "Tự Động Cài Đặt/Cập Nhật DXVK trên Prefix",
       "autosync": "Tự Động Đồng Bộ Tệp Lưu",
-      "autovkd3d": "Tự Động Cài Đặt/Cập Nhật VKD3D trên Tiền Tố",
+      "autovkd3d": "Tự Động Cài Đặt/Cập Nhật VKD3D trên Prefix",
       "change-target-exe": "Chọn một EXE thay thế để chạy",
       "crossover-version": "Phiên Bản Crossover/Wine",
       "custom_themes_path": "Đường Dẫn Chủ Đề Tùy Chỉnh",
       "customWineProton": "Đường Dẫn Wine/Proton Tùy Chọn",
       "default-install-path": "Đường Dẫn Cài Đặt Mặc Định",
       "default-steam-path": "Đường dẫn Steam mặc định",
-      "defaultWinePrefix": "Đặt Thư Mục cho Tiền Tố Wine mới",
-      "disable_controller": "Tắt điều hướng Zero bằng bộ điều khiển",
+      "defaultWinePrefix": "Đặt Thư Mục cho Wine Prefix Mới",
+      "disable_controller": "Tắt điều hướng Zero bằng tay cầm",
       "discordRPC": "Bật Discord Rich Presence",
       "download-no-https": "Tải xuống trò chơi không có HTTPS (hữu ích cho CDN, ví dụ: LanCache)",
       "egs-sync": "Đồng bộ hóa với Epic Games đã cài đặt",
-      "enableFSRHack": "Bật FSR Hack (Phiên bản Wine cần hỗ trợ)",
+      "enableFSRHack": "Wine FSR 1 (fshack, chỉ X11)",
       "eosOverlay": {
         "cancelInstall": "Hủy",
         "checkForUpdates": "Kiểm tra các bản cập nhật",
@@ -779,10 +779,10 @@
         "updating": "Đang Cập Nhật...",
         "description": "Lớp phủ trong trò chơi của Epic, một số trò chơi Epic cần để dùng bạn bè và thành tích"
       },
-      "esync": "Bật Esync",
+      "esync": "Bật Esync (cũ)",
       "exit-to-tray": "Thoát vào Khay Hệ Thống",
       "FsrSharpnessStrenght": "Độ Sắc Nét Của FSR",
-      "fsync": "Bật Fsync",
+      "fsync": "Dùng Fsync dự phòng",
       "gamemode": "Sử Dụng GameMode (Cần cài đặt Feral Game Mode)",
       "hideChangelogsOnStartup": "Không hiển thị nhật ký thay đổi khi Khởi Động",
       "language": "Chọn ngôn ngữ ứng dụng",
@@ -809,7 +809,7 @@
             "title": "Tải lên hoàn tất"
           },
           "error": {
-            "content": "Không thể tải lên tệp nhật ký. Kiểm tra nhật ký tổng quan của Zero để biết chi tiết",
+            "content": "Không thể tải lên tệp nhật ký. Kiểm tra nhật ký chung của Zero để biết chi tiết",
             "title": "Tải lên không thành công",
             "manual_upload": "Nhấp nút hiện tệp nhật ký trong thư mục rồi tự tải tệp \"launch.log\" lên một dịch vụ chia sẻ tệp."
           },
@@ -826,7 +826,7 @@
           }
         },
         "descriptiveNames": {
-          "app": "Tổng Quan Nhật Ký Zero",
+          "app": "Nhật ký chung của Zero",
           "game-log": "Nhật ký trò chơi của {{gameTitle}}",
           "gog": "Nhật ký GOG",
           "legendary": "Nhật ký Epic Games / Legendary",
@@ -853,19 +853,19 @@
         "title": "Đồng Bộ Tệp Lưu Thủ Công",
         "upload": "Tải Lên"
       },
-      "maxworkers": "Số Luồng Tối Đa khi tải xuống",
+      "maxworkers": "Số tiến trình tối đa khi tải xuống",
       "minimize-on-launch": "Thu Nhỏ Zero Sau Khi Khởi Chạy Trò Chơi",
       "offlinemode": "Chạy Trò Chơi Ngoại Tuyến",
       "prefered_language": "Ngôn Ngữ Ưa Thích (Mã Ngôn Ngữ)",
       "preferSystemLibs": "Ưu tiên thư viện hệ thống",
       "runexe": {
-        "title": "Chạy EXE trên Tiền Tố",
+        "title": "Chạy EXE trên Prefix",
         "description": "Chạy bất kỳ chương trình nào trong prefix này, ví dụ trình cài đặt"
       },
       "savefolder": {
-        "not-found": "Không tìm thấy thư mục lưu, vui lòng chọn thủ công (bấm để thử lại)",
+        "not-found": "Không tìm thấy thư mục lưu, vui lòng chọn thủ công",
         "placeholder": "Chọn thư mục lưu trò chơi chính xác",
-        "warning": "Vui lòng kiểm tra lại xem đường dẫn có đúng không (click để thử lại)",
+        "warning": "Vui lòng kiểm tra lại xem đường dẫn có đúng không",
         "detect-failed": "Không thể tự phát hiện thư mục lưu. Hãy chọn bên dưới hoặc xem nhật ký Zero để biết chi tiết.",
         "retry": "Phát hiện lại",
         "title": "Thư mục lưu"
@@ -880,8 +880,8 @@
       "disable_logs": "Tắt Nhật Ký",
       "addgamestoapplications": "Tự động thêm trò chơi vào Ứng Dụng",
       "showMetalOverlay": "Hiển thị overlay thống kê",
-      "alt-nile-bin": "Chọn một Nile Binary Thay Thế",
-      "autodxvknvapi": "Tự Động Cài Đặt/Cập Nhật DXVK-NVAPI trên Tiền Tố",
+      "alt-nile-bin": "Chọn tệp thực thi Nile khác để sử dụng",
+      "autodxvknvapi": "Tự Động Cài Đặt/Cập Nhật DXVK-NVAPI trên Prefix",
       "msync": "Bật Msync",
       "advertiseAvxForRosetta": "Thông báo hỗ trợ AVX cho Rosetta",
       "after-launch-script-path": "Chọn kịch bản để chạy sau khi thoát trò chơi",
@@ -915,7 +915,7 @@
         "enableLimiter": "Bật Giới Hạn FPS",
         "enableUpscaling": "Cho Phép Nâng Cấp Hình Ảnh",
         "missingMsg": "Chúng tôi không thể tìm thấy gamescope trên PATH. Cài đặt nó hoặc thêm nó vào PATH.",
-        "warningFlatpak": "Chúng tôi không thể tìm thấy phiên bản tương thích của Gamescope. Cài đặt gói Flatpak của Gamescope với thời gian chạy {{runtimeVersion}} và khởi động lại Zero.",
+        "warningFlatpak": "Không tìm thấy phiên bản tương thích của Gamescope. Cài đặt gói Flatpak của Gamescope với runtime {{runtimeVersion}} và khởi động lại Zero.",
         "enableHDR": "Bật HDR",
         "additionalOptionsDocs": "Xem tài liệu của gamescope",
         "additionalOptionsWarning": "Các tùy chọn được chuyển nguyên trạng cho gamescope. Tùy chọn không hợp lệ có thể khiến trò chơi không khởi chạy.",
@@ -943,7 +943,7 @@
       "WoW64": "Kích hoạt WoW64 (Thử nghiệm)",
       "scripts": "Kịch bản",
       "steamRuntime": {
-        "label": "Sử dụng Steam Runtime",
+        "label": "Steam runtime (trò chơi Linux)",
         "defaultLabel": "Runtime Steam mặc định (trò chơi Linux)",
         "noRuntimeOption": "Không (chạy trực tiếp trên hệ thống)"
       },
@@ -952,7 +952,7 @@
         "selectExe": "Chọn file EXE",
         "running": "Đang chạy..."
       },
-      "alt-aurelia-bin": "Chọn Aurelia binary thay thế để sử dụng",
+      "alt-aurelia-bin": "Chọn tệp thực thi Aurelia khác để sử dụng",
       "aurelia-idle-timeout-never": "Không Bao Giờ",
       "adddesktopshortcuts-description": "Tạo lối tắt trên màn hình nền mỗi khi cài một trò chơi.",
       "addgamestoapplications-description": "Tạo lối tắt ứng dụng mỗi khi cài một trò chơi.",
@@ -1151,7 +1151,7 @@
       "winecfg": {
         "description": "Mở bảng cấu hình Wine cho prefix này"
       },
-      "winecrossoverbottle": "Chai CrossOver",
+      "winecrossoverbottle": "CrossOver bottle",
       "wineprefix-save-warning": "Đổi Wine prefix hoặc phiên bản Wine/Proton có thể khiến Zero mất dấu nơi lưu của trò chơi này. Hãy kiểm tra thẻ bản lưu đám mây trước khi khởi chạy.",
       "winetricks": {
         "description": "Cài thư viện và thành phần Windows vào prefix này"
@@ -1199,7 +1199,7 @@
       "default_hint": "Những thay đổi trong phần này chỉ áp dụng làm giá trị mặc định khi cài đặt trò chơi. Nếu bạn muốn thay đổi cài đặt của trò chơi đã cài đặt, hãy sử dụng nút Cài đặt trong trang trò chơi.",
       "eacRuntime": {
         "gameModeRequired": {
-          "message": "Cần có GameMode để thời gian chạy EAC hoạt động trên Flatpak. Bạn có muốn kích hoạt nó bây giờ không?",
+          "message": "Cần có GameMode để EAC Runtime hoạt động trên Flatpak. Bạn có muốn bật nó bây giờ không?",
           "title": "Yêu cầu GameMode"
         },
         "installing": "Đang cài đặt EAC Runtime...",
@@ -1208,7 +1208,7 @@
       },
       "gameMode": {
         "eacRuntimeEnabled": {
-          "message": "Thời gian chạy EAC được bật, thời gian chạy này sẽ không hoạt động chính xác nếu không có GameMode. Bạn có muốn tắt EAC Runtime và GameMode không?",
+          "message": "EAC Runtime đang bật nhưng sẽ không hoạt động đúng nếu không có GameMode. Bạn có muốn tắt EAC Runtime và GameMode không?",
           "title": "Đã bật EAC runtime"
         }
       },
@@ -1284,7 +1284,7 @@
         "searchMsg": "Đang tìm tệp thực thi gamescope."
       },
       "offline": {
-        "warning": "Trò chơi này không cho phép chế độ ngoại tuyến một cách rõ ràng, hãy tự chịu rủi ro khi bật chế độ này. Trò chơi có thể không hoạt động."
+        "warning": "Trò chơi này không chính thức cho phép chế độ ngoại tuyến, hãy tự chịu rủi ro khi bật. Trò chơi có thể không hoạt động."
       },
       "launchOptions": "Tùy chọn khởi chạy",
       "section": {
@@ -1406,7 +1406,7 @@
     },
     "toolbox": {
       "settings": {
-        "wineprefix": "Chọn Thư Mục cho Tiền Tố Wine mới"
+        "wineprefix": "Chọn Thư Mục cho Wine Prefix Mới"
       }
     },
     "tooltip": {
@@ -1525,7 +1525,7 @@
           "intro": "Chào mừng đến với Zero! Thanh bên này chứa tất cả các tùy chọn điều hướng để khám phá ứng dụng."
         },
         "welcomeTitle": "Chào mừng đến Zero!",
-        "generalTitle": "Chung",
+        "generalTitle": "Tổng quan",
         "general": "Mục \"Tổng quan\" chứa thư viện, cửa hàng (gồm đăng nhập), trò chơi miễn phí & ưu đãi, tải xuống và cài đặt Zero, với \"Thoát\" ở dưới cùng.",
         "versionTitle": "Phiên bản và trợ giúp"
       },
@@ -2032,7 +2032,7 @@
         "message": "Việc này có thể mất nhiều thời gian, bạn có chắc không?",
         "path": "Chọn nơi bạn muốn di chuyển",
         "title": "Di Chuyển Cài Đặt Trò Chơi",
-        "steam-close": "Hãy đóng Steam nếu đang chạy. Steam chỉ khởi động lại nếu trước đó đang chạy.",
+        "steam-close": "Steam sẽ được đóng nếu đang chạy. Steam chỉ khởi động lại nếu trước đó đang chạy.",
         "steam-destination": "Đích đến",
         "steam-no-destination": "Không có thư mục thư viện Steam nào khác để chuyển trò chơi. Hãy thêm ổ đĩa trong Steam trước.",
         "steam-confirm": "Di chuyển",
@@ -2072,11 +2072,11 @@
         "stopKeepFiles": "Dừng và giữ tệp"
       },
       "uninstall": {
-        "checkbox": "Xóa tiền tố: {{prefix}}{{newLine}}Lưu ý: Thao tác này không thể hoàn tác và cũng sẽ xóa các tệp lưu chưa được sao lưu.",
+        "checkbox": "Xóa prefix: {{prefix}}{{newLine}}Lưu ý: Thao tác này không thể hoàn tác và cũng sẽ xóa các tệp lưu chưa được sao lưu.",
         "message": "Bạn có chắc muốn gỡ cài đặt \"{{title}}\" không?",
         "settingcheckbox": "Xóa cài đặt và xóa nhật ký{{newLine}}Lưu ý: Thao tác này không thể hoàn tác được. Mọi cài đặt đã sửa đổi sẽ bị lãng quên và nhật ký sẽ bị xóa.",
         "title": "Gỡ Cài Đặt",
-        "prefix_warning": "Tiền tố Wine cho trò chơi này là tiền tố mặc định. Nếu bạn thực sự muốn xóa nó, bạn phải thực hiện thủ công.",
+        "prefix_warning": "Wine prefix của trò chơi này là prefix mặc định. Nếu bạn thực sự muốn xóa nó, bạn phải thực hiện thủ công.",
         "dlc": "Bạn có muốn gỡ cài đặt \"{{title}}\" (DLC) không?",
         "gameIsRunning": "{{title}} đang chạy. Đóng trò chơi để gỡ cài đặt nó.",
         "cannotUninstallEpic": "Không thể gỡ cài đặt trò chơi Epic trong khi một trò chơi Epic khác đang được cài đặt.",
@@ -2260,7 +2260,7 @@
         "ariaLabel": "Các mục cài đặt",
         "components": "Thành phần"
       },
-      "free": "miễn phí",
+      "free": "trống",
       "humble-windows-warning": {
         "continue": "Tiếp tục",
         "continue-no-again": "Tiếp tục và không hiện lại",
@@ -2328,10 +2328,10 @@
       "title": "Chọn các thành phần cần Cài Đặt"
     },
     "setting": {
-      "winecrossoverbottle": "Chai CrossOver",
+      "winecrossoverbottle": "CrossOver bottle",
       "show-wine-settings": "Hiển thị cài đặt Wine",
-      "use-shared-wine-config": "Sử dụng tiền tố Wine được chia sẻ",
-      "warn-use-shared-wine-config": "Chỉ sử dụng tùy chọn này nếu bạn biết mình đang làm gì.<br />Việc chia sẻ cùng một tiền tố cho nhiều trò chơi có thể gây ra sự cố nếu phần phụ thuộc của chúng không tương thích."
+      "use-shared-wine-config": "Dùng chung Wine prefix",
+      "warn-use-shared-wine-config": "Chỉ sử dụng tùy chọn này nếu bạn biết mình đang làm gì.<br />Dùng chung một prefix cho nhiều trò chơi có thể gây ra sự cố nếu phần phụ thuộc của chúng không tương thích."
     },
     "sideload": {
       "field": {
@@ -2363,7 +2363,7 @@
         "image": "Dán URL của Hình ảnh hoặc chọn một hình ảnh từ máy tính của bạn",
         "title": "Thêm tiêu đề vào Trò Chơi/Ứng Dụng của bạn",
         "url": "Dán URL trò chơi vào đây",
-        "useragent": "Viết tác nhân người dùng tùy chỉnh tại đây để sử dụng trên ứng dụng/trò chơi trình duyệt này",
+        "useragent": "Nhập User Agent tùy chỉnh để dùng cho ứng dụng/trò chơi trình duyệt này",
         "store-app": "Chọn ứng dụng",
         "target": "C:\\Games\\game.exe hoặc uplay://launch/16232/1"
       },

@@ -99,12 +99,12 @@
         },
         "steam": {
           "not-ready": "Steam nie uruchomił się lub nie zalogował, więc gra nie została uruchomiona. Otwórz Steam, zaloguj się i spróbuj ponownie. Możesz też wyłączyć „{{option}}” w ustawieniach.",
-          "running": "Uruchomiono Steama. Zamknij go i spróbuj ponownie bądź zrestartuj Steama, aby pozwolić Zero na zarządzanie skrótami, gdy Steam jest uruchomiony.",
+          "running": "Steam jest uruchomiony. Zamknij go i spróbuj ponownie bądź zrestartuj Steama, aby pozwolić Zero na zarządzanie skrótami, gdy Steam jest uruchomiony.",
           "running-gamemode": "Zanim Zero będzie w stanie zarządzać skrótami Steama na tym urządzeniu, konieczny jest jednorazowy restart Steama. Wykonaj tę czynność i spróbuj ponownie.",
           "language-change": "Nie udało się zmienić języka: {{game}}",
           "language-change-unknown": "Aurelia nie przekazała powodu. Szczegóły znajdują się w logu Steam.",
           "exe-not-found": "W {{path}} nie znaleziono pliku wykonywalnego gry",
-          "no-windows-build": "Ta gra Steam nie ma wpisu uruchamiania Windowsa, aby rozpocząć.",
+          "no-windows-build": "Ta gra Steam nie ma opcji uruchamiania dla Windowsa.",
           "wine-not-ready": "Wine nie jest skonfigurowany poprawnie dla tej gry."
         },
         "executableNotFound": "Nie znaleziono pliku wykonywalnego",
@@ -119,7 +119,7 @@
             "title": "Błąd podczas usuwania gry ze Steama"
           }
         },
-        "steam-running": "Uruchomiono Steama. Zamknij go i spróbuj ponownie.",
+        "steam-running": "Steam jest uruchomiony. Zamknij go i spróbuj ponownie.",
         "steam-platform-switch": {
           "title": "Nie udało się zmienić wersji gry"
         },
@@ -137,7 +137,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Czy na pewno chcesz zresetować Zero? Usunie to wszystkie twoje ustawienia i wyczyści pamięć podręczną, lecz nie usunie zainstalowanych gier i danych logowania Epic.",
+          "message": "Czy na pewno chcesz zresetować Zero? Ta akcja usunie wszystkie ustawienia i pamięć podręczną, ale nie usunie zainstalowanych gier ani danych logowania do sklepów. Zero uruchomi się potem ponownie.",
           "title": "Zresetuj Zero"
         }
       },
@@ -865,9 +865,9 @@
         "description": "Uruchom dowolny plik wykonywalny wewnątrz tego prefiksu, np. instalator"
       },
       "savefolder": {
-        "not-found": "Nie znaleziono folderu z zapisami, wybierz go ręcznie (kliknij, aby spróbować ponownie)",
+        "not-found": "Nie znaleziono folderu z zapisami, wybierz go ręcznie",
         "placeholder": "Wybierz folder zapisu gier",
-        "warning": "Upewnij się, że ścieżka jest poprawna (kliknij, aby spróbować ponownie)",
+        "warning": "Upewnij się, że ścieżka jest poprawna",
         "retry": "Wykryj ponownie",
         "title": "Folder zapisu",
         "detect-failed": "Nie udało się automatycznie wykryć folderu zapisów. Wybierz go ręcznie poniżej lub sprawdź log Zero, aby dowiedzieć się więcej."
@@ -1904,9 +1904,9 @@
         "wine-unavailable": "Niedostępna",
         "allGood": "Wszystkie ścieżki instalacji i wersje Wine znajdują się w tym systemie.",
         "downloadMissing": "Pobierz ponownie wybrane brakujące gry po imporcie",
-        "installedOKHint": "Te gry były zainstalowane na systemie źródłowym i ich foldery wciąż istnieją na tej maszynie — zostaną one zarejestrowane ponownie tak, jak je wyeksportowano.",
+        "installedOKHint": "Te gry były zainstalowane na systemie źródłowym i ich foldery wciąż istnieją na tej maszynie. Zostaną one zarejestrowane ponownie tak, jak je wyeksportowano.",
         "installPathsHint": "Foldery instalacji używane przez te gry nie znajdują się w tym systemie. Pobierz ponownie te gry, które chcesz; niezaznaczone pozycje pozostaną na liście z ich oryginalną (uszkodzoną) ścieżką.",
-        "prefixPathsHint": "Zdecyduj, co zrobić z każdym prefiksem z osobna — zazwyczaj najprościej przełączyć się na domyślny prefiks.",
+        "prefixPathsHint": "Zdecyduj, co zrobić z każdym prefiksem z osobna. Zazwyczaj najprościej przełączyć się na domyślny prefiks.",
         "title": "Biblioteka i system",
         "wineHint": "Te wersje były zainstalowane na systemie źródłowym, ale tu ich nie ma. Wybierz, które pobrać. Wersje, które nie są już dostępne, są wyłączone.",
         "installedOKSummary_one": "Znalezione i gotowe gry ({{count}})",
@@ -1969,9 +1969,9 @@
       "pick-backup": "Wybierz archiwum z kopią Zero",
       "platform-limitations": {
         "paths": "Ścieżki instalacji z innych systemów operacyjnych zazwyczaj są niepoprawne. Być może trzeba będzie przeinstalować zaimportowane gry lub naprawić ich ścieżki w następnych krokach.",
-        "settings": "Ustawienia globalne mogą odnosić się do narzędzi i folderów, które tu nie istnieją — przejrzyj je, zanim nadpiszesz aktualne ustawienia.",
+        "settings": "Ustawienia globalne mogą odnosić się do narzędzi i folderów, które tu nie istnieją. Przejrzyj je, zanim nadpiszesz aktualne ustawienia.",
         "title": "Import między platformami ma ograniczenia",
-        "wine": "Wersje Wine/Protona, ich prefiksy i powiązane ustawienia odnoszą się tylko do Linuksa i macOS-a — są one pomijane na Windowsie.",
+        "wine": "Wersje Wine/Protona, ich prefiksy i powiązane ustawienia odnoszą się tylko do Linuksa i macOS-a. Są one pomijane na Windowsie.",
         "works": "Dane logowania sklepów, biblioteka gier, elementy dodawane ręcznie i własne kategorie działają na każdej platformie."
       },
       "step1": {
@@ -1992,7 +1992,7 @@
         "rollback-hint": "Zapisano migawkę sprzed importu. Możesz go później cofnąć w Ustawieniach > Import/Eksport.",
         "success": "Zastosowano kopię zapasową",
         "wine-busy-hint": "Poczekaj, aż Wine / Proton zakończą instalację",
-        "wine-progress-body": "Poczekaj — przyciski Zrestartuj i Zamknij są wyłączone, dopóki nie skończą się instalować wszystkie wybrane wersje.",
+        "wine-progress-body": "Poczekaj. Przyciski Zrestartuj i Zamknij są wyłączone, dopóki nie skończą się instalować wszystkie wybrane wersje.",
         "wine-progress-title": "Instalowanie wersji Wine / Proton ({{current}}/{{total}})",
         "queued_one": "Do kolejki pobierania dodano {{count}} grę.",
         "queued_few": "Do kolejki pobierania dodano {{count}} gry.",

@@ -137,7 +137,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "¿Estás seguro de que quieres restablecer Zero? Esto eliminará todas las configuraciones y caché, pero no eliminará tus juegos instalados ni las credenciales de Epic.",
+          "message": "¿Estás seguro de que quieres restablecer Zero? Esto eliminará toda la configuración y la caché, pero no los juegos instalados ni las sesiones iniciadas en las tiendas. Después, Zero se reiniciará.",
           "title": "Restablecer Zero"
         }
       },
@@ -162,7 +162,7 @@
       },
       "vcruntime": {
         "install": {
-          "message": "Los links de descarga de Visual C++ Runtimes fueron abiertos. Por favor, instale ambos versions: x86 y x64."
+          "message": "Los links de descarga de Visual C++ Runtimes fueron abiertos. Por favor, instale ambas versiones: x86 y x64."
         },
         "notfound": {
           "message": "Microsoft Visual C++ Runtimes no está instalado, y se requiere para algunos juegos",
@@ -187,7 +187,7 @@
           }
         },
         "rosetta": {
-          "message": "Zero require Rosetta para funcionar correctamente en macOS con chips Apple Silicon. Por favor, instalar desde una terminal de macOS usando el siguiente comando: \"softwareupdate --install-rosetta\" y reiniciar Zero.",
+          "message": "Zero requiere Rosetta para funcionar correctamente en macOS con chips Apple Silicon. Por favor, instalar desde una terminal de macOS usando el siguiente comando: \"softwareupdate --install-rosetta\" y reiniciar Zero.",
           "title": "Rosetta no encontrado"
         },
         "itchio": {
@@ -400,10 +400,10 @@
       "show_free_only": "Gratis"
     },
     "help": {
-      "amdfsr": "El FSR de AMD ayuda a aumentar la velocidad de los fotogramas mediante el escalado de las resoluciones más bajas en el modo de pantalla completa. La calidad de la imagen aumenta de 5 a 1 a costa de un ligero impacto en el rendimiento. Su activación puede mejorar el rendimiento.",
+      "amdfsr": "El FSR 1.0 de AMD a pantalla completa solo funciona con GE-Proton/TKG en X11. No está disponible en Valve Proton ni en el Wine original y no es compatible con Wine-Wayland.",
       "custom_themes_wiki": "Revise la Wiki para más detalles sobre agregar temas personalizados. Clic aquí.",
       "dxvk": "DXVK es una capa de traducción basada en Vulkan para juegos que usan DirectX 9, 10 y 11. Activarlo puede mejorar la compatibilidad. Puede causar errores especialmente en juegos antiguos que usen DirectX.",
-      "esync": "Esync intenta reducir la sobrecarga de wineserver en juegos con intenso uso de CPU. Activarlo puede mejorar el rendimiento.",
+      "esync": "Esync solo es relevante para Proton 10 y versiones modificadas antiguas de Wine. Se eliminó de Proton 11 y el Wine original lo ignora.",
       "game_language": {
         "fallback": "Deja en blanco para usar el idioma de Zero.",
         "in_game_config": "No todos los juegos admiten esta configuración, algunos tienen su propio ajuste de idioma dentro del juego.",
@@ -861,9 +861,9 @@
         "description": "Ejecuta cualquier programa dentro de este prefijo, como un instalador"
       },
       "savefolder": {
-        "not-found": "Carpeta de guardados no encontrada, seleccionar manualmente (click para reintentar)",
+        "not-found": "Carpeta de guardados no encontrada, seleccionar manualmente",
         "placeholder": "Seleccione la carpeta exacta para guardar juegos",
-        "warning": "Por favor, verifique que la ubicación sea correcta (click para reintentar)",
+        "warning": "Por favor, verifique que la ubicación sea correcta",
         "detect-failed": "No se pudo detectar automáticamente la carpeta de guardados. Selecciónela abajo o consulte el registro de Zero.",
         "retry": "Detectar de nuevo",
         "title": "Carpeta de guardados"
@@ -925,7 +925,7 @@
       },
       "disableUMU": "Desactivar umu",
       "advertiseAvxForRosetta": "Anunciar AVX para Rosetta",
-      "wineWayland": "Activar Wine-Wayland (Experimental) (La version de Wine debe ser compatible)",
+      "wineWayland": "Activar Wine-Wayland (Experimental) (La versión de Wine debe ser compatible)",
       "no-tray-icon": "Ocultar el icono de la bandeja del sistema (requiere reiniciar)",
       "WoW64": "Activar WoW64 (Experimental)",
       "show_valve_proton": {
@@ -944,7 +944,7 @@
       "start-in-console-mode": "Iniciar en modo consola",
       "hide-window-on-protocol-launch": "Ocultar Zero cuando un acceso directo inicia un juego",
       "nvidiaprime": {
-        "description": "Forzar el uso de NVIDIA Optimus o AMD Dynamic Switchable Graphics dGPU . Úsalo ÚNICAMENTE para juegos OpenGL y Vulkan."
+        "description": "Forzar el uso de NVIDIA Optimus o AMD Dynamic Switchable Graphics dGPU. Úsalo ÚNICAMENTE para juegos OpenGL y Vulkan."
       },
       "steamRuntime": {
         "label": "Usar Steam Runtime",
@@ -2292,7 +2292,7 @@
         "pick_folder": "Si el instalador pide una carpeta, elija exactamente esta ruta para que Zero encuentre el juego después:",
         "title": "Instalación de un juego de Humble Bundle"
       },
-      "free": "gratis",
+      "free": "libres",
       "steam-windows-library": "Windows Steam",
       "components": {
         "required": "Obligatorio"
@@ -2341,7 +2341,7 @@
     "setting": {
       "winecrossoverbottle": "Botella de CrossOver",
       "show-wine-settings": "Mostrar la configuración de Wine",
-      "warn-use-shared-wine-config": "Utiliza esta opción solo si sabes lo que estás haciendo.<br/>Compartir el mismo prefijo para varios juegos puede crear problemas si sus dependencias son incompatibles.",
+      "warn-use-shared-wine-config": "Utiliza esta opción solo si sabes lo que estás haciendo.<br />Compartir el mismo prefijo para varios juegos puede crear problemas si sus dependencias son incompatibles.",
       "use-shared-wine-config": "Utilizar prefijo de Wine compartido"
     },
     "sideload": {

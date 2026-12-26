@@ -68,7 +68,7 @@
           }
         },
         "credentials": {
-          "message": "Uw inloggegevens zijn verlopen, gelieven uit te loggen en weer inloggen."
+          "message": "Uw inloggegevens zijn verlopen, gelieve uit te loggen en weer in te loggen."
         },
         "dxvk": {
           "message": "Fout bij de installatie van DXVK/VKD3D! Controleer uw verbinding!",
@@ -159,11 +159,11 @@
         "sideload": {
           "confirmExit": {
             "title": "Weet u zeker dat u wilt afsluiten?",
-            "message": "Elke niet opgeslagen aanpassingen kunnen verloren gaan"
+            "message": "Niet-opgeslagen voortgang kan verloren gaan"
           }
         },
         "rosetta": {
-          "message": "Zero vereist Rosetta om correct te werken op macOS met Apple Silicon chips. Installeer het alstublieft via de macOS commandlijn met de volgende commando:  \"softwareupdate --install-rosetta\" en herstart Zero.",
+          "message": "Zero vereist Rosetta om correct te werken op macOS met Apple Silicon chips. Installeer het alstublieft via de macOS commandlijn met de volgende commando: \"softwareupdate --install-rosetta\" en herstart Zero.",
           "title": "Rosetta niet gevonden"
         },
         "itchio": {
@@ -236,7 +236,7 @@
     },
     "button": {
       "continue": "Ga verder",
-      "close": "sluit",
+      "close": "Sluiten",
       "backToLibrary": "Terug naar Bibliotheek",
       "cancel": "Annuleren"
     },
@@ -753,7 +753,7 @@
             "title": "Een logboek-bestand uploaden?"
           },
           "done": {
-            "content": "Geüploadt naar {{url}} (URL gekopieerd naar jouw klembord)",
+            "content": "Geüpload naar {{url}} (URL gekopieerd naar jouw klembord)",
             "title": "Upload voltooid"
           },
           "error": {
@@ -761,7 +761,7 @@
             "title": "Upload mislukt",
             "manual_upload": "Klik op de knop om het logbestand in de map te tonen en upload het bestand \"launch.log\" zelf naar een dienst om bestanden te delen."
           },
-          "header": "Geüploadde logboek-bestanden",
+          "header": "Geüploade logboek-bestanden",
           "hours-ago": "Geüpload {{hoursAgo, relativetime(hours)}}",
           "minutes-ago": "Geüpload {{minutesAgo, relativetime(minutes)}}",
           "no-files": "Geen logboek-bestanden waren geüpload",
@@ -801,7 +801,7 @@
         "download": "Downloaden",
         "upload": "Uploaden"
       },
-      "maxworkers": "Maximale Hoeveelheid van Werkers tijdens het downloaden",
+      "maxworkers": "Maximaal aantal processen tijdens het downloaden",
       "minimize-on-launch": "Zero minimaliseren Na Opstarten Spel",
       "offlinemode": "Spel Offline Draaien",
       "preferSystemLibs": "Systeem-bibliotheken verkiezen",
@@ -810,9 +810,9 @@
         "description": "Voer een willekeurig programma uit in deze prefix, zoals een installatieprogramma"
       },
       "savefolder": {
-        "not-found": "Save-map niet gevonden, selecteer deze handmatig a.u.b. (klik om opnieuw te proberen)",
+        "not-found": "Save-map niet gevonden, selecteer deze handmatig a.u.b.",
         "placeholder": "Selecteer de exacte spel-opslagmap",
-        "warning": "Dubbelcheck of het pad correct is a.u.b. (klik om opnieuw te proberen)",
+        "warning": "Dubbelcheck of het pad correct is a.u.b.",
         "detect-failed": "De savemap kon niet automatisch worden gevonden. Kies hem hieronder of bekijk het Zero-logboek voor details.",
         "retry": "Opnieuw zoeken",
         "title": "Savemap"
@@ -834,7 +834,7 @@
         "enableLimiter": "Zet FPS limiteerder aan",
         "enableForceGrabCursor": "Schakel Force Grab Cursor in",
         "missingMsg": "We konden gamescope niet vinden in PATH. Installeer het of voeg het toe aan PATH.",
-        "warningFlatpak": "We konden geen compatibele versie vinden van Gamescope. Installeer Gamescope's flatpak-pakketje met runtime  {{runtimeVersion}} en herstart Zero.",
+        "warningFlatpak": "We konden geen compatibele versie vinden van Gamescope. Installeer Gamescope's flatpak-pakketje met runtime {{runtimeVersion}} en herstart Zero.",
         "enableHDR": "HDR inschakelen",
         "additionalOptionsDocs": "Bekijk de documentatie van gamescope",
         "additionalOptionsWarning": "Opties worden ongewijzigd aan gamescope doorgegeven. Ongeldige opties kunnen voorkomen dat de game start.",
@@ -1388,7 +1388,7 @@
     "webview": {
       "controls": {
         "back": "Ga terug",
-        "forward": "Ga voorwaards",
+        "forward": "Ga vooruit",
         "openInBrowser": "Openen in de browser",
         "reload": "Pagina herladen",
         "disableGameInput": "Game-invoer uitschakelen en terug naar Zero-navigatie",
@@ -1720,7 +1720,7 @@
         "view": "Bekijken"
       },
       "column": {
-        "file": "File",
+        "file": "Bestand",
         "modified": "Gewijzigd",
         "size": "Grootte"
       },
@@ -2339,7 +2339,7 @@
       "title": "Selecteer componenten om te installeren"
     },
     "setting": {
-      "warn-use-shared-wine-config": "Gebruik deze optie alleen als je weet wat je doet.<br/>Dezelfde prefix gebruiken voor meerdere games kan problemen veroorzaken als afhankelijkheden niet compatibel zijn.",
+      "warn-use-shared-wine-config": "Gebruik deze optie alleen als je weet wat je doet.<br />Dezelfde prefix gebruiken voor meerdere games kan problemen veroorzaken als afhankelijkheden niet compatibel zijn.",
       "show-wine-settings": "Wine-instellingen tonen",
       "winecrossoverbottle": "CrossOver-fles",
       "use-shared-wine-config": "Gedeelde Wine-prefix gebruiken"
@@ -2636,7 +2636,7 @@
         "installInfo": "Downloadgrootte",
         "launchOptions": "Startopties",
         "storeInfo": "Winkelinformatie",
-        "achievements": "prestaties"
+        "achievements": "Prestaties"
       },
       "loggedOut": {
         "failed": "Ophalen van {{data}} mislukt.",

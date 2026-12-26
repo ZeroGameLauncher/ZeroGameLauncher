@@ -73,8 +73,8 @@
           "message": "Kimlik bilgilerinizin süresi doldu, lütfen oturumunuzu kapatın ve tekrar oturum açın."
         },
         "cx-bottle-not-found": {
-          "message": "\"{{bottle_name}}\" adlı CrossOver bottle'ı mevcut değil, başlatılamıyor!",
-          "title": "CrossOver bottle bulunamadı"
+          "message": "\"{{bottle_name}}\" adlı CrossOver şişesi mevcut değil, başlatılamıyor!",
+          "title": "CrossOver şişesi bulunamadı"
         },
         "dxvk": {
           "message": "DXVK/VKD3D kurulurken hata oluştu! Lütfen bağlantınızı denetleyin!",
@@ -103,7 +103,7 @@
           "running": "Steam çalışıyor. Steam'i kapatıp tekrar deneyin, ya da Steam çalışırken Zero'nun kısayolları yönetebilmesi için Steam'i bir kez yeniden başlatın.",
           "running-gamemode": "Zero'nun bu cihazdaki kısayolları yönetebilmesi için tek seferliğine Steam'in yeniden başlatılması gerekiyor. Steam'i yeniden başlatıp tekrar deneyin.",
           "language-change": "{{game}} dili değiştirilemedi",
-          "language-change-unknown": "Aurelia neden sunmadı. Steam kayıtlarında detaylar var.",
+          "language-change-unknown": "Aurelia neden sunmadı. Steam günlüklerinde detaylar var.",
           "exe-not-found": "Oyunun çalıştırılabilir dosyası {{path}} konumunda bulunamadı",
           "no-windows-build": "Bu Steam oyununun Windows için başlatma girdisi yok.",
           "wine-not-ready": "Wine bu oyun için doğru yapılandırılmamış."
@@ -139,7 +139,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Zero'yu sıfırlamak istediğinizden emin misiniz? Bu işlem tüm ayarları ve önbelleği kaldıracak ancak kurulu oyunlarınızı veya Epic kimlik bilgilerinizi kaldırmayacaktır.",
+          "message": "Zero'yu sıfırlamak istediğinizden emin misiniz? Bu, tüm ayarları ve önbelleği kaldırır ancak kurulu oyunlarınızı ve mağaza oturumlarınızı kaldırmaz. Ardından Zero yeniden başlar.",
           "title": "Zero'yu Sıfırla"
         }
       },
@@ -615,7 +615,7 @@
       "moved": "Taşıma Tamamlandı",
       "moving": "Oyun Taşınıyor",
       "refresh": {
-        "error": "Belki de Github API kısıtlamaları nedeniyle yukarı akıştan sürümler getirilemedi! Daha sonra tekrar deneyin."
+        "error": "Sürümler alınamadı, bunun nedeni GitHub API kısıtlamaları olabilir! Daha sonra tekrar deneyin."
       },
       "uninstalled": "Kaldırıldı",
       "update": {
@@ -751,14 +751,14 @@
       "crossover-version": "Crossover/Wine Sürümü",
       "custom_themes_path": "Özel Temaların Yolu",
       "customWineProton": "Özel Wine/Proton Yolları",
-      "default-install-path": "Öntanımlı Kurulum Yolu",
+      "default-install-path": "Varsayılan Kurulum Yolu",
       "default-steam-path": "Varsayılan Steam Yolu",
       "defaultWinePrefix": "Yeni Wine Prefix'leri için Klasörü Ayarla",
-      "disable_controller": "Denetleyiciyi kullanarak Zero gezinmesini devre dışı bırak",
+      "disable_controller": "Oyun kumandasıyla Zero gezinmesini devre dışı bırak",
       "discordRPC": "Discord Rich Presence'i Etkinleştir",
       "download-no-https": "Oyunları HTTPS olmadan indirin (LanCache gibi CDN'ler için kullanışlıdır)",
       "egs-sync": "Kurulu Epic Games ile Eşitle",
-      "enableFSRHack": "FSR Hack'i Etkinleştir (Wine sürümünün desteklemesi gerekiyor)",
+      "enableFSRHack": "Wine FSR 1 (fshack, yalnızca X11)",
       "eosOverlay": {
         "cancelInstall": "İptal",
         "checkForUpdates": "Güncellemeleri kontrol et",
@@ -780,10 +780,10 @@
         "updating": "Güncelleniyor...",
         "description": "Epic'in oyun içi arayüzü; bazı Epic oyunlarında arkadaşlar ve başarımlar için gereklidir"
       },
-      "esync": "Esync'i Etkinleştir",
+      "esync": "Esync'i Etkinleştir (eski)",
       "exit-to-tray": "Sistem tepsisine küçült",
       "FsrSharpnessStrenght": "FSR Keskinlik Gücü",
-      "fsync": "Fsync'i Etkinleştir",
+      "fsync": "Yedek olarak Fsync",
       "gamemode": "GameMode Kullan (Feral Game Mode kurulu olmalıdır)",
       "hideChangelogsOnStartup": "Başlangıçta değişiklik günlüklerini gösterme",
       "language": "Uygulama Dilini Seç",
@@ -800,45 +800,45 @@
         "show-in-folder": "Günlük dosyasını klasörde göster",
         "upload": {
           "actions": "Eylemler",
-          "button": "Kayıt dosyası yükle",
+          "button": "Günlük dosyası yükle",
           "confirm": {
             "content": "Gerçekten “{{name}}” yüklemek istiyor musunuz?",
-            "title": "Kayıt dosyası yüklensin mi?"
+            "title": "Günlük dosyası yüklensin mi?"
           },
           "done": {
             "content": "{{url}} adresine yüklendi (URL panoya kopyalandı)",
             "title": "Yükleme tamamlandı"
           },
           "error": {
-            "content": "Kayıt dosyası yüklenemedi. Ayrıntılar için Zero'nun genel kayıtlarını kontrol edin",
+            "content": "Günlük dosyası yüklenemedi. Ayrıntılar için Zero'nun genel günlüğünü kontrol edin",
             "title": "Yükleme başarısız",
             "manual_upload": "\"GÜNLÜK DOSYASINI KLASÖRDE GÖSTER\"e tıklayın ve \"launch.log\" dosyasını elle herhangi bir dosya paylaşım sitesine yükleyin."
           },
           "header": "Yüklenen günlük dosyaları",
           "hours-ago": "{{hoursAgo, relativetime(hours)}} yüklendi",
           "minutes-ago": "{{minutesAgo, relativetime(minutes)}} yüklendi",
-          "no-files": "Hiçbir kayıt dosyası yüklenmedi",
-          "open": "Kayıt dosyası yüklemeyi aç",
-          "title": "Kayıt başlığı",
+          "no-files": "Hiçbir günlük dosyası yüklenmedi",
+          "open": "Günlük dosyası yüklemeyi aç",
+          "title": "Günlük başlığı",
           "upload-date": "Yükleme tarihi",
           "uploading": {
-            "content": "Kayıt dosyası yükleniyor...",
+            "content": "Günlük dosyası yükleniyor...",
             "title": "Yükleniyor"
           }
         },
         "descriptiveNames": {
-          "gog": "GOG kaydı",
-          "app": "Genel Zero kaydı",
-          "game-log": "{{gameTitle}} oyun kaydı",
-          "legendary": "Epic Games / Legendary kaydı",
-          "nile": "Amazon / Nile kaydı",
-          "zoom": "Zoom kaydı",
+          "gog": "GOG günlüğü",
+          "app": "Genel Zero günlüğü",
+          "game-log": "{{gameTitle}} oyun günlüğü",
+          "legendary": "Epic Games / Legendary günlüğü",
+          "nile": "Amazon / Nile günlüğü",
+          "zoom": "Zoom günlüğü",
           "itchio": "itch.io günlüğü",
           "steam": "Steam / Aurelia günlüğü",
           "humble": "Humble Bundle günlüğü"
         },
         "show-uploads": "Yüklenmiş günlük dosyalarını göster",
-        "error": "Log dosyasını okurken dahili bir hata oluştu",
+        "error": "Günlük dosyasını okurken dahili bir hata oluştu",
         "jump-to-start": "Günlüğün başına git",
         "jump-to-end": "Günlüğün sonuna git",
         "instructions": "GitHub'da bir bildirim açın, ne olduğunu ve ne beklediğinizi anlatın, oyunun veya başlatıcının günlüğünü ekleyin.",
@@ -848,7 +848,7 @@
       "manualsync": {
         "download": "İndir",
         "forcedownload": "Zorla İndir",
-        "forceupload": "Yüklemeye Zorla",
+        "forceupload": "Zorla Yükle",
         "sync": "Eşitle",
         "syncing": "Eşitleniyor",
         "title": "Kayıtları El İle Eşitle",
@@ -864,9 +864,9 @@
         "description": "Bu prefix içinde yükleyici gibi herhangi bir çalıştırılabilir dosyayı çalıştır"
       },
       "savefolder": {
-        "not-found": "Kaydetme klasörü bulunamadı, lütfen manuel olarak seçin (tekrar denemek için tıklayın)",
+        "not-found": "Kaydetme klasörü bulunamadı, lütfen manuel olarak seçin",
         "placeholder": "Tam oyun kaydetme klasörünü seçin",
-        "warning": "Lütfen yolun doğruluğunu iki kez denetleyin (tekrar denemek için tıklayın)",
+        "warning": "Lütfen yolun doğruluğunu iki kez denetleyin",
         "retry": "Yeniden algıla",
         "title": "Kayıt klasörü",
         "detect-failed": "Kayıt klasörü otomatik olarak algılanamadı. Aşağıdan elle seçin veya ayrıntılar için Zero günlüğüne bakın."
@@ -874,7 +874,7 @@
       "select_theme": "Tema Seç",
       "showfps": "FPS Göster (DX9, 10 ve 11)",
       "start-in-tray": "Simge Durumunda Başlat",
-      "winecrossoverbottle": "CrossOver Şişesi",
+      "winecrossoverbottle": "CrossOver şişesi",
       "wineprefix": "WinePrefix klasörü",
       "wineversion": "Wine sürümü",
       "autoUpdateGames": "Oyunları otomatik olarak güncelle",
@@ -912,7 +912,7 @@
       },
       "after-launch-script-path": "Oyun kapandıktan sonra çalıştırılacak betiği seçin",
       "before-launch-script-path": "Oyun başlatılmadan önce çalıştırılacak betiği seçin",
-      "msync": "Msync Etkinleştir",
+      "msync": "Msync'i Etkinleştir",
       "allow_installation_broken_anticheat": {
         "confirmation": {
           "understand": "Anladım",
@@ -922,9 +922,9 @@
         "label": "Hile engelleme özelliği bozuk olan veya reddedilen oyunların kurulmasına izin ver"
       },
       "advertiseAvxForRosetta": "Rosetta için AVX tanıtın",
-      "download-proton-steam": "GE-Protonu Steam dizinine indirin",
+      "download-proton-steam": "GE-Proton'u Steam dizinine indirin",
       "dxfpslimit": "DirectX Oyunlarında FPS Sınırla",
-      "disableUMU": "Umu devre dışı bırak",
+      "disableUMU": "Umu'yu devre dışı bırak",
       "verboseLogs": {
         "description": "Ayrıntılı günlükleri etkinleştir",
         "hint": "Her başlatmada ayrıntılı bir günlük kaydet; sorun bildirirken kullanışlıdır"
@@ -953,7 +953,7 @@
       "gamepad-initial-repeat-delay": "Oyun kumandası girişi için ilk tekrar gecikmesi",
       "gamepad-repeat-frequency": "Oyun kumandası giriş tekrarlama sıklığı",
       "steamRuntime": {
-        "label": "Steam Çalışma Zamanını Kullan",
+        "label": "Steam çalışma ortamı (yerel Linux oyunları)",
         "noRuntimeOption": "Yok",
         "defaultLabel": "Varsayılan Steam çalışma ortamı (yerel Linux oyunları)"
       },
@@ -1263,7 +1263,7 @@
           "help8": "Kurulu oyunlar",
           "help1": "Bu işlem aşağıdaki önbellekleri temizleyecektir:",
           "help10": "Zero yapılandırması",
-          "help7": "Mağaza oturum açma",
+          "help7": "Mağaza oturumları",
           "help9": "Oyun ayarları",
           "help6": "Bu işlem aşağıdakileri SİLMEYECEK:",
           "help4": "GOG kütüphane bilgisi (oyunların listesi, indirme diyalogu bilgisi, API bilgisi -yani gereksinimler-)",
@@ -1435,7 +1435,7 @@
       "logout": "Oturumu kapat",
       "quit": "Çık",
       "cancel": "İptal",
-      "quitMessage": "Çıkmak istediğinden emin misin?"
+      "quitMessage": "Çıkmak istediğinizden emin misiniz?"
     },
     "webview": {
       "controls": {
@@ -1845,7 +1845,7 @@
         "running": "Geri alınıyor..."
       },
       "stage": {
-        "credentials": "Mağaza oturum açma",
+        "credentials": "Mağaza oturumları",
         "globalSettings": "Genel Ayarlar",
         "perGameSettings": "Oyun ayarları",
         "categories": "Özel kategoriler",
@@ -1877,7 +1877,7 @@
         "title": "İçe aktarılacak oyun ayarları"
       },
       "step5": {
-        "title": "Mağaza oturum açma",
+        "title": "Mağaza oturumları",
         "found": "Yedekte bulundu",
         "hint": "Giriş bilgileri olduğu gibi içe aktarılır. Bir oturumun süresi dolduysa mağazayı bir sonraki açışınızda yeniden giriş yapmanız istenir.",
         "include": "Dahil et",
@@ -1904,7 +1904,7 @@
         "wineSummary_other": "Eksik Wine / Proton sürümleri ({{count}})"
       },
       "steps": {
-        "credentials": "Mağaza oturum açma",
+        "credentials": "Mağaza oturumları",
         "done": "Tamamla",
         "global-settings": "Genel Ayarlar",
         "per-game": "Oyun ayarları",
@@ -2041,7 +2041,7 @@
       "choose": "Seç",
       "importpath": "İçe Aktarılacak Oyun Klasörünü Seç",
       "move": {
-        "message": "Bu biraz uzun sürebilir, emin misin?",
+        "message": "Bu biraz uzun sürebilir, emin misiniz?",
         "path": "Nereye taşımak istediğinizi seçin",
         "title": "Oyun Kurulumunu Taşı",
         "steam-close": "Çalışıyorsa Steam kapatılır. Yalnızca açıksa yeniden başlatılır.",
@@ -2115,7 +2115,7 @@
       },
       "ok": "Tamam",
       "offline_warning": {
-        "message": "Bu oyun çevrim dışı iken düzgün çalışmayabilir. Yine de oynamak ister misin?",
+        "message": "Bu oyun çevrim dışı iken düzgün çalışmayabilir. Yine de oynamak ister misiniz?",
         "playAnyway": "Yine De Oyna",
         "title": "Çevrim Dışı Uyarısı"
       },
@@ -2312,8 +2312,8 @@
       "playing": {
         "start": "Oyna",
         "stop": "Oynanıyor (Durdur)",
-        "start_with_logs": "Oyna (Loglar ile)",
-        "start_with_logs_hint": "Oyunu başlatırken ayrıntılı bir log kaydı tutar; bu, bir sorunu bildirmeniz gerektiğinde işe yarar"
+        "start_with_logs": "Oyna (günlüklerle)",
+        "start_with_logs_hint": "Oyunu başlatırken ayrıntılı bir günlük tutar; bu, bir sorunu bildirmeniz gerektiğinde işe yarar"
       },
       "saves": {
         "syncing": "Kayıtlar Eşzamanlanıyor"
@@ -2726,7 +2726,7 @@
     "welcome": "Hoş Geldiniz!",
     "itchio": {
       "api_key_placeholder": "API anahtarını yapıştır",
-      "instructions": "Eğer normal itch.io giriş yapma çalışmıyorsa, bir kişisel API anahtarı ile de bağlanabilirsin. itch.io'da API anahtarları sayfasından anahtar oluşturduktan sonra aşağıya yapıştır.",
+      "instructions": "Eğer normal itch.io giriş yapma çalışmıyorsa, bir kişisel API anahtarı ile de bağlanabilirsiniz. itch.io'da API anahtarları sayfasından anahtar oluşturduktan sonra aşağıya yapıştırın.",
       "paste_and_login": "Panodan yapıştır ve giriş yap"
     },
     "sid": {
