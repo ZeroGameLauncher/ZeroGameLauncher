@@ -337,39 +337,42 @@ class P {
   Note 'notice' 'ok  the game of a script is waited for'
 
   # The black screen: above all until a window opens, then behind it
-  Add-Type -Namespace Test -Name Cover -MemberDefinition '[DllImport("user32")] public static extern IntPtr WindowFromPoint(long point); [DllImport("user32")] public static extern int GetWindowLongW(IntPtr window, int index); [DllImport("user32")] public static extern IntPtr PostMessageW(IntPtr window, uint message, IntPtr first, IntPtr second);'
-  function StartCover {
-    $info = [Diagnostics.ProcessStartInfo]::new("$root\zero_files\zero_game.exe")
-    $info.UseShellExecute = $false
-    $info.RedirectStandardInput = $info.RedirectStandardOutput = $true
-    $info.Environment['ZERO_GAME_MODE'] = 'cover'
-    $started = [Diagnostics.Process]::Start($info)
-    if (-not $started.StandardOutput.ReadLineAsync().Wait(10000)) { Fail 'the black screen did not open' }
-    $script:window = [Test.Cover]::WindowFromPoint((300L -shl 32) + 300)
-    $id = 0
-    [Test.Front]::GetWindowThreadProcessId($window, [ref]$id) | Out-Null
-    if ($id -ne $started.Id) { Fail "the black screen is behind $((Get-Process -Id $id).Name)" }
-    $started
+  # The setup of Windows 11 stays above everything on the ARM machines
+  if ($env:RUNNER_ARCH -ne 'ARM64') {
+    Add-Type -Namespace Test -Name Cover -MemberDefinition '[DllImport("user32")] public static extern IntPtr WindowFromPoint(long point); [DllImport("user32")] public static extern int GetWindowLongW(IntPtr window, int index); [DllImport("user32")] public static extern IntPtr PostMessageW(IntPtr window, uint message, IntPtr first, IntPtr second);'
+    function StartCover {
+      $info = [Diagnostics.ProcessStartInfo]::new("$root\zero_files\zero_game.exe")
+      $info.UseShellExecute = $false
+      $info.RedirectStandardInput = $info.RedirectStandardOutput = $true
+      $info.Environment['ZERO_GAME_MODE'] = 'cover'
+      $started = [Diagnostics.Process]::Start($info)
+      if (-not $started.StandardOutput.ReadLineAsync().Wait(10000)) { Fail 'the black screen did not open' }
+      $script:window = [Test.Cover]::WindowFromPoint((300L -shl 32) + 300)
+      $id = 0
+      [Test.Front]::GetWindowThreadProcessId($window, [ref]$id) | Out-Null
+      if ($id -ne $started.Id) { Fail "the black screen is behind $((Get-Process -Id $id).Name)" }
+      $started
+    }
+    function IsOnTop { ([Test.Cover]::GetWindowLongW($window, -20) -band 8) -ne 0 }
+    $cover = StartCover
+    Note 'notice' "ok  black screen, $('{0:N1} MB, {1:N2} s of processor time' -f ($cover.PrivateMemorySize64 / 1MB), $cover.TotalProcessorTime.TotalSeconds)"
+    $shown = Start-Process "$game\linked game.exe" -PassThru
+    if (-not (WaitFor 15 { -not (IsOnTop) })) { Fail 'the black screen hides the game' }
+    if ($cover.HasExited) { Fail 'the black screen ended when the game opened' }
+    $shown | Stop-Process
+    $isBack = WaitFor 5 { IsOnTop }
+    Note $(if ($isBack) { 'notice' } else { 'warning' }) "black screen after the game: above all $isBack, ended $($cover.HasExited)"
+    if (-not $cover.HasExited) {
+      $cover.StandardInput.Write('f'); $cover.StandardInput.Flush()
+      if (-not (WaitFor 5 { IsOnTop })) { Fail 'the black screen does not cover the return of Zero' }
+      $cover.StandardInput.Close()
+      if (-not $cover.WaitForExit(5000)) { Fail 'the black screen stays without Zero' }
+    }
+    $cover = StartCover
+    [Test.Cover]::PostMessageW($window, 0x100, 27, 0) | Out-Null
+    if (-not $cover.WaitForExit(5000)) { Fail 'Esc does not close the black screen' }
+    Note 'notice' 'ok  the black screen makes room for a game and can be closed'
   }
-  function IsOnTop { ([Test.Cover]::GetWindowLongW($window, -20) -band 8) -ne 0 }
-  $cover = StartCover
-  Note 'notice' "ok  black screen, $('{0:N1} MB, {1:N2} s of processor time' -f ($cover.PrivateMemorySize64 / 1MB), $cover.TotalProcessorTime.TotalSeconds)"
-  $shown = Start-Process "$game\linked game.exe" -PassThru
-  if (-not (WaitFor 15 { -not (IsOnTop) })) { Fail 'the black screen hides the game' }
-  if ($cover.HasExited) { Fail 'the black screen ended when the game opened' }
-  $shown | Stop-Process
-  $isBack = WaitFor 5 { IsOnTop }
-  Note $(if ($isBack) { 'notice' } else { 'warning' }) "black screen after the game: above all $isBack, ended $($cover.HasExited)"
-  if (-not $cover.HasExited) {
-    $cover.StandardInput.Write('f'); $cover.StandardInput.Flush()
-    if (-not (WaitFor 5 { IsOnTop })) { Fail 'the black screen does not cover the return of Zero' }
-    $cover.StandardInput.Close()
-    if (-not $cover.WaitForExit(5000)) { Fail 'the black screen stays without Zero' }
-  }
-  $cover = StartCover
-  [Test.Cover]::PostMessageW($window, 0x100, 27, 0) | Out-Null
-  if (-not $cover.WaitForExit(5000)) { Fail 'Esc does not close the black screen' }
-  Note 'notice' 'ok  the black screen makes room for a game and can be closed'
 
   $open = Start-Process "$steam\steam.exe" -PassThru
   CheckHelper (StartHelper 'run' "cmd.exe /c `"`"$steam\settings.bat`" -applaunch 4711`"") 'settings that ask an open Steam'
