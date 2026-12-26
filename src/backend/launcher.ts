@@ -73,7 +73,10 @@ import {
   endGame,
   GamePrograms,
   getGamePrograms,
-  waitForGame
+  helperEnvironment,
+  waitForEnd,
+  waitForGame,
+  windowsHelper
 } from './running_game'
 import { getUmuPath, isUmuSupported } from './utils/compatibility_layers'
 import { extractWinePath } from './cloud_saves/paths'
@@ -1779,6 +1782,12 @@ export async function callRunner(
 
   const { programs } = options
   const since = new Date()
+  // Not there when Zero runs from its source
+  const hasHelper = isWindows && !!programs && existsSync(windowsHelper)
+  if (hasHelper) {
+    commandParts = [bin, ...commandParts]
+    bin = windowsHelper
+  }
   let promise = new Promise<ExecResult>((res, rej) => {
     // Ending only the process itself would leave the game or download it
     // started running. Registered before `spawn` adds its own listener, as the
@@ -1797,7 +1806,8 @@ export async function callRunner(
         ...process.env,
         // legendary and gogdl unpack a part of themselves into this folder
         ...(!isWindows && portableRoot && { XDG_CACHE_HOME: toolsCachePath }),
-        ...options?.env
+        ...options?.env,
+        ...(hasHelper && helperEnvironment('run', programs, since))
       },
       signal: abortController.signal
     })
@@ -1823,9 +1833,8 @@ export async function callRunner(
     child.on('exit', async (code, signal) => {
       if (programs) {
         const stop = abortController.signal
-        await waitForGame({ programs, since, stop }).catch((error) =>
-          logError(['Could not look for the game:', error], runner.logPrefix)
-        )
+        // On Windows it only ends once the game is over
+        if (!isWindows) await waitForEnd(programs, since, stop)
         // Something that is not part of the game can keep its output open
         await Promise.race([closed, sleep(1000)])
         child.stdout.removeAllListeners('data').resume()

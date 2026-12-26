@@ -45,7 +45,7 @@ import {
   createAbortController,
   deleteAbortController
 } from '../../utils/aborthandler'
-import { getGamePrograms, waitForGame } from 'backend/running_game'
+import { getGamePrograms, waitForEnd, waitForGame } from 'backend/running_game'
 import { BrowserWindow, dialog, Menu, shell } from 'electron'
 import { sendGameStatusUpdate, sendProgressUpdate } from 'backend/utils'
 import { isUmuSupported } from 'backend/utils/compatibility_layers'
@@ -561,7 +561,7 @@ export async function launchGame(
     })
     if (programs) {
       const stop = createAbortController(appName).signal
-      await waitForGame({ programs, since, stop })
+      await waitForEnd(programs, since, stop)
       deleteAbortController(appName)
     }
   }

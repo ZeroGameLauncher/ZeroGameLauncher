@@ -14,3 +14,5 @@ if ($LASTEXITCODE) { Write-Host '::error::The licences were not compressed'; exi
 $csc = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -find '**\Roslyn\csc.exe' | Select-Object -First 1
 & $csc /nologo /target:winexe /optimize /deterministic /win32icon:public\program.ico /reference:System.Windows.Forms.dll "/out:$To\Zero.exe" meta\starter.cs
 if ($LASTEXITCODE) { Write-Host '::error::The starter did not compile'; exit 1 }
+& $csc /nologo /target:winexe /optimize /deterministic "/out:$To\zero_files\zero_game.exe" meta\game.cs
+if ($LASTEXITCODE) { Write-Host '::error::The helper for games did not compile'; exit 1 }

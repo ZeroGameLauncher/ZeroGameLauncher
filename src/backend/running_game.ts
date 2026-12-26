@@ -86,100 +86,34 @@ export async function getGamePrograms(
   return isShared(folder) ? { program: file } : { folder }
 }
 
-// Prints the ids of the programs whenever they change. The path of a program
-// can be asked for even if it runs as administrator.
-const WINDOWS_SCRIPT = `
-Add-Type -TypeDefinition '
-using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.IO;
-using System.Runtime.InteropServices;
-using System.Text;
-using System.Threading;
-public static class RunningGame {
-  [DllImport("kernel32")] static extern IntPtr OpenProcess(int access, bool inherit, int id);
-  [DllImport("kernel32")] static extern bool CloseHandle(IntPtr process);
-  [DllImport("kernel32")] static extern bool GetProcessTimes(IntPtr process, out long start, out long end, out long kernel, out long user);
-  [DllImport("kernel32", CharSet = CharSet.Unicode)] static extern bool QueryFullProcessImageName(IntPtr process, int flags, StringBuilder path, ref int size);
-  [DllImport("kernel32", CharSet = CharSet.Unicode)] static extern int GetPackageFamilyName(IntPtr process, ref int size, StringBuilder name);
+/** Made from meta/game.cs, it is next to the program */
+export const windowsHelper = join(dirname(process.execPath), 'zero_game.exe')
 
-  static string Get(string name) { return Environment.GetEnvironmentVariable("ZERO_" + name) ?? ""; }
-  static bool Same(string a, string b) { return a.Equals(b, StringComparison.OrdinalIgnoreCase); }
-  static readonly string folder = Get("FOLDER"), program = Get("PROGRAM"), storeApp = Get("APP");
-  static readonly long since = long.Parse(Get("SINCE"));
-  static readonly int zero = int.Parse(Get("ID"));
-
-  static bool IsGame(IntPtr process) {
-    long start, end, kernel, user;
-    if (!GetProcessTimes(process, out start, out end, out kernel, out user) || start < since) return false;
-    int size = 1024;
-    StringBuilder text = new StringBuilder(size);
-    if (storeApp != "") return GetPackageFamilyName(process, ref size, text) == 0 && Same(text.ToString(), storeApp);
-    if (!QueryFullProcessImageName(process, 0, text, ref size)) return false;
-    string path = text.ToString();
-    if (program != "") return Same(program, path) || Same(program, Path.GetFileName(path));
-    return path.StartsWith(folder, StringComparison.OrdinalIgnoreCase);
+/** `run` starts a game, `watch` waits for one that something else starts */
+export function helperEnvironment(
+  mode: 'run' | 'watch' | 'end',
+  { folder, program, storeApp }: GamePrograms,
+  since: Date
+) {
+  return {
+    ZERO_GAME_MODE: mode,
+    ZERO_GAME_FOLDER: folder && join(folder, sep),
+    ZERO_GAME_PROGRAM: program,
+    ZERO_GAME_APP: storeApp,
+    // Windows counts in 100 ns since 1601
+    ZERO_GAME_SINCE: `${BigInt(+since + 11644473600000) * BigInt(10000)}`
   }
-
-  // Null once Zero has quit
-  static List<int> Find() {
-    List<int> found = new List<int>();
-    bool isZeroOpen = false;
-    int session = Process.GetCurrentProcess().SessionId;
-    foreach (Process one in Process.GetProcesses()) using (one) {
-      if (one.Id == zero) isZeroOpen = true;
-      // Services are in another one
-      if (one.SessionId != session) continue;
-      IntPtr process = OpenProcess(0x1000, false, one.Id);
-      if (process == IntPtr.Zero) continue;
-      if (IsGame(process)) found.Add(one.Id);
-      CloseHandle(process);
-    }
-    return isZeroOpen ? found : null;
-  }
-
-  public static void Watch(bool isStarting) {
-    string last = "";
-    for (;; Thread.Sleep(1000)) {
-      List<int> found = Find();
-      if (found == null) return;
-      string ids = String.Join(",", found);
-      if (ids != last) Console.WriteLine(ids);
-      last = ids;
-      if (found.Count > 0) isStarting = false;
-      else if (!isStarting) return;
-    }
-  }
-
-  public static void End() {
-    foreach (int id in Find() ?? new List<int>()) {
-      try { Process.GetProcessById(id).Kill(); } catch {}
-    }
-  }
-}'
-`
-
-function runOnWindows(command: string, programs: GamePrograms, since: Date) {
-  const { folder, program, storeApp } = programs
-  return spawn(
-    'powershell.exe',
-    ['-NoProfile', '-NonInteractive', '-Command', WINDOWS_SCRIPT + command],
-    {
-      env: {
-        ...process.env,
-        ZERO_FOLDER: folder && join(folder, sep),
-        ZERO_PROGRAM: program,
-        ZERO_APP: storeApp,
-        // Windows counts in 100 ns since 1601
-        ZERO_SINCE: `${BigInt(+since + 11644473600000) * BigInt(10000)}`,
-        ZERO_ID: `${process.pid}`
-      },
-      stdio: ['ignore', 'pipe', 'ignore'],
-      windowsHide: true
-    }
-  )
 }
+
+const runHelper = (
+  mode: 'watch' | 'end',
+  programs: GamePrograms,
+  since: Date
+) =>
+  spawn(windowsHelper, {
+    env: { ...process.env, ...helperEnvironment(mode, programs, since) },
+    stdio: ['ignore', 'pipe', 'ignore']
+  })
 
 /** The ids of the programs on Linux and macOS */
 function findOnUnix({ folder, program }: GamePrograms, since: Date): number[] {
@@ -236,7 +170,7 @@ function findOnUnix({ folder, program }: GamePrograms, since: Date): number[] {
 /** Ends every program of the game which started after the given time */
 export async function endGame(programs: GamePrograms, since: Date) {
   if (isWindows) {
-    const child = runOnWindows('[RunningGame]::End()', programs, since)
+    const child = runHelper('end', programs, since)
     await new Promise((resolve) => {
       child.on('close', resolve)
       child.on('error', resolve)
@@ -258,46 +192,45 @@ interface Options {
   since: Date
   /** Ends the game */
   stop: AbortSignal
-  /** For games which Zero does not start itself: called once it runs */
-  onStart?: () => void
+  /** Called once it runs */
+  onStart: () => void
   /** Ends looking for a game that has not started yet */
   giveUp?: AbortSignal
 }
 
+/** Waits until no program of the game runs, on Linux and macOS */
+export async function waitForEnd(
+  programs: GamePrograms,
+  since: Date,
+  stop: AbortSignal
+) {
+  while (!stop.aborted && findOnUnix(programs, since).length) await sleep(1000)
+  if (stop.aborted) await endGame(programs, since)
+}
+
 /**
- * Waits as long as the game runs, and before that for its start if there is an
- * `onStart`.
+ * Waits for a game that something else starts, and then until it is over.
  * @returns Whether it was running
  */
 export async function waitForGame(options: Options): Promise<boolean> {
   const { programs, since, stop, onStart, giveUp } = options
   let isFound = false
-  const onChange = (ids: string) => {
-    logInfo(`Programs of the game: ${ids || 'none'}`, LogPrefix.Backend)
-    if (isFound || !ids) return
+  const onFound = () => {
+    if (isFound) return
     isFound = true
-    onStart?.()
+    logInfo('The game runs', LogPrefix.Backend)
+    onStart()
   }
   const isCancelled = () => stop.aborted || (!isFound && !!giveUp?.aborted)
 
   if (isWindows) {
-    const child = runOnWindows(
-      `[RunningGame]::Watch($${!!onStart})`,
-      programs,
-      since
-    )
+    const child = runHelper('watch', programs, since)
     const cancel = () => {
       if (isCancelled()) child.kill()
     }
     stop.addEventListener('abort', cancel)
     giveUp?.addEventListener('abort', cancel)
-    child.stdout.setEncoding('utf-8')
-    child.stdout.on('data', (output: string) =>
-      output
-        .trimEnd()
-        .split(/\r?\n/)
-        .forEach((line) => onChange(line))
-    )
+    child.stdout.on('data', onFound)
     await new Promise<void>((resolve) => {
       child.on('close', () => resolve())
       child.on('error', (error) => {
@@ -309,12 +242,9 @@ export async function waitForGame(options: Options): Promise<boolean> {
     stop.removeEventListener('abort', cancel)
     giveUp?.removeEventListener('abort', cancel)
   } else {
-    let last = ''
     while (!isCancelled()) {
-      const ids = findOnUnix(programs, since).join()
-      if (ids !== last) onChange(ids)
-      last = ids
-      if (!ids && (isFound || !onStart)) break
+      if (findOnUnix(programs, since).length) onFound()
+      else if (isFound) break
       await sleep(1000)
     }
   }

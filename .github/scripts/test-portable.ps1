@@ -49,6 +49,10 @@ Set-Content "$game\start game.bat" "@echo off`r`npowershell -NoProfile -Executio
   runner = 'sideload'; app_name = 'ci-link'; title = 'CI link'; launchUrl = 'zerotest://start'
   install = @{ platform = 'Windows'; is_dlc = $false }
   art_cover = ''; art_square = ''; is_installed = $true; canRunOffline = $true
+}, @{
+  runner = 'sideload'; app_name = 'ci-exe'; title = 'CI exe'
+  install = @{ executable = "$game\linked game.exe"; platform = 'Windows'; is_dlc = $false }
+  art_cover = ''; art_square = ''; is_installed = $true; canRunOffline = $true
 }) } | ConvertTo-Json -Depth 5 | Set-Content "$data\heroic\sideload_apps\library.json"
 '{"skipVcRuntime": true}' | Set-Content "$data\heroic\store\config.json"
 
@@ -78,12 +82,9 @@ function Memory { '{0:N0} MB' -f ((Get-Process Zero | Measure-Object PrivateMemo
 
 if ($Part -eq 'move') {
   # 1. Launch without interface: works after a move, then exits by itself.
-  # After a game shorter than a minute Zero would look for another program.
-  Set-Content "$game\long" ''
   $p = Start-Process $exe '--no-gui', '"heroic://launch?appName=ci-bat&runner=sideload"' -PassThru
   if (-not (WaitFor 90 { (Starts) -eq 1 })) { Fail 'the bat file did not start' }
   if (-not $p.WaitForExit(180000)) { Fail 'the app did not exit after the game' }
-  Remove-Item "$game\long"
   Note 'notice' 'ok  bat file starts after the folder moved'
 }
 
@@ -164,15 +165,46 @@ if ($Part -eq 'launch') {
   # A link whose game Zero did not start: it is found, waited for and stopped.
   Set-Content "$game\form.cs" 'class P { static void Main() { System.Windows.Forms.Application.Run(new System.Windows.Forms.Form()); } }'
   & "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe" /nologo /target:winexe /reference:System.Windows.Forms.dll "/out:$game\linked game.exe" "$game\form.cs"
+  Add-Type -Namespace Test -Name Front -MemberDefinition '[DllImport("user32")] public static extern IntPtr GetForegroundWindow(); [DllImport("user32")] public static extern uint GetWindowThreadProcessId(IntPtr window, out uint id);'
+  function CheckFront($what) {
+    $isInFront = WaitFor 20 {
+      $script:front = 0
+      [Test.Front]::GetWindowThreadProcessId([Test.Front]::GetForegroundWindow(), [ref]$script:front) | Out-Null
+      $script:front -in (Get-Process 'linked game' -ErrorAction Ignore).Id
+    }
+    if ($isInFront) { Note 'notice' "ok  in front: $what"; return }
+    $text = "$what is not in front, but $((Get-Process -Id $script:front).Name)"
+    # The setup of Windows 11 stays in front on the ARM machines
+    if ($env:RUNNER_ARCH -eq 'ARM64') { Note 'warning' $text } else { Fail $text }
+  }
+
+  # Another window is open behind Zero. A program is started, shown in front of
+  # it, and stopped.
+  Copy-Item "$game\linked game.exe" "$root\Games\other window.exe"
+  Start-Process "$root\Games\other window.exe"
+  Start-Sleep 2
+  Start-Process $exe
+  WaitForInterface 'before a program' 2
+  Invoke-Interface "window.api.launch({ appName: 'ci-exe', runner: 'sideload' })"
+  if (-not (WaitFor 60 { Get-Process 'linked game' -ErrorAction Ignore })) { Fail 'the program did not start' }
+  CheckFront 'a started program'
+  if ((Renderers) -ne 0) { Fail 'the interface runs next to the program' }
+  Start-Process $exe
+  WaitForInterface 'while the program runs'
+  Invoke-Interface "window.api.kill('ci-exe', 'sideload')"
+  if (-not (WaitFor 20 { -not (Get-Process 'linked game' -ErrorAction Ignore) })) { Fail 'the program was not stopped' }
+  Start-Sleep 3
+
   New-Item -Force 'HKCU:\Software\Classes\zerotest\shell\open\command' -Value "`"$game\linked game.exe`"" | Out-Null
   New-ItemProperty 'HKCU:\Software\Classes\zerotest' 'URL Protocol' -Value '' | Out-Null
   Invoke-Interface "window.api.setSetting({ appName: 'ci-link', key: 'gameProgram', value: 'linked game' })"
   Invoke-Interface "window.api.launch({ appName: 'ci-link', runner: 'sideload' })"
   if (-not (WaitFor 60 { Get-Process 'linked game' -ErrorAction Ignore })) { Fail 'the link did not start the game' }
   $found = WaitFor 60 {
-    Select-String -Path "$root\tools\logs\zero.log" -Pattern 'Programs of the game: \d+' -Quiet
+    Select-String -Path "$root\tools\logs\zero.log" -Pattern 'The game runs' -Quiet
   }
   if (-not $found) { Fail 'the game of the link was not found' }
+  CheckFront 'the game of a link'
   if ((Renderers) -ne 0) { Fail 'the interface runs next to the game of the link' }
   Start-Process $exe
   WaitForInterface 'while the game of the link runs'
@@ -196,6 +228,41 @@ if ($Part -eq 'launch') {
     if (-not (WaitFor 60 { (Starts) -eq $start })) { Fail "launch $start did not start the game" }
     WaitForInterface "after launch $start"
   }
+  # The launcher asks a program that is already open for the game, and ends.
+  # Zero has to stay away until that game is over.
+  $client = New-Item -ItemType Directory "$root\Games\client"
+  Set-Content "$client\client.cs" @'
+using System; using System.Diagnostics; using System.IO; using System.Threading;
+class P {
+  static void Main(string[] args) {
+    string asked = AppDomain.CurrentDomain.BaseDirectory + "asked";
+    if (args.Length > 0) { File.WriteAllText(asked, ""); return; }
+    while (!File.Exists(asked)) Thread.Sleep(200);
+    Thread.Sleep(8000);
+    Process.Start(AppDomain.CurrentDomain.BaseDirectory + @"..\my game (test)\linked game.exe");
+  }
+}
+'@
+  & "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe" /nologo /target:winexe "/out:$client\client.exe" "$client\client.cs"
+  Start-Process "$client\client.exe"
+  Add-Content "$game\start game.bat" "start `"`" `"$client\client.exe`" zerotest://start"
+  Invoke-Interface "window.api.launch({ appName: 'ci-bat', runner: 'sideload' })"
+  if (-not (WaitFor 60 { Test-Path "$client\asked" })) { Fail 'the launcher did not ask for the game' }
+  $end = (Get-Date).AddSeconds(40)
+  while (-not (Get-Process 'linked game' -ErrorAction Ignore)) {
+    if ((Get-Date) -gt $end) { Fail 'the open program did not start the game' }
+    if ((Renderers) -ne 0) { Fail 'the interface came back between the launcher and the game' }
+    Start-Sleep -Milliseconds 300
+  }
+  Start-Sleep 5
+  if ((Renderers) -ne 0) { Fail 'the interface came back while the game runs' }
+  $helper = Get-Process zero_game
+  Note 'notice' "helper while a game runs: $('{0:N1}' -f ($helper | Measure-Object PrivateMemorySize64 -Sum | ForEach-Object { $_.Sum / 1MB })) MB, $(($helper | Measure-Object CPU -Sum).Sum) s of processor time"
+  Get-Process 'linked game' | Stop-Process
+  $over = Get-Date
+  WaitForInterface 'after the game a launcher asked for'
+  Note 'notice' "ok  Zero stays away between a launcher and its game, and was back $('{0:N1}' -f ((Get-Date) - $over).TotalSeconds) s after it"
+
   # The launcher has ended, and something else starts the game
   Copy-Item "$game\linked game.exe" "$game\late game.exe"
   $late = Start-Process -PassThru "$game\late game.exe"
