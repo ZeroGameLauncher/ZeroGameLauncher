@@ -1273,8 +1273,8 @@
         },
         "refreshGames": {
           "allFound": "Tutti i giochi sono stati trovati.",
-          "confirm": "Con molti giochi può richiedere alcuni minuti. Giochi, salvataggi e impostazioni non vengono modificati. Continuare?",
-          "description": "Chiede di nuovo a ogni negozio quali giochi sono installati e dove. Da usare se dei giochi sono stati spostati.",
+          "confirm": "Zero non può essere usato fino al termine. Giochi, salvataggi e impostazioni non vengono modificati. Continuare?",
+          "description": "Controlla se i giochi installati sono ancora al loro posto e trova i giochi Steam e Ubisoft spostati.",
           "except": "Tutti i giochi sono stati trovati, tranne:",
           "noDrive": "Unità {{drive}} non trovata",
           "notFound": "Non trovato: {{path}}",

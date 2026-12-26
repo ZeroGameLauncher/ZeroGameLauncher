@@ -37,7 +37,7 @@ export interface ContextType {
   isIntelMac: boolean
   isLinuxArm: boolean
   refreshLibrary: (options: RefreshOptions) => Promise<void>
-  /** Refreshes all games or one, and says which of them are missing */
+  /** Looks where all games or one are, and says which of them are missing */
   checkGames: (game?: GameInfo) => Promise<void>
   isCheckingGames: boolean
   refreshing: boolean

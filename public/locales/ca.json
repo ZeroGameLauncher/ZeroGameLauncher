@@ -1277,8 +1277,8 @@
         },
         "refreshGames": {
           "allFound": "S'han trobat tots els jocs.",
-          "confirm": "Amb molts jocs això pot trigar uns minuts. Els jocs, les partides i la configuració no canvien. Voleu continuar?",
-          "description": "Torna a preguntar a cada botiga quins jocs hi ha instal·lats i on. Feu-ho servir si s'han mogut jocs.",
+          "confirm": "No podreu fer servir Zero fins que acabi. Els jocs, les partides i la configuració no canvien. Voleu continuar?",
+          "description": "Comprova si els jocs instal·lats encara són al seu lloc i troba els jocs de Steam i Ubisoft que s'han mogut.",
           "except": "S'han trobat tots els jocs, excepte:",
           "noDrive": "No s'ha trobat la unitat {{drive}}",
           "notFound": "No s'ha trobat: {{path}}",

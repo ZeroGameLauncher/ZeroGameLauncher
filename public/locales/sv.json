@@ -1287,8 +1287,8 @@
         },
         "refreshGames": {
           "allFound": "Alla spel hittades.",
-          "confirm": "Det kan ta några minuter med många spel. Dina spel, sparfiler och inställningar ändras inte. Fortsätta?",
-          "description": "Frågar varje butik igen vilka spel som är installerade och var. Använd det om spel har flyttats.",
+          "confirm": "Zero kan inte användas förrän detta är klart. Dina spel, sparfiler och inställningar ändras inte. Fortsätta?",
+          "description": "Kontrollerar om dina installerade spel är kvar på sin plats och hittar Steam- och Ubisoft-spel som har flyttats.",
           "except": "Alla spel hittades, utom:",
           "noDrive": "Enheten {{drive}} hittades inte",
           "notFound": "Hittades inte: {{path}}",

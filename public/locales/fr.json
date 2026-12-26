@@ -1276,8 +1276,8 @@
         },
         "refreshGames": {
           "allFound": "Tous les jeux ont été trouvés.",
-          "confirm": "Cela peut prendre quelques minutes avec beaucoup de jeux. Vos jeux, sauvegardes et paramètres ne sont pas modifiés. Continuer ?",
-          "description": "Redemande à chaque boutique quels jeux sont installés et où. À utiliser si des jeux ont été déplacés.",
+          "confirm": "Zero ne peut pas être utilisé avant la fin. Vos jeux, sauvegardes et paramètres ne sont pas modifiés. Continuer ?",
+          "description": "Vérifie que vos jeux installés sont toujours à leur place et retrouve les jeux Steam et Ubisoft déplacés.",
           "except": "Tous les jeux ont été trouvés, sauf :",
           "noDrive": "Lecteur {{drive}} introuvable",
           "notFound": "Introuvable : {{path}}",

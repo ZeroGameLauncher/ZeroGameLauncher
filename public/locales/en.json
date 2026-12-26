@@ -1707,8 +1707,8 @@
         },
         "refreshGames": {
           "allFound": "All games were found.",
-          "confirm": "This can take a few minutes with many games. Your games, saves and settings are not changed. Continue?",
-          "description": "Asks every store again which games are installed and where. Use it when games were moved.",
+          "confirm": "Zero cannot be used until this is done. Your games, saves and settings are not changed. Continue?",
+          "description": "Checks if your installed games are still in their place, and finds Steam and Ubisoft games that were moved.",
           "except": "All games were found, except:",
           "noDrive": "Drive {{drive}} not found",
           "notFound": "Not found: {{path}}",

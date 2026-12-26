@@ -1228,8 +1228,8 @@
         },
         "refreshGames": {
           "allFound": "Joko guztiak aurkitu dira.",
-          "confirm": "Joko askorekin minutu batzuk har ditzake. Zure jokoak, gordetako partidak eta ezarpenak ez dira aldatzen. Jarraitu?",
-          "description": "Denda bakoitzari berriro galdetzen dio zein joko dauden instalatuta eta non. Erabili jokoak lekuz aldatu badira.",
+          "confirm": "Ezin da Zero erabili hau amaitu arte. Zure jokoak, gordetako partidak eta ezarpenak ez dira aldatzen. Jarraitu?",
+          "description": "Instalatutako jokoak beren lekuan dauden egiaztatzen du, eta lekuz aldatutako Steam eta Ubisoft jokoak aurkitzen ditu.",
           "except": "Joko guztiak aurkitu dira, hauek izan ezik:",
           "noDrive": "Ez da {{drive}} unitatea aurkitu",
           "notFound": "Ez da aurkitu: {{path}}",

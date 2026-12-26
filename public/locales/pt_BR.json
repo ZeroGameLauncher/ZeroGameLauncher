@@ -1280,8 +1280,8 @@
         },
         "refreshGames": {
           "allFound": "Todos os jogos foram encontrados.",
-          "confirm": "Com muitos jogos, isso pode levar alguns minutos. Seus jogos, saves e configurações não são alterados. Continuar?",
-          "description": "Pergunta de novo a cada loja quais jogos estão instalados e onde. Use se algum jogo foi movido.",
+          "confirm": "Não é possível usar o Zero até isso terminar. Seus jogos, saves e configurações não são alterados. Continuar?",
+          "description": "Verifica se os jogos instalados ainda estão no lugar e encontra jogos da Steam e da Ubisoft que foram movidos.",
           "except": "Todos os jogos foram encontrados, exceto:",
           "noDrive": "Unidade {{drive}} não encontrada",
           "notFound": "Não encontrado: {{path}}",

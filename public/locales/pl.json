@@ -1287,8 +1287,8 @@
         },
         "refreshGames": {
           "allFound": "Znaleziono wszystkie gry.",
-          "confirm": "Przy wielu grach może to potrwać kilka minut. Twoje gry, zapisy i ustawienia się nie zmienią. Kontynuować?",
-          "description": "Ponownie pyta każdy sklep, które gry są zainstalowane i gdzie. Użyj, jeśli gry zostały przeniesione.",
+          "confirm": "Do zakończenia nie można używać Zero. Twoje gry, zapisy i ustawienia się nie zmienią. Kontynuować?",
+          "description": "Sprawdza, czy zainstalowane gry są nadal na swoim miejscu, i znajduje przeniesione gry ze Steam i Ubisoft.",
           "except": "Znaleziono wszystkie gry oprócz:",
           "noDrive": "Nie znaleziono dysku {{drive}}",
           "notFound": "Nie znaleziono: {{path}}",

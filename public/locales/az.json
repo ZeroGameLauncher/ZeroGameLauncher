@@ -1232,8 +1232,8 @@
         },
         "refreshGames": {
           "allFound": "Bütün oyunlar tapıldı.",
-          "confirm": "Oyun çoxdursa, bu bir neçə dəqiqə çəkə bilər. Oyunlarınız, yaddaşlarınız və ayarlarınız dəyişmir. Davam edilsin?",
-          "description": "Hər mağazadan hansı oyunların quraşdırıldığını və harada olduğunu yenidən soruşur. Oyunlar köçürülübsə istifadə edin.",
+          "confirm": "Bu bitənə qədər Zero istifadə edilə bilməz. Oyunlarınız, yaddaşlarınız və ayarlarınız dəyişmir. Davam edilsin?",
+          "description": "Quraşdırılmış oyunlarınızın yerində olub-olmadığını yoxlayır və köçürülmüş Steam və Ubisoft oyunlarını tapır.",
           "except": "Bütün oyunlar tapıldı, bunlardan başqa:",
           "noDrive": "{{drive}} diski tapılmadı",
           "notFound": "Tapılmadı: {{path}}",

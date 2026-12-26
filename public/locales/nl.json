@@ -1215,8 +1215,8 @@
         },
         "refreshGames": {
           "allFound": "Alle games zijn gevonden.",
-          "confirm": "Dit kan met veel games enkele minuten duren. Je games, saves en instellingen worden niet gewijzigd. Doorgaan?",
-          "description": "Vraagt elke winkel opnieuw welke games waar zijn geïnstalleerd. Gebruik dit als games zijn verplaatst.",
+          "confirm": "Je kunt Zero niet gebruiken tot dit klaar is. Je games, saves en instellingen worden niet gewijzigd. Doorgaan?",
+          "description": "Controleert of je geïnstalleerde games nog op hun plek staan en vindt verplaatste games van Steam en Ubisoft.",
           "except": "Alle games zijn gevonden, behalve:",
           "noDrive": "Schijf {{drive}} niet gevonden",
           "notFound": "Niet gevonden: {{path}}",

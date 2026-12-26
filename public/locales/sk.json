@@ -1131,8 +1131,8 @@
         },
         "refreshGames": {
           "allFound": "Všetky hry sa našli.",
-          "confirm": "Pri mnohých hrách to môže trvať niekoľko minút. Vaše hry, uložené pozície a nastavenia sa nezmenia. Pokračovať?",
-          "description": "Znova sa opýta každého obchodu, ktoré hry sú nainštalované a kde. Použite, ak boli hry presunuté.",
+          "confirm": "Kým sa to neskončí, Zero sa nedá používať. Vaše hry, uložené pozície a nastavenia sa nezmenia. Pokračovať?",
+          "description": "Skontroluje, či sú nainštalované hry stále na svojom mieste, a nájde presunuté hry zo Steamu a Ubisoftu.",
           "except": "Všetky hry sa našli, okrem:",
           "noDrive": "Disk {{drive}} sa nenašiel",
           "notFound": "Nenájdené: {{path}}",

@@ -1256,8 +1256,8 @@
         },
         "refreshGames": {
           "allFound": "Alle Spiele wurden gefunden.",
-          "confirm": "Das kann bei vielen Spielen einige Minuten dauern. Deine Spiele, Spielstände und Einstellungen werden nicht verändert. Fortfahren?",
-          "description": "Fragt jeden Store erneut, welche Spiele wo installiert sind. Hilft, wenn Spiele verschoben wurden.",
+          "confirm": "Zero kann nicht benutzt werden, bis das fertig ist. Deine Spiele, Spielstände und Einstellungen werden nicht verändert. Fortfahren?",
+          "description": "Prüft, ob deine installierten Spiele noch an ihrem Ort sind, und findet verschobene Spiele von Steam und Ubisoft.",
           "except": "Alle Spiele wurden gefunden, außer:",
           "noDrive": "Laufwerk {{drive}} nicht gefunden",
           "notFound": "Nicht gefunden: {{path}}",

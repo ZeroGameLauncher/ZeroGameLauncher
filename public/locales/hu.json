@@ -1285,8 +1285,8 @@
         },
         "refreshGames": {
           "allFound": "Minden játék megvan.",
-          "confirm": "Sok játéknál ez néhány percig tarthat. A játékaid, mentéseid és beállításaid nem változnak. Folytatod?",
-          "description": "Újra megkérdezi minden áruháztól, mely játékok vannak telepítve és hol. Akkor hasznos, ha játékokat helyeztek át.",
+          "confirm": "A Zero nem használható, amíg ez be nem fejeződik. A játékaid, mentéseid és beállításaid nem változnak. Folytatod?",
+          "description": "Ellenőrzi, hogy a telepített játékok a helyükön vannak-e, és megkeresi az áthelyezett Steam- és Ubisoft-játékokat.",
           "except": "Minden játék megvan, kivéve:",
           "noDrive": "A(z) {{drive}} meghajtó nem található",
           "notFound": "Nem található: {{path}}",

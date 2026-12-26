@@ -1266,8 +1266,8 @@
         },
         "refreshGames": {
           "allFound": "Kõik mängud leiti.",
-          "confirm": "Paljude mängude korral võib see võtta mõne minuti. Sinu mängud, salvestused ja seaded ei muutu. Kas jätkata?",
-          "description": "Küsib igalt poelt uuesti, millised mängud on paigaldatud ja kus. Kasuta seda, kui mänge on teisaldatud.",
+          "confirm": "Zerot ei saa kasutada enne, kui see on valmis. Sinu mängud, salvestused ja seaded ei muutu. Kas jätkata?",
+          "description": "Kontrollib, kas paigaldatud mängud on endiselt oma kohal, ja leiab teisaldatud Steami ja Ubisofti mängud.",
           "except": "Kõik mängud leiti, välja arvatud:",
           "noDrive": "Ketast {{drive}} ei leitud",
           "notFound": "Ei leitud: {{path}}",

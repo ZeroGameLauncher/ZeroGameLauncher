@@ -1287,8 +1287,8 @@
         },
         "refreshGames": {
           "allFound": "Kaikki pelit löytyivät.",
-          "confirm": "Tämä voi kestää muutaman minuutin, jos pelejä on paljon. Pelisi, tallennuksesi ja asetuksesi eivät muutu. Jatketaanko?",
-          "description": "Kysyy jokaiselta kaupalta uudelleen, mitkä pelit on asennettu ja minne. Käytä tätä, jos pelejä on siirretty.",
+          "confirm": "Zeroa ei voi käyttää, ennen kuin tämä on valmis. Pelisi, tallennuksesi ja asetuksesi eivät muutu. Jatketaanko?",
+          "description": "Tarkistaa, ovatko asennetut pelit yhä paikoillaan, ja löytää siirretyt Steam- ja Ubisoft-pelit.",
           "except": "Kaikki pelit löytyivät, paitsi:",
           "noDrive": "Asemaa {{drive}} ei löytynyt",
           "notFound": "Ei löytynyt: {{path}}",

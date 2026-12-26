@@ -1231,8 +1231,8 @@
         },
         "refreshGames": {
           "allFound": "Toate jocurile au fost găsite.",
-          "confirm": "Cu multe jocuri poate dura câteva minute. Jocurile, salvările și setările tale nu se schimbă. Continui?",
-          "description": "Întreabă din nou fiecare magazin ce jocuri sunt instalate și unde. Folosește dacă au fost mutate jocuri.",
+          "confirm": "Zero nu poate fi folosit până la final. Jocurile, salvările și setările tale nu se schimbă. Continui?",
+          "description": "Verifică dacă jocurile instalate sunt încă la locul lor și găsește jocurile Steam și Ubisoft mutate.",
           "except": "Toate jocurile au fost găsite, cu excepția:",
           "noDrive": "Unitatea {{drive}} nu a fost găsită",
           "notFound": "Nu a fost găsit: {{path}}",

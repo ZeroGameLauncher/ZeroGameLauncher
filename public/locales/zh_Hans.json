@@ -1279,8 +1279,8 @@
         },
         "refreshGames": {
           "allFound": "已找到所有游戏。",
-          "confirm": "游戏较多时可能需要几分钟。您的游戏、存档和设置不会更改。是否继续？",
-          "description": "重新向每个商店查询已安装的游戏及其位置。游戏被移动后可使用。",
+          "confirm": "完成之前无法使用 Zero。您的游戏、存档和设置不会更改。是否继续？",
+          "description": "检查已安装的游戏是否仍在原处，并找到被移动的 Steam 和 Ubisoft 游戏。",
           "except": "已找到所有游戏，除了：",
           "noDrive": "未找到驱动器 {{drive}}",
           "notFound": "未找到：{{path}}",

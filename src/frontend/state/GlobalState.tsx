@@ -805,9 +805,14 @@ class GlobalState extends PureComponent<Props> {
   checkGames = async (game?: GameInfo) => {
     this.setState({ isCheckingGames: true })
     try {
-      // The game of a link can be in the list of a store
-      const isLinkOrAll = !game || game.runner === 'sideload'
-      await this.refreshLibrary({ library: isLinkOrAll ? 'all' : game.runner })
+      // Only these can say that a game was moved. Links can lead to a game of
+      // Steam, so they come after it.
+      for (const runner of ['steam', 'sideload'] as const) {
+        await window.api
+          .refreshLibrary(runner)
+          .catch((error) => window.api.logError(String(error)))
+      }
+      this.updateLibraries()
 
       const installed = [
         ...storeKeys.flatMap((store) => loadLibrary(store)),

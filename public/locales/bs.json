@@ -1203,8 +1203,8 @@
         },
         "refreshGames": {
           "allFound": "Sve igre su pronađene.",
-          "confirm": "Uz mnogo igara ovo može potrajati nekoliko minuta. Vaše igre, spremljene igre i postavke se ne mijenjaju. Nastaviti?",
-          "description": "Ponovo pita svaku prodavnicu koje su igre instalirane i gdje. Koristite kada su igre premještene.",
+          "confirm": "Zero se ne može koristiti dok ovo ne završi. Vaše igre, spremljene igre i postavke se ne mijenjaju. Nastaviti?",
+          "description": "Provjerava jesu li instalirane igre još na svom mjestu i pronalazi premještene Steam i Ubisoft igre.",
           "except": "Sve igre su pronađene, osim:",
           "noDrive": "Disk {{drive}} nije pronađen",
           "notFound": "Nije pronađeno: {{path}}",
