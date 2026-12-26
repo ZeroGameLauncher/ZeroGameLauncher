@@ -2125,9 +2125,6 @@
       "remove_from_favourites": "Suprimeix dels preferits",
       "remove_from_recent": "Suprimeix dels recents",
       "running-setup": "S'està executant l'instal·lador...",
-      "sideload": {
-        "edit": "Edita el joc o aplicació"
-      },
       "unhide_game": "Torna a mostrar el joc",
       "uninstall": "Desinstal·la",
       "update": "Actualitza",
@@ -2546,7 +2543,6 @@
       "settings": "Configuració",
       "store": "Pàgina de la botiga",
       "verify": "Verifica i repara",
-      "logs": "Registres",
       "options": "Opcions"
     },
     "help": {
@@ -2596,21 +2592,11 @@
     },
     "open-saves-folder": "Obre la carpeta de partides",
     "edit-game": {
-      "advanced": "Avançat",
-      "cover": "Caràtula",
-      "info": {
-        "cover": "Imatge de la caràtula",
-        "square": "Imatge quadrada"
-      },
-      "placeholder": {
-        "image": "Enganxa l'URL d'una imatge"
-      },
       "reset": "Restableix al predefinit",
       "sgdb": {
         "no-key-link": "Configuració → Avançada",
         "no-key-prefix": "Per a cercar caràtules al SteamGridDB, afegeix una clau de l'API a"
-      },
-      "square": "Imatge quadrada"
+      }
     },
     "steam": {
       "data": {

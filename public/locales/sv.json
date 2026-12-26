@@ -2127,9 +2127,6 @@
       "remove_from_favourites": "Ta bort från favoriter",
       "remove_from_recent": "Ta bort från nyligen spelade",
       "running-setup": "Installationsprogrammet körs …",
-      "sideload": {
-        "edit": "Redigera program/spel"
-      },
       "unhide_game": "Visa spelet igen",
       "uninstall": "Avinstallera",
       "update": "Uppdatera",
@@ -2549,7 +2546,6 @@
       "settings": "Inställningar",
       "store": "Butikssida",
       "verify": "Verifiera och reparera",
-      "logs": "Loggar",
       "options": "Alternativ"
     },
     "help": {
@@ -2599,21 +2595,11 @@
     "wikiLink": "Viktig information om spelet, läs detta:&nbsp;<1>Öppna sidan</1>",
     "open-saves-folder": "Öppna mappen med sparfiler",
     "edit-game": {
-      "advanced": "Avancerat",
-      "placeholder": {
-        "image": "Klistra in en bildadress"
-      },
       "sgdb": {
         "no-key-link": "Inställningar → Avancerat",
         "no-key-prefix": "För att kunna söka efter omslagsbilder på SteamGridDB behöver du lägga till en API-nyckel under"
       },
-      "square": "Kvadratisk bild",
-      "info": {
-        "cover": "Omslagsbild",
-        "square": "Kvadratisk bild"
-      },
-      "reset": "Återställ till standard",
-      "cover": "Omslag"
+      "reset": "Återställ till standard"
     },
     "itchio": {
       "import": {

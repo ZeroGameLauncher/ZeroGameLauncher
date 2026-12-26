@@ -260,7 +260,7 @@ describe('SideloadDialog Finish', () => {
       platformToInstall: 'Windows'
     })
 
-    clickToFinish()
+    click('Select executable')
 
     const finishButton = screen.getByRole('button', { name: 'Finish' })
     expect(finishButton.hasAttribute('disabled')).toBe(false)
@@ -280,7 +280,7 @@ describe('SideloadDialog Finish', () => {
       appName: 'existing-app'
     })
 
-    clickToFinish()
+    click('Select executable')
     click('Finish')
 
     await waitFor(() => expect(backdropClick).toHaveBeenCalledTimes(1))

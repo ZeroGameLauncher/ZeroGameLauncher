@@ -2141,9 +2141,6 @@
       },
       "remove_from_recent": "Son oynananlardan sil",
       "running-setup": "Quraşdırıcı işləyir...",
-      "sideload": {
-        "edit": "Tətbiqi/oyunu redaktə et"
-      },
       "unfavourite": "Seçilmişlərdən sil",
       "next": "Növbəti",
       "back": "Geri"
@@ -2522,7 +2519,6 @@
       "settings": "Parametrlər",
       "store": "Mağaza Səhifəsi",
       "verify": "Doğrulayın və Təmir edin",
-      "logs": "Qeydlər",
       "options": "Seçimlər"
     },
     "help": {
@@ -2663,21 +2659,11 @@
       "cancel": "Ləğv et"
     },
     "edit-game": {
-      "cover": "Üz qabığı",
-      "info": {
-        "cover": "Üz qabığı şəkli",
-        "square": "Kvadrat şəkil"
-      },
       "reset": "Defolta qaytar",
       "sgdb": {
         "no-key-link": "Parametrlər → Qabaqcıl",
         "no-key-prefix": "SteamGridDB-də üz qabığı axtarmaq üçün API açarını burada əlavə et:"
-      },
-      "square": "Kvadrat üz qabığı",
-      "placeholder": {
-        "image": "Şəkil ünvanını yapışdır"
-      },
-      "advanced": "Qabaqcıl"
+      }
     },
     "launch": {
       "default": "Defolt"

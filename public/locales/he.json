@@ -2142,9 +2142,6 @@
       "queue": {
         "remove": "הסר מהתור"
       },
-      "sideload": {
-        "edit": "ערוך אפליקציה/משחק"
-      },
       "unhide_game": "הסר משחק מרשימת המוסתרים",
       "uninstall": "הסר התקנה",
       "running-setup": "מפעיל את תוכנית ההתקנה...",
@@ -2397,7 +2394,6 @@
       "removeFromSteam": "הסר מSteam",
       "removeShortcut": "הסר קיצורי דרך",
       "disableEosOverlay": "השבת שכבת-על של EOS",
-      "logs": "יומנים",
       "move": "הזז משחק",
       "addShortcut": "הוסף קיצור דרך",
       "addToSteam": "הוסף ל-Steam",
@@ -2594,21 +2590,11 @@
       "versionCollapsable": "גרסת המשחק"
     },
     "edit-game": {
-      "advanced": "מתקדם",
-      "placeholder": {
-        "image": "הדבק כתובת URL של תמונה"
-      },
-      "cover": "עטיפה",
-      "info": {
-        "cover": "תמונת עטיפה",
-        "square": "תמונה ריבועית"
-      },
       "reset": "איפוס לברירת המחדל",
       "sgdb": {
         "no-key-link": "הגדרות → מתקדם",
         "no-key-prefix": "כדי לחפש עטיפות ב-SteamGridDB, יש להוסיף מפתח API תחת"
-      },
-      "square": "עטיפה ריבועית"
+      }
     },
     "steam": {
       "data": {

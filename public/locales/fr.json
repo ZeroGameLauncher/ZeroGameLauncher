@@ -2104,9 +2104,6 @@
       "remove_from_favourites": "Retirer des favoris",
       "remove_from_recent": "Retirer de la liste des jeux récents",
       "running-setup": "Exécution de l'installeur...",
-      "sideload": {
-        "edit": "Modifier l’application/le jeu"
-      },
       "unhide_game": "Réafficher le jeu",
       "uninstall": "Désinstaller",
       "update": "Mettre à jour",
@@ -2517,8 +2514,7 @@
       "removeShortcut": "Retirer les raccourcis",
       "settings": "Paramètres",
       "store": "Page de la boutique",
-      "verify": "Vérifier et réparer",
-      "logs": "Journaux"
+      "verify": "Vérifier et réparer"
     },
     "help": {
       "cloud_save_unsupported": "Ce jeu n’est pas compatible avec la sauvegarde à distance. Cette information est fournie par les développeurs du jeu. Certains jeux implémentent leur propre système de sauvegarde à distance.",
@@ -2567,21 +2563,11 @@
     "wikiLink": "Informations importantes sur ce jeu, à lire :&nbsp;<1>Ouvrir la page</1>",
     "open-saves-folder": "Ouvrir le dossier des sauvegardes",
     "edit-game": {
-      "advanced": "Avancé",
-      "placeholder": {
-        "image": "Collez ici l'URL d'une image"
-      },
       "reset": "Réinitialiser",
-      "cover": "Jaquette",
-      "info": {
-        "cover": "Image de couverture",
-        "square": "Image carrée"
-      },
       "sgdb": {
         "no-key-link": "Paramètres → Avancé",
         "no-key-prefix": "Pour rechercher une jaquette dans SteamGridDB, ajoutez une clé API dans"
-      },
-      "square": "Image carrée"
+      }
     },
     "itchio": {
       "catalog": {

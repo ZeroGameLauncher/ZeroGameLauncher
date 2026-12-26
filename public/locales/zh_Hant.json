@@ -2125,9 +2125,6 @@
       "remove_from_favourites": "自我的最愛移除",
       "remove_from_recent": "從最近移除",
       "running-setup": "正在執行安裝程式...",
-      "sideload": {
-        "edit": "編輯應用程式/遊戲"
-      },
       "unhide_game": "取消隱藏遊戲",
       "uninstall": "解除安裝",
       "update": "更新",
@@ -2542,7 +2539,6 @@
       "settings": "設定",
       "store": "商店頁面",
       "verify": "驗證並修復",
-      "logs": "日誌",
       "options": "選項"
     },
     "help": {
@@ -2584,20 +2580,10 @@
       }
     },
     "edit-game": {
-      "advanced": "進階",
-      "cover": "封面圖",
-      "info": {
-        "cover": "封面圖片",
-        "square": "方形圖片"
-      },
       "reset": "重設為預設值",
       "sgdb": {
         "no-key-link": "設定 → 進階",
         "no-key-prefix": "若要在 SteamGridDB 搜尋封面，請於此處新增 API 金鑰："
-      },
-      "square": "方形圖",
-      "placeholder": {
-        "image": "貼上圖片網址"
       }
     },
     "steam": {

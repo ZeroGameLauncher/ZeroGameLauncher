@@ -2170,9 +2170,6 @@
         "title": "Run installer"
       },
       "running-setup": "Running installer...",
-      "sideload": {
-        "edit": "Edit app/game"
-      },
       "skip-installer": {
         "subtitle": "I already have a game executable I can run to play the game",
         "title": "Skip"
@@ -2187,21 +2184,11 @@
     "cloud_save_unsupported": "Unsupported",
     "disabled": "Disabled",
     "edit-game": {
-      "advanced": "Advanced",
-      "cover": "Cover Art",
-      "info": {
-        "cover": "Cover Image",
-        "square": "Square Image"
-      },
-      "placeholder": {
-        "image": "Paste an image URL"
-      },
       "reset": "Reset to default",
       "sgdb": {
         "no-key-link": "Settings → Advanced",
         "no-key-prefix": "To search SteamGridDB for cover art, add an API key in"
-      },
-      "square": "Square Art"
+      }
     },
     "enabled": "Enabled",
     "game": {
@@ -2715,7 +2702,6 @@
       "change": "Change install path",
       "disableEosOverlay": "Disable EOS overlay",
       "enableEosOverlay": "Enable EOS overlay",
-      "logs": "Logs",
       "move": "Move game",
       "options": "Options",
       "protondb": "Check compatibility",

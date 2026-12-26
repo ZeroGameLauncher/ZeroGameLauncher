@@ -2157,9 +2157,6 @@
       "remove_from_favourites": "Odstrániť z obľúbených",
       "remove_from_recent": "Vymazať z posledných",
       "running-setup": "Spúšťa sa inštalátor...",
-      "sideload": {
-        "edit": "Upraviť aplikáciu/hru"
-      },
       "unhide_game": "Odkryť hru",
       "uninstall": "Odinštalovať",
       "update": "Aktualizovať",
@@ -2573,7 +2570,6 @@
       "settings": "Nastavenia",
       "store": "Stránka Obchodu",
       "verify": "Overiť a opraviť",
-      "logs": "Denníky",
       "options": "Možnosti"
     },
     "help": {
@@ -2611,21 +2607,11 @@
       "notice2": "Po kliknutí na tlačidlo Inštalovať Zero spustí aplikáciu, aby sa dokončil proces inštalácie"
     },
     "edit-game": {
-      "placeholder": {
-        "image": "Vložte URL obrázka"
-      },
-      "cover": "Obálka",
-      "info": {
-        "cover": "Obrázok obálky",
-        "square": "Štvorcový obrázok"
-      },
       "reset": "Obnoviť predvolené",
       "sgdb": {
         "no-key-link": "Nastavenia → Pokročilé",
         "no-key-prefix": "Na hľadanie obálok na SteamGridDB pridaj kľúč API v"
-      },
-      "square": "Štvorcová obálka",
-      "advanced": "Pokročilé"
+      }
     },
     "steam": {
       "data": {

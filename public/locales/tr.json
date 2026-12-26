@@ -2120,9 +2120,6 @@
       "remove_from_favourites": "Favorilerden Kaldır",
       "remove_from_recent": "Son Oynananlardan Kaldır",
       "running-setup": "Kurucu çalıştırılıyor...",
-      "sideload": {
-        "edit": "Uygulamayı/Oyunu Düzenle"
-      },
       "unhide_game": "Oyunu Göster",
       "uninstall": "Kaldır",
       "update": "Güncelle",
@@ -2540,7 +2537,6 @@
       "settings": "Ayarlar",
       "store": "Mağaza Sayfası",
       "verify": "Doğrula ve Onar",
-      "logs": "Günlükler",
       "options": "Seçenekler"
     },
     "help": {
@@ -2589,21 +2585,11 @@
     "wikiLink": "Bu oyun hakkında önemli bilgiler için bunu okuyun:&nbsp;<1>Sayfayı Aç</1>",
     "open-saves-folder": "Kayıtlar Klasörünü Aç",
     "edit-game": {
-      "advanced": "Gelişmiş",
-      "cover": "Kapak",
-      "info": {
-        "square": "Kare Resim",
-        "cover": "Kapak Resmi"
-      },
-      "placeholder": {
-        "image": "Bir Resim Bağlantısı Yapıştırın"
-      },
       "reset": "Varsayılana Sıfırla",
       "sgdb": {
         "no-key-link": "Ayarlar → Gelişmiş",
         "no-key-prefix": "SteamGridDB'de kapak resmi aramak için şuradan bir API anahtarı ekleyin:"
-      },
-      "square": "Kare Görsel"
+      }
     },
     "itchio": {
       "import": {

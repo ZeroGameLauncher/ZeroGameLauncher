@@ -2124,9 +2124,6 @@
       "remove_from_favourites": "从收藏夹移除",
       "remove_from_recent": "从最近删除",
       "running-setup": "正在运行安装程序...",
-      "sideload": {
-        "edit": "编辑应用/游戏"
-      },
       "unhide_game": "取消隐藏游戏",
       "uninstall": "卸载",
       "update": "更新",
@@ -2545,7 +2542,6 @@
       "settings": "设置",
       "store": "商店页面",
       "verify": "验证和修复",
-      "logs": "日志",
       "options": "选项"
     },
     "help": {
@@ -2595,21 +2591,11 @@
     },
     "open-saves-folder": "打开存档文件夹",
     "edit-game": {
-      "advanced": "高级",
       "sgdb": {
         "no-key-link": "设置 → 高级",
         "no-key-prefix": "要在 SteamGridDB 中搜索封面，请在此处添加 API 密钥："
       },
-      "placeholder": {
-        "image": "在此粘贴图片 URL"
-      },
-      "cover": "封面",
-      "info": {
-        "cover": "封面图片",
-        "square": "方形图片"
-      },
-      "reset": "重设为默认",
-      "square": "方形图片"
+      "reset": "重设为默认"
     },
     "itchio": {
       "status": {

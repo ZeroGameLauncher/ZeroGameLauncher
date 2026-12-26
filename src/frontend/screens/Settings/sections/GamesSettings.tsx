@@ -84,7 +84,7 @@ import { FooterInfo } from '.'
 import { focusFirstSettingsControl } from 'frontend/helpers/settingsFocus'
 
 interface Props {
-  // Overrides the remembered tab
+  // Instead of the first one
   initialTab?: string
 }
 
@@ -148,18 +148,17 @@ export default function GamesSettings({ initialTab }: Props = {}) {
   const showWineTab = !isWin && !isNative && !isBrowserGame
   const showOtherTab = isLinux || (isMac && !isNative) || showSteamCard
 
-  const localStorageKey = gameInfo
-    ? `${gameInfo.app_name}-setting_tab`
-    : 'default'
-  const latestTab =
+  const [value, setValue] = useState(
     initialTab ||
-    localStorage.getItem(localStorageKey) ||
-    (!isDefault ? 'details' : isWin ? 'advanced' : 'wine')
-  const [value, setValue] = useState(latestTab)
+      (!isDefault
+        ? 'details'
+        : localStorage.getItem('default') || (isWin ? 'advanced' : 'wine'))
+  )
 
+  // Every game opens on its details
   const handleChange = (tab: string) => {
     setValue(tab)
-    localStorage.setItem(localStorageKey, tab)
+    if (isDefault) localStorage.setItem('default', tab)
   }
 
   useEffect(() => {

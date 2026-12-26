@@ -2126,9 +2126,6 @@
       "remove_from_favourites": "Eltávolítás a kedvencek közül",
       "remove_from_recent": "Eltávolítás a legutóbbiak közül",
       "running-setup": "Telepítő futtatása…",
-      "sideload": {
-        "edit": "Alkalmazás/játék szerkesztése"
-      },
       "unhide_game": "Játék felfedése",
       "uninstall": "Eltávolítás",
       "update": "Frissítés",
@@ -2548,7 +2545,6 @@
       "settings": "Beállítások",
       "store": "Áruházi oldal",
       "verify": "Ellenőrzés és javítás",
-      "logs": "Naplók",
       "options": "Opciók"
     },
     "help": {
@@ -2597,21 +2593,11 @@
     "wikiLink": "Fontos információ erről a játékról, olvasd el ezt:&nbsp;<1>Oldal megnyitása</1>",
     "open-saves-folder": "Mentések mappájának megnyitása",
     "edit-game": {
-      "advanced": "Speciális",
-      "cover": "Borító",
-      "info": {
-        "cover": "Borítókép",
-        "square": "Négyzetes kép"
-      },
-      "placeholder": {
-        "image": "Illeszd be egy kép webcímét"
-      },
       "reset": "Visszaállítás alapértelmezettre",
       "sgdb": {
         "no-key-link": "Beállítások → Speciális",
         "no-key-prefix": "A SteamGridDB borítóképek kereséséhez adj meg egy API-kulcsot itt:"
-      },
-      "square": "Négyzetes kép"
+      }
     },
     "itchio": {
       "import": {

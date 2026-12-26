@@ -2128,9 +2128,6 @@
       "remove_from_favourites": "Fjern fra favoritter",
       "remove_from_recent": "Fjern fra nylige",
       "running-setup": "Kjører installasjonsprogrammet...",
-      "sideload": {
-        "edit": "Rediger app/spill"
-      },
       "unhide_game": "Synligjør spillet",
       "uninstall": "Avinstaller",
       "update": "Oppdater",
@@ -2549,7 +2546,6 @@
       "settings": "Innstillinger",
       "store": "Butikkside",
       "verify": "Verifiser og reparer",
-      "logs": "Logger",
       "options": "Valg"
     },
     "help": {
@@ -2598,21 +2594,11 @@
     "Open": "Åpne",
     "open-saves-folder": "Åpne lagringsmappen",
     "edit-game": {
-      "advanced": "Avansert",
-      "cover": "Omslag",
-      "info": {
-        "cover": "Omslagsbilde",
-        "square": "Kvadratisk bilde"
-      },
-      "placeholder": {
-        "image": "Lim inn en bildelenke"
-      },
       "reset": "Tilbakestill til standard",
       "sgdb": {
         "no-key-link": "Innstillinger → Avansert",
         "no-key-prefix": "For å søke etter omslag i SteamGridDB, legg til en API-nøkkel i"
-      },
-      "square": "Kvadratisk bilde"
+      }
     },
     "itchio": {
       "import": {

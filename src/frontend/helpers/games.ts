@@ -180,5 +180,8 @@ export function formatReleaseDate(date: string, locale: string) {
 
 export function getImageFormatting(cover: string, runner: Runner) {
   if (!cover || cover === 'fallback') return fallbackImage
-  return runner === 'legendary' ? `${cover}?h=400&resize=1&w=300` : cover
+  // Not for pictures from the computer
+  return runner === 'legendary' && cover.startsWith('http')
+    ? `${cover}?h=400&resize=1&w=300`
+    : cover
 }

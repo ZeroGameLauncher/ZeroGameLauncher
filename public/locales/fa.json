@@ -2123,9 +2123,6 @@
       "remove_from_favourites": "حذف کردن از مورد علاقه ها",
       "remove_from_recent": "حذف از اخیر",
       "running-setup": "در حال اجرای نصب‌کننده...",
-      "sideload": {
-        "edit": "ویرایش نرم افزار/بازی"
-      },
       "unhide_game": "نشان دادن بازی",
       "uninstall": "حذف",
       "update": "بهروزرسانی",
@@ -2533,7 +2530,6 @@
       "settings": "تنظیمات",
       "store": "صفحه فروشگاه",
       "verify": "بررسی و تعمیر",
-      "logs": "لاگ ها",
       "options": "گزینه‌ها"
     },
     "help": {
@@ -2576,21 +2572,11 @@
       "versionCollapsable": "نسخه بازی"
     },
     "edit-game": {
-      "placeholder": {
-        "image": "نشانی اینترنتی یک تصویر را وارد کنید"
-      },
-      "cover": "کاور",
-      "info": {
-        "cover": "تصویر کاور",
-        "square": "تصویر مربعی"
-      },
       "reset": "بازگشت به پیش‌فرض",
       "sgdb": {
         "no-key-link": "تنظیمات ← پیشرفته",
         "no-key-prefix": "برای جستجوی کاور در SteamGridDB، کلید API را اینجا اضافه کنید:"
-      },
-      "square": "کاور مربعی",
-      "advanced": "پیشرفته"
+      }
     },
     "steam": {
       "data": {

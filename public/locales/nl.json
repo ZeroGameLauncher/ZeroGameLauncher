@@ -2123,9 +2123,6 @@
       "remove_from_favourites": "Verwijder uit favorieten",
       "remove_from_recent": "Verwijder uit recent",
       "running-setup": "Installatieprogramma wordt uitgevoerd...",
-      "sideload": {
-        "edit": "Bewerk app/game"
-      },
       "unhide_game": "Spel weer tonen",
       "uninstall": "Verwijderen",
       "changelog": "Toon Changelog",
@@ -2538,7 +2535,6 @@
       "settings": "Instellingen",
       "store": "Winkelpagina",
       "verify": "Verifiëren en repareren",
-      "logs": "Logboeken",
       "options": "Opties"
     },
     "help": {
@@ -2586,21 +2582,11 @@
     },
     "wikiLink": "Belangrijke informatie over dit spel, lees dit:&nbsp;<1>Pagina openen</1>",
     "edit-game": {
-      "placeholder": {
-        "image": "Plak de URL van een afbeelding"
-      },
       "sgdb": {
         "no-key-prefix": "Voeg een API-sleutel toe om covers te zoeken op SteamGridDB, via",
         "no-key-link": "Instellingen → Geavanceerd"
       },
-      "square": "Vierkante afbeelding",
-      "info": {
-        "cover": "Cover afbeelding",
-        "square": "Vierkante afbeelding"
-      },
-      "reset": "Reset naar standaard",
-      "cover": "Cover",
-      "advanced": "Geavanceerd"
+      "reset": "Reset naar standaard"
     },
     "itchio": {
       "import": {

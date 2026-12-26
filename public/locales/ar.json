@@ -2199,9 +2199,6 @@
       "remove_from_favourites": "احذف من المفضلة",
       "remove_from_recent": "أزل من \"المشغلة مؤخرًا\"",
       "running-setup": "يعمل برنامج التثبيت...",
-      "sideload": {
-        "edit": "حرِّر التطبيق/اللعبة"
-      },
       "unhide_game": "أظهر اللعبة",
       "uninstall": "ألغِ التثبيت",
       "update": "حدّث",
@@ -2620,7 +2617,6 @@
       "settings": "الإعدادات",
       "store": "صفحة المتجر",
       "verify": "أكّد وأصلح",
-      "logs": "السجلَّات",
       "options": "الخيارات"
     },
     "help": {
@@ -2670,21 +2666,11 @@
     "wikiLink": "معلومات مهمة حول هذه اللعبة, اقرأ هذا: &nbsp;<1>افتح الصفحة</1>",
     "open-saves-folder": "افتح مجلد الحفظ",
     "edit-game": {
-      "advanced": "الإعدادات المتقدمة",
-      "cover": "الغلاف",
-      "info": {
-        "cover": "صورة الغلاف",
-        "square": "صورة مربعة"
-      },
-      "placeholder": {
-        "image": "الصق رابط صورة"
-      },
       "reset": "إعادة ضبط إلى الإعدادات الأصلية",
       "sgdb": {
         "no-key-link": "الإعدادات ← متقدم",
         "no-key-prefix": "للبحث عن غلاف في SteamGridDB، أضف مفتاح API في"
-      },
-      "square": "صورة مربعة"
+      }
     },
     "itchio": {
       "import": {

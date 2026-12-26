@@ -487,7 +487,7 @@ export default function SideloadDialog({
   }
 
   // Without a Wine setup or an installer to run, everything fits on one page
-  const isOnePage = platform === 'win32' && !preset
+  const isOnePage = editMode || (platform === 'win32' && !preset)
 
   const flowSteps = useMemo<SupportedSteps[]>(() => {
     if (isOnePage) return ['finish']
@@ -497,10 +497,10 @@ export default function SideloadDialog({
         ? ['compat', 'install', 'finish']
         : ['install', 'finish']
     }
-    return !editMode && shouldShowRunExe
+    return shouldShowRunExe
       ? ['meta', 'images', 'compat', 'install', 'finish']
       : ['meta', 'images', 'finish']
-  }, [isOnePage, preset, platform, editMode, shouldShowRunExe])
+  }, [isOnePage, preset, platform, shouldShowRunExe])
 
   useEffect(() => {
     if (flowSteps[activeStep] === 'install' && !presetStarted.current) {
@@ -633,6 +633,7 @@ export default function SideloadDialog({
         return (
           <>
             {isOnePage && metadata}
+            {editMode && images}
             {presetText?.note && (
               <Alert variant="info" className="sideloadPresetNote">
                 {presetText.note}
@@ -665,7 +666,7 @@ export default function SideloadDialog({
               launcherMode={preset?.kind === 'launcher'}
               presetTitle={preset?.title}
             />
-            {isOnePage && images}
+            {isOnePage && !editMode && images}
           </>
         )
     }
@@ -744,27 +745,29 @@ export default function SideloadDialog({
           {platformIcon()}
         </div>
         <div className="sideloadFooterButtons">
-          <Button
-            variant="ghost"
-            onClick={() => {
-              if (presetInstallStep) {
-                handleCancelPreset()
-                return
+          {!editMode && (
+            <Button
+              variant="ghost"
+              onClick={() => {
+                if (presetInstallStep) {
+                  handleCancelPreset()
+                  return
+                }
+                if (canReturnToPresets && onBackToPresets) {
+                  onBackToPresets()
+                  return
+                }
+                handlePreviousStepClick()
+              }}
+              disabled={
+                addingApp ||
+                runningSetup ||
+                (activeStep === 0 && !canReturnToPresets)
               }
-              if (canReturnToPresets && onBackToPresets) {
-                onBackToPresets()
-                return
-              }
-              handlePreviousStepClick()
-            }}
-            disabled={
-              addingApp ||
-              runningSetup ||
-              (activeStep === 0 && !canReturnToPresets)
-            }
-          >
-            {t('button.back')}
-          </Button>
+            >
+              {t('button.back')}
+            </Button>
+          )}
           {showNextButton && (
             <Button
               variant="primary"

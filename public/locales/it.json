@@ -2118,9 +2118,6 @@
       "remove_from_favourites": "Rimuovi Dai Preferiti",
       "remove_from_recent": "Rimuovi da Recenti",
       "running-setup": "Programma di installazione in esecuzione...",
-      "sideload": {
-        "edit": "Modifica App/Gioco"
-      },
       "unhide_game": "Mostra gioco",
       "uninstall": "Disinstalla",
       "update": "Aggiorna",
@@ -2539,7 +2536,6 @@
       "settings": "Impostazioni",
       "store": "Pagina dello store",
       "verify": "Verifica e ripara",
-      "logs": "Log",
       "options": "Opzioni"
     },
     "help": {
@@ -2588,21 +2584,11 @@
     "wikiLink": "Informazioni importanti su questo gioco, leggi qui:&nbsp;<1>Apri la pagina</1>",
     "open-saves-folder": "Apri la cartella dei salvataggi",
     "edit-game": {
-      "advanced": "Avanzate",
-      "cover": "Copertina",
-      "info": {
-        "cover": "Immagine di copertina",
-        "square": "Immagine quadrata"
-      },
-      "placeholder": {
-        "image": "Incolla l'URL di un'immagine"
-      },
       "reset": "Ripristina valori predefiniti",
       "sgdb": {
         "no-key-link": "Impostazioni → Avanzate",
         "no-key-prefix": "Per cercare copertine su SteamGridDB, aggiungi una chiave API in"
-      },
-      "square": "Immagine quadrata"
+      }
     },
     "steam": {
       "data": {

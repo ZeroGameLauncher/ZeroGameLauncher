@@ -2142,9 +2142,6 @@
       },
       "remove_from_recent": "Kendu azkenetatik",
       "running-setup": "Instalatzailea exekutatzen...",
-      "sideload": {
-        "edit": "Editatu aplikazioa/jokoa"
-      },
       "next": "Hurrengoa",
       "back": "Itzuli"
     },
@@ -2521,7 +2518,6 @@
       "settings": "Konfigurazioa",
       "store": "Dendaren orrialdea",
       "verify": "Egiaztatu eta konpondu",
-      "logs": "Erregistroak",
       "options": "Aukerak"
     },
     "help": {
@@ -2655,21 +2651,11 @@
       }
     },
     "edit-game": {
-      "cover": "Azala",
-      "info": {
-        "cover": "Azalaren irudia",
-        "square": "Irudi karratua"
-      },
       "reset": "Leheneratu lehenetsia",
       "sgdb": {
         "no-key-link": "Ezarpenak → Aurreratua",
         "no-key-prefix": "SteamGridDBn azalak bilatzeko, gehitu API gako bat hemen:"
-      },
-      "square": "Azal karratua",
-      "placeholder": {
-        "image": "Itsatsi irudiaren helbidea"
-      },
-      "advanced": "Aurreratua"
+      }
     },
     "launch": {
       "default": "Lehenetsia"

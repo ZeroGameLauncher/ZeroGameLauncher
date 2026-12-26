@@ -2118,9 +2118,6 @@
       "remove_from_favourites": "Eliminar de favoritos",
       "remove_from_recent": "Eliminar de recientes",
       "running-setup": "Ejecutando el instalador...",
-      "sideload": {
-        "edit": "Editar aplicación/juego"
-      },
       "unhide_game": "Mostrar juego",
       "uninstall": "Desinstalar",
       "update": "Actualizar",
@@ -2539,7 +2536,6 @@
       "settings": "Ajustes",
       "store": "Página de la tienda",
       "verify": "Verificar y reparar",
-      "logs": "Registros",
       "options": "Opciones"
     },
     "help": {
@@ -2588,21 +2584,11 @@
     "wikiLink": "Información importante sobre este juego, lee esto:&nbsp;<1>Abrir página</1>",
     "open-saves-folder": "Abrir carpeta de partidas guardadas",
     "edit-game": {
-      "advanced": "Avanzado",
       "reset": "Restaurar valor por defecto",
       "sgdb": {
         "no-key-link": "Ajustes → Avanzado",
         "no-key-prefix": "Para buscar carátulas en SteamGridDB, agrega una clave de API en"
-      },
-      "placeholder": {
-        "image": "Pega la URL de una imagen"
-      },
-      "cover": "Carátula",
-      "info": {
-        "cover": "Imagen de Portada",
-        "square": "Imagen Cuadrada"
-      },
-      "square": "Imagen cuadrada"
+      }
     },
     "steam": {
       "data": {

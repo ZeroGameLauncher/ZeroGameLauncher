@@ -2158,9 +2158,6 @@
       },
       "remove_from_recent": "Ukloni iz nedavnih",
       "running-setup": "Pokretanje instalacijskog programa...",
-      "sideload": {
-        "edit": "Uredi aplikaciju/igru"
-      },
       "no-path-selected": "Staza nije odabrana",
       "next": "Dalje",
       "back": "Natrag"
@@ -2532,7 +2529,6 @@
       "settings": "Postavke",
       "store": "Stranica trgovine",
       "verify": "Provjeri i popravi",
-      "logs": "Dnevnici",
       "options": "Opcije"
     },
     "help": {
@@ -2545,20 +2541,10 @@
       }
     },
     "edit-game": {
-      "advanced": "Napredno",
-      "cover": "Naslovnica",
-      "info": {
-        "cover": "Slika naslovnice",
-        "square": "Kvadratna slika"
-      },
       "reset": "Vrati zadano",
       "sgdb": {
         "no-key-link": "Postavke → Napredno",
         "no-key-prefix": "Za traženje naslovnica na SteamGridDB-u dodaj API ključ u"
-      },
-      "square": "Kvadratna naslovnica",
-      "placeholder": {
-        "image": "Zalijepi adresu slike"
       }
     },
     "steam": {

@@ -2105,9 +2105,6 @@
       "remove_from_favourites": "お気に入りから削除",
       "remove_from_recent": "最近のゲームから削除",
       "running-setup": "インストーラーを実行中...",
-      "sideload": {
-        "edit": "App/ゲームを編集"
-      },
       "unhide_game": "ゲームを再表示",
       "uninstall": "アンインストール",
       "update": "アップデート",
@@ -2526,7 +2523,6 @@
       "settings": "設定",
       "store": "ストアページ",
       "verify": "検証と修復",
-      "logs": "ログ",
       "options": "オプション"
     },
     "help": {
@@ -2575,21 +2571,11 @@
     "wikiLink": "このゲームに関する重要な情報については、こちらをご確認ください:&nbsp;<1>ページを開く</1>",
     "open-saves-folder": "セーブフォルダを開く",
     "edit-game": {
-      "advanced": "詳細",
-      "placeholder": {
-        "image": "ここにイメージURLをペーストしてください"
-      },
-      "cover": "カバーアート",
-      "info": {
-        "cover": "カバー画像",
-        "square": "正方形画像"
-      },
       "reset": "デフォルト設定に戻す",
       "sgdb": {
         "no-key-prefix": "SteamGridDBでカバーを検索するには、次の場所でAPIキーを追加してください：",
         "no-key-link": "[設定] → [詳細]"
-      },
-      "square": "正方形画像"
+      }
     },
     "steam": {
       "data": {

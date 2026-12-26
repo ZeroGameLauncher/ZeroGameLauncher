@@ -2131,9 +2131,6 @@
       "remove_from_favourites": "Poista suosikeista",
       "remove_from_recent": "Poista viimeisimmistä",
       "running-setup": "Suoritetaan asennusohjelmaa...",
-      "sideload": {
-        "edit": "Muokkaa sovellusta/peliä"
-      },
       "unhide_game": "Näytä peli",
       "uninstall": "Poista asennus",
       "update": "Päivitä",
@@ -2553,7 +2550,6 @@
       "settings": "Asetukset",
       "store": "Kauppasivu",
       "verify": "Tarkista ja korjaa",
-      "logs": "Lokit",
       "options": "Valinnat"
     },
     "help": {
@@ -2603,21 +2599,11 @@
     "open-saves-folder": "Avaa tallennuskansio",
     "wikiLink": "Tärkeää tietoa tästä pelistä, lue tämä:&nbsp;<1>Avaa sivu</1>",
     "edit-game": {
-      "advanced": "Edistyneet",
-      "placeholder": {
-        "image": "Liitä kuvan URL tähän"
-      },
-      "cover": "Kansikuva",
-      "info": {
-        "cover": "Kansikuva",
-        "square": "Neliökuva"
-      },
       "reset": "Nollaa vakioihin",
       "sgdb": {
         "no-key-link": "Asetukset → Edistyneet",
         "no-key-prefix": "Lisää API-avain, jotta voit etsiä kansikuvia SteamGridDB:stä:"
-      },
-      "square": "Neliökuva"
+      }
     },
     "steam": {
       "data": {

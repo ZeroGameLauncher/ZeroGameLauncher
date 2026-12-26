@@ -2115,9 +2115,6 @@
       "remove_from_favourites": "Remover dos favoritos",
       "remove_from_recent": "Remover dos recentes",
       "running-setup": "Executando o instalador...",
-      "sideload": {
-        "edit": "Editar App/Jogo"
-      },
       "unhide_game": "Reexibir jogo",
       "uninstall": "Desinstalar",
       "update": "Atualizar",
@@ -2537,7 +2534,6 @@
       "settings": "Configurações",
       "store": "Página na loja",
       "verify": "Verificar e reparar",
-      "logs": "Registros",
       "options": "Opções"
     },
     "help": {
@@ -2586,21 +2582,11 @@
     "wikiLink": "Informação importante sobre este jogo, leia isto:&nbsp;<1>Abrir página</1>",
     "open-saves-folder": "Abrir a pasta de jogos salvos",
     "edit-game": {
-      "advanced": "Avançado",
-      "cover": "Capa",
-      "info": {
-        "cover": "Imagem de capa",
-        "square": "Imagem quadrada"
-      },
-      "placeholder": {
-        "image": "Cole uma URL de imagem"
-      },
       "reset": "Restaurar padrão",
       "sgdb": {
         "no-key-link": "Configurações → Avançado",
         "no-key-prefix": "Para buscar arte da capa no SteamGridDB, adicione uma chave de API em"
-      },
-      "square": "Imagem quadrada"
+      }
     },
     "itchio": {
       "import": {

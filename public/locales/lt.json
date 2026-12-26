@@ -2159,9 +2159,6 @@
       "add_to_favourites": "Pridėti prie mėgstamiausių",
       "uninstall": "Išdiegti",
       "running-setup": "Vykdoma diegimo programa...",
-      "sideload": {
-        "edit": "Redaguoti programą/žaidimą"
-      },
       "unhide_game": "Nebeslėpti žaidimo",
       "update": "Atnaujinti",
       "cancel": "Atšaukti",
@@ -2608,7 +2605,6 @@
     },
     "submenu": {
       "addShortcut": "Pridėti nuorodą",
-      "logs": "Žurnalai",
       "move": "Perkelti žaidimą",
       "protondb": "Patikrinti suderinamumą",
       "addToSteam": "Pridėti prie „Steam“",
@@ -2645,21 +2641,11 @@
     },
     "open-saves-folder": "Atidaryti išsaugojimų aplanką",
     "edit-game": {
-      "advanced": "Pažangūs",
-      "cover": "Viršelis",
-      "info": {
-        "cover": "Viršelio atvaizdas",
-        "square": "Kvadratinis atvaizdas"
-      },
-      "placeholder": {
-        "image": "Įklijuokite paveikslėlio URL"
-      },
       "reset": "Atstatyti į numatytuosius",
       "sgdb": {
         "no-key-link": "Nustatymai → Išplėstiniai",
         "no-key-prefix": "Norėdami ieškoti viršelių „SteamGridDB“, pridėkite „API“ raktą čia:"
-      },
-      "square": "Kvadratinis paveikslėlis"
+      }
     },
     "steam": {
       "data": {

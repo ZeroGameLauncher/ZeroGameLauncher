@@ -2158,9 +2158,6 @@
       "remove_from_favourites": "Odebrat z oblíbených",
       "remove_from_recent": "Odebrat z nedávných",
       "running-setup": "Spouštím instalační program...",
-      "sideload": {
-        "edit": "Upravit aplikaci/hru"
-      },
       "unhide_game": "Odkrýt hru",
       "uninstall": "Odinstalovat",
       "update": "Aktualizovat",
@@ -2580,7 +2577,6 @@
       "settings": "Nastavení",
       "store": "Stránka obchodu",
       "verify": "Zkontrolovat a opravit",
-      "logs": "Logy",
       "options": "Možnosti"
     },
     "help": {
@@ -2629,21 +2625,11 @@
     },
     "open-saves-folder": "Otevřít složku s uloženými pozicemi",
     "edit-game": {
-      "advanced": "Pokročilé",
-      "cover": "Obal",
-      "info": {
-        "cover": "Obrázek obalu",
-        "square": "Čtvercový Obrázek"
-      },
-      "placeholder": {
-        "image": "Vložit URL obrázku"
-      },
       "reset": "Vrátit do výchozího",
       "sgdb": {
         "no-key-link": "Nastavení -> Pokročilé",
         "no-key-prefix": "Pro hledání obalů ve SteamGridDB přidejte klíč API v"
-      },
-      "square": "Čtvercový obrázek"
+      }
     },
     "itchio": {
       "import": {

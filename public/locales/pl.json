@@ -2147,9 +2147,6 @@
       "remove_from_favourites": "Usuń z ulubionych",
       "remove_from_recent": "Usuń z ostatnio uruchamianych",
       "running-setup": "Uruchamianie instalatora...",
-      "sideload": {
-        "edit": "Edytuj aplikację/grę"
-      },
       "unhide_game": "Odkryj grę",
       "uninstall": "Odinstaluj",
       "update": "Aktualizuj",
@@ -2566,7 +2563,6 @@
       "settings": "Ustawienia",
       "store": "Strona w sklepie",
       "verify": "Sprawdź i napraw",
-      "logs": "Logi",
       "options": "Opcje"
     },
     "help": {
@@ -2615,21 +2611,11 @@
     "Open": "Otwórz",
     "open-saves-folder": "Otwórz folder zapisów",
     "edit-game": {
-      "advanced": "Zaawansowane",
-      "placeholder": {
-        "image": "Wklej URL obrazka"
-      },
       "reset": "Zresetuj do ustawień domyślnych",
       "sgdb": {
         "no-key-link": "Ustawienia → Zaawansowane",
         "no-key-prefix": "Aby szukać okładek na SteamGridDB, dodaj klucz API w"
-      },
-      "cover": "Okładka",
-      "info": {
-        "cover": "Obraz okładki",
-        "square": "Obraz kwadratowy"
-      },
-      "square": "Obraz kwadratowy"
+      }
     },
     "itchio": {
       "import": {

@@ -2126,9 +2126,6 @@
       "remove_from_favourites": "Eemalda lemmikutest",
       "remove_from_recent": "Eemalda hiljutistest",
       "running-setup": "Paigaldusprogrammi käitamine...",
-      "sideload": {
-        "edit": "Muuda rakendust/mängu"
-      },
       "unhide_game": "Näita mängu",
       "uninstall": "Desinstalleeri",
       "update": "Uuenda",
@@ -2548,7 +2545,6 @@
       "settings": "Seaded",
       "store": "Poe lehekülg",
       "verify": "Kontrolli ja paranda",
-      "logs": "Logid",
       "options": "Valikud"
     },
     "help": {
@@ -2597,21 +2593,11 @@
     "Open": "Ava",
     "open-saves-folder": "Ava salvestuste kaust",
     "edit-game": {
-      "advanced": "Täpsem",
-      "placeholder": {
-        "image": "Kleebi pildi URL"
-      },
-      "cover": "Kaanepilt",
-      "info": {
-        "cover": "Kaanepilt",
-        "square": "Ruudukujuline pilt"
-      },
       "reset": "Lähtesta vaikimisi sättele",
       "sgdb": {
         "no-key-link": "Seaded → Täpsem",
         "no-key-prefix": "Kaanepiltide otsimiseks SteamGridDB-st lisage API võti siin:"
-      },
-      "square": "Ruudukujuline pilt"
+      }
     },
     "itchio": {
       "import": {

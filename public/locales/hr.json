@@ -2159,9 +2159,6 @@
       },
       "remove_from_recent": "Ukloni iz nedavnih",
       "running-setup": "Pokretanje instalacijskog programa...",
-      "sideload": {
-        "edit": "Uredi aplikaciju/igru"
-      },
       "next": "Dalje",
       "back": "Natrag"
     },
@@ -2531,7 +2528,6 @@
       "settings": "Postavke",
       "store": "Stranica Trgovine",
       "verify": "Provjeri i popravi",
-      "logs": "Dnevnici",
       "options": "Opcije"
     },
     "help": {
@@ -2676,21 +2672,11 @@
       "warn-use-shared-wine-config": "Koristi ovu opciju samo ako znaš što radiš.<br />Dijeljenje istog prefiksa među više igara može stvoriti probleme ako su njihove ovisnosti nekompatibilne."
     },
     "edit-game": {
-      "cover": "Naslovnica",
-      "info": {
-        "cover": "Slika naslovnice",
-        "square": "Kvadratna slika"
-      },
       "reset": "Vrati zadano",
       "sgdb": {
         "no-key-link": "Postavke → Napredno",
         "no-key-prefix": "Za traženje naslovnica na SteamGridDB-u dodaj API ključ u"
-      },
-      "square": "Kvadratna naslovnica",
-      "placeholder": {
-        "image": "Zalijepi adresu slike"
-      },
-      "advanced": "Napredno"
+      }
     },
     "launch": {
       "default": "Zadano"

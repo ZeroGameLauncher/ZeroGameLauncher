@@ -95,7 +95,7 @@
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-columns: 200px minmax(0, 1.35fr) minmax(0, 1fr);
   align-items: center;
   gap: var(--space-3xl-fixed);
   padding-block: var(--space-xl-fixed);
@@ -129,6 +129,13 @@
 .aboutGame__toggle:hover,
 .aboutGame__toggle:focus-visible {
   opacity: 0.85;
+}
+
+.gamePage__cover {
+  width: 200px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
 }
 
 .gamePage__heroMain {
@@ -499,10 +506,11 @@
 
 @container main-content (max-width: 1100px) {
   .gamePage__hero {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 200px minmax(0, 1fr);
   }
 
   .gamePage__media {
+    grid-column: 1 / -1;
     width: 100%;
     max-width: 640px;
   }
@@ -511,6 +519,10 @@
 @container main-content (max-width: 700px) {
   .gameConfigContainer {
     --game-page-gutter: 16px;
+  }
+
+  .gamePage__hero {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .gamePage__title {

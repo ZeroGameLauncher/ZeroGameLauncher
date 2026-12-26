@@ -462,6 +462,13 @@
   }
 }
 
+/* In the settings of a game, which have their own spacing */
+.settingsDialogContent .sideloadDialog,
+.settingsDialogContent .sideloadDialog .stepContentRenderer {
+  padding: 0;
+  overflow: visible;
+}
+
 .sideloadMetadataForm,
 .sideloadCompatForm {
   padding: var(--space-md);

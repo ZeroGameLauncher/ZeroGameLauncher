@@ -92,10 +92,6 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
   const isWin = platform === 'win32'
   const isLinux = platform === 'linux'
   const isSideload = runner === 'sideload'
-  // Sideloaded entries carry their own platform; the edit flow must start from
-  // it instead of the install defaults (which pick Windows on Linux).
-  const sideloadedPlatform =
-    isSideload && appName ? gameInfo?.install?.platform : undefined
 
   const platforms: AvailablePlatforms = [
     {
@@ -120,17 +116,9 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
     }
   ]
 
-  const sideloadedPlatforms = platforms.filter(
-    (p) => p.value === sideloadedPlatform
-  )
-  // While editing, the platform cannot be changed, so only the platform the
-  // entry was added with is listed.
-  const availablePlatforms: AvailablePlatforms = sideloadedPlatforms.length
-    ? sideloadedPlatforms
-    : platforms.filter((p) => p.available)
+  const availablePlatforms = platforms.filter((p) => p.available)
 
   const getDefaultplatform = (): InstallPlatform => {
-    if (sideloadedPlatform) return sideloadedPlatform
     if (isMac && isMacNative) return 'Mac'
     // When a game has a Linux upload, prefer it on Linux. Windows stays
     // selectable through Wine, like other stores' Windows default.
@@ -170,7 +158,7 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
   }, [hasWine])
 
   function renderPlatformSelection() {
-    if (availablePlatforms.length < 2 && !sideloadedPlatform) return null
+    if (availablePlatforms.length < 2) return null
     const showArmWarning =
       isLinuxArm && !isSideload && platformToInstall === 'linux'
     return (
@@ -180,7 +168,6 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
           htmlId="platformPick"
           value={platformToInstall}
           startIcon={<PlatformGlyph platform={platformToInstall} />}
-          disabled={isSideload && !!appName}
           onChange={(e) => {
             userPickedPlatform.current = true
             setPlatformToInstall(e.target.value as InstallPlatform)

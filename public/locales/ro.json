@@ -2138,9 +2138,6 @@
       "remove_from_favourites": "Eliminați din Favorite",
       "remove_from_recent": "Elimină din recente",
       "running-setup": "Se rulează programul de instalare...",
-      "sideload": {
-        "edit": "Editarea aplicației/jocului"
-      },
       "unhide_game": "Afișează jocul",
       "uninstall": "Dezinstalează",
       "update": "Actualizează",
@@ -2533,7 +2530,6 @@
       "settings": "Setări",
       "store": "Pagina magazinului",
       "verify": "Verificați și Reparați",
-      "logs": "Jurnale",
       "options": "Opțiuni"
     },
     "help": {
@@ -2573,21 +2569,11 @@
     },
     "wikiLink": "Informații importante despre acest joc, citește-le:&nbsp;<1>Deschide pagina</1>",
     "edit-game": {
-      "advanced": "Avansat",
-      "cover": "Copertă",
-      "info": {
-        "cover": "Imagine de copertă",
-        "square": "Imagine pătrată"
-      },
-      "placeholder": {
-        "image": "Lipește URL-ul unei imagini"
-      },
       "reset": "Resetează la setările implicite",
       "sgdb": {
         "no-key-link": "Setări → Avansat",
         "no-key-prefix": "Pentru a căuta pe SteamGridDB imagini de copertă, adaugă o cheie API în"
-      },
-      "square": "Imagine pătrată"
+      }
     },
     "steam": {
       "data": {

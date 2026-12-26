@@ -2092,9 +2092,6 @@
       "remove_from_favourites": "Aus Favoriten entfernen",
       "remove_from_recent": "Aus „Zuletzt gespielt“ entfernen",
       "running-setup": "Installationsprogramm wird ausgeführt...",
-      "sideload": {
-        "edit": "Anwendung/Spiel bearbeiten"
-      },
       "unhide_game": "Spiel einblenden",
       "uninstall": "Deinstallieren",
       "update": "Aktualisieren",
@@ -2554,21 +2551,11 @@
     "wikiLink": "Wichtige Informationen zu diesem Spiel, bitte lesen:&nbsp;<1>Seite öffnen</1>",
     "open-saves-folder": "Spielstand-Ordner öffnen",
     "edit-game": {
-      "advanced": "Erweitert",
-      "placeholder": {
-        "image": "Bild-URL einfügen"
-      },
       "reset": "Auf Standardwerte zurücksetzen",
       "sgdb": {
         "no-key-link": "Einstellungen → Erweitert",
         "no-key-prefix": "Um in SteamGridDB nach Covern zu suchen, füge einen API-Schlüssel hinzu unter"
-      },
-      "cover": "Cover",
-      "info": {
-        "cover": "Titelbild",
-        "square": "Quadratisches Bild"
-      },
-      "square": "Quadratisches Bild"
+      }
     },
     "itchio": {
       "import": {

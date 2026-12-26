@@ -2114,9 +2114,6 @@
       "remove_from_favourites": "즐겨찾기에서 제거",
       "remove_from_recent": "최근 기록에서 제거",
       "running-setup": "설치 프로그램 실행 중...",
-      "sideload": {
-        "edit": "앱/게임 편집"
-      },
       "unhide_game": "게임 숨기기 해제",
       "uninstall": "설치 제거",
       "update": "업데이트",
@@ -2533,7 +2530,6 @@
       "settings": "설정",
       "store": "스토어 페이지",
       "verify": "확인 및 복구",
-      "logs": "로그",
       "options": "옵션"
     },
     "help": {
@@ -2580,21 +2576,11 @@
       }
     },
     "edit-game": {
-      "advanced": "고급",
-      "placeholder": {
-        "image": "이미지 URL 붙여넣기"
-      },
-      "cover": "표지",
-      "info": {
-        "cover": "표지 이미지",
-        "square": "정사각형 이미지"
-      },
       "reset": "기본값으로 초기화",
       "sgdb": {
         "no-key-link": "설정 → 고급",
         "no-key-prefix": "SteamGridDB에서 표지를 검색하려면 다음 위치에서 API 키를 추가하세요:"
-      },
-      "square": "정사각형 표지"
+      }
     },
     "steam": {
       "data": {

@@ -1,7 +1,8 @@
-import { SgdbKeyHint } from 'frontend/components/UI/EditGame'
+import '../../index.scss'
 import { useEffect, useRef, useState } from 'react'
 import classNames from 'classnames'
 import {
+  Alert,
   CachedImage,
   SteamGridDBPicker,
   Icon,
@@ -12,6 +13,7 @@ import fallbackImage from 'frontend/assets/fallback_card.png'
 import { useTranslation } from 'react-i18next'
 import { TextInputWithIconField } from 'frontend/components/UI/fields'
 import { pressable } from 'frontend/helpers/pressable'
+import { useNavigate } from 'react-router-dom'
 
 type Props = {
   backdropClick: () => void
@@ -30,6 +32,27 @@ function toFileUrl(path: string): string {
     .replace(/\?/g, '%3F')
 
   return `file://${encoded.startsWith('/') ? '' : '/'}${encoded}`
+}
+
+/** Tells that images can only be searched with a key, and where it goes */
+function SgdbKeyHint({ onLeave }: { onLeave: () => void }) {
+  const { t } = useTranslation('gamepage')
+  const navigate = useNavigate()
+
+  return (
+    <Alert variant="warning">
+      {t('edit-game.sgdb.no-key-prefix')}{' '}
+      <a
+        {...pressable(() => {
+          onLeave()
+          navigate('/settings/advanced')
+        })}
+      >
+        {t('edit-game.sgdb.no-key-link')}
+      </a>
+      .
+    </Alert>
+  )
 }
 
 export default function ImagesStep({
@@ -171,6 +194,7 @@ export default function ImagesStep({
                 blackWhiteImage: searching
               })}
               src={imageUrl || fallbackImage}
+              fallback={heroUrl || fallbackImage}
               onLoad={() => setImageLoading(false)}
               onError={() => setImageLoading(false)}
             />

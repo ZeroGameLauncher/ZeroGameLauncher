@@ -1,7 +1,7 @@
 /**
  * @jest-environment jsdom
  */
-import { fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import type { GameInfo } from 'common/types'
 import type { ContextType, SettingsContextType } from 'frontend/types'
 import ContextProvider from 'frontend/state/ContextProvider'
@@ -98,6 +98,14 @@ describe('GamesSettings', () => {
       expect(selected()).toBe(`settings-games-${tabs[0]}`)
     }
   )
+
+  it('opens on the details again after another tab was used', () => {
+    open({ is_installed: true, runner: 'gog' })
+    fireEvent.click(document.getElementById('settings-games-advanced')!)
+    cleanup()
+    open({ is_installed: true, runner: 'gog' })
+    expect(selected()).toBe('settings-games-details')
+  })
 
   it('opens on the log when asked to', () => {
     open({ is_installed: true, runner: 'gog' }, 'log')

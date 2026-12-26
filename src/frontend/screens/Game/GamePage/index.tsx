@@ -74,6 +74,7 @@ import {
 import Description from './components/Description'
 import GameActions from './components/GameActions'
 import GameBadges from './components/GameBadges'
+import GameCover from './components/GameCover'
 import GameDetails from './components/GameDetails'
 import GameMedia from './components/GameMedia'
 import GameStatus from './components/GameStatus'
@@ -553,6 +554,7 @@ function GamePageContent({
                 <SteamLoginBanner appName={appName} failures={steamFailures} />
               )}
               <section className="gamePage__hero">
+                <GameCover gameInfo={gameInfo} />
                 <div className="gamePage__heroMain">
                   <h1 className="gamePage__title">{title}</h1>
                   <GameBadges

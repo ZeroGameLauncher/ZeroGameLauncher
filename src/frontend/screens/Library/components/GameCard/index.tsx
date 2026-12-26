@@ -13,10 +13,8 @@ import { Link, useNavigate } from 'react-router-dom'
 import {
   ArrowUpCircle,
   Download,
-  ExternalLink,
   Eye,
   EyeOff,
-  FileText,
   Heart,
   HeartOff,
   ListX,
@@ -168,8 +166,6 @@ const FullGameCard = ({
 
   const { status, folder, label } = useGameStatus(gameInfo, size)
 
-  const isBrowserGame = gameInfo.install.platform === 'Browser'
-
   useEffect(() => setIsLaunching(false), [status])
 
   const handleUpdate = () => {
@@ -178,14 +174,6 @@ const FullGameCard = ({
   }
 
   const itchioBundle = gameInfo.itchio_source === 'bundle'
-
-  function openGameDetails() {
-    if (itchioLocked) {
-      openItchioLockedModal()
-      return
-    }
-    void navigate(`/gamepage/${runner}/${appName}`, { state: { gameInfo } })
-  }
 
   async function addItchioGameToCatalog() {
     const result = await window.api.itchioAddGameToCatalog(appName)
@@ -364,24 +352,11 @@ const FullGameCard = ({
       icon: <Icon glyph={X} size="md" />
     },
     {
-      // open the game page
-      label: t('button.details'),
-      onclick: openGameDetails,
-      show: true,
-      icon: <Icon glyph={ExternalLink} size="md" />
-    },
-    {
       // settings
       label: t('submenu.settings'),
       onclick: () => openGameSettingsModal(gameInfo),
       show: !isUninstalling,
       icon: <Icon glyph={Settings} size="md" />
-    },
-    {
-      label: t('submenu.logs'),
-      onclick: () => openGameSettingsModal(gameInfo, 'log'),
-      show: isInstalled && !isUninstalling && !isBrowserGame,
-      icon: <Icon glyph={FileText} size="md" />
     },
     {
       // hide
