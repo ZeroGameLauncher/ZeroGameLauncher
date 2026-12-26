@@ -358,7 +358,10 @@ if (!isMac) {
 
 // The old folder was sorted
 if (existsSync(join(data, 'heroic'))) fail('the old folder was not sorted')
-for (const file of ['stores/sideload_apps/library.json', 'settings']) {
+for (const file of [
+  'stores/sideload_apps/library.json',
+  'settings/interface.json'
+]) {
   if (!existsSync(join(data, file))) fail(`${file} is not at its new place`)
 }
 const list = (folder) => (existsSync(folder) ? readdirSync(folder) : [])
@@ -369,7 +372,7 @@ const caches = [...list(data), ...list(browser)].filter((name) =>
 if (caches.length) fail(`caches in data: ${caches}`)
 note(
   'notice',
-  `data: ${list(data)}\nbrowser: ${list(browser)}\ntools: ${list(join(root, 'tools'))}\ntools/browser: ${list(join(root, 'tools/browser'))}`
+  `data: ${list(data)}\nbrowser: ${list(browser)}\ntools: ${list(join(root, 'tools'))}\ntools/electron: ${list(join(root, 'tools/electron'))}`
 )
 
 // 8. Nothing written outside the folder

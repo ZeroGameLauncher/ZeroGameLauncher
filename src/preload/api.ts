@@ -4,6 +4,7 @@ import CachedStore from 'common/cached_store'
 import { makeListenerCaller, makeHandlerInvoker, frontendListenerSlot, getFilePath } from './ipc'
 
 const stores: Record<string, CachedStore> = {}
+const interfaceSettings = new CachedStore({ cwd: 'settings', name: 'interface', clearInvalidConfig: true })
 
 // The backend decides where the lists of games are
 const CACHE_FLAG = '--store-cache='
@@ -93,6 +94,10 @@ export default {
     searchGame: makeHandlerInvoker('steamgriddb.searchGame'),
     getGrids: makeHandlerInvoker('steamgriddb.getGrids'),
     getHeroes: makeHandlerInvoker('steamgriddb.getHeroes')
+  },
+  readInterfaceSettings: () => interfaceSettings.store as Record<string, string>,
+  saveInterfaceSettings: (settings: Record<string, string>) => {
+    interfaceSettings.store = settings
   },
   storeNew: (storeName: string, options: Store.Options<Record<string, unknown>>) => {
     const cwd = options.cwd === 'store_cache' ? storeCachePath : options.cwd

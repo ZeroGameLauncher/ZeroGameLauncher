@@ -339,12 +339,15 @@ describe('sortHeroicFolder', () => {
     write('data/settings/config.json', 'before')
     write('tools/logs/zero.log')
     write('tools/wine/b')
+    write('tools/electron/Local Storage/old')
+    write('data/heroic/Local Storage/new')
     setUp()
     sortHeroicFolder(root)
     expect(read('data/settings/config.json')).toBe('own')
     expect(read(`${backup()}/settings/config.json`)).toBe('before')
     expect(existsSync(at('tools/logs/zero.log'))).toBe(true)
     expect(readdirSync(at('tools/wine')).sort()).toEqual(['a', 'b'])
+    expect(readdirSync(at('tools/electron/Local Storage'))).toEqual(['new'])
   })
 
   it('finishes after a power cut', () => {

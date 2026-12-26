@@ -1,6 +1,7 @@
 import { app, dialog } from 'electron'
 import { cpSync } from 'fs'
 import {
+  copyFileSync,
   existsSync,
   mkdirSync,
   readFileSync,
@@ -229,7 +230,7 @@ export function sortHeroicFolder(root: string) {
     ['store_cache', join(tools, 'store_cache')],
     // The first one opens the stored SteamGridDB key
     ...['Local State', 'Local Storage', 'Preferences'].map(
-      (name): Move => [name, join(tools, 'browser', name)]
+      (name): Move => [name, join(tools, 'electron', name)]
     ),
     ['Partitions', join(data, 'browser', 'Partitions')],
     ['store', join(data, 'settings')],
@@ -252,7 +253,9 @@ export function sortHeroicFolder(root: string) {
           if (!NOT_REPLACED.test(name))
             move(join(data, name), join(backup, name))
         }
-        rmSync(join(tools, 'store_cache'), { recursive: true, force: true })
+        for (const name of ['electron', 'store_cache']) {
+          rmSync(join(tools, name), { recursive: true, force: true })
+        }
       } else if (existsSync(join(old, 'store'))) {
         cpSync(old, join(backup, 'heroic'), {
           recursive: true,
@@ -290,6 +293,19 @@ export function sortHeroicFolder(root: string) {
   return true
 }
 
+/**
+ * Electron's key for the stored SteamGridDB key is with its caches, so there is
+ * a copy for the day somebody deletes them.
+ */
+function keepKey(caches: string, data: string) {
+  const key = join(caches, 'Local State')
+  const copy = join(data, 'settings', 'electron_key.json')
+  const [from, to] = existsSync(key) ? [key, copy] : [copy, key]
+  if (!existsSync(from)) return
+  mkdirSync(dirname(to), { recursive: true })
+  copyFileSync(from, to)
+}
+
 if (portableRoot && portableData && portableTools) {
   try {
     // macOS runs downloaded programs from a random folder that is read-only
@@ -303,7 +319,9 @@ if (portableRoot && portableData && portableTools) {
     if (sortHeroicFolder(portableRoot)) isMoved = true
     app.setPath('userData', portableData)
     // For its caches. The store pages are in `browserData`
-    app.setPath('sessionData', join(portableTools, 'browser'))
+    const caches = join(portableTools, 'electron')
+    keepKey(caches, portableData)
+    app.setPath('sessionData', caches)
     app.setPath('crashDumps', join(portableTools, 'crashes'))
   } catch (error) {
     dialog.showErrorBox(

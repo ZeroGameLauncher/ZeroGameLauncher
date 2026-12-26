@@ -1,3 +1,4 @@
+import './kept_settings'
 import {
   I18nextProvider,
   initReactI18next,
