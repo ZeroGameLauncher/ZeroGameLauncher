@@ -17,7 +17,7 @@ const giveaway = {
 
 describe('parseGiveaway', () => {
   it('reads a game', () => {
-    expect(parseGiveaway(giveaway, 'game')).toEqual([
+    expect(parseGiveaway(giveaway)).toEqual([
       {
         id: '3887',
         store: 'epic',
@@ -30,15 +30,12 @@ describe('parseGiveaway', () => {
   })
 
   it('reads keys and games without an end', () => {
-    const [game] = parseGiveaway(
-      {
-        ...giveaway,
-        title: 'Dwarven Realms (Steam) Key Giveaway',
-        platforms: 'PC, Steam',
-        end_date: 'N/A'
-      },
-      'game'
-    )
+    const [game] = parseGiveaway({
+      ...giveaway,
+      title: 'Dwarven Realms (Steam) Key Giveaway',
+      platforms: 'PC, Steam',
+      end_date: 'N/A'
+    })
     expect(game).toMatchObject({
       store: 'steam',
       title: 'Dwarven Realms',
@@ -46,37 +43,32 @@ describe('parseGiveaway', () => {
     })
   })
 
-  it('skips other stores', () => {
-    const title = 'Leaper (IndieGala) Giveaway'
-    const platforms = 'PC, DRM-Free'
-    expect(parseGiveaway({ ...giveaway, title, platforms }, 'game')).toEqual([])
+  it('reads itch.io in every spelling, and other stores without a logo', () => {
+    const storeOf = (title: string, platforms: string) =>
+      parseGiveaway({ ...giveaway, title, platforms })[0].store
+    expect(storeOf('Rulebound (itch.io) Giveaway', 'PC')).toBe('itchio')
+    expect(storeOf('Dire Echo (itchio) Giveaway', 'PC')).toBe('itchio')
+    expect(storeOf('Leaper (Itch) Giveaway', 'PC, Itch.io')).toBe('itchio')
+    expect(storeOf('Last Room (IndieGala) Giveaway', 'PC')).toBeUndefined()
   })
 
   it('skips links which are not a web page', () => {
     const open_giveaway_url = 'file://courier'
-    expect(parseGiveaway({ ...giveaway, open_giveaway_url }, 'game')).toEqual(
-      []
-    )
+    expect(parseGiveaway({ ...giveaway, open_giveaway_url })).toEqual([])
   })
 
   it('reads loot, also without a store', () => {
-    const [loot] = parseGiveaway(
-      {
-        ...giveaway,
-        title: 'Warframe Igaro Syandana Key Giveaway',
-        platforms: 'PC, Playstation 5'
-      },
-      'loot'
-    )
+    const [loot] = parseGiveaway({
+      ...giveaway,
+      title: 'Warframe Igaro Syandana Key Giveaway',
+      platforms: 'PC, Playstation 5'
+    })
     expect(loot).toMatchObject({
       store: undefined,
       title: 'Warframe Igaro Syandana'
     })
     const title = 'Everwind AW-51 Pack Steam Key Giveaway'
-    const [pack] = parseGiveaway(
-      { ...giveaway, title, platforms: 'PC, Steam' },
-      'loot'
-    )
+    const [pack] = parseGiveaway({ ...giveaway, title, platforms: 'PC, Steam' })
     expect(pack).toMatchObject({ store: 'steam', title: 'Everwind AW-51 Pack' })
   })
 })

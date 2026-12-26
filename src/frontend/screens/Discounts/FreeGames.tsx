@@ -11,6 +11,7 @@ import fallbackImage from 'frontend/assets/fallback_card.png'
 import EpicLogo from 'frontend/assets/epic-logo.svg?react'
 import GOGLogo from 'frontend/assets/gog-logo.svg?react'
 import HumbleLogo from 'frontend/assets/humble-logo.svg?react'
+import ItchioLogo from 'frontend/assets/itchio-logo.svg?react'
 import SteamLogo from 'frontend/assets/steam-logo.svg?react'
 import { CachedImage, UpdateComponent } from 'frontend/components/UI'
 import { markFreeGamesSeen } from 'frontend/state/FreeGames'
@@ -20,6 +21,7 @@ const LOGOS = {
   epic: EpicLogo,
   gog: GOGLogo,
   humble: HumbleLogo,
+  itchio: ItchioLogo,
   steam: SteamLogo
 }
 

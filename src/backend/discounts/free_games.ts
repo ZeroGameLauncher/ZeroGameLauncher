@@ -36,20 +36,16 @@ interface Giveaway {
 }
 
 /** Titles look like "Name (Epic Games) Giveaway" */
-export function parseGiveaway(
-  giveaway: Giveaway,
-  kind: FreeGameKind
-): FreeGame[] {
+export function parseGiveaway(giveaway: Giveaway): FreeGame[] {
   const { id, title, platforms, image, open_giveaway_url, end_date } = giveaway
-  const source = `${title.slice(title.lastIndexOf('('))} ${platforms}`
-  const name = /\b(epic|gog|humble|steam)\b/i.exec(source)?.[1].toLowerCase()
-  const store = FREE_GAME_STORES.find((known) => known === name)
-  if (!store && kind === 'game') return []
   if (!open_giveaway_url.startsWith('https://')) return []
+  const source = `${title.slice(title.lastIndexOf('('))} ${platforms}`
+  const name = /\b(epic|gog|humble|itch\.?io|steam)\b/i.exec(source)?.[1]
+  const store = name?.toLowerCase().replace('.', '')
   return [
     {
       id: `${id}`,
-      store,
+      store: FREE_GAME_STORES.find((known) => known === store),
       url: open_giveaway_url,
       title: title
         .replace(/ \([^()]*\)[^()]*$/, '')
@@ -87,7 +83,7 @@ async function fetchGames(kind: FreeGameKind) {
   )
   // Without any giveaway it is a message
   const giveaways = Array.isArray(data) ? data : []
-  const games = giveaways.flatMap((giveaway) => parseGiveaway(giveaway, kind))
+  const games = giveaways.flatMap(parseGiveaway)
   // There is a lot of loot, its links are only followed when they are opened
   return kind === 'loot' ? games : Promise.all(games.map(withStoreLink))
 }

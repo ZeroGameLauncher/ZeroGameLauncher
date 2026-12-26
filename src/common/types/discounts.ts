@@ -35,7 +35,13 @@ export const GMG_CURRENCIES = [
 
 export type DiscountStore = 'gog' | 'gmg' | 'humble'
 
-export const FREE_GAME_STORES = ['epic', 'gog', 'humble', 'steam'] as const
+export const FREE_GAME_STORES = [
+  'epic',
+  'gog',
+  'humble',
+  'itchio',
+  'steam'
+] as const
 export type FreeGameStore = (typeof FREE_GAME_STORES)[number]
 
 /** Loot is something for a game, like an outfit or a key for a DLC */
@@ -44,7 +50,7 @@ export type FreeGameKind = 'game' | 'loot'
 export interface FreeGame {
   id: string
   title: string
-  /** Loot can also come from somewhere else */
+  /** Not set for stores that Zero does not know */
   store?: FreeGameStore
   url: string
   image: string

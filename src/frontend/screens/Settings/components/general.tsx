@@ -247,6 +247,7 @@ const FREE_GAME_STORE_NAMES = {
   epic: 'Epic Games',
   gog: 'GOG',
   humble: 'Humble Bundle',
+  itchio: 'itch.io',
   steam: 'Steam'
 }
 
