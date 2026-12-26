@@ -1,7 +1,6 @@
 import { spawn } from 'child_process'
 import { existsSync } from 'graceful-fs'
 import { join } from 'path'
-import { app } from 'electron'
 import { backendEvents } from 'backend/backend_events'
 import { logInfo, logWarning, LogPrefix } from 'backend/logger'
 import { isSteamRunning } from 'backend/shortcuts/nonesteamgame/steamProcess'
@@ -9,8 +8,6 @@ import { readSteamValue } from './aurelia'
 
 /** A cold start from a slow disk takes its time */
 const SIGN_IN_SECONDS = 120
-/** Time for Steam to notice that the game ended and to sync its saves */
-const CLOSE_DELAY_MS = 30_000
 
 const wait = async (ms: number) =>
   new Promise((resolve) => setTimeout(resolve, ms))
@@ -18,12 +15,12 @@ const wait = async (ms: number) =>
 const games = new Set<string>()
 let isOurs = false
 let isListening = false
-let timer: NodeJS.Timeout | undefined
+/** The Steam that was asked to quit, a later one has another number */
+let closingId: string | undefined
 
-function stopTimer() {
-  clearTimeout(timer)
-  timer = undefined
-}
+const steamId = () => readSteamValue('pid', '\\ActiveProcess')
+const isClosing = () =>
+  !!closingId && isSteamRunning('') && steamId() === closingId
 
 const steamProgram = () => join(readSteamValue('SteamPath') ?? '', 'steam.exe')
 
@@ -42,49 +39,21 @@ function callSteam(...args: string[]) {
   return true
 }
 
-function closeSteam() {
-  stopTimer()
+/** Steam finishes syncing the saves before it quits */
+function closeAfter(appId: string) {
+  // It may not have noticed the end yet. Another game was not started by Zero.
+  const running = Number(readSteamValue('RunningAppID'))
   isOurs = false
-  if (!isSteamRunning('')) return
+  if ((running && running !== Number(appId)) || !isSteamRunning('')) return
   logInfo('Closing Steam, no game needs it anymore', LogPrefix.Steam)
-  callSteam('-shutdown')
-}
-
-function closeWhenFree() {
-  timer = setTimeout(() => {
-    // Also set by games which were not started from here
-    if (Number(readSteamValue('RunningAppID'))) closeWhenFree()
-    else closeSteam()
-  }, CLOSE_DELAY_MS)
+  if (callSteam('-shutdown')) closingId = steamId()
 }
 
 function listen() {
   isListening = true
-  // Sent when the saves are uploaded
   backendEvents.on('gameStatusUpdate', ({ appName, status }) => {
     if (status !== 'done' && status !== 'error') return
-    if (games.delete(appName) && !games.size && isOurs) closeWhenFree()
-  })
-  // Zero started for one game quits right after it, Steam still needs its time
-  app.on('quit', () => {
-    if (!timer) return
-    stopTimer()
-    spawn(
-      'powershell',
-      [
-        '-NoProfile',
-        '-Command',
-        `Start-Sleep ${CLOSE_DELAY_MS / 1000}; & $env:ZERO_STEAM -shutdown`
-      ],
-      {
-        env: { ...process.env, ZERO_STEAM: steamProgram() },
-        detached: true,
-        stdio: 'ignore',
-        windowsHide: true
-      }
-    )
-      .on('error', () => undefined)
-      .unref()
+    if (games.delete(appName) && !games.size && isOurs) closeAfter(appName)
   })
 }
 
@@ -94,10 +63,11 @@ function listen() {
  */
 export async function openSteamFor(appId: string, signal: AbortSignal) {
   if (!isListening) listen()
-  // Without a game in between, someone else may have opened it since
-  if (!timer && !games.size) isOurs = false
-  stopTimer()
   games.add(appId)
+  // It can only start again once it is gone
+  for (let i = 0; i < SIGN_IN_SECONDS && !signal.aborted && isClosing(); i++) {
+    await wait(1000)
+  }
   if (!isSteamRunning('')) {
     if (!callSteam('-silent')) return false
     isOurs = true
