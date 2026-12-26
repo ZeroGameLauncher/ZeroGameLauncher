@@ -1,9 +1,18 @@
-import { execFileSync, spawn } from 'child_process'
+import { execFile, execFileSync, spawn } from 'child_process'
 import { app, shell } from 'electron'
 import { readdirSync, readFileSync, readlinkSync, realpathSync } from 'fs'
 import { homedir } from 'os'
-import { basename, dirname, isAbsolute, join, parse, sep } from 'path'
+import {
+  basename,
+  dirname,
+  isAbsolute,
+  join,
+  normalize,
+  parse,
+  sep
+} from 'path'
 import { setTimeout as sleep } from 'timers/promises'
+import { promisify } from 'util'
 import type { Game } from 'common/types/game_manager'
 import { isStoreApp } from 'common/utils'
 import { GlobalConfig } from 'backend/config'
@@ -78,6 +87,19 @@ function readStoreApp(shortcut: string) {
 
 const programsOfStoreApp = (id: string) => ({ storeApp: id.split('!')[0] })
 
+/** Ubisoft Connect notes the folder of each game under the id in its link */
+async function findUbisoftFolder(id: string) {
+  const key = `HKLM\\SOFTWARE\\WOW6432Node\\Ubisoft\\Launcher\\Installs\\${id}`
+  // Without `chcp`, letters like ® get lost
+  const { stdout } = await promisify(execFile)(
+    'cmd.exe',
+    ['/d', '/c', `chcp 65001 >nul & reg query ${key} /v InstallDir`],
+    { windowsHide: true }
+  )
+  const folder = /InstallDir +REG_SZ +(.+)/.exec(stdout)?.[1].trim()
+  return folder && realPath(normalize(folder))
+}
+
 /**
  * Undefined for links and documents, unless their program was entered in the
  * settings, and for every game when the user does not want them followed
@@ -109,6 +131,15 @@ export async function getGamePrograms(
       file = shell.readShortcutLink(file).target || file
     } catch (error) {
       logWarning([`Could not read ${file}:`, error], LogPrefix.Backend)
+    }
+  }
+  const ubisoftId = /^uplay:\/\/launch\/(\d+)/i.exec(file)?.[1]
+  if (isWindows && ubisoftId) {
+    try {
+      const folder = await findUbisoftFolder(ubisoftId)
+      if (folder && !isShared(folder)) return { folder }
+    } catch (error) {
+      logWarning([`Could not find ${file}:`, error], LogPrefix.Backend)
     }
   }
   // Windows opens anything else with a program that is not the game
