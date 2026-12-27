@@ -36,6 +36,7 @@ import {
   gogLibraryStore,
   humbleBundleLibraryStore,
   eaLibraryStore,
+  ubisoftLibraryStore,
   humbleBundleConfigStore,
   libraryStore,
   nileConfigStore,
@@ -154,6 +155,7 @@ type StoreKey =
   | 'steam'
   | 'humbleBundle'
   | 'ea'
+  | 'ubisoft'
 
 const stores: Record<StoreKey, { runner: Runner; read: () => GameInfo[] }> = {
   epic: { runner: 'legendary', read: () => libraryStore.get('library', []) },
@@ -192,7 +194,11 @@ const stores: Record<StoreKey, { runner: Runner; read: () => GameInfo[] }> = {
     runner: 'humble-bundle',
     read: () => humbleBundleLibraryStore.get('games', [])
   },
-  ea: { runner: 'ea', read: () => eaLibraryStore.get('games', []) }
+  ea: { runner: 'ea', read: () => eaLibraryStore.get('games', []) },
+  ubisoft: {
+    runner: 'ubisoft',
+    read: () => ubisoftLibraryStore.get('games', [])
+  }
 }
 const storeKeys = Object.keys(stores) as StoreKey[]
 
@@ -257,6 +263,7 @@ class GlobalState extends PureComponent<Props> {
       email: humbleBundleConfigStore.get_nodefault('userData.email')
     },
     ea: { library: loadLibrary('ea') },
+    ubisoft: { library: loadLibrary('ubisoft') },
     gameUpdates: JSON.parse(storage.getItem('updates') || '[]'),
     language: this.props.i18n.language,
     libraryStatus: [],
@@ -780,7 +787,8 @@ class GlobalState extends PureComponent<Props> {
       itchio: itchio.username,
       steam: steam.enabled && steam.username,
       humbleBundle: humbleBundle.email,
-      ea: false
+      ea: false,
+      ubisoft: false
     }[store]
   }
 
@@ -811,7 +819,7 @@ class GlobalState extends PureComponent<Props> {
     try {
       // Only these can say that a game was moved. Links can lead to a game of
       // Steam, so they come after it.
-      for (const runner of ['steam', 'ea', 'sideload'] as const) {
+      for (const runner of ['steam', 'ea', 'ubisoft', 'sideload'] as const) {
         await window.api
           .refreshLibrary(runner)
           .catch((error) => window.api.logError(String(error)))
@@ -1260,7 +1268,8 @@ class GlobalState extends PureComponent<Props> {
             stores.itchio.library,
             stores.steam.library,
             stores.humbleBundle.library,
-            this.state.ea.library
+            this.state.ea.library,
+            this.state.ubisoft.library
           ),
           installingEpicGame,
           setLanguage: this.setLanguage,

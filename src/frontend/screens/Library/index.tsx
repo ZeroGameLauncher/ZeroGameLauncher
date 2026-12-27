@@ -140,6 +140,7 @@ export default React.memo(function Library(): JSX.Element {
     amazon,
     zoom,
     ea,
+    ubisoft,
     itchio,
     steam,
     humbleBundle,
@@ -301,7 +302,8 @@ export default React.memo(function Library(): JSX.Element {
     itchio.username && 'itchio',
     steam.enabled && 'steam',
     humbleBundle.email && 'humble-bundle',
-    ea.library.length && 'ea'
+    ea.library.length && 'ea',
+    ubisoft.library.length && 'ubisoft'
   ].filter((store): store is keyof StoresFilters => !!store)
   const chosenStores = usedStores.filter((store) => storesFilters[store])
   const stores = (chosenStores.length ? chosenStores : usedStores).join()

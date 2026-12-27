@@ -1,3 +1,4 @@
+import { isExternal } from 'common/utils'
 import {
   AureliaLinuxRuntime,
   CrossoverBottle,
@@ -137,13 +138,13 @@ export default function GamesSettings({ initialTab }: Props = {}) {
       gameInfo.is_installed &&
       !isMacWindowsSteam)
   const isBrowserGame = gameInfo?.install.platform === 'Browser'
-  const isEA = gameInfo?.runner === 'ea'
+  const isManagedElsewhere = isExternal(gameInfo?.runner)
   const isSideloaded = gameInfo?.runner === 'sideload'
   // Aurelia's Proton handles these itself
   const isAureliaProton = isLinux && gameInfo?.runner === 'steam'
   // Steam uses Modify installation instead
   const showPreferredLanguage =
-    !isSideloaded && !isEA && gameInfo?.runner !== 'steam'
+    !isSideloaded && !isManagedElsewhere && gameInfo?.runner !== 'steam'
 
   // The others only have details and categories
   const hasSettings = isDefault || (!!gameInfo?.is_installed && !isBrowserGame)
@@ -334,7 +335,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
           glyph={SlidersHorizontal}
           title={t('settings.section.launch')}
         >
-          {!isSideloaded && !isEA && (
+          {!isSideloaded && !isManagedElsewhere && (
             <>
               <IgnoreGameUpdates />
               <OfflineMode />
@@ -342,10 +343,10 @@ export default function GamesSettings({ initialTab }: Props = {}) {
           )}
           {!isDefault && !isBrowserGame && <LaunchDelay />}
           <VerboseLogs />
-          {!isEA && <AlternativeExe />}
+          {!isManagedElsewhere && <AlternativeExe />}
           <GameProgram />
           <LaunchOptionSelector />
-          {!isEA && <LauncherArgs />}
+          {!isManagedElsewhere && <LauncherArgs />}
         </SettingsCard>
         <SettingsCard glyph={ScrollText} title={t('setting.scripts')}>
           <Scripts />

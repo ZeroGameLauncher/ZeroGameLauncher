@@ -40,6 +40,7 @@ export type Runner =
   | 'steam'
   | 'humble-bundle'
   | 'ea'
+  | 'ubisoft'
 
 export type DialogType = 'MESSAGE' | 'ERROR'
 
@@ -1082,4 +1083,4 @@ export interface ParsedProtonShorctut {
 
 /** The other stores have neither an update nor a repair flow */
 export const canUpdateAndRepair = (runner: Runner) =>
-  !['sideload', 'zoom', 'ea'].includes(runner)
+  !['sideload', 'zoom', 'ea', 'ubisoft'].includes(runner)

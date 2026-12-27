@@ -2,13 +2,16 @@ import { createCipheriv } from 'crypto'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
+import { execFile } from 'child_process'
 import type { GameInfo } from 'common/types'
-import EALibraryManager, { readList, readManifest } from '../library'
+import { readList, readManifest } from '../ea'
+import ExternalLibraryManager from '../library'
 
 let mockGames: GameInfo[] = []
 const mockSend = jest.fn()
 const mockCover = jest.fn()
 
+jest.mock('child_process', () => ({ execFile: jest.fn() }))
 jest.mock('backend/constants/environment', () => ({ isWindows: true }))
 jest.mock('backend/ipc', () => ({
   sendFrontendMessage: (...args: unknown[]) => mockSend(...args)
@@ -17,7 +20,8 @@ jest.mock('backend/logger', () => ({
   logError: jest.fn(),
   logInfo: jest.fn(),
   logWarning: jest.fn(),
-  LogPrefix: {}
+  LogPrefix: {},
+  RunnerToLogPrefixMap: {}
 }))
 jest.mock('backend/steamgrid', () => ({
   findCover: async (title: string) => mockCover(title)
@@ -27,10 +31,15 @@ jest.mock('../../sideload/scan', () => ({
 }))
 jest.mock('../games', () => ({ __esModule: true, default: class {} }))
 jest.mock('../electronStores', () => ({
-  libraryStore: {
-    get: () => mockGames,
-    set: (_: string, games: GameInfo[]) => (mockGames = games)
-  }
+  libraryStores: Object.fromEntries(
+    ['ea', 'ubisoft'].map((runner) => [
+      runner,
+      {
+        get: () => mockGames,
+        set: (_: string, games: GameInfo[]) => (mockGames = games)
+      }
+    ])
+  )
 }))
 
 const LIST = '530c11479fe252fc5aabc24935b9776d4900eb3ba58fdc271e0d6229413ad40e'
@@ -125,7 +134,7 @@ describe('the library', () => {
         { baseInstallPath: join(root, 'Removed') }
       ])
     )
-    const manager = new EALibraryManager()
+    const manager = new ExternalLibraryManager('ea')
     await manager.init()
 
     expect(mockGames).toEqual([
@@ -155,7 +164,47 @@ describe('the library', () => {
   test('stays when the list cannot be read', async () => {
     mockGames = [{ app_name: 'ea_1' } as GameInfo]
     setList(Buffer.alloc(80))
-    await new EALibraryManager().refresh()
+    await new ExternalLibraryManager('ea').refresh()
     expect(mockGames).toHaveLength(1)
+  })
+
+  test('has the games of Ubisoft Connect, named after their folders', async () => {
+    const answer = (code: number | null, stdout: string) =>
+      jest
+        .mocked(execFile)
+        .mockImplementationOnce(((
+          ...args: [unknown, unknown, unknown, (...result: unknown[]) => void]
+        ) =>
+          args[3](code && { code }, { stdout })) as unknown as typeof execFile)
+    const key = 'HKEY_LOCAL_MACHINE\\SOFTWARE\\Ubisoft\\Launcher\\Installs\\'
+    const line = (id: number, folder: string) =>
+      `\r\n${key}${id}\r\n    InstallDir    REG_SZ    ${root}/${folder}\r\n`
+    addGame('WATCH_DOGS2')
+    addGame('Assassin’s Creed® Unity')
+    answer(
+      null,
+      line(2688, 'WATCH_DOGS2/') +
+        line(720, 'Assassin’s Creed® Unity') +
+        line(4, 'Removed/')
+    )
+    const manager = new ExternalLibraryManager('ubisoft')
+    await manager.init()
+    expect(mockGames).toEqual([
+      expect.objectContaining({
+        runner: 'ubisoft',
+        app_name: 'ubisoft_2688',
+        title: 'WATCH DOGS 2',
+        launchUrl: 'uplay://launch/2688/0'
+      }),
+      expect.objectContaining({ title: "Assassin's Creed Unity" })
+    ])
+
+    answer(5, '')
+    await manager.refresh()
+    expect(mockGames).toHaveLength(2)
+    // Windows says this when Ubisoft Connect or all of its games are gone
+    answer(1, '')
+    await manager.refresh()
+    expect(mockGames).toEqual([])
   })
 })

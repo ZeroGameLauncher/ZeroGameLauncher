@@ -265,6 +265,30 @@ if ($Part -eq 'launch') {
   Get-Process 'store launcher' | Stop-Process
   Note 'notice' 'ok  the game behind a link is found and stopped'
 
+  # The same game in the list of Ubisoft Connect, without being added
+  Invoke-Interface "window.api.refreshLibrary('ubisoft')"
+  $found = "$root\tools\store_cache\ubisoft_library.json"
+  if (-not (WaitFor 30 { (Test-Path $found) -and (Select-String -Quiet 'ubisoft_4711' $found) })) { Fail 'the game of Ubisoft Connect was not found' }
+  Invoke-Interface "window.api.launch({ appName: 'ubisoft_4711', runner: 'ubisoft' })"
+  if (-not (WaitFor 60 { Get-Process 'linked game' -ErrorAction Ignore })) { Fail 'Ubisoft Connect did not start the game' }
+  Get-Process 'linked game' | Stop-Process
+  Get-Process 'store launcher' | Stop-Process
+  WaitForInterface 'after the game of Ubisoft Connect'
+  # If it is open already, the link only tells it to start the game and ends
+  Set-Content "$store\ask.cs" "class P { static void Main() { System.IO.File.WriteAllText(@`"$store\asked`", `"`"); } }"
+  & "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe" /nologo /target:winexe "/out:$store\ask.exe" "$store\ask.cs"
+  New-Item -Force 'HKCU:\Software\Classes\uplay\shell\open\command' -Value "`"$store\ask.exe`"" | Out-Null
+  Invoke-Interface "window.api.launch({ appName: 'ubisoft_4711', runner: 'ubisoft' })"
+  if (-not (WaitFor 60 { Test-Path "$store\asked" })) { Fail 'the link of Ubisoft Connect was not opened' }
+  Start-Sleep 5
+  if ((Renderers) -ne 0) { Fail 'Zero came back before the game of Ubisoft Connect ran' }
+  Start-Process "$game\linked game.exe"
+  Start-Sleep 5
+  if ((Renderers) -ne 0) { Fail 'Zero came back while the game of Ubisoft Connect ran' }
+  Get-Process 'linked game' | Stop-Process
+  WaitForInterface 'after the game of an open Ubisoft Connect'
+  Note 'notice' 'ok  Zero comes back after a game of Ubisoft Connect'
+
   # A stand-in for the EA app: a link asks it for the game, which comes later
   Set-Content "$store\ea.cs" "class P { static void Main() { System.Threading.Thread.Sleep(4000); System.Diagnostics.Process.Start(@`"$game\linked game.exe`"); } }"
   & "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe" /nologo /target:winexe "/out:$store\ea.exe" "$store\ea.cs"

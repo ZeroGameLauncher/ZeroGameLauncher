@@ -1,32 +1,21 @@
-import { execFile } from 'child_process'
 import { shell } from 'electron'
 import { readFileSync } from 'fs'
-import { dirname, normalize } from 'path'
-import { promisify } from 'util'
+import { dirname } from 'path'
 import type { GameInfo } from 'common/types'
 import { isStoreApp } from 'common/utils'
 import { libraryManagerMap } from '..'
+import { getUbisoftFolders } from '../external/ubisoft'
 
 // Links and shortcuts do not say where their game is. This is only looked up
 // when a game is added or refreshed and when Zero starts, a launch works the
 // same for all.
 
-/** Ubisoft Connect notes the folder of each game under the id in its link */
-async function findUbisoftFolder(id: string) {
-  const key = `HKLM\\SOFTWARE\\WOW6432Node\\Ubisoft\\Launcher\\Installs\\${id}`
-  // Without `chcp`, letters like ® get lost
-  const { stdout } = await promisify(execFile)(
-    'cmd.exe',
-    ['/d', '/c', `chcp 65001 >nul & reg query ${key} /v InstallDir`],
-    { windowsHide: true }
-  )
-  const folder = /InstallDir +REG_SZ +(.+)/.exec(stdout)?.[1].trim()
-  return folder && normalize(folder)
-}
-
 /** For each store: its links with the id of the game, and how to find it */
 const stores: [RegExp, (id: string) => Promise<string | undefined>][] = [
-  [/^uplay:\/\/launch\/(\d+)/i, findUbisoftFolder],
+  [
+    /^uplay:\/\/launch\/(\d+)/i,
+    async (id) => (await getUbisoftFolders()).get(id)
+  ],
   [
     /^steam:\/\/(?:run|rungameid|launch)\/(\d+)/i,
     async (id) =>

@@ -23,6 +23,7 @@ const RUNNERS = z.enum([
   'itchio',
   'humble-bundle',
   'ea',
+  'ubisoft',
   'steam'
 ])
 

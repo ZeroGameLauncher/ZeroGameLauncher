@@ -113,7 +113,8 @@ export const defaultStoresFilters: StoresFilters = {
   itchio: true,
   steam: true,
   'humble-bundle': true,
-  ea: true
+  ea: true,
+  ubisoft: true
 }
 
 export function normalizeStoresFilters(
