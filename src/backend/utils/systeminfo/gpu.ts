@@ -200,13 +200,14 @@ Module: amdgpu
 }
 
 const Win32_VideoController = z.object({
+  Name: z.string(),
   AdapterCompatibility: z.string(),
   DriverVersion: z.string(),
   PnPDeviceID: z.string()
 })
 type VideoController = z.infer<typeof Win32_VideoController>
 
-async function getGpuInfo_windows(): Promise<PartialGpuInfo[]> {
+async function getGpuInfo_windows(): Promise<GPUInfo[]> {
   // Unlike on Linux, Electron's `app.getGPUInfo` seems entirely useless on
   // Windows (returns wrong device & vendor IDs). We instead use WMI to find
   // those values
@@ -215,10 +216,10 @@ async function getGpuInfo_windows(): Promise<PartialGpuInfo[]> {
     '-Class',
     'Win32_VideoController',
     '-Property',
-    'AdapterCompatibility,DriverVersion,PnPDeviceID',
+    'Name,AdapterCompatibility,DriverVersion,PnPDeviceID',
     '|',
     'Select-Object',
-    'AdapterCompatibility,DriverVersion,PnPDeviceID',
+    'Name,AdapterCompatibility,DriverVersion,PnPDeviceID',
     '|',
     'ConvertTo-Json',
     '-Compress'
@@ -234,7 +235,7 @@ async function getGpuInfo_windows(): Promise<PartialGpuInfo[]> {
     return []
   }
 
-  const gpus: PartialGpuInfo[] = []
+  const gpus: GPUInfo[] = []
   for (const gpu of videoControllers) {
     const formattedDriverVersion = getFormattedDriverVersion(
       gpu.DriverVersion,
@@ -257,6 +258,8 @@ async function getGpuInfo_windows(): Promise<PartialGpuInfo[]> {
       vendorId,
       subdeviceId,
       subvendorId,
+      deviceString: gpu.Name,
+      vendorString: gpu.AdapterCompatibility,
       driverVersion: formattedDriverVersion
     })
   }
@@ -304,10 +307,7 @@ async function getGpuInfo_macos(): Promise<GPUInfo[]> {
  * Gathers information about the GPUs in the system. See {@link GPUInfo}
  */
 export async function getGpuInfo(): Promise<GPUInfo[]> {
+  if (process.platform === 'win32') return getGpuInfo_windows()
   if (process.platform === 'darwin') return getGpuInfo_macos()
-  return populateDeviceAndVendorName(
-    process.platform === 'win32'
-      ? await getGpuInfo_windows()
-      : await getGpuInfo_linux()
-  )
+  return populateDeviceAndVendorName(await getGpuInfo_linux())
 }

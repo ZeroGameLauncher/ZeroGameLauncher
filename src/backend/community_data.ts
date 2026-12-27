@@ -113,7 +113,7 @@ export async function gameAnticheatInfo(
     return jsonData.find((info: AntiCheatInfo) => {
       const namespace = info.storeIds.epic?.namespace
       if (namespace) {
-        return namespace.toLowerCase().includes(appNamespace)
+        return namespace.toLowerCase().includes(appNamespace.toLowerCase())
       } else {
         return false
       }

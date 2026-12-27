@@ -74,6 +74,7 @@ import {
   downloadDefaultWine,
   sendGameStatusUpdate,
   checkRosettaInstall,
+  isMacSonomaOrHigher,
   writeConfig,
   createNecessaryFolders,
   clearAchievementCache,
@@ -206,7 +207,7 @@ async function initializeWindow(): Promise<BrowserWindow> {
       const availableWine = await GlobalConfig.get().getAlternativeWine()
       const shouldDownloadWine =
         !availableWine.length ||
-        (isMac &&
+        (isMacSonomaOrHigher() &&
           !isIntelMac &&
           !availableWine.some(({ type }) => type === 'toolkit'))
 

@@ -5,9 +5,9 @@ import { isOnline } from 'backend/online_monitor'
 import { installOrUpdateTool, readVersion } from '.'
 import { Tool, WineVersionInfo } from 'common/types'
 import { join } from 'path'
+import { constants, cp, rm } from 'fs/promises'
 import {
   copyFileSync,
-  cpSync,
   existsSync,
   readFileSync,
   rmSync,
@@ -41,7 +41,14 @@ const DXMT = {
     const wineFilePath = join(installDir, versionInfo.version)
     const wineCopyFilePath = `${wineFilePath}-DXMT`
     try {
-      cpSync(wineFilePath, wineCopyFilePath, { recursive: true })
+      await rm(wineCopyFilePath, { recursive: true, force: true })
+      await cp(wineFilePath, wineCopyFilePath, {
+        recursive: true,
+        // Links with a full path would break when Zero is moved
+        verbatimSymlinks: true,
+        // Needs no space on the disks of newer Macs
+        mode: constants.COPYFILE_FICLONE
+      })
 
       DXMT.copyLatestDXMTFiles(wineCopyFilePath)
 
@@ -142,6 +149,13 @@ backendEvents.on('wineVersionUninstalled', async (versionInfo) => {
 backendEvents.on('releasesInfoReady', async (releasesInfo) => {
   if (!isMac || isIntelMac) return
 
+  const copies = wineDownloaderInfoStore
+    .get('wine-releases', [])
+    .filter((wine) => wine.type === 'Wine-Staging-macOS' && wine.isInstalled)
+    .map((wine) => `${wine.installDir}-DXMT`)
+    .filter((folder) => existsSync(folder))
+  if (!copies.length) return
+
   // TODO: should we store just the version instead of the file name?
   const currentDXMTVersion = DXMT.getCurrentDXMTVersion()
     .replace(/.*dxmt-/, '')
@@ -151,15 +165,5 @@ backendEvents.on('releasesInfoReady', async (releasesInfo) => {
 
   await DXMT.getLatest()
 
-  const availableWines = wineDownloaderInfoStore.get('wine-releases', [])
-  const installedWineStagingVersions = availableWines.filter(
-    (wine) => wine.type === 'Wine-Staging-macOS' && wine.isInstalled
-  )
-
-  installedWineStagingVersions.forEach((wine) => {
-    const wineWithDXMTFilePath = `${wine.installDir}-DXMT`
-
-    if (existsSync(wineWithDXMTFilePath))
-      DXMT.copyLatestDXMTFiles(wineWithDXMTFilePath)
-  })
+  copies.forEach(DXMT.copyLatestDXMTFiles)
 })

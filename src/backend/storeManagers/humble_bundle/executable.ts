@@ -3,6 +3,7 @@ import { basename, join } from 'path'
 import { LogPrefix, logError, logInfo, logWarning } from 'backend/logger'
 import { readBytes } from 'backend/utils/filesystem'
 import { HumbleInstallPlatform } from 'common/types/humble_bundle'
+import { resolveAppBundleExecutable } from '../itchio/executables'
 
 const EXE_BLOCKLIST = [
   /^unins\d*\.exe$/i,
@@ -342,6 +343,8 @@ export function findGameExecutable(
       )
       return undefined
     }
+    const main = resolveAppBundleExecutable(picked)
+    if (main) return main.path
     const macOsDir = join(picked, 'Contents', 'MacOS')
     try {
       const inner = readdirSync(macOsDir).filter(

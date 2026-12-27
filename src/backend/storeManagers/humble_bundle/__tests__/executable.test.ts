@@ -214,6 +214,18 @@ describe('humble executable detection', () => {
     ).toBe(join(root, 'Everything.app/Contents/MacOS/Everything'))
   })
 
+  test('findGameExecutable leaves out the helpers in an .app', () => {
+    const folder = 'Game.app/Contents/MacOS'
+    const root = makeRoot([`${folder}/Crash helper`, `${folder}/Game`])
+    writeFileSync(join(root, folder, 'Game'), 'the larger one')
+    for (const name of ['Crash helper', 'Game']) {
+      chmodSync(join(root, folder, name), 0o755)
+    }
+    expect(findGameExecutable(root, 'Game', 'osx')).toBe(
+      join(root, folder, 'Game')
+    )
+  })
+
   test('findGameExecutable finds an .app inside the import folder', () => {
     const root = makeRoot(['Everything.app/Contents/MacOS/Everything'])
     expect(findGameExecutable(root, 'Everything', 'osx')).toBe(
