@@ -131,6 +131,35 @@ write their own saves and settings to the Windows profile.
 </details>
 
 <details>
+	<summary><b>EA games: found automatically, with covers and no login in Zero</b></summary>
+
+<dl><dd>
+
+- On Windows, the installed games of the EA app show up in the library by themselves.
+- Play starts them through the EA app, which can ask you to log in there.
+- Playtime and the Stop button work, and Zero comes back after the game.
+- Installing, updating and uninstalling stay in the EA app.
+
+</dd></dl>
+
+</details>
+
+<details>
+	<summary><b>Steam only when a game needs it, and no trouble with other launchers</b></summary>
+
+<dl><dd>
+
+- Turn on **Start Steam for games that need it** in the settings on Windows. Steam starts in the
+	tray before these games, so they find their saves and online features. If Steam was closed
+	before, it closes again after the game.
+- Many games open a launcher or a settings window first. On Windows, Zero follows what they
+	start and only comes back when the game is really over.
+
+</dd></dl>
+
+</details>
+
+<details>
 	<summary><b>Drag and drop: drop a game on Zero and it's added, no details to fill in</b></summary>
 
 <dl><dd>
