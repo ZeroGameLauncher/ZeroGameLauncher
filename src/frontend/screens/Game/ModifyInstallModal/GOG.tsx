@@ -291,7 +291,11 @@ export default function GOGModifyInstallModal({
                   key={`mod-${mod}`}
                   className="modDraggable"
                   draggable
-                  onDragStart={() => setDraggedMod(mod)}
+                  onDragStart={(event) => {
+                    // #app cancels every drag that reaches it
+                    event.stopPropagation()
+                    setDraggedMod(mod)
+                  }}
                   onDragEnd={() => setDraggedMod(undefined)}
                   onDragOver={(event) => {
                     event.preventDefault()

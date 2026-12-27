@@ -82,6 +82,11 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     undefined,
     ['setting.autoUpdateGames', 'autoUpdateGames'],
     ['setting.maxworkers', 'max_workers'],
+    [
+      'setting.steamPlatformSwitchInstall',
+      'steamPlatformSwitchInstall',
+      'linux'
+    ],
     ['setting.units', 'units_selector']
   ),
   ...section(
@@ -199,6 +204,12 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     ['setting.alt-aurelia-bin', 'setting-alt-aurelia'],
     ['setting.default-steam-path', 'default_steam_path'],
     ['setting.show_valve_proton.label', 'showValveProton', 'linux'],
+    ['setting.steam_linux_runtime.enabled', 'steamLinuxRuntime', 'linux'],
+    [
+      'setting.steam_linux_runtime.auto-install',
+      'steamLinuxRuntimeAutoInstall',
+      'linux'
+    ],
     ['setting.aurelia-idle-timeout', 'setting-aurelia-idle-timeout']
   ),
   ...section('runners', 'settings.section.itchio', undefined, [
@@ -227,7 +238,12 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     'settings.section.experimental',
     undefined,
     ['setting.experimental_features.enableHelp', 'enableHelp'],
-    ['setting.experimental_features.cometSupport', 'cometSupport']
+    ['setting.experimental_features.cometSupport', 'cometSupport'],
+    [
+      'setting.experimental_features.steamExperimentalSupport',
+      'steamExperimentalSupport',
+      'darwin'
+    ]
   ),
   ...section('advanced', 'settings.section.eosOverlay', undefined, [
     'settings.section.eosOverlay'
