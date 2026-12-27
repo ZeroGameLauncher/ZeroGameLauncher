@@ -138,6 +138,8 @@ write their own saves and settings to the Windows profile.
 - On Windows, the installed games of the EA app show up in the library by themselves.
 - Play starts them through the EA app, which can ask you to log in there.
 - Playtime and the Stop button work, and Zero comes back after the game.
+- Games you install or uninstall there appear or disappear in Zero at its next start, or right
+	away with the refresh button of the library.
 - Installing, updating and uninstalling stay in the EA app.
 
 </dd></dl>
@@ -156,6 +158,8 @@ write their own saves and settings to the Windows profile.
 	settings of the game.
 - Playtime and the Stop button work, and Zero comes back after the game. If Ubisoft Connect was
 	closed before, it comes back once you close Ubisoft Connect too.
+- Games you install or uninstall there appear or disappear in Zero at its next start, or right
+	away with the refresh button of the library.
 - Installing, updating and uninstalling stay in Ubisoft Connect.
 
 </dd></dl>
