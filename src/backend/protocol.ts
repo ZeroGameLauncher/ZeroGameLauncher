@@ -22,6 +22,7 @@ const RUNNERS = z.enum([
   'zoom',
   'itchio',
   'humble-bundle',
+  'ea',
   'steam'
 ])
 

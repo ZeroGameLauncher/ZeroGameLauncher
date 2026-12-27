@@ -324,6 +324,7 @@ function GamePageContent({
 
     if (
       runner !== 'sideload' &&
+      runner !== 'ea' &&
       !notSupportedGame &&
       !notInstallable &&
       !gameInfo.thirdPartyManagedApp &&

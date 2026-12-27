@@ -84,15 +84,15 @@ backendEvents.on('releasesInfoReady', ({ knownFixesSha, anticheatFiles }) => {
 })
 
 export function getKnownFixesFor(appName: string, runner: Runner) {
-  if (runner === 'sideload') return null
-  if (!existsSync(fixesPath)) return null
+  const store = storeMap[runner]
+  if (!store || !existsSync(fixesPath)) return null
 
   try {
     const fixesContent = JSON.parse(
       readFileSync(fixesPath, 'utf-8')
     ) as KnownFixesFile
 
-    return fixesContent[storeMap[runner]]?.[appName] ?? null
+    return fixesContent[store]?.[appName] ?? null
   } catch (error) {
     // if we fail to download the json file, it can be malformed causing
     // JSON.parse to throw an exception

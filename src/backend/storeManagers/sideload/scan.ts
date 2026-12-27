@@ -148,7 +148,7 @@ function registryPathToLocal(
   return join(driveRoot, ...parts)
 }
 
-function stripTrademarks(value: string): string {
+export function stripTrademarks(value: string): string {
   return value
     .replace(/[™®]/g, '')
     .replace(/\((tm|r)\)/gi, '')

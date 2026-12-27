@@ -112,7 +112,8 @@ export const defaultStoresFilters: StoresFilters = {
   zoom: true,
   itchio: true,
   steam: true,
-  'humble-bundle': true
+  'humble-bundle': true,
+  ea: true
 }
 
 export function normalizeStoresFilters(

@@ -25,7 +25,8 @@ export const storeMap = {
   zoom: 'zoom',
   itchio: 'itchio',
   steam: 'steam',
-  'humble-bundle': 'humble-bundle'
+  'humble-bundle': 'humble-bundle',
+  ea: undefined
 } as const satisfies Record<Runner, string | undefined>
 
 /** For stores whose games always have a Windows version */

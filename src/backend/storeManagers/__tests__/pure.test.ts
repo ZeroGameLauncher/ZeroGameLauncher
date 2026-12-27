@@ -1001,6 +1001,7 @@ it('updates and repairs only in the stores that implement it', () => {
   }
   expect(canUpdateAndRepair('zoom')).toBe(false)
   expect(canUpdateAndRepair('sideload')).toBe(false)
+  expect(canUpdateAndRepair('ea')).toBe(false)
 })
 
 const file = (id: string, extra = false): ZoomDownloadFile => ({

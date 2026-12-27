@@ -265,6 +265,28 @@ if ($Part -eq 'launch') {
   Get-Process 'store launcher' | Stop-Process
   Note 'notice' 'ok  the game behind a link is found and stopped'
 
+  # A stand-in for the EA app: a link asks it for the game, which comes later
+  Set-Content "$store\ea.cs" "class P { static void Main() { System.Threading.Thread.Sleep(4000); System.Diagnostics.Process.Start(@`"$game\linked game.exe`"); } }"
+  & "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe" /nologo /target:winexe "/out:$store\ea.exe" "$store\ea.cs"
+  New-Item -Force 'HKCU:\Software\Classes\origin2\shell\open\command' -Value "`"$store\ea.exe`"" | Out-Null
+  New-ItemProperty 'HKCU:\Software\Classes\origin2' 'URL Protocol' -Value '' | Out-Null
+  New-Item -ItemType Directory -Force "$env:ProgramData\EA Desktop", "$game\__Installer" | Out-Null
+  '<DiPManifest><contentIDs><contentID>4711</contentID></contentIDs></DiPManifest>' | Set-Content "$game\__Installer\installerdata.xml"
+  $entry = 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\ci-ea'
+  New-Item -Force $entry | Out-Null
+  New-ItemProperty $entry 'DisplayName' -Value 'CI EA' | Out-Null
+  New-ItemProperty $entry 'InstallLocation' -Value "$game\" | Out-Null
+  New-ItemProperty $entry 'UninstallString' -Value '"C:\EAInstaller\CI\Cleanup.exe" uninstall_game' | Out-Null
+  Invoke-Interface "window.api.refreshLibrary('ea')"
+  if (-not (WaitFor 30 { Select-String -Quiet 'ea_4711' "$root\tools\store_cache\ea_library.json" -ErrorAction Ignore })) { Fail 'the game of the EA app was not found' }
+  Invoke-Interface "window.api.launch({ appName: 'ea_4711', runner: 'ea' })"
+  if (-not (WaitFor 60 { Get-Process 'linked game' -ErrorAction Ignore })) { Fail 'the EA app did not start the game' }
+  Start-Sleep 5
+  if ((Renderers) -ne 0 -or -not (Get-Process zero_game -ErrorAction Ignore)) { Fail 'Zero came back while the game of the EA app ran' }
+  Get-Process 'linked game' | Stop-Process
+  WaitForInterface 'after the game of the EA app'
+  Note 'notice' 'ok  Zero comes back after a game of the EA app'
+
   # 5. Launch link that hides the window
   Start-Process $exe '"heroic://launch?appName=ci-bat&runner=sideload&gui=false"'
   if (-not (WaitFor 60 { (Starts) -eq 1 })) { Fail 'the launch link did not start the game' }

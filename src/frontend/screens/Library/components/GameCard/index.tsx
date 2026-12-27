@@ -398,7 +398,7 @@ const FullGameCard = ({
       // uninstall
       label: t('button.uninstall'),
       onclick: () => setShowUninstallModal(true),
-      show: isInstalled && !isUpdating && !isPlaying,
+      show: isInstalled && !isUpdating && !isPlaying && runner !== 'ea',
       icon: <Icon glyph={Trash2} size="md" />,
       tone: 'danger'
     }

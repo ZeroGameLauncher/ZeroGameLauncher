@@ -70,7 +70,8 @@ const storeNames: Record<Runner, string> = {
   sideload: 'Sideloaded',
   zoom: 'Zoom Platform',
   'humble-bundle': 'Humble Bundle',
-  itchio: 'itch.io'
+  itchio: 'itch.io',
+  ea: 'EA app'
 }
 
 /** Where there is little space */
@@ -79,7 +80,8 @@ export const shortStoreNames: Record<Runner, string> = {
   legendary: 'Epic',
   nile: 'Amazon',
   zoom: 'ZOOM',
-  'humble-bundle': 'Humble'
+  'humble-bundle': 'Humble',
+  ea: 'EA'
 }
 
 export const getStoreName = (runner: Runner) => storeNames[runner]

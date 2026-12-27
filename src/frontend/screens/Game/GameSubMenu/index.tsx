@@ -87,7 +87,8 @@ export default function GamesSubmenu({
   const isThirdPartyManaged = !!gameInfo.thirdPartyManagedApp
   const canUpdate = canUpdateAndRepair(runner)
 
-  const notManaged = !isSideloaded && !isThirdPartyManaged
+  const isEA = runner === 'ea'
+  const notManaged = !isSideloaded && !isThirdPartyManaged && !isEA
 
   const confirm = (title: string, message: string, onClick: () => void) =>
     showDialogModal({
@@ -303,13 +304,15 @@ export default function GamesSubmenu({
                 ? t('submenu.removeShortcut')
                 : t('submenu.addShortcut')}
             </MenuItem>
-            <MenuItem
-              glyph={Trash2}
-              onClick={() => setShowUninstallModal(true)}
-              disabled={is.playing}
-            >
-              {t('button.uninstall')}
-            </MenuItem>
+            {!isEA && (
+              <MenuItem
+                glyph={Trash2}
+                onClick={() => setShowUninstallModal(true)}
+                disabled={is.playing}
+              >
+                {t('button.uninstall')}
+              </MenuItem>
+            )}
             {canUpdate && notManaged && (
               <MenuItem
                 glyph={ArrowUpCircle}

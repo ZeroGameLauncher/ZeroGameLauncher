@@ -137,11 +137,13 @@ export default function GamesSettings({ initialTab }: Props = {}) {
       gameInfo.is_installed &&
       !isMacWindowsSteam)
   const isBrowserGame = gameInfo?.install.platform === 'Browser'
+  const isEA = gameInfo?.runner === 'ea'
   const isSideloaded = gameInfo?.runner === 'sideload'
   // Aurelia's Proton handles these itself
   const isAureliaProton = isLinux && gameInfo?.runner === 'steam'
   // Steam uses Modify installation instead
-  const showPreferredLanguage = !isSideloaded && gameInfo?.runner !== 'steam'
+  const showPreferredLanguage =
+    !isSideloaded && !isEA && gameInfo?.runner !== 'steam'
 
   // The others only have details and categories
   const hasSettings = isDefault || (!!gameInfo?.is_installed && !isBrowserGame)
@@ -332,7 +334,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
           glyph={SlidersHorizontal}
           title={t('settings.section.launch')}
         >
-          {!isSideloaded && (
+          {!isSideloaded && !isEA && (
             <>
               <IgnoreGameUpdates />
               <OfflineMode />
@@ -340,10 +342,10 @@ export default function GamesSettings({ initialTab }: Props = {}) {
           )}
           {!isDefault && !isBrowserGame && <LaunchDelay />}
           <VerboseLogs />
-          <AlternativeExe />
+          {!isEA && <AlternativeExe />}
           <GameProgram />
           <LaunchOptionSelector />
-          <LauncherArgs />
+          {!isEA && <LauncherArgs />}
         </SettingsCard>
         <SettingsCard glyph={ScrollText} title={t('setting.scripts')}>
           <Scripts />
