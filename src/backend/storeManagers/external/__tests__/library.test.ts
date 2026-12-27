@@ -1,17 +1,23 @@
-import { createCipheriv } from 'crypto'
+import { createCipheriv, randomBytes } from 'crypto'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
 import { execFile } from 'child_process'
 import type { GameInfo } from 'common/types'
 import { readList, readManifest } from '../ea'
+import { readLaunchNames } from '../ubisoft'
 import ExternalLibraryManager from '../library'
 
 let mockGames: GameInfo[] = []
 const mockSend = jest.fn()
 const mockCover = jest.fn()
 
-jest.mock('child_process', () => ({ execFile: jest.fn() }))
+jest.mock('child_process', () => ({
+  execFile: jest.fn(),
+  // Windows opens the key, which is the content of its file here
+  execFileSync: (_: string, { input }: { input: Buffer }) => input
+}))
+jest.mock('backend/running_game', () => ({ windowsHelper: 'helper' }))
 jest.mock('backend/constants/environment', () => ({ isWindows: true }))
 jest.mock('backend/ipc', () => ({
   sendFrontendMessage: (...args: unknown[]) => mockSend(...args)
@@ -65,6 +71,65 @@ const manifest = (ids: string[], title: string) =>
     .join(
       ''
     )}</contentIDs><gameTitles><gameTitle locale="de_DE">Anders</gameTitle><gameTitle locale="en_US">${title}</gameTitle></gameTitles></DiPManifest>`
+
+/** A field of a protobuf message */
+const field = (id: number, value: Buffer | number | string) => {
+  const number = (rest: number): number[] =>
+    rest > 127 ? [(rest & 127) | 128, ...number(rest >>> 7)] : [rest]
+  if (typeof value === 'number') {
+    return Buffer.from([...number(id << 3), ...number(value)])
+  }
+  const content = Buffer.from(value)
+  return Buffer.concat([
+    Buffer.from([...number((id << 3) | 2), ...number(content.length)]),
+    content
+  ])
+}
+
+const BLACK_FLAG = `version: 2.0
+root:
+  name: Black Flag
+  start_game:
+    online:
+      overlay_required: yes
+      executables:
+      - shortcut_name:
+        description: Singleplayer
+        path:
+          relative: AC4BFSP.exe
+      - shortcut_name:
+        description: Multiplayer
+        path:
+          relative: AC4BFMP.exe
+    offline:
+      executables:
+      - shortcut_name:
+        description: Offline
+`
+
+test('names all ways to start a game of Ubisoft Connect', () => {
+  expect(readLaunchNames(BLACK_FLAG)).toEqual(['Singleplayer', 'Multiplayer'])
+  const programs = (...lines: string[]) =>
+    `root:\r\n  start_game:\r\n    online:\r\n      executables:\r\n${lines
+      .map((line) => `      ${line}\r\n`)
+      .join(
+        ''
+      )}localizations:\r\n  default:\r\n    l1: Venice\r\n  de:\r\n    l1: Venedig\r\n`
+  expect(
+    readLaunchNames(
+      programs(
+        '- shortcut_name: l1',
+        '  description: Game',
+        '- shortcut_name: "Anno 1404"',
+        '  description: Game',
+        '- shortcut_name:',
+        '  path:',
+        '    relative: Editor.exe'
+      )
+    )
+  ).toEqual(['Venice', 'Anno 1404', 'Editor.exe'])
+  expect(readLaunchNames('root:\n  name: DLC\n')).toEqual([])
+})
 
 test('only finds installed games, without their DLCs', () => {
   const file = writeList([
@@ -123,6 +188,7 @@ describe('the library', () => {
   })
   afterEach(() => {
     delete process.env.ProgramData
+    delete process.env.LOCALAPPDATA
     rmSync(root, { recursive: true })
   })
 
@@ -176,9 +242,10 @@ describe('the library', () => {
           ...args: [unknown, unknown, unknown, (...result: unknown[]) => void]
         ) =>
           args[3](code && { code }, { stdout })) as unknown as typeof execFile)
-    const key = 'HKEY_LOCAL_MACHINE\\SOFTWARE\\Ubisoft\\Launcher\\Installs\\'
+    const registry =
+      'HKEY_LOCAL_MACHINE\\SOFTWARE\\Ubisoft\\Launcher\\Installs\\'
     const line = (id: number, folder: string) =>
-      `\r\n${key}${id}\r\n    InstallDir    REG_SZ    ${root}/${folder}\r\n`
+      `\r\n${registry}${id}\r\n    InstallDir    REG_SZ    ${root}/${folder}\r\n`
     addGame('WATCH_DOGS2')
     addGame('Assassin’s Creed® Unity')
     answer(
@@ -187,6 +254,45 @@ describe('the library', () => {
         line(720, 'Assassin’s Creed® Unity') +
         line(4, 'Removed/')
     )
+    // Its file about all games is encrypted
+    const key = randomBytes(32)
+    const nonce = randomBytes(12)
+    const keyId = '0640adc5590d47b6a556f0d2e5dcd4e0'
+    const cipher = createCipheriv('aes-256-gcm', key, nonce)
+    const content = Buffer.concat([
+      cipher.update(
+        field(
+          1,
+          Buffer.concat([field(1, 2688), field(2, 2688), field(3, BLACK_FLAG)])
+        )
+      ),
+      cipher.final()
+    ])
+    const header = Buffer.concat([
+      field(1, 1),
+      field(2, keyId),
+      field(3, nonce),
+      field(4, cipher.getAuthTag())
+    ])
+    const local = join(root, 'Ubisoft Game Launcher')
+    mkdirSync(join(local, 'cache', 'configuration'), { recursive: true })
+    mkdirSync(join(local, 'store'))
+    writeFileSync(join(local, 'store', `${keyId}.bin`), key)
+    writeFileSync(
+      join(local, 'cache', 'configuration', 'configurations.vdat'),
+      field(
+        1,
+        Buffer.concat([
+          field(
+            1,
+            Buffer.concat([field(1, 1), field(2, header), field(3, '')])
+          ),
+          field(2, content)
+        ])
+      )
+    )
+    process.env.LOCALAPPDATA = root
+
     const manager = new ExternalLibraryManager('ubisoft')
     await manager.init()
     expect(mockGames).toEqual([
@@ -198,6 +304,11 @@ describe('the library', () => {
       }),
       expect.objectContaining({ title: "Assassin's Creed Unity" })
     ])
+    expect(manager.getLaunchOptions('ubisoft_2688')).toEqual([
+      { name: 'Singleplayer', parameters: '0' },
+      { name: 'Multiplayer', parameters: '1' }
+    ])
+    expect(manager.getLaunchOptions('ubisoft_720')).toEqual([])
 
     answer(5, '')
     await manager.refresh()

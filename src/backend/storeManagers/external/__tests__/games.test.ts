@@ -19,7 +19,9 @@ jest.mock('backend/running_game', () => ({
 }))
 jest.mock('backend/storeManagers/storeManagerCommon/games', () => ({
   prepareStoreLaunch: async () => ({}),
-  launchGame: async () => mockLaunch(),
+  launchGame: async (...args: unknown[]) => mockLaunch(...args),
+  launchParameters: (option?: { parameters: string }) =>
+    option?.parameters ?? '',
   execFailure: (error: string) => ({ error }),
   noCloudSaves: jest.fn(),
   getAppSettings: jest.fn()
@@ -36,7 +38,9 @@ jest.mock('../electronStores', () => ({
     ea: {
       get: () => [{ app_name: 'ea_1', launchUrl: 'origin2://game/launch' }]
     },
-    ubisoft: { get: () => [] }
+    ubisoft: {
+      get: () => [{ app_name: 'ubisoft_1', launchUrl: 'uplay://launch/1/0' }]
+    }
   }
 }))
 
@@ -99,6 +103,16 @@ describe('a game of Ubisoft Connect', () => {
     expect(isOver).toBe(false)
     end()
     expect(await launch).toBe(true)
+  })
+
+  test('starts the chosen way, or the first one', async () => {
+    mockLaunch.mockResolvedValue(false)
+    await game.launch(logWriter)
+    await game.launch(logWriter, { name: 'Multiplayer', parameters: '1' })
+    expect(mockLaunch.mock.calls.map((args: unknown[]) => args[3])).toEqual([
+      'uplay://launch/1/0',
+      'uplay://launch/1/1'
+    ])
   })
 
   test('can be stopped after the link has ended', async () => {

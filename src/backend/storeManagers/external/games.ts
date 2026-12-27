@@ -1,6 +1,11 @@
 import { shell } from 'electron'
 import { existsSync } from 'graceful-fs'
-import type { ExecResult, ExtraInfo, GameInfo } from 'common/types'
+import type {
+  ExecResult,
+  ExtraInfo,
+  GameInfo,
+  LaunchOption
+} from 'common/types'
 import type { Game, InstallResult } from 'common/types/game_manager'
 import type { ExternalRunner } from 'common/utils'
 import type LogWriter from 'backend/logger/log_writer'
@@ -11,6 +16,7 @@ import {
   execFailure,
   getAppSettings,
   launchGame,
+  launchParameters,
   noCloudSaves,
   prepareStoreLaunch
 } from 'backend/storeManagers/storeManagerCommon/games'
@@ -64,10 +70,13 @@ export default class ExternalGame implements Game {
     }
   }
 
-  async launch(logWriter: LogWriter): Promise<boolean> {
+  async launch(
+    logWriter: LogWriter,
+    launchArguments?: LaunchOption
+  ): Promise<boolean> {
     return this.runner === 'ea'
       ? this.launchWithEA(logWriter)
-      : this.launchWithUbisoft(logWriter)
+      : this.launchWithUbisoft(logWriter, launchParameters(launchArguments))
   }
 
   private async launchWithEA(logWriter: LogWriter): Promise<boolean> {
@@ -97,12 +106,19 @@ export default class ExternalGame implements Game {
    * both are closed, as programs of the game can come and go before it runs. If
    * it was open, the link ends before there is a game, so that one is awaited.
    */
-  private async launchWithUbisoft(logWriter: LogWriter): Promise<boolean> {
+  private async launchWithUbisoft(
+    logWriter: LogWriter,
+    option: string
+  ): Promise<boolean> {
+    const launchUrl = this.getGameInfo().launchUrl?.replace(
+      /\d+$/,
+      option || '0'
+    )
     const programs = await getGamePrograms(this)
     const watch = createAbortController(this.watchId)
     const game = programs && waitForGame(programs, new Date(), watch.signal)
     try {
-      const isStarted = await launchGame(this, logWriter)
+      const isStarted = await launchGame(this, logWriter, [], launchUrl)
       if (isStarted) await game
       return isStarted
     } finally {

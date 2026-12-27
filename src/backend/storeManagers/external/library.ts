@@ -1,4 +1,4 @@
-import type { GameInfo } from 'common/types'
+import type { GameInfo, LaunchOption } from 'common/types'
 import type {
   LibraryManager,
   RunnerBackupPaths
@@ -19,6 +19,7 @@ export interface ExternalGameInfo {
   title: string
   folder: string
   launchUrl: string
+  launchNames?: string[]
 }
 
 const finders = { ea: findEAGames, ubisoft: findUbisoftGames }
@@ -59,7 +60,8 @@ export default class ExternalLibraryManager implements LibraryManager {
           art_square: cover,
           is_installed: true,
           canRunOffline: true,
-          launchUrl: game.launchUrl
+          launchUrl: game.launchUrl,
+          launchNames: game.launchNames
         }
       })
     )
@@ -92,6 +94,11 @@ export default class ExternalLibraryManager implements LibraryManager {
   getGame = (id: string) => new ExternalGame(id, this.runner)
   getGameInfo = (appName: string) =>
     this.getGames().find((game) => game.app_name === appName)
+  getLaunchOptions = (appName: string): LaunchOption[] => {
+    const names = this.getGameInfo(appName)?.launchNames ?? []
+    if (names.length < 2) return []
+    return names.map((name, index) => ({ name, parameters: `${index}` }))
+  }
   listUpdateableGames = async () => []
   getInstallInfo = async () => undefined
   changeGameInstallPath = async () => {}

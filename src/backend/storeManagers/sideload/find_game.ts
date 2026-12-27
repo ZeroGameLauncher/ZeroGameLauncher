@@ -4,7 +4,7 @@ import { dirname } from 'path'
 import type { GameInfo } from 'common/types'
 import { isStoreApp } from 'common/utils'
 import { libraryManagerMap } from '..'
-import { getUbisoftFolders } from '../external/ubisoft'
+import { getUbisoftFolders } from '../external/ubisoft_folders'
 
 // Links and shortcuts do not say where their game is. This is only looked up
 // when a game is added or refreshed and when Zero starts, a launch works the

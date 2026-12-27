@@ -421,10 +421,11 @@ const openNewBrowserGameWindow = async ({
 export async function launchGame(
   game: Game,
   logWriter: LogWriter,
-  args: string[] = []
+  args: string[] = [],
+  launchUrl = game.getGameInfo().launchUrl
 ): Promise<boolean> {
   const gameInfo = game.getGameInfo()
-  const { app_name: appName, runner, install, browserUrl, launchUrl } = gameInfo
+  const { app_name: appName, runner, install, browserUrl } = gameInfo
   const settings = await getAppSettings(appName)
   const executable = settings.targetExe || install.executable
 

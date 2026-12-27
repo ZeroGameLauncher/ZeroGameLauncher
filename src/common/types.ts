@@ -251,6 +251,8 @@ export interface GameInfo {
   thirdPartyManagedApp?: string
   isEAManaged?: boolean
   isUbisoftManaged?: boolean
+  /** Of all ways to start a game of Ubisoft Connect, in the order of its links */
+  launchNames?: string[]
   is_mac_native?: boolean
   is_linux_native?: boolean
   availablePlatforms?: InstallPlatform[]
