@@ -3,7 +3,7 @@
  */
 import React from 'react'
 import { render, screen } from '@testing-library/react'
-import { GameInfo } from 'common/types'
+import { GameInfo, Runner } from 'common/types'
 import { ContextType, GameContextType } from 'frontend/types'
 import ContextProvider from 'frontend/state/ContextProvider'
 import GameContext from '../../GameContext'
@@ -57,7 +57,8 @@ const gameInfo = {
 const renderMenu = (
   isInstalled: boolean,
   isNative: boolean,
-  wineType: 'wine' | 'crossover'
+  wineType: 'wine' | 'crossover',
+  runner: Runner = 'gog'
 ) => {
   const context = {
     refreshLibrary: jest.fn(),
@@ -86,7 +87,7 @@ const renderMenu = (
           isInstalled={isInstalled}
           title={gameInfo.title}
           storeUrl=""
-          runner="gog"
+          runner={runner}
           handleUpdate={jest.fn()}
           handleChangeLog={jest.fn()}
           disableUpdate={false}
@@ -119,4 +120,21 @@ describe('GamesSubmenu Wine prefix entry', () => {
       state === 'shown' ? 1 : 0
     )
   })
+})
+
+test.each([
+  ['shown', 'GOG', 'gog'],
+  ['hidden', 'the EA app', 'ea']
+] as const)('what only a store can do is %s for %s', (state, _, runner) => {
+  renderMenu(true, true, 'wine', runner)
+  for (const label of [
+    'Uninstall',
+    'Force update if available',
+    'Move game',
+    'Change install path',
+    'Verify and repair'
+  ]) {
+    expect(screen.queryAllByText(label)).toHaveLength(state === 'shown' ? 1 : 0)
+  }
+  expect(screen.getByText('Browse files')).toBeTruthy()
 })
