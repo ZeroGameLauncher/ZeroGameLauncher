@@ -265,6 +265,53 @@ if ($Part -eq 'launch') {
   Get-Process 'store launcher' | Stop-Process
   Note 'notice' 'ok  the game behind a link is found and stopped'
 
+  # The same game in the list of Ubisoft Connect, without being added. How it can
+  # start is in an encrypted file, with a key that Windows protects.
+  function Field($id, [byte[]]$content) {
+    $size = $content.Length
+    $number = @(while ($size -gt 127) { $size -band 127 -bor 128; $size = $size -shr 7 }) + $size
+    [byte[]](@($id * 8 + 2) + $number + $content)
+  }
+  $utf8 = [Text.Encoding]::UTF8
+  $connect = "$env:LOCALAPPDATA\Ubisoft Game Launcher"
+  New-Item -ItemType Directory -Force "$connect\store", "$connect\cache\configuration" | Out-Null
+  $key = [Security.Cryptography.RandomNumberGenerator]::GetBytes(32)
+  $nonce = [Security.Cryptography.RandomNumberGenerator]::GetBytes(12)
+  $info = "root:`n  start_game:`n    online:`n      executables:`n      - shortcut_name:`n        description: Game`n      - shortcut_name:`n        description: Settings`n"
+  # 4711 as the number of the game
+  $plain = [byte[]](Field 1 (@(8, 231, 36) + (Field 3 $utf8.GetBytes($info))))
+  $sealed = [byte[]]::new($plain.Length)
+  $tag = [byte[]]::new(16)
+  [Security.Cryptography.AesGcm]::new($key, 16).Encrypt($nonce, $plain, $sealed, $tag)
+  $header = @(8, 1) + (Field 2 (@(8, 1) + (Field 2 $utf8.GetBytes('ci')) + (Field 3 $nonce) + (Field 4 $tag)))
+  [IO.File]::WriteAllBytes("$connect\cache\configuration\configurations.vdat", [byte[]](Field 1 ((Field 1 $header) + (Field 2 $sealed))))
+  [IO.File]::WriteAllBytes("$connect\store\ci.bin", [byte[]][Security.Cryptography.ProtectedData]::Protect($key, $null, 'CurrentUser'))
+  Invoke-Interface "window.api.refreshLibrary('ubisoft')"
+  $found = "$root\tools\store_cache\ubisoft_library.json"
+  if (-not (WaitFor 30 { (Test-Path $found) -and (Select-String -Quiet 'ubisoft_4711' $found) })) { Fail 'the game of Ubisoft Connect was not found' }
+  if (-not (Select-String -Quiet '"Settings"' $found)) { Fail 'the ways to start the game of Ubisoft Connect were not found' }
+  Invoke-Interface "window.api.launch({ appName: 'ubisoft_4711', runner: 'ubisoft' })"
+  if (-not (WaitFor 60 { Get-Process 'linked game' -ErrorAction Ignore })) { Fail 'Ubisoft Connect did not start the game' }
+  Get-Process 'linked game' | Stop-Process
+  Get-Process 'store launcher' | Stop-Process
+  WaitForInterface 'after the game of Ubisoft Connect'
+  # If it is open already, the link only tells it to start the game and ends
+  Set-Content "$store\ask.cs" "class P { static void Main(string[] links) { System.IO.File.WriteAllText(@`"$store\asked`", links[0]); } }"
+  & "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe" /nologo /target:winexe "/out:$store\ask.exe" "$store\ask.cs"
+  New-Item -Force 'HKCU:\Software\Classes\uplay\shell\open\command' -Value "`"$store\ask.exe`" `"%1`"" | Out-Null
+  Invoke-Interface "window.api.launch({ appName: 'ubisoft_4711', runner: 'ubisoft', launchArguments: { name: 'Settings', parameters: '1' } })"
+  if (-not (WaitFor 60 { Test-Path "$store\asked" })) { Fail 'the link of Ubisoft Connect was not opened' }
+  Start-Sleep 1
+  if ((Get-Content "$store\asked") -ne 'uplay://launch/4711/1') { Fail "the link of Ubisoft Connect was $(Get-Content "$store\asked")" }
+  Start-Sleep 5
+  if ((Renderers) -ne 0) { Fail 'Zero came back before the game of Ubisoft Connect ran' }
+  Start-Process "$game\linked game.exe"
+  Start-Sleep 5
+  if ((Renderers) -ne 0) { Fail 'Zero came back while the game of Ubisoft Connect ran' }
+  Get-Process 'linked game' | Stop-Process
+  WaitForInterface 'after the game of an open Ubisoft Connect'
+  Note 'notice' 'ok  Zero comes back after a game of Ubisoft Connect'
+
   # A stand-in for the EA app: a link asks it for the game, which comes later
   Set-Content "$store\ea.cs" "class P { static void Main() { System.Threading.Thread.Sleep(4000); System.Diagnostics.Process.Start(@`"$game\linked game.exe`"); } }"
   & "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe" /nologo /target:winexe "/out:$store\ea.exe" "$store\ea.cs"

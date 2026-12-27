@@ -1,7 +1,13 @@
 import { shell } from 'electron'
 import { existsSync } from 'graceful-fs'
-import type { ExecResult, ExtraInfo, GameInfo } from 'common/types'
+import type {
+  ExecResult,
+  ExtraInfo,
+  GameInfo,
+  LaunchOption
+} from 'common/types'
 import type { Game, InstallResult } from 'common/types/game_manager'
+import type { ExternalRunner } from 'common/utils'
 import type LogWriter from 'backend/logger/log_writer'
 import { isWindows } from 'backend/constants/environment'
 import { launchCleanup } from 'backend/launcher'
@@ -9,24 +15,35 @@ import { getGamePrograms, waitForGame } from 'backend/running_game'
 import {
   execFailure,
   getAppSettings,
+  launchGame,
+  launchParameters,
   noCloudSaves,
   prepareStoreLaunch
 } from 'backend/storeManagers/storeManagerCommon/games'
 import { getSteamScreenshotsByTitle } from 'backend/storeManagers/storeManagerCommon/steam_storefront'
 import { sendGameStatusUpdate } from 'backend/utils'
 import {
+  callAbortController,
   createAbortController,
   deleteAbortController
 } from 'backend/utils/aborthandler'
-import { libraryStore } from './electronStores'
+import { libraryStores } from './electronStores'
 
-const UNSUPPORTED = 'Only the EA app can do this'
+const UNSUPPORTED = 'Only the launcher of the store can do this'
 
-export default class EAGame implements Game {
-  constructor(private readonly id: string) {}
+/** A game that the launcher of its store installs, updates and starts */
+export default class ExternalGame implements Game {
+  constructor(
+    private readonly id: string,
+    private readonly runner: ExternalRunner
+  ) {}
+
+  private get watchId() {
+    return `${this.id}_game`
+  }
 
   getGameInfo(): GameInfo {
-    const info = libraryStore
+    const info = libraryStores[this.runner]
       .get('games', [])
       .find((game) => game.app_name === this.id)
     // @ts-expect-error TODO: As with SideloadGame, handle this properly
@@ -53,7 +70,16 @@ export default class EAGame implements Game {
     }
   }
 
-  async launch(logWriter: LogWriter): Promise<boolean> {
+  async launch(
+    logWriter: LogWriter,
+    launchArguments?: LaunchOption
+  ): Promise<boolean> {
+    return this.runner === 'ea'
+      ? this.launchWithEA(logWriter)
+      : this.launchWithUbisoft(logWriter, launchParameters(launchArguments))
+  }
+
+  private async launchWithEA(logWriter: LogWriter): Promise<boolean> {
     const { launchUrl } = this.getGameInfo()
     if (!launchUrl) return false
     const prepared = await prepareStoreLaunch(this, this.id, 'ea', logWriter)
@@ -75,8 +101,37 @@ export default class EAGame implements Game {
     return true
   }
 
-  // Aborting the launch ends the game
-  async stop(): Promise<void> {}
+  /**
+   * If Ubisoft Connect was closed, the link starts it. The game is over when
+   * both are closed, as programs of the game can come and go before it runs. If
+   * it was open, the link ends before there is a game, so that one is awaited.
+   */
+  private async launchWithUbisoft(
+    logWriter: LogWriter,
+    option: string
+  ): Promise<boolean> {
+    const launchUrl = this.getGameInfo().launchUrl?.replace(
+      /\d+$/,
+      option || '0'
+    )
+    const programs = await getGamePrograms(this)
+    const watch = createAbortController(this.watchId)
+    const game = programs && waitForGame(programs, new Date(), watch.signal)
+    try {
+      const isStarted = await launchGame(this, logWriter, [], launchUrl)
+      if (isStarted) await game
+      return isStarted
+    } finally {
+      // It is still waiting if the start failed or was stopped
+      watch.abort()
+      deleteAbortController(this.watchId)
+    }
+  }
+
+  // The start itself is aborted by its id
+  async stop(): Promise<void> {
+    if (this.runner === 'ubisoft') callAbortController(this.watchId)
+  }
 
   private unsupported = async (): Promise<ExecResult> =>
     execFailure(UNSUPPORTED)
@@ -91,6 +146,6 @@ export default class EAGame implements Game {
   install = this.notInstalled
   moveInstall = this.notInstalled
   update = this.notInstalled
-  syncSaves = async () => noCloudSaves(this.id, 'ea')
+  syncSaves = async () => noCloudSaves(this.id, this.runner)
   async forceUninstall(): Promise<void> {}
 }

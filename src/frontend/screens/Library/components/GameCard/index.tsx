@@ -9,6 +9,7 @@ import {
 } from 'react'
 
 import { GameInfo } from 'common/types'
+import { isExternal } from 'common/utils'
 import { Link, useNavigate } from 'react-router-dom'
 import {
   ArrowUpCircle,
@@ -398,7 +399,7 @@ const FullGameCard = ({
       // uninstall
       label: t('button.uninstall'),
       onclick: () => setShowUninstallModal(true),
-      show: isInstalled && !isUpdating && !isPlaying && runner !== 'ea',
+      show: isInstalled && !isUpdating && !isPlaying && !isExternal(runner),
       icon: <Icon glyph={Trash2} size="md" />,
       tone: 'danger'
     }

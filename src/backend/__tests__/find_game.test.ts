@@ -67,10 +67,10 @@ it('finds the folder of a Ubisoft game by its link', async () => {
     _options: object,
     done: (error: null, result: { stdout: string }) => void
   ) => {
-    expect(args[2]).toContain('Installs\\1651 /v InstallDir')
+    expect(args[2]).toContain('Installs /s /v InstallDir')
     done(null, {
       stdout:
-        '\r\nHKEY\\1651\r\n    InstallDir    REG_SZ    T:/Ubi/A Game®\r\n\r\n'
+        '\r\nHKEY\\Installs\\4\r\n    InstallDir    REG_SZ    T:/Ubi/B/\r\n\r\nHKEY\\Installs\\1651\r\n    InstallDir    REG_SZ    T:/Ubi/A Game®\r\n\r\n'
     })
   }) as unknown as typeof execFile)
   await expect(find({ launchUrl: 'uplay://launch/1651/0' })).resolves.toEqual({

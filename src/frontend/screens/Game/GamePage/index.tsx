@@ -45,6 +45,7 @@ import {
   GameAchievement,
   canUpdateAndRepair
 } from 'common/types'
+import { isExternal } from 'common/utils'
 
 import { ErrorComponent } from 'frontend/components/UI/layout'
 import Anticheat from 'frontend/components/UI/Anticheat'
@@ -324,7 +325,7 @@ function GamePageContent({
 
     if (
       runner !== 'sideload' &&
-      runner !== 'ea' &&
+      !isExternal(runner) &&
       !notSupportedGame &&
       !notInstallable &&
       !gameInfo.thirdPartyManagedApp &&

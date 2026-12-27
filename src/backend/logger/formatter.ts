@@ -134,7 +134,8 @@ export const LogPrefix = {
   LogUploader: 'LogUploader',
   ImportExport: 'ImportExport',
   HumbleBundle: 'HumbleBundle',
-  EA: 'EA'
+  EA: 'EA',
+  Ubisoft: 'Ubisoft'
 }
 export type LogPrefix = (typeof LogPrefix)[keyof typeof LogPrefix]
 
@@ -151,7 +152,8 @@ export const RunnerToLogPrefixMap: Record<Runner, LogPrefix> = {
   itchio: LogPrefix.Itchio,
   steam: LogPrefix.Steam,
   'humble-bundle': LogPrefix.HumbleBundle,
-  ea: LogPrefix.EA
+  ea: LogPrefix.EA,
+  ubisoft: LogPrefix.Ubisoft
 }
 
 export const LogLevel = ['DEBUG', 'INFO', 'WARNING', 'ERROR'] as const
