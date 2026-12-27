@@ -395,20 +395,14 @@ function LibraryFilters() {
     setStoresFilters,
     platformsFilters,
     setPlatformsFilters,
-    showSupportOfflineOnly,
-    setShowSupportOfflineOnly,
     showFreeOnly,
     setShowFreeOnly,
     showBundlesOnly,
     setShowBundlesOnly,
     showItchioSoftwareOnly,
     setShowItchioSoftwareOnly,
-    showThirdPartyManagedOnly,
-    setShowThirdPartyManagedOnly,
     showUpdatesOnly,
-    setShowUpdatesOnly,
-    showSteamOwnedOnly,
-    setShowSteamOwnedOnly
+    setShowUpdatesOnly
   } = useContext(LibraryContext)
 
   const toggle = <T extends object>(filters: T, key: keyof T): T => ({
@@ -495,25 +489,6 @@ function LibraryFilters() {
         !!itchio.username &&
         (showItchioSoftwareOnly ||
           itchio.library.some((game) => isItchioSoftwareGame(game)))
-    },
-    {
-      key: 'steamOwned',
-      label: t('header.show_steam_owned_only'),
-      checked: showSteamOwnedOnly,
-      set: setShowSteamOwnedOnly,
-      show: steam.enabled
-    },
-    {
-      key: 'offline',
-      label: t('header.show_support_offline_only'),
-      checked: showSupportOfflineOnly,
-      set: setShowSupportOfflineOnly
-    },
-    {
-      key: 'thirdParty',
-      label: t('header.show_third_party_managed_only'),
-      checked: showThirdPartyManagedOnly,
-      set: setShowThirdPartyManagedOnly
     },
     {
       key: 'hidden',

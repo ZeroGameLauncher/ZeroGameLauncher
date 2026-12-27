@@ -382,9 +382,7 @@
       "only": "seulement",
       "reset": "Réinitialiser",
       "no_categories": "Aucune catégorie personnalisée. Ajoutez des catégories en utilisant le menu de chaque jeu.",
-      "show_support_offline_only": "N'afficher que les jeux hors-ligne",
-      "show_third_party_managed_only": "N'afficher que les jeux dépendant d'une application tierce",
-      "show_updates_only": "N'afficher que les jeux pouvant être mis à jour",
+      "show_updates_only": "Mises à jour disponibles",
       "platforms": "Plateformes",
       "show_free_only": "Gratuit",
       "categories_selected_one": "{{count}} catégorie sélectionnée",
@@ -395,8 +393,7 @@
       "hidden": "Masqués",
       "non_available": "Non disponibles",
       "show_bundles_only": "Issus de bundles",
-      "show_itchio_software_only": "Logiciels et ressources itch.io",
-      "show_steam_owned_only": "Afficher uniquement les jeux Steam possédés"
+      "show_itchio_software_only": "Logiciels et ressources itch.io"
     },
     "help": {
       "amdfsr": "L'astuce plein écran du FSR d'AMD ne fonctionne qu'avec GE-Proton/TKG sous X11. Cela n'est pas possible avec Proton de Valve ou la version principale de Wine, et est incompatible avec Wine-Wayland.",

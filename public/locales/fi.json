@@ -385,12 +385,10 @@
       "categories": "Luokat",
       "only": "vain",
       "reset": "Nollaa",
-      "show_support_offline_only": "Näytä vain verkkoyhteyttä vaatimattomat",
       "select_all": "Valitse kaikki",
       "show_installed_only": "Näytä vain asennetut",
-      "show_third_party_managed_only": "Näytä vain kolmansien osapuolten ylläpitämät",
       "no_categories": "Omia luokkia ei ole. Lisää luokkia kunkin pelin valikosta.",
-      "show_updates_only": "Näytä vain pelit joihin on päivityksiä",
+      "show_updates_only": "Päivityksiä saatavilla",
       "platforms": "Alustat",
       "categories_selected_one": "{{count}} luokka valittu",
       "categories_selected_other": "{{count}} luokkaa valittu",
@@ -401,7 +399,6 @@
       "non_available": "Ei saatavilla olevat",
       "show_bundles_only": "Paketeista",
       "show_itchio_software_only": "itch.io:n ohjelmat ja aineistot",
-      "show_steam_owned_only": "Näytä vain Steamissa omistetut pelit",
       "show_free_only": "Ilmainen"
     },
     "help": {

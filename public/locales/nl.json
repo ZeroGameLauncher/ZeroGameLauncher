@@ -345,13 +345,11 @@
     "header": {
       "filters": "Filters",
       "categories": "Categorieën",
-      "show_third_party_managed_only": "Alleen door derden beheerde games tonen",
       "show_installed_only": "Alleen geïnstalleerde tonen",
-      "show_support_offline_only": "Alleen games met offline-ondersteuning tonen",
       "no_categories": "Geen eigen categorieën. Voeg categorieën toe via het menu van elke game.",
       "select_all": "Alles selecteren",
       "only": "alleen",
-      "show_updates_only": "Alleen games met updates tonen",
+      "show_updates_only": "Updates beschikbaar",
       "platforms": "Platformen",
       "non_available": "Niet beschikbaar",
       "categories_selected_one": "{{count}} categorie geselecteerd",
@@ -362,7 +360,6 @@
       "hidden": "Verborgen",
       "show_bundles_only": "Uit bundels",
       "show_itchio_software_only": "Software en assets van itch.io",
-      "show_steam_owned_only": "Alleen games tonen die je op Steam bezit",
       "reset": "Herstellen",
       "show_free_only": "Gratis",
       "show_favourites_only": "Alleen favorieten tonen"

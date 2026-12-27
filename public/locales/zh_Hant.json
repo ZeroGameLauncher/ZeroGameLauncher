@@ -380,8 +380,6 @@
     "header": {
       "show_favourites_only": "僅顯示我的最愛",
       "show_installed_only": "僅顯示已安裝的遊戲",
-      "show_support_offline_only": "僅顯示支援離線遊玩的遊戲",
-      "show_third_party_managed_only": "僅顯示第三方管理的遊戲",
       "categories": "分類",
       "filters": "篩選",
       "select_all": "全選",
@@ -397,9 +395,8 @@
       "non_available": "無法使用",
       "show_bundles_only": "來自組合包",
       "show_itchio_software_only": "itch.io 軟體與素材",
-      "show_steam_owned_only": "僅顯示 Steam 上擁有的遊戲",
       "show_free_only": "免費",
-      "show_updates_only": "僅顯示有更新的遊戲",
+      "show_updates_only": "有更新",
       "no_categories": "沒有自訂分類。請使用每款遊戲的選單新增分類。"
     },
     "help": {

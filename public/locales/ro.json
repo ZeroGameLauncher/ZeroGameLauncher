@@ -393,16 +393,13 @@
       "non_available": "Indisponibile",
       "show_bundles_only": "Din pachete",
       "show_itchio_software_only": "Programe și resurse itch.io",
-      "show_steam_owned_only": "Arată doar jocurile deținute pe Steam",
       "reset": "Resetează",
       "show_free_only": "Gratuit",
-      "show_updates_only": "Arată doar jocurile cu actualizări",
+      "show_updates_only": "Actualizări disponibile",
       "no_categories": "Nicio categorie personalizată. Adaugă categorii din meniul fiecărui joc.",
       "only": "doar",
       "select_all": "Selectează tot",
-      "show_installed_only": "Arată doar cele instalate",
-      "show_support_offline_only": "Arată doar cele care merg fără conexiune",
-      "show_third_party_managed_only": "Arată doar cele gestionate de terți"
+      "show_installed_only": "Arată doar cele instalate"
     },
     "help": {
       "amdfsr": "FSR 1.0 de la AMD pentru ecran complet funcționează doar cu GE-Proton/TKG sub X11. Nu este disponibil în Valve Proton sau în Wine original și nu este compatibil cu Wine-Wayland.",

@@ -245,10 +245,6 @@ export interface LibraryContextType {
   setSortDescending: (value: boolean) => void
   sortInstalled: boolean
   setSortInstalled: (value: boolean) => void
-  showSupportOfflineOnly: boolean
-  setShowSupportOfflineOnly: (value: boolean) => void
-  showThirdPartyManagedOnly: boolean
-  setShowThirdPartyManagedOnly: (value: boolean) => void
   showFreeOnly: boolean
   setShowFreeOnly: (value: boolean) => void
   showBundlesOnly: boolean
@@ -258,8 +254,6 @@ export interface LibraryContextType {
   showUpdatesOnly: boolean
   setShowUpdatesOnly: (value: boolean) => void
   handleAddGameButtonClick: () => void
-  showSteamOwnedOnly: boolean
-  setShowSteamOwnedOnly: (value: boolean) => void
   setShowCategories: (value: boolean) => void
   showAlphabetFilter: boolean
   onToggleAlphabetFilter: () => void

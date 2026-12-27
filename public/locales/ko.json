@@ -386,8 +386,6 @@
       "reset": "재설정",
       "select_all": "모두 선택",
       "only": "이것만",
-      "show_third_party_managed_only": "타사 관리만 표시",
-      "show_support_offline_only": "오프라인 지원만 표시",
       "platforms": "플랫폼",
       "categories_selected_other": "범주 {{count}}개 선택됨",
       "display": "표시",
@@ -396,9 +394,8 @@
       "non_available": "이용 불가",
       "show_bundles_only": "번들 게임",
       "show_itchio_software_only": "Itch.io 소프트웨어 및 에셋",
-      "show_steam_owned_only": "보유한 Steam 게임만 표시",
       "show_free_only": "무료",
-      "show_updates_only": "업데이트가 있는 게임만 표시"
+      "show_updates_only": "업데이트 있음"
     },
     "help": {
       "amdfsr": "AMD의 전체 화면용 FSR 1.0은 X11에서 GE-Proton/TKG로만 작동합니다. Valve의 Proton이나 원본 Wine에서는 사용할 수 없으며 Wine-Wayland와 호환되지 않습니다.",

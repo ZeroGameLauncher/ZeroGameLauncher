@@ -187,20 +187,8 @@ export default React.memo(function Library(): JSX.Element {
     'show_non_available',
     true
   )
-  const [showSupportOfflineOnly, setShowSupportOfflineOnly] = useStored(
-    'show_support_offline_only',
-    false
-  )
-  const [showThirdPartyManagedOnly, setShowThirdPartyManagedOnly] = useStored(
-    'show_third_party_managed_only',
-    false
-  )
   const [showUpdatesOnly, setShowUpdatesOnly] = useStored(
     'show_updates_only',
-    false
-  )
-  const [showSteamOwnedOnly, setShowSteamOwnedOnly] = useStored(
-    'show_steam_owned_only',
     false
   )
   const [showFreeOnly, setShowFreeOnly] = useStored('show_free_only', false)
@@ -337,14 +325,9 @@ export default React.memo(function Library(): JSX.Element {
             (withUncategorized && !categorized.has(gameId(game)))
         )
       }
-      if (showSupportOfflineOnly) conditions.push((game) => game.canRunOffline)
-      if (showThirdPartyManagedOnly) {
-        conditions.push((game) => !!game.thirdPartyManagedApp)
-      }
       if (showUpdatesOnly) {
         conditions.push((game) => gameUpdates.includes(game.app_name))
       }
-      if (showSteamOwnedOnly) conditions.push((game) => !game.isFamilyShare)
       if (itchio.username) {
         if (showFreeOnly) {
           conditions.push((game) => game.itchio_status === 'free')
@@ -381,10 +364,7 @@ export default React.memo(function Library(): JSX.Element {
     customCategories,
     showInstalledOnly,
     showNonAvailable,
-    showSupportOfflineOnly,
-    showThirdPartyManagedOnly,
     showUpdatesOnly,
-    showSteamOwnedOnly,
     showFreeOnly,
     showBundlesOnly,
     showItchioSoftwareOnly,
@@ -440,14 +420,8 @@ export default React.memo(function Library(): JSX.Element {
     setShowInstalledOnly,
     showNonAvailable,
     setShowNonAvailable,
-    showSupportOfflineOnly,
-    setShowSupportOfflineOnly,
-    showThirdPartyManagedOnly,
-    setShowThirdPartyManagedOnly,
     showUpdatesOnly,
     setShowUpdatesOnly,
-    showSteamOwnedOnly,
-    setShowSteamOwnedOnly,
     showFreeOnly,
     setShowFreeOnly,
     showBundlesOnly,
