@@ -199,6 +199,19 @@ the games that are new since you last looked and not in your library yet.
 </details>
 
 <details>
+	<summary><b>Slick like a console: from Zero to your game and back, with the desktop hidden</b></summary>
+
+<dl><dd>
+
+Turn on **Black screen before and after games** in the settings on Windows. The screen turns
+black while a game starts and when it ends, so you go from Zero to the game and back in one
+seamless move. Press Esc to close the black screen.
+
+</dd></dl>
+
+</details>
+
+<details>
 	<summary>Controller: scroll the library page by page with LT and RT, see the battery level</summary>
 
 <dl><dd>
