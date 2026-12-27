@@ -145,6 +145,24 @@ write their own saves and settings to the Windows profile.
 </details>
 
 <details>
+	<summary><b>Ubisoft games: found automatically, with every way to start them</b></summary>
+
+<dl><dd>
+
+- On Windows, the installed games of Ubisoft Connect show up in the library by themselves,
+	with covers and no login in Zero.
+- If a game has several ways to start, such as single player, multiplayer, a map editor or
+	settings, Zero asks which one you want and remembers it. You can change it in the
+	settings of the game.
+- Playtime and the Stop button work, and Zero comes back after the game. If Ubisoft Connect was
+	closed before, it comes back once you close Ubisoft Connect too.
+- Installing, updating and uninstalling stay in Ubisoft Connect.
+
+</dd></dl>
+
+</details>
+
+<details>
 	<summary><b>Steam only when a game needs it, and no trouble with other launchers</b></summary>
 
 <dl><dd>
