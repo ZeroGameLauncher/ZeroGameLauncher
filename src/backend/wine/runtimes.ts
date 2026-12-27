@@ -11,17 +11,24 @@ import { logError, logInfo, LogPrefix } from 'backend/logger'
 import { Runtime, RuntimeName } from 'common/types'
 import { runtimePath } from 'backend/constants/paths'
 
-async function _get(): Promise<Runtime[]> {
-  const { data } = await axiosClient.get<Runtime[] | undefined>(
-    'https://lutris.net/api/runtimes'
-  )
-  if (!data) logError('Failed to fetch runtime list', LogPrefix.Runtime)
-  return data ?? []
+let list: Promise<Runtime[]> | undefined
+
+/** Read once until Zero ends, every start of a game needs it */
+async function getRuntimes(): Promise<Runtime[]> {
+  list ??= axiosClient
+    .get<Runtime[]>('https://lutris.net/api/runtimes')
+    .then(({ data }) => data)
+  try {
+    return await list
+  } catch (error) {
+    list = undefined
+    throw error
+  }
 }
 
 export async function download(name: RuntimeName): Promise<boolean> {
   try {
-    const runtimes = await _get()
+    const runtimes = await getRuntimes()
     const runtime = runtimes.find((inst) => inst.name === name)
     if (!runtime) {
       throw new Error(`Runtime ${name} was not found in runtime list`)
@@ -64,7 +71,7 @@ export async function download(name: RuntimeName): Promise<boolean> {
 export async function isInstalled(name: RuntimeName) {
   if (!existsSync(join(runtimePath, name))) return false
 
-  const runtimes = await _get().catch(() => [])
+  const runtimes = await getRuntimes().catch(() => [])
   const runtime = runtimes.find((inst) => inst.name === name)
 
   // this should be impossible, so prevent redownload by faking it's installed

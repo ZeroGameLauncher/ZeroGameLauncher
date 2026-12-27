@@ -71,14 +71,21 @@ function GPUCard({ gpu, gpuNumber, showNumber }: GPUCardProps) {
     : t('settings.systemInformation.gpu')
 
   return (
-    <SpecCard title={headingText} media={<VendorLogo model={vendorString} />}>
+    <SpecCard
+      title={headingText}
+      media={<VendorLogo model={vendorString ?? deviceString} />}
+    >
       <span className="SpecCard__value">{deviceString}</span>
-      <span className="SpecCard__meta">
-        {t('settings.systemInformation.gpuDriver', { driverVersion })}
-      </span>
-      <span className="SpecCard__meta">
-        DID={deviceId} VID={vendorId}, DSID={subdeviceId} VSID={subvendorId}
-      </span>
+      {driverVersion && (
+        <span className="SpecCard__meta">
+          {t('settings.systemInformation.gpuDriver', { driverVersion })}
+        </span>
+      )}
+      {deviceId && (
+        <span className="SpecCard__meta">
+          DID={deviceId} VID={vendorId}, DSID={subdeviceId} VSID={subvendorId}
+        </span>
+      )}
     </SpecCard>
   )
 }

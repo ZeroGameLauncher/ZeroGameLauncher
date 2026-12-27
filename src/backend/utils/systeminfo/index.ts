@@ -163,10 +163,10 @@ async function getOsInfo(): Promise<{ name: string; version?: string }> {
  */
 
 export type GPUInfo = {
-  // The PCI device ID of the graphics card (hexadecimal)
-  deviceId: string
-  // The PCI vendor ID of the graphics card (hexadecimal)
-  vendorId: string
+  // The PCI device ID of the graphics card (hexadecimal), not on macOS
+  deviceId?: string
+  // The PCI vendor ID of the graphics card (hexadecimal), not on macOS
+  vendorId?: string
   // The PCI sub-device ID of the graphics card (hexadecimal)
   subdeviceId?: string
   // The PCI sub-vendor ID of the graphics card (hexadecimal)
@@ -294,7 +294,7 @@ Memory: ${filesize(info.memory.total)} (used: ${filesize(info.memory.used)})
 GPUs:
 ${info.GPUs.map(
   (gpu, index) => `  GPU ${index}:
-    Name: ${gpu.vendorString} ${gpu.deviceString}
+    Name: ${[gpu.vendorString, gpu.deviceString].filter(Boolean).join(' ')}
     IDs: D=${gpu.deviceId} V=${gpu.vendorId} SD=${gpu.subdeviceId} SV=${gpu.subvendorId}
     Driver: ${gpu.driverVersion}`
 ).join('\n')}

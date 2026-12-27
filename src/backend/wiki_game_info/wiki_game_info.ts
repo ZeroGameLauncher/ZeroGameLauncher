@@ -12,6 +12,20 @@ import { getGameScores } from './scores'
 import { isLinux, isMac } from 'backend/constants/environment'
 import type { Game } from 'common/types/game_manager'
 
+/** How well a game runs on Linux, by its id on Steam */
+async function getSteamInfo(steamID?: string): Promise<SteamInfo | null> {
+  if (!isLinux) return null
+  const [protondb, steamdeck] = await Promise.all([
+    getInfoFromProtonDB(steamID),
+    getSteamDeckComp(steamID)
+  ])
+  if (!protondb && !steamdeck) return null
+  return {
+    compatibilityLevel: protondb?.level ?? null,
+    steamDeckCatagory: steamdeck?.category ?? null
+  }
+}
+
 async function getSteamWikiInfo(
   title: string,
   appName: string,
@@ -32,10 +46,10 @@ async function getSteamWikiInfo(
     cover: pcgw?.cover || undefined
   }
 
-  const howlongtobeat = await getHowLongToBeat(
-    game,
-    pcgamingwiki.howLongToBeatID || undefined
-  )
+  const [howlongtobeat, steamInfo] = await Promise.all([
+    getHowLongToBeat(game, pcgamingwiki.howLongToBeatID || undefined),
+    getSteamInfo(appName)
+  ])
 
   return {
     info: {
@@ -43,7 +57,7 @@ async function getSteamWikiInfo(
       applegamingwiki: null,
       howlongtobeat,
       gamesdb: null,
-      steamInfo: null,
+      steamInfo,
       umuId: null
     },
     cacheable: pcgwResult.status !== 'failed'
@@ -95,29 +109,13 @@ export async function getWikiGameInfo(game: Game): Promise<WikiInfo | null> {
     ])
     const pcgamingwiki = pcgwResult.status === 'found' ? pcgwResult.info : null
 
-    // Get HowLongToBeat data, using gog.com site for GOG games, and HLTB ID from PCGamingWiki if available
-    const howlongtobeat = await getHowLongToBeat(
-      game,
-      pcgamingwiki?.howLongToBeatID
-    )
-
-    let steamInfo = null
-    if (isLinux) {
+    const [howlongtobeat, steamInfo] = await Promise.all([
+      // Uses gog.com for GOG games, and the ID from PCGamingWiki if available
+      getHowLongToBeat(game, pcgamingwiki?.howLongToBeatID),
       // gamesdb is more accurate since we always query by appName
       // pcgamingwiki is queried by title in most cases
-      const steamID = gamesdb?.steamID || pcgamingwiki?.steamID
-      const [protondb, steamdeck] = await Promise.all([
-        getInfoFromProtonDB(steamID),
-        getSteamDeckComp(steamID)
-      ])
-
-      if (protondb || steamdeck) {
-        steamInfo = {
-          compatibilityLevel: protondb?.level,
-          steamDeckCatagory: steamdeck?.category
-        } as SteamInfo
-      }
-    }
+      getSteamInfo(gamesdb?.steamID || pcgamingwiki?.steamID)
+    ])
 
     const wikiGameInfo = {
       pcgamingwiki,

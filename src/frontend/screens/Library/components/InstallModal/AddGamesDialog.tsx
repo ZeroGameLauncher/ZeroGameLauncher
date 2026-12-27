@@ -26,9 +26,11 @@ import {
   StoreAppField
 } from './SideloadDialog/steps/WindowsTarget'
 
-/** Whether it is a program or script made for Linux or macOS */
+/** Whether it is made for Linux or macOS, or for the Steam which runs there */
 const isNative = (target: string) =>
-  /\.(app|sh|appimage|x86_64|x86)$/i.test(target) && !isLink(target)
+  isLink(target)
+    ? window.platform !== 'win32' && /^steam:/i.test(target)
+    : /\.(app|sh|appimage|x86_64|x86)$/i.test(target)
 const nativePlatform = window.platform === 'darwin' ? 'Mac' : 'linux'
 
 /** Adds several games at once */

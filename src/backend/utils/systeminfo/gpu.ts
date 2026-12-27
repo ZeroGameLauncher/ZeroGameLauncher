@@ -276,18 +276,38 @@ function getFormattedDriverVersion(version: string, manufacturer: string) {
   return `${digits.slice(-5, -2)}.${digits.slice(-2)}`
 }
 
-type PartialGpuInfo = Omit<GPUInfo, 'deviceString' | 'vendorString'>
+type PartialGpuInfo = Omit<GPUInfo, 'deviceString' | 'vendorString'> & {
+  deviceId: string
+  vendorId: string
+}
+
+const SPDisplays = z.object({
+  SPDisplaysDataType: z.array(z.object({ sppci_model: z.string() }))
+})
+
+/** macOS knows the names, and Apple's own have no PCI IDs */
+async function getGpuInfo_macos(): Promise<GPUInfo[]> {
+  const { stdout } = await genericSpawnWrapper('system_profiler', [
+    'SPDisplaysDataType',
+    '-json'
+  ])
+  try {
+    return SPDisplays.parse(JSON.parse(stdout)).SPDisplaysDataType.map(
+      ({ sppci_model }) => ({ deviceString: sppci_model })
+    )
+  } catch {
+    return []
+  }
+}
 
 /**
  * Gathers information about the GPUs in the system. See {@link GPUInfo}
  */
 export async function getGpuInfo(): Promise<GPUInfo[]> {
-  // FIXME: Nothing is read on macOS yet
-  const gpus =
+  if (process.platform === 'darwin') return getGpuInfo_macos()
+  return populateDeviceAndVendorName(
     process.platform === 'win32'
       ? await getGpuInfo_windows()
-      : process.platform === 'linux'
-        ? await getGpuInfo_linux()
-        : []
-  return populateDeviceAndVendorName(gpus)
+      : await getGpuInfo_linux()
+  )
 }

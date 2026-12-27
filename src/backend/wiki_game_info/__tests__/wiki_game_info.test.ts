@@ -30,8 +30,15 @@ jest.mock('../umu', () => ({
 jest.mock('../scores', () => ({
   getGameScores: jest.fn().mockResolvedValue({})
 }))
+jest.mock('../steamRatings', () => ({
+  getInfoFromProtonDB: async (id: string) => ({ level: `gold ${id}` }),
+  getSteamDeckComp: async () => null
+}))
+let mockIsLinux = false
 jest.mock('backend/constants/environment', () => ({
-  isLinux: false,
+  get isLinux() {
+    return mockIsLinux
+  },
   isMac: false
 }))
 
@@ -47,6 +54,18 @@ const pcgwInfo = {
   steamID: '609490',
   genres: ['Adventure']
 } as PCGamingWikiInfo
+
+test('rates a Steam game on Linux by its own id', async () => {
+  mockIsLinux = true
+  mockedFetch.mockResolvedValueOnce({ status: 'notFound' })
+  const result = await getWikiGameInfo(makeGame('steam'))
+  mockIsLinux = false
+
+  expect(result?.steamInfo).toEqual({
+    compatibilityLevel: 'gold Petrel',
+    steamDeckCatagory: null
+  })
+})
 
 describe('getWikiGameInfo cache', () => {
   test('caches the result when PCGamingWiki answers', async () => {

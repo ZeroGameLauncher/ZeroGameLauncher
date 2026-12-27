@@ -45,7 +45,7 @@ import {
   deleteAbortController
 } from '../../utils/aborthandler'
 import { getGamePrograms, waitForEnd } from 'backend/running_game'
-import { BrowserWindow, dialog, Menu } from 'electron'
+import { BrowserWindow, dialog, Menu, shell } from 'electron'
 import { sendGameStatusUpdate, sendProgressUpdate } from 'backend/utils'
 import { isUmuSupported } from 'backend/utils/compatibility_layers'
 import { getUmuId } from 'backend/wiki_game_info/umu'
@@ -447,12 +447,16 @@ export async function launchGame(
   if (!target) return false
   if (!isWindows && !executable) {
     logInfo(`Opening ${target} for ${appName}`, LogPrefix.Backend)
-    await runWineCommand({
-      gameSettings: settings,
-      commandParts: ['start', target],
-      wait: false,
-      protonVerb: 'run'
-    })
+    if (game.isNative()) {
+      await shell.openExternal(target)
+    } else {
+      await runWineCommand({
+        gameSettings: settings,
+        commandParts: ['start', target],
+        wait: false,
+        protonVerb: 'run'
+      })
+    }
     return true
   }
   const preset =

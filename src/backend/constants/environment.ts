@@ -5,7 +5,7 @@ import { cpus } from 'os'
 export const appId = 'Zero Game Launcher'
 
 export const isMac = process.platform === 'darwin'
-export const isIntelMac = isMac && cpus()[0].model.includes('Intel') // so we can have different behavior for Intel Mac
+export const isIntelMac = isMac && !!cpus()[0]?.model.includes('Intel') // so we can have different behavior for Intel Mac
 export const isWindows = process.platform === 'win32'
 export const isLinux = process.platform === 'linux'
 export const isLinuxArm = isLinux && process.arch === 'arm64'

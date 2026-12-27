@@ -421,8 +421,7 @@ function unusedSettings(
         'enableWoW64',
         'showFps',
         'eacRuntime',
-        'battlEyeRuntime',
-        'useGameMode'
+        'battlEyeRuntime'
       ]
     }
     const unused: SettingKeys = [...MAC_ONLY_SETTINGS, 'steamRuntime']
@@ -635,17 +634,16 @@ export async function prepareLaunch(
   }
 
   let steamRuntime = undefined
-  const umuAvailable =
-    (await isInstalled('umu')) || (await getUmuPath()) !== defaultUmuPath
-  const useUmu =
-    (!isNative && (await isUmuSupported(gameSettings, false))) ||
-    (isNative && gameSettings.steamRuntime)
-
-  if (useUmu && !umuAvailable) {
-    await download('umu')
+  const useUmu = isNative
+    ? gameSettings.steamRuntime
+    : await isUmuSupported(gameSettings, false)
+  if (useUmu) {
+    const umuPath = await getUmuPath()
+    if (umuPath === defaultUmuPath && !(await isInstalled('umu'))) {
+      await download('umu')
+    }
+    steamRuntime = [umuPath]
   }
-
-  if (useUmu) steamRuntime = [await getUmuPath()]
 
   return {
     success: true,
