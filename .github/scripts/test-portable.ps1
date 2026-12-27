@@ -280,7 +280,8 @@ if ($Part -eq 'launch') {
   $body = $aes.EncryptCbc([Text.Encoding]::UTF8.GetBytes($json), [Convert]::FromHexString('84efc4b836119c20419398c3f3f2bcef'))
   [IO.File]::WriteAllBytes("$list\IS", [byte[]]::new(64) + $body)
   Invoke-Interface "window.api.refreshLibrary('ea')"
-  if (-not (WaitFor 30 { Select-String -Quiet 'ea_4711' "$root\tools\store_cache\ea_library.json" -ErrorAction Ignore })) { Fail 'the game of the EA app was not found' }
+  $found = "$root\tools\store_cache\ea_library.json"
+  if (-not (WaitFor 30 { (Test-Path $found) -and (Select-String -Quiet 'ea_4711' $found) })) { Fail 'the game of the EA app was not found' }
   Invoke-Interface "window.api.launch({ appName: 'ea_4711', runner: 'ea' })"
   if (-not (WaitFor 60 { Get-Process 'linked game' -ErrorAction Ignore })) { Fail 'the EA app did not start the game' }
   Start-Sleep 5
