@@ -270,13 +270,15 @@ if ($Part -eq 'launch') {
   & "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe" /nologo /target:winexe "/out:$store\ea.exe" "$store\ea.cs"
   New-Item -Force 'HKCU:\Software\Classes\origin2\shell\open\command' -Value "`"$store\ea.exe`"" | Out-Null
   New-ItemProperty 'HKCU:\Software\Classes\origin2' 'URL Protocol' -Value '' | Out-Null
-  New-Item -ItemType Directory -Force "$env:ProgramData\EA Desktop", "$game\__Installer" | Out-Null
+  New-Item -ItemType Directory -Force "$game\__Installer" | Out-Null
   '<DiPManifest><contentIDs><contentID>4711</contentID></contentIDs></DiPManifest>' | Set-Content "$game\__Installer\installerdata.xml"
-  $entry = 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\ci-ea'
-  New-Item -Force $entry | Out-Null
-  New-ItemProperty $entry 'DisplayName' -Value 'CI EA' | Out-Null
-  New-ItemProperty $entry 'InstallLocation' -Value "$game\" | Out-Null
-  New-ItemProperty $entry 'UninstallString' -Value '"C:\EAInstaller\CI\Cleanup.exe" uninstall_game' | Out-Null
+  # Its list of games, encrypted like the real one
+  $list = New-Item -ItemType Directory -Force "$env:ProgramData\EA Desktop\530c11479fe252fc5aabc24935b9776d4900eb3ba58fdc271e0d6229413ad40e"
+  $aes = [Security.Cryptography.Aes]::Create()
+  $aes.Key = [Convert]::FromHexString('8f4c9090ff0980b2ffe1db0afe1654422fe1ac7e0afa6aad5315e52e051a3d1b')
+  $json = @{ installInfos = @(@{ baseInstallPath = "$game\"; dlcSubPath = '' }) } | ConvertTo-Json -Depth 4
+  $body = $aes.EncryptCbc([Text.Encoding]::UTF8.GetBytes($json), [Convert]::FromHexString('84efc4b836119c20419398c3f3f2bcef'))
+  [IO.File]::WriteAllBytes("$list\IS", [byte[]]::new(64) + $body)
   Invoke-Interface "window.api.refreshLibrary('ea')"
   if (-not (WaitFor 30 { Select-String -Quiet 'ea_4711' "$root\tools\store_cache\ea_library.json" -ErrorAction Ignore })) { Fail 'the game of the EA app was not found' }
   Invoke-Interface "window.api.launch({ appName: 'ea_4711', runner: 'ea' })"

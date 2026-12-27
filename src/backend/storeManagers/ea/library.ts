@@ -1,8 +1,7 @@
-import { execFile } from 'child_process'
+import { createDecipheriv } from 'crypto'
 import { readFile } from 'fs/promises'
 import { existsSync } from 'graceful-fs'
-import { join, normalize } from 'path'
-import { promisify } from 'util'
+import { basename, join, normalize } from 'path'
 import type { GameInfo } from 'common/types'
 import type {
   LibraryManager,
@@ -18,27 +17,36 @@ import EAGame from './games'
 
 // The EA app installs, updates and starts the games. This only finds them.
 
-const UNINSTALL = 'Microsoft\\Windows\\CurrentVersion\\Uninstall'
+// The list of the EA app. Its folder, key and start value are the SHA3-256 of
+// fixed texts, which are the same on every computer.
+const LIST =
+  '530c11479fe252fc5aabc24935b9776d4900eb3ba58fdc271e0d6229413ad40e/IS'
+const KEY = '8f4c9090ff0980b2ffe1db0afe1654422fe1ac7e0afa6aad5315e52e051a3d1b'
+const START = '84efc4b836119c20419398c3f3f2bcef'
 
-/** The installed games, from the output of `reg query` */
-export function readInstalled(output: string) {
-  return output
-    .split(/\r?\n(?=HKEY_)/)
-    .map((section) => {
-      const values = Object.fromEntries(
-        [...section.matchAll(/^ {4}(\S+) {4}REG_\w+ {4}(.*?)\r?$/gm)].map(
-          ([, name, value]) => [name, value.trim()]
-        )
-      )
-      return {
-        title: values.DisplayName ?? '',
-        folder: values.InstallLocation ?? '',
-        uninstaller: values.UninstallString ?? ''
-      }
-    })
-    .filter(
-      ({ folder, uninstaller }) => folder && /EAInstaller/i.test(uninstaller)
-    )
+interface InstallInfo {
+  baseInstallPath?: string
+  /** Only DLCs have one */
+  dlcSubPath?: string
+}
+
+/** @returns The folders of the installed games */
+export function readList(file: Buffer) {
+  const decipher = createDecipheriv(
+    'aes-256-cbc',
+    Buffer.from(KEY, 'hex'),
+    Buffer.from(START, 'hex')
+  )
+  // A checksum comes first
+  const text = Buffer.concat([
+    decipher.update(file.subarray(64)),
+    decipher.final()
+  ]).toString()
+  const { installInfos } = JSON.parse(text) as { installInfos: InstallInfo[] }
+  const folders = installInfos.flatMap(({ baseInstallPath, dlcSubPath }) =>
+    baseInstallPath && !dlcSubPath ? [normalize(baseInstallPath)] : []
+  )
+  return [...new Set(folders)]
 }
 
 const decodeXml = (text: string) =>
@@ -67,30 +75,18 @@ export function readManifest(file: Buffer) {
   }
 }
 
-async function queryRegistry() {
-  // Without `chcp`, letters like ® get lost
-  const { stdout } = await promisify(execFile)(
-    'cmd.exe',
-    [
-      '/d',
-      '/c',
-      `chcp 65001 >nul & reg query HKLM\\SOFTWARE\\${UNINSTALL} /s & reg query HKLM\\SOFTWARE\\WOW6432Node\\${UNINSTALL} /s`
-    ],
-    { windowsHide: true, maxBuffer: 64 * 1024 * 1024 }
-  )
-  return stdout
-}
-
 async function findGames(): Promise<GameInfo[]> {
-  const app = join(process.env.ProgramData ?? 'C:\\ProgramData', 'EA Desktop')
-  if (!existsSync(app)) return []
+  const programData = process.env.ProgramData ?? 'C:\\ProgramData'
+  const list = join(programData, 'EA Desktop', LIST)
+  if (!existsSync(list)) return []
 
   const known = new Map(
     libraryStore.get('games', []).map((game) => [game.app_name, game])
   )
   const games = new Map<string, GameInfo>()
-  for (const { title, folder } of readInstalled(await queryRegistry())) {
-    const path = normalize(folder)
+  for (const path of readList(await readFile(list))) {
+    // A removed game can stay in the list
+    if (!existsSync(path)) continue
     const manifest = await readFile(
       join(path, '__Installer', 'installerdata.xml')
     )
@@ -106,7 +102,7 @@ async function findGames(): Promise<GameInfo[]> {
     games.set(app_name, {
       runner: 'ea',
       app_name,
-      title: stripTrademarks(manifest.title || title),
+      title: stripTrademarks(manifest.title || basename(path)),
       install: { install_path: path, platform: 'Windows', is_dlc: false },
       art_cover: cover,
       art_square: cover,

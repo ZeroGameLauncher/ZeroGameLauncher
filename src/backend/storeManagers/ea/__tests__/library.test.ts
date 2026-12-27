@@ -1,25 +1,14 @@
+import { createCipheriv } from 'crypto'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
 import type { GameInfo } from 'common/types'
-import EALibraryManager, { readInstalled, readManifest } from '../library'
+import EALibraryManager, { readList, readManifest } from '../library'
 
 let mockGames: GameInfo[] = []
-let mockOutput: string | Error = ''
 const mockSend = jest.fn()
 const mockCover = jest.fn()
 
-jest.mock('child_process', () => ({
-  execFile: (
-    _file: string,
-    _args: string[],
-    _options: object,
-    done: (error: Error | null, result?: { stdout: string }) => void
-  ) =>
-    mockOutput instanceof Error
-      ? done(mockOutput)
-      : done(null, { stdout: mockOutput })
-}))
 jest.mock('backend/constants/environment', () => ({ isWindows: true }))
 jest.mock('backend/ipc', () => ({
   sendFrontendMessage: (...args: unknown[]) => mockSend(...args)
@@ -44,18 +33,22 @@ jest.mock('../electronStores', () => ({
   }
 }))
 
-const UNINSTALL =
-  'HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall'
-const section = (name: string, folder: string, uninstaller: string) =>
-  [
-    `${UNINSTALL}\\${name}`,
-    `    DisplayName    REG_SZ    ${name}`,
-    '    EstimatedSize    REG_DWORD    0x1000',
-    `    InstallLocation    REG_SZ    ${folder}`,
-    `    UninstallString    REG_EXPAND_SZ    ${uninstaller}`,
-    ''
-  ].join('\r\n')
-const EA = '"C:\\Program Files\\Common Files\\EAInstaller\\Game\\Cleanup.exe" x'
+const LIST = '530c11479fe252fc5aabc24935b9776d4900eb3ba58fdc271e0d6229413ad40e'
+const writeList = (installInfos: object[]) => {
+  const cipher = createCipheriv(
+    'aes-256-cbc',
+    Buffer.from(
+      '8f4c9090ff0980b2ffe1db0afe1654422fe1ac7e0afa6aad5315e52e051a3d1b',
+      'hex'
+    ),
+    Buffer.from('84efc4b836119c20419398c3f3f2bcef', 'hex')
+  )
+  return Buffer.concat([
+    Buffer.alloc(64),
+    cipher.update(JSON.stringify({ installInfos, schema: { version: 21 } })),
+    cipher.final()
+  ])
+}
 
 const manifest = (ids: string[], title: string) =>
   `<?xml version="1.0" encoding="utf-8"?><DiPManifest version="4.0"><contentIDs>${ids
@@ -64,18 +57,14 @@ const manifest = (ids: string[], title: string) =>
       ''
     )}</contentIDs><gameTitles><gameTitle locale="de_DE">Anders</gameTitle><gameTitle locale="en_US">${title}</gameTitle></gameTitles></DiPManifest>`
 
-test('only finds what the EA app installed', () => {
-  const output = [
-    section('Bejeweled® 3', 'E:\\Games\\Bejeweled 3\\', EA),
-    section('Other', 'E:\\Games\\Other\\', '"E:\\Games\\Other\\unins000.exe"'),
-    section('No folder', '', EA)
-  ].join('\r\n')
-  expect(readInstalled(output)).toEqual([
-    expect.objectContaining({
-      title: 'Bejeweled® 3',
-      folder: 'E:\\Games\\Bejeweled 3\\'
-    })
+test('only finds installed games, without their DLCs', () => {
+  const file = writeList([
+    { baseInstallPath: '/games/Titanfall/', dlcSubPath: '' },
+    { baseInstallPath: '/games/Titanfall/', dlcSubPath: '\\' },
+    { baseInstallPath: '', dlcSubPath: '' },
+    { baseInstallPath: '/games/NOX/' }
   ])
+  expect(readList(file)).toEqual(['/games/Titanfall/', '/games/NOX/'])
 })
 
 describe('the file next to a game', () => {
@@ -109,12 +98,15 @@ describe('the library', () => {
     if (file) {
       writeFileSync(join(folder, '__Installer', 'installerdata.xml'), file)
     }
-    return section(name, folder, EA)
+    return { baseInstallPath: folder, dlcSubPath: '' }
   }
+
+  const setList = (content: Buffer) =>
+    writeFileSync(join(root, 'EA Desktop', LIST, 'IS'), content)
 
   beforeEach(() => {
     root = mkdtempSync(join(tmpdir(), 'ea-'))
-    mkdirSync(join(root, 'EA Desktop'))
+    mkdirSync(join(root, 'EA Desktop', LIST), { recursive: true })
     process.env.ProgramData = root
     mockGames = []
     mockSend.mockReset()
@@ -126,9 +118,13 @@ describe('the library', () => {
   })
 
   test('has the games with a link for the EA app, and keeps their covers', async () => {
-    mockOutput =
-      addGame('Bejeweled 3', manifest(['71715', '71715_pc'], 'Bejeweled® 3')) +
-      addGame('Unknown')
+    setList(
+      writeList([
+        addGame('Bejeweled 3', manifest(['71715', '71715_pc'], 'Bejeweled® 3')),
+        addGame('Unknown'),
+        { baseInstallPath: join(root, 'Removed') }
+      ])
+    )
     const manager = new EALibraryManager()
     await manager.init()
 
@@ -151,14 +147,14 @@ describe('the library', () => {
     expect(mockCover).toHaveBeenCalledTimes(1)
     expect(mockSend).toHaveBeenCalledTimes(1)
 
-    mockOutput = ''
+    setList(writeList([]))
     await manager.refresh()
     expect(mockGames).toEqual([])
   })
 
-  test('stays when Windows does not answer', async () => {
+  test('stays when the list cannot be read', async () => {
     mockGames = [{ app_name: 'ea_1' } as GameInfo]
-    mockOutput = new Error('no')
+    setList(Buffer.alloc(80))
     await new EALibraryManager().refresh()
     expect(mockGames).toHaveLength(1)
   })
