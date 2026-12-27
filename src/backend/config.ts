@@ -211,7 +211,7 @@ export class GlobalConfig {
       language: 'en',
       maxWorkers: 0,
       downloadUnits: 'mib',
-      minimizeOnLaunch: false,
+      minimizeOnLaunch: true,
       nvidiaPrime: false,
       enviromentOptions: [],
       wrapperOptions: [],
