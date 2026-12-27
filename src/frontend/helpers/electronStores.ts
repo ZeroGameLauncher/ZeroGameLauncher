@@ -120,7 +120,6 @@ export const humbleBundleConfigStore = new TypeCheckedStoreFrontend(
 )
 
 export const eaLibraryStore = new LibraryStore<'games'>('ea_library')
-export const ubisoftLibraryStore = new LibraryStore<'games'>('ubisoft_library')
 
 export const steamLibraryStore = new LibraryStore<'games'>('steam_library')
 export const steamInstalledGamesStore = new TypeCheckedStoreFrontend(

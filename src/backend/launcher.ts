@@ -1016,8 +1016,7 @@ const WRAPPER_SOURCES: Partial<Record<Runner, [string, string?]>> = {
   itchio: ['itchio'],
   zoom: ['zoom', 'zoomplatform'],
   'humble-bundle': ['humble-bundle'],
-  ea: ['ea'],
-  ubisoft: ['ubisoft']
+  ea: ['ea']
 }
 
 /**

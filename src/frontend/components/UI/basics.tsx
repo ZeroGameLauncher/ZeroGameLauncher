@@ -32,7 +32,6 @@ import ZoomLogo from 'frontend/assets/zoom-logo.svg?react'
 import ItchioLogo from 'frontend/assets/itchio-logo.svg?react'
 import SteamLogo from 'frontend/assets/steam-logo.svg?react'
 import EALogo from 'frontend/assets/ea-logo.svg?react'
-import UbisoftLogo from 'frontend/assets/ubisoft-logo.svg?react'
 import HumbleBundleLogo from 'frontend/assets/humble-bundle-logo.svg?react'
 import { Runner } from 'common/types'
 import classNames from 'classnames'
@@ -450,8 +449,7 @@ const logos: Partial<Record<Runner, typeof EpicLogo>> = {
   itchio: ItchioLogo,
   steam: SteamLogo,
   'humble-bundle': HumbleBundleLogo,
-  ea: EALogo,
-  ubisoft: UbisoftLogo
+  ea: EALogo
 }
 
 interface StoreBadgeProps {

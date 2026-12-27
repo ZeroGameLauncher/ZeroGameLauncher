@@ -15,8 +15,7 @@ const storeMapping: Record<Runner, string> = {
   itchio: 'itchio',
   steam: 'none',
   'humble-bundle': 'humble',
-  ea: 'none',
-  ubisoft: 'none'
+  ea: 'none'
 }
 
 export async function getUmuId(

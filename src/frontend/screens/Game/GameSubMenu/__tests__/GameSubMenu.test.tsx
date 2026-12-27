@@ -124,8 +124,7 @@ describe('GamesSubmenu Wine prefix entry', () => {
 
 test.each([
   ['shown', 'GOG', 'gog'],
-  ['hidden', 'the EA app', 'ea'],
-  ['hidden', 'Ubisoft Connect', 'ubisoft']
+  ['hidden', 'the EA app', 'ea']
 ] as const)('what only a store can do is %s for %s', (state, _, runner) => {
   renderMenu(true, true, 'wine', runner)
   for (const label of [

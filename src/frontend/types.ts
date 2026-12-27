@@ -122,7 +122,6 @@ export interface ContextType {
     logout: () => Promise<void>
   }
   ea: { library: GameInfo[] }
-  ubisoft: { library: GameInfo[] }
   installingEpicGame: boolean
   allTilesInColor: boolean
   setAllTilesInColor: (value: boolean) => void
@@ -214,7 +213,6 @@ export interface StoresFilters {
   steam: boolean
   'humble-bundle': boolean
   ea: boolean
-  ubisoft: boolean
 }
 
 export interface PlatformsFilters {

@@ -6,7 +6,7 @@ import ZoomLibraryManager from 'backend/storeManagers/zoom/library'
 import ItchioLibraryManager from 'backend/storeManagers/itchio/library'
 import SteamLibraryManager from 'backend/storeManagers/steam/library'
 import HumbleBundleLibraryManager from 'backend/storeManagers/humble_bundle/library'
-import ExternalLibraryManager from 'backend/storeManagers/external/library'
+import EALibraryManager from 'backend/storeManagers/ea/library'
 
 import { logError, logInfo, RunnerToLogPrefixMap } from 'backend/logger'
 import { addToQueue, newUpdates } from 'backend/downloadmanager/downloadqueue'
@@ -23,8 +23,7 @@ export const libraryManagerMap = {
   itchio: new ItchioLibraryManager(),
   steam: new SteamLibraryManager(),
   'humble-bundle': new HumbleBundleLibraryManager(),
-  ea: new ExternalLibraryManager('ea'),
-  ubisoft: new ExternalLibraryManager('ubisoft')
+  ea: new EALibraryManager()
 } satisfies Record<Runner, LibraryManager>
 
 /**

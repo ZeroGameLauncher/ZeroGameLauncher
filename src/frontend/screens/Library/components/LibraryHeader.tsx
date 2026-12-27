@@ -370,18 +370,8 @@ type StoreKey = keyof StoresFilters
 
 function LibraryFilters() {
   const { t } = useTranslation()
-  const {
-    platform,
-    epic,
-    gog,
-    amazon,
-    zoom,
-    itchio,
-    steam,
-    humbleBundle,
-    ea,
-    ubisoft
-  } = useContext(ContextProvider)
+  const { platform, epic, gog, amazon, zoom, itchio, steam, humbleBundle, ea } =
+    useContext(ContextProvider)
   const {
     setShowFavourites,
     setShowHidden,
@@ -435,7 +425,6 @@ function LibraryFilters() {
     ['itchio', itchio.username],
     ['humble-bundle', humbleBundle.email],
     ['ea', ea.library.length],
-    ['ubisoft', ubisoft.library.length],
     ['sideload', true]
   ]
   const stores = offered.filter(([, show]) => show).map(([store]) => store)

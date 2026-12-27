@@ -1115,7 +1115,6 @@ addHandler('getLaunchOptions', async (event, appName, runner) => {
   // add a default option if there are other options but no default
   if (
     runner !== 'steam' &&
-    runner !== 'ubisoft' &&
     availableLaunchOptions.length > 0 &&
     !availableLaunchOptions.some(
       (option) =>

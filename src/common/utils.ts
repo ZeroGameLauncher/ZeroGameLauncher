@@ -26,8 +26,7 @@ export const storeMap = {
   itchio: 'itchio',
   steam: 'steam',
   'humble-bundle': 'humble-bundle',
-  ea: undefined,
-  ubisoft: undefined
+  ea: undefined
 } as const satisfies Record<Runner, string | undefined>
 
 /** For stores whose games always have a Windows version */
@@ -145,9 +144,3 @@ export const serializeInstallInfoError = (error: unknown): string => {
     return 'Unknown error'
   }
 }
-
-export type ExternalRunner = 'ea' | 'ubisoft'
-
-/** The launcher of these stores installs, updates and removes the games */
-export const isExternal = (runner?: Runner) =>
-  runner === 'ea' || runner === 'ubisoft'

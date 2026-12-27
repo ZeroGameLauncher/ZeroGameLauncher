@@ -2,7 +2,7 @@ import { useContext, useEffect, useState } from 'react'
 
 import { canUpdateAndRepair, GameInfo, MoveUnify, Runner } from 'common/types'
 
-import { EOS_OVERLAY, isExternal } from 'common/utils'
+import { EOS_OVERLAY } from 'common/utils'
 import { createNewWindow } from 'frontend/helpers'
 import { repair } from 'frontend/helpers/library'
 import { useTranslation } from 'react-i18next'
@@ -87,9 +87,8 @@ export default function GamesSubmenu({
   const isThirdPartyManaged = !!gameInfo.thirdPartyManagedApp
   const canUpdate = canUpdateAndRepair(runner)
 
-  const isManagedElsewhere = isExternal(runner)
-  const notManaged =
-    !isSideloaded && !isThirdPartyManaged && !isManagedElsewhere
+  const isEA = runner === 'ea'
+  const notManaged = !isSideloaded && !isThirdPartyManaged && !isEA
 
   const confirm = (title: string, message: string, onClick: () => void) =>
     showDialogModal({
@@ -305,7 +304,7 @@ export default function GamesSubmenu({
                 ? t('submenu.removeShortcut')
                 : t('submenu.addShortcut')}
             </MenuItem>
-            {!isManagedElsewhere && (
+            {!isEA && (
               <MenuItem
                 glyph={Trash2}
                 onClick={() => setShowUninstallModal(true)}

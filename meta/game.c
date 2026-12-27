@@ -757,17 +757,6 @@ static int Cover(HINSTANCE instance)
     return 0;
 }
 
-// Opens what Windows protects for the user, from the input to the output
-static int Unprotect(void)
-{
-    static BYTE content[4096];
-    DWORD size = 0, part;
-    while (size < sizeof(content) && ReadFile(GetStdHandle(STD_INPUT_HANDLE), content + size, sizeof(content) - size, &part, NULL) && part) size += part;
-    DATA_BLOB input = {size, content}, output = {0};
-    if (!CryptUnprotectData(&input, NULL, NULL, NULL, NULL, CRYPTPROTECT_UI_FORBIDDEN, &output)) return 1;
-    return WriteFile(GetStdHandle(STD_OUTPUT_HANDLE), output.pbData, output.cbData, &part, NULL) ? 0 : 1;
-}
-
 int WINAPI wWinMain(HINSTANCE instance, HINSTANCE previous, WCHAR *command, int show)
 {
     WCHAR number[32];
@@ -796,7 +785,6 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE previous, WCHAR *command, int 
         return 0;
     }
     if (Same(mode, L"cover")) return Cover(instance);
-    if (Same(mode, L"unprotect")) return Unprotect();
     if (Same(mode, L"close")) return CloseSteam() ? 0 : 1;
     if (!Same(mode, L"watch")) return 1;
     Follow(TRUE, FALSE);

@@ -40,7 +40,6 @@ export type Runner =
   | 'steam'
   | 'humble-bundle'
   | 'ea'
-  | 'ubisoft'
 
 export type DialogType = 'MESSAGE' | 'ERROR'
 
@@ -251,8 +250,6 @@ export interface GameInfo {
   thirdPartyManagedApp?: string
   isEAManaged?: boolean
   isUbisoftManaged?: boolean
-  /** Of all ways to start a game of Ubisoft Connect, in the order of its links */
-  launchNames?: string[]
   is_mac_native?: boolean
   is_linux_native?: boolean
   availablePlatforms?: InstallPlatform[]
@@ -1085,4 +1082,4 @@ export interface ParsedProtonShorctut {
 
 /** The other stores have neither an update nor a repair flow */
 export const canUpdateAndRepair = (runner: Runner) =>
-  !['sideload', 'zoom', 'ea', 'ubisoft'].includes(runner)
+  !['sideload', 'zoom', 'ea'].includes(runner)
