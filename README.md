@@ -12,7 +12,7 @@ Same interface, same stores, same cloud save, cover art and Galaxy code.
 
 Less memory in use while you play, TRULY portable with nothing to install and extra fixes.
 
-<img src="https://zerogamelauncher.github.io/screenshot.jpg" alt="The library of Zero Game Launcher">
+<img src="https://zerogamelauncher.github.io/screenshots/zero-red.jpg" alt="The library of Zero Game Launcher">
 
 **[Download the latest release](https://github.com/ZeroGameLauncher/ZeroGameLauncher/releases/latest)** | **[Visit the website](https://zerogamelauncher.github.io/)**
 
