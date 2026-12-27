@@ -1114,14 +1114,15 @@ class GlobalState extends PureComponent<Props> {
     }
     await Promise.all(checks.map(this.checkAccount))
 
-    if (checks.length) {
-      this.refreshLibrary({
+    // Not when the window comes back, only the interface was ended meanwhile
+    if (checks.length && !sessionStorage.getItem('refreshed')) {
+      void this.refreshLibrary({
         checkForUpdates: true,
         // The library stays covered otherwise
         runInBackground:
           this.state.sideloadedLibrary.length > 0 ||
           storeKeys.some((store) => this.state[store].library.length)
-      })
+      }).then(() => sessionStorage.setItem('refreshed', 'true'))
     }
 
     window.api.frontendReady()

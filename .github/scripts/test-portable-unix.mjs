@@ -248,10 +248,15 @@ await waitFor(20, 'a store page does not use the data folder', () =>
 note('notice', 'ok  store pages keep their logins in the data folder')
 
 // 3. Minimizing ends the interface, opening Zero brings it back
-await inInterface('window.api.minimizeWindow()')
+await inInterface(
+  "sessionStorage.setItem('refreshed', 'true'); window.api.minimizeWindow()"
+)
 await waitFor(25, 'the minimized interface kept running', () => !renderers())
 start()
 await showsGames('after minimizing')
+await waitFor(5, 'the libraries are refreshed again after minimizing', () =>
+  inInterface("sessionStorage.getItem('refreshed') === 'true'")
+)
 note('notice', 'ok  interface unloads while minimized and comes back')
 
 // 4. Play button: the interface ends before the game and returns after it

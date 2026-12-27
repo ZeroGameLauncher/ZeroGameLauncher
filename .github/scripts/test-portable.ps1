@@ -137,12 +137,13 @@ if ($Part -eq 'start') {
   Note 'notice' 'ok  store pages keep their logins in the data folder'
 
   # 3. Minimizing ends the interface, opening the app brings it back
-  Invoke-Interface 'window.api.minimizeWindow()'
+  Invoke-Interface "sessionStorage.setItem('refreshed', 'true'); window.api.minimizeWindow()"
   if (-not (WaitFor 25 { (Renderers) -eq 0 })) { Fail 'the minimized interface kept running' }
   Start-Sleep 3
   Note 'notice' "ok  interface unloaded while minimized, memory: $(Memory)"
   Start-Process $exe
   WaitForInterface 'after minimizing' 12
+  if ((Invoke-Interface "sessionStorage.getItem('refreshed')") -ne 'true') { Fail 'the libraries are refreshed again after minimizing' }
   Note 'notice' 'ok  interface comes back after minimizing'
 
   # Only console mode is in full screen, also when the interface starts again
