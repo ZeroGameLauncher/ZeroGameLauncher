@@ -62,16 +62,17 @@ export function getProgress(progress?: InstallProgress | null): number {
   return Number(String(percent || 0).replace('%', ''))
 }
 
+/** In the order of the console mode */
 const storeNames: Record<Runner, string> = {
   legendary: 'Epic Games',
   gog: 'GOG',
   nile: 'Amazon Games',
   steam: 'Steam',
-  sideload: 'Sideloaded',
   zoom: 'Zoom Platform',
   'humble-bundle': 'Humble Bundle',
   itchio: 'itch.io',
-  ea: 'EA app'
+  ea: 'EA app',
+  sideload: 'Sideloaded'
 }
 
 /** Where there is little space */
