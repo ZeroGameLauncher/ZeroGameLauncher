@@ -118,7 +118,7 @@ export interface SyncIPCFunctions {
   openFolder: (folder: string) => void
   focusMainWindow: () => void
   showConfigFileInFolder: (appName: string) => void
-  clearCache: (showDialog?: boolean, fromVersionChange?: boolean) => void
+  clearCache: (showDialog?: boolean) => void
   clearAchievementCache: (appName: string) => void
   resetApp: () => void
   createNewWindow: (url: string) => void

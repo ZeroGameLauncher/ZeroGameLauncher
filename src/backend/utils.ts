@@ -303,7 +303,7 @@ const cachesOf: Partial<Record<Runner, { clear: () => void }[]>> = {
 }
 
 /** Clears the caches of one store or all of them */
-export function clearCache(runner?: Runner, fromVersionChange = false) {
+export function clearCache(runner?: Runner) {
   wikiGameInfoStore.clear()
   const caches = runner ? cachesOf[runner] : Object.values(cachesOf).flat()
   caches?.forEach((cache) => cache.clear())
@@ -313,11 +313,9 @@ export function clearCache(runner?: Runner, fromVersionChange = false) {
       { abortId: 'legandary-cleanup' }
     )
   }
-  if (!fromVersionChange) {
-    deviceNameCache.clear()
-    vendorNameCache.clear()
-  }
-  if (!runner && !fromVersionChange) void clearBrowserCaches()
+  deviceNameCache.clear()
+  vendorNameCache.clear()
+  if (!runner) void clearBrowserCaches()
   // Clear the downloaded image cache so covers are re-fetched fresh.
   try {
     clearImagesCache()

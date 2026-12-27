@@ -713,8 +713,8 @@ addHandler('getGameSdl', async (event, appName) =>
   libraryManagerMap['legendary'].getGameSdl(appName)
 )
 
-addListener('clearCache', (event, showDialog, fromVersionChange = false) => {
-  clearCache(undefined, fromVersionChange)
+addListener('clearCache', (event, showDialog) => {
+  clearCache()
   sendFrontendMessage('refreshLibrary')
 
   if (showDialog) {
