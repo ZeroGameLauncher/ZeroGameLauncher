@@ -251,10 +251,8 @@ const WITH_APP = 'app'
 
 export const AureliaDaemonIdleTimeout = () => {
   const { t } = useTranslation()
-  // Undefined: Aurelia lacks the option
   const [minutes, setMinutes] = useState<number>()
-  // Undefined: Aurelia lacks --owner-pid
-  const [withApp, setWithApp] = useState<boolean>()
+  const [withApp, setWithApp] = useState(true)
   const [saving, setSaving] = useState(false)
 
   useEffect(() => {
@@ -279,9 +277,7 @@ export const AureliaDaemonIdleTimeout = () => {
     const linked = event.target.value === WITH_APP
     setSaving(true)
     try {
-      if (withApp !== undefined) {
-        setWithApp(await window.api.setAureliaExitWithApp(linked))
-      }
+      setWithApp(await window.api.setAureliaExitWithApp(linked))
       // Owner link overrides the timeout
       if (!linked) {
         const value = Number(event.target.value)
@@ -313,11 +309,7 @@ export const AureliaDaemonIdleTimeout = () => {
       disabled={saving}
       onChange={(event) => void handleChange(event)}
     >
-      {withApp !== undefined && (
-        <option value={WITH_APP}>
-          {t('setting.aurelia-idle-timeout-app')}
-        </option>
-      )}
+      <option value={WITH_APP}>{t('setting.aurelia-idle-timeout-app')}</option>
       {options.map((value) => (
         <option key={value} value={String(value)}>
           {value === 0
@@ -339,8 +331,7 @@ export const SteamLinuxRuntimeSettings = () => {
     void window.api.getSteamLinuxRuntimeSettings().then(setSettings)
   }, [])
 
-  // Older Aurelia has no runtime support
-  if (!settings?.supported) {
+  if (!settings) {
     return <></>
   }
 

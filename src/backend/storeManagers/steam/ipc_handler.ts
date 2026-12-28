@@ -17,8 +17,7 @@ import { describeError, isSteamSupported } from './utils'
 import {
   getSteamLinuxRuntimeSettings,
   setSteamLinuxRuntimeSetting,
-  getSteamLinuxRuntime,
-  setSteamLinuxRuntime
+  steamLinuxRuntimeOf
 } from './linux_runtime'
 import { logError, logWarning, LogPrefix } from 'backend/logger'
 import { isLinux } from 'backend/constants/environment'
@@ -45,7 +44,7 @@ addHandler('getAureliaIdleTimeout', async () => getAureliaIdleTimeout())
 addHandler('setAureliaIdleTimeout', async (_e, minutes) =>
   setAureliaIdleTimeout(minutes)
 )
-addHandler('getAureliaExitWithApp', async () => getAureliaExitWithApp())
+addHandler('getAureliaExitWithApp', () => getAureliaExitWithApp())
 addHandler('setAureliaExitWithApp', async (_e, enabled) =>
   Promise.resolve(setAureliaExitWithApp(enabled))
 )
@@ -109,12 +108,8 @@ addHandler('setSteamLinuxRuntimeSetting', async (_e, key, value) =>
   setSteamLinuxRuntimeSetting(key, value)
 )
 
-addHandler('getSteamLinuxRuntime', async (_e, appName) =>
-  getSteamLinuxRuntime(appName)
-)
-
-addHandler('setSteamLinuxRuntime', async (_e, appName, choice) =>
-  setSteamLinuxRuntime(appName, choice)
+addHandler('steamLinuxRuntime', async (_e, appName, choice) =>
+  steamLinuxRuntimeOf(appName, choice)
 )
 
 addHandler('getSteamLaunchTargets', async (_e, appName) =>

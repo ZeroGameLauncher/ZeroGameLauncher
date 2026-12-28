@@ -30,18 +30,16 @@ import type {
   Status
 } from 'common/types'
 import type {
-  AureliaCapabilitiesResponse,
   AureliaCloudSyncConfigResponse,
   AureliaConfigShowResponse,
   AureliaDaemonIdleTimeoutResponse,
   AureliaDownloadLimitResponse,
-  AureliaFeaturesResponse,
   AureliaInfoResponse,
   AureliaLibrariesResponse,
   AureliaProgressEvent,
   AureliaSteamRuntimeStatus
 } from './aurelia_types'
-import { windowsDaemonInfoPath } from './helpers'
+import { onJsonLines, stripAnsi, windowsDaemonInfoPath } from './helpers'
 import type {
   SteamInstallLibrary,
   SteamWindowsRuntimeStatus
@@ -233,7 +231,7 @@ async function startAureliaDaemon(): Promise<void> {
     if (!isWindows) {
       mkdirSync(dirname(aureliaDaemonSocket), { recursive: true, mode: 0o700 })
     }
-    const ownerArgs = (await exitsWithApp())
+    const ownerArgs = getAureliaExitWithApp()
       ? ['--owner-pid', String(process.pid)]
       : []
     const child = spawn(getAureliaPath(), ['daemon', ...ownerArgs], {
@@ -306,7 +304,7 @@ export async function setAureliaPresence(
   await runAureliaLocal(['config', 'presence', presence])
 }
 
-/** Idle minutes, 0 off; undefined unsupported. */
+/** Idle minutes, 0 off; undefined when that is not known. */
 export async function getAureliaIdleTimeout(): Promise<number | undefined> {
   try {
     const result = await runAureliaLocal<AureliaDaemonIdleTimeoutResponse>([
@@ -339,7 +337,6 @@ export async function setAureliaIdleTimeout(minutes: number): Promise<number> {
 /** Write Zero's default once. */
 async function seedAureliaIdleTimeout(): Promise<void> {
   if (configStore.get('aureliaIdleTimeoutSeeded', false)) return
-  // Older Aurelia: retried next start
   const current = await getAureliaIdleTimeout()
   if (current === undefined) return
   try {
@@ -355,25 +352,9 @@ async function seedAureliaIdleTimeout(): Promise<void> {
   }
 }
 
-/** Aurelia feature for `daemon --owner-pid`. */
-const OWNER_PID_FEATURE = 'daemon.owner_pid'
-
-/** Stored choice; on by default. */
-function exitWithAppSetting(): boolean {
-  return configStore.get('aureliaExitWithHeroic', true)
-}
-
-/** Setting on and Aurelia supports it. */
-async function exitsWithApp(): Promise<boolean> {
-  if (!exitWithAppSetting()) return false
-  return aureliaHasFeature(OWNER_PID_FEATURE)
-}
-
-/** Whether the daemon exits with Zero; undefined when unsupported. */
-export async function getAureliaExitWithApp(): Promise<boolean | undefined> {
-  if (!(await aureliaHasFeature(OWNER_PID_FEATURE))) return undefined
-  return exitWithAppSetting()
-}
+/** Whether the daemon exits with Zero */
+export const getAureliaExitWithApp = () =>
+  configStore.get('aureliaExitWithHeroic', true)
 
 /** Applies from the next daemon start. */
 export function setAureliaExitWithApp(enabled: boolean): boolean {
@@ -449,7 +430,7 @@ export async function stopAureliaDaemonOnExit(): Promise<void> {
   const startedHere = info.pid === spawnedDaemonPid
   const keep =
     hasAureliaSession() &&
-    !(await exitsWithApp()) &&
+    !getAureliaExitWithApp() &&
     // Steam waits on --no-gui's children
     !(isCLINoGui && startedHere)
   if (keep) return
@@ -489,14 +470,6 @@ export async function runAurelia<T = unknown>(
     fullOutput: true
   })
   return parseAureliaJson<T>(res)
-}
-
-// eslint-disable-next-line no-control-regex
-const ANSI_PATTERN = /\u001b\[[0-9;]*[A-Za-z]/g
-
-/** Strips ANSI escape sequences (Aurelia's tracing logger colourises output). */
-function stripAnsi(text: string): string {
-  return text.replace(ANSI_PATTERN, '')
 }
 
 /**
@@ -577,29 +550,6 @@ export function parseAureliaJson<T>(res: ExecResult): T {
     )
   }
   return parsed as T
-}
-
-/** `onOutput` handler which passes on each JSON line Aurelia prints */
-function onJsonLines<T extends object>(
-  handle: (event: Partial<T>) => void
-): (data: string) => void {
-  // The start of a line whose end comes with the next data
-  let rest = ''
-  return (data) => {
-    const lines = (rest + stripAnsi(data)).split('\n')
-    rest = ''
-    for (const [index, line] of lines.entries()) {
-      if (!line.trimStart().startsWith('{')) continue
-      let event: Partial<T>
-      try {
-        event = JSON.parse(line)
-      } catch {
-        if (index === lines.length - 1) rest = line
-        continue
-      }
-      handle(event)
-    }
-  }
 }
 
 /** Progress of install, update, verify and move */
@@ -699,29 +649,6 @@ export async function fetchAureliaInfo(
   ])
   return Array.isArray(result) ? result : [result]
 }
-
-/**
- * Does `play` accept `--launch-option`?
- */
-export async function aureliaSupportsLaunchOption(): Promise<boolean> {
-  try {
-    const { flags } = await runAurelia<AureliaCapabilitiesResponse>([
-      'capabilities',
-      'play'
-    ])
-    return (flags ?? []).some((flag) => flag.long === '--launch-option')
-  } catch (error) {
-    logWarning(['Unable to read Aurelia capabilities', error], LogPrefix.Steam)
-    return false
-  }
-}
-
-/**
- * Does `play` enforce `config game --platform`, reinstalling a build Steam
- * swapped away?
- */
-export const aureliaPinsPlatform = () =>
-  aureliaHasFeature('play.pinned_platform')
 
 /** Outcome of turning Aurelia's sync off. */
 type AureliaCloudSyncOff = 'off' | 'game-override' | 'unsupported'
@@ -911,25 +838,4 @@ export async function getSteamInstallLibraries(
   }
 
   return libraries
-}
-
-/** Features of the Aurelia binary, cached per binary. */
-let featureCache: { stamp: string; features: string[] } | undefined
-
-/** Does Aurelia report this capability feature? */
-export async function aureliaHasFeature(feature: string): Promise<boolean> {
-  const stamp = aureliaBinaryStamp()
-  if (featureCache?.stamp !== stamp) {
-    try {
-      // Local: must not start the daemon
-      const { features } = await runAureliaLocal<AureliaFeaturesResponse>([
-        'capabilities'
-      ])
-      featureCache = { stamp, features: features ?? [] }
-    } catch (error) {
-      logWarning(['Unable to read Aurelia features', error], LogPrefix.Steam)
-      return false
-    }
-  }
-  return featureCache.features.includes(feature)
 }

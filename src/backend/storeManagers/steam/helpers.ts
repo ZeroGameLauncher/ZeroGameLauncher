@@ -14,6 +14,37 @@ export function windowsDaemonInfoPath(
   return join(temp, `${pipe.replace(/[^A-Za-z0-9.-]/gu, '-')}.info`)
 }
 
+// eslint-disable-next-line no-control-regex
+const ANSI_PATTERN = /\u001b\[[0-9;]*[A-Za-z]/g
+
+/** Strips ANSI escape sequences (Aurelia's tracing logger colourises output). */
+export function stripAnsi(text: string): string {
+  return text.replace(ANSI_PATTERN, '')
+}
+
+/** `onOutput` handler which passes on each JSON line Aurelia prints */
+export function onJsonLines<T extends object>(
+  handle: (event: Partial<T>) => void
+): (data: string) => void {
+  // The start of a line whose end comes with the next data
+  let rest = ''
+  return (data) => {
+    const lines = (rest + stripAnsi(data)).split('\n')
+    rest = ''
+    for (const [index, line] of lines.entries()) {
+      if (!line.trimStart().startsWith('{')) continue
+      let event: Partial<T>
+      try {
+        event = JSON.parse(line)
+      } catch {
+        if (index === lines.length - 1) rest = line
+        continue
+      }
+      handle(event)
+    }
+  }
+}
+
 /** Zero sync command to Aurelia direction. */
 export function syncDirectionFromArg(arg: string): 'up' | 'down' | undefined {
   if (/skip-upload|force-download/i.test(arg)) return 'down'

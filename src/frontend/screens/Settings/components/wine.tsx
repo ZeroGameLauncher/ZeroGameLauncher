@@ -356,17 +356,24 @@ export function AureliaLinuxRuntime() {
 
   useEffect(() => {
     if (!shown) return
-    void window.api.getSteamLinuxRuntime(appName).then(setStored)
+    window.api
+      .steamLinuxRuntime(appName)
+      .then(setStored)
+      .catch((error) =>
+        window.api.logError(
+          `Could not read the Steam Linux Runtime: ${String(error)}`
+        )
+      )
   }, [shown, appName])
 
-  if (!shown || stored?.supported === false) {
+  if (!shown) {
     return <></>
   }
 
   const change = async (value: SteamLinuxRuntimeChoice) => {
     setChoice(value)
     try {
-      setStored(await window.api.setSteamLinuxRuntime(appName, value))
+      setStored(await window.api.steamLinuxRuntime(appName, value))
     } catch (error) {
       window.api.logError(
         `Could not set the Steam Linux Runtime: ${String(error)}`

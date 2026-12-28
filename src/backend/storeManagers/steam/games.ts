@@ -78,9 +78,7 @@ import {
   recordCloudSyncResult
 } from './cloud_sync_status'
 import {
-  aureliaPinsPlatform,
   getSteamPlatformSwitchInstall,
-  aureliaSupportsLaunchOption,
   disableAureliaCloudSync,
   getSteamRuntimeStatus,
   runAurelia,
@@ -92,7 +90,7 @@ import {
   makeAureliaPlatformInstallHandler,
   AureliaError
 } from './aurelia'
-import { setSteamLinuxRuntime } from './linux_runtime'
+import { steamLinuxRuntimeOf } from './linux_runtime'
 import {
   aureliaPlatform,
   describeError,
@@ -310,8 +308,7 @@ export default class SteamGame implements Game {
           missing: target.missing,
           isDefault: target.default
         })),
-        selected: this.selectedTarget,
-        pinsPlatform: isLinux && (await aureliaPinsPlatform())
+        selected: this.selectedTarget
       }
     } catch (error) {
       warn(`Failed to list launch targets for ${this.id}`, error)
@@ -371,7 +368,7 @@ export default class SteamGame implements Game {
       return undefined
     }
     const selected = this.selectedTarget
-    const chosen = await this.chosenLaunchTarget(targets)
+    const chosen = this.chosenLaunchTarget(targets)
     if (selected && !chosen) {
       await logWriter.logWarning(
         `Launch target ${selected} is not available, using the default`
@@ -380,16 +377,8 @@ export default class SteamGame implements Game {
     return chosen ?? targets.find((target) => target.default)
   }
 
-  private async chosenLaunchTarget(
-    targets: AureliaLaunchTarget[]
-  ): Promise<AureliaLaunchTarget | undefined> {
-    const selected = this.selectedTarget
-    if (!selected) return undefined
-    return pickLaunchTarget(
-      targets,
-      selected,
-      isLinux && (await aureliaPinsPlatform())
-    )
+  private chosenLaunchTarget(targets: AureliaLaunchTarget[]) {
+    return pickLaunchTarget(targets, this.selectedTarget, isLinux)
   }
 
   /**
@@ -437,7 +426,7 @@ export default class SteamGame implements Game {
   }
 
   private async pinPlatformOnSwitch(targetId: string): Promise<void> {
-    if (!isLinux || !(await aureliaPinsPlatform())) return
+    if (!isLinux) return
     try {
       if ((await getSteamPlatformSwitchInstall()) !== 'switch') return
     } catch (error) {
@@ -473,7 +462,7 @@ export default class SteamGame implements Game {
     target: AureliaLaunchTarget,
     logWriter: LogWriter
   ): Promise<string[]> {
-    if (!isLinux || !(await aureliaPinsPlatform())) return target.flags
+    if (!isLinux) return target.flags
     const selected = this.selectedTarget
     // Automatic: Aurelia picks, nothing enforced
     const pinned =
@@ -499,7 +488,7 @@ export default class SteamGame implements Game {
     try {
       const targets = await this.fetchLaunchTargets()
       const target =
-        (await this.chosenLaunchTarget(targets)) ??
+        this.chosenLaunchTarget(targets) ??
         targets.find((value) => value.default)
       return target?.platform ?? installed
     } catch (error) {
@@ -612,13 +601,6 @@ export default class SteamGame implements Game {
     }
     // One option needs no flag
     if (options.length < 2) return undefined
-
-    if (!(await aureliaSupportsLaunchOption())) {
-      await logWriter.logWarning(
-        'This Aurelia version cannot select launch options, using the default'
-      )
-      return undefined
-    }
     return id
   }
 
@@ -1289,8 +1271,8 @@ export default class SteamGame implements Game {
     if (!isLinux || !nativeBuild) return
     const choice = gameSettings.aureliaLinuxRuntime ?? 'auto'
     try {
-      const { supported } = await setSteamLinuxRuntime(this.id, choice)
-      if (supported && choice !== 'auto') {
+      await steamLinuxRuntimeOf(this.id, choice)
+      if (choice !== 'auto') {
         await logWriter.logInfo(`Steam Linux Runtime: ${choice}`)
       }
     } catch (error) {
@@ -1312,7 +1294,6 @@ export default class SteamGame implements Game {
       await runAurelia(['config', 'game', this.id, ...args])
       if (dir) await logWriter?.logInfo(`Wine prefix: ${dir}/pfx`)
     } catch (error) {
-      // Older Aurelia lacks --prefix
       if (!dir) return
       warn(`Could not set the Wine prefix for ${this.id}`, error)
       await logWriter?.logWarning(
@@ -1674,33 +1655,7 @@ export default class SteamGame implements Game {
     }
     if (hidePresence) await enterOfflinePresence(logWriter)
     try {
-      if (useWindowsSteam) {
-        // Rendered by Aurelia's Windows Steam runtime in its own prefix. Per-game
-        // launch options, wrappers and Wine settings cannot be applied until GPTK 4.
-        const res = await libraryManagerMap['steam'].runRunnerCommand(
-          [
-            'play',
-            this.id,
-            '--platform',
-            'windows',
-            '--steam-mode',
-            'wine',
-            '--json'
-          ],
-          {
-            abortId: this.id,
-            logWriters: [logWriter]
-          }
-        )
-
-        launchCleanup(prep.rpcClient)
-
-        if (await this.hasLaunchFailed(res, logWriter)) {
-          macSteamRuntimeLaunches.delete(this.id)
-          scheduleSteamWineStop(() => macSteamRuntimeLaunches.size > 0)
-          return false
-        }
-      } else if (isMacWindows) {
+      if (isMacWindows && !useWindowsSteam) {
         let launched = false
         try {
           launched = await this.launchWindowsGameOnMac(
@@ -1730,6 +1685,8 @@ export default class SteamGame implements Game {
         launchCleanup(prep.rpcClient)
         if (!isAsked) return false
       } else {
+        // The Windows Steam runtime on macOS has its own prefix. Launch options,
+        // wrappers and Wine settings cannot be applied to it until GPTK 4.
         const playCommand = ['play', this.id, '--json']
         if (target) {
           // Target flags pick build and Steam mode
@@ -1769,11 +1726,10 @@ export default class SteamGame implements Game {
       }
     } finally {
       if (hidePresence) await leaveOfflinePresence()
-    }
-
-    macSteamRuntimeLaunches.delete(this.id)
-    if (useWindowsSteam) {
-      scheduleSteamWineStop(() => macSteamRuntimeLaunches.size > 0)
+      if (useWindowsSteam) {
+        macSteamRuntimeLaunches.delete(this.id)
+        scheduleSteamWineStop(() => macSteamRuntimeLaunches.size > 0)
+      }
     }
 
     // Sync after game stopped
@@ -1926,21 +1882,20 @@ export default class SteamGame implements Game {
     const gameInfo = this.getGameInfo()
     logInfo(`Uninstalling ${gameInfo.title} (${this.id})`, LogPrefix.Steam)
 
-    const args = [
-      'uninstall',
-      this.id,
-      ...(shouldRemovePrefix ? ['--delete-prefix'] : [])
-    ]
-    const run = async (extra: string[]) =>
-      runAureliaCommand([...args, ...extra, '--json'], { fullOutput: true })
     try {
-      // Running Steam would restore the files.
-      let res = await run(['--restart-steam'])
-      // Older Aurelia lacks the flag.
-      if (res.stderr.includes("unexpected argument '--restart-steam'")) {
-        res = await run([])
-      }
-      parseAureliaJson(res)
+      parseAureliaJson(
+        await runAureliaCommand(
+          [
+            'uninstall',
+            this.id,
+            ...(shouldRemovePrefix ? ['--delete-prefix'] : []),
+            // Running Steam would restore the files.
+            '--restart-steam',
+            '--json'
+          ],
+          { fullOutput: true }
+        )
+      )
     } catch (error) {
       const message = isSteamRunningError(error)
         ? steamRunningMessage()
@@ -2088,16 +2043,8 @@ export default class SteamGame implements Game {
   private async stopDownload(): Promise<unknown> {
     // Lazy: the queue imports the store managers.
     const { isPaused } = await import('backend/downloadmanager/downloadqueue')
-    if (!isPaused()) {
-      return runAurelia(['install', 'stop', this.id])
-    }
-    try {
-      // Keeps Aurelia's backlog state `paused`.
-      return await runAurelia(['install', 'pause', this.id])
-    } catch {
-      // Older Aurelia has no `pause`.
-      return runAurelia(['install', 'stop', this.id])
-    }
+    // Paused, it can go on later
+    return runAurelia(['install', isPaused() ? 'pause' : 'stop', this.id])
   }
 
   async isGameAvailable(): Promise<boolean> {

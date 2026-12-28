@@ -15,7 +15,6 @@ import {
   WineInstallation,
   canUpdateAndRepair
 } from 'common/types'
-import { isDuplicateInstallError } from 'backend/storeManagers/steam/utils'
 import type { InstallResult, LibraryManager } from 'common/types/game_manager'
 import path, { join } from 'path'
 import {
@@ -1003,7 +1002,7 @@ addHandler(
         runner === 'steam' &&
         // A retry already chose; fail then.
         !unify &&
-        isDuplicateInstallError(result.error, result.kind)
+        result.kind === 'already_installed'
       ) {
         // Not a failure: the frontend asks which copy to keep.
         outcome.duplicate = true

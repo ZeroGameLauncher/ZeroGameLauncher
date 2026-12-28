@@ -64,8 +64,6 @@ export interface SteamLaunchTargetsState {
   effective?: SteamLaunchTarget
   // Launch platform, known offline too
   platform?: string
-  // Missing picks download on their own
-  pinsPlatform: boolean
 }
 
 /**
@@ -78,7 +76,6 @@ export function useSteamLaunchTargets(
 ): SteamLaunchTargetsState {
   const [targets, setTargets] = useState<SteamLaunchTarget[]>([])
   const [selected, setSelected] = useState('')
-  const [pinsPlatform, setPinsPlatform] = useState(false)
   // Pick when settings opened
   const initial = useRef<string>()
   const latest = useRef<string>()
@@ -97,7 +94,6 @@ export function useSteamLaunchTargets(
     setSelected(result.selected ?? '')
     initial.current ??= result.selected ?? ''
     latest.current ??= result.selected ?? ''
-    setPinsPlatform(result.pinsPlatform ?? false)
   }, [appName, active])
 
   useEffect(() => {
@@ -145,8 +141,7 @@ export function useSteamLaunchTargets(
     select,
     refresh,
     effective,
-    platform,
-    pinsPlatform
+    platform
   }
 }
 

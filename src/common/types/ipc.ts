@@ -246,7 +246,7 @@ export interface AsyncIPCFunctions {
   getSteamDownloadLimit: () => Promise<number>
   getAureliaIdleTimeout: () => Promise<number | undefined>
   setAureliaIdleTimeout: (minutes: number) => Promise<number>
-  getAureliaExitWithApp: () => Promise<boolean | undefined>
+  getAureliaExitWithApp: () => boolean
   setAureliaExitWithApp: (enabled: boolean) => Promise<boolean>
   setSteamDownloadLimit: (kbit: number) => Promise<number>
   getSteamPlatformSwitchInstall: () => Promise<'play' | 'switch' | undefined>
@@ -254,15 +254,16 @@ export interface AsyncIPCFunctions {
     mode: 'play' | 'switch'
   ) => Promise<'play' | 'switch'>
   setSteamDlcEnabled: (dlcAppId: string, enabled: boolean) => Promise<void>
-  getSteamLinuxRuntimeSettings: () => Promise<SteamLinuxRuntimeSettings>
+  getSteamLinuxRuntimeSettings: () => Promise<
+    SteamLinuxRuntimeSettings | undefined
+  >
   setSteamLinuxRuntimeSetting: (
     key: 'enabled' | 'autoInstall',
     value: boolean
-  ) => Promise<SteamLinuxRuntimeSettings>
-  getSteamLinuxRuntime: (appName: string) => Promise<SteamLinuxRuntimeGame>
-  setSteamLinuxRuntime: (
+  ) => Promise<SteamLinuxRuntimeSettings | undefined>
+  steamLinuxRuntime: (
     appName: string,
-    choice: SteamLinuxRuntimeChoice
+    choice?: SteamLinuxRuntimeChoice
   ) => Promise<SteamLinuxRuntimeGame>
   getSteamLaunchTargets: (appName: string) => Promise<SteamLaunchTargets>
   setSteamLaunchTarget: (appName: string, targetId: string) => void

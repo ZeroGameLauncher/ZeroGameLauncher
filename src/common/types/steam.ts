@@ -45,8 +45,6 @@ export interface SteamLaunchTargets {
   targets: SteamLaunchTarget[]
   // User's chosen target id
   selected?: string
-  // Play downloads a missing pick
-  pinsPlatform?: boolean
 }
 
 export interface SteamInstallLibrary {
@@ -153,7 +151,6 @@ export type SteamLinuxRuntimeChoice =
 
 /** One game's runtime as Aurelia stores it. */
 export interface SteamLinuxRuntimeGame {
-  supported: boolean
   choice?: SteamLinuxRuntimeChoice
   // Runtime a native launch uses
   effective?: string
@@ -161,8 +158,6 @@ export interface SteamLinuxRuntimeGame {
 
 /** Aurelia's global Steam Linux Runtime switches. */
 export interface SteamLinuxRuntimeSettings {
-  // Aurelia supports runtime containers
-  supported: boolean
   enabled: boolean
   autoInstall: boolean
 }

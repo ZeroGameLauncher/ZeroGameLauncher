@@ -3,7 +3,6 @@ import type LogWriter from 'backend/logger/log_writer'
 import type { ChildProcess } from 'child_process'
 import {
   linuxRuntimeOutputHandler,
-  parseLinuxRuntimeEvent,
   withLinuxRuntimeEvents
 } from '../linux_runtime'
 
@@ -19,20 +18,6 @@ function writer() {
     logWarning: jest.fn(async () => {})
   }
 }
-
-describe('parseLinuxRuntimeEvent', () => {
-  it('reads an applied event', () => {
-    expect(parseLinuxRuntimeEvent(applied)).toMatchObject({
-      state: 'applied',
-      runtime: 'scout'
-    })
-  })
-
-  it('ignores other lines', () => {
-    expect(parseLinuxRuntimeEvent('{"event":"progress"}')).toBeUndefined()
-    expect(parseLinuxRuntimeEvent('Running in "linux_runtime"')).toBeUndefined()
-  })
-})
 
 describe('linuxRuntimeOutputHandler', () => {
   it('logs the runtime across split chunks', () => {

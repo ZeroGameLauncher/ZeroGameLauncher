@@ -1,6 +1,5 @@
 import {
   AureliaError,
-  aureliaPinsPlatform,
   makeAureliaPlatformInstallHandler,
   parseAureliaJson
 } from '../aurelia'
@@ -138,19 +137,4 @@ it('joins a line that arrives in two pieces', () => {
   expect(onEvent.mock.calls).toEqual([
     [{ state: 'started', platform: 'linux' }]
   ])
-})
-
-describe('aureliaPinsPlatform', () => {
-  const run = callRunner as jest.MockedFunction<typeof callRunner>
-
-  it('asks again after a failed read, then caches', async () => {
-    jest.mocked(getAureliaBin).mockReturnValue({ dir: '', bin: 'aurelia' })
-    run.mockResolvedValueOnce(exec('', 'daemon not ready'))
-    expect(await aureliaPinsPlatform()).toBe(false)
-
-    run.mockResolvedValueOnce(exec('{"features":["play.pinned_platform"]}'))
-    expect(await aureliaPinsPlatform()).toBe(true)
-    expect(await aureliaPinsPlatform()).toBe(true)
-    expect(run).toHaveBeenCalledTimes(2)
-  })
 })

@@ -28,7 +28,7 @@ interface Props {
 const SteamLaunchTarget = ({ state }: Props) => {
   const { t } = useTranslation()
   const { appName, isDefault, gameInfo } = useContext(SettingsContext)
-  const { targets, selected, select, refresh, pinsPlatform } = state
+  const { targets, selected, select, refresh } = state
 
   const [busy, setBusy] = useState(false)
   const [steamRunning, setSteamRunning] = useState(false)
@@ -169,8 +169,8 @@ const SteamLaunchTarget = ({ state }: Props) => {
   const switchesPlatform =
     new Set(targets.map((target) => target.platform)).size > 1
 
-  // Pinned builds download on switch/play
-  const downloadsItself = pinsPlatform && missing === 'build'
+  // Aurelia downloads a missing build by itself on Linux
+  const downloadsItself = window.platform === 'linux' && missing === 'build'
   const waitsForSignIn = missing === 'steam-sign-in' && steamRunning
   const shownFallback =
     current && !current.available && !downloadsItself ? fallback : undefined

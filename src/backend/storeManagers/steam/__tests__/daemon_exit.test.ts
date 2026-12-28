@@ -58,17 +58,6 @@ function writeMarker(ownerPid?: number) {
   )
 }
 
-/** Aurelia reports these features. */
-function features(...list: string[]) {
-  run.mockImplementation(async (args) =>
-    Promise.resolve({
-      stdout:
-        args[0] === 'capabilities' ? JSON.stringify({ features: list }) : '{}',
-      stderr: ''
-    })
-  )
-}
-
 function login() {
   writeFileSync(join(configDir, 'session.json'), '{}')
 }
@@ -117,16 +106,6 @@ describe('stopAureliaDaemonOnExit', () => {
 
   it('keeps the daemon with a session', async () => {
     mockStore.set('aureliaExitWithHeroic', false)
-    features('daemon.owner_pid')
-    writeMarker()
-    login()
-    await load().stopAureliaDaemonOnExit()
-
-    expect(spawnsOf('daemon', 'drain')).toHaveLength(0)
-  })
-
-  it('keeps it on older Aurelia', async () => {
-    features()
     writeMarker()
     login()
     await load().stopAureliaDaemonOnExit()
@@ -147,6 +126,7 @@ describe('stopAureliaDaemonOnExit', () => {
   })
 
   it("keeps someone else's daemon on --no-gui", async () => {
+    mockStore.set('aureliaExitWithHeroic', false)
     writeMarker()
     login()
     mockEnv.noGui = true
@@ -162,9 +142,8 @@ describe('stopAureliaDaemonOnExit', () => {
 })
 
 describe('exit with Zero', () => {
-  it('links the daemon when supported', async () => {
+  it('links the daemon', async () => {
     mockStore.set('aureliaExitWithHeroic', true)
-    features('daemon.owner_pid')
     await load().runAureliaCommand(['list'])
 
     expect(spawnsOf('daemon', '--owner-pid', String(process.pid))).toHaveLength(
@@ -172,16 +151,7 @@ describe('exit with Zero', () => {
     )
   })
 
-  it('plain daemon on older Aurelia', async () => {
-    mockStore.set('aureliaExitWithHeroic', true)
-    features()
-    await load().runAureliaCommand(['list'])
-
-    expect(spawnsOf('daemon')).toHaveLength(1)
-  })
-
   it('links by default', async () => {
-    features('daemon.owner_pid')
     await load().runAureliaCommand(['list'])
 
     expect(spawnsOf('daemon', '--owner-pid', String(process.pid))).toHaveLength(
@@ -191,7 +161,6 @@ describe('exit with Zero', () => {
 
   it('plain daemon when off', async () => {
     mockStore.set('aureliaExitWithHeroic', false)
-    features('daemon.owner_pid')
     await load().runAureliaCommand(['list'])
 
     expect(spawnsOf('daemon')).toHaveLength(1)
@@ -205,17 +174,11 @@ describe('exit with Zero', () => {
   })
 
   it('drains an unlinked daemon despite session', async () => {
-    features('daemon.owner_pid')
     writeMarker()
     login()
     await load().stopAureliaDaemonOnExit()
 
     expect(spawnsOf('daemon', 'drain')).toHaveLength(1)
-  })
-
-  it('reports unsupported as undefined', async () => {
-    features()
-    await expect(load().getAureliaExitWithApp()).resolves.toBeUndefined()
   })
 })
 
@@ -232,6 +195,7 @@ describe('session-less settings', () => {
   })
 
   it('uses the daemon once logged in', async () => {
+    mockStore.set('aureliaExitWithHeroic', false)
     login()
     run.mockResolvedValue({
       stdout: '{"platform_switch_install":"play"}',

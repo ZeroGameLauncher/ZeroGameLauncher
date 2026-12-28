@@ -159,11 +159,6 @@ export interface AureliaLaunchOptionsResponse {
   launch_options: AureliaLaunchOption[]
 }
 
-/** Result of `aurelia capabilities --json`. */
-export interface AureliaFeaturesResponse {
-  features?: string[]
-}
-
 /** Result of `aurelia config linux-runtime --json`. */
 export interface AureliaLinuxRuntimeResponse {
   linux_runtime?: boolean
@@ -187,11 +182,6 @@ export interface AureliaLinuxRuntimeEvent {
   name: string
   percent?: number
   error?: string
-}
-
-/** Result of `aurelia capabilities <command> --json`. */
-export interface AureliaCapabilitiesResponse {
-  flags?: Array<{ long: string }>
 }
 
 /** One entry from `aurelia launch-targets <id> --json`. */
