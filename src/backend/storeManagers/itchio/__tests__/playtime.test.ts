@@ -1,10 +1,11 @@
 import ItchioLibraryManager from '../library'
 
 const mockCall = jest.fn<Promise<unknown>, [string, Record<string, unknown>]>()
-const mockGetClient = jest.fn<Promise<unknown>, []>()
+const mockGetClient = jest.fn<unknown, []>()
 const mockGetNodefault = jest.fn<number | undefined, [string]>()
 
 jest.mock('../butlerd', () => ({
+  keepButler: async (job: () => Promise<unknown>) => job(),
   getClient: () => mockGetClient()
 }))
 jest.mock('../electronStores', () => ({
@@ -43,7 +44,7 @@ function mockSecondsRun(secondsRun: number): void {
 
 beforeEach(() => {
   mockGetNodefault.mockReturnValue(42)
-  mockGetClient.mockResolvedValue({ call: mockCall })
+  mockGetClient.mockReturnValue({ call: mockCall })
 })
 
 describe('itch.io playtime', () => {
@@ -105,7 +106,7 @@ describe('itch.io playtime', () => {
   })
 
   it('swallows butlerd failures', async () => {
-    mockGetClient.mockRejectedValue(new Error('butlerd is not running'))
+    mockCall.mockRejectedValue(new Error('butlerd is not running'))
 
     await expect(playtime('itchio-7205')).resolves.toBeUndefined()
   })

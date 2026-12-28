@@ -1036,8 +1036,11 @@ class GlobalState extends PureComponent<Props> {
     check(gogConfigStore.has('userData'), async () => undefined)
     check(nileConfigStore.has('userData'), window.api.getAmazonUserInfo)
     check(zoomConfigStore.get('isLoggedIn', false), window.api.getZoomUserInfo)
-    // Also starts its helper again
-    check(itchioConfigStore.has('userData'), window.api.getItchioUserInfo)
+    // These two start a helper
+    check(
+      isStart && itchioConfigStore.has('userData'),
+      window.api.getItchioUserInfo
+    )
     check(
       isStart && steamSupported && steamConfigStore.get('isLoggedIn', false),
       async () => {

@@ -1,7 +1,7 @@
 /**
  * Minimal JSON-RPC 2.0 client for itch.io's butlerd daemon.
  *
- * butlerd is spawned as a long-lived child process; on startup it prints a
+ * butlerd runs only while there is something to do; on startup it prints a
  * single JSON line to stdout describing how to connect (TCP address, port,
  * shared secret). We then open a TCP socket, authenticate with
  * `Meta.Authenticate`, and exchange newline-terminated JSON-RPC messages.
@@ -34,9 +34,6 @@ interface ButlerdHandshake {
   tcp: { address: string }
 }
 
-/** Butler is ended when it had nothing to do for this long */
-const IDLE_MS = 60_000
-
 type PendingCall = {
   resolve: (value: unknown) => void
   reject: (err: Error) => void
@@ -50,7 +47,9 @@ export class ButlerdClient {
   private secret?: string
   private nextId = 1
   private starting?: Promise<void>
-  private idleTimer?: NodeJS.Timeout
+  /** Of the last butler. Two at once would share the database */
+  private ended: Promise<unknown> = Promise.resolve()
+  private jobs = 0
   private readonly pending = new Map<number, PendingCall>()
   private readonly handlers = new Map<string, Handler>()
 
@@ -60,11 +59,23 @@ export class ButlerdClient {
     private readonly userAgent: string
   ) {}
 
-  start(): Promise<void> {
-    this.starting ??= this.spawnAndConnect().catch((err: Error) => {
-      this.teardown(err)
-      throw err
-    })
+  /** Butler stays for the whole job, and ends with the last one */
+  async keep<T>(job: () => Promise<T>): Promise<T> {
+    this.jobs++
+    try {
+      return await job()
+    } finally {
+      if (--this.jobs === 0) this.stop()
+    }
+  }
+
+  private start(): Promise<void> {
+    this.starting ??= this.ended
+      .then(() => this.spawnAndConnect())
+      .catch((err: Error) => {
+        this.teardown(err)
+        throw err
+      })
     return this.starting
   }
 
@@ -92,6 +103,10 @@ export class ButlerdClient {
         { windowsHide: true }
       )
       this.daemon = daemon
+      this.ended = new Promise((ended) => {
+        daemon.once('exit', ended)
+        daemon.once('error', ended)
+      })
 
       daemon.stdout.setEncoding('utf8')
       daemon.stdout.on(
@@ -220,7 +235,6 @@ export class ButlerdClient {
     const call = id !== undefined && this.pending.get(id)
     if (!call) return
     this.pending.delete(id)
-    this.stopWhenIdle()
     if (error) {
       call.reject(new Error(`butlerd error ${error.code}: ${error.message}`))
     } else {
@@ -258,17 +272,18 @@ export class ButlerdClient {
   }
 
   /**
-   * Send a JSON-RPC request and await its result. Subscribe to long-running
+   * Send a JSON-RPC request and await its result. Starts butler if needed, so
+   * several calls in a row belong into `keep()`. Subscribe to long-running
    * notifications via `on()` *before* issuing requests that emit them.
    */
   async call<T = unknown>(method: string, params: unknown = {}): Promise<T> {
-    // It may have been idle for too long since the last one
-    await this.start()
-    return this.request<T>(method, params)
+    return this.keep(async () => {
+      await this.start()
+      return this.request<T>(method, params)
+    })
   }
 
   private request<T>(method: string, params: unknown): Promise<T> {
-    clearTimeout(this.idleTimer)
     const id = this.nextId++
     return new Promise<T>((resolve, reject) => {
       this.pending.set(id, {
@@ -288,12 +303,6 @@ export class ButlerdClient {
     return () => this.handlers.delete(method)
   }
 
-  private stopWhenIdle(): void {
-    if (this.pending.size) return
-    clearTimeout(this.idleTimer)
-    this.idleTimer = setTimeout(() => this.stop(), IDLE_MS)
-  }
-
   stop(): void {
     this.teardown(new Error('butlerd client stopped'))
   }
@@ -301,10 +310,10 @@ export class ButlerdClient {
   private teardown(reason: Error): void {
     for (const { reject } of this.pending.values()) reject(reason)
     this.pending.clear()
-    clearTimeout(this.idleTimer)
     this.socket?.destroy()
     this.socket = undefined
-    this.daemon?.kill()
+    // The next one waits for its end, so it must not be able to refuse
+    this.daemon?.kill('SIGKILL')
     this.daemon = undefined
     this.secret = undefined
     this.starting = undefined
@@ -314,8 +323,8 @@ export class ButlerdClient {
 let singleton: ButlerdClient | undefined
 let singletonBin: string | undefined
 
-/** The connected client. Starts the daemon on first use. */
-export async function getClient(): Promise<ButlerdClient> {
+/** Butler itself only starts with the first call */
+export function getClient(): ButlerdClient {
   const { dir, bin } = getHelperBin('butler')
   const butlerBin = join(dir, bin)
   if (singletonBin !== butlerBin) {
@@ -328,6 +337,9 @@ export async function getClient(): Promise<ButlerdClient> {
     )
     singletonBin = butlerBin
   }
-  await singleton!.start()
   return singleton!
 }
+
+/** For jobs with several calls, so that butler starts only once */
+export const keepButler = async <T>(job: () => Promise<T>): Promise<T> =>
+  getClient().keep(job)

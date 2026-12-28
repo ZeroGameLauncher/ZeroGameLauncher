@@ -64,7 +64,7 @@ async function loginWith(
   params: unknown
 ): Promise<LoginResult> {
   try {
-    const client = await getClient()
+    const client = getClient()
     const { profile } = await client.call<ProfileResult>(method, params)
     const user = saveProfile(profile)
     logInfo(`itch.io login succeeded as ${user.username}`, LogPrefix.Itchio)
@@ -150,7 +150,7 @@ export class ItchioUser {
     const profileId = configStore.get_nodefault('profileId')
     if (profileId !== undefined) {
       try {
-        const client = await getClient()
+        const client = getClient()
         await client.call('Profile.Forget', { profileId })
       } catch (err) {
         logWarning(
@@ -178,7 +178,7 @@ export class ItchioUser {
     if (cached && profileId !== undefined) {
       // Best-effort refresh; failures don't invalidate the local cache.
       try {
-        const client = await getClient()
+        const client = getClient()
         const { profile } = await client.call<ProfileResult>(
           'Profile.UseSavedLogin',
           { profileId }
@@ -200,7 +200,7 @@ export class ItchioUser {
 
     // No cache: ask butlerd if any profile was saved out of band.
     try {
-      const client = await getClient()
+      const client = getClient()
       const { profiles } = await client.call<ProfileListResult>('Profile.List')
       if (profiles.length > 0) return saveProfile(profiles[0])
     } catch (err) {

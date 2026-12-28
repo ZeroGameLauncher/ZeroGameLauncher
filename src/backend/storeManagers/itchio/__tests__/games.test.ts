@@ -49,7 +49,8 @@ const mockButler: Record<string, (params: Params) => unknown> = {
 }
 
 jest.mock('../butlerd', () => ({
-  getClient: async () => ({
+  keepButler: async (job: () => Promise<unknown>) => job(),
+  getClient: () => ({
     call: async (method: string, params: Params = {}) => {
       mockCalls.push(`${method} ${params.caveId ?? ''}`.trim())
       return mockButler[method](params)

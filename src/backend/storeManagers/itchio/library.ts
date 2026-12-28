@@ -22,7 +22,7 @@ import {
 } from 'backend/logger'
 import { sendFrontendMessage } from 'backend/ipc'
 
-import { getClient, type ButlerdClient } from './butlerd'
+import { getClient, keepButler, type ButlerdClient } from './butlerd'
 import { configStore, libraryStore } from './electronStores'
 import { itchioConfigPath } from './constants'
 import { ItchioUser } from './user'
@@ -163,7 +163,7 @@ async function initItchioLibraryManager(): Promise<void> {
     return
   }
   try {
-    await refresh()
+    await keepButler(refresh)
   } catch (err) {
     logError(
       ['itch.io initial library refresh failed:', (err as Error).message],
@@ -318,7 +318,10 @@ async function fetchCollectionGames(
 }
 
 // Adds a game to the itch.io collection the library syncs, creating it if needed.
-export async function addGameToCatalog(appName: string): Promise<ExecResult> {
+export const addGameToCatalog = async (appName: string) =>
+  keepButler(async () => addToCatalog(appName))
+
+async function addToCatalog(appName: string): Promise<ExecResult> {
   const gameId = gameIdFromAppName(appName)
   const profileId = configStore.get_nodefault('profileId')
 
@@ -330,7 +333,7 @@ export async function addGameToCatalog(appName: string): Promise<ExecResult> {
   }
 
   try {
-    const client = await getClient()
+    const client = getClient()
     const [catalog] = await fetchCatalogs(client, profileId)
 
     if (catalog) {
@@ -370,7 +373,7 @@ async function refresh(): Promise<ExecResult | null> {
 
   const choice = () => String(configStore.get_nodefault('chosenCollections'))
   const choiceBefore = choice()
-  const client = await getClient()
+  const client = getClient()
   const ownedGames = await fetchOwnedKeyGames(client, profileId)
 
   // Best effort: a failing source keeps the games it had before.
@@ -464,7 +467,7 @@ async function getItchioPlaytime(appName: string): Promise<number | undefined> {
   }
 
   try {
-    const client = await getClient()
+    const client = getClient()
     const result = await client.call<ItchioGameInteractionResult>(
       'Fetch.GameInteraction',
       { profileId, gameId, fresh: true }
@@ -576,7 +579,7 @@ async function fetchInstallInfo(
   if (gameId === undefined) return undefined
 
   try {
-    const client = await getClient()
+    const client = getClient()
     const profileId = configStore.get_nodefault('profileId')
     // `compatible: true` would drop windows uploads on macOS/linux,
     // exactly what Zero offers via Wine, so always fetch the full list.
@@ -627,7 +630,7 @@ async function fetchInstallInfo(
 // platform. Must satisfy the LibraryManager contract, third arg is
 // fixed by Zero, not customisable here.
 const getInstallInfo = (appName: string, installPlatform: InstallPlatform) =>
-  fetchInstallInfo(appName, installPlatform, false)
+  keepButler(async () => fetchInstallInfo(appName, installPlatform, false))
 
 // Strict: only returns an upload that advertises the requested platform.
 // Used by `install()` so the user's platform choice is honoured exactly.
@@ -635,7 +638,9 @@ export function getStrictInstallInfo(
   appName: string,
   installPlatform: InstallPlatform
 ): Promise<ItchioInstallInfo | undefined> {
-  return fetchInstallInfo(appName, installPlatform, true)
+  return keepButler(async () =>
+    fetchInstallInfo(appName, installPlatform, true)
+  )
 }
 
 interface CheckUpdateGameUpdate {
@@ -658,7 +663,7 @@ async function listUpdateableGames(): Promise<string[]> {
   if (appByCave.size === 0) return []
 
   try {
-    const client = await getClient()
+    const client = getClient()
     const result = await client.call<CheckUpdateResult>('CheckUpdate', {
       caveIds: Array.from(appByCave.keys()),
       verbose: false
@@ -715,7 +720,7 @@ export function installState(appName: string, state: boolean): void {
 // class binds them to the class-based store-manager contract.
 export default class ItchioLibraryManager implements LibraryManager {
   init = initItchioLibraryManager
-  refresh = refresh
+  refresh = async () => keepButler(refresh)
   getGameInfo = getGameInfo
   getInstallInfo = getInstallInfo
   listUpdateableGames = listUpdateableGames

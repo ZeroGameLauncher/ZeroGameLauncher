@@ -9,7 +9,8 @@ const mockLibrarySet = jest.fn<void, [string, unknown]>()
 let mockConfig: Record<string, unknown> = {}
 
 jest.mock('../butlerd', () => ({
-  getClient: () => Promise.resolve({ call: mockCall })
+  keepButler: async (job: () => Promise<unknown>) => job(),
+  getClient: () => ({ call: mockCall })
 }))
 jest.mock('../electronStores', () => ({
   configStore: {

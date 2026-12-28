@@ -52,7 +52,7 @@ import { getMainWindow } from 'backend/main_window'
 import { addShortcuts, removeShortcuts } from 'backend/shortcuts/shortcuts'
 import { removeNonSteamGame } from 'backend/shortcuts/nonesteamgame/nonesteamgame'
 
-import { getClient } from './butlerd'
+import { getClient, keepButler, type ButlerdClient } from './butlerd'
 import {
   butlerdPlatformKey,
   changeGameInstallPath,
@@ -193,7 +193,7 @@ function ensureGameWrapperFolder(
 }
 
 async function ensureInstallLocationId(path: string): Promise<string> {
-  const client = await getClient()
+  const client = getClient()
   const list = await client.call<InstallLocationsListResult>(
     'Install.Locations.List'
   )
@@ -421,6 +421,13 @@ export default class ItchioGame implements Game {
     path: string,
     platform: InstallPlatform
   ): Promise<ExecResult> {
+    return keepButler(async () => this.adoptOrRecord(path, platform))
+  }
+
+  private async adoptOrRecord(
+    path: string,
+    platform: InstallPlatform
+  ): Promise<ExecResult> {
     const info = getItchioLibraryGameInfo(this.appName)
     if (!info) {
       return execFailure(`Unknown itch.io app ${this.appName}`)
@@ -480,7 +487,11 @@ export default class ItchioGame implements Game {
     return { stdout: 'done', stderr: '' }
   }
 
-  async install({
+  async install(args: InstallArgs): Promise<InstallResult> {
+    return keepButler(async () => this.download(args))
+  }
+
+  private async download({
     path,
     platformToInstall
   }: InstallArgs): Promise<InstallResult> {
@@ -511,7 +522,7 @@ export default class ItchioGame implements Game {
       logInfo(headline, LogPrefix.Itchio)
       installLogWriter.logInfo(headline)
 
-      const client = await getClient()
+      const client = getClient()
 
       const numericGameId = gameIdFromAppName(this.appName)
       if (numericGameId !== undefined) {
@@ -645,7 +656,7 @@ export default class ItchioGame implements Game {
     await changeGameInstallPath(this.appName, movedPath)
 
     // Offline it happens before the next update
-    await this.findCave().catch((err) =>
+    await keepButler(async () => this.findCave()).catch((err) =>
       warn(
         `itch.io moveInstall(${this.appName}): could not follow the move:`,
         err
@@ -659,7 +670,9 @@ export default class ItchioGame implements Game {
     if (!cached?.is_installed) {
       return execFailure(`${this.appName} is not installed`)
     }
-    const result = await this.performCaveOperation('reinstall', 'installing')
+    const result = await keepButler(async () =>
+      this.performCaveOperation('reinstall', 'installing')
+    )
     return result.status === 'error'
       ? execFailure(result.error ?? 'Repair failed')
       : { stdout: '', stderr: '', abort: result.status === 'abort' }
@@ -671,6 +684,10 @@ export default class ItchioGame implements Game {
   }
 
   async uninstall(): Promise<ExecResult> {
+    return keepButler(async () => this.removeCave())
+  }
+
+  private async removeCave(): Promise<ExecResult> {
     const removeFromLibrary = async () => {
       await removeShortcuts(this)
       await removeNonSteamGame(this)
@@ -688,7 +705,7 @@ export default class ItchioGame implements Game {
         await removeFromLibrary()
         return { stdout: 'no cave', stderr: '' }
       }
-      const client = await getClient()
+      const client = getClient()
       await client.call('Uninstall.Perform', { caveId, hard: true })
       if (installPath) removeEmptyWrapper(dirname(installPath))
       await removeFromLibrary()
@@ -707,7 +724,9 @@ export default class ItchioGame implements Game {
     if (!cached?.is_installed) {
       return { status: 'error', error: `${this.appName} is not installed` }
     }
-    return this.performCaveOperation('update', 'updating')
+    return keepButler(async () =>
+      this.performCaveOperation('update', 'updating')
+    )
   }
 
   async forceUninstall(): Promise<void> {
@@ -741,7 +760,7 @@ export default class ItchioGame implements Game {
   // whose install folder still exists on disk, and only clear caves whose
   // folder is actually gone.
   private async adoptOrClearExistingCaves(
-    client: Awaited<ReturnType<typeof getClient>>,
+    client: ButlerdClient,
     gameId: number,
     installInfo: ItchioInstallInfo,
     platform: InstallPlatform
@@ -789,7 +808,7 @@ export default class ItchioGame implements Game {
 
   /** Installs, updates or repairs through butlerd's queue */
   private async runInstallQueue(
-    client: Awaited<ReturnType<typeof getClient>>,
+    client: ButlerdClient,
     action: 'installing' | 'updating',
     logWriter: LogWriter,
     params: Record<string, unknown>
@@ -842,7 +861,7 @@ export default class ItchioGame implements Game {
     if (gameId === undefined) return false
 
     try {
-      const client = await getClient()
+      const client = getClient()
       await ensureInstallLocationId(dirname(path))
 
       // The scan ends with a ConfirmImport server->client request; without a
@@ -904,7 +923,7 @@ export default class ItchioGame implements Game {
   // `is_installed: true` but empty install info / no caveId, which breaks
   // launch and uninstall after a restart.
   private async persistInstalledCave(
-    client: Awaited<ReturnType<typeof getClient>>,
+    client: ButlerdClient,
     caveId: string,
     fallbackInstallFolder: string,
     installInfo: ItchioInstallInfo,
@@ -975,7 +994,7 @@ export default class ItchioGame implements Game {
     const folder = info?.install?.install_path
     if (!info?.caveId || !folder) return info?.caveId
 
-    const client = await getClient()
+    const client = getClient()
     const { cave } = await client.call<FetchCaveResult>('Fetch.Cave', {
       caveId: info.caveId
     })
@@ -1032,7 +1051,7 @@ export default class ItchioGame implements Game {
           error: `butler did not install ${this.appName}; reinstall it instead`
         }
       }
-      const client = await getClient()
+      const client = getClient()
       const { cave } = await client.call<FetchCaveResult>('Fetch.Cave', {
         caveId
       })
