@@ -17,7 +17,7 @@ import { toolsPath } from 'backend/constants/paths'
 import { wineDownloaderInfoStore } from 'backend/wine/manager'
 
 const DXMT = {
-  getLatest: () => {
+  getLatest: async () => {
     if (!isOnline()) {
       logWarning(
         'App offline, skipping possible DXMT update.',
@@ -32,7 +32,11 @@ const DXMT = {
       os: 'darwin'
     }
 
-    return installOrUpdateTool(tool)
+    try {
+      await installOrUpdateTool(tool)
+    } catch (error) {
+      logError(['Could not update DXMT:', error], LogPrefix.ToolInstaller)
+    }
   },
   copyWineAndConfigure: async (
     versionInfo: WineVersionInfo,
