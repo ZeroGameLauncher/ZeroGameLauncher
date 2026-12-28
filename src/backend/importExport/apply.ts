@@ -2,7 +2,6 @@ import AdmZip from 'adm-zip'
 import {
   existsSync,
   mkdirSync,
-  readFileSync,
   readdirSync,
   rmSync,
   writeFileSync
@@ -29,22 +28,10 @@ import type {
 } from 'common/types'
 import { LegendaryUser } from 'backend/storeManagers/legendary/user'
 import { NileUser } from 'backend/storeManagers/nile/user'
-import { configStore as gogConfigStore } from 'backend/storeManagers/gog/electronStores'
-import {
-  configStore as zoomConfigStore,
-  zoomConfigPath
-} from 'backend/storeManagers/zoom/electronStores'
-import {
-  configStore as itchioConfigStore,
-  libraryStore as itchioLibraryStore
-} from 'backend/storeManagers/itchio/electronStores'
-import { itchioStoreConfigPath } from 'backend/storeManagers/itchio/constants'
+import { libraryStore as itchioLibraryStore } from 'backend/storeManagers/itchio/electronStores'
 import { legendaryInstalled } from 'backend/storeManagers/legendary/constants'
 import { nileInstalled } from 'backend/storeManagers/nile/constants'
-import {
-  gogConfigPath,
-  gogInstalledConfigPath
-} from 'backend/storeManagers/gog/constants'
+import { gogInstalledConfigPath } from 'backend/storeManagers/gog/constants'
 import { sideloadLibraryPath } from 'backend/storeManagers/sideload/electronStores'
 import { libraryManagerMap } from 'backend/storeManagers'
 import { addToQueue } from 'backend/downloadmanager/downloadqueue'
@@ -63,6 +50,7 @@ import { GlobalConfig } from 'backend/config'
 import { GameConfig } from 'backend/game_config'
 
 import { exportBackup } from './export'
+import { STORE_FILES } from './files'
 import { isBackupManifest } from './validate'
 import { BACKUP_FORMAT_VERSION, BACKUP_PATHS, readZipJson } from './constants'
 import {
@@ -129,39 +117,6 @@ function writeFolder(zip: AdmZip, zipPrefix: string, destDir: string): number {
     written++
   }
   return written
-}
-
-interface InMemoryStoreShim {
-  set(key: string, value: unknown): void
-  clear(): void
-}
-
-function syncElectronStoreFromDisk(
-  store: InMemoryStoreShim,
-  filePath: string,
-  warnings: string[],
-  label: string,
-  clearWhenMissing = false
-): void {
-  if (!existsSync(filePath)) {
-    if (clearWhenMissing) store.clear()
-    return
-  }
-  try {
-    const raw = readFileSync(filePath, 'utf-8')
-    const parsed = JSON.parse(raw) as Record<string, unknown>
-    // electron-store keeps an in-memory copy that doesn't see external file
-    // writes. Re-push every key so live code sees the restored state without
-    // waiting for a Zero restart.
-    store.clear()
-    for (const [key, value] of Object.entries(parsed)) {
-      store.set(key, value)
-    }
-  } catch (err) {
-    warnings.push(
-      `Could not refresh ${label} credentials in memory: ${String(err)}`
-    )
-  }
 }
 
 async function writePreApplySnapshot(
@@ -340,13 +295,10 @@ async function applyCredentials(
   }
 
   let wrote = 0
-  for (const runner of Object.keys(libraryManagerMap) as Runner[]) {
-    const { credentials } = libraryManagerMap[runner].getBackupPaths()
-    if (credentials.length === 0 || !includeRunner(runner)) continue
-    for (const file of credentials) {
-      ensureDir(dirname(file.source()))
-      if (writeEntry(zip, file.destInZip, file.source(), credentialOpts))
-        wrote++
+  for (const [runner, { credentials }] of Object.entries(STORE_FILES)) {
+    if (!includeRunner(runner as Runner)) continue
+    for (const [source, destInZip] of credentials) {
+      if (writeEntry(zip, destInZip, source, credentialOpts)) wrote++
     }
   }
 
@@ -361,15 +313,6 @@ async function applyCredentials(
     if (includeRunner('nile')) await NileUser.getUserData()
   } catch (err) {
     warnings.push(`Could not mirror Nile credentials: ${String(err)}`)
-  }
-  for (const [runner, store, path, label] of [
-    ['gog', gogConfigStore, gogConfigPath, 'GOG'],
-    ['zoom', zoomConfigStore, zoomConfigPath, 'Zoom'],
-    ['itchio', itchioConfigStore, itchioStoreConfigPath, 'itch.io']
-  ] as const) {
-    if (includeRunner(runner)) {
-      syncElectronStoreFromDisk(store, path, warnings, label, restore)
-    }
   }
 
   return {
@@ -427,7 +370,6 @@ function applyLibraryCache(
   restore = false
 ): BackupApplyStageResult {
   const overrides = overridesOf(options)
-  const restoreOpts: WriteEntryOptions = { removeIfMissing: restore }
 
   /** Writes a file of the backup after `patch` changed its content */
   const writePatched = <T>(
@@ -514,17 +456,10 @@ function applyLibraryCache(
     })
   )
 
-  for (const runner of Object.keys(libraryManagerMap) as Runner[]) {
-    // itch.io's library file is patched above (installed games live in the
-    // same file as the library), so don't overwrite it with the raw entry.
-    if (runner === 'itchio') continue
-    const { libraryCache } = libraryManagerMap[runner].getBackupPaths()
-    for (const file of libraryCache) {
-      if (file.kind === 'dir') {
-        writeFolder(zip, file.destInZip, file.source())
-      } else {
-        writeEntry(zip, file.destInZip, file.source(), restoreOpts)
-      }
+  for (const { libraryCache } of Object.values(STORE_FILES)) {
+    for (const [source, destInZip] of libraryCache) {
+      if (destInZip.endsWith('/')) writeFolder(zip, destInZip, source)
+      else writeEntry(zip, destInZip, source, { removeIfMissing: restore })
     }
   }
 

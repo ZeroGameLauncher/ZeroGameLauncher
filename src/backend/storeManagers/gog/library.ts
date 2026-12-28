@@ -63,18 +63,9 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { unzipSync } from 'node:zlib'
 import { readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { checkForRedistUpdates } from './redist'
-import {
-  gogConfigPath,
-  gogInstalledConfigPath,
-  gogdlAuthConfig,
-  gogdlConfigPath
-} from './constants'
-import { BACKUP_PATHS, countInFile } from 'backend/importExport/constants'
+import { gogdlAuthConfig, gogdlConfigPath } from './constants'
 import GOGGame from './games'
-import type {
-  LibraryManager,
-  RunnerBackupPaths
-} from 'common/types/game_manager'
+import type { LibraryManager } from 'common/types/game_manager'
 import { readdir } from 'fs/promises'
 import { statSync } from 'fs'
 
@@ -1188,35 +1179,5 @@ export default class GOGLibraryManager implements LibraryManager {
         )
       })
       .map(({ name }) => name)
-  }
-
-  getBackupPaths(): RunnerBackupPaths {
-    return {
-      credentials: [
-        {
-          source: () => gogConfigPath,
-          destInZip: BACKUP_PATHS.credentials.gogConfig
-        },
-        {
-          // gogdl reads tokens directly from auth.json via `gogdl auth`.
-          // Without it, a restored config.json says isLoggedIn=true but every
-          // call fails because gogdl has no access/refresh token to use.
-          source: () => gogdlAuthConfig,
-          destInZip: BACKUP_PATHS.credentials.gogAuth
-        }
-      ],
-      libraryCache: [
-        {
-          source: () => libraryStore.path,
-          destInZip: BACKUP_PATHS.libraryCache.gogLibrary
-        }
-      ],
-      installedGames: {
-        source: () => gogInstalledConfigPath,
-        destInZip: BACKUP_PATHS.libraryCache.gogInstalled,
-        countGames: () =>
-          countInFile(gogInstalledConfigPath, (data) => data.installed)
-      }
-    }
   }
 }

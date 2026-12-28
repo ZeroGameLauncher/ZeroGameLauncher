@@ -4,7 +4,7 @@ import {
   InstallInfo,
   InstallPlatform
 } from 'common/types'
-import { LibraryManager, RunnerBackupPaths } from 'common/types/game_manager'
+import { LibraryManager } from 'common/types/game_manager'
 import { logError, LogPrefix } from 'backend/logger'
 import { HumbleBundleUser } from './user'
 import HumbleBundleGame from './games'
@@ -20,11 +20,6 @@ import {
 export default class HumbleBundleLibraryManager implements LibraryManager {
   async init(): Promise<void> {
     loadState()
-  }
-
-  getBackupPaths(): RunnerBackupPaths {
-    // Login lives in session cookies
-    return { credentials: [], libraryCache: [] }
   }
 
   getGame(id: string): HumbleBundleGame {

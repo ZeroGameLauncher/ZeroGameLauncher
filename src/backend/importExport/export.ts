@@ -1,11 +1,11 @@
 import { app } from 'electron'
-import { readFileSync, statSync } from 'graceful-fs'
+import { statSync } from 'graceful-fs'
 import { posix } from 'path'
 import AdmZip from 'adm-zip'
 
 import { logError, logInfo, LogPrefix } from 'backend/logger'
 import { configStore, tsStore } from 'backend/constants/key_value_stores'
-import { libraryManagerMap } from 'backend/storeManagers'
+import { sideloadLibraryPath } from 'backend/storeManagers/sideload/electronStores'
 import type { Runner } from 'common/types'
 import type {
   BackupManifest,
@@ -16,9 +16,11 @@ import type {
 import {
   BACKUP_FORMAT_VERSION,
   BACKUP_PATHS,
+  countInFile,
   emptyCounts,
   toBackupPlatform
 } from './constants'
+import { STORE_FILES } from './files'
 import { sourcePaths, countPlaytimeGames } from './paths'
 
 function addFileIfExists(
@@ -46,17 +48,6 @@ function addFolderIfExists(
 const addJson = (zip: AdmZip, destInZip: string, content: unknown) =>
   zip.addFile(destInZip, Buffer.from(JSON.stringify(content, null, 2), 'utf-8'))
 
-function countInstalledWineVersions(): number {
-  try {
-    const { 'wine-releases': releases } = JSON.parse(
-      readFileSync(sourcePaths.wine.infoStore(), 'utf-8')
-    ) as { 'wine-releases'?: { isInstalled?: boolean }[] }
-    return releases?.filter((release) => release?.isInstalled).length ?? 0
-  } catch {
-    return 0
-  }
-}
-
 export async function exportBackup(
   options: BackupExportOptions
 ): Promise<BackupExportResult> {
@@ -72,6 +63,8 @@ export async function exportBackup(
     counts: emptyCounts()
   }
 
+  const { counts } = manifest
+
   try {
     if (stages.includes('globalSettings')) {
       addFileIfExists(
@@ -79,7 +72,7 @@ export async function exportBackup(
         sourcePaths.globalConfig(),
         BACKUP_PATHS.globalSettings.config
       )
-      manifest.counts.fixesIncluded =
+      counts.fixesIncluded =
         addFolderIfExists(
           zip,
           sourcePaths.fixesDir(),
@@ -87,7 +80,7 @@ export async function exportBackup(
         ) > 0
       const themesDir = sourcePaths.customThemesDir()
       if (themesDir) {
-        manifest.counts.themesIncluded =
+        counts.themesIncluded =
           addFolderIfExists(
             zip,
             themesDir,
@@ -102,7 +95,7 @@ export async function exportBackup(
         sourcePaths.gamesConfigDir(),
         BACKUP_PATHS.perGameSettings.dir
       )
-      manifest.counts.perGameSettings = zip
+      counts.perGameSettings = zip
         .getEntries()
         .filter(({ entryName }) =>
           /^[^/]+\.json$/.test(
@@ -114,85 +107,69 @@ export async function exportBackup(
     if (stages.includes('playtime')) {
       const timestamps = tsStore.raw_store
       addJson(zip, BACKUP_PATHS.playtime.file, timestamps)
-      manifest.counts.playtimeGames = countPlaytimeGames(timestamps)
+      counts.playtimeGames = countPlaytimeGames(timestamps)
     }
 
-    const runners = Object.keys(libraryManagerMap) as Runner[]
+    const stores = Object.entries(STORE_FILES) as [
+      Runner,
+      (typeof STORE_FILES)[Runner] & object
+    ][]
 
     if (stages.includes('credentials')) {
-      for (const runner of runners) {
-        const { credentials } = libraryManagerMap[runner].getBackupPaths()
-        if (credentials.length === 0) continue
-        let loggedIn = false
-        for (const file of credentials) {
-          const added = addFileIfExists(zip, file.source(), file.destInZip)
-          if (added && file.indicatesLogin !== false) loggedIn = true
-        }
-        manifest.counts.credentials[runner] = loggedIn
+      for (const [runner, { credentials }] of stores) {
+        const [isLoggedIn] = credentials.map((file) =>
+          addFileIfExists(zip, ...file)
+        )
+        counts.credentials[runner] = isLoggedIn
       }
     }
 
     if (stages.includes('libraryCache')) {
-      for (const runner of runners) {
-        const { libraryCache, installedGames } =
-          libraryManagerMap[runner].getBackupPaths()
-        for (const file of libraryCache) {
-          if (file.kind === 'dir') {
-            addFolderIfExists(zip, file.source(), file.destInZip)
-          } else {
-            addFileIfExists(zip, file.source(), file.destInZip)
-          }
+      for (const [runner, { libraryCache, installed }] of stores) {
+        for (const [source, destInZip] of libraryCache) {
+          const add = destInZip.endsWith('/')
+            ? addFolderIfExists
+            : addFileIfExists
+          add(zip, source, destInZip)
         }
-        if (installedGames) {
-          // Some managers (itch.io) keep installed state in the same file as
-          // the library cache, so only add it once but still report the count.
-          const alreadyAdded = !!zip.getEntry(installedGames.destInZip)
-          if (
-            alreadyAdded ||
-            addFileIfExists(
-              zip,
-              installedGames.source(),
-              installedGames.destInZip
-            )
-          ) {
-            manifest.counts.installedGames[runner] = installedGames.countGames()
-          }
+        if (!installed) continue
+        const [source, destInZip, getList] = installed
+        if (addFileIfExists(zip, source, destInZip)) {
+          counts.installedGames[runner] = countInFile(source, getList)
         }
       }
     }
 
     if (stages.includes('sideloadLibrary')) {
-      for (const runner of runners) {
-        const { sideloadLibrary } = libraryManagerMap[runner].getBackupPaths()
-        if (!sideloadLibrary) continue
-        if (
-          addFileIfExists(
-            zip,
-            sideloadLibrary.source(),
-            sideloadLibrary.destInZip
-          )
-        ) {
-          manifest.counts.sideloadGames = sideloadLibrary.countGames()
-          manifest.counts.installedGames[runner] = manifest.counts.sideloadGames
-        }
+      const destInZip = BACKUP_PATHS.sideloadLibrary.library
+      if (addFileIfExists(zip, sideloadLibraryPath, destInZip)) {
+        counts.sideloadGames = countInFile(
+          sideloadLibraryPath,
+          (data) => data.games
+        )
+        counts.installedGames.sideload = counts.sideloadGames
       }
     }
 
     if (stages.includes('categories')) {
       const categories = configStore.get('games.customCategories', {})
       addJson(zip, BACKUP_PATHS.categories.file, categories)
-      manifest.counts.categories = Object.keys(categories).length
+      counts.categories = Object.keys(categories).length
     }
 
     if (stages.includes('wineMetadata')) {
       if (
         addFileIfExists(
           zip,
-          sourcePaths.wine.infoStore(),
+          sourcePaths.wineInfo(),
           BACKUP_PATHS.wineMetadata.store
         )
       ) {
-        manifest.counts.wineVersions = countInstalledWineVersions()
+        counts.wineVersions = countInFile(sourcePaths.wineInfo(), (data) =>
+          data['wine-releases']?.filter(
+            (release: { isInstalled?: boolean }) => release?.isInstalled
+          )
+        )
       }
     }
 

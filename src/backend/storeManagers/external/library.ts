@@ -1,8 +1,5 @@
 import type { GameInfo, LaunchOption } from 'common/types'
-import type {
-  LibraryManager,
-  RunnerBackupPaths
-} from 'common/types/game_manager'
+import type { LibraryManager } from 'common/types/game_manager'
 import type { ExternalRunner } from 'common/utils'
 import { isWindows } from 'backend/constants/environment'
 import { sendFrontendMessage } from 'backend/ipc'
@@ -102,8 +99,4 @@ export default class ExternalLibraryManager implements LibraryManager {
   listUpdateableGames = async () => []
   getInstallInfo = async () => undefined
   changeGameInstallPath = async () => {}
-  getBackupPaths = (): RunnerBackupPaths => ({
-    credentials: [],
-    libraryCache: []
-  })
 }

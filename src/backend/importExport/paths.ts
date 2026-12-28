@@ -19,9 +19,7 @@ export const sourcePaths = {
       ? customThemesPath
       : undefined
   },
-  wine: {
-    infoStore: () => join(storeDir(), 'wine-downloader-info.json')
-  }
+  wineInfo: () => join(storeDir(), 'wine-downloader-info.json')
 }
 
 type HistoryData = Record<string, unknown>

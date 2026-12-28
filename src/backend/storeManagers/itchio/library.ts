@@ -8,11 +8,7 @@ import {
   ItchioInstallInfo,
   ItchioUpload
 } from 'common/types/itchio'
-import {
-  Game,
-  LibraryManager,
-  RunnerBackupPaths
-} from 'common/types/game_manager'
+import { Game, LibraryManager } from 'common/types/game_manager'
 
 import { mkdirSync } from 'graceful-fs'
 import { join, relative } from 'path'
@@ -24,16 +20,11 @@ import {
   logInfo,
   logWarning
 } from 'backend/logger'
-import { BACKUP_PATHS, countInFile } from 'backend/importExport/constants'
 import { sendFrontendMessage } from 'backend/ipc'
 
 import { getClient, type ButlerdClient } from './butlerd'
 import { configStore, libraryStore } from './electronStores'
-import {
-  butlerDbPath,
-  itchioConfigPath,
-  itchioStoreConfigPath
-} from './constants'
+import { itchioConfigPath } from './constants'
 import { ItchioUser } from './user'
 import ItchioGameManager from './games'
 
@@ -733,40 +724,5 @@ export default class ItchioLibraryManager implements LibraryManager {
 
   getGame(id: string): Game {
     return new ItchioGameManager(id)
-  }
-
-  getBackupPaths(): RunnerBackupPaths {
-    return {
-      credentials: [
-        {
-          source: () => itchioStoreConfigPath,
-          destInZip: BACKUP_PATHS.credentials.itchioConfig
-        },
-        {
-          // butlerd keeps the authenticated profile (the API token lives in
-          // its sqlite db), so restoring the config alone is not enough to
-          // keep the user logged in.
-          source: () => butlerDbPath,
-          destInZip: BACKUP_PATHS.credentials.itchioButlerDb,
-          indicatesLogin: false
-        }
-      ],
-      libraryCache: [
-        {
-          source: () => libraryStore.path,
-          destInZip: BACKUP_PATHS.libraryCache.itchioLibrary
-        }
-      ],
-      installedGames: {
-        // itch.io records installed state in the same library file, so reuse
-        // the entry that is already in the archive and just report a count.
-        source: () => libraryStore.path,
-        destInZip: BACKUP_PATHS.libraryCache.itchioLibrary,
-        countGames: () =>
-          countInFile(libraryStore.path, (data) =>
-            data.library?.filter((game: GameInfo) => game?.is_installed)
-          )
-      }
-    }
   }
 }

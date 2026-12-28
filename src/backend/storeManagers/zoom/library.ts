@@ -25,16 +25,13 @@ import {
   libraryStore,
   installedGamesStore,
   configStore,
-  apiUrl,
-  tokenPath,
-  zoomConfigPath
+  apiUrl
 } from './electronStores'
 import { isOnline } from '../../online_monitor'
 import { httpStatus } from 'backend/utils/text'
 import { installerLookupError, withInstallPath } from './helpers'
 import { isInstallableZoomFile, zoomFilesBytes } from 'common/zoomFiles'
-import { LibraryManager, RunnerBackupPaths } from 'common/types/game_manager'
-import { BACKUP_PATHS } from 'backend/importExport/constants'
+import { LibraryManager } from 'common/types/game_manager'
 
 const library: Map<string, GameInfo> = new Map()
 const installedGames: Map<string, InstalledInfo> = new Map()
@@ -333,27 +330,5 @@ export default class ZoomLibraryManager implements LibraryManager {
         .map((other) => (other.app_name === appName ? game : other))
     )
     sendFrontendMessage('pushGameToLibrary', game)
-  }
-
-  getBackupPaths(): RunnerBackupPaths {
-    return {
-      credentials: [
-        {
-          source: () => zoomConfigPath,
-          destInZip: BACKUP_PATHS.credentials.zoomConfig
-        },
-        {
-          source: () => tokenPath,
-          destInZip: BACKUP_PATHS.credentials.zoomToken,
-          indicatesLogin: false
-        }
-      ],
-      libraryCache: [
-        {
-          source: () => libraryStore.path,
-          destInZip: BACKUP_PATHS.libraryCache.zoomLibrary
-        }
-      ]
-    }
   }
 }

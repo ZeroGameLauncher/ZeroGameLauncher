@@ -3,6 +3,7 @@ import { tmpdir } from 'os'
 import { dirname, join } from 'path'
 import AdmZip from 'adm-zip'
 
+jest.mock('electron-store')
 jest.mock('backend/logger', () => ({
   logInfo: jest.fn(),
   logWarning: jest.fn(),
@@ -58,72 +59,10 @@ jest.mock('backend/constants/key_value_stores', () => ({
   tsStore: { raw_store: mockTimestamps }
 }))
 
-// Two stores show everything a store can have: one with all files on their
-// own, and one which keeps its installed games in its library file
-jest.mock('backend/storeManagers', () => {
-  const { BACKUP_PATHS: dest } =
-    jest.requireActual<typeof import('../constants')>('../constants')
-  const file = (name: string, destInZip: string) => ({
-    source: () => join(userData, name),
-    destInZip
-  })
-  return {
-    libraryManagerMap: {
-      legendary: {
-        getBackupPaths: () => ({
-          credentials: [file('user.json', dest.credentials.legendaryUser)],
-          libraryCache: [
-            file('missing.json', dest.libraryCache.legendaryThirdParty),
-            {
-              ...file('metadata', dest.libraryCache.legendaryMetadataDir),
-              kind: 'dir'
-            }
-          ],
-          installedGames: {
-            ...file('installed.json', dest.libraryCache.legendaryInstalled),
-            countGames: () => 2
-          }
-        })
-      },
-      zoom: {
-        getBackupPaths: () => ({
-          credentials: [
-            file('missing.json', dest.credentials.zoomConfig),
-            {
-              ...file('token', dest.credentials.zoomToken),
-              indicatesLogin: false
-            }
-          ],
-          libraryCache: []
-        })
-      },
-      itchio: {
-        getBackupPaths: () => ({
-          credentials: [],
-          libraryCache: [file('itchio.json', dest.libraryCache.itchioLibrary)],
-          installedGames: {
-            ...file('itchio.json', dest.libraryCache.itchioLibrary),
-            countGames: () => 1
-          }
-        })
-      },
-      sideload: {
-        getBackupPaths: () => ({
-          credentials: [],
-          libraryCache: [],
-          sideloadLibrary: {
-            ...file('sideload.json', dest.sideloadLibrary.library),
-            countGames: () => 3
-          }
-        })
-      }
-    }
-  }
-})
-
 // Import after mocks so paths.ts picks them up
 import { exportBackup } from '../export'
 import { BACKUP_PATHS } from '../constants'
+import { libraryStore as itchioLibrary } from 'backend/storeManagers/itchio/electronStores'
 
 const write = (path: string, data: unknown = {}) => {
   mkdirSync(dirname(path), { recursive: true })
@@ -138,11 +77,17 @@ describe('exportBackup', () => {
     })
     write(join(appFolder, 'GamesConfig', 'game2.json'))
     write(join(userData, 'settings', 'fixes', 'game1-epic.json'))
-    for (const name of ['user', 'installed', 'itchio', 'sideload']) {
-      write(join(userData, `${name}.json`))
-    }
-    write(join(userData, 'metadata', 'game1.json'))
-    write(join(userData, 'token'))
+    const legendary = join(appFolder, 'legendaryConfig', 'legendary')
+    write(join(legendary, 'user.json'))
+    write(join(legendary, 'installed.json'), { game1: {}, game2: {} })
+    write(join(legendary, 'metadata', 'game1.json'))
+    write(itchioLibrary.path, {
+      library: [{ is_installed: true }, { is_installed: false }]
+    })
+    write(join(appFolder, 'sideload_apps', 'library.json'), {
+      games: [{}, {}, {}]
+    })
+    write(join(userData, 'stores', 'zoom_store', '.zoom.token'))
     write(join(userData, 'settings', 'wine-downloader-info.json'), {
       'wine-releases': [{ isInstalled: true }, { isInstalled: false }]
     })
@@ -172,7 +117,6 @@ describe('exportBackup', () => {
     const zip = new AdmZip(outputPath)
     const read = (name: string) => zip.getEntry(name)!.getData().toString()
     const { credentials, libraryCache, perGameSettings } = BACKUP_PATHS
-    // The library of itch.io is in there once, although it is listed twice
     expect(
       zip
         .getEntries()

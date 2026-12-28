@@ -39,7 +39,6 @@ jest.mock('backend/logger', () => ({
   logError: jest.fn(),
   LogPrefix: { Itchio: 'Itchio' }
 }))
-jest.mock('backend/importExport/constants', () => ({ BACKUP_PATHS: {} }))
 
 type ButlerdHandler = (params: Record<string, unknown>) => unknown
 

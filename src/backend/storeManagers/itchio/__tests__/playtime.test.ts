@@ -30,7 +30,6 @@ jest.mock('backend/logger', () => ({
   LogPrefix: { Itchio: 'Itchio' }
 }))
 jest.mock('backend/constants/environment', () => ({ isLinux: true }))
-jest.mock('backend/importExport/constants', () => ({ BACKUP_PATHS: {} }))
 
 function playtime(appName: string): Promise<number | undefined> {
   return new ItchioLibraryManager().getItchioPlaytime(appName)

@@ -45,16 +45,9 @@ import { GlobalConfig } from 'backend/config'
 import { dirname, isAbsolute, join } from 'path'
 import { isOnline } from 'backend/online_monitor'
 import thirdParty from './thirdParty'
-import {
-  legendaryConfigPath,
-  legendaryInstalled,
-  legendaryMetadata,
-  legendaryUserInfo,
-  thirdPartyInstalled
-} from './constants'
+import { legendaryConfigPath, legendaryMetadata } from './constants'
 import { isWindows } from 'backend/constants/environment'
-import { LibraryManager, RunnerBackupPaths } from 'common/types/game_manager'
-import { BACKUP_PATHS, countInFile } from 'backend/importExport/constants'
+import { LibraryManager } from 'common/types/game_manager'
 import LegendaryGame from './games'
 import {
   getPlaytimeTotals,
@@ -784,36 +777,5 @@ export default class LegendaryLibraryManager implements LibraryManager {
     }
 
     return launchOptions
-  }
-
-  getBackupPaths(): RunnerBackupPaths {
-    return {
-      credentials: [
-        {
-          source: () => legendaryUserInfo,
-          destInZip: BACKUP_PATHS.credentials.legendaryUser
-        }
-      ],
-      libraryCache: [
-        {
-          source: () => libraryStore.path,
-          destInZip: BACKUP_PATHS.libraryCache.legendaryLibrary
-        },
-        {
-          source: () => thirdPartyInstalled,
-          destInZip: BACKUP_PATHS.libraryCache.legendaryThirdParty
-        },
-        {
-          source: () => legendaryMetadata,
-          destInZip: BACKUP_PATHS.libraryCache.legendaryMetadataDir,
-          kind: 'dir'
-        }
-      ],
-      installedGames: {
-        source: () => legendaryInstalled,
-        destInZip: BACKUP_PATHS.libraryCache.legendaryInstalled,
-        countGames: () => countInFile(legendaryInstalled, Object.keys)
-      }
-    }
   }
 }

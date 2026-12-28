@@ -8,7 +8,7 @@ import {
   LaunchOption
 } from 'common/types'
 import { SteamDLCInfo, SteamInstallInfo } from 'common/types/steam'
-import { LibraryManager, RunnerBackupPaths } from 'common/types/game_manager'
+import { LibraryManager } from 'common/types/game_manager'
 import {
   logDebug,
   logError,
@@ -529,14 +529,5 @@ export default class SteamLibraryManager implements LibraryManager {
         level: 'warning'
       }
     )
-  }
-
-  getBackupPaths(): RunnerBackupPaths {
-    // Steam accounts and installs are owned by the Steam client, so there is
-    // nothing Zero-specific to carry between machines.
-    return {
-      credentials: [],
-      libraryCache: []
-    }
   }
 }

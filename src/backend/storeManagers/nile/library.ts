@@ -27,11 +27,7 @@ import {
   nileUserData
 } from './constants'
 import NileGame from './games'
-import type {
-  LibraryManager,
-  RunnerBackupPaths
-} from 'common/types/game_manager'
-import { BACKUP_PATHS, countInFile } from 'backend/importExport/constants'
+import type { LibraryManager } from 'common/types/game_manager'
 import { getUrlScreenshots } from '../storeManagerCommon/screenshots'
 
 export default class NileLibraryManager implements LibraryManager {
@@ -343,31 +339,5 @@ export default class NileLibraryManager implements LibraryManager {
       { name: 'nile', logPrefix: LogPrefix.Nile, bin, dir },
       options
     )
-  }
-
-  getBackupPaths(): RunnerBackupPaths {
-    return {
-      credentials: [
-        {
-          source: () => nileUserData,
-          destInZip: BACKUP_PATHS.credentials.nileUser
-        }
-      ],
-      libraryCache: [
-        {
-          source: () => libraryStore.path,
-          destInZip: BACKUP_PATHS.libraryCache.nileLibrary
-        },
-        {
-          source: () => nileLibrary,
-          destInZip: BACKUP_PATHS.libraryCache.nileLibraryFile
-        }
-      ],
-      installedGames: {
-        source: () => nileInstalled,
-        destInZip: BACKUP_PATHS.libraryCache.nileInstalled,
-        countGames: () => countInFile(nileInstalled, (data) => data)
-      }
-    }
   }
 }

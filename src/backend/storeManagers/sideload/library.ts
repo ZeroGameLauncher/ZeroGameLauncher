@@ -1,12 +1,11 @@
 import { GameInfo } from 'common/types'
 import { dirname } from 'path'
-import { libraryStore, sideloadLibraryPath } from './electronStores'
+import { libraryStore } from './electronStores'
 import { logWarning, LogPrefix } from 'backend/logger'
 import { addShortcuts } from 'backend/shortcuts/shortcuts'
 import { sendFrontendMessage } from 'backend/ipc'
 import { isMac, isWindows } from 'backend/constants/environment'
-import { LibraryManager, RunnerBackupPaths } from 'common/types/game_manager'
-import { BACKUP_PATHS, countInFile } from 'backend/importExport/constants'
+import { LibraryManager } from 'common/types/game_manager'
 import SideloadGame from './games'
 import { findGame } from './find_game'
 import { resolveAppBundleExecutable } from '../itchio/executables'
@@ -133,16 +132,4 @@ export default class SideloadLibraryManager implements LibraryManager {
       libraryStore.peek('games', []).find((game) => game.app_name === appName)
     )
   changeGameInstallPath = async () => {}
-
-  getBackupPaths(): RunnerBackupPaths {
-    return {
-      credentials: [],
-      libraryCache: [],
-      sideloadLibrary: {
-        source: () => sideloadLibraryPath,
-        destInZip: BACKUP_PATHS.sideloadLibrary.library,
-        countGames: () => countInFile(sideloadLibraryPath, (data) => data.games)
-      }
-    }
-  }
 }
