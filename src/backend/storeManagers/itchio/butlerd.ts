@@ -33,6 +33,9 @@ interface ButlerdHandshake {
   tcp: { address: string }
 }
 
+/** Butler is ended when it had nothing to do for this long */
+const IDLE_MS = 60_000
+
 type JsonRpcId = number
 
 type PendingCall = {
@@ -50,6 +53,7 @@ export class ButlerdClient {
   private nextId = 1
   private buffer = ''
   private starting?: Promise<void>
+  private idleTimer?: NodeJS.Timeout
   private readonly pending = new Map<JsonRpcId, PendingCall>()
   private readonly notificationHandlers = new Map<
     string,
@@ -155,11 +159,14 @@ export class ButlerdClient {
       })
 
       daemon.on('exit', (code, signal) => {
-        const msg = `butlerd exited (code=${code}, signal=${signal})`
-        logWarning(msg, LogPrefix.Itchio)
-        runnerLog.logWarning(msg)
         const err = new Error(`butlerd exited (code=${code})`)
-        if (this.daemon === daemon) this.teardown(err)
+        // Otherwise it was ended on purpose
+        if (this.daemon === daemon) {
+          const msg = `butlerd exited (code=${code}, signal=${signal})`
+          logWarning(msg, LogPrefix.Itchio)
+          runnerLog.logWarning(msg)
+          this.teardown(err)
+        }
         // If the daemon dies before completing the handshake (e.g. bad
         // --dbpath, missing sibling libs), 'error' never fires, so reject
         // here to avoid leaving start() pending forever.
@@ -200,7 +207,7 @@ export class ButlerdClient {
       })
 
       socket.connect(port, host, () => {
-        this.call('Meta.Authenticate', { secret: this.secret })
+        this.request('Meta.Authenticate', { secret: this.secret })
           .then(() => resolve())
           .catch(reject)
       })
@@ -250,6 +257,7 @@ export class ButlerdClient {
       const resolver = this.pending.get(msg.id as JsonRpcId)
       if (!resolver) return
       this.pending.delete(msg.id as JsonRpcId)
+      this.stopWhenIdle()
       if (msg.error) {
         resolver.reject(
           new Error(`butlerd error ${msg.error.code}: ${msg.error.message}`)
@@ -309,12 +317,14 @@ export class ButlerdClient {
    * Send a JSON-RPC request and await its result. Subscribe to long-running
    * notifications via `on()` *before* issuing requests that emit them.
    */
-  call<T = unknown>(method: string, params: unknown = {}): Promise<T> {
-    if (!this.socket) {
-      return Promise.reject(
-        new Error('butlerd not connected; call start() first')
-      )
-    }
+  async call<T = unknown>(method: string, params: unknown = {}): Promise<T> {
+    // It may have been idle for too long since the last one
+    await this.start()
+    return this.request<T>(method, params)
+  }
+
+  private request<T>(method: string, params: unknown): Promise<T> {
+    clearTimeout(this.idleTimer)
     const id = this.nextId++
     return new Promise<T>((resolve, reject) => {
       this.pending.set(id, {
@@ -356,6 +366,12 @@ export class ButlerdClient {
     }
   }
 
+  private stopWhenIdle(): void {
+    if (this.pending.size) return
+    clearTimeout(this.idleTimer)
+    this.idleTimer = setTimeout(() => this.stop(), IDLE_MS)
+  }
+
   stop(): void {
     this.teardown(new Error('butlerd client stopped'))
   }
@@ -363,6 +379,7 @@ export class ButlerdClient {
   private teardown(reason: Error): void {
     for (const { reject } of this.pending.values()) reject(reason)
     this.pending.clear()
+    clearTimeout(this.idleTimer)
     this.socket?.destroy()
     this.socket = undefined
     this.daemon?.kill()
