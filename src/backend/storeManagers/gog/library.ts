@@ -224,18 +224,19 @@ export default class GOGLibraryManager implements LibraryManager {
     isSyncingPlaytime = true
 
     const failed: GOGSessionSyncQueueItem[] = []
-    for (const session of queue) {
-      const posted =
-        isOnline() &&
-        (await this.postPlaytimeSession(session).catch(() => false))
-      if (!posted) failed.push(session)
+    try {
+      for (const session of queue) {
+        const posted = isOnline() && (await this.postPlaytimeSession(session))
+        if (!posted) failed.push(session)
+      }
+      // Sessions which ended in the meantime were added after the ones above
+      const added = playtimeSyncQueue
+        .get(credentials.user_id, [])
+        .slice(queue.length)
+      playtimeSyncQueue.set(credentials.user_id, [...failed, ...added])
+    } finally {
+      isSyncingPlaytime = false
     }
-    // Sessions which ended in the meantime were added after the ones above
-    const added = playtimeSyncQueue
-      .get(credentials.user_id, [])
-      .slice(queue.length)
-    playtimeSyncQueue.set(credentials.user_id, [...failed, ...added])
-    isSyncingPlaytime = false
     logInfo(
       [
         'Finished posting sessions to gameplay.gog.com',
