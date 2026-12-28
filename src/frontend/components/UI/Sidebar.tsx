@@ -288,6 +288,20 @@ const AppVersion = React.memo(function AppVersion() {
           }}
         />
       )}
+      <div className="appVersionWrapper">
+        <span
+          className="appVersion"
+          title={t('app-update.check')}
+          {...pressable(() => setIsOpen(true))}
+        >
+          <span className="appVersion__title">
+            <span>{t('info.app.version')}: </span>
+          </span>
+          <strong>{appVersion}</strong>
+          {commit && <span>({commit})</span>}
+        </span>
+        <TourButton tourId={SIDEBAR_TOUR_ID} className="sidebar-tour-button" />
+      </div>
       {update && (
         <span
           className={classNames('appVersion', 'appVersion__update', {
@@ -303,20 +317,6 @@ const AppVersion = React.memo(function AppVersion() {
           )}
         </span>
       )}
-      <div className="appVersionWrapper">
-        <span
-          className="appVersion"
-          title={t('app-update.check')}
-          {...pressable(() => setIsOpen(true))}
-        >
-          <span className="appVersion__title">
-            <span>{t('info.app.version')}: </span>
-          </span>
-          <strong>{appVersion}</strong>
-          {commit && <span>({commit})</span>}
-        </span>
-        <TourButton tourId={SIDEBAR_TOUR_ID} className="sidebar-tour-button" />
-      </div>
     </div>
   )
 })

@@ -3977,6 +3977,9 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
   .appVersion__update {
     flex-wrap: wrap;
     justify-content: center;
+    /* Right below the version */
+    margin-block: calc(-1 * var(--sidebar-vertical-padding, var(--space-xs)))
+      var(--sidebar-vertical-padding, var(--space-xs));
     padding-inline: var(--space-xs-fixed);
     text-align: center;
   }
