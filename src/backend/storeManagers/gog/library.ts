@@ -40,7 +40,7 @@ import {
   LogPrefix,
   logWarning
 } from 'backend/logger'
-import { getGOGdlBin, getFileSize, axiosClient } from '../../utils'
+import { getHelperBin, getFileSize, axiosClient } from '../../utils'
 import {
   clientIdFromManifest,
   GOG_REMOTE_CONFIG_COMPONENT_VERSION,
@@ -1110,7 +1110,7 @@ export default class GOGLibraryManager implements LibraryManager {
     commandParts: string[],
     options: CallRunnerOptions = {}
   ): Promise<ExecResult> {
-    const { dir, bin } = getGOGdlBin()
+    const { dir, bin } = getHelperBin('gogdl')
 
     options.env ??= {}
     options.env.GOGDL_CONFIG_PATH = dirname(gogdlConfigPath)

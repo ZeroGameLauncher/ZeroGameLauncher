@@ -47,8 +47,7 @@ export async function download(name: RuntimeName): Promise<boolean> {
     mkdirSync(extractedFolderPath, { recursive: true })
     const { error } = await extractFiles({
       path: tarFilePath,
-      destination: extractedFolderPath,
-      strip: 1
+      destination: extractedFolderPath
     })
     rmSync(tarFilePath, { force: true })
     if (error !== undefined) throw new Error(error)

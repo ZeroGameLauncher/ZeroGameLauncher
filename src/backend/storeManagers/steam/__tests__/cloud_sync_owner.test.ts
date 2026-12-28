@@ -1,12 +1,12 @@
 import { callRunner } from 'backend/launcher'
-import { getAureliaBin } from 'backend/utils'
+import { getHelperBin } from 'backend/utils'
 import { logInfo, logWarning } from 'backend/logger'
 import { disableAureliaCloudSync } from '../aurelia'
 import type { ExecResult } from 'common/types'
 
 jest.mock('backend/launcher', () => ({ callRunner: jest.fn() }))
 jest.mock('backend/utils', () => ({
-  getAureliaBin: jest.fn(() => ({ dir: '', bin: 'aurelia' })),
+  getHelperBin: jest.fn(() => ({ dir: '', bin: 'aurelia' })),
   getFileSize: jest.fn(),
   formatTime: jest.fn(),
   sendProgressUpdate: jest.fn()
@@ -40,7 +40,7 @@ describe('disableAureliaCloudSync', () => {
     process.env.CI = ci
   })
   beforeEach(() => {
-    jest.mocked(getAureliaBin).mockReturnValue({ dir: '', bin: 'aurelia' })
+    jest.mocked(getHelperBin).mockReturnValue({ dir: '', bin: 'aurelia' })
   })
 
   it('turns an enabled global switch off', async () => {

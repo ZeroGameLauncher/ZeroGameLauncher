@@ -11,7 +11,7 @@ import { showDialogBoxModalAuto } from 'backend/dialog'
 jest.mock('backend/config')
 jest.mock('backend/launcher', () => ({ callRunner: jest.fn() }))
 jest.mock('backend/utils', () => ({
-  getAureliaBin: () => ({ dir: '', bin: 'aurelia' })
+  getHelperBin: () => ({ dir: '', bin: 'aurelia' })
 }))
 jest.mock('backend/logger', () => ({
   logError: jest.fn(),

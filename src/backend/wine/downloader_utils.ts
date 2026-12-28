@@ -167,8 +167,7 @@ export async function unzipFile({
   try {
     const { error } = await extractFiles({
       path: filePath,
-      destination: unzipDir,
-      strip: 1
+      destination: unzipDir
     })
     if (error !== undefined) throw new Error(error)
   } catch (error) {

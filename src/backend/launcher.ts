@@ -882,14 +882,12 @@ export async function prepareWineLaunch(
 
   // If DXVK/VKD3D installation is enabled, install it
   if (gameSettings.wineVersion.type === 'wine') {
-    if (gameSettings.autoInstallDxvk) {
-      await DXVK.installRemove(gameSettings, 'dxvk', 'backup')
-    }
-    if (isLinux && gameSettings.autoInstallDxvkNvapi) {
-      await DXVK.installRemove(gameSettings, 'dxvk-nvapi', 'backup')
-    }
-    if (isLinux && gameSettings.autoInstallVkd3d) {
-      await DXVK.installRemove(gameSettings, 'vkd3d', 'backup')
+    for (const [enabled, tool] of [
+      [gameSettings.autoInstallDxvk, 'dxvk'],
+      [isLinux && gameSettings.autoInstallDxvkNvapi, 'dxvk-nvapi'],
+      [isLinux && gameSettings.autoInstallVkd3d, 'vkd3d']
+    ] as const) {
+      if (enabled) await DXVK.installRemove(gameSettings, tool, 'backup')
     }
   }
 
@@ -904,7 +902,7 @@ export async function prepareWineLaunch(
 
   const envVars = setupWineEnvVars(gameSettings, gameInfo.folder_name)
 
-  return { success: true, envVars: envVars }
+  return { success: true, envVars }
 }
 
 /** Remembers the games which were set up in a prefix */
@@ -1224,13 +1222,14 @@ export function setupWineEnvVars(gameSettings: GameSettings, gameId = '0') {
     }
     // add back default wine/dxvk debug logging
     if (gameSettings?.verboseLogs) {
-      const envOptions = gameSettings.enviromentOptions ?? []
-      if (!envOptions.find((env) => env.key === 'WINEDEBUG'))
-        ret.WINEDEBUG = '+fixme'
-      if (!envOptions.find((env) => env.key === 'DXVK_LOG_LEVEL'))
-        ret.DXVK_LOG_LEVEL = 'info'
-      if (!envOptions.find((env) => env.key === 'VKD3D_DEBUG'))
-        ret.VKD3D_DEBUG = 'fixme'
+      const own = gameSettings.enviromentOptions ?? []
+      for (const [name, value] of [
+        ['WINEDEBUG', '+fixme'],
+        ['DXVK_LOG_LEVEL', 'info'],
+        ['VKD3D_DEBUG', 'fixme']
+      ]) {
+        if (!own.some(({ key }) => key === name)) ret[name] = value
+      }
     }
   }
   if (!gameSettings.preferSystemLibs && wineVersion.type === 'wine') {
@@ -1246,19 +1245,14 @@ export function setupWineEnvVars(gameSettings: GameSettings, gameId = '0') {
         .filter(Boolean)
         .join(':')
 
-      // https://github.com/ValveSoftware/Proton/blob/4221d9ef07cc38209ff93dbbbca9473581a38255/proton#L1099
+      // https://github.com/ValveSoftware/Proton/blob/4221d9ef07cc38209ff93dbbbca9473581a38255/proton#L1097-L1099
       // NOTE: Proton does not make sure that these folders exist first, I believe we should :^)
-      const gstp_path_lib64 = join(lib, 'gstreamer-1.0')
-      const gstp_path_lib32 = join(lib32, 'gstreamer-1.0')
-      if (existsSync(gstp_path_lib64) && existsSync(gstp_path_lib32)) {
-        ret.GST_PLUGIN_SYSTEM_PATH_1_0 = gstp_path_lib64 + ':' + gstp_path_lib32
-      }
-
-      // https://github.com/ValveSoftware/Proton/blob/4221d9ef07cc38209ff93dbbbca9473581a38255/proton#L1097
-      const winedll_path_lib64 = join(lib, 'wine')
-      const winedll_path_lib32 = join(lib32, 'wine')
-      if (existsSync(winedll_path_lib64) && existsSync(winedll_path_lib32)) {
-        ret.WINEDLLPATH = winedll_path_lib64 + ':' + winedll_path_lib32
+      for (const [name, folder] of [
+        ['GST_PLUGIN_SYSTEM_PATH_1_0', 'gstreamer-1.0'],
+        ['WINEDLLPATH', 'wine']
+      ]) {
+        const paths = [join(lib, folder), join(lib32, folder)]
+        if (paths.every((path) => existsSync(path))) ret[name] = paths.join(':')
       }
     } else {
       logError(
@@ -1396,15 +1390,12 @@ export async function prepareWineSetup(
 /**
  * Verifies that a Wineprefix exists by running 'wineboot --init'
  * @param gameSettings The settings of the game to verify the Wineprefix of
- * @returns stderr & stdout of 'wineboot --init'
  */
-export async function verifyWinePrefix(
-  settings: GameSettings
-): Promise<{ res: ExecResult }> {
+export async function verifyWinePrefix(settings: GameSettings) {
   const { winePrefix = sharedWinePrefix, wineVersion } = settings
 
   if (!(await validWine(wineVersion)) || wineVersion.type === 'crossover') {
-    return { res: { stdout: '', stderr: '' } }
+    return
   }
 
   if (!existsSync(winePrefix) && !(await isUmuSupported(settings))) {
@@ -1419,7 +1410,7 @@ export async function verifyWinePrefix(
   const haveToWait = !existsSync(systemRegPath)
 
   try {
-    const res = await runWineCommand({
+    await runWineCommand({
       commandParts: (await isUmuSupported(settings))
         ? ['createprefix']
         : ['wineboot', '--init'],
@@ -1428,7 +1419,6 @@ export async function verifyWinePrefix(
       protonVerb: 'run',
       skipPrefixCheckIKnowWhatImDoing: true
     })
-    return { res }
   } catch (error) {
     logError(['Unable to create Wineprefix: ', error], LogPrefix.Backend)
     throw error

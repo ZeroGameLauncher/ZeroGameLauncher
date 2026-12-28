@@ -99,6 +99,15 @@ export type ExperimentalFeatures = {
   steamExperimentalSupport?: boolean
 }
 
+/** The programs which do the work for the stores */
+export type HelperName =
+  | 'legendary'
+  | 'gogdl'
+  | 'comet'
+  | 'nile'
+  | 'aurelia'
+  | 'butler'
+
 export interface AppSettings extends GameSettings {
   addDesktopShortcuts: boolean
   addStartMenuShortcuts: boolean

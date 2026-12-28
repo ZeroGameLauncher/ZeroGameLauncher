@@ -7,14 +7,8 @@ import process from 'process'
 import { filesize } from 'filesize'
 import { commit } from 'common/build'
 import { getGpuInfo } from './gpu'
-import {
-  getButlerVersion,
-  getCometVersion,
-  getGogdlVersion,
-  getLegendaryVersion,
-  getNileVersion,
-  getAureliaVersion
-} from '../helperBinaries'
+import type { HelperName } from 'common/types'
+import { getHelperVersion } from '../helperBinaries'
 
 type SteamDeckInfo =
   | { isDeck: true; model: string; mode: 'game' | 'desktop' }
@@ -200,17 +194,21 @@ export interface SystemInformation {
   steamDeckInfo: SteamDeckInfo
   softwareInUse: {
     appVersion: string
-    legendaryVersion: string
-    gogdlVersion: string
-    cometVersion: string
-    nileVersion: string
-    aureliaVersion: string
-    butlerVersion: string
+    helpers: Record<HelperName, string>
     electronVersion: string
     chromiumVersion: string
     nodeVersion: string
   }
 }
+
+const HELPERS = [
+  'legendary',
+  'gogdl',
+  'comet',
+  'nile',
+  'aurelia',
+  'butler'
+] as const satisfies HelperName[]
 
 let cachedSystemInfo: Promise<SystemInformation> | null = null
 
@@ -228,26 +226,11 @@ export async function getSystemInfo(cache = true): Promise<SystemInformation> {
 
 async function readSystemInfo(): Promise<SystemInformation> {
   const cpus = os.cpus()
-  const [
-    memory,
-    gpus,
-    detailedOsInfo,
-    legendaryVersion,
-    gogdlVersion,
-    cometVersion,
-    nileVersion,
-    aureliaVersion,
-    butlerVersion
-  ] = await Promise.all([
+  const [memory, gpus, detailedOsInfo, ...helperVersions] = await Promise.all([
     getMemoryInfo(),
     getGpuInfo(),
     getOsInfo(),
-    getLegendaryVersion(),
-    getGogdlVersion(),
-    getCometVersion(),
-    getNileVersion(),
-    getAureliaVersion(),
-    getButlerVersion()
+    ...HELPERS.map(getHelperVersion)
   ])
   const deckInfo = getSteamDeckInfo(cpus, gpus)
 
@@ -273,12 +256,9 @@ async function readSystemInfo(): Promise<SystemInformation> {
     steamDeckInfo: deckInfo,
     softwareInUse: {
       appVersion: app.getVersion(),
-      legendaryVersion,
-      gogdlVersion,
-      cometVersion,
-      nileVersion,
-      aureliaVersion,
-      butlerVersion,
+      helpers: Object.fromEntries(
+        HELPERS.map((name, index) => [name, helperVersions[index]])
+      ) as Record<HelperName, string>,
       electronVersion: process.versions.electron,
       chromiumVersion: process.versions.chrome,
       nodeVersion: process.versions.node
@@ -308,11 +288,6 @@ The current system is${info.steamDeckInfo.isDeck ? '' : ' not'} a Steam Deck${
 
 Software Versions:
   Zero: ${info.softwareInUse.appVersion} ${commit}
-  Legendary: ${info.softwareInUse.legendaryVersion}
-  gogdl: ${info.softwareInUse.gogdlVersion}
-  comet: ${info.softwareInUse.cometVersion}
-  Nile: ${info.softwareInUse.nileVersion}
-  Aurelia: ${info.softwareInUse.aureliaVersion}
-  butler: ${info.softwareInUse.butlerVersion}
+${HELPERS.map((name) => `  ${name}: ${info.softwareInUse.helpers[name]}`).join('\n')}
   Electron: ${info.softwareInUse.electronVersion}`
 }

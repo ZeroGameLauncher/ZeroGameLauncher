@@ -136,7 +136,7 @@ export async function installOrUpdateTool(tool: Tool) {
   const { error } = await extractFiles({
     path: archive,
     destination: extractDestination,
-    strip: tool.strip ?? 1
+    strip: tool.strip
   })
   rmSync(archive)
 

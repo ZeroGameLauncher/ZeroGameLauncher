@@ -5,7 +5,7 @@ jest.mock('backend/logger')
 jest.mock('backend/launcher', () => ({ callRunner: jest.fn() }))
 jest.mock('backend/utils', () => ({
   ...jest.requireActual<typeof import('backend/utils')>('backend/utils'),
-  getGOGdlBin: () => ({ dir: '', bin: 'gogdl' })
+  getHelperBin: () => ({ dir: '', bin: 'gogdl' })
 }))
 // storeManagers/index constructs GOGLibraryManager while library.ts is still loading
 jest.mock('../../index', () => ({ libraryManagerMap: {} }))

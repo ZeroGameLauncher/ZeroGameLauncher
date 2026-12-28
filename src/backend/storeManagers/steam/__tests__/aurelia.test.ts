@@ -3,8 +3,6 @@ import {
   makeAureliaPlatformInstallHandler,
   parseAureliaJson
 } from '../aurelia'
-import { callRunner } from 'backend/launcher'
-import { getAureliaBin } from 'backend/utils'
 import type { ExecResult } from 'common/types'
 
 jest.mock('backend/launcher', () => ({ callRunner: jest.fn() }))
@@ -12,7 +10,7 @@ jest.mock('child_process', () => ({
   spawn: jest.fn(() => ({ on: jest.fn(), unref: jest.fn() }))
 }))
 jest.mock('backend/utils', () => ({
-  getAureliaBin: jest.fn(() => ({ dir: '', bin: 'aurelia' })),
+  getHelperBin: jest.fn(() => ({ dir: '', bin: 'aurelia' })),
   getFileSize: jest.fn(),
   formatTime: jest.fn(),
   sendProgressUpdate: jest.fn()

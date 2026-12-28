@@ -6,7 +6,7 @@ jest.mock('child_process', () => ({
   spawn: jest.fn(() => ({ on: jest.fn(), unref: jest.fn(), pid: 1 }))
 }))
 jest.mock('backend/utils', () => ({
-  getAureliaBin: jest.fn(() => ({ dir: '', bin: 'aurelia' })),
+  getHelperBin: jest.fn(() => ({ dir: '', bin: 'aurelia' })),
   formatTime: jest.fn(),
   sendProgressUpdate: jest.fn()
 }))

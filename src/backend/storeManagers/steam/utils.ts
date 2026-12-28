@@ -3,7 +3,7 @@ import { existsSync } from 'graceful-fs'
 import { logError, logWarning, LogPrefix } from 'backend/logger'
 import { GlobalConfig } from 'backend/config'
 import { isMac, isWindows } from 'backend/constants/environment'
-import { getAureliaBin } from 'backend/utils'
+import { getHelperBin } from 'backend/utils'
 import type { InstallPlatform } from 'common/types'
 import type { SteamDataKind } from 'common/types/steam'
 import type { AureliaLibraryGame } from './aurelia_types'
@@ -16,7 +16,7 @@ import { AureliaError } from './aurelia'
 export const STEAM_UNSUPPORTED = 'Steam support is not available'
 
 function hasAureliaBinary(): boolean {
-  const { dir, bin } = getAureliaBin()
+  const { dir, bin } = getHelperBin('aurelia')
   return existsSync(dir ? join(dir, bin) : bin)
 }
 

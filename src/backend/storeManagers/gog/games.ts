@@ -11,7 +11,7 @@ import {
   shutdownWine,
   sendGameStatusUpdate,
   getPathDiskSize,
-  getCometBin,
+  getHelperBin,
   axiosClient,
   moveStoreGame
 } from '../../utils'
@@ -461,7 +461,7 @@ export default class GOGGame implements Game {
 
     const prepared = await prepareStoreLaunch(this, this.id, 'gog', logWriter)
     if (!prepared) return false
-    const { rpcClient, env, isNative } = prepared
+    const { rpcClient, env } = prepared
 
     const commandParts = [
       'launch',
@@ -574,7 +574,7 @@ export default class GOGGame implements Game {
     if (!username || experimentalFeatures?.cometSupport === false) return
 
     logInfo(`Launching Comet!`, LogPrefix.Gog)
-    const { dir, bin } = getCometBin()
+    const { dir, bin } = getHelperBin('comet')
     const comet = spawn(
       join(dir, bin),
       ['--from-heroic', '--username', username, '--quit'],

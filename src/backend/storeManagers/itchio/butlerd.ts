@@ -22,7 +22,7 @@ import {
   logInfo,
   logWarning
 } from 'backend/logger'
-import { getButlerBin } from 'backend/utils'
+import { getHelperBin } from 'backend/utils'
 import { onLines } from 'backend/utils/text'
 
 import { butlerDbPath } from './constants'
@@ -316,7 +316,7 @@ let singletonBin: string | undefined
 
 /** The connected client. Starts the daemon on first use. */
 export async function getClient(): Promise<ButlerdClient> {
-  const { dir, bin } = getButlerBin()
+  const { dir, bin } = getHelperBin('butler')
   const butlerBin = join(dir, bin)
   if (singletonBin !== butlerBin) {
     // Another butler was chosen in the settings

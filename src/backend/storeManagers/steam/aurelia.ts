@@ -16,7 +16,7 @@ import {
 import { callRunner } from 'backend/launcher'
 import { isCLINoGui, isMac, isWindows } from 'backend/constants/environment'
 import {
-  getAureliaBin,
+  getHelperBin,
   getSteamLibraries,
   formatTime,
   sendProgressUpdate
@@ -117,7 +117,7 @@ function readJsonFile<T>(path: string): T | undefined {
 }
 
 function getAureliaPath(): string {
-  const { dir, bin } = getAureliaBin()
+  const { dir, bin } = getHelperBin('aurelia')
   return dir ? join(dir, bin) : bin
 }
 
@@ -270,7 +270,7 @@ function callAurelia(
   commandParts: string[],
   options: CallRunnerOptions
 ): Promise<ExecResult> {
-  const { dir, bin } = getAureliaBin()
+  const { dir, bin } = getHelperBin('aurelia')
   return callRunner(
     commandParts,
     { name: 'steam', logPrefix: LogPrefix.Steam, bin, dir },

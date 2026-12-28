@@ -195,37 +195,37 @@ function Tools({ software }: SoftwareProps) {
     [
       [
         'Legendary',
-        software.legendaryVersion,
+        software.helpers.legendary,
         'Epic Games',
         'https://github.com/legendary-gl/legendary'
       ],
       [
         'gogdl',
-        software.gogdlVersion,
+        software.helpers.gogdl,
         'GOG',
         'https://github.com/Heroic-Games-Launcher/heroic-gogdl'
       ],
       [
         'comet',
-        software.cometVersion,
+        software.helpers.comet,
         'GOG Galaxy',
         'https://github.com/imLinguin/comet'
       ],
       [
         'Nile',
-        software.nileVersion,
+        software.helpers.nile,
         'Amazon Games',
         'https://github.com/imLinguin/nile'
       ],
       [
         'Aurelia',
-        software.aureliaVersion,
+        software.helpers.aurelia,
         'Steam',
         'https://github.com/Drackrath/Aurelia'
       ],
       [
         'butler',
-        software.butlerVersion,
+        software.helpers.butler,
         'itch.io',
         'https://github.com/itchio/butler'
       ],

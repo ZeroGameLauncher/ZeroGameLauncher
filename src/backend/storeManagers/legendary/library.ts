@@ -21,7 +21,7 @@ import {
 import { LegendaryUser } from './user'
 import {
   formatEpicStoreUrl,
-  getLegendaryBin,
+  getHelperBin,
   isEpicServiceOffline,
   getFileSize,
   axiosClient
@@ -618,7 +618,7 @@ export default class LegendaryLibraryManager implements LibraryManager {
     commandParts: string[],
     options: CallRunnerOptions = {}
   ): Promise<ExecResult> {
-    const { dir, bin } = getLegendaryBin()
+    const { dir, bin } = getHelperBin('legendary')
 
     // Set LEGENDARY_CONFIG_PATH to a custom, Zero-specific location so user-made
     // changes to Legendary's main config file don't affect us

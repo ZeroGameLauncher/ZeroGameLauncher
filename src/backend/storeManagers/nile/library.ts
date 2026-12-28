@@ -14,7 +14,7 @@ import {
 } from 'common/types/nile'
 import { existsSync, readFileSync, writeFileSync } from 'graceful-fs'
 import { installStore, libraryStore } from './electronStores'
-import { getFileSize, getNileBin } from 'backend/utils'
+import { getFileSize, getHelperBin } from 'backend/utils'
 import { removeSpecialcharacters } from 'common/utils'
 import { callRunner } from 'backend/launcher'
 import { isOnline } from 'backend/online_monitor'
@@ -327,7 +327,7 @@ export default class NileLibraryManager implements LibraryManager {
     commandParts: string[],
     options: CallRunnerOptions = {}
   ): Promise<ExecResult> {
-    const { dir, bin } = getNileBin()
+    const { dir, bin } = getHelperBin('nile')
 
     // Set NILE_CONFIG_PATH to a custom, Zero-specific location so user-made
     // changes to Nile's main config file don't affect us

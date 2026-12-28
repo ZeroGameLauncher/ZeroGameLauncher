@@ -16,12 +16,12 @@ import {
   type SteamLinuxRuntimeSettings as Settings,
   type SteamWindowsRuntimeStatus
 } from 'common/types/steam'
-import { type WineInstallation } from 'common/types'
+import { type HelperName, type WineInstallation } from 'common/types'
 
 const altBinary = (
   setting: 'altLegendaryBin' | 'altGogdlBin' | 'altNileBin' | 'altAureliaBin',
   htmlId: string,
-  getVersion: () => Promise<string>,
+  helper: HelperName,
   texts: (t: TFunction) => {
     label: string
     placeholder: string
@@ -38,7 +38,7 @@ const altBinary = (
     useEffect(() => {
       let active = true
       let timer: ReturnType<typeof setTimeout>
-      void getVersion().then((found) => {
+      void window.api.getHelperVersion(helper).then((found) => {
         // The path was changed in the meantime
         if (!active) return
         if (found !== 'invalid') return setVersion(found)
@@ -76,7 +76,7 @@ const altBinary = (
 export const AltLegendaryBin = altBinary(
   'altLegendaryBin',
   'setting-alt-legendary',
-  () => window.api.getLegendaryVersion(),
+  'legendary',
   (t) => ({
     label: t('setting.alt-legendary-bin'),
     placeholder: t('placeholder.alt-legendary-bin'),
@@ -88,7 +88,7 @@ export const AltLegendaryBin = altBinary(
 export const AltGOGdlBin = altBinary(
   'altGogdlBin',
   'setting-alt-gogdl',
-  () => window.api.getGogdlVersion(),
+  'gogdl',
   (t) => ({
     label: t('setting.alt-gogdl-bin'),
     placeholder: t('placeholder.alt-gogdl-bin'),
@@ -100,7 +100,7 @@ export const AltGOGdlBin = altBinary(
 export const AltNileBin = altBinary(
   'altNileBin',
   'setting-alt-nile',
-  () => window.api.getNileVersion(),
+  'nile',
   (t) => ({
     label: t('setting.alt-nile-bin'),
     placeholder: t('placeholder.alt-nile-bin'),
@@ -112,7 +112,7 @@ export const AltNileBin = altBinary(
 export const AltAureliaBin = altBinary(
   'altAureliaBin',
   'setting-alt-aurelia',
-  () => window.api.getAureliaVersion(),
+  'aurelia',
   (t) => ({
     label: t('setting.alt-aurelia-bin'),
     placeholder: t('placeholder.alt-aurelia-bin'),

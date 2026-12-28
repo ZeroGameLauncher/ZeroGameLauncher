@@ -50,7 +50,8 @@ import {
   type WineManagerStatus,
   type WineVersionInfo,
   type GameTarget,
-  StoreApp
+  StoreApp,
+  HelperName
 } from 'common/types'
 import type {
   MissingSideloadGame,
@@ -191,10 +192,7 @@ export interface AsyncIPCFunctions {
   getAppUpdate: () => AppUpdate | undefined
   checkForAppUpdate: () => Promise<boolean | undefined>
   getControllerBatteries: () => Promise<ControllerBattery[]>
-  getLegendaryVersion: () => Promise<string>
-  getGogdlVersion: () => Promise<string>
-  getNileVersion: () => Promise<string>
-  getAureliaVersion: () => Promise<string>
+  getHelperVersion: (name: HelperName) => Promise<string>
   isFullscreen: () => boolean
   isFrameless: () => boolean
   isMaximized: () => boolean

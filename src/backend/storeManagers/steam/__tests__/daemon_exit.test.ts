@@ -17,7 +17,7 @@ jest.mock('backend/constants/environment', () => ({
   }
 }))
 jest.mock('backend/utils', () => ({
-  getAureliaBin: () => ({ dir: '', bin: 'aurelia' }),
+  getHelperBin: () => ({ dir: '', bin: 'aurelia' }),
   formatTime: jest.fn(),
   sendProgressUpdate: jest.fn()
 }))

@@ -6,6 +6,7 @@ import {
   GameSettings,
   GameStatus,
   type AppSettings,
+  type HelperName,
   type WineManagerStatus
 } from 'common/types'
 import axios from 'axios'
@@ -89,7 +90,7 @@ import { removeAll } from './utils/filesystem'
 import { withTimeout } from './utils/with_timeout'
 import EasyDl from 'easydl'
 
-import { deviceNameCache, vendorNameCache } from './utils/systeminfo/gpu'
+import { pciNameCache } from './utils/systeminfo/gpu'
 import { isUmuSupported } from './utils/compatibility_layers'
 import { configStore } from './constants/key_value_stores'
 import { commit } from 'common/build'
@@ -314,8 +315,7 @@ export function clearCache(runner?: Runner) {
   // The rest belongs to all stores
   if (runner) return
   wikiGameInfoStore.clear()
-  deviceNameCache.clear()
-  vendorNameCache.clear()
+  pciNameCache.clear()
   void clearBrowserCaches()
   // Clear the downloaded image cache so covers are re-fetched fresh.
   try {
@@ -387,51 +387,29 @@ export function showItemInFolder(item: string) {
   }
 }
 
-const splitPathAndName = (path: string) => ({
-  dir: dirname(path),
-  bin: basename(path)
-})
+const HELPER_SETTINGS = {
+  legendary: 'altLegendaryBin',
+  gogdl: 'altGogdlBin',
+  comet: 'altCometBin',
+  nile: 'altNileBin',
+  aurelia: 'altAureliaBin',
+  butler: 'altButlerBin'
+} as const satisfies Record<HelperName, keyof AppSettings>
 
-const archSpecificBinary = (name: string) =>
-  join(
-    publicDir,
-    'bin',
-    process.arch,
-    process.platform,
-    isWindows ? `${name}.exe` : name
-  )
+const bundledHelpers = new Map<HelperName, string>()
 
-type HelperBinary = { dir: string; bin: string }
-
-const defaultBinPaths = new Map<string, string>()
-function helperBinary(name: string, customPath?: string): HelperBinary {
-  if (customPath) return splitPathAndName(customPath)
-  let path = defaultBinPaths.get(name)
+export function getHelperBin(name: HelperName): { dir: string; bin: string } {
+  const file = isWindows ? `${name}.exe` : name
+  let path = GlobalConfig.get().getSettings()[HELPER_SETTINGS[name]]
   if (!path) {
-    path = fixAsarPath(archSpecificBinary(name))
-    defaultBinPaths.set(name, path)
+    path =
+      bundledHelpers.get(name) ??
+      fixAsarPath(join(publicDir, 'bin', process.arch, process.platform, file))
+    bundledHelpers.set(name, path)
+    // Not bundled for every platform, look for it on the PATH then
+    if (name === 'aurelia' && !existsSync(path)) return { dir: '', bin: file }
   }
-  return splitPathAndName(path)
-}
-
-export const getLegendaryBin = () =>
-  helperBinary('legendary', GlobalConfig.get().getSettings()?.altLegendaryBin)
-export const getGOGdlBin = () =>
-  helperBinary('gogdl', GlobalConfig.get().getSettings()?.altGogdlBin)
-export const getCometBin = () =>
-  helperBinary('comet', GlobalConfig.get().getSettings()?.altCometBin)
-export const getNileBin = () =>
-  helperBinary('nile', GlobalConfig.get().getSettings()?.altNileBin)
-export const getButlerBin = () =>
-  helperBinary('butler', GlobalConfig.get().getSettings()?.altButlerBin)
-
-export function getAureliaBin(): HelperBinary {
-  const { altAureliaBin } = GlobalConfig.get().getSettings()
-  const binary = helperBinary('aurelia', altAureliaBin)
-  // Not bundled for every platform, look for it on the PATH then
-  return altAureliaBin || existsSync(join(binary.dir, binary.bin))
-    ? binary
-    : { dir: '', bin: isWindows ? 'aurelia.exe' : 'aurelia' }
+  return { dir: dirname(path), bin: basename(path) }
 }
 
 export function createNecessaryFolders() {
@@ -1128,9 +1106,9 @@ export async function downloadFile({
       if (!progressCallback || timeElapsed < 1000) return
 
       logInfo(
-        `Downloaded: ${bytesToSize(bytes)} / ${bytesToSize(
+        `Downloaded: ${getFileSize(bytes)} / ${getFileSize(
           fileSize
-        )}  @${bytesToSize(speed)}/s (${percentage.toFixed(2)}%)`,
+        )}  @${getFileSize(speed)}/s (${percentage.toFixed(2)}%)`,
         LogPrefix.Backend
       )
       const writingSpeed = (bytes - lastBytesWritten) / (timeElapsed / 1000) // Bytes per second
@@ -1156,13 +1134,6 @@ export async function downloadFile({
   }
 }
 
-function bytesToSize(bytes: number) {
-  const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB']
-  if (bytes === 0) return `0 ${sizes[0]}`
-  const i = Math.floor(Math.log(bytes) / Math.log(1024))
-  return `${parseFloat((bytes / Math.pow(1024, i)).toFixed(2))} ${sizes[i]}`
-}
-
 export function parseSize(size: string): number {
   const units = ['bytes', 'kb', 'mb', 'gb', 'tb', 'pb']
   size = size.trim().toLowerCase()
@@ -1183,13 +1154,9 @@ export function formatTime(seconds: number): string {
 export function calculateEta(
   downloadedBytes: number,
   downloadSpeed: number,
-  downloadSize: number,
-  lastProgressTime: number = Date.now()
+  downloadSize: number
 ): string | null {
-  // Calculate the remaining seconds
-  const remainingBytes = downloadSize - downloadedBytes
-  const elapsedSeconds = (Date.now() - lastProgressTime) / 1000
-  const remainingSeconds = remainingBytes / downloadSpeed - elapsedSeconds
+  const remainingSeconds = (downloadSize - downloadedBytes) / downloadSpeed
 
   // Check if the download has completed or failed
   if (remainingSeconds <= 0) {
@@ -1210,7 +1177,7 @@ interface ExtractOptions {
 export async function extractFiles({
   path,
   destination,
-  strip = 0
+  strip = 1
 }: ExtractOptions): Promise<{ error?: string }> {
   if (!path.includes('.tar')) {
     logError(['extractFiles: Unsupported file', path], LogPrefix.Backend)

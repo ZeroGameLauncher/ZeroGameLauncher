@@ -48,12 +48,7 @@ import {
 import type { DMQueueElement, WineManagerStatus } from 'common/types'
 import { clipboard } from 'electron'
 import { callAbortController } from './utils/aborthandler'
-import {
-  getGogdlVersion,
-  getLegendaryVersion,
-  getNileVersion,
-  getAureliaVersion
-} from './utils/helperBinaries'
+import { getHelperVersion } from './utils/helperBinaries'
 import { hasExecutable } from './utils/path'
 import { formatSystemInfo, getSystemInfo } from './utils/systeminfo'
 import { loadProtonShortcutsEntries } from './utils/proton_shortcuts'
@@ -279,10 +274,7 @@ addListener('cancelQueuedDownload', (e, appName, removeDownloaded) =>
 addHandler('getDMQueueInformation', getQueueInformation)
 
 addListener('abort', (event, id) => callAbortController(id))
-addHandler('getLegendaryVersion', getLegendaryVersion)
-addHandler('getGogdlVersion', getGogdlVersion)
-addHandler('getNileVersion', getNileVersion)
-addHandler('getAureliaVersion', getAureliaVersion)
+addHandler('getHelperVersion', (_e, name) => getHelperVersion(name))
 addHandler('getSystemInfo', async (e, cache) => getSystemInfo(cache))
 addListener('copySystemInfoToClipboard', async () => {
   const info = await getSystemInfo()
