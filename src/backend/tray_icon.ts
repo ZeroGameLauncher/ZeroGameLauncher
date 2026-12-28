@@ -72,7 +72,7 @@ const contextMenu = (
   const recentsMenu = recentGames.map(({ appName, title, runner }) => ({
     click: () =>
       handleProtocol([
-        `heroic://launch?appName=${appName}&runner=${runner ?? ''}`
+        `heroic://launch?appName=${encodeURIComponent(appName)}&runner=${runner ?? ''}`
       ]),
     label: title
   }))
