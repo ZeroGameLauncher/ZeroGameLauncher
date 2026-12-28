@@ -324,9 +324,7 @@ function findExecutableInSearchRoots(
  * before giving up.
  */
 export async function detectPresetExecutable(
-  presetId: string,
-  attempts = 12,
-  intervalMs = 500
+  presetId: string
 ): Promise<string | null> {
   const preset = getLauncherPreset(presetId)
   const gameSettings = await getPresetGameSettings(preset).catch(() => null)
@@ -338,7 +336,7 @@ export async function detectPresetExecutable(
   }
   const candidates = getPresetCandidatePaths(preset, options)
 
-  for (let attempt = 0; attempt < attempts; attempt++) {
+  for (let attempt = 0; attempt < 12; attempt++) {
     const found =
       findExecutableInSearchRoots(preset, options) ??
       candidates.find((candidate) => existsSync(candidate))
@@ -349,8 +347,8 @@ export async function detectPresetExecutable(
       )
       return found
     }
-    if (attempt < attempts - 1) {
-      await wait(intervalMs)
+    if (attempt < 12 - 1) {
+      await wait(500)
     }
   }
 

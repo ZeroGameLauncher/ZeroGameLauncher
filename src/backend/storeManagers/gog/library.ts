@@ -892,13 +892,11 @@ export default class GOGLibraryManager implements LibraryManager {
         is_dlc: false
       },
       is_installed: false,
-      save_folder: '',
       title: ((info.title['*'] || game.title['*']) ?? '').trim(),
       canRunOffline: true,
       is_mac_native: isMacNative,
       is_linux_native: isLinuxNative,
-      availablePlatforms: availablePlatforms(isLinuxNative, isMacNative),
-      thirdPartyManagedApp: undefined
+      availablePlatforms: availablePlatforms(isLinuxNative, isMacNative)
     }
   }
   /**

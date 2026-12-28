@@ -4,7 +4,6 @@ interface SpawnWrapperReturn {
   stdout: string
   stderr: string
   exitCode: number | null
-  signalName: string | null
 }
 
 export async function genericSpawnWrapper(
@@ -30,16 +29,14 @@ export async function genericSpawnWrapper(
       resolve({
         stdout,
         stderr: `${stderr}${error}`,
-        exitCode: null,
-        signalName: null
+        exitCode: null
       })
     )
-    child.on('close', (code, signal) =>
+    child.on('close', (code) =>
       resolve({
         stdout,
         stderr,
-        exitCode: code,
-        signalName: signal
+        exitCode: code
       })
     )
   })

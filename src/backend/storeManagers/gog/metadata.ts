@@ -69,7 +69,6 @@ export function productToGameInfo(
     },
     installable: info.is_installable,
     is_installed: false,
-    save_folder: '',
     title: info.title.trim(),
     canRunOffline: true,
     is_mac_native: isMacNative,

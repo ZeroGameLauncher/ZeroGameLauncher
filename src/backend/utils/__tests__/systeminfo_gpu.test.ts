@@ -47,8 +47,7 @@ describe('graphics cards', () => {
     jest.mocked(genericSpawnWrapper).mockResolvedValue({
       stdout,
       stderr: '',
-      exitCode: 0,
-      signalName: null
+      exitCode: 0
     })
     const gpus = await getGpuInfo()
     expect(gpus.map(({ deviceString }) => deviceString)).toEqual(names)

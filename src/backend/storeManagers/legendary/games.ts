@@ -516,7 +516,7 @@ export default class LegendaryGame implements Game {
         LogPrefix.Legendary
       )
     } else if (!res.abort) {
-      this.library.installState(this.appName, false)
+      this.library.setUninstalled(this.appName)
       await removeShortcuts(this)
       await removeNonSteamGame(this)
       await removeOldManifests(this.appName)

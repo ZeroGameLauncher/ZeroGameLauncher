@@ -278,7 +278,6 @@ export function SteamCloudSyncPanel({
             rows={sortedFiles ?? []}
             rowKey={(file) => file.filename}
             loading={loadingFiles}
-            loadingRows={4}
             empty={<EmptyState glyph={Cloud} title={t('cloudSync.noFiles')} />}
           />
         </SettingsCard>

@@ -60,8 +60,6 @@ export interface SteamLaunchTargetsState {
   selected: string
   select: (targetId: string) => Promise<void>
   refresh: () => Promise<void>
-  // Chosen target, else the default
-  effective?: SteamLaunchTarget
   // Launch platform, known offline too
   platform?: string
 }
@@ -140,7 +138,6 @@ export function useSteamLaunchTargets(
     selected,
     select,
     refresh,
-    effective,
     platform
   }
 }

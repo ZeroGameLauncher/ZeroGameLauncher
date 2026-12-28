@@ -1,6 +1,8 @@
 import type { InstallPlatform } from 'common/types'
 
-export interface HumbleBundleUserInfo {}
+export interface HumbleBundleUserInfo {
+  email: string
+}
 
 export type HumbleInstallPlatform = Extract<
   InstallPlatform,
@@ -36,7 +38,6 @@ export interface HumbleLibraryItem {
 
 export interface HumbleInstalledInfo {
   app_name: string
-  item_id: string
   install_path: string
   platform: HumbleInstallPlatform
   executable?: string

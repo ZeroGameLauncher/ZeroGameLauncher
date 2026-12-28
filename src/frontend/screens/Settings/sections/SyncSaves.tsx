@@ -207,7 +207,7 @@ function StoreSync({ runner }: { runner: 'legendary' | 'gog' }) {
             htmlId={`inputSavePath${index || ''}`}
             placeholder={t('setting.savefolder.placeholder')}
             path={location}
-            canEditPath={!isSyncing}
+            disabled={isSyncing}
             onPathChange={(path) => {
               setLocations(
                 locations.map((save, i) =>

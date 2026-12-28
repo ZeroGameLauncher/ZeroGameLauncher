@@ -126,12 +126,10 @@ export default class ZoomLibraryManager implements LibraryManager {
       },
       store_url: zoomGame.store_url,
       is_installed: false,
-      save_folder: '',
       canRunOffline: true, // Assuming DRM-free as per zoom.py
       is_mac_native: isMacNative,
       is_linux_native: isLinuxNative,
-      availablePlatforms: availablePlatforms(isLinuxNative, isMacNative),
-      thirdPartyManagedApp: undefined
+      availablePlatforms: availablePlatforms(isLinuxNative, isMacNative)
     }
   }
 

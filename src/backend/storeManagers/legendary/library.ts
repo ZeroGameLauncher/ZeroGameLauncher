@@ -477,14 +477,9 @@ export default class LegendaryLibraryManager implements LibraryManager {
     }
   }
 
-  /**
-   * Change the install state of a game without a complete library reload.
-   *
-   * @param appName
-   * @param state true if its installed, false otherwise.
-   */
-  installState(appName: string, state: boolean) {
-    if (!state) installedGames.delete(appName)
+  /** Shows a game as uninstalled without a complete library reload */
+  setUninstalled(appName: string) {
+    installedGames.delete(appName)
     this.loadFile(appName)
   }
 

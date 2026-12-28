@@ -21,7 +21,6 @@ interface Props {
   pathDialogDefaultPath?: string
   pathDialogFilters?: FileFilter[]
   // Dictates if the user can manually edit the path
-  canEditPath?: boolean
   // Disables the Backspace/Delete button, always opening the file picker
   // when the user clicks the icon
   noDeleteButton?: boolean
@@ -39,7 +38,6 @@ const PathSelectionBox = ({
   pathDialogDefaultPath,
   pathDialogFilters,
   type,
-  canEditPath = true,
   noDeleteButton = false,
   htmlId,
   label,
@@ -95,7 +93,7 @@ const PathSelectionBox = ({
           <Icon glyph={Folder} size="md" />
         )
       }
-      disabled={!canEditPath || disabled}
+      disabled={disabled}
       htmlId={htmlId}
       label={label}
       info={info}

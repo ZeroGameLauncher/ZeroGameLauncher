@@ -198,7 +198,7 @@ export const EgsSettings = () => {
       path={egsPath}
       placeholder={t('placeholder.egs-prefix')}
       pathDialogTitle={t('box.choose-egs-prefix')}
-      canEditPath={!isSyncing}
+      disabled={isSyncing}
       label={t('setting.egs-sync')}
       info={t('help.general')}
       htmlId="set_epic_sync_path"

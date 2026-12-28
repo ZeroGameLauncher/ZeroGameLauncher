@@ -92,7 +92,6 @@ function saveInstall(
   const md5 = download?.struct.md5 ?? ''
   persistInstalled({
     app_name: appName,
-    item_id: itemId,
     ...install,
     md5,
     version: md5.slice(0, 8),

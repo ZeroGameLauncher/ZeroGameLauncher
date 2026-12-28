@@ -127,7 +127,6 @@ function buildGameInfo(appName: string): GameInfo | undefined {
     is_installed: Boolean(installed),
     is_mac_native: isMac && !!findVariant(item, 'osx'),
     is_linux_native: isLinux && !!findVariant(item, 'linux'),
-    save_folder: '',
     canRunOffline: true,
     title: item.title,
     description,

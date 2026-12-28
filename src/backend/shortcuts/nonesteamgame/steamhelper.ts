@@ -7,17 +7,13 @@ import { checkImageExistsAlready, createImage, downloadImage } from '../utils'
 import { nativeImage } from 'electron'
 import { getMainWindow } from 'backend/main_window'
 
-const generateImage = async (
-  src: string,
-  width: number,
-  height: number
-): Promise<string> => {
+const generateImage = async (src: string): Promise<string> => {
   const window = getMainWindow()
   // A hidden window has no interface running, it would never answer
   if (!window || window.webContents.isCrashed()) return ''
 
   return window.webContents.executeJavaScript(
-    `window.imageData(${JSON.stringify(src)}, ${width}, ${height})`
+    `window.imageData(${JSON.stringify(src)}, 1920, 620)`
   )
 }
 
@@ -60,7 +56,7 @@ export async function prepareImagesForSteam(props: {
 
   let bkgDataUrl = ''
   if (!props.steamID) {
-    await generateImage(props.gameInfo.art_cover, 1920, 620)
+    await generateImage(props.gameInfo.art_cover)
       .then((img) => (bkgDataUrl = img))
       .catch((error) =>
         errors.push(`Failed to generate background image with ${error}`)

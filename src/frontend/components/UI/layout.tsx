@@ -591,7 +591,6 @@ interface TableProps<T> {
   density?: 'comfortable' | 'compact'
   stickyHeader?: boolean
   loading?: boolean
-  loadingRows?: number
   empty?: ReactNode
   className?: string
 }
@@ -604,7 +603,6 @@ export function Table<T>({
   density = 'comfortable',
   stickyHeader = true,
   loading = false,
-  loadingRows = 6,
   empty,
   className
 }: TableProps<T>) {
@@ -615,7 +613,7 @@ export function Table<T>({
 
   const renderBody = () => {
     if (loading) {
-      return Array.from({ length: loadingRows }, (_, index) => (
+      return Array.from({ length: 6 }, (_, index) => (
         <tr className="Table__row" key={`skeleton-${index}`}>
           {columns.map((column) => (
             <td

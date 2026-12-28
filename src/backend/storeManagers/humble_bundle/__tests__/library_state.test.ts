@@ -44,7 +44,6 @@ function writeFile(path: string, contents: Buffer | string, mode = 0o644) {
 function seedInstalled(installPath: string, executable: string) {
   persistInstalled({
     app_name: '140',
-    item_id: 'item',
     install_path: installPath,
     platform: 'linux',
     executable,
