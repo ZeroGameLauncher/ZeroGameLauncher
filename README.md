@@ -133,7 +133,7 @@ start. Zero Game Launcher gives it back before they look and decide that your co
 Launches, downloads and cloud saves run in the backend, so they carry on without
 the interface. Hardware acceleration stays on.
 
-Memory, measured on a real PC with 1000+ games:
+Memory, measured on a library with 1500+ games:
 
 | | Heroic | Zero |
 |---|---|---|
