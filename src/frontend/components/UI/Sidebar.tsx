@@ -309,7 +309,7 @@ function QuitButton() {
           onClick: handleQuit
         },
         {
-          text: t('userselector.cancel')
+          text: t('button.cancel')
         }
       ]
     })

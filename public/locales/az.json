@@ -210,8 +210,7 @@
         "keepCloud": "Bulud saxlamalarını istifadə et",
         "keepLocal": "Bu kompüterdəki saxlamaları istifadə et",
         "message": "{{game}} üçün bulud və yerli saxlamalar fərqlənir. Hansı nüsxənin qalacağını seç.",
-        "title": "Saxlama ziddiyyəti",
-        "cancel": "Ləğv et"
+        "title": "Saxlama ziddiyyəti"
       },
       "steam": {
         "cloudConflict": {
@@ -230,18 +229,18 @@
       "choose-legendary-binary": "Legendary faylını seç",
       "runexe": {
         "title": "İşlədiləcək EXE-ni seç"
-      },
-      "cancel": "Ləğv et"
+      }
     },
     "button": {
-      "continue": "Davam et",
-      "close": "Bağla",
+      "back": "Geri",
       "backToLibrary": "Kitabxanaya qayıt",
-      "cancel": "Ləğv et"
+      "cancel": "Ləğv et",
+      "close": "Bağla",
+      "continue": "Davam et",
+      "next": "Növbəti"
     },
     "controller": {
       "hints": {
-        "back": "Geri",
         "close_dialog": "Dialoqu bağlayın",
         "close_keyboard": "Klaviaturanı bağlayın",
         "game_details": "Oyun təfərrüatları",
@@ -693,7 +692,6 @@
       "egs-sync": "Quraşdırılmış Epic Games ilə sinxronizasiya edin",
       "enableFSRHack": "Wine FSR 1 (fshack, yalnız X11)",
       "eosOverlay": {
-        "cancelInstall": "Ləğv et",
         "checkForUpdates": "Yeniləmələri yoxlayın",
         "checkingForUpdates": "Yeniləmələr yoxlanılır...",
         "currentVersion": "Cari versiya: {{version}}",
@@ -1359,16 +1357,13 @@
     },
     "two_col_table": {
       "save_hint": "Bu cədvəldəki dəyişikliklər avtomatik olaraq yadda saxlanmır. + düyməsini basın",
-      "edit": "Redaktə et",
-      "remove": "Sil",
-      "add": "Əlavə et"
+      "remove": "Sil"
     },
     "userselector": {
       "logout": "Çıxış",
       "quit": "Çıxın",
       "quitMessage": "Çıxmaq istədiyinizə əminsiniz?",
-      "logging_out": "Hesabdan çıxılır",
-      "cancel": "Ləğv et"
+      "logging_out": "Hesabdan çıxılır"
     },
     "webview": {
       "controls": {
@@ -1407,7 +1402,6 @@
       "title": "Başlıq"
     },
     "window": {
-      "close": "Bağla",
       "maximize": "Pəncərəni böyüt",
       "minimize": "Pəncərəni kiçilt",
       "restore": "Pəncərəni bərpa et"
@@ -1448,38 +1442,6 @@
       },
       "region": {
         "auto": "Avto ({{code}})",
-        "countries": {
-          "CA": "Kanada",
-          "CN": "Çin",
-          "FR": "Fransa",
-          "IL": "İsrail",
-          "JP": "Yaponiya",
-          "PT": "Portuqaliya",
-          "TW": "Tayvan",
-          "UA": "Ukrayna",
-          "AU": "Avstraliya",
-          "BR": "Braziliya",
-          "CH": "İsveçrə",
-          "CZ": "Çexiya",
-          "DE": "Almaniya",
-          "DK": "Danimarka",
-          "ES": "İspaniya",
-          "FI": "Finlandiya",
-          "GB": "Birləşmiş Krallıq",
-          "GR": "Yunanıstan",
-          "HU": "Macarıstan",
-          "IT": "İtaliya",
-          "KR": "Cənubi Koreya",
-          "NL": "Niderland",
-          "NO": "Norveç",
-          "PL": "Polşa",
-          "RO": "Rumıniya",
-          "RU": "Rusiya",
-          "SE": "İsveç",
-          "TR": "Türkiyə",
-          "US": "Amerika Birləşmiş Ştatları",
-          "ZA": "Cənubi Afrika"
-        },
         "label": "Mağaza regionu"
       },
       "tabs": {
@@ -1589,7 +1551,6 @@
       "games": "Quraşdırılmış oyunlar"
     },
     "import-export": {
-      "close": "Bağla",
       "step6": {
         "prefixPath": "Wine prefiksi",
         "wine-downloadable": "Endirilə bilər",
@@ -1734,12 +1695,10 @@
       "validating": "Yoxlanılır...",
       "wizard-title": "Zero ehtiyat nüsxəsini idxal et",
       "installed-games": "Quraşdırılmış oyunlar",
-      "next": "Növbəti",
       "per-game": "Oyunun fərdi parametrləri",
       "wine-versions": "Wine versiyaları",
       "platform": "Platforma",
       "summaryValue": "Dəyər",
-      "back": "Geri",
       "version": "Zero versiyası",
       "heroic": {
         "title": "Heroic-dən idxal et",
@@ -1759,7 +1718,6 @@
     },
     "zoom": {
       "collections": {
-        "close": "Bağla",
         "changePlatform": "Platformanı dəyiş",
         "description": "Bu məhsulda birdən çox fayl var. Nə quraşdırmaq istədiyini seç.",
         "loadError": "Faylları yükləmək olmadı.",
@@ -1845,8 +1803,7 @@
       "keepCloud": "Həll et: Steam Cloud saxlamalarını saxla",
       "keepLocal": "Həll et: bu kompüterdəki saxlamaları saxla",
       "lastSync": "Son sinxronlaşdırma: {{when}}",
-      "never": "Heç vaxt",
-      "back": "Geri"
+      "never": "Heç vaxt"
     },
     "download-manager": {
       "empty": {
@@ -1963,9 +1920,7 @@
       },
       "skip": "Ötür",
       "startTour": "Turu başlat",
-      "done": "Hazır",
-      "next": "Növbəti",
-      "back": "Geri"
+      "done": "Hazır"
     },
     "sidebar": {
       "pin": "Yan paneli açıq bərkit",
@@ -1982,9 +1937,7 @@
       "edit": "Redaktə et",
       "remove": "Sil",
       "save": "Yadda saxla",
-      "add": "Əlavə et",
-      "cancel": "Ləğv et",
-      "warning": "Xəbərdarlıq"
+      "add": "Əlavə et"
     },
     "General": "Ümumi",
     "wineExplanation": {
@@ -2007,7 +1960,6 @@
     },
     "add_game": "Oyun əlavə et",
     "categories-manager": {
-      "add": "Əlavə et",
       "add-placeholder": "Yeni kateqoriya əlavə et",
       "cancel-remove": "\"{{name}}\" silinməsini ləğv et",
       "cancel-rename": "\"{{name}}\" adının dəyişdirilməsini ləğv et",
@@ -2022,9 +1974,7 @@
       "delete-question": "Davam etsən, bu kateqoriya həmişəlik silinəcək və bütün oyunlardan çıxarılacaq. Davam edilsin?",
       "new-category": "Yeni kateqoriya",
       "remove-category": "Kateqoriyanı sil",
-      "add-new-category": "Yeni kateqoriya əlavə et",
-      "cancel": "Ləğv et",
-      "warning": "Xəbərdarlıq"
+      "add-new-category": "Yeni kateqoriya əlavə et"
     },
     "please-wait": "Gözləyin...",
     "uncategorized": "Kateqoriyasız",
@@ -2119,7 +2069,6 @@
         "title": "İşlədiləcək EXE-ni seç"
       },
       "ok": "Tamam",
-      "cancel": "Ləğv et",
       "warning": {
         "title": "Xəbərdarlıq"
       }
@@ -2438,11 +2387,9 @@
         "badge-launcher": "Başladıcı",
         "retry": "Yenidən cəhd et",
         "warning": {
-          "continue": "Yenə də davam et",
-          "cancel": "Ləğv et"
+          "continue": "Yenə də davam et"
         },
-        "add": "Əlavə et",
-        "cancel": "Ləğv et"
+        "add": "Əlavə et"
       },
       "advanced": {
         "hint": "İstəyə bağlı. Quraşdırmadan əvvəl Wine asılılıqlarını, UMU GAMEID-ni və mühit dəyişənlərini təyin et.",
@@ -2658,15 +2605,13 @@
       "added": "Əlavə edildi",
       "button": "Quraşdırılmış oyunları axtar",
       "button-short": "Oyunları axtar",
-      "title": "Quraşdırılmış oyunları axtar",
-      "cancel": "Ləğv et"
+      "title": "Quraşdırılmış oyunları axtar"
     },
     "store_status_warning": {
       "agree": "Razıyam",
       "delisted": "{{title}} Steam-də satışdan çıxarılıb.\n\nHələ işləməlidir, amma daha yeniləmə almaya bilər.",
       "removed": "{{title}} Steam-dən silinib.\n\nOnlayn funksiyalar, hətta oyunun özü də işləməyə bilər.",
-      "title": "Diqqət",
-      "cancel": "Ləğv et"
+      "title": "Diqqət"
     },
     "edit-game": {
       "reset": "Defolta qaytar",

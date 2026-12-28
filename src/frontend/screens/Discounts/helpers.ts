@@ -37,7 +37,6 @@ const LANGUAGE_COUNTRIES: Record<string, string> = {
 interface RegionOption {
   countryCode: string
   currencyCode: string
-  label: string
 }
 
 // Deduplicated (countryCode+currencyCode) list for the Store override picker.
@@ -45,36 +44,36 @@ interface RegionOption {
 // CZK, DKK, EUR, GBP, HUF, NOK, PLN, RON, RUB, SEK, TRY, ZAR, USD); regions
 // without a supported native currency use USD, which GOG accepts everywhere.
 export const REGION_OPTIONS: RegionOption[] = [
-  { countryCode: 'US', currencyCode: 'USD', label: 'United States' },
-  { countryCode: 'AU', currencyCode: 'AUD', label: 'Australia' },
-  { countryCode: 'BR', currencyCode: 'BRL', label: 'Brazil' },
-  { countryCode: 'CA', currencyCode: 'CAD', label: 'Canada' },
-  { countryCode: 'CN', currencyCode: 'CNY', label: 'China' },
-  { countryCode: 'CZ', currencyCode: 'CZK', label: 'Czechia' },
-  { countryCode: 'DK', currencyCode: 'DKK', label: 'Denmark' },
-  { countryCode: 'FI', currencyCode: 'EUR', label: 'Finland' },
-  { countryCode: 'FR', currencyCode: 'EUR', label: 'France' },
-  { countryCode: 'DE', currencyCode: 'EUR', label: 'Germany' },
-  { countryCode: 'GR', currencyCode: 'EUR', label: 'Greece' },
-  { countryCode: 'HU', currencyCode: 'HUF', label: 'Hungary' },
-  { countryCode: 'IL', currencyCode: 'USD', label: 'Israel' },
-  { countryCode: 'IT', currencyCode: 'EUR', label: 'Italy' },
-  { countryCode: 'JP', currencyCode: 'USD', label: 'Japan' },
-  { countryCode: 'NL', currencyCode: 'EUR', label: 'Netherlands' },
-  { countryCode: 'NO', currencyCode: 'NOK', label: 'Norway' },
-  { countryCode: 'PL', currencyCode: 'PLN', label: 'Poland' },
-  { countryCode: 'PT', currencyCode: 'EUR', label: 'Portugal' },
-  { countryCode: 'RO', currencyCode: 'RON', label: 'Romania' },
-  { countryCode: 'RU', currencyCode: 'RUB', label: 'Russia' },
-  { countryCode: 'ZA', currencyCode: 'ZAR', label: 'South Africa' },
-  { countryCode: 'KR', currencyCode: 'USD', label: 'South Korea' },
-  { countryCode: 'ES', currencyCode: 'EUR', label: 'Spain' },
-  { countryCode: 'SE', currencyCode: 'SEK', label: 'Sweden' },
-  { countryCode: 'CH', currencyCode: 'CHF', label: 'Switzerland' },
-  { countryCode: 'TW', currencyCode: 'USD', label: 'Taiwan' },
-  { countryCode: 'TR', currencyCode: 'TRY', label: 'Turkey' },
-  { countryCode: 'UA', currencyCode: 'USD', label: 'Ukraine' },
-  { countryCode: 'GB', currencyCode: 'GBP', label: 'United Kingdom' }
+  { countryCode: 'US', currencyCode: 'USD' },
+  { countryCode: 'AU', currencyCode: 'AUD' },
+  { countryCode: 'BR', currencyCode: 'BRL' },
+  { countryCode: 'CA', currencyCode: 'CAD' },
+  { countryCode: 'CN', currencyCode: 'CNY' },
+  { countryCode: 'CZ', currencyCode: 'CZK' },
+  { countryCode: 'DK', currencyCode: 'DKK' },
+  { countryCode: 'FI', currencyCode: 'EUR' },
+  { countryCode: 'FR', currencyCode: 'EUR' },
+  { countryCode: 'DE', currencyCode: 'EUR' },
+  { countryCode: 'GR', currencyCode: 'EUR' },
+  { countryCode: 'HU', currencyCode: 'HUF' },
+  { countryCode: 'IL', currencyCode: 'USD' },
+  { countryCode: 'IT', currencyCode: 'EUR' },
+  { countryCode: 'JP', currencyCode: 'USD' },
+  { countryCode: 'NL', currencyCode: 'EUR' },
+  { countryCode: 'NO', currencyCode: 'NOK' },
+  { countryCode: 'PL', currencyCode: 'PLN' },
+  { countryCode: 'PT', currencyCode: 'EUR' },
+  { countryCode: 'RO', currencyCode: 'RON' },
+  { countryCode: 'RU', currencyCode: 'RUB' },
+  { countryCode: 'ZA', currencyCode: 'ZAR' },
+  { countryCode: 'KR', currencyCode: 'USD' },
+  { countryCode: 'ES', currencyCode: 'EUR' },
+  { countryCode: 'SE', currencyCode: 'SEK' },
+  { countryCode: 'CH', currencyCode: 'CHF' },
+  { countryCode: 'TW', currencyCode: 'USD' },
+  { countryCode: 'TR', currencyCode: 'TRY' },
+  { countryCode: 'UA', currencyCode: 'USD' },
+  { countryCode: 'GB', currencyCode: 'GBP' }
 ]
 
 /** Reads a choice saved earlier, unless it isn't offered anymore */

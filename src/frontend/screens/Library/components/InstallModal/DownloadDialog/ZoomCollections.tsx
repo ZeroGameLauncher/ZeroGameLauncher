@@ -77,7 +77,7 @@ export default function ZoomCollections({
 
   const closeButton = (
     <Button variant="secondary" onClick={onClose}>
-      {t('zoom.collections.close')}
+      {t('button.close')}
     </Button>
   )
 

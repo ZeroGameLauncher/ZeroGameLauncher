@@ -204,9 +204,7 @@
       "yes": "Ja",
       "dontShowAgain": "Ikke vis igjen",
       "choose-nile-binary": "Velg kjørbar Nile-fil",
-      "cancel": "Avbryt",
       "saveConflict": {
-        "cancel": "Avbryt",
         "detail": "Hvis du bruker lagringsfilene fra denne PC-en, erstattes kopien i skyen permanent. Skylagringer er ikke med i lokale sikkerhetskopier.",
         "keepCloud": "Bruk skylagringene",
         "keepLocal": "Bruk lagringsfilene fra denne PC-en",
@@ -234,14 +232,15 @@
       "ok": "OK"
     },
     "button": {
-      "cancel": "Avbryt",
-      "continue": "Fortsett",
+      "back": "Tilbake",
       "backToLibrary": "Tilbake til biblioteket",
-      "close": "Lukk"
+      "cancel": "Avbryt",
+      "close": "Lukk",
+      "continue": "Fortsett",
+      "next": "Neste"
     },
     "controller": {
       "hints": {
-        "back": "Tilbake",
         "backspace": "Tilbaketasten",
         "close_dialog": "Lukk dialog",
         "close_keyboard": "Lukk tastaturet",
@@ -756,7 +755,6 @@
       "egs-sync": "Synkroniser med installert Epic Games",
       "enableFSRHack": "Wine FSR 1 (fshack, bare X11)",
       "eosOverlay": {
-        "cancelInstall": "Avbryt",
         "checkForUpdates": "Se etter oppdateringer",
         "checkingForUpdates": "Ser etter oppdateringer...",
         "currentVersion": "Gjeldende versjon: {{version}}",
@@ -1432,15 +1430,12 @@
     },
     "two_col_table": {
       "save_hint": "Endringer i denne tabellen lagres ikke automatisk. Klikk på +-knappen",
-      "add": "Legg til",
-      "edit": "Rediger",
       "remove": "Fjern"
     },
     "userselector": {
       "logging_out": "Logger ut",
       "logout": "Logg ut",
       "quit": "Avslutt",
-      "cancel": "Avbryt",
       "quitMessage": "Er du sikker på at du vil avslutte?"
     },
     "webview": {
@@ -1491,8 +1486,6 @@
       "no-components": "Ingen tilgjengelige komponenter"
     },
     "category-settings": {
-      "cancel": "Avbryt",
-      "warning": "Advarsel",
       "new-category": "Ny kategori",
       "remove-category": "Fjern kategori",
       "add-new-category": "Legg til ny kategori",
@@ -1506,7 +1499,6 @@
       "backupHint": "Har du en sikkerhetskopi av Zero? <2>Gjenopprett den for å fortsette der du slapp</2>."
     },
     "window": {
-      "close": "Lukk",
       "minimize": "Minimer vindu",
       "restore": "Gjenopprett vindu",
       "maximize": "Maksimer vindu"
@@ -1519,7 +1511,6 @@
       "proton-ge": "GE-Proton er en Proton-variant laget av Glorious Eggroll. Den er ment å brukes sammen med startprogrammet umu (standard i Zero)."
     },
     "categories-manager": {
-      "add": "Legg til",
       "add-placeholder": "Legg til ny kategori",
       "cancel-remove": "Avbryt fjerning av \"{{name}}\"",
       "cancel-rename": "Avbryt navnendring av \"{{name}}\"",
@@ -1531,7 +1522,6 @@
       "title": "Behandle kategorier"
     },
     "tour": {
-      "back": "Tilbake",
       "done": "Ferdig",
       "library": {
         "end": {
@@ -1555,7 +1545,6 @@
         "sectionActionsTitle": "Konsollmodus og Legg til spill",
         "welcomeTitle": "Biblioteket ditt"
       },
-      "next": "Neste",
       "sidebar": {
         "version": "Klikk på versjonen for å lese endringsloggen. Spørsmålstegnet ved siden av spiller av denne omvisningen på nytt.",
         "welcome": {
@@ -1574,38 +1563,6 @@
     },
     "discounts": {
       "region": {
-        "countries": {
-          "IT": "Italia",
-          "ES": "Spania",
-          "GR": "Hellas",
-          "NO": "Norge",
-          "KR": "Sør-Korea",
-          "US": "USA",
-          "HU": "Ungarn",
-          "NL": "Nederland",
-          "DK": "Danmark",
-          "DE": "Tyskland",
-          "CZ": "Tsjekkia",
-          "FR": "Frankrike",
-          "UA": "Ukraina",
-          "GB": "Storbritannia",
-          "SE": "Sverige",
-          "CN": "Kina",
-          "RU": "Russland",
-          "PL": "Polen",
-          "BR": "Brasil",
-          "CH": "Sveits",
-          "TR": "Tyrkia",
-          "ZA": "Sør-Afrika",
-          "CA": "Canada",
-          "IL": "Israel",
-          "JP": "Japan",
-          "PT": "Portugal",
-          "TW": "Taiwan",
-          "AU": "Australia",
-          "FI": "Finland",
-          "RO": "Romania"
-        },
         "label": "Butikkregion",
         "auto": "Automatisk ({{code}})"
       },
@@ -1761,8 +1718,6 @@
     "next": "Neste",
     "common": {
       "add": "Legg til",
-      "cancel": "Avbryt",
-      "warning": "Advarsel",
       "clear_all": "Fjern alt",
       "confirm": "Bekreft",
       "duplicate": "Dupliser",
@@ -1772,7 +1727,6 @@
     },
     "General": "Generelt",
     "cloudSync": {
-      "back": "Tilbake",
       "button": {
         "sync": "Synkroniser",
         "upload": "Last opp",
@@ -1830,10 +1784,7 @@
       "never": "Aldri"
     },
     "import-export": {
-      "back": "Tilbake",
-      "close": "Lukk",
       "installed-games": "Installerte spill",
-      "next": "Neste",
       "rollback": {
         "saved": "Lagret",
         "confirm-message": "Dette tilbakestiller endringer i innstillinger, innlogginger og bibliotek fra den siste importen. Det kan ikke angres.",
@@ -2002,7 +1953,6 @@
     "zoom": {
       "collections": {
         "extrasGroup": "Ekstra",
-        "close": "Lukk",
         "changePlatform": "Bytt plattform",
         "description": "Dette produktet har mer enn én fil. Velg hva du vil installere.",
         "loadError": "Kunne ikke laste inn filene.",
@@ -2128,7 +2078,6 @@
         "playAnyway": "Spill likevel",
         "title": "Offline-advarsel"
       },
-      "cancel": "Avbryt",
       "ok": "OK"
     },
     "button": {
@@ -2410,10 +2359,8 @@
           "title": "Installasjonen pågår fortsatt"
         },
         "warning": {
-          "cancel": "Avbryt",
           "continue": "Fortsett likevel"
         },
-        "cancel": "Avbryt",
         "installed": "Installert",
         "add": "Legg til",
         "badge-launcher": "Startprogram",
@@ -2650,14 +2597,12 @@
     },
     "store_status_warning": {
       "agree": "Jeg godtar",
-      "cancel": "Avbryt",
       "title": "Obs",
       "delisted": "{{title}} selges ikke lenger på Steam.\n\nDet skal fortsatt kjøre, men får kanskje ikke flere oppdateringer.",
       "removed": "{{title}} er fjernet fra Steam.\n\nNettfunksjoner fungerer kanskje ikke, og selve spillet starter kanskje ikke."
     },
     "scan-games": {
       "button": "Søk etter installerte spill",
-      "cancel": "Avbryt",
       "title": "Søk etter installerte spill",
       "add-selected": "Legg til valgte",
       "adding": "Legger til…",

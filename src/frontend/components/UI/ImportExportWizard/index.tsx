@@ -247,7 +247,7 @@ function Wizard({ onClose }: Pick<Props, 'onClose'>) {
             onClick={() => setStep(step - 1)}
             disabled={step === 0 || isLocked}
           >
-            {t('import-export.back')}
+            {t('button.back')}
           </Button>
           {step < LAST_STEP - 1 && (
             <Button
@@ -255,7 +255,7 @@ function Wizard({ onClose }: Pick<Props, 'onClose'>) {
               disabled={!validation || validating}
               onClick={() => setStep(step + 1)}
             >
-              {t('import-export.next')}
+              {t('button.next')}
             </Button>
           )}
           {step === LAST_STEP - 1 && (
@@ -276,7 +276,7 @@ function Wizard({ onClose }: Pick<Props, 'onClose'>) {
                   : undefined
               }
             >
-              {t('import-export.close')}
+              {t('button.close')}
             </Button>
           )}
         </div>

@@ -204,7 +204,6 @@
       },
       "wineprefix": "Roghnaigh Fillteán WinePrefix",
       "yes": "TÁ",
-      "cancel": "Cealaigh",
       "steam": {
         "cloudIncomplete": {
           "message": "Níorbh fhéidir gach comhad sábhála sa néal do {{game}} a íoslódáil, mar sin tá na comhaid shábhála ar an ríomhaire seo neamhiomlán. Má imríonn tú anois, d’fhéadfadh sé go scríobhfaí thar an dul chun cinn atá ar iarraidh sa néal.\n\n{{details}}",
@@ -219,7 +218,6 @@
       },
       "choose-aurelia-binary": "Roghnaigh comhad inrite Aurelia",
       "saveConflict": {
-        "cancel": "Cealaigh",
         "title": "Coinbhleacht sábhála",
         "keepCloud": "Úsáid sábháil sa scamall",
         "keepLocal": "Bain úsáid as sábhálacha an ríomhaire seo",
@@ -345,7 +343,6 @@
       "eosOverlay": {
         "disable": "Díchumasaigh",
         "enable": "Cumasaigh",
-        "cancelInstall": "Cealaigh",
         "checkForUpdates": "Seiceáil le haghaidh nuashonruithe",
         "checkingForUpdates": "Ag seiceáil le haghaidh nuashonruithe...",
         "currentVersion": "Leagan Reatha: {{version}}",
@@ -801,13 +798,14 @@
       "alt-nile-bin": "Roghnaigh comhad inrite Nile eile"
     },
     "button": {
-      "cancel": "Cealaigh",
-      "continue": "Lean ar aghaidh",
+      "back": "Ar ais",
       "backToLibrary": "Ar ais chuig an Leabharlann",
-      "close": "Dún"
+      "cancel": "Cealaigh",
+      "close": "Dún",
+      "continue": "Lean ar aghaidh",
+      "next": "Ar Aghaidh"
     },
     "categories-manager": {
-      "add": "Cuir",
       "add-placeholder": "Cuir catagóir nua leis",
       "cancel-remove": "Cealaigh baint \"{{name}}\"",
       "cancel-rename": "Cealaigh athainmniú \"{{name}}\"",
@@ -820,15 +818,12 @@
     },
     "category-settings": {
       "add-new-category": "Cuir catagóir nua leis",
-      "cancel": "Cealaigh",
       "delete-question": "Bainfear an chatagóir seo go buan má leanann tú ar aghaidh agus díshannfar í ó gach cluiche. Ar mhaith leat leanúint ar aghaidh?",
       "new-category": "Catagóir Nua",
-      "remove-category": "Bain Catagóir",
-      "warning": "Rabhadh"
+      "remove-category": "Bain Catagóir"
     },
     "controller": {
       "hints": {
-        "back": "Ar ais",
         "backspace": "Cúlspás",
         "close_dialog": "Dún an dialóg",
         "close_keyboard": "Dún an méarchlár",
@@ -1459,7 +1454,6 @@
       "removepath": "Bain an Cosán"
     },
     "tour": {
-      "back": "Ar ais",
       "done": "Déanta",
       "library": {
         "end": {
@@ -1483,7 +1477,6 @@
         "emptyTitle": "Líonaimis é seo",
         "searchTitle": "Cuardaigh"
       },
-      "next": "Ar aghaidh",
       "sidebar": {
         "version": "Cliceáil ar an leagan chun an loga athruithe a léamh; athsheinnfidh an cnaipe leis an gcomhartha ceiste in aice leis an turas seo.",
         "welcome": {
@@ -1505,12 +1498,9 @@
     },
     "two_col_table": {
       "save_hint": "Ní shábhálfar athruithe sa tábla seo go huathoibríoch. Cliceáil an cnaipe +",
-      "add": "Cuir leis",
-      "edit": "Cuir in eagar",
       "remove": "Bain"
     },
     "userselector": {
-      "cancel": "Cealaigh",
       "logging_out": "Ag logáil amach",
       "logout": "Logáil amach",
       "quit": "Scoir",
@@ -1528,7 +1518,6 @@
       }
     },
     "window": {
-      "close": "Dún",
       "maximize": "Uasmhéadaigh an fhuinneog",
       "minimize": "Íoslaghdaigh an fhuinneog",
       "restore": "Athchóirigh an fhuinneog"
@@ -1594,38 +1583,6 @@
         "showMature": "Taispeáin NSFW"
       },
       "region": {
-        "countries": {
-          "IT": "An Iodáil",
-          "ES": "An Spáinn",
-          "FI": "An Fhionlainn",
-          "GR": "An Ghréig",
-          "RO": "An Rómáin",
-          "NO": "An Iorua",
-          "KR": "An Chóiré Theas",
-          "US": "Stáit Aontaithe Mheiriceá",
-          "HU": "An Ungáir",
-          "PT": "An Phortaingéil",
-          "NL": "An Ísiltír",
-          "AU": "An Astráil",
-          "TW": "An Téaváin",
-          "IL": "Iosrael",
-          "JP": "An tSeapáin",
-          "DK": "An Danmhairg",
-          "DE": "An Ghearmáin",
-          "CZ": "An tSeicia",
-          "FR": "An Fhrainc",
-          "UA": "An Úcráin",
-          "GB": "Ríocht Aontaithe",
-          "SE": "An tSualainn",
-          "CN": "An tSín",
-          "RU": "An Rúis",
-          "CA": "Ceanada",
-          "PL": "An Pholainn",
-          "BR": "An Bhrasaíl",
-          "CH": "An Eilvéis",
-          "TR": "An Tuirc",
-          "ZA": "An Afraic Theas"
-        },
         "auto": "Uathoibríoch ({{code}})",
         "label": "Réigiún an tsiopa"
       },
@@ -1766,8 +1723,6 @@
     },
     "common": {
       "add": "Cuir",
-      "cancel": "Cealaigh",
-      "warning": "Rabhadh",
       "clear_all": "Glan gach rud",
       "confirm": "Deimhnigh",
       "duplicate": "Cóip dhúbailte",
@@ -1777,7 +1732,6 @@
     },
     "General": "Ginearálta",
     "cloudSync": {
-      "back": "Ar ais",
       "button": {
         "download": "Íoslódáil",
         "sync": "Sioncrónaigh",
@@ -1855,10 +1809,7 @@
         "ignore": "Coinnigh",
         "defaultPrefix": "Úsáid an réimír réamhshocraithe"
       },
-      "back": "Ar ais",
-      "close": "Dún",
       "installed-games": "Cluichí suiteáilte",
-      "next": "Ar Aghaidh",
       "platform": "Ardán",
       "rollback": {
         "saved": "Sábháilte",
@@ -2046,7 +1997,6 @@
     "zoom": {
       "collections": {
         "extrasGroup": "Breise",
-        "close": "Dún",
         "noBuild": "Níl comhaid chluiche ar fáil don ardán seo.",
         "noBuildHint": "Roghnaigh ardán eile chun a chuid comhad a fheiceáil.",
         "title": "Roghnaigh comhaid le suiteáil",
@@ -2227,8 +2177,7 @@
         "message": "B’fhéidir nach n-oibreoidh an cluiche seo i gceart as líne. Ar mhaith leat imirt ar aon nós?",
         "title": "Rabhadh As Líne",
         "playAnyway": "Imir ar aon nós"
-      },
-      "cancel": "Cealaigh"
+      }
     },
     "button": {
       "add_to_favourites": "Cuir le Ceanáin",
@@ -2577,11 +2526,9 @@
           "description": "Críochnaíodh an tsuiteáil, ach ní raibh Zero in ann {{title}} a aimsiú sa réimír Wine. Is féidir leat triail a bhaint as arís, nó an comhad inrite a roghnú de láimh."
         },
         "warning": {
-          "continue": "Lean ar aghaidh ar aon nós",
-          "cancel": "Cealaigh"
+          "continue": "Lean ar aghaidh ar aon nós"
         },
         "downloading": "Ag íoslódáil an suiteálaí…",
-        "cancel": "Cealaigh",
         "installed": "Suiteáilte",
         "add": "Cuir leis",
         "badge-launcher": "Lainseálaí"
@@ -2704,7 +2651,6 @@
     },
     "store_status_warning": {
       "agree": "Aontaím",
-      "cancel": "Cealaigh",
       "title": "Aird",
       "removed": "Tá {{title}} bainte de Steam.\n\nD’fhéadfadh sé nach n-oibreoidh gnéithe ar líne, agus d’fhéadfadh sé nach rithfidh an cluiche féin.",
       "delisted": "Tá {{title}} bainte de Steam.\n\nBa cheart go mbeadh sé fós in ann rith, ach d’fhéadfadh sé nach bhfaighidh sé nuashonruithe a thuilleadh."
@@ -2748,8 +2694,7 @@
       "subtitle": "Cluichí arna suiteáil ag {{launcher}} sa réimír seo:",
       "launch-via": "Seoltar trí {{launcher}}",
       "launch-direct": "Comhad inrite díreach",
-      "title": "Scan cluichí suiteáilte",
-      "cancel": "Cealaigh"
+      "title": "Scan cluichí suiteáilte"
     },
     "add-games": {
       "add_one": "Cuir {{count}} chluiche leis",

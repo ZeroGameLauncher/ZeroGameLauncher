@@ -144,7 +144,7 @@ export default function GamesSubmenu({
           text: t('box.move.steam-duplicate.keep-source'),
           onClick: () => void moveSteamGame(path, 'source')
         },
-        { text: t('box.cancel', { ns: 'translation' }) }
+        { text: t('button.cancel', { ns: 'translation' }) }
       ]
     })
   }

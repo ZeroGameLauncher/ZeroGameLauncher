@@ -88,9 +88,7 @@ export function HeroicImportDialog({
             </Button>
           )}
           <Button variant="secondary" onClick={onClose}>
-            {isImported
-              ? t('import-export.close')
-              : t('import-export.heroic.later')}
+            {isImported ? t('button.close') : t('import-export.heroic.later')}
           </Button>
         </ModalFooter>
       )}

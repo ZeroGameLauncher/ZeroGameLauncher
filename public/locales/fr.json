@@ -205,9 +205,7 @@
       "yes": "OUI",
       "dontShowAgain": "Ne plus afficher",
       "choose-nile-binary": "Sélectionner un exécutable pour Nile",
-      "cancel": "Annuler",
       "saveConflict": {
-        "cancel": "Annuler",
         "detail": "Utiliser les sauvegardes de ce PC remplacera définitivement la copie dans le cloud. Les sauvegardes cloud ne sont pas incluses dans les copies locales.",
         "keepCloud": "Utiliser les sauvegardes cloud",
         "keepLocal": "Utiliser les sauvegardes de ce PC",
@@ -234,14 +232,15 @@
       "windowsSteamPrefix": "Sélectionner le dossier du préfixe de Steam Windows"
     },
     "button": {
+      "back": "Retour",
+      "backToLibrary": "Retour à la bibliothèque",
       "cancel": "Annuler",
-      "continue": "Continuer",
       "close": "Fermer",
-      "backToLibrary": "Retour à la bibliothèque"
+      "continue": "Continuer",
+      "next": "Suivant"
     },
     "controller": {
       "hints": {
-        "back": "Retour",
         "close_dialog": "Fermer la fenêtre",
         "close_keyboard": "Faire disparaître le clavier",
         "close_options": "Fermer « Options »",
@@ -752,7 +751,6 @@
       "egs-sync": "Synchroniser avec l'installation d'Epic Games",
       "enableFSRHack": "Wine FSR 1 (fshack, X11 uniquement)",
       "eosOverlay": {
-        "cancelInstall": "Annuler",
         "checkForUpdates": "Vérifier l'existence de mises à jour",
         "checkingForUpdates": "Vérification de l'existence de mises à jour...",
         "currentVersion": "Version actuelle : {{version}}",
@@ -1419,15 +1417,12 @@
     },
     "two_col_table": {
       "save_hint": "Les changements faits dans cette liste ne sont pas enregistrés automatiquement. Cliquez sur le bouton « + »",
-      "add": "Ajouter",
-      "edit": "Modifier",
       "remove": "Supprimer"
     },
     "userselector": {
       "logging_out": "Déconnexion en cours",
       "logout": "Se déconnecter",
       "quit": "Quitter",
-      "cancel": "Annuler",
       "quitMessage": "Êtes-vous sûr de vouloir quitter ?"
     },
     "webview": {
@@ -1475,8 +1470,6 @@
       "loading-available": "Chargement des composants disponibles..."
     },
     "category-settings": {
-      "cancel": "Annuler",
-      "warning": "Avertissement",
       "remove-category": "Retirer la catégorie",
       "delete-question": "En faisant cela cette catégorie sera effacée de façon permanente et retirée de tous les jeux. Continuer ?",
       "new-category": "Nouvelle catégorie",
@@ -1485,7 +1478,6 @@
     "window": {
       "minimize": "Réduire la fenêtre",
       "maximize": "Agrandir la fenêtre",
-      "close": "Fermer",
       "restore": "Restaurer la fenêtre"
     },
     "wineExplanation": {
@@ -1508,7 +1500,6 @@
       "no-categories": "Aucune catégorie.",
       "remove": "Supprimer « {{name}} »",
       "cancel-rename": "Annuler le renommage de « {{name}} »",
-      "add": "Ajouter",
       "cancel-remove": "Annuler la suppression de « {{name}} »",
       "confirm-remove": "Confirmer la suppression de « {{name}} »",
       "rename": "Renommer « {{name}} »",
@@ -1537,9 +1528,7 @@
         "sectionActionsTitle": "Mode console et « Ajouter un jeu »",
         "welcomeTitle": "Votre bibliothèque"
       },
-      "back": "Retour",
       "done": "Terminé",
-      "next": "Suivant",
       "sidebar": {
         "welcome": {
           "intro": "Bienvenue dans Zero ! Cette barre latérale est votre outil principal de navigation sur toutes les pages."
@@ -1558,34 +1547,6 @@
     },
     "discounts": {
       "region": {
-        "countries": {
-          "IT": "Italie",
-          "ES": "Espagne",
-          "FI": "Finlande",
-          "GR": "Grèce",
-          "RO": "Roumanie",
-          "NO": "Norvège",
-          "KR": "Corée du Sud",
-          "US": "États-Unis",
-          "HU": "Hongrie",
-          "NL": "Pays-Bas",
-          "AU": "Australie",
-          "IL": "Israël",
-          "JP": "Japon",
-          "DK": "Danemark",
-          "DE": "Allemagne",
-          "CZ": "Tchéquie",
-          "GB": "Royaume-Uni",
-          "SE": "Suède",
-          "CN": "Chine",
-          "RU": "Russie",
-          "PL": "Pologne",
-          "BR": "Brésil",
-          "CH": "Suisse",
-          "TR": "Turquie",
-          "ZA": "Afrique du Sud",
-          "TW": "Taïwan"
-        },
         "label": "Région de la boutique",
         "auto": "Automatique ({{code}})"
       },
@@ -1739,8 +1700,6 @@
     "next": "Suivant",
     "common": {
       "add": "Ajouter",
-      "cancel": "Annuler",
-      "warning": "Avertissement",
       "confirm": "Confirmer",
       "duplicate": "Dupliquer",
       "edit": "Modifier",
@@ -1750,7 +1709,6 @@
     },
     "General": "Général",
     "cloudSync": {
-      "back": "Retour",
       "button": {
         "download": "Téléchargement",
         "sync": "Synchroniser",
@@ -1816,10 +1774,7 @@
         "browse": "Parcourir",
         "defaultPrefix": "Utiliser le préfixe par défaut"
       },
-      "back": "Retour",
-      "close": "Fermer",
       "installed-games": "Jeux installés",
-      "next": "Suivant",
       "per-game": "Paramètres par jeu",
       "platform": "Système",
       "rollback": {
@@ -1986,7 +1941,6 @@
         "extrasSummary_one": "{{count}} fichier · {{size}}",
         "extrasSummary_other": "{{count}} fichiers · {{size}}",
         "gameGroup": "Fichiers du jeu",
-        "close": "Fermer",
         "changePlatform": "Changer de plateforme",
         "description": "Ce produit contient plusieurs fichiers. Choisissez ce que vous voulez installer.",
         "loadError": "Impossible de charger les fichiers.",
@@ -2104,8 +2058,7 @@
         "playAnyway": "Jouer quand même",
         "title": "Avertissement hors ligne"
       },
-      "ok": "D'accord",
-      "cancel": "Annuler"
+      "ok": "D'accord"
     },
     "button": {
       "add_to_favourites": "Ajouter aux favoris",
@@ -2389,11 +2342,9 @@
         "downloading-hint": "Zero télécharge {{title}} directement depuis le serveur officiel de l'éditeur. Rien n'est inclus avec l'application.",
         "detecting": "Recherche de l'application installée…",
         "warning": {
-          "cancel": "Annuler",
           "continue": "Continuer quand même"
         },
         "downloading": "Téléchargement de l'installeur…",
-        "cancel": "Annuler",
         "installed": "Installé",
         "add": "Ajouter",
         "badge-launcher": "Lanceur",
@@ -2619,7 +2570,6 @@
       }
     },
     "store_status_warning": {
-      "cancel": "Annuler",
       "agree": "J'accepte",
       "delisted": "{{title}} n'est plus vendu sur Steam.\n\nIl devrait toujours fonctionner, mais pourrait ne plus recevoir de mises à jour.",
       "removed": "{{title}} a été supprimé de Steam.\n\nLes fonctions en ligne peuvent ne pas marcher, et le jeu lui-même pourrait ne pas fonctionner."
@@ -2639,7 +2589,6 @@
       "adding": "En cours d'ajout…",
       "add-selected": "Ajouter la sélection",
       "button": "Détecter les jeux installés",
-      "cancel": "Annuler",
       "title": "Détecter les jeux installés",
       "launch-direct": "Exécutable direct",
       "launch-via": "Se lance avec {{launcher}}",

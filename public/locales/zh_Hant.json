@@ -206,9 +206,7 @@
       "yes": "是",
       "dontShowAgain": "不再顯示",
       "choose-nile-binary": "選擇 Nile 執行檔",
-      "cancel": "取消",
       "saveConflict": {
-        "cancel": "取消",
         "detail": "使用這台電腦的存檔會永久取代雲端副本。本機備份不包含雲端存檔。",
         "keepCloud": "使用雲端存檔",
         "keepLocal": "使用這台電腦的存檔",
@@ -235,14 +233,15 @@
       "windowsSteamPrefix": "選擇 Windows Steam 的 prefix 資料夾"
     },
     "button": {
+      "back": "返回",
+      "backToLibrary": "返回遊戲庫",
       "cancel": "取消",
-      "continue": "繼續",
       "close": "關閉",
-      "backToLibrary": "返回遊戲庫"
+      "continue": "繼續",
+      "next": "下一步"
     },
     "controller": {
       "hints": {
-        "back": "返回",
         "close_dialog": "關閉對話",
         "close_keyboard": "關閉鍵盤",
         "close_options": "關閉選項",
@@ -758,7 +757,6 @@
       "egs-sync": "與已安裝的 Epic Games 同步",
       "enableFSRHack": "Wine FSR 1（fshack，僅限 X11）",
       "eosOverlay": {
-        "cancelInstall": "取消",
         "checkForUpdates": "檢查更新",
         "checkingForUpdates": "檢查更新中...",
         "currentVersion": "目前版本： {{version}}",
@@ -1424,15 +1422,12 @@
       "show": "顯示"
     },
     "two_col_table": {
-      "add": "新增",
       "save_hint": "此表格中的變更不會自動儲存。請點擊 + 按鈕",
-      "edit": "編輯",
       "remove": "移除"
     },
     "userselector": {
       "logout": "登出",
       "quit": "退出",
-      "cancel": "取消",
       "quitMessage": "您確定要退出嗎？",
       "logging_out": "正在登出"
     },
@@ -1484,15 +1479,12 @@
       "openGUI": "開啟 winetricks 圖形介面"
     },
     "category-settings": {
-      "cancel": "取消",
-      "warning": "警告",
       "remove-category": "移除分類",
       "add-new-category": "新增分類",
       "new-category": "新分類",
       "delete-question": "繼續將永久移除此分類，並從所有遊戲取消指定。要繼續嗎？"
     },
     "window": {
-      "close": "關閉",
       "maximize": "最大化視窗",
       "minimize": "最小化視窗",
       "restore": "還原視窗"
@@ -1500,7 +1492,6 @@
     "categories-manager": {
       "title": "管理分類",
       "add-placeholder": "新增分類",
-      "add": "新增",
       "cancel-remove": "取消移除「{{name}}」",
       "cancel-rename": "取消重新命名「{{name}}」",
       "confirm-remove": "確認移除「{{name}}」",
@@ -1510,7 +1501,6 @@
       "remove": "移除「{{name}}」"
     },
     "tour": {
-      "back": "返回",
       "sidebar": {
         "generalTitle": "一般",
         "general": "「一般」中有遊戲庫、商店（包含登入）、免費遊戲與優惠、下載與 Zero 設定，最下方則是「退出」。",
@@ -1545,46 +1535,13 @@
       },
       "skip": "略過",
       "startTour": "開始導覽",
-      "done": "完成",
-      "next": "下一步"
+      "done": "完成"
     },
     "launch": {
       "options": "啟動選項…"
     },
     "discounts": {
       "region": {
-        "countries": {
-          "IT": "義大利",
-          "ES": "西班牙",
-          "FI": "芬蘭",
-          "GR": "希臘",
-          "RO": "羅馬尼亞",
-          "NO": "挪威",
-          "KR": "韓國",
-          "US": "美國",
-          "HU": "匈牙利",
-          "PT": "葡萄牙",
-          "NL": "荷蘭",
-          "AU": "澳洲",
-          "TW": "台灣",
-          "IL": "以色列",
-          "JP": "日本",
-          "DK": "丹麥",
-          "DE": "德國",
-          "CZ": "捷克",
-          "FR": "法國",
-          "UA": "烏克蘭",
-          "GB": "英國",
-          "SE": "瑞典",
-          "CN": "中國",
-          "RU": "俄羅斯",
-          "CA": "加拿大",
-          "PL": "波蘭",
-          "BR": "巴西",
-          "CH": "瑞士",
-          "TR": "土耳其",
-          "ZA": "南非"
-        },
         "auto": "自動 ({{code}})",
         "label": "商店區域"
       },
@@ -1739,8 +1696,6 @@
     },
     "common": {
       "add": "新增",
-      "cancel": "取消",
-      "warning": "警告",
       "clear_all": "全部清除",
       "confirm": "確認",
       "duplicate": "複製一份",
@@ -1750,7 +1705,6 @@
     },
     "General": "一般",
     "cloudSync": {
-      "back": "返回",
       "button": {
         "download": "下載",
         "upload": "上傳",
@@ -1808,8 +1762,6 @@
       "never": "從不"
     },
     "import-export": {
-      "back": "返回",
-      "close": "關閉",
       "installed-games": "已安裝的遊戲",
       "per-game": "遊戲設定",
       "stage": {
@@ -1958,7 +1910,6 @@
       "summaryProperty": "屬性",
       "validating": "正在驗證...",
       "wizard-title": "匯入 Zero 備份",
-      "next": "下一步",
       "platform": "平台",
       "heroic": {
         "title": "從 Heroic 匯入",
@@ -1980,7 +1931,6 @@
     "zoom": {
       "collections": {
         "gameGroup": "遊戲檔案",
-        "close": "關閉",
         "changePlatform": "變更平台",
         "description": "此產品包含多個檔案。請選擇要安裝的項目。",
         "loadError": "無法載入檔案。",
@@ -2114,7 +2064,6 @@
         "title": "警告"
       },
       "ok": "確定",
-      "cancel": "取消",
       "offline_warning": {
         "message": "此遊戲離線時可能無法正常運作。仍要遊玩嗎？",
         "playAnyway": "仍要遊玩",
@@ -2398,10 +2347,8 @@
           "install-options-desc": "靜默安裝"
         },
         "warning": {
-          "cancel": "取消",
           "continue": "仍要繼續"
         },
-        "cancel": "取消",
         "installed": "已安裝",
         "add": "新增",
         "add-again": "再次新增",
@@ -2610,7 +2557,6 @@
       }
     },
     "store_status_warning": {
-      "cancel": "取消",
       "agree": "我同意",
       "delisted": "{{title}} 已從 Steam 下架。\n\n它應該仍可執行，但可能不會再獲得更新。",
       "removed": "{{title}} 已從 Steam 移除。\n\n線上功能可能無法運作，遊戲本身也可能無法執行。",
@@ -2618,7 +2564,6 @@
     },
     "scan-games": {
       "button": "掃描已安裝的遊戲",
-      "cancel": "取消",
       "title": "掃描已安裝的遊戲",
       "add-selected": "新增所選項目",
       "adding": "正在新增…",

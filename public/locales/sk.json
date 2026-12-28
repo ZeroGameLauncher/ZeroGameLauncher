@@ -179,8 +179,7 @@
         "keepCloud": "Použiť pozície z cloudu",
         "keepLocal": "Použiť pozície z tohto PC",
         "message": "Pozície hry {{game}} v cloude a na tomto PC sa líšia. Vyber, ktorú kópiu ponechať.",
-        "title": "Konflikt uložených pozícií",
-        "cancel": "Zrušiť"
+        "title": "Konflikt uložených pozícií"
       },
       "steam": {
         "cloudConflict": {
@@ -231,14 +230,15 @@
         }
       },
       "ok": "OK",
-      "cancel": "Zrušiť",
       "downloadNow": "Stiahnuť teraz"
     },
     "button": {
-      "continue": "Pokračovať",
-      "close": "Zavrieť",
+      "back": "Späť",
       "backToLibrary": "Späť do knižnice",
-      "cancel": "Zrušiť"
+      "cancel": "Zrušiť",
+      "close": "Zavrieť",
+      "continue": "Pokračovať",
+      "next": "Ďalej"
     },
     "error": {
       "unknown-error": "Neznáma chyba",
@@ -858,8 +858,7 @@
         "updating": "Aktualizuje sa...",
         "install": "Inštalovať",
         "updateNow": "Aktualizovať",
-        "remove": "Odinštalovať",
-        "cancelInstall": "Zrušiť"
+        "remove": "Odinštalovať"
       },
       "esync-description": "Stará synchronizácia eventfd, používajú ju len staršie verzie Proton/Wine",
       "exit-to-tray-description": "Namiesto ukončenia nechať Zero bežať v systémovej lište",
@@ -1305,16 +1304,13 @@
       "reload": "Znova načítať"
     },
     "two_col_table": {
-      "add": "Pridať",
       "save_hint": "Zmeny v tejto tabuľke sa neukladajú automaticky. Klikni na tlačidlo +",
-      "edit": "Upraviť",
       "remove": "Odstrániť"
     },
     "userselector": {
       "logout": "Odhlásiť sa",
       "quitMessage": "Naozaj chceš skončiť?",
       "logging_out": "Odhlasuje sa",
-      "cancel": "Zrušiť",
       "quit": "Ukončiť"
     },
     "webview": {
@@ -1368,19 +1364,15 @@
       "add-new-category": "Pridať novú kategóriu",
       "delete-question": "Ak budeš pokračovať, táto kategória sa natrvalo odstráni a zruší sa jej priradenie k všetkým hrám. Pokračovať?",
       "new-category": "Nová kategória",
-      "remove-category": "Vymazať kategóriu",
-      "cancel": "Zrušiť",
-      "warning": "Upozornenie"
+      "remove-category": "Vymazať kategóriu"
     },
     "window": {
-      "close": "Zavrieť",
       "minimize": "Minimalizovať okno",
       "restore": "Obnoviť okno",
       "maximize": "Maximalizovať okno"
     },
     "categories-manager": {
       "rename": "Premenovať „{{name}}“",
-      "add": "Pridať",
       "add-placeholder": "Pridať novú kategóriu",
       "cancel-remove": "Zrušiť vymazanie „{{name}}“",
       "cancel-rename": "Zrušiť premenovanie „{{name}}“",
@@ -1432,9 +1424,7 @@
       },
       "skip": "Preskočiť",
       "startTour": "Začať prehliadku",
-      "done": "Hotovo",
-      "next": "Ďalej",
-      "back": "Späť"
+      "done": "Hotovo"
     },
     "launch": {
       "options": "Možnosti spustenia..."
@@ -1472,38 +1462,6 @@
       },
       "region": {
         "auto": "Automaticky ({{code}})",
-        "countries": {
-          "CA": "Kanada",
-          "CN": "Čína",
-          "FR": "Francúzsko",
-          "IL": "Izrael",
-          "JP": "Japonsko",
-          "PT": "Portugalsko",
-          "TW": "Taiwan",
-          "UA": "Ukrajina",
-          "AU": "Austrália",
-          "BR": "Brazília",
-          "CH": "Švajčiarsko",
-          "CZ": "Česko",
-          "DE": "Nemecko",
-          "DK": "Dánsko",
-          "ES": "Španielsko",
-          "FI": "Fínsko",
-          "GB": "Spojené kráľovstvo",
-          "GR": "Grécko",
-          "HU": "Maďarsko",
-          "IT": "Taliansko",
-          "KR": "Južná Kórea",
-          "NL": "Holandsko",
-          "NO": "Nórsko",
-          "PL": "Poľsko",
-          "RO": "Rumunsko",
-          "RU": "Rusko",
-          "SE": "Švédsko",
-          "TR": "Turecko",
-          "US": "Spojené štáty",
-          "ZA": "Južná Afrika"
-        },
         "label": "Oblasť obchodu"
       },
       "tabs": {
@@ -1632,9 +1590,7 @@
       "duplicate": "Duplikovať",
       "edit": "Upraviť",
       "remove": "Odstrániť",
-      "save": "Uložiť",
-      "cancel": "Zrušiť",
-      "warning": "Upozornenie"
+      "save": "Uložiť"
     },
     "General": "Všeobecné",
     "cloudSync": {
@@ -1700,11 +1656,9 @@
       },
       "keepCloud": "Vyriešiť: ponechať pozície zo Steam Cloud",
       "keepLocal": "Vyriešiť: ponechať pozície z tohto PC",
-      "lastSync": "Naposledy synchronizované: {{when}}",
-      "back": "Späť"
+      "lastSync": "Naposledy synchronizované: {{when}}"
     },
     "import-export": {
-      "close": "Zavrieť",
       "installed-games": "Nainštalované hry",
       "stage": {
         "credentials": "Prihlásenia do obchodov",
@@ -1866,11 +1820,9 @@
       "summaryProperty": "Vlastnosť",
       "validating": "Kontroluje sa...",
       "wizard-title": "Import zálohy Zero",
-      "next": "Ďalej",
       "per-game": "Nastavenia jednotlivých hier",
       "summaryValue": "Hodnota",
       "platform": "Platforma",
-      "back": "Späť",
       "version": "Verzia Zero",
       "heroic": {
         "title": "Import z Heroicu",
@@ -1891,7 +1843,6 @@
     "uncategorized": "Nekategorizované",
     "zoom": {
       "collections": {
-        "close": "Zavrieť",
         "changePlatform": "Zmeniť platformu",
         "description": "Tento produkt obsahuje viac súborov. Vyber, čo chceš nainštalovať.",
         "loadError": "Súbory sa nepodarilo načítať.",
@@ -1943,7 +1894,6 @@
         "open_virtual_keyboard": "Otvoriť virtuálnu klávesnicu",
         "select": "Vybrať",
         "space": "Medzera",
-        "back": "Späť",
         "exit": "Ukončiť",
         "game_details": "Podrobnosti hry",
         "play_game": "Hrať hru",
@@ -2155,7 +2105,6 @@
         "force_upload_warning": "Pozície v cloude sa prepíšu. Chceš pokračovať?"
       },
       "ok": "OK",
-      "cancel": "Zrušiť",
       "warning": {
         "title": "Upozornenie"
       }
@@ -2505,10 +2454,8 @@
         "badge-launcher": "Spúšťač",
         "retry": "Skúsiť znova",
         "warning": {
-          "continue": "Aj tak pokračovať",
-          "cancel": "Zrušiť"
-        },
-        "cancel": "Zrušiť"
+          "continue": "Aj tak pokračovať"
+        }
       },
       "advanced": {
         "hint": "Voliteľné. Pred inštaláciou nastav závislosti Wine, UMU GAMEID a premenné prostredia.",
@@ -2674,8 +2621,7 @@
         "title": "Pridané do tvojej knižnice"
       },
       "added": "Pridané",
-      "button-short": "Hľadať hry",
-      "cancel": "Zrušiť"
+      "button-short": "Hľadať hry"
     },
     "add-games": {
       "add_one": "Pridať {{count}} hru",
@@ -2716,8 +2662,7 @@
       "agree": "Súhlasím",
       "delisted": "{{title}} bolo na Steame stiahnuté z predaja.\n\nHra by mala stále fungovať, ale už nemusí dostávať aktualizácie.",
       "removed": "{{title}} bolo zo Steamu odstránené.\n\nOnline funkcie nemusia fungovať a možno ani samotná hra.",
-      "title": "Pozor",
-      "cancel": "Zrušiť"
+      "title": "Pozor"
     },
     "launch": {
       "default": "Predvolené"

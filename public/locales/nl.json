@@ -180,7 +180,6 @@
       "wineprefix": "Selecteer de Wine-prefixmap",
       "yes": "JA",
       "dontShowAgain": "Niet meer laten zien",
-      "cancel": "Annuleren",
       "apply": "Toepassen",
       "choose-aurelia-binary": "Kies het Aurelia-programma",
       "move": {
@@ -191,8 +190,7 @@
         "keepCloud": "Cloudsaves gebruiken",
         "keepLocal": "Saves van deze pc gebruiken",
         "message": "De cloudsaves en lokale saves van {{game}} verschillen. Kies welke kopie je wilt houden.",
-        "title": "Saveconflict",
-        "cancel": "Annuleren"
+        "title": "Saveconflict"
       },
       "steam": {
         "cloudConflict": {
@@ -235,10 +233,12 @@
       }
     },
     "button": {
-      "continue": "Ga verder",
-      "close": "Sluiten",
+      "back": "Terug",
       "backToLibrary": "Terug naar Bibliotheek",
-      "cancel": "Annuleren"
+      "cancel": "Annuleren",
+      "close": "Sluiten",
+      "continue": "Ga verder",
+      "next": "Volgende"
     },
     "controller": {
       "hints": {
@@ -262,7 +262,6 @@
         "play_game": "Game spelen",
         "space": "Spatie",
         "update_game": "Game bijwerken",
-        "back": "Terug",
         "game_settings": "Game-instellingen",
         "install_game": "Game installeren",
         "select": "Selecteer"
@@ -704,7 +703,6 @@
       "egs-sync": "Synchroniseren met geïnstalleerde Epic Games",
       "enableFSRHack": "Wine FSR 1 (fshack, alleen X11)",
       "eosOverlay": {
-        "cancelInstall": "Annuleren",
         "checkForUpdates": "Zoeken naar updates",
         "checkingForUpdates": "Zoeken naar updates...",
         "currentVersion": "Huidige versie: {{version}}",
@@ -1374,15 +1372,12 @@
     },
     "two_col_table": {
       "save_hint": "Aanpassingen in deze tabel worden niet automatisch opgeslagen. Klik op de + knop",
-      "add": "Voeg toe",
-      "edit": "Bewerken",
       "remove": "Verwijderen"
     },
     "userselector": {
       "logging_out": "Bezig met uitloggen",
       "logout": "Uitloggen",
       "quit": "Sluiten",
-      "cancel": "Annuleren",
       "quitMessage": "Weet je zeker dat je wilt afsluiten?"
     },
     "webview": {
@@ -1436,12 +1431,9 @@
       "new-category": "Nieuwe categorie",
       "remove-category": "Categorie verwijderen",
       "add-new-category": "Voeg nieuwe categorie toe",
-      "delete-question": "Als je doorgaat, wordt deze categorie definitief verwijderd en losgekoppeld van alle games. Doorgaan?",
-      "cancel": "Annuleren",
-      "warning": "Waarschuwing"
+      "delete-question": "Als je doorgaat, wordt deze categorie definitief verwijderd en losgekoppeld van alle games. Doorgaan?"
     },
     "window": {
-      "close": "Sluiten",
       "restore": "Herstel venster",
       "maximize": "Maximaliseer venster",
       "minimize": "Minimaliseer venster"
@@ -1462,11 +1454,9 @@
       "no-categories": "Nog geen categorieën.",
       "remove": "Verwijder \"{{name}}\"",
       "rename": "Wijzig naam van \"{{name}}\"",
-      "title": "Beheer categorieën",
-      "add": "Voeg toe"
+      "title": "Beheer categorieën"
     },
     "tour": {
-      "back": "Terug",
       "done": "Klaar",
       "library": {
         "end": {
@@ -1490,7 +1480,6 @@
         "welcomeTitle": "Je bibliotheek",
         "searchTitle": "Zoeken"
       },
-      "next": "Volgende",
       "sidebar": {
         "version": "Klik op de versie om de wijzigingen te lezen. De knop met het vraagteken ernaast speelt deze rondleiding opnieuw af.",
         "welcome": {
@@ -1553,38 +1542,6 @@
       },
       "region": {
         "auto": "Automatisch ({{code}})",
-        "countries": {
-          "CA": "Canada",
-          "CN": "China",
-          "FR": "Frankrijk",
-          "IL": "Israël",
-          "JP": "Japan",
-          "PT": "Portugal",
-          "TW": "Taiwan",
-          "UA": "Oekraïne",
-          "AU": "Australië",
-          "BR": "Brazilië",
-          "CH": "Zwitserland",
-          "CZ": "Tsjechië",
-          "DE": "Duitsland",
-          "DK": "Denemarken",
-          "ES": "Spanje",
-          "FI": "Finland",
-          "GB": "Verenigd Koninkrijk",
-          "GR": "Griekenland",
-          "HU": "Hongarije",
-          "IT": "Italië",
-          "KR": "Zuid-Korea",
-          "NL": "Nederland",
-          "NO": "Noorwegen",
-          "PL": "Polen",
-          "RO": "Roemenië",
-          "RU": "Rusland",
-          "SE": "Zweden",
-          "TR": "Turkije",
-          "US": "Verenigde Staten",
-          "ZA": "Zuid-Afrika"
-        },
         "label": "Winkelregio"
       },
       "free": {
@@ -1708,9 +1665,7 @@
       "duplicate": "Dupliceren",
       "edit": "Bewerken",
       "remove": "Verwijderen",
-      "save": "Opslaan",
-      "cancel": "Annuleren",
-      "warning": "Waarschuwing"
+      "save": "Opslaan"
     },
     "General": "Algemeen",
     "cloudSync": {
@@ -1768,12 +1723,9 @@
       },
       "keepCloud": "Oplossen: Steam Cloud-saves behouden",
       "keepLocal": "Oplossen: saves van deze pc behouden",
-      "lastSync": "Laatste synchronisatie: {{when}}",
-      "back": "Terug"
+      "lastSync": "Laatste synchronisatie: {{when}}"
     },
     "import-export": {
-      "close": "Sluiten",
-      "next": "Volgende",
       "stage": {
         "credentials": "Winkelaanmeldingen",
         "globalSettings": "Algemene instellingen",
@@ -1923,7 +1875,6 @@
       "version": "Zero-versie",
       "platform": "Platform",
       "installed-games": "Geïnstalleerde games",
-      "back": "Terug",
       "heroic": {
         "title": "Importeren uit Heroic",
         "question": "Zero heeft gegevens van Heroic gevonden. Wil je je aanmeldingen, instellingen, bibliotheek en speeltijd naar Zero kopiëren? Heroic behoudt zijn eigen gegevens.",
@@ -1943,7 +1894,6 @@
     "uncategorized": "Zonder categorie",
     "zoom": {
       "collections": {
-        "close": "Sluiten",
         "extrasGroup": "Extra",
         "changePlatform": "Platform wijzigen",
         "description": "Dit product bevat meer dan één bestand. Kies wat je wilt installeren.",
@@ -2120,7 +2070,6 @@
         "force_download_warning": "Lokale saves worden gewist. Doorgaan?",
         "force_upload_warning": "Cloudsaves worden overschreven. Doorgaan?"
       },
-      "cancel": "Annuleren",
       "ok": "OK",
       "warning": {
         "title": "Waarschuwing"
@@ -2400,10 +2349,8 @@
           "title": "Installatie is nog bezig"
         },
         "warning": {
-          "cancel": "Annuleren",
           "continue": "Toch doorgaan"
         },
-        "cancel": "Annuleren",
         "installed": "Geïnstalleerd",
         "add": "Toevoegen",
         "add-again": "Opnieuw toevoegen",
@@ -2637,7 +2584,6 @@
       }
     },
     "store_status_warning": {
-      "cancel": "Annuleren",
       "agree": "Ik ga akkoord",
       "delisted": "{{title}} is niet meer te koop op Steam.\n\nDe game zou nog moeten werken, maar krijgt mogelijk geen updates meer.",
       "removed": "{{title}} is van Steam verwijderd.\n\nOnlinefuncties werken mogelijk niet, en de game zelf misschien ook niet.",
@@ -2645,7 +2591,6 @@
     },
     "scan-games": {
       "button": "Geïnstalleerde games zoeken",
-      "cancel": "Annuleren",
       "title": "Geïnstalleerde games zoeken",
       "add-selected": "Selectie toevoegen",
       "adding": "Toevoegen…",

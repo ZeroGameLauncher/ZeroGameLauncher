@@ -115,7 +115,7 @@ function CategoriesManager() {
             <Button
               size="sm"
               onClick={addCategory}
-              title={t('categories-manager.add')}
+              title={t('common.add')}
               disabled={!newCategoryName.trim()}
               icon={<Icon glyph={Plus} size="md" />}
             />

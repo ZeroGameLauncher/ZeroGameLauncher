@@ -206,7 +206,6 @@
       "yes": "EVET",
       "dontShowAgain": "Tekrar gösterme",
       "choose-nile-binary": "Nile çalıştırılabilir dosyasını seçin",
-      "cancel": "İptal",
       "choose-aurelia-binary": "Aurelia çalıştırılabilir dosyasını seçin",
       "steam": {
         "cloudConflict": {
@@ -221,7 +220,6 @@
         }
       },
       "saveConflict": {
-        "cancel": "İptal",
         "keepCloud": "Bulut kaydını kullan",
         "message": "{{game}} için Bulut ve Yerel kayıtlar birbirinden farklılaştı, hangi kopyanın tutulacağını seçin.",
         "title": "Kayıt çakışması",
@@ -235,14 +233,15 @@
       "windowsSteamPrefix": "Windows Steam önek klasörünü seç"
     },
     "button": {
+      "back": "Geri",
+      "backToLibrary": "Kütüphaneye Dön",
       "cancel": "İptal",
-      "continue": "Devam",
       "close": "Kapat",
-      "backToLibrary": "Kütüphaneye Dön"
+      "continue": "Devam",
+      "next": "Sonraki"
     },
     "controller": {
       "hints": {
-        "back": "Geri",
         "close_dialog": "İletişim kutusunu kapat",
         "close_keyboard": "Klavyeyi kapat",
         "close_options": "Seçenekleri kapat",
@@ -757,7 +756,6 @@
       "egs-sync": "Kurulu Epic Games ile Eşitle",
       "enableFSRHack": "Wine FSR 1 (fshack, yalnızca X11)",
       "eosOverlay": {
-        "cancelInstall": "İptal",
         "checkForUpdates": "Güncellemeleri kontrol et",
         "checkingForUpdates": "Güncellemeler kontrol ediliyor...",
         "currentVersion": "Mevcut Sürüm: {{version}}",
@@ -1426,15 +1424,12 @@
     },
     "two_col_table": {
       "save_hint": "Bu tablodaki değişiklikler otomatik olarak kaydedilmez. + düğmesine tıklayın",
-      "add": "Ekle",
-      "edit": "Düzenle",
       "remove": "Kaldır"
     },
     "userselector": {
       "logging_out": "Oturum kapatılıyor",
       "logout": "Oturumu kapat",
       "quit": "Çık",
-      "cancel": "İptal",
       "quitMessage": "Çıkmak istediğinizden emin misiniz?"
     },
     "webview": {
@@ -1487,12 +1482,9 @@
     "window": {
       "minimize": "Pencereyi simge durumuna küçült",
       "maximize": "Pencereyi büyüt",
-      "close": "Kapat",
       "restore": "Pencereyi eski boyutuna getir"
     },
     "category-settings": {
-      "cancel": "İptal",
-      "warning": "Uyarı",
       "remove-category": "Kategoriyi Kaldır",
       "delete-question": "Bu işlem, kategoriyi ve oyun atamalarını kalıcı olarak kaldıracak. Devam edilsin mi?",
       "new-category": "Yeni Kategori",
@@ -1514,7 +1506,6 @@
     },
     "categories-manager": {
       "add-placeholder": "Yeni kategori ekle",
-      "add": "Ekle",
       "cancel-rename": "Yeniden adlandırmayı iptal et: \"{{name}}\"",
       "no-categories": "Henüz bir kategori mevcut değil.",
       "cancel-remove": "Kaldırmayı iptal et: \"{{name}}\"",
@@ -1525,7 +1516,6 @@
       "remove": "Kaldır: \"{{name}}\""
     },
     "tour": {
-      "back": "Geri",
       "library": {
         "end": {
           "intro": "İşte bu kadar! Kütüphaneniz hazır, tadını çıkarın!"
@@ -1548,7 +1538,6 @@
         "sectionActionsTitle": "Konsol modu ve Oyun Ekle",
         "welcomeTitle": "Kütüphaneniz"
       },
-      "next": "Sonraki",
       "sidebar": {
         "version": "Değişiklik günlüğünü okumak için sürüme tıklayın. Yanındaki soru işareti düğmesi bu turu yeniden başlatır.",
         "welcome": {
@@ -1601,38 +1590,6 @@
         "platform": "Platform"
       },
       "region": {
-        "countries": {
-          "IT": "İtalya",
-          "ES": "İspanya",
-          "FI": "Finlandiya",
-          "GR": "Yunanistan",
-          "RO": "Romanya",
-          "NO": "Norveç",
-          "KR": "Güney Kore",
-          "US": "Amerika Birleşik Devletleri",
-          "HU": "Macaristan",
-          "PT": "Portekiz",
-          "NL": "Hollanda",
-          "AU": "Avustralya",
-          "TW": "Tayvan",
-          "IL": "İsrail",
-          "JP": "Japonya",
-          "DK": "Danimarka",
-          "DE": "Almanya",
-          "CZ": "Çekya",
-          "FR": "Fransa",
-          "UA": "Ukrayna",
-          "GB": "Birleşik Krallık",
-          "SE": "İsveç",
-          "CN": "Çin",
-          "RU": "Rusya",
-          "CA": "Kanada",
-          "PL": "Polonya",
-          "BR": "Brezilya",
-          "CH": "İsviçre",
-          "TR": "Türkiye",
-          "ZA": "Güney Afrika"
-        },
         "auto": "Otomatik ({{code}})",
         "label": "Mağaza bölgesi"
       },
@@ -1754,8 +1711,6 @@
     },
     "common": {
       "add": "Ekle",
-      "cancel": "İptal",
-      "warning": "Uyarı",
       "clear_all": "Tümünü Temizle",
       "confirm": "Onayla",
       "duplicate": "Çoğalt",
@@ -1765,7 +1720,6 @@
     },
     "General": "Genel",
     "cloudSync": {
-      "back": "Geri",
       "button": {
         "download": "İndir",
         "sync": "Eşitle",
@@ -1831,10 +1785,7 @@
         "browse": "Göz at",
         "defaultPrefix": "Varsayılan öneki kullan"
       },
-      "back": "Geri",
-      "close": "Kapat",
       "installed-games": "Kurulu oyunlar",
-      "next": "Sonraki",
       "per-game": "Oyunlara özel ayarlar",
       "rollback": {
         "saved": "Kaydedildi",
@@ -2001,7 +1952,6 @@
         "extrasSummary_one": "{{count}} dosya · {{size}}",
         "extrasSummary_other": "{{count}} dosya · {{size}}",
         "gameGroup": "Oyun dosyaları",
-        "close": "Kapat",
         "changePlatform": "Platform değiştir",
         "description": "Bu ürün birden fazla dosya içeriyor. Kurmak istediklerinizi seçin.",
         "loadError": "Dosyalar yüklenemedi.",
@@ -2120,8 +2070,7 @@
         "message": "Bu oyun çevrim dışı iken düzgün çalışmayabilir. Yine de oynamak ister misiniz?",
         "playAnyway": "Yine De Oyna",
         "title": "Çevrim Dışı Uyarısı"
-      },
-      "cancel": "İptal"
+      }
     },
     "button": {
       "add_to_favourites": "Favorilere Ekle",
@@ -2416,10 +2365,8 @@
           "title": "Kurulum hâlâ sürüyor"
         },
         "warning": {
-          "cancel": "İptal",
           "continue": "Yine de devam et"
         },
-        "cancel": "İptal",
         "installed": "Kurulu",
         "add": "Ekle",
         "badge-launcher": "Başlatıcı",
@@ -2641,14 +2588,12 @@
     },
     "store_status_warning": {
       "agree": "Kabul Ediyorum",
-      "cancel": "İptal",
       "title": "Dikkat",
       "delisted": "{{title}} artık Steam'de satılmıyor.\n\nÇalışmaya devam etmesi gerekir ama artık güncelleme almayabilir.",
       "removed": "{{title}} Steam'den kaldırıldı.\n\nÇevrimiçi özellikler ve oyunun kendisi çalışmayabilir."
     },
     "scan-games": {
       "button": "Kurulu oyunları tara",
-      "cancel": "İptal",
       "title": "Kurulu oyunları tara",
       "add-selected": "Seçilenleri ekle",
       "adding": "Ekleniyor…",

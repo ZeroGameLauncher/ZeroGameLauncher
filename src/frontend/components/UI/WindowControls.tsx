@@ -54,7 +54,7 @@ export default function WindowControls() {
       </SvgButton>
       <SvgButton
         className="close"
-        title={t('window.close')}
+        title={t('button.close')}
         onClick={handleClose}
       >
         <Icon glyph={X} size="lg" />

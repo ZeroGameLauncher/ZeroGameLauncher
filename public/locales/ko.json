@@ -206,9 +206,7 @@
       "yes": "예",
       "dontShowAgain": "다시 표시 안 함",
       "choose-nile-binary": "Nile 실행 파일 선택",
-      "cancel": "취소",
       "saveConflict": {
-        "cancel": "취소",
         "detail": "이 PC의 저장 데이터를 사용하면 클라우드 사본이 영구적으로 대체됩니다. 클라우드 저장은 로컬 백업에 포함되지 않습니다.",
         "keepCloud": "클라우드 저장 사용",
         "keepLocal": "이 PC의 저장 데이터 사용",
@@ -235,14 +233,15 @@
       "windowsSteamPrefix": "Windows Steam 접두사 폴더 선택"
     },
     "button": {
+      "back": "뒤로",
+      "backToLibrary": "라이브러리로 돌아가기",
       "cancel": "취소",
-      "continue": "계속",
       "close": "닫기",
-      "backToLibrary": "라이브러리로 돌아가기"
+      "continue": "계속",
+      "next": "다음"
     },
     "controller": {
       "hints": {
-        "back": "뒤로",
         "backspace": "백스페이스",
         "close_dialog": "대화상자 닫기",
         "close_keyboard": "키보드 닫기",
@@ -756,7 +755,6 @@
       "egs-sync": "설치된 Epic Games와 동기화",
       "enableFSRHack": "Wine FSR 1(fshack, X11 전용)",
       "eosOverlay": {
-        "cancelInstall": "취소",
         "checkForUpdates": "업데이트 확인",
         "checkingForUpdates": "업데이트 확인 중...",
         "currentVersion": "현재 버전: {{version}}",
@@ -1427,15 +1425,12 @@
     },
     "two_col_table": {
       "save_hint": "이 표의 변경 사항은 자동으로 저장되지 않습니다. + 버튼을 클릭하세요",
-      "add": "추가",
-      "edit": "편집",
       "remove": "제거"
     },
     "userselector": {
       "logging_out": "로그아웃 중",
       "logout": "로그아웃",
       "quit": "나가기",
-      "cancel": "취소",
       "quitMessage": "정말 나가겠습니까?"
     },
     "webview": {
@@ -1486,15 +1481,12 @@
       "no-components": "사용 가능한 구성 요소 없음"
     },
     "category-settings": {
-      "cancel": "취소",
-      "warning": "경고",
       "add-new-category": "새 범주 추가",
       "delete-question": "계속하면 이 범주가 영구적으로 제거되고 모든 게임에서 할당이 해제됩니다. 계속하겠습니까?",
       "new-category": "새 범주",
       "remove-category": "범주 제거"
     },
     "window": {
-      "close": "닫기",
       "maximize": "창 최대화",
       "minimize": "창 최소화",
       "restore": "창 복원"
@@ -1503,7 +1495,6 @@
       "cancel-rename": "\"{{name}}\" 이름 바꾸기 취소",
       "add-placeholder": "새 범주 추가",
       "cancel-remove": "\"{{name}}\" 제거 취소",
-      "add": "추가",
       "confirm-remove": "\"{{name}}\" 제거 확인",
       "no-categories": "아직 범주가 없습니다.",
       "remove": "\"{{name}}\" 제거",
@@ -1519,7 +1510,6 @@
       "title": "라이브러리가 비어 있습니다."
     },
     "tour": {
-      "back": "뒤로",
       "sidebar": {
         "generalTitle": "일반",
         "general": "'일반'에서 라이브러리, 스토어(로그인 포함), 무료 게임 및 할인, 다운로드, Zero 설정에 접근할 수 있으며 맨 아래에 '나가기'가 있습니다.",
@@ -1553,7 +1543,6 @@
         }
       },
       "done": "완료",
-      "next": "다음",
       "skip": "건너뛰기",
       "startTour": "안내 시작"
     },
@@ -1593,38 +1582,6 @@
       },
       "region": {
         "auto": "자동({{code}})",
-        "countries": {
-          "CA": "캐나다",
-          "CN": "중국",
-          "FR": "프랑스",
-          "IL": "이스라엘",
-          "JP": "일본",
-          "PT": "포르투갈",
-          "TW": "대만",
-          "UA": "우크라이나",
-          "AU": "호주",
-          "BR": "브라질",
-          "CH": "스위스",
-          "CZ": "체코",
-          "DE": "독일",
-          "DK": "덴마크",
-          "ES": "스페인",
-          "FI": "핀란드",
-          "GB": "영국",
-          "GR": "그리스",
-          "HU": "헝가리",
-          "IT": "이탈리아",
-          "KR": "대한민국",
-          "NL": "네덜란드",
-          "NO": "노르웨이",
-          "PL": "폴란드",
-          "RO": "루마니아",
-          "RU": "러시아",
-          "SE": "스웨덴",
-          "TR": "튀르키예",
-          "US": "미국",
-          "ZA": "남아프리카 공화국"
-        },
         "label": "스토어 지역"
       },
       "tabs": {
@@ -1748,8 +1705,6 @@
     },
     "common": {
       "add": "추가",
-      "cancel": "취소",
-      "warning": "경고",
       "clear_all": "모두 지우기",
       "confirm": "확인",
       "duplicate": "복제",
@@ -1759,7 +1714,6 @@
     },
     "General": "일반",
     "cloudSync": {
-      "back": "뒤로",
       "button": {
         "sync": "동기화",
         "upload": "업로드",
@@ -1813,8 +1767,6 @@
       "lastSync": "마지막 동기화: {{when}}"
     },
     "import-export": {
-      "back": "뒤로",
-      "close": "닫기",
       "installed-games": "설치된 게임",
       "per-game": "게임 설정",
       "stage": {
@@ -1956,7 +1908,6 @@
       "summaryProperty": "속성",
       "validating": "확인 중...",
       "wizard-title": "Zero 백업 가져오기",
-      "next": "다음",
       "heroic": {
         "title": "Heroic에서 가져오기",
         "question": "Heroic 데이터를 찾았습니다. 로그인, 설정, 라이브러리, 플레이 시간을 Zero로 복사할까요? Heroic의 데이터는 그대로 유지됩니다.",
@@ -1977,7 +1928,6 @@
     "zoom": {
       "collections": {
         "gameGroup": "게임 파일",
-        "close": "닫기",
         "changePlatform": "플랫폼 변경",
         "description": "이 제품에는 파일이 여러 개 있습니다. 설치할 파일을 선택하세요.",
         "loadError": "파일을 불러올 수 없습니다.",
@@ -2102,7 +2052,6 @@
         "title": "경고"
       },
       "ok": "확인",
-      "cancel": "취소",
       "offline_warning": {
         "message": "이 게임은 오프라인에서 제대로 작동하지 않을 수 있습니다. 그래도 플레이할까요?",
         "playAnyway": "그래도 플레이",
@@ -2394,10 +2343,8 @@
           "title": "설치가 아직 진행 중입니다"
         },
         "warning": {
-          "cancel": "취소",
           "continue": "그래도 계속"
         },
-        "cancel": "취소",
         "installed": "설치됨",
         "add": "추가",
         "add-again": "다시 추가",
@@ -2606,7 +2553,6 @@
       }
     },
     "store_status_warning": {
-      "cancel": "취소",
       "agree": "동의합니다",
       "delisted": "{{title}}은(는) Steam에서 판매가 중단되었습니다.\n\n계속 실행되겠지만 더 이상 업데이트되지 않을 수 있습니다.",
       "removed": "{{title}}이(가) Steam에서 제거되었습니다.\n\n온라인 기능이 작동하지 않을 수 있으며 게임 자체가 실행되지 않을 수도 있습니다.",
@@ -2614,7 +2560,6 @@
     },
     "scan-games": {
       "button": "설치된 게임 검색",
-      "cancel": "취소",
       "title": "설치된 게임 검색",
       "add-selected": "선택 항목 추가",
       "adding": "추가 중…",

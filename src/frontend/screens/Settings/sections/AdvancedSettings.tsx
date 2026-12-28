@@ -182,7 +182,7 @@ function EosOverlay() {
             icon={<Icon glyph={X} size="md" />}
             onClick={() => window.api.abort(EOS_OVERLAY)}
           >
-            {t('setting.eosOverlay.cancelInstall')}
+            {t('button.cancel')}
           </Button>
         )}
       </SettingRow>

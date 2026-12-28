@@ -215,8 +215,7 @@
         "keepCloud": "Dùng bản lưu đám mây",
         "keepLocal": "Dùng bản lưu trên máy này",
         "message": "Bản lưu đám mây và cục bộ của {{game}} khác nhau. Hãy chọn bản muốn giữ.",
-        "title": "Xung đột bản lưu",
-        "cancel": "Hủy"
+        "title": "Xung đột bản lưu"
       },
       "steam": {
         "cloudConflict": {
@@ -231,18 +230,18 @@
         }
       },
       "windowsSteamPrefix": "Chọn thư mục prefix của Windows Steam",
-      "ok": "OK",
-      "cancel": "Hủy"
+      "ok": "OK"
     },
     "button": {
+      "back": "Lùi",
+      "backToLibrary": "Trở lại thư viện",
       "cancel": "Hủy",
-      "continue": "Tiếp Tục",
       "close": "Đóng",
-      "backToLibrary": "Trở lại thư viện"
+      "continue": "Tiếp Tục",
+      "next": "Tiếp"
     },
     "controller": {
       "hints": {
-        "back": "Lùi",
         "close_dialog": "Đóng hộp thoại",
         "close_keyboard": "Đóng bàn phím",
         "close_options": "Đóng Tùy Chọn",
@@ -756,7 +755,6 @@
       "egs-sync": "Đồng bộ hóa với Epic Games đã cài đặt",
       "enableFSRHack": "Wine FSR 1 (fshack, chỉ X11)",
       "eosOverlay": {
-        "cancelInstall": "Hủy",
         "checkForUpdates": "Kiểm tra các bản cập nhật",
         "checkingForUpdates": "Đang kiểm tra cập nhật...",
         "currentVersion": "Phiên bản hiện tại: {{version}}",
@@ -1421,15 +1419,12 @@
     },
     "two_col_table": {
       "save_hint": "Những thay đổi trong bảng này không được lưu tự động. Nhấp vào nút +",
-      "add": "Thêm",
-      "edit": "Chỉnh sửa",
       "remove": "Xóa"
     },
     "userselector": {
       "logging_out": "Đang đăng xuất",
       "logout": "Đăng xuất",
       "quit": "Thoát",
-      "cancel": "Hủy",
       "quitMessage": "Bạn có chắc muốn thoát?"
     },
     "webview": {
@@ -1480,21 +1475,17 @@
       "search": "Tìm kiếm phông chữ hoặc thành phần"
     },
     "category-settings": {
-      "cancel": "Hủy",
-      "warning": "Cảnh Báo",
       "add-new-category": "Thêm danh mục mới",
       "delete-question": "Việc tiếp tục sẽ xóa vĩnh viễn danh mục này và bỏ chỉ định nó khỏi tất cả các trò chơi. Tiếp tục?",
       "new-category": "Danh Mục Mới",
       "remove-category": "Xóa Danh Mục"
     },
     "window": {
-      "close": "Đóng",
       "maximize": "Phóng to cửa sổ",
       "minimize": "Thu nhỏ cửa sổ",
       "restore": "Khôi phục cửa sổ"
     },
     "tour": {
-      "back": "Quay lại",
       "done": "Xong",
       "library": {
         "end": {
@@ -1518,7 +1509,6 @@
         "welcomeTitle": "Thư viện của bạn",
         "searchTitle": "Tìm kiếm"
       },
-      "next": "Tiếp",
       "sidebar": {
         "version": "Nhấp vào phiên bản để đọc nhật ký thay đổi. Nút dấu hỏi bên cạnh mở lại phần giới thiệu này.",
         "welcome": {
@@ -1535,7 +1525,6 @@
     "categories-manager": {
       "rename": "Đổi tên \"{{name}}\"",
       "title": "Quản Lý Danh Mục",
-      "add": "Thêm",
       "add-placeholder": "Thêm danh mục mới",
       "cancel-remove": "Hủy xóa \"{{name}}\"",
       "cancel-rename": "Hủy đổi tên \"{{name}}\"",
@@ -1600,38 +1589,6 @@
       },
       "region": {
         "auto": "Tự động ({{code}})",
-        "countries": {
-          "CA": "Canada",
-          "CN": "Trung Quốc",
-          "FR": "Pháp",
-          "IL": "Israel",
-          "JP": "Nhật Bản",
-          "PT": "Bồ Đào Nha",
-          "TW": "Đài Loan",
-          "UA": "Ukraina",
-          "AU": "Úc",
-          "BR": "Brazil",
-          "CH": "Thụy Sĩ",
-          "CZ": "Séc",
-          "DE": "Đức",
-          "DK": "Đan Mạch",
-          "ES": "Tây Ban Nha",
-          "FI": "Phần Lan",
-          "GB": "Vương quốc Anh",
-          "GR": "Hy Lạp",
-          "HU": "Hungary",
-          "IT": "Ý",
-          "KR": "Hàn Quốc",
-          "NL": "Hà Lan",
-          "NO": "Na Uy",
-          "PL": "Ba Lan",
-          "RO": "Romania",
-          "RU": "Nga",
-          "SE": "Thụy Điển",
-          "TR": "Thổ Nhĩ Kỳ",
-          "US": "Hoa Kỳ",
-          "ZA": "Nam Phi"
-        },
         "label": "Khu vực cửa hàng"
       },
       "free": {
@@ -1755,9 +1712,7 @@
       "duplicate": "Nhân đôi",
       "edit": "Chỉnh sửa",
       "remove": "Xóa",
-      "save": "Lưu",
-      "cancel": "Hủy",
-      "warning": "Cảnh báo"
+      "save": "Lưu"
     },
     "General": "Tổng quan",
     "cloudSync": {
@@ -1811,8 +1766,7 @@
       },
       "keepCloud": "Giải quyết: giữ bản lưu Steam Cloud",
       "keepLocal": "Giải quyết: giữ bản lưu trên máy này",
-      "lastSync": "Đồng bộ gần nhất: {{when}}",
-      "back": "Lùi"
+      "lastSync": "Đồng bộ gần nhất: {{when}}"
     },
     "import-export": {
       "action": {
@@ -1820,9 +1774,7 @@
         "defaultPrefix": "Dùng prefix mặc định",
         "ignore": "Giữ"
       },
-      "close": "Đóng",
       "installed-games": "Game đã cài",
-      "next": "Tiếp",
       "stage": {
         "credentials": "Đăng nhập cửa hàng",
         "globalSettings": "Cài đặt chung",
@@ -1958,7 +1910,6 @@
       "per-game": "Cài đặt riêng của trò chơi",
       "platform": "Nền tảng",
       "summaryValue": "Giá Trị",
-      "back": "Lùi",
       "heroic": {
         "title": "Nhập từ Heroic",
         "question": "Zero đã tìm thấy dữ liệu của Heroic. Bạn có muốn sao chép thông tin đăng nhập, cài đặt, thư viện và thời gian chơi sang Zero không? Heroic vẫn giữ dữ liệu của mình.",
@@ -1979,7 +1930,6 @@
     "zoom": {
       "collections": {
         "gameGroup": "Tệp trò chơi",
-        "close": "Đóng",
         "changePlatform": "Đổi nền tảng",
         "description": "Sản phẩm này gồm nhiều tệp. Hãy chọn thứ bạn muốn cài.",
         "loadError": "Không thể tải danh sách tệp.",
@@ -2108,7 +2058,6 @@
         "playAnyway": "Vẫn chơi",
         "title": "Cảnh báo ngoại tuyến"
       },
-      "cancel": "Hủy",
       "ok": "OK"
     },
     "button": {
@@ -2381,7 +2330,6 @@
       },
       "presets": {
         "add": "Thêm",
-        "cancel": "Hủy",
         "closing": {
           "cancel": "Tiếp tục cài",
           "continue": "Vẫn đóng",
@@ -2400,7 +2348,6 @@
           "install-options-desc": "Cài đặt im lặng"
         },
         "warning": {
-          "cancel": "Hủy",
           "continue": "Vẫn tiếp tục"
         },
         "add-again": "Thêm lần nữa",
@@ -2602,7 +2549,6 @@
       }
     },
     "store_status_warning": {
-      "cancel": "Hủy",
       "agree": "Tôi đồng ý",
       "delisted": "{{title}} đã ngừng bán trên Steam.\n\nTrò chơi vẫn sẽ chạy, nhưng có thể không còn được cập nhật.",
       "removed": "{{title}} đã bị gỡ khỏi Steam.\n\nTính năng trực tuyến có thể không hoạt động, và bản thân trò chơi có thể không chạy.",
@@ -2610,7 +2556,6 @@
     },
     "scan-games": {
       "button": "Quét game đã cài",
-      "cancel": "Hủy",
       "title": "Quét game đã cài",
       "add-selected": "Thêm mục đã chọn",
       "adding": "Đang thêm…",

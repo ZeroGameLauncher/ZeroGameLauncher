@@ -206,7 +206,6 @@
       "yes": "是",
       "dontShowAgain": "不再显示",
       "choose-nile-binary": "选择 Nile 可执行文件",
-      "cancel": "取消",
       "steam": {
         "cloudIncomplete": {
           "message": "无法下载游戏 {{game}} 的部分云端存档，已下载的存档并不完整。若继续游戏，本机存档可能会覆盖云端存档缺失的进度。\n\n{{details}}",
@@ -221,7 +220,6 @@
       },
       "choose-aurelia-binary": "选择 Aurelia 可执行文件",
       "saveConflict": {
-        "cancel": "取消",
         "title": "存档冲突",
         "keepCloud": "使用云端存档",
         "keepLocal": "使用本地存档",
@@ -235,14 +233,15 @@
       }
     },
     "button": {
+      "back": "返回",
+      "backToLibrary": "返回游戏库",
       "cancel": "取消",
-      "continue": "继续",
       "close": "关闭",
-      "backToLibrary": "返回游戏库"
+      "continue": "继续",
+      "next": "下一步"
     },
     "controller": {
       "hints": {
-        "back": "返回",
         "close_dialog": "关闭对话框",
         "close_keyboard": "关闭键盘",
         "close_options": "关闭选项",
@@ -757,7 +756,6 @@
       "egs-sync": "同步已安装的 Epic Games 游戏库",
       "enableFSRHack": "Wine FSR 1（fshack，仅支持 X11）",
       "eosOverlay": {
-        "cancelInstall": "取消",
         "checkForUpdates": "检查更新",
         "checkingForUpdates": "检查更新中...",
         "currentVersion": "当前版本： {{version}}",
@@ -1428,15 +1426,12 @@
     },
     "two_col_table": {
       "save_hint": "此表中的更改不会自动保存。请单击 + 按钮进行保存",
-      "add": "添加",
-      "edit": "编辑",
       "remove": "移除"
     },
     "userselector": {
       "logging_out": "正在退出登录",
       "logout": "退出登录",
       "quit": "退出",
-      "cancel": "取消",
       "quitMessage": "确认退出？"
     },
     "webview": {
@@ -1489,16 +1484,13 @@
     "window": {
       "minimize": "最小化窗口",
       "maximize": "最大化窗口",
-      "restore": "还原窗口",
-      "close": "关闭"
+      "restore": "还原窗口"
     },
     "category-settings": {
       "remove-category": "删除分类",
       "delete-question": "这将永久删除此分类，它将从所有游戏的分类标签中移除。确认继续？",
       "new-category": "新分类",
-      "add-new-category": "添加新分类",
-      "cancel": "取消",
-      "warning": "警告"
+      "add-new-category": "添加新分类"
     },
     "wineExplanation": {
       "gpt": "Game Porting Toolkit 由苹果公司开发，推荐用于搭载 M1+ 芯片的 Apple Silicon Mac，且对于使用 DX12 的新游戏效果最佳。",
@@ -1516,7 +1508,6 @@
     },
     "categories-manager": {
       "confirm-rename": "确认将“{{oldName}}”重命名为“{{newName}}”",
-      "add": "添加",
       "no-categories": "尚无分类。",
       "remove": "删除“{{name}}”",
       "cancel-remove": "取消删除“{{name}}”",
@@ -1527,7 +1518,6 @@
       "add-placeholder": "添加新分类"
     },
     "tour": {
-      "back": "返回",
       "library": {
         "end": {
           "intro": "搞定！游戏库已准备就绪，开始游戏吧！"
@@ -1562,7 +1552,6 @@
       },
       "skip": "跳过",
       "startTour": "开始入门指南",
-      "next": "下一步",
       "done": "完成"
     },
     "launch": {
@@ -1570,38 +1559,6 @@
     },
     "discounts": {
       "region": {
-        "countries": {
-          "IT": "意大利",
-          "ES": "西班牙",
-          "FI": "芬兰",
-          "GR": "希腊",
-          "RO": "罗马尼亚",
-          "NO": "挪威",
-          "KR": "韩国",
-          "US": "美国",
-          "HU": "匈牙利",
-          "PT": "葡萄牙",
-          "NL": "荷兰",
-          "AU": "澳大利亚",
-          "TW": "台湾",
-          "IL": "以色列",
-          "JP": "日本",
-          "DK": "丹麦",
-          "DE": "德国",
-          "CZ": "捷克",
-          "FR": "法国",
-          "UA": "乌克兰",
-          "GB": "英国",
-          "SE": "瑞典",
-          "CN": "中国",
-          "RU": "俄罗斯",
-          "CA": "加拿大",
-          "PL": "波兰",
-          "BR": "巴西",
-          "CH": "瑞士",
-          "TR": "土耳其",
-          "ZA": "南非"
-        },
         "auto": "自动 ({{code}})",
         "label": "商店区域"
       },
@@ -1757,8 +1714,6 @@
     "next": "下一步",
     "common": {
       "add": "添加",
-      "cancel": "取消",
-      "warning": "警告",
       "edit": "编辑",
       "save": "保存",
       "clear_all": "清空",
@@ -1768,7 +1723,6 @@
     },
     "General": "常规",
     "cloudSync": {
-      "back": "返回",
       "button": {
         "download": "下载",
         "sync": "同步",
@@ -1834,10 +1788,7 @@
         "ignore": "保留",
         "defaultPrefix": "使用默认前缀"
       },
-      "back": "返回",
-      "close": "关闭",
       "installed-games": "已安装的游戏",
-      "next": "下一步",
       "per-game": "游戏设置",
       "platform": "平台",
       "stage": {
@@ -2001,7 +1952,6 @@
     "zoom": {
       "collections": {
         "gameGroup": "游戏文件",
-        "close": "关闭",
         "extrasSummary_other": "{{count}} 个文件 · {{size}}",
         "noBuild": "该平台没有可用的游戏文件。",
         "noBuildHint": "选择其他平台查看相应文件。",
@@ -2124,8 +2074,7 @@
         "message": "这款游戏可能无法在离线状态下正常运行。还是要玩吗？",
         "playAnyway": "仍然运行",
         "title": "离线警告"
-      },
-      "cancel": "取消"
+      }
     },
     "button": {
       "add_to_favourites": "添加到收藏",
@@ -2409,10 +2358,8 @@
         "retry": "重试",
         "badge-launcher": "启动器",
         "warning": {
-          "cancel": "取消",
           "continue": "仍要继续"
         },
-        "cancel": "取消",
         "installed": "已安装",
         "add": "添加",
         "add-again": "再次添加",
@@ -2646,7 +2593,6 @@
       }
     },
     "store_status_warning": {
-      "cancel": "取消",
       "agree": "我同意",
       "delisted": "{{title}} 已从 Steam 下架。\n\n它应该仍能运行，但可能不再获得更新。",
       "removed": "{{title}} 已从 Steam 移除。\n\n在线功能可能无法使用，游戏本身也可能无法运行。",
@@ -2654,7 +2600,6 @@
     },
     "scan-games": {
       "button": "扫描已安装的游戏",
-      "cancel": "取消",
       "title": "扫描已安装的游戏",
       "add-selected": "添加所选项",
       "adding": "正在添加……",

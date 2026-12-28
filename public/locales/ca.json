@@ -205,9 +205,7 @@
       "yes": "SÍ",
       "dontShowAgain": "No ho tornis a mostrar",
       "choose-nile-binary": "Selecciona el binari del Nile",
-      "cancel": "Cancel·la",
       "saveConflict": {
-        "cancel": "Cancel·la",
         "detail": "Si fas servir les partides d'aquest PC, la còpia del núvol se substituirà per sempre. Les partides del núvol no s'inclouen a les còpies de seguretat locals.",
         "keepCloud": "Fes servir les partides del núvol",
         "keepLocal": "Fes servir les partides d'aquest PC",
@@ -234,14 +232,15 @@
       "windowsSteamPrefix": "Selecciona la carpeta del prefix de Windows Steam"
     },
     "button": {
+      "back": "Enrere",
+      "backToLibrary": "Torna a la biblioteca",
       "cancel": "Cancel·la",
-      "continue": "Continua",
       "close": "Tanca",
-      "backToLibrary": "Torna a la biblioteca"
+      "continue": "Continua",
+      "next": "Següent"
     },
     "controller": {
       "hints": {
-        "back": "Enrere",
         "backspace": "Tecla Retrocés",
         "close_dialog": "Tanca el diàleg",
         "close_keyboard": "Tanca el teclat virtual",
@@ -746,7 +745,6 @@
       "egs-sync": "Sincronitza amb l'Epic Games instal·lat",
       "enableFSRHack": "Wine FSR 1 (fshack, només X11)",
       "eosOverlay": {
-        "cancelInstall": "Cancel·la",
         "checkForUpdates": "Comprova si hi ha actualitzacions",
         "checkingForUpdates": "S'estan cercant actualitzacions…",
         "currentVersion": "Versió actual: {{version}}",
@@ -1421,15 +1419,12 @@
     },
     "two_col_table": {
       "save_hint": "Els canvis en aquesta taula no es desen automàticament. Fes clic al botó +",
-      "add": "Afegeix",
-      "edit": "Edita",
       "remove": "Suprimeix"
     },
     "userselector": {
       "logging_out": "Es tanca la connexió",
       "logout": "Tanca la sessió",
       "quit": "Surt",
-      "cancel": "Cancel·la",
       "quitMessage": "Segur que vols tancar l'aplicació?"
     },
     "webview": {
@@ -1480,14 +1475,11 @@
       "no-components": "No hi ha components disponibles"
     },
     "window": {
-      "close": "Tanca",
       "minimize": "Minimitza la finestra",
       "maximize": "Maximitza la finestra",
       "restore": "Restaura la finestra"
     },
     "category-settings": {
-      "cancel": "Cancel·la",
-      "warning": "Atenció",
       "remove-category": "Suprimeix la categoria",
       "delete-question": "Si continues, es traurà la categoria i les seves assignacions de jocs permanentment. Vols continuar?",
       "new-category": "Categoria nova",
@@ -1508,7 +1500,6 @@
       "title": "La teva biblioteca és buida."
     },
     "categories-manager": {
-      "add": "Afegeix",
       "confirm-remove": "Confirma la supressió de «{{name}}»",
       "no-categories": "No hi ha categories.",
       "cancel-remove": "Cancel·la la supressió de «{{name}}»",
@@ -1520,7 +1511,6 @@
       "add-placeholder": "Afegeix una categoria"
     },
     "tour": {
-      "back": "Enrere",
       "done": "Fet",
       "library": {
         "end": {
@@ -1544,7 +1534,6 @@
         "sectionActionsTitle": "Mode consola i «Afegeix un joc»",
         "welcomeTitle": "La teva biblioteca"
       },
-      "next": "Següent",
       "sidebar": {
         "version": "Fes clic a la versió per a llegir el registre de canvis; el botó amb l'interrogant del costat repeteix aquesta visita.",
         "welcome": {
@@ -1562,38 +1551,6 @@
     },
     "discounts": {
       "region": {
-        "countries": {
-          "IT": "Itàlia",
-          "ES": "Espanya",
-          "FI": "Finlàndia",
-          "GR": "Grècia",
-          "NO": "Noruega",
-          "KR": "Corea del Sud",
-          "US": "Estats Units d'Amèrica",
-          "HU": "Hongria",
-          "NL": "Països Baixos",
-          "AU": "Austràlia",
-          "JP": "Japó",
-          "DK": "Dinamarca",
-          "DE": "Alemanya",
-          "CZ": "Txèquia",
-          "FR": "França",
-          "UA": "Ucraïna",
-          "GB": "Regne Unit",
-          "SE": "Suècia",
-          "CN": "Xina",
-          "RU": "Rússia",
-          "CA": "Canadà",
-          "PL": "Polònia",
-          "BR": "Brasil",
-          "CH": "Suïssa",
-          "TR": "Turquia",
-          "ZA": "Sud-àfrica",
-          "IL": "Israel",
-          "PT": "Portugal",
-          "TW": "Taiwan",
-          "RO": "Romania"
-        },
         "label": "Regió de la botiga",
         "auto": "Automàtic ({{code}})"
       },
@@ -1749,8 +1706,6 @@
     "next": "Següent",
     "common": {
       "add": "Afegeix",
-      "cancel": "Cancel·la",
-      "warning": "Avís",
       "clear_all": "Esborra-ho tot",
       "confirm": "Confirma",
       "duplicate": "Duplica",
@@ -1759,7 +1714,6 @@
       "save": "Desa"
     },
     "cloudSync": {
-      "back": "Enrere",
       "button": {
         "download": "Baixa",
         "sync": "Sincronitza",
@@ -1817,10 +1771,7 @@
       "lastSync": "Última sincronització: {{when}}"
     },
     "import-export": {
-      "back": "Enrere",
-      "close": "Tanca",
       "installed-games": "Jocs instal·lats",
-      "next": "Següent",
       "per-game": "Configuració del joc",
       "rollback": {
         "saved": "Desat",
@@ -1989,7 +1940,6 @@
     "zoom": {
       "collections": {
         "gameGroup": "Fitxers del joc",
-        "close": "Tanca",
         "changePlatform": "Canvia de plataforma",
         "description": "Aquest producte inclou més d'un fitxer. Tria què vols instal·lar.",
         "loadError": "No s'han pogut carregar els fitxers.",
@@ -2125,7 +2075,6 @@
         "force_download_warning": "S'esborraran les partides desades locals. Vols continuar?",
         "force_upload_warning": "Se sobreescriuran les partides desades al núvol. Vols continuar?"
       },
-      "cancel": "Cancel·la",
       "no": "NO"
     },
     "button": {
@@ -2407,10 +2356,8 @@
           "title": "La instal·lació encara està en curs"
         },
         "warning": {
-          "cancel": "Cancel·la",
           "continue": "Continua igualment"
         },
-        "cancel": "Cancel·la",
         "installed": "Instal·lat",
         "add": "Afegeix",
         "badge-launcher": "Llançador",
@@ -2622,7 +2569,6 @@
       }
     },
     "store_status_warning": {
-      "cancel": "Cancel·la",
       "agree": "Hi estic d'acord",
       "delisted": "{{title}} ja no es ven a Steam.\n\nHauria de continuar funcionant, però potser ja no rebrà actualitzacions.",
       "removed": "{{title}} s'ha eliminat de Steam.\n\nLes funcions en línia poden no funcionar, i és possible que el joc tampoc.",
@@ -2630,7 +2576,6 @@
     },
     "scan-games": {
       "button": "Cerca jocs instal·lats",
-      "cancel": "Cancel·la",
       "title": "Cerca jocs instal·lats",
       "add-selected": "Afegeix els seleccionats",
       "adding": "S'està afegint…",

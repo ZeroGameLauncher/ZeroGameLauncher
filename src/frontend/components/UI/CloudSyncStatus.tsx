@@ -267,7 +267,7 @@ export function SteamCloudSyncPanel({
               icon={<Icon glyph={ArrowLeft} size="sm" />}
               onClick={() => setShowFiles(false)}
             >
-              {t('cloudSync.back')}
+              {t('button.back')}
             </Button>
           }
         >

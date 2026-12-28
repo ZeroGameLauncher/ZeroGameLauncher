@@ -248,7 +248,7 @@ export default function DownloadItem({
             {isCurrent
               ? finished
                 ? mainLabel
-                : t2('common.cancel')
+                : t2('button.cancel')
               : undefined}
           </Button>
         </Tooltip>

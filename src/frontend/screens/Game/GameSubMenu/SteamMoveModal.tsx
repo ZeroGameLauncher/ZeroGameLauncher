@@ -121,7 +121,7 @@ export default function SteamMoveModal({
       </ModalContent>
       <ModalFooter>
         <Button variant="secondary" onClick={onClose}>
-          {t('box.cancel', { ns: 'translation' })}
+          {t('button.cancel', { ns: 'translation' })}
         </Button>
         <Button onClick={confirm} disabled={!destination || !closeSteam}>
           {t('box.move.steam-confirm')}

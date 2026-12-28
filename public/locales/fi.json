@@ -206,9 +206,7 @@
       "yes": "KYLLÄ",
       "dontShowAgain": "Älä näytä uudelleen",
       "choose-nile-binary": "Valitse Nile-suoritustiedosto",
-      "cancel": "Peruuta",
       "saveConflict": {
-        "cancel": "Peruuta",
         "detail": "Tämän tietokoneen tallennusten käyttäminen korvaa pilvikopion pysyvästi. Pilvitallennukset eivät sisälly paikallisiin varmuuskopioihin.",
         "keepCloud": "Käytä pilvitallennuksia",
         "keepLocal": "Käytä tämän tietokoneen tallennuksia",
@@ -235,14 +233,15 @@
       "windowsSteamPrefix": "Valitse Windows Steamin prefix-kansio"
     },
     "button": {
+      "back": "Takaisin",
+      "backToLibrary": "Takaisin kirjastoon",
       "cancel": "Keskeytä",
-      "continue": "Jatka",
       "close": "Sulje",
-      "backToLibrary": "Takaisin kirjastoon"
+      "continue": "Jatka",
+      "next": "Seuraava"
     },
     "controller": {
       "hints": {
-        "back": "Takaisin",
         "backspace": "Askelpalautin",
         "close_dialog": "Sulje ilmoite",
         "close_keyboard": "Sulje näppäimistö",
@@ -759,7 +758,6 @@
       "egs-sync": "Synkronoi asennettujen Epic Games -pelien kanssa",
       "enableFSRHack": "Wine FSR 1 (fshack, vain X11)",
       "eosOverlay": {
-        "cancelInstall": "Peruuta",
         "checkForUpdates": "Tarkista päivitykset",
         "checkingForUpdates": "Katsotaan onko päivityksiä...",
         "currentVersion": "Tämänhetkinen versio: {{version}}",
@@ -1436,16 +1434,13 @@
     },
     "two_col_table": {
       "save_hint": "Tämän osion muutokset eivät tallennu automaattisesti. Napsauta + painiketta",
-      "add": "Lisää",
-      "edit": "Muokkaa",
       "remove": "Poista"
     },
     "userselector": {
       "logging_out": "Kirjaudutaan ulos",
       "logout": "Kirjaudu ulos",
       "quit": "Poistu",
-      "quitMessage": "Haluatko varmasti poistua?",
-      "cancel": "Keskeytä"
+      "quitMessage": "Haluatko varmasti poistua?"
     },
     "webview": {
       "controls": {
@@ -1495,21 +1490,17 @@
       "nothingYet": "Winetricksin kautta ei ole vielä asennettu mitään"
     },
     "window": {
-      "close": "Sulje",
       "maximize": "Suurenna ikkuna",
       "restore": "Palauta ikkuna",
       "minimize": "Pienennä ikkuna"
     },
     "category-settings": {
-      "cancel": "Peruuta",
-      "warning": "Varoitus",
       "add-new-category": "Lisää uusi luokka",
       "delete-question": "Jatkaminen poistaa tämän luokan pysyvästi ja irrottaa sen kaikista peleistä. Jatketaanko?",
       "new-category": "Uusi luokka",
       "remove-category": "Poista luokka"
     },
     "categories-manager": {
-      "add": "Lisää",
       "cancel-remove": "Peru \"{{name}}\" poistaminen",
       "cancel-rename": "Peru uudelleennimeäminen: \"{{name}}\"",
       "confirm-remove": "Vahvista \"{{name}}\" poistaminen",
@@ -1528,7 +1519,6 @@
       "title": "Kirjastosi on tyhjä."
     },
     "tour": {
-      "back": "Takaisin",
       "done": "Valmis",
       "library": {
         "end": {
@@ -1552,7 +1542,6 @@
         "sectionActionsTitle": "Konsolitila ja Lisää peli",
         "welcomeTitle": "Kirjastosi"
       },
-      "next": "Seuraava",
       "startTour": "Käynnistä tutustumiskierros",
       "skip": "Ohita",
       "sidebar": {
@@ -1578,38 +1567,6 @@
     },
     "discounts": {
       "region": {
-        "countries": {
-          "IT": "Italia",
-          "ES": "Espanja",
-          "FI": "Suomi",
-          "GR": "Kreikka",
-          "NO": "Norja",
-          "KR": "Etelä-Korea",
-          "US": "Yhdysvallat",
-          "HU": "Unkari",
-          "PT": "Portugali",
-          "NL": "Alankomaat",
-          "JP": "Japani",
-          "DK": "Tanska",
-          "DE": "Saksa",
-          "CZ": "Tsekki",
-          "FR": "Ranska",
-          "UA": "Ukraina",
-          "GB": "Yhdistyneet kuningaskunnat",
-          "SE": "Ruotsi",
-          "CN": "Kiina",
-          "RU": "Venäjä",
-          "CA": "Kanada",
-          "PL": "Puola",
-          "BR": "Brasilia",
-          "CH": "Sveitsi",
-          "TR": "Turkki",
-          "ZA": "Etelä-Afrikka",
-          "IL": "Israel",
-          "TW": "Taiwan",
-          "AU": "Australia",
-          "RO": "Romania"
-        },
         "auto": "Automaattinen ({{code}})",
         "label": "Kaupan alue"
       },
@@ -1765,8 +1722,6 @@
     "next": "Seuraava",
     "common": {
       "add": "Lisää",
-      "cancel": "Peruuta",
-      "warning": "Varoitus",
       "clear_all": "Tyhjennä kaikki",
       "confirm": "Vahvista",
       "duplicate": "Monista",
@@ -1776,7 +1731,6 @@
     },
     "General": "Yleiset",
     "cloudSync": {
-      "back": "Takaisin",
       "button": {
         "sync": "Synkronoi",
         "upload": "Lähetä",
@@ -1834,10 +1788,7 @@
       "lastSync": "Viimeisin synkronointi: {{when}}"
     },
     "import-export": {
-      "back": "Takaisin",
-      "close": "Sulje",
       "installed-games": "Asennetut pelit",
-      "next": "Seuraava",
       "per-game": "Peliasetukset",
       "stage": {
         "credentials": "Kauppojen kirjautumiset",
@@ -2006,7 +1957,6 @@
     "zoom": {
       "collections": {
         "gameGroup": "Pelitiedostot",
-        "close": "Sulje",
         "changePlatform": "Vaihda alustaa",
         "description": "Tässä tuotteessa on useampi tiedosto. Valitse, mitkä haluat asentaa.",
         "loadError": "Tiedostoja ei voitu ladata.",
@@ -2131,8 +2081,7 @@
       "sync": {
         "force_download_warning": "Paikalliset pelitallennukset poistetaan. Haluatko jatkaa?",
         "force_upload_warning": "Pilven pelitallennukset ylikirjoitetaan. Haluatko jatkaa?"
-      },
-      "cancel": "Peruuta"
+      }
     },
     "button": {
       "add_to_favourites": "Lisää suosikkeihin",
@@ -2414,10 +2363,8 @@
           "title": "Asennus on yhä kesken"
         },
         "warning": {
-          "cancel": "Peruuta",
           "continue": "Jatka silti"
         },
-        "cancel": "Peruuta",
         "installed": "Asennettu",
         "add": "Lisää",
         "badge-launcher": "Käynnistin",
@@ -2629,7 +2576,6 @@
       }
     },
     "store_status_warning": {
-      "cancel": "Peruuta",
       "agree": "Hyväksyn",
       "delisted": "{{title}} on poistettu Steamin myynnistä.\n\nSen pitäisi yhä toimia, mutta se ei ehkä saa enää päivityksiä.",
       "removed": "{{title}} on poistettu Steamista.\n\nVerkko-ominaisuudet eivät ehkä toimi, eikä itse pelikään välttämättä.",
@@ -2637,7 +2583,6 @@
     },
     "scan-games": {
       "button": "Etsi asennetut pelit",
-      "cancel": "Peruuta",
       "title": "Etsi asennetut pelit",
       "add-selected": "Lisää valitut",
       "adding": "Lisätään…",

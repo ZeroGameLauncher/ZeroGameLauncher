@@ -87,13 +87,13 @@ function Tour({ steps }: { steps: TourStep[] }) {
             onClick={back}
             disabled={index === 0}
           >
-            {t('tour.back')}
+            {t('button.back')}
           </Button>
           <span>
             {index + 1} / {steps.length}
           </span>
           <Button size="sm" onClick={next} autoFocus>
-            {isLast ? t('tour.done') : t('tour.next')}
+            {isLast ? t('tour.done') : t('button.next')}
           </Button>
         </div>
       </div>

@@ -47,14 +47,14 @@ const CategorySettings = () => {
           tone="destructive"
           onClose={() => setCategoryToDelete('')}
         >
-          <ModalHeader>{t('category-settings.warning')}</ModalHeader>
+          <ModalHeader>{t('box.warning.title')}</ModalHeader>
           <ModalContent>{t('category-settings.delete-question')}</ModalContent>
           <ModalFooter>
             <Button variant="dangerSubtle" onClick={handleRemoveCategory}>
               {t('category-settings.remove-category')}
             </Button>
             <Button variant="secondary" onClick={() => setCategoryToDelete('')}>
-              {t('category-settings.cancel')}
+              {t('button.cancel')}
             </Button>
           </ModalFooter>
         </Modal>

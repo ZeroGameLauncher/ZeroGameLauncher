@@ -180,9 +180,7 @@
       "yes": "DA",
       "dontShowAgain": "Ne prikazuj više",
       "choose-nile-binary": "Odaberi izvršnu datoteku za Nile",
-      "cancel": "Odustani",
       "saveConflict": {
-        "cancel": "Odustani",
         "detail": "Korištenje spremanja s ovog računala trajno će zamijeniti kopiju u oblaku. Spremanja u oblaku nisu dio lokalnih sigurnosnih kopija.",
         "keepCloud": "Koristi spremanja iz oblaka",
         "keepLocal": "Koristi spremanja s ovog računala",
@@ -235,10 +233,12 @@
       }
     },
     "button": {
+      "back": "Natrag",
+      "backToLibrary": "Natrag u biblioteku",
       "cancel": "Odustani",
-      "continue": "Nastavi",
       "close": "Zatvori",
-      "backToLibrary": "Natrag u biblioteku"
+      "continue": "Nastavi",
+      "next": "Dalje"
     },
     "controller": {
       "hints": {
@@ -264,7 +264,6 @@
         "open_virtual_keyboard": "Otvori virtualnu tipkovnicu",
         "space": "Razmak",
         "select": "Odaberi",
-        "back": "Natrag",
         "exit": "Izlaz"
       }
     },
@@ -883,7 +882,6 @@
         "updating": "Ažuriranje...",
         "install": "Instaliraj",
         "updateNow": "Ažuriraj",
-        "cancelInstall": "Odustani",
         "remove": "Deinstaliraj"
       },
       "esync-description": "Stara eventfd sinkronizacija, koriste je samo starije Proton/Wine verzije",
@@ -1358,15 +1356,12 @@
       "about": "O programu"
     },
     "two_col_table": {
-      "add": "Dodaj",
       "save_hint": "Promjene u ovoj tablici ne spremaju se automatski. Klikni gumb +",
-      "edit": "Uredi",
       "remove": "Ukloni"
     },
     "userselector": {
       "logout": "Odjavi se",
       "quit": "Zatvori program",
-      "cancel": "Odustani",
       "quitMessage": "Sigurno želiš zatvoriti program?",
       "logging_out": "Odjava"
     },
@@ -1407,8 +1402,6 @@
       "size": "Veličina"
     },
     "category-settings": {
-      "cancel": "Odustani",
-      "warning": "Upozorenje",
       "delete-question": "Nastavkom se ova kategorija trajno uklanja i skida sa svih igara. Nastaviti?",
       "new-category": "Nova kategorija",
       "remove-category": "Ukloni kategoriju",
@@ -1449,18 +1442,14 @@
         "searchTitle": "Pretraži"
       },
       "startTour": "Započni obilazak",
-      "done": "Gotovo",
-      "next": "Dalje",
-      "back": "Natrag"
+      "done": "Gotovo"
     },
     "window": {
-      "close": "Zatvori",
       "maximize": "Maksimiziraj prozor",
       "minimize": "Minimiziraj prozor",
       "restore": "Vrati prozor"
     },
     "categories-manager": {
-      "add": "Dodaj",
       "add-placeholder": "Dodaj novu kategoriju",
       "cancel-remove": "Otkaži uklanjanje \"{{name}}\"",
       "cancel-rename": "Otkaži preimenovanje \"{{name}}\"",
@@ -1514,38 +1503,6 @@
       },
       "region": {
         "auto": "Automatski ({{code}})",
-        "countries": {
-          "CA": "Kanada",
-          "CN": "Kina",
-          "FR": "Francuska",
-          "IL": "Izrael",
-          "JP": "Japan",
-          "PT": "Portugal",
-          "TW": "Tajvan",
-          "UA": "Ukrajina",
-          "AU": "Australija",
-          "BR": "Brazil",
-          "CH": "Švicarska",
-          "CZ": "Češka",
-          "DE": "Njemačka",
-          "DK": "Danska",
-          "ES": "Španjolska",
-          "FI": "Finska",
-          "GB": "Ujedinjeno Kraljevstvo",
-          "GR": "Grčka",
-          "HU": "Mađarska",
-          "IT": "Italija",
-          "KR": "Južna Koreja",
-          "NL": "Nizozemska",
-          "NO": "Norveška",
-          "PL": "Poljska",
-          "RO": "Rumunjska",
-          "RU": "Rusija",
-          "SE": "Švedska",
-          "TR": "Turska",
-          "US": "Sjedinjene Države",
-          "ZA": "Južna Afrika"
-        },
         "label": "Regija trgovine"
       },
       "tabs": {
@@ -1669,8 +1626,6 @@
     },
     "common": {
       "add": "Dodaj",
-      "cancel": "Odustani",
-      "warning": "Upozorenje",
       "clear_all": "Izbriši sve",
       "confirm": "Potvrdi",
       "duplicate": "Dupliciraj",
@@ -1738,11 +1693,9 @@
       },
       "keepCloud": "Riješi: zadrži Steam Cloud spremanja",
       "keepLocal": "Riješi: zadrži spremanja s ovog računala",
-      "lastSync": "Zadnja sinkronizacija: {{when}}",
-      "back": "Natrag"
+      "lastSync": "Zadnja sinkronizacija: {{when}}"
     },
     "import-export": {
-      "close": "Zatvori",
       "per-game": "Postavke igre",
       "stage": {
         "perGameSettings": "Postavke igre",
@@ -1898,10 +1851,8 @@
       "validating": "Provjera...",
       "wizard-title": "Uvezi sigurnosnu kopiju Zeroa",
       "installed-games": "Instalirane igre",
-      "next": "Dalje",
       "summaryValue": "Vrijednost",
       "platform": "Platforma",
-      "back": "Natrag",
       "heroic": {
         "title": "Uvoz iz Heroica",
         "question": "Zero je pronašao podatke Heroica. Želiš li kopirati prijave, postavke, biblioteku i vrijeme igranja u Zero? Heroic zadržava svoje podatke.",
@@ -1921,7 +1872,6 @@
     "zoom": {
       "collections": {
         "gameGroup": "Datoteke igre",
-        "close": "Zatvori",
         "changePlatform": "Promijeni platformu",
         "description": "Ovaj proizvod sadrži više datoteka. Odaberi što želiš instalirati.",
         "loadError": "Datoteke nije moguće učitati.",
@@ -2125,7 +2075,6 @@
       "warning": {
         "title": "Upozorenje"
       },
-      "cancel": "Odustani",
       "offline_warning": {
         "message": "Ova igra možda neće ispravno raditi izvan mreže. Želiš li svejedno igrati?",
         "playAnyway": "Svejedno igraj",
@@ -2382,7 +2331,6 @@
       },
       "presets": {
         "add": "Dodaj",
-        "cancel": "Otkaži",
         "closing": {
           "cancel": "Nastavi instalaciju",
           "continue": "Svejedno zatvori",
@@ -2401,7 +2349,6 @@
           "options": "Opcije"
         },
         "warning": {
-          "cancel": "Otkaži",
           "continue": "Svejedno nastavi"
         },
         "add-again": "Dodaj ponovno",
@@ -2586,14 +2533,12 @@
       }
     },
     "store_status_warning": {
-      "cancel": "Otkaži",
       "agree": "Slažem se",
       "delisted": "{{title}} je povučeno iz prodaje na Steamu.\n\nIgra bi i dalje trebala raditi, ali možda više neće dobivati ažuriranja.",
       "removed": "{{title}} je uklonjeno sa Steama.\n\nMrežne značajke možda neće raditi, a možda ni sama igra.",
       "title": "Pozor"
     },
     "scan-games": {
-      "cancel": "Otkaži",
       "add-selected": "Dodaj odabrano",
       "adding": "Dodavanje…",
       "empty": "Nisu pronađene instalirane igre. Instaliraj igru putem {{launcher}} pa ponovno pretraži.",

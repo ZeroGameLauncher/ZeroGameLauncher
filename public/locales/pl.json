@@ -204,7 +204,6 @@
       "yes": "TAK",
       "dontShowAgain": "Nie pokazuj więcej",
       "choose-nile-binary": "Wybierz plik wykonywalny Nile",
-      "cancel": "Anuluj",
       "choose-aurelia-binary": "Wybierz plik binarny Aurelia",
       "steam": {
         "cloudConflict": {
@@ -222,7 +221,6 @@
         "title": "Konflikt zapisów",
         "keepLocal": "Użyj zapisów z tego PC",
         "detail": "Użycie zapisów z tego komputera spowoduje trwałe zastąpienie kopii w chmurze. Zapisy w chmurze nie są uwzględniane w lokalnych kopiach zapasowych.",
-        "cancel": "Anuluj",
         "keepCloud": "Użyj zapisów z chmury",
         "message": "Zapisy w chmurze i na dysku dla gry {{game}} się różnią. Wybierz kopię, którą chcesz zachować."
       },
@@ -233,14 +231,15 @@
       }
     },
     "button": {
+      "back": "Wróć",
+      "backToLibrary": "Wróć do biblioteki",
       "cancel": "Anuluj",
-      "continue": "Kontynuuj",
       "close": "Zamknij",
-      "backToLibrary": "Wróć do biblioteki"
+      "continue": "Kontynuuj",
+      "next": "Dalej"
     },
     "controller": {
       "hints": {
-        "back": "Cofnij",
         "close_dialog": "Zamknij okno",
         "close_keyboard": "Zamknij klawiaturę",
         "close_options": "Zamknij Opcje",
@@ -758,7 +757,6 @@
       "egs-sync": "Synchronizuj z zainstalowanym Epic Games",
       "enableFSRHack": "Wine FSR 1 (fshack, tylko X11)",
       "eosOverlay": {
-        "cancelInstall": "Anuluj",
         "checkForUpdates": "Sprawdź dostępność aktualizacji",
         "checkingForUpdates": "Szukanie dostępnych aktualizacji...",
         "currentVersion": "Obecna wersja: {{version}}",
@@ -1428,15 +1426,12 @@
     },
     "two_col_table": {
       "save_hint": "Zmiany w tej tabeli nie są zapisywane automatycznie. Użyj przycisku +",
-      "add": "Dodaj",
-      "edit": "Edytuj",
       "remove": "Usuń"
     },
     "userselector": {
       "logging_out": "Wylogowywanie",
       "logout": "Wyloguj",
       "quit": "Wyjdź",
-      "cancel": "Anuluj",
       "quitMessage": "Czy na pewno chcesz wyjść?"
     },
     "webview": {
@@ -1489,12 +1484,9 @@
     "window": {
       "minimize": "Zminimalizuj okno",
       "maximize": "Zmaksymalizuj okno",
-      "close": "Zamknij",
       "restore": "Przywróć okno"
     },
     "category-settings": {
-      "cancel": "Anuluj",
-      "warning": "Ostrzeżenie",
       "delete-question": "Kontynuowanie spowoduje trwałe usunięcie tej kategorii i cofnięcie jej przypisania do wszystkich gier. Kontynuować?",
       "remove-category": "Usuń kategorię",
       "add-new-category": "Dodaj nową kategorię",
@@ -1516,7 +1508,6 @@
     },
     "categories-manager": {
       "add-placeholder": "Dodaj nową kategorię",
-      "add": "Dodaj",
       "confirm-rename": "Potwierdź zmianę nazwy \"{{oldName}}\" na \"{{newName}}\"",
       "cancel-remove": "Anuluj usuwanie \"{{name}}\"",
       "cancel-rename": "Anuluj zmianę nazwy \"{{name}}\"",
@@ -1559,9 +1550,7 @@
         "welcomeTitle": "Witaj w Zero",
         "generalTitle": "Główne"
       },
-      "back": "Wróć",
       "done": "Gotowe",
-      "next": "Dalej",
       "skip": "Pomiń",
       "startTour": "Rozpocznij przewodnik"
     },
@@ -1570,37 +1559,6 @@
     },
     "discounts": {
       "region": {
-        "countries": {
-          "IT": "Włochy",
-          "ES": "Hiszpania",
-          "FI": "Finlandia",
-          "GR": "Grecja",
-          "RO": "Rumunia",
-          "NO": "Norwegia",
-          "KR": "Korea Południowa",
-          "US": "Stany Zjednoczone",
-          "HU": "Węgry",
-          "PT": "Portugalia",
-          "NL": "Holandia",
-          "TW": "Tajwan",
-          "IL": "Izrael",
-          "JP": "Japonia",
-          "DK": "Dania",
-          "DE": "Niemcy",
-          "CZ": "Czechy",
-          "FR": "Francja",
-          "UA": "Ukraina",
-          "GB": "Wielka Brytania",
-          "SE": "Szwecja",
-          "CN": "Chiny",
-          "RU": "Rosja",
-          "CA": "Kanada",
-          "PL": "Polska",
-          "BR": "Brazylia",
-          "CH": "Szwajcaria",
-          "TR": "Turcja",
-          "ZA": "RPA"
-        },
         "auto": "Automatyczny ({{code}})",
         "label": "Region sklepu"
       },
@@ -1756,8 +1714,6 @@
     "next": "Następny",
     "common": {
       "add": "Dodaj",
-      "cancel": "Anuluj",
-      "warning": "Ostrzeżenie",
       "clear_all": "Wyczyść wszystko",
       "confirm": "Potwierdź",
       "duplicate": "Zduplikuj",
@@ -1767,7 +1723,6 @@
     },
     "General": "Główne",
     "cloudSync": {
-      "back": "Wróć",
       "button": {
         "download": "Pobierz",
         "sync": "Synchronizuj",
@@ -1841,10 +1796,7 @@
         "browse": "Przeglądaj",
         "defaultPrefix": "Użyj domyślnego prefiksu"
       },
-      "back": "Wróć",
-      "close": "Zamknij",
       "installed-games": "Zainstalowane gry",
-      "next": "Dalej",
       "per-game": "Ustawienia gry",
       "platform": "Platforma",
       "rollback": {
@@ -2046,7 +1998,6 @@
         "selectedTotal": "Wybrano: {{size}}",
         "selectOne": "Aby przejść dalej, wybierz co najmniej jeden plik gry.",
         "title": "Wybierz pliki do zainstalowania",
-        "close": "Zamknij",
         "loadError": "Nie udało się załadować plików.",
         "loading": "Ładowanie plików…",
         "retry": "Spróbuj ponownie",
@@ -2147,8 +2098,7 @@
         "message": "Ta gra może nie działać poprawnie bez dostępu do internetu. Czy chcesz zagrać pomimo tego?",
         "playAnyway": "Zagraj mimo to",
         "title": "Ostrzeżenie o braku dostępu do sieci"
-      },
-      "cancel": "Anuluj"
+      }
     },
     "button": {
       "add_to_favourites": "Dodaj do ulubionych",
@@ -2430,7 +2380,6 @@
       },
       "presets": {
         "add": "Dodaj",
-        "cancel": "Anuluj",
         "closing": {
           "cancel": "Kontynuuj instalację",
           "continue": "Zamknij mimo to",
@@ -2465,7 +2414,6 @@
           "setup-desc": "Prefiks i wersja Wine"
         },
         "warning": {
-          "cancel": "Anuluj",
           "continue": "Kontynuuj mimo to"
         },
         "add-again": "Dodaj ponownie",
@@ -2667,14 +2615,12 @@
     },
     "store_status_warning": {
       "agree": "Zgadzam się",
-      "cancel": "Anuluj",
       "title": "Uwaga",
       "delisted": "Gra {{title}} została wycofana ze Steama.\n\nPowinna ona nadal działać, ale może już nie otrzymywać aktualizacji.",
       "removed": "Gra {{title}} została usunięta ze Steama.\n\nFunkcje online mogą nie działać, zaś sama gra może się już nie uruchomić."
     },
     "scan-games": {
       "button": "Skanuj zainstalowane gry",
-      "cancel": "Anuluj",
       "title": "Skanuj zainstalowane gry",
       "add-selected": "Dodaj wybrane",
       "added": "Dodano",

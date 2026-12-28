@@ -40,7 +40,7 @@ export default function StoreStatusWarning() {
           variant="secondary"
           onClick={() => closeStoreStatusWarning(false)}
         >
-          {t('store_status_warning.cancel')}
+          {t('button.cancel')}
         </Button>
         <Button variant="primary" onClick={() => closeStoreStatusWarning(true)}>
           {t('store_status_warning.agree')}

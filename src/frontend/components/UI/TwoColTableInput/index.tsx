@@ -99,7 +99,7 @@ export function TableInput({
                 <SvgButton
                   className="tableFieldWrapper__editButton"
                   onClick={() => editRow(row)}
-                  title={t('two_col_table.edit')}
+                  title={t('common.edit')}
                 >
                   <Icon glyph={Pencil} size="md" />
                 </SvgButton>
@@ -137,8 +137,8 @@ export function TableInput({
         />
         <Button
           variant="ghost"
-          aria-label={t('two_col_table.add')}
-          title={t('two_col_table.add')}
+          aria-label={t('common.add')}
+          title={t('common.add')}
           onClick={addRow}
           icon={<Icon glyph={Plus} size="lg" strokeWidth={2.25} />}
         />

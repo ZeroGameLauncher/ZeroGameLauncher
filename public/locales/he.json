@@ -170,9 +170,7 @@
         "error": "נתיב לא חוקי",
         "title": "בחרו מיקום עבור שמירות במשחק"
       },
-      "cancel": "בטל",
       "saveConflict": {
-        "cancel": "בטל",
         "detail": "שימוש בשמירות של מחשב זה יחליף לצמיתות את העותק בענן. שמירות ענן אינן כלולות בגיבויים המקומיים.",
         "keepCloud": "שימוש בשמירות הענן",
         "keepLocal": "שימוש בשמירות של מחשב זה",
@@ -217,15 +215,16 @@
       "notes": "הערות"
     },
     "button": {
+      "back": "חזור",
+      "backToLibrary": "חזרה לספריה",
       "cancel": "ביטול",
-      "continue": "המשך",
       "close": "לסגור",
-      "backToLibrary": "חזרה לספריה"
+      "continue": "המשך",
+      "next": "הבא"
     },
     "controller": {
       "hints": {
         "select": "בחרו",
-        "back": "חזור",
         "game_details": "פרטי משחק",
         "options": "אפשרויות",
         "space": "רווח",
@@ -392,7 +391,6 @@
         "install": "התקן",
         "remove": "הסר התקנה",
         "updateNow": "עדכן",
-        "cancelInstall": "ביטול",
         "checkForUpdates": "בדוק עדכונים",
         "checkingForUpdates": "בודק עדכונים...",
         "currentVersion": "גרסה נוכחית: {{version}}",
@@ -1324,12 +1322,9 @@
     },
     "two_col_table": {
       "save_hint": "שינויים בטבלה זו אינם נשמרים באופן אוטומטי. לחץ על כפתור +",
-      "edit": "עריכה",
-      "remove": "הסר",
-      "add": "הוסף"
+      "remove": "הסר"
     },
     "userselector": {
-      "cancel": "בטל",
       "logging_out": "מתנתק",
       "logout": "התנתק",
       "quit": "יציאה",
@@ -1477,21 +1472,17 @@
       "search": "חיפוש גופנים או רכיבים"
     },
     "category-settings": {
-      "cancel": "בטל",
-      "warning": "אזהרה",
       "delete-question": "המשך יסיר לצמיתות קטגוריה זו ויבטל את שיוכה לכל המשחקים. להמשיך?",
       "new-category": "קטגוריה חדשה",
       "remove-category": "הסרת קטגוריה",
       "add-new-category": "הוספת קטגוריה חדשה"
     },
     "window": {
-      "close": "סגור",
       "maximize": "הגדלת החלון",
       "minimize": "מזעור החלון",
       "restore": "שחזור החלון"
     },
     "tour": {
-      "back": "חזור",
       "skip": "דלג",
       "sidebar": {
         "generalTitle": "כללי",
@@ -1526,11 +1517,9 @@
         "searchTitle": "חיפוש"
       },
       "startTour": "התחלת סיור",
-      "done": "סיום",
-      "next": "הבא"
+      "done": "סיום"
     },
     "categories-manager": {
-      "add": "הוסף",
       "add-placeholder": "הוספת קטגוריה חדשה",
       "cancel-remove": "ביטול ההסרה של \"{{name}}\"",
       "cancel-rename": "ביטול שינוי השם של \"{{name}}\"",
@@ -1583,38 +1572,6 @@
       },
       "region": {
         "auto": "אוטומטי ({{code}})",
-        "countries": {
-          "CA": "קנדה",
-          "CN": "סין",
-          "FR": "צרפת",
-          "IL": "ישראל",
-          "JP": "יפן",
-          "PT": "פורטוגל",
-          "TW": "טאיוואן",
-          "UA": "אוקראינה",
-          "AU": "אוסטרליה",
-          "BR": "ברזיל",
-          "CH": "שווייץ",
-          "CZ": "צ'כיה",
-          "DE": "גרמניה",
-          "DK": "דנמרק",
-          "ES": "ספרד",
-          "FI": "פינלנד",
-          "GB": "בריטניה",
-          "GR": "יוון",
-          "HU": "הונגריה",
-          "IT": "איטליה",
-          "KR": "דרום קוריאה",
-          "NL": "הולנד",
-          "NO": "נורווגיה",
-          "PL": "פולין",
-          "RO": "רומניה",
-          "RU": "רוסיה",
-          "SE": "שוודיה",
-          "TR": "טורקיה",
-          "US": "ארצות הברית",
-          "ZA": "דרום אפריקה"
-        },
         "label": "אזור החנות"
       },
       "free": {
@@ -1731,8 +1688,6 @@
       }
     },
     "common": {
-      "cancel": "בטל",
-      "warning": "אזהרה",
       "clear_all": "נקה הכל",
       "confirm": "אישור",
       "duplicate": "שכפול",
@@ -1743,7 +1698,6 @@
     },
     "General": "כללי",
     "cloudSync": {
-      "back": "חזור",
       "button": {
         "download": "הורד",
         "sync": "סנכרן",
@@ -1810,8 +1764,6 @@
         "defaultPrefix": "שימוש ב-prefix ברירת המחדל",
         "ignore": "השאר"
       },
-      "back": "חזור",
-      "close": "סגור",
       "installed-games": "משחקים מותקנים",
       "per-game": "הגדרות משחק",
       "platform": "פלטפורמה",
@@ -1964,7 +1916,6 @@
       "summaryProperty": "מאפיין",
       "validating": "בודק...",
       "wizard-title": "ייבוא גיבוי של Zero",
-      "next": "הבא",
       "heroic": {
         "title": "ייבוא מ-Heroic",
         "question": "Zero מצא נתונים של Heroic. להעתיק את ההתחברויות, ההגדרות, הספריה וזמן המשחק אל Zero? הנתונים של Heroic נשארים במקומם.",
@@ -1984,7 +1935,6 @@
     "zoom": {
       "collections": {
         "gameGroup": "קובצי המשחק",
-        "close": "סגור",
         "changePlatform": "החלפת פלטפורמה",
         "description": "מוצר זה כולל יותר מקובץ אחד. יש לבחור מה להתקין.",
         "loadError": "לא ניתן לטעון את הקבצים.",
@@ -2141,8 +2091,7 @@
       "sync": {
         "force_download_warning": "קובצי השמירה המקומיים יימחקו. להמשיך?",
         "force_upload_warning": "שמירות הענן יידרסו. להמשיך?"
-      },
-      "cancel": "בטל"
+      }
     },
     "button": {
       "install": "התקן",
@@ -2271,7 +2220,6 @@
         "winetricks-description": "מתקין תלויות Wine ב-prefix שנבחר. הן משמשות את תוכנית ההתקנה ולאחר מכן את האפליקציה."
       },
       "presets": {
-        "cancel": "ביטול",
         "closing": {
           "cancel": "המשך התקנה",
           "continue": "סגור בכל זאת",
@@ -2290,7 +2238,6 @@
           "install-options-desc": "התקנה שקטה"
         },
         "warning": {
-          "cancel": "ביטול",
           "continue": "המשך בכל זאת"
         },
         "add-again": "הוספה חוזרת",
@@ -2621,14 +2568,12 @@
       }
     },
     "store_status_warning": {
-      "cancel": "ביטול",
       "agree": "אני מסכים",
       "delisted": "{{title}} הוסר מהמכירה ב-Steam.\n\nהוא אמור עדיין לפעול, אך ייתכן שלא יקבל עוד עדכונים.",
       "removed": "{{title}} הוסר מ-Steam.\n\nייתכן שתכונות מקוונות לא יפעלו, וייתכן שגם המשחק עצמו לא יפעל.",
       "title": "שים לב"
     },
     "scan-games": {
-      "cancel": "ביטול",
       "add-selected": "הוספת הנבחרים",
       "adding": "מוסיף…",
       "empty": "לא נמצאו משחקים מותקנים. יש להתקין משחק דרך {{launcher}} ולסרוק מחדש.",

@@ -204,7 +204,6 @@
       "yes": "JA",
       "dontShowAgain": "Visa inte igen",
       "choose-nile-binary": "Välj körbar fil för Nile",
-      "cancel": "Avbryt",
       "choose-aurelia-binary": "Välj körbar fil för Aurelia",
       "steam": {
         "cloudConflict": {
@@ -219,7 +218,6 @@
         }
       },
       "saveConflict": {
-        "cancel": "Avbryt",
         "keepCloud": "Använd sparfilen i molnet",
         "message": "Sparfilerna för {{game}} skiljer sig åt på datorn och i molnet. Välj vilken kopia du vill behålla.",
         "detail": "Om du använder den här datorns sparfiler ersätts molnkopian permanent. Molnsparningar ingår inte i lokala säkerhetskopior.",
@@ -234,14 +232,15 @@
       "ok": "OK"
     },
     "button": {
+      "back": "Bakåt",
+      "backToLibrary": "Tillbaka till biblioteket",
       "cancel": "Avbryt",
-      "continue": "Fortsätt",
       "close": "Stäng",
-      "backToLibrary": "Tillbaka till biblioteket"
+      "continue": "Fortsätt",
+      "next": "Nästa"
     },
     "controller": {
       "hints": {
-        "back": "Bakåt",
         "backspace": "Backsteg",
         "close_dialog": "Stäng dialogrutan",
         "close_keyboard": "Stäng tangentbordet",
@@ -755,7 +754,6 @@
       "egs-sync": "Synkronisera med installerade Epic-spel",
       "enableFSRHack": "Wine FSR 1 (fshack, endast X11)",
       "eosOverlay": {
-        "cancelInstall": "Avbryt",
         "checkForUpdates": "Sök efter uppdateringar",
         "checkingForUpdates": "Söker efter uppdateringar...",
         "currentVersion": "Aktuell version: {{version}}",
@@ -1430,15 +1428,12 @@
     },
     "two_col_table": {
       "save_hint": "Ändringar i tabellen sparas inte automatiskt. Klicka på plusknappen.",
-      "add": "Lägg till",
-      "edit": "Redigera",
       "remove": "Ta bort"
     },
     "userselector": {
       "logging_out": "Loggar ut",
       "logout": "Logga ut",
       "quit": "Avsluta",
-      "cancel": "Avbryt",
       "quitMessage": "Är du säker på att du vill avsluta?"
     },
     "webview": {
@@ -1491,16 +1486,13 @@
     "window": {
       "minimize": "Minimera fönstret",
       "maximize": "Maximera fönstret",
-      "close": "Stäng",
       "restore": "Återställ fönstret"
     },
     "category-settings": {
       "remove-category": "Ta bort kategori",
       "delete-question": "Kategorin raderas permanent och tas bort från alla spel som tillhör den. Vill du fortsätta?",
       "new-category": "Ny kategori",
-      "add-new-category": "Lägg till ny kategori",
-      "cancel": "Avbryt",
-      "warning": "Varning"
+      "add-new-category": "Lägg till ny kategori"
     },
     "wineExplanation": {
       "proton-ge": "GE-Proton är en Proton-variant skapad av Glorious Eggroll. Den är avsedd att användas tillsammans med umu-startprogrammet (standard i Zero).",
@@ -1520,7 +1512,6 @@
       "add-placeholder": "Lägg till ny kategori",
       "cancel-remove": "Avbryt borttagningen av ”{{name}}”",
       "confirm-remove": "Bekräfta borttagningen av ”{{name}}”",
-      "add": "Lägg till",
       "cancel-rename": "Avbryt namnbytet för ”{{name}}”",
       "confirm-rename": "Bekräfta namnbytet från ”{{oldName}}” till ”{{newName}}”",
       "no-categories": "Inga kategorier ännu.",
@@ -1529,7 +1520,6 @@
       "title": "Hantera kategorier"
     },
     "tour": {
-      "back": "Bakåt",
       "library": {
         "end": {
           "intro": "Det var allt! Ditt bibliotek är klart. Ha så kul!"
@@ -1553,7 +1543,6 @@
         "welcomeTitle": "Ditt bibliotek"
       },
       "done": "Klart",
-      "next": "Nästa",
       "sidebar": {
         "version": "Klicka på versionen för att läsa ändringsloggen. Knappen med frågetecknet bredvid spelar upp rundturen igen.",
         "welcome": {
@@ -1572,38 +1561,6 @@
     },
     "discounts": {
       "region": {
-        "countries": {
-          "IT": "Italien",
-          "ES": "Spanien",
-          "GR": "Grekland",
-          "RO": "Rumänien",
-          "NO": "Norge",
-          "KR": "Sydkorea",
-          "US": "USA",
-          "HU": "Ungern",
-          "NL": "Nederländerna",
-          "AU": "Australien",
-          "DK": "Danmark",
-          "DE": "Tyskland",
-          "CZ": "Tjeckien",
-          "FR": "Frankrike",
-          "UA": "Ukraina",
-          "GB": "Storbritannien",
-          "SE": "Sverige",
-          "CN": "Kina",
-          "RU": "Ryssland",
-          "CA": "Kanada",
-          "PL": "Polen",
-          "BR": "Brasilien",
-          "CH": "Schweiz",
-          "TR": "Turkiet",
-          "ZA": "Sydafrika",
-          "IL": "Israel",
-          "JP": "Japan",
-          "PT": "Portugal",
-          "TW": "Taiwan",
-          "FI": "Finland"
-        },
         "auto": "Automatiskt ({{code}})",
         "label": "Butiksregion"
       },
@@ -1761,8 +1718,6 @@
     "next": "Nästa",
     "common": {
       "add": "Lägg till",
-      "cancel": "Avbryt",
-      "warning": "Varning",
       "edit": "Redigera",
       "save": "Spara",
       "clear_all": "Rensa allt",
@@ -1772,7 +1727,6 @@
     },
     "General": "Allmänt",
     "cloudSync": {
-      "back": "Bakåt",
       "button": {
         "download": "Hämta",
         "sync": "Synkronisera",
@@ -1838,10 +1792,7 @@
         "browse": "Bläddra",
         "defaultPrefix": "Använd standardprefix"
       },
-      "back": "Bakåt",
-      "close": "Stäng",
       "installed-games": "Installerade spel",
-      "next": "Nästa",
       "per-game": "Inställningar per spel",
       "platform": "Plattform",
       "rollback": {
@@ -2008,7 +1959,6 @@
         "extrasSummary_one": "{{count}} fil · {{size}}",
         "extrasSummary_other": "{{count}} filer · {{size}}",
         "gameGroup": "Spelfiler",
-        "close": "Stäng",
         "changePlatform": "Byt plattform",
         "description": "Den här produkten innehåller mer än en fil. Välj vad du vill installera.",
         "loadError": "Det gick inte att läsa in filerna.",
@@ -2127,7 +2077,6 @@
         "playAnyway": "Spela ändå",
         "title": "Varning för offlineläge"
       },
-      "cancel": "Avbryt",
       "ok": "OK"
     },
     "button": {
@@ -2424,10 +2373,8 @@
           "title": "Installationen pågår fortfarande"
         },
         "warning": {
-          "cancel": "Avbryt",
           "continue": "Fortsätt ändå"
         },
-        "cancel": "Avbryt",
         "installed": "Installerad",
         "add": "Lägg till",
         "badge-launcher": "Startprogram",
@@ -2652,14 +2599,12 @@
     },
     "store_status_warning": {
       "agree": "Jag godkänner",
-      "cancel": "Avbryt",
       "title": "Observera",
       "delisted": "{{title}} säljs inte längre på Steam.\n\nSpelet bör fortfarande gå att starta, men det kan hända att det inte längre får några uppdateringar.",
       "removed": "{{title}} har tagits bort från Steam.\n\nOnlinefunktionerna kanske inte fungerar och det är möjligt att spelet inte går att starta."
     },
     "scan-games": {
       "button": "Sök efter installerade spel",
-      "cancel": "Avbryt",
       "title": "Sök efter installerade spel",
       "add-selected": "Lägg till valda",
       "adding": "Lägger till…",

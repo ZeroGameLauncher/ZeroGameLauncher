@@ -205,7 +205,6 @@
       "yes": "JAH",
       "dontShowAgain": "Ära enam näita",
       "choose-nile-binary": "Valige Nile programm",
-      "cancel": "Tühista",
       "steam": {
         "cloudIncomplete": {
           "message": "Kõiki pilvesalvestusi {{game}} jaoks ei õnnestunud alla laadida, nii et salvestused sellel arvutil ei ole terviklikud. Praegu mängimine võib üle kirjutada pilves oleva edumaa.\n\n{{details}}",
@@ -220,7 +219,6 @@
       },
       "choose-aurelia-binary": "Vali Aurelia binaarfail",
       "saveConflict": {
-        "cancel": "Tühista",
         "title": "Salvestuste konflikt",
         "keepCloud": "Kasuta pilvesalvestusi",
         "keepLocal": "Kasuta selle arvuti salvestusi",
@@ -235,14 +233,15 @@
       "ok": "OK"
     },
     "button": {
+      "back": "Tagasi",
+      "backToLibrary": "Tagasi varamusse",
       "cancel": "Tühista",
-      "continue": "Jätka",
       "close": "Sulge",
-      "backToLibrary": "Tagasi varamusse"
+      "continue": "Jätka",
+      "next": "Järgmine"
     },
     "controller": {
       "hints": {
-        "back": "Tagasi",
         "close_dialog": "Sulge dialoog",
         "close_keyboard": "Sulge klaviatuur",
         "close_options": "Sulge valikud",
@@ -757,7 +756,6 @@
       "egs-sync": "Sünkrooni paigaldatud Epic Gamesiga",
       "enableFSRHack": "Wine FSR 1 (fshack, ainult X11 aknaserver)",
       "eosOverlay": {
-        "cancelInstall": "Tühista",
         "checkForUpdates": "Kontrolli uuendusi",
         "checkingForUpdates": "Uuenduste otsimine...",
         "currentVersion": "Praegune versioon: {{version}}",
@@ -1430,15 +1428,12 @@
     },
     "two_col_table": {
       "save_hint": "Selles tabelis tehtud muudatusi ei salvestata automaatselt. Klikkige nuppu +",
-      "add": "Lisa",
-      "edit": "Redigeeri",
       "remove": "Eemalda"
     },
     "userselector": {
       "logging_out": "Välja logimine",
       "logout": "Logi välja",
       "quit": "Välju",
-      "cancel": "Tühista",
       "quitMessage": "Kas olete kindel, et soovite väljuda?"
     },
     "webview": {
@@ -1489,8 +1484,6 @@
       "no-components": "Komponente pole saadaval"
     },
     "category-settings": {
-      "cancel": "Tühista",
-      "warning": "Hoiatus",
       "new-category": "Uus kategooria",
       "remove-category": "Eemalda kategooria",
       "add-new-category": "Lisa uus kategooria",
@@ -1499,7 +1492,6 @@
     "categories-manager": {
       "cancel-remove": "Peata \"{{name}}\" eemaldamine",
       "rename": "Nimeta ümber \"{{name}}\"",
-      "add": "Lisa",
       "add-placeholder": "Lisa uus kategooria",
       "cancel-rename": "Peata \"{{name}}\" ümbernimetamine",
       "confirm-remove": "Kinnita \"{{name}}\" eemaldamine",
@@ -1518,8 +1510,7 @@
     "window": {
       "maximize": "Maksimeeri aken",
       "minimize": "Minimeeri aken",
-      "restore": "Taasta aken",
-      "close": "Sulge"
+      "restore": "Taasta aken"
     },
     "emptyLibrary": {
       "noResults": "Praegused filtrid ei toonud tulemusi.",
@@ -1529,7 +1520,6 @@
       "backupHint": "On teil Zero varukoopia? <2>Taastage, et jätkata, kust pooleli jäite</2>."
     },
     "tour": {
-      "back": "Tagasi",
       "done": "Valmis",
       "library": {
         "end": {
@@ -1553,7 +1543,6 @@
         "emptyTitle": "Täidame selle",
         "searchTitle": "Otsing"
       },
-      "next": "Järgmine",
       "sidebar": {
         "version": "Klikkige versioonile, et muudatuste nimekirja vaadata; küsimärgiga nupp selle kõrval käivitab tutvustuse uuesti.",
         "welcome": {
@@ -1572,38 +1561,6 @@
     },
     "discounts": {
       "region": {
-        "countries": {
-          "IT": "Itaalia",
-          "ES": "Hispaania",
-          "FI": "Soome",
-          "GR": "Kreeka",
-          "RO": "Rumeenia",
-          "NO": "Norra",
-          "KR": "Lõuna-Korea",
-          "US": "Ameerika Ühendriigid",
-          "HU": "Ungari",
-          "NL": "Holland",
-          "AU": "Austraalia",
-          "IL": "Iisrael",
-          "JP": "Jaapan",
-          "DK": "Taani",
-          "DE": "Saksamaa",
-          "CZ": "Tšehhi",
-          "FR": "Prantsusmaa",
-          "UA": "Ukraina",
-          "GB": "Ühendkuningriik",
-          "SE": "Rootsi",
-          "CN": "Hiina",
-          "RU": "Venemaa",
-          "CA": "Kanada",
-          "PL": "Poola",
-          "BR": "Brasiilia",
-          "CH": "Šveits",
-          "TR": "Türgi",
-          "ZA": "Lõuna-Aafrika",
-          "PT": "Portugal",
-          "TW": "Taiwan"
-        },
         "auto": "Automaatne ({{code}})",
         "label": "Poe regioon"
       },
@@ -1759,8 +1716,6 @@
     "next": "Järgmine",
     "common": {
       "add": "Lisa",
-      "cancel": "Tühista",
-      "warning": "Hoiatus",
       "clear_all": "Tühjenda kõik",
       "confirm": "Kinnita",
       "duplicate": "Loo duplikaat",
@@ -1770,7 +1725,6 @@
     },
     "General": "Üldine",
     "cloudSync": {
-      "back": "Tagasi",
       "button": {
         "download": "Allalaadimine",
         "sync": "Sünkrooni",
@@ -1836,10 +1790,7 @@
         "ignore": "Hoia alles",
         "defaultPrefix": "Kasuta vaikimisi prefiksi"
       },
-      "back": "Tagasi",
-      "close": "Sulge",
       "installed-games": "Paigaldatud mängud",
-      "next": "Järgmine",
       "per-game": "Mängu seaded",
       "rollback": {
         "saved": "Salvestatud",
@@ -2006,7 +1957,6 @@
         "extrasSummary_one": "{{count}} fail · {{size}}",
         "extrasSummary_other": "{{count}} faili · {{size}}",
         "gameGroup": "Mängufailid",
-        "close": "Sulge",
         "noBuild": "Ühtegi mängufaili pole selle platvormi jaoks saadaval.",
         "noBuildHint": "Valige muu platvorm, et selle faile näha.",
         "title": "Vali failid, mida paigaldada",
@@ -2126,7 +2076,6 @@
         "playAnyway": "Mängi ikkagi",
         "title": "Netiühenduse hoiatus"
       },
-      "cancel": "Tühista",
       "ok": "OK"
     },
     "button": {
@@ -2484,11 +2433,9 @@
           "description": "Paigaldaja lõpetas, aga Zero ei leidnud {{title}} Wine'i prefiksis üles. Võite uuesti proovida või valida programmifaili käsitsi."
         },
         "warning": {
-          "continue": "Jätka ikkagi",
-          "cancel": "Tühista"
+          "continue": "Jätka ikkagi"
         },
         "downloading": "Laen paigaldajat alla…",
-        "cancel": "Tühista",
         "installed": "Paigaldatud",
         "add": "Lisa",
         "badge-launcher": "Käivitaja"
@@ -2649,7 +2596,6 @@
     },
     "store_status_warning": {
       "agree": "Nõustun",
-      "cancel": "Tühista",
       "title": "Tähelepanu",
       "removed": "{{title}} on Steamist eemaldatud.\n\nOnline funktsioonid ei pruugi toimida ning mäng ei pruugi käivituda.",
       "delisted": "{{title}} on Steami poest eemaldatud.\n\nSee peaks käivituma, aga ei pruugi enam uuendusi saada."
@@ -2690,7 +2636,6 @@
       "launch-via": "Käivitub läbi {{launcher}}",
       "launch-direct": "Otsene programmifail",
       "button": "Skaneeri paigaldatud mänge",
-      "cancel": "Tühista",
       "title": "Skaneeri paigaldatud mänge"
     },
     "add-games": {

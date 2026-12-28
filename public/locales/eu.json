@@ -206,9 +206,7 @@
       "yes": "BAI",
       "dontShowAgain": "Ez erakutsi berriro",
       "choose-nile-binary": "Hautatu Nile bitarra",
-      "cancel": "Ezeztatu",
       "saveConflict": {
-        "cancel": "Ezeztatu",
         "detail": "PC honetako gordetakoak erabiltzeak hodeiko kopia betiko ordezkatuko du. Hodeiko gordetakoak ez daude tokiko babeskopietan.",
         "keepCloud": "Erabili hodeiko gordetakoak",
         "keepLocal": "Erabili PC honetako gordetakoak",
@@ -235,14 +233,15 @@
       "windowsSteamPrefix": "Hautatu Windows Steam aurrizkiaren karpeta"
     },
     "button": {
+      "back": "Itzuli",
+      "backToLibrary": "Itzuli liburutegira",
       "cancel": "Ezeztatu",
-      "continue": "Jarraitu",
       "close": "Itxi",
-      "backToLibrary": "Itzuli liburutegira"
+      "continue": "Jarraitu",
+      "next": "Hurrengoa"
     },
     "controller": {
       "hints": {
-        "back": "Itzuli",
         "backspace": "Atzera tekla",
         "close_dialog": "Itxi elkarrizketa-koadroa",
         "close_keyboard": "Itxi teklatua",
@@ -736,7 +735,6 @@
       "egs-sync": "Sinkronizatu instalatutako Epic Games-ekin",
       "enableFSRHack": "Wine FSR 1 (fshack, X11 soilik)",
       "eosOverlay": {
-        "cancelInstall": "Ezeztatu",
         "checkForUpdates": "Egiaztatu eguneratzeak",
         "checkingForUpdates": "Eguneratzeak bilatzen...",
         "currentVersion": "Uneko bertsioa: {{version}}",
@@ -1402,14 +1400,11 @@
     },
     "two_col_table": {
       "save_hint": "Taula honetako aldaketak ez dira automatikoki gordetzen. Egin klik + botoian",
-      "edit": "Editatu",
-      "remove": "Kendu",
-      "add": "Gehitu"
+      "remove": "Kendu"
     },
     "userselector": {
       "logout": "Saioa amaitu",
       "quit": "Irten",
-      "cancel": "Ezeztatu",
       "quitMessage": "Ziur irten nahi duzula?",
       "logging_out": "Saioa ixten"
     },
@@ -1461,15 +1456,12 @@
       "install": "Instalatu"
     },
     "category-settings": {
-      "cancel": "Ezeztatu",
       "delete-question": "Jarraituz gero, kategoria hau betiko kenduko da, baita joko guztietatik ere. Jarraitu?",
       "new-category": "Kategoria berria",
       "remove-category": "Kendu kategoria",
-      "add-new-category": "Gehitu kategoria berria",
-      "warning": "Oharra"
+      "add-new-category": "Gehitu kategoria berria"
     },
     "window": {
-      "close": "Itxi",
       "maximize": "Maximizatu leihoa",
       "minimize": "Minimizatu leihoa",
       "restore": "Leheneratu leihoa"
@@ -1510,38 +1502,6 @@
       },
       "region": {
         "auto": "Automatikoa ({{code}})",
-        "countries": {
-          "CA": "Kanada",
-          "CN": "Txina",
-          "FR": "Frantzia",
-          "IL": "Israel",
-          "JP": "Japonia",
-          "PT": "Portugal",
-          "TW": "Taiwan",
-          "UA": "Ukraina",
-          "AU": "Australia",
-          "BR": "Brasil",
-          "CH": "Suitza",
-          "CZ": "Txekia",
-          "DE": "Alemania",
-          "DK": "Danimarka",
-          "ES": "Espainia",
-          "FI": "Finlandia",
-          "GB": "Erresuma Batua",
-          "GR": "Grezia",
-          "HU": "Hungaria",
-          "IT": "Italia",
-          "KR": "Hego Korea",
-          "NL": "Herbehereak",
-          "NO": "Norvegia",
-          "PL": "Polonia",
-          "RO": "Errumania",
-          "RU": "Errusia",
-          "SE": "Suedia",
-          "TR": "Turkia",
-          "US": "Estatu Batuak",
-          "ZA": "Hegoafrika"
-        },
         "label": "Dendaren eskualdea"
       },
       "tabs": {
@@ -1664,15 +1624,13 @@
       "games": "Instalatutako jokoak"
     },
     "common": {
-      "cancel": "Ezeztatu",
       "clear_all": "Garbitu dena",
       "confirm": "Berretsi",
       "duplicate": "Bikoiztu",
       "edit": "Editatu",
       "remove": "Kendu",
       "save": "Gorde",
-      "add": "Gehitu",
-      "warning": "Oharra"
+      "add": "Gehitu"
     },
     "cloudSync": {
       "button": {
@@ -1729,11 +1687,9 @@
       "keepCloud": "Ebatzi: mantendu Steam Cloud gordetakoak",
       "keepLocal": "Ebatzi: mantendu PC honetako gordetakoak",
       "lastSync": "Azken sinkronizazioa: {{when}}",
-      "never": "Inoiz ez",
-      "back": "Itzuli"
+      "never": "Inoiz ez"
     },
     "import-export": {
-      "close": "Itxi",
       "stage": {
         "globalSettings": "Ezarpen globalak",
         "libraryCache": "Instalatutako jokoak eta liburutegia",
@@ -1879,12 +1835,10 @@
       "validating": "Egiaztatzen...",
       "wizard-title": "Inportatu Zeroren babeskopia",
       "installed-games": "Instalatutako jokoak",
-      "next": "Hurrengoa",
       "per-game": "Jokoen ezarpenak",
       "wine-versions": "Wine bertsioak",
       "platform": "Plataforma",
       "summaryValue": "Balioa",
-      "back": "Itzuli",
       "heroic": {
         "title": "Inportatu Heroic-etik",
         "question": "Zerok Heroic-en datuak aurkitu ditu. Saio-hasierak, ezarpenak, liburutegia eta jokatutako denbora Zerora kopiatu nahi dituzu? Heroic-ek bere datuak gordetzen ditu.",
@@ -1904,7 +1858,6 @@
     "zoom": {
       "collections": {
         "gameGroup": "Jokoaren fitxategiak",
-        "close": "Itxi",
         "changePlatform": "Aldatu plataforma",
         "description": "Produktu honek hainbat fitxategi ditu. Aukeratu zer instalatu nahi duzun.",
         "loadError": "Ezin izan dira fitxategiak kargatu.",
@@ -1994,9 +1947,7 @@
       },
       "skip": "Saltatu",
       "startTour": "Hasi bisita",
-      "done": "Eginda",
-      "next": "Hurrengoa",
-      "back": "Itzuli"
+      "done": "Eginda"
     },
     "sidebar": {
       "pin": "Finkatu alboko barra irekita",
@@ -2014,7 +1965,6 @@
       "wine-staging-macos": "Wine-Staging-macOS Wine proiektu nagusian oinarritzen da eta Intel Macetarako eta DX11 edo zaharragoak diren jokoetarako gomendatzen da, batez ere DXMTrekin."
     },
     "categories-manager": {
-      "add": "Gehitu",
       "add-placeholder": "Gehitu kategoria berria",
       "cancel-remove": "Ezeztatu \"{{name}}\" kentzea",
       "cancel-rename": "Ezeztatu \"{{name}}\" berrizendatzea",
@@ -2098,7 +2048,6 @@
       "yes": "BAI",
       "close": "Itxi",
       "ok": "Ados",
-      "cancel": "Ezeztatu",
       "sideload": {
         "launcher-exe": "Hautatu abiarazlearen exekutagarria",
         "exe": "Hautatu exekutagarria"
@@ -2352,10 +2301,8 @@
       },
       "presets": {
         "warning": {
-          "cancel": "Ezeztatu",
           "continue": "Jarraitu hala ere"
         },
-        "cancel": "Ezeztatu",
         "installed": "Instalatuta",
         "add-again": "Gehitu berriro",
         "badge-web": "Web aplikazioa",
@@ -2540,14 +2487,12 @@
       }
     },
     "store_status_warning": {
-      "cancel": "Ezeztatu",
       "agree": "Ados nago",
       "delisted": "{{title}} Steameko salmentatik kendu da.\n\nExekutatu beharko litzateke, baina baliteke eguneraketarik gehiago ez jasotzea.",
       "removed": "{{title}} Steametik kendu da.\n\nBaliteke lineako eginbideak ez ibiltzea, ezta jokoa bera ere.",
       "title": "Kontuz"
     },
     "scan-games": {
-      "cancel": "Ezeztatu",
       "add-selected": "Gehitu hautatutakoak",
       "adding": "Gehitzen…",
       "empty": "Ez da instalatutako jokorik aurkitu. Instalatu joko bat {{launcher}} bidez eta bilatu berriro.",

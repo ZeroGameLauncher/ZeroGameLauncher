@@ -206,9 +206,7 @@
       "yes": "SI",
       "dontShowAgain": "Non volver a amosar",
       "choose-nile-binary": "Seleccionar o binario de Nile",
-      "cancel": "Cancelar",
       "saveConflict": {
-        "cancel": "Cancelar",
         "detail": "Usar as partidas deste PC substituirá para sempre a copia da nube. As partidas da nube non se inclúen nas copias de seguridade locais.",
         "keepCloud": "Usar as partidas da nube",
         "keepLocal": "Usar as partidas deste PC",
@@ -235,14 +233,15 @@
       "windowsSteamPrefix": "Seleccionar o cartafol do prefixo de Windows Steam"
     },
     "button": {
+      "back": "Volver",
+      "backToLibrary": "Volver á biblioteca",
       "cancel": "Cancelar",
-      "continue": "Continuar",
       "close": "Pechar",
-      "backToLibrary": "Volver á biblioteca"
+      "continue": "Continuar",
+      "next": "Seguinte"
     },
     "controller": {
       "hints": {
-        "back": "Volver",
         "close_dialog": "Pechar diálogo",
         "close_keyboard": "Ocultar o teclado",
         "close_options": "Pechar opcións",
@@ -759,7 +758,6 @@
       "egs-sync": "Sincronizar cos xogos instalados de Epic",
       "enableFSRHack": "Wine FSR 1 (fshack, só X11)",
       "eosOverlay": {
-        "cancelInstall": "Cancelar",
         "checkForUpdates": "Buscar actualizacións",
         "checkingForUpdates": "Buscando actualizacións...",
         "currentVersion": "Versión actual: {{version}}",
@@ -1435,15 +1433,12 @@
     },
     "two_col_table": {
       "save_hint": "Os cambios nesta táboa non se gardan automaticamente. Fai clic no botón +",
-      "add": "Engadir",
-      "edit": "Editar",
       "remove": "Eliminar"
     },
     "userselector": {
       "logging_out": "Pechando sesión",
       "logout": "Pechar sesión",
       "quit": "Saír",
-      "cancel": "Cancelar",
       "quitMessage": "Seguro de que queres saír?"
     },
     "webview": {
@@ -1494,15 +1489,12 @@
       "search": "Buscar fontes ou compoñentes"
     },
     "category-settings": {
-      "cancel": "Cancelar",
-      "warning": "Advertencia",
       "remove-category": "Eliminar categoría",
       "new-category": "Nova categoría",
       "add-new-category": "Engadir unha nova categoría",
       "delete-question": "Ao continuar eliminarase permanentemente esta categoría e desasignarase de todos os xogos. Queres continuar?"
     },
     "tour": {
-      "back": "Volver",
       "library": {
         "search": "A busca filtra a biblioteca mentres escribes e suxire xogos polo nome. Preme / en calquera lugar da biblioteca para ir ao campo e Esc para saír del.",
         "end": {
@@ -1526,7 +1518,6 @@
         "welcomeTitle": "A túa biblioteca"
       },
       "done": "Feito",
-      "next": "Seguinte",
       "sidebar": {
         "version": "Preme na versión para ler os cambios. O botón do signo de interrogación que está ao lado repite esta visita.",
         "welcome": {
@@ -1541,7 +1532,6 @@
       "startTour": "Comezar tour"
     },
     "window": {
-      "close": "Pechar",
       "maximize": "Maximizar a xanela",
       "minimize": "Minimizar a xanela",
       "restore": "Restablecer a xanela"
@@ -1550,7 +1540,6 @@
       "no-categories": "Aínda non hai ningunha categoría.",
       "remove": "Eliminar \"{{name}}\"",
       "rename": "Renomear \"{{name}}\"",
-      "add": "Engadir",
       "add-placeholder": "Engadir unha nova categoría",
       "title": "Xestionar Categorías",
       "cancel-remove": "Cancelar a eliminación de \"{{name}}\"",
@@ -1610,38 +1599,6 @@
         "showMature": "Amosar contido para adultos"
       },
       "region": {
-        "countries": {
-          "IT": "Italia",
-          "ES": "España",
-          "FI": "Finlandia",
-          "GR": "Grecia",
-          "RO": "Romanía",
-          "NO": "Noruega",
-          "KR": "Corea do Sur",
-          "US": "Estados Unidos",
-          "HU": "Hungría",
-          "NL": "Países Baixos",
-          "TW": "Taiwán",
-          "JP": "Xapón",
-          "DK": "Dinamarca",
-          "DE": "Alemaña",
-          "CZ": "Chequia",
-          "FR": "Francia",
-          "UA": "Ucraína",
-          "GB": "Reino Unido",
-          "SE": "Suecia",
-          "RU": "Rusia",
-          "CA": "Canadá",
-          "PL": "Polonia",
-          "BR": "Brasil",
-          "CH": "Suíza",
-          "TR": "Turquía",
-          "ZA": "Sudáfrica",
-          "CN": "China",
-          "IL": "Israel",
-          "PT": "Portugal",
-          "AU": "Australia"
-        },
         "auto": "Automático ({{code}})",
         "label": "Rexión da tenda"
       },
@@ -1764,8 +1721,6 @@
     },
     "common": {
       "add": "Engadir",
-      "cancel": "Cancelar",
-      "warning": "Advertencia",
       "clear_all": "Limpar Todo",
       "confirm": "Confirmar",
       "duplicate": "Duplicar",
@@ -1775,7 +1730,6 @@
     },
     "General": "Xeral",
     "cloudSync": {
-      "back": "Volver",
       "button": {
         "sync": "Sincronizar",
         "upload": "Subir",
@@ -1833,10 +1787,7 @@
       "lastSync": "Última sincronización: {{when}}"
     },
     "import-export": {
-      "back": "Volver",
-      "close": "Pechar",
       "installed-games": "Xogos instalados",
-      "next": "Seguinte",
       "per-game": "Configuración do xogo",
       "rollback": {
         "saved": "Gardado",
@@ -2005,7 +1956,6 @@
     "zoom": {
       "collections": {
         "gameGroup": "Arquivos do xogo",
-        "close": "Pechar",
         "changePlatform": "Cambiar de plataforma",
         "description": "Este produto inclúe máis dun ficheiro. Escolle o que queres instalar.",
         "loadError": "Non se puideron cargar os ficheiros.",
@@ -2131,8 +2081,7 @@
       "sync": {
         "force_download_warning": "As partidas locais borraranse. Queres continuar?",
         "force_upload_warning": "As partidas da nube sobrescribiranse. Queres continuar?"
-      },
-      "cancel": "Cancelar"
+      }
     },
     "button": {
       "add_to_favourites": "Engadir a favoritos",
@@ -2414,10 +2363,8 @@
           "title": "A instalación aínda está en curso"
         },
         "warning": {
-          "cancel": "Cancelar",
           "continue": "Continuar igualmente"
         },
-        "cancel": "Cancelar",
         "installed": "Instalado",
         "add": "Engadir",
         "add-again": "Engadir de novo",
@@ -2629,7 +2576,6 @@
       }
     },
     "store_status_warning": {
-      "cancel": "Cancelar",
       "agree": "Acepto",
       "delisted": "{{title}} xa non se vende en Steam.\n\nDebería seguir funcionando, pero pode que xa non reciba actualizacións.",
       "removed": "{{title}} eliminouse de Steam.\n\nAs funcións en liña poden non funcionar, e o propio xogo tampouco.",
@@ -2637,7 +2583,6 @@
     },
     "scan-games": {
       "button": "Buscar xogos instalados",
-      "cancel": "Cancelar",
       "title": "Buscar xogos instalados",
       "add-selected": "Engadir os seleccionados",
       "adding": "Engadindo…",

@@ -205,7 +205,6 @@
       "yes": "ANO",
       "dontShowAgain": "Znovu nezobrazovat",
       "choose-nile-binary": "Vyberte binární soubor Nile",
-      "cancel": "Zrušit",
       "steam": {
         "cloudIncomplete": {
           "message": "Ne všechny uložené hry z cloudu pro hru {{game}} se podařilo stáhnout, takže uložené hry na tomto počítači jsou neúplné. Pokud nyní začnete hrát, může dojít k přepsání chybějícího postupu v cloudu.\n\n{{details}}",
@@ -220,7 +219,6 @@
       },
       "choose-aurelia-binary": "Vyberte binární soubor Aurelia",
       "saveConflict": {
-        "cancel": "Zrušit",
         "keepCloud": "Použít uložené hry z cloudu",
         "message": "Údaje uložené v cloudu a lokálně pro hru {{game}} se liší. Vyberte, kterou kopii chcete zachovat.",
         "title": "Konflikt uložených her",
@@ -235,14 +233,15 @@
       "ok": "OK"
     },
     "button": {
-      "cancel": "Zrušit",
-      "continue": "Pokračovat",
+      "back": "Zpět",
       "backToLibrary": "Zpět do knihovny",
-      "close": "Zavřít"
+      "cancel": "Zrušit",
+      "close": "Zavřít",
+      "continue": "Pokračovat",
+      "next": "Další"
     },
     "controller": {
       "hints": {
-        "back": "Zpět",
         "close_dialog": "Zavřít dialogové okno",
         "close_keyboard": "Zavřít klávesnici",
         "close_options": "Zavřít možnosti",
@@ -761,7 +760,6 @@
       "egs-sync": "Synchronizovat s nainstalovanými Epic Games",
       "enableFSRHack": "Wine FSR 1 (fshack, X11 pouze)",
       "eosOverlay": {
-        "cancelInstall": "Zrušit",
         "checkForUpdates": "Zkontrolovat aktualizace",
         "checkingForUpdates": "Kontrola aktualizací...",
         "currentVersion": "Aktuální verze: {{version}}",
@@ -1435,15 +1433,12 @@
     },
     "two_col_table": {
       "save_hint": "Změny v této tabulce se neukládají automaticky. Klikněte na tlačítko +",
-      "add": "Přidat",
-      "edit": "Upravit",
       "remove": "Odstranit"
     },
     "userselector": {
       "logging_out": "Odhlašování",
       "logout": "Odhlásit se",
       "quit": "Ukončit",
-      "cancel": "Zrušit",
       "quitMessage": "Jste si jisti, že chcete odejít?"
     },
     "webview": {
@@ -1494,14 +1489,11 @@
       "no-components": "Žádné dostupné komponenty"
     },
     "window": {
-      "close": "Zavřít",
       "minimize": "Minimalizovat okno",
       "maximize": "Maximalizovat okno",
       "restore": "Obnovit okno"
     },
     "category-settings": {
-      "cancel": "Zrušit",
-      "warning": "Varování",
       "remove-category": "Odstranit kategorii",
       "delete-question": "Pokračováním nevratně odstraníte tuto kategorii a odeberete ji ze všech her. Pokračovat?",
       "new-category": "Nová kategorie",
@@ -1522,7 +1514,6 @@
       "backupHint": "Máte zálohu Zero? <2>Obnovte ji a pokračujte tam, kde jste přestali</2>."
     },
     "categories-manager": {
-      "add": "Přidat",
       "cancel-remove": "Zrušit odebrání „{{name}}“",
       "cancel-rename": "Zrušit přejmenování „{{name}}“",
       "confirm-rename": "Potvrdit přejmenování „{{oldName}}“ na „{{newName}}“",
@@ -1556,7 +1547,6 @@
         "emptyTitle": "Pojďme to doplnit",
         "searchTitle": "Hledat"
       },
-      "next": "Další",
       "sidebar": {
         "version": "Kliknutím na verzi si můžete přečíst seznam změn; tlačítko s otazníkem vedle ní spustí tuto prohlídku znovu.",
         "welcome": {
@@ -1569,7 +1559,6 @@
       },
       "skip": "Přeskočit",
       "startTour": "Spustit prohlídku",
-      "back": "Zpět",
       "done": "Hotovo"
     },
     "launch": {
@@ -1577,38 +1566,6 @@
     },
     "discounts": {
       "region": {
-        "countries": {
-          "IT": "Itálie",
-          "ES": "Španělsko",
-          "FI": "Finsko",
-          "GR": "Řecko",
-          "RO": "Rumunsko",
-          "NO": "Norsko",
-          "KR": "Jižní Korea",
-          "US": "Spojené Státy Americké",
-          "HU": "Maďarsko",
-          "PT": "Portugalsko",
-          "NL": "Nizozemsko",
-          "AU": "Austrálie",
-          "IL": "Izrael",
-          "JP": "Japonsko",
-          "DK": "Dánsko",
-          "DE": "Německo",
-          "CZ": "Česko",
-          "FR": "Francie",
-          "UA": "Ukrajina",
-          "GB": "Velká Británie",
-          "SE": "Švédsko",
-          "CN": "Čína",
-          "RU": "Rusko",
-          "CA": "Kanada",
-          "PL": "Polsko",
-          "BR": "Brazílie",
-          "CH": "Švýcarsko",
-          "TR": "Turecko",
-          "ZA": "Jihoafrická republika",
-          "TW": "Tchaj-wan"
-        },
         "auto": "Automaticky ({{code}})",
         "label": "Obchodní region"
       },
@@ -1764,8 +1721,6 @@
     "next": "Další",
     "common": {
       "add": "Přidat",
-      "cancel": "Zrušit",
-      "warning": "Varování",
       "clear_all": "Vymazat vše",
       "confirm": "Potvrdit",
       "duplicate": "Duplikovat",
@@ -1775,7 +1730,6 @@
     },
     "General": "Obecné",
     "cloudSync": {
-      "back": "Zpět",
       "button": {
         "sync": "Synchronizovat",
         "upload": "Nahrát",
@@ -1849,10 +1803,7 @@
         "defaultPrefix": "Použít výchozí prefix",
         "ignore": "Uchovat"
       },
-      "back": "Zpět",
-      "close": "Zavřít",
       "installed-games": "Nainstalované Hry",
-      "next": "Další",
       "per-game": "Nastavení hry",
       "rollback": {
         "saved": "Uloženo",
@@ -2033,7 +1984,6 @@
       "collections": {
         "extrasGroup": "Extra",
         "gameGroup": "Soubory hry",
-        "close": "Zavřít",
         "noBuild": "Pro tuto platformu nejsou k dispozici žádné herní soubory.",
         "noBuildHint": "Vyberte jinou platformu, abyste si mohli prohlédnout její soubory.",
         "title": "Vyberte soubory k instalaci",
@@ -2158,7 +2108,6 @@
         "playAnyway": "Přesto hrát",
         "title": "Offline varování"
       },
-      "cancel": "Zrušit",
       "ok": "OK"
     },
     "button": {
@@ -2516,11 +2465,9 @@
           "description": "Instalace byla dokončena, ale Zero nedokázal najít soubor {{title}} v prefixu Wine. Můžete to zkusit znovu nebo spustitelný soubor vybrat ručně."
         },
         "warning": {
-          "continue": "Pokračovat i tak",
-          "cancel": "Zrušit"
+          "continue": "Pokračovat i tak"
         },
         "downloading": "Stahování instalačního programu…",
-        "cancel": "Zrušit",
         "installed": "Nainstalováno",
         "add": "Přidat",
         "badge-launcher": "Spouštěč"
@@ -2681,7 +2628,6 @@
     },
     "store_status_warning": {
       "agree": "Souhlasím",
-      "cancel": "Zrušit",
       "title": "Upozornění",
       "removed": "Hra {{title}} byla odstraněna ze Steamu.\n\nOnline funkce nemusí fungovat a samotná hra se nemusí spustit.",
       "delisted": "Hra {{title}} byla stažena z nabídky Steamu.\n\nMěla by stále fungovat, ale již nemusí dostávat aktualizace."
@@ -2724,7 +2670,6 @@
       "launch-via": "Spouští se přes {{launcher}}",
       "launch-direct": "Přímé spuštění souboru",
       "button": "Prohledat nainstalované hry",
-      "cancel": "Zrušit",
       "title": "Prohledat nainstalované hry"
     },
     "add-games": {

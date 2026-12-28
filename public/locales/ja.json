@@ -205,9 +205,7 @@
       "yes": "はい",
       "dontShowAgain": "次回から確認しない",
       "choose-nile-binary": "Nile の実行ファイルを選択",
-      "cancel": "キャンセル",
       "saveConflict": {
-        "cancel": "キャンセル",
         "detail": "この PC のセーブデータを使うと、クラウド側のデータは完全に置き換えられます。クラウドセーブはローカルのバックアップに含まれません。",
         "keepCloud": "クラウドセーブを使用",
         "keepLocal": "この PC のセーブデータを使用",
@@ -234,14 +232,15 @@
       "windowsSteamPrefix": "Windows 版 Steam の環境フォルダを選択"
     },
     "button": {
+      "back": "戻る",
+      "backToLibrary": "ライブラリに戻る",
       "cancel": "キャンセル",
-      "continue": "続ける",
       "close": "閉じる",
-      "backToLibrary": "ライブラリに戻る"
+      "continue": "続ける",
+      "next": "次へ"
     },
     "controller": {
       "hints": {
-        "back": "戻る",
         "backspace": "バックスペース",
         "close_dialog": "ダイアログを閉じる",
         "close_keyboard": "キーボードを閉じる",
@@ -754,7 +753,6 @@
       "egs-sync": "インストールされているEpic Gamesと同期する",
       "enableFSRHack": "Wine FSR 1（fshack、X11 のみ）",
       "eosOverlay": {
-        "cancelInstall": "キャンセル",
         "checkForUpdates": "アップデートを確認",
         "checkingForUpdates": "アップデートを確認中…",
         "currentVersion": "現在バージョン: {{version}}",
@@ -1424,15 +1422,12 @@
     },
     "two_col_table": {
       "save_hint": "この表の変更は自動的には保存されません。+ボタンをクリックしてください",
-      "add": "追加",
-      "edit": "編集",
       "remove": "削除"
     },
     "userselector": {
       "logging_out": "ログアウト中",
       "logout": "ログアウト",
       "quit": "終了",
-      "cancel": "キャンセル",
       "quitMessage": "終了してもよろしいですか?"
     },
     "webview": {
@@ -1483,8 +1478,6 @@
       "no-components": "利用可能なコンポーネントがありません"
     },
     "category-settings": {
-      "cancel": "キャンセル",
-      "warning": "警告",
       "remove-category": "カテゴリを削除",
       "delete-question": "続行すると、このカテゴリは永久に削除され、すべてのゲームの割り当てが解除されます。続行しますか？",
       "new-category": "新しいカテゴリ",
@@ -1493,7 +1486,6 @@
     "window": {
       "minimize": "ウィンドウの最小化",
       "maximize": "ウィンドウの最大化",
-      "close": "閉じる",
       "restore": "ウィンドウの復元"
     },
     "wineExplanation": {
@@ -1505,7 +1497,6 @@
     },
     "categories-manager": {
       "add-placeholder": "新しいカテゴリを追加",
-      "add": "追加",
       "cancel-remove": "\"{{name}}\"の削除を取り消す",
       "no-categories": "まだカテゴリはありません。",
       "title": "カテゴリの管理",
@@ -1524,7 +1515,6 @@
     },
     "tour": {
       "done": "完了",
-      "back": "戻る",
       "library": {
         "end": {
           "intro": "以上です！ライブラリの準備ができました。ゲームを楽しんでください！"
@@ -1547,7 +1537,6 @@
         "sectionActionsTitle": "コンソールモードとゲームを追加",
         "welcomeTitle": "あなたのライブラリ"
       },
-      "next": "次へ",
       "sidebar": {
         "welcome": {
           "intro": "Zero へようこそ！このサイドバーは、どの画面でも使うメインのナビゲーションです。"
@@ -1629,38 +1618,6 @@
     },
     "discounts": {
       "region": {
-        "countries": {
-          "IT": "イタリア",
-          "ES": "スペイン",
-          "FI": "フィンランド",
-          "GR": "ギリシャ",
-          "RO": "ルーマニア",
-          "NO": "ノルウェー",
-          "KR": "韓国",
-          "US": "アメリカ",
-          "HU": "ハンガリー",
-          "PT": "ポルトガル",
-          "NL": "オランダ",
-          "AU": "オーストラリア",
-          "TW": "台湾",
-          "IL": "イスラエル",
-          "JP": "日本",
-          "DK": "デンマーク",
-          "DE": "ドイツ",
-          "CZ": "チェコ",
-          "FR": "フランス",
-          "UA": "ウクライナ",
-          "GB": "イギリス",
-          "SE": "スウェーデン",
-          "CN": "中国",
-          "RU": "ロシア",
-          "CA": "カナダ",
-          "PL": "ポーランド",
-          "BR": "ブラジル",
-          "CH": "スイス",
-          "TR": "トルコ",
-          "ZA": "南アフリカ"
-        },
         "auto": "自動 ({{code}})",
         "label": "販売地域"
       },
@@ -1750,8 +1707,6 @@
     "next": "次へ",
     "common": {
       "add": "追加",
-      "cancel": "キャンセル",
-      "warning": "警告",
       "clear_all": "すべて消去",
       "confirm": "確認",
       "duplicate": "複製",
@@ -1761,7 +1716,6 @@
     },
     "General": "一般",
     "cloudSync": {
-      "back": "戻る",
       "button": {
         "sync": "同期",
         "upload": "アップロード",
@@ -1815,9 +1769,6 @@
       "lastSync": "前回の同期: {{when}}"
     },
     "import-export": {
-      "back": "戻る",
-      "close": "閉じる",
-      "next": "次へ",
       "per-game": "ゲームの設定",
       "rollback": {
         "saved": "保存日時",
@@ -1979,7 +1930,6 @@
     "zoom": {
       "collections": {
         "gameGroup": "ゲームファイル",
-        "close": "閉じる",
         "changePlatform": "プラットフォームを変更",
         "description": "この製品には複数のファイルがあります。インストールするものを選んでください。",
         "loadError": "ファイルを読み込めませんでした。",
@@ -2105,8 +2055,7 @@
       "sync": {
         "force_download_warning": "ローカルのセーブデータが消去されます。続行しますか？",
         "force_upload_warning": "クラウドのセーブデータが上書きされます。続行しますか？"
-      },
-      "cancel": "キャンセル"
+      }
     },
     "button": {
       "add_to_favourites": "お気に入りに追加",
@@ -2388,10 +2337,8 @@
           "title": "インストールはまだ実行中です"
         },
         "warning": {
-          "cancel": "キャンセル",
           "continue": "それでも続ける"
         },
-        "cancel": "キャンセル",
         "installed": "インストール済み",
         "add": "追加",
         "badge-launcher": "ランチャー",
@@ -2601,14 +2548,12 @@
       }
     },
     "store_status_warning": {
-      "cancel": "キャンセル",
       "agree": "同意する",
       "delisted": "{{title}} は Steam での販売が終了しました。\n\n引き続き動作するはずですが、今後アップデートされない可能性があります。",
       "removed": "{{title}} は Steam から削除されました。\n\nオンライン機能が使えない場合や、ゲーム自体が動作しない場合があります。",
       "title": "注意"
     },
     "scan-games": {
-      "cancel": "キャンセル",
       "add-selected": "選択したものを追加",
       "adding": "追加中…",
       "empty": "インストール済みのゲームが見つかりません。{{launcher}} でゲームをインストールしてから、再スキャンしてください。",

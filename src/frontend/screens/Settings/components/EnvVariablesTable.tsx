@@ -164,7 +164,7 @@ const EnvVariableRow = ({
             >
               <Check color="var(--success)" size={32} />
             </SvgButton>
-            <SvgButton onClick={endEdit} title={t('common.cancel')}>
+            <SvgButton onClick={endEdit} title={t('button.cancel')}>
               <X color="var(--danger)" size={32} />
             </SvgButton>
           </>
@@ -238,7 +238,7 @@ const BulkEditModal = ({
       <ModalFooter>
         <Button onClick={handleSave}>{t('common.save')}</Button>
         <Button variant="secondary" onClick={onCancel}>
-          {t('common.cancel')}
+          {t('button.cancel')}
         </Button>
       </ModalFooter>
     </>
@@ -326,7 +326,7 @@ const EnvVariablesTable = ({
 
   const handleClearAll = () => {
     showDialogModal({
-      title: t('common.warning'),
+      title: t('box.warning.title'),
       message: t('options.env_variables.clear_all_confirm'),
       buttons: [
         {
@@ -334,7 +334,7 @@ const EnvVariablesTable = ({
           variant: 'dangerSubtle',
           onClick: () => setEnvironmentOptions([])
         },
-        { text: t('common.cancel') }
+        { text: t('button.cancel') }
       ]
     })
   }

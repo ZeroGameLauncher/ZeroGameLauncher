@@ -204,9 +204,7 @@
       "yes": "SÌ",
       "dontShowAgain": "Non mostrare più",
       "choose-nile-binary": "Seleziona binario di Nile",
-      "cancel": "Annulla",
       "saveConflict": {
-        "cancel": "Annulla",
         "detail": "Usare i salvataggi di questo PC sostituirà definitivamente la copia nel cloud. I salvataggi nel cloud non sono inclusi nei backup locali.",
         "keepCloud": "Usa i salvataggi nel cloud",
         "keepLocal": "Usa i salvataggi di questo PC",
@@ -233,14 +231,15 @@
       "windowsSteamPrefix": "Seleziona la cartella del prefix di Windows Steam"
     },
     "button": {
+      "back": "Indietro",
+      "backToLibrary": "Torna alla libreria",
       "cancel": "Annulla",
-      "continue": "Continua",
       "close": "Chiudi",
-      "backToLibrary": "Torna alla libreria"
+      "continue": "Continua",
+      "next": "Avanti"
     },
     "controller": {
       "hints": {
-        "back": "Indietro",
         "close_dialog": "Chiudi finestra di dialogo",
         "close_keyboard": "Chiudi tastiera",
         "close_options": "Chiudi Opzioni",
@@ -747,7 +746,6 @@
       "egs-sync": "Sincronizza con i giochi Epic installati",
       "enableFSRHack": "Wine FSR 1 (fshack, solo X11)",
       "eosOverlay": {
-        "cancelInstall": "Annulla",
         "checkForUpdates": "Verifica la presenza di aggiornamenti",
         "checkingForUpdates": "Ricerca di aggiornamenti...",
         "currentVersion": "Versione attuale: {{version}}",
@@ -1423,15 +1421,12 @@
     },
     "two_col_table": {
       "save_hint": "Le modifiche a questa tabella non sono salvate automaticamente. Clicca il pulsante +",
-      "add": "Aggiungi",
-      "edit": "Modifica",
       "remove": "Rimuovi"
     },
     "userselector": {
       "logging_out": "Disconnessione in corso",
       "logout": "Disconnetti",
       "quit": "Esci",
-      "cancel": "Annulla",
       "quitMessage": "Sei sicuro di voler uscire?"
     },
     "webview": {
@@ -1482,15 +1477,12 @@
       "loading-available": "Caricamento dei componenti disponibili..."
     },
     "category-settings": {
-      "cancel": "Annulla",
-      "warning": "Avviso",
       "add-new-category": "Aggiungi nuova categoria",
       "new-category": "Nuova Categoria",
       "delete-question": "Se procedi, questa categoria verrà rimossa definitivamente e l'assegnazione verrà annullata da tutti i giochi. Continuare?",
       "remove-category": "Rimuovi Categoria"
     },
     "window": {
-      "close": "Chiudi",
       "maximize": "Massimizza finestra",
       "restore": "Ripristina finestra",
       "minimize": "Minimizza finestra"
@@ -1500,7 +1492,6 @@
       "cancel-rename": "Annulla la rinominazione di \"{{name}}\"",
       "confirm-remove": "Conferma la rimozione di \"{{name}}\"",
       "confirm-rename": "Conferma il cambio nome da \"{{oldName}}\" a \"{{newName}}\"",
-      "add": "Aggiungi",
       "cancel-remove": "Annulla la rimozione di \"{{name}}\"",
       "remove": "Rimuovi \"{{name}}\"",
       "rename": "Rinomina \"{{name}}\"",
@@ -1522,7 +1513,6 @@
       "title": "La tua libreria è vuota."
     },
     "tour": {
-      "back": "Indietro",
       "library": {
         "gameCard": "Fai clic su una scheda per aprire la pagina del gioco, dove puoi installarlo, giocarci e modificarne le impostazioni. Con il clic destro si apre un menu rapido per installare, modificare, aggiungere ai preferiti, nascondere e altro.",
         "welcome": {
@@ -1555,7 +1545,6 @@
         "general": "Da \"Generale\" accedi alla libreria, ai negozi (accesso compreso), ai giochi gratis e alle offerte, ai download e alle impostazioni di Zero, con \"Esci\" in fondo.",
         "versionTitle": "Versione e aiuto"
       },
-      "next": "Avanti",
       "done": "Fatto",
       "startTour": "Inizia il tutorial",
       "skip": "Salta"
@@ -1565,38 +1554,6 @@
     },
     "discounts": {
       "region": {
-        "countries": {
-          "IT": "Italia",
-          "ES": "Spagna",
-          "FI": "Finlandia",
-          "GR": "Grecia",
-          "NO": "Norvegia",
-          "KR": "Corea del Sud",
-          "US": "Stati Uniti",
-          "HU": "Ungheria",
-          "PT": "Portogallo",
-          "NL": "Paesi Bassi",
-          "IL": "Israele",
-          "JP": "Giappone",
-          "DK": "Danimarca",
-          "DE": "Germania",
-          "CZ": "Repubblica Ceca",
-          "FR": "Francia",
-          "UA": "Ucraina",
-          "GB": "Regno Unito",
-          "SE": "Svezia",
-          "CN": "Cina",
-          "PL": "Polonia",
-          "BR": "Brasile",
-          "CH": "Svizzera",
-          "TR": "Turchia",
-          "ZA": "Sudafrica",
-          "CA": "Canada",
-          "TW": "Taiwan",
-          "AU": "Australia",
-          "RO": "Romania",
-          "RU": "Russia"
-        },
         "label": "Regione del negozio",
         "auto": "Automatico ({{code}})"
       },
@@ -1753,8 +1710,6 @@
     "next": "Avanti",
     "common": {
       "add": "Aggiungi",
-      "cancel": "Annulla",
-      "warning": "Avviso",
       "clear_all": "Cancella tutto",
       "confirm": "Conferma",
       "duplicate": "Duplica",
@@ -1764,7 +1719,6 @@
     },
     "General": "Generale",
     "cloudSync": {
-      "back": "Indietro",
       "button": {
         "sync": "Sincronizza",
         "download": "Scarica",
@@ -1827,10 +1781,7 @@
         "defaultPrefix": "Usa il prefix predefinito",
         "ignore": "Mantieni"
       },
-      "back": "Indietro",
-      "close": "Chiudi",
       "installed-games": "Giochi installati",
-      "next": "Avanti",
       "per-game": "Impostazioni di gioco",
       "stage": {
         "credentials": "Accessi ai negozi",
@@ -1994,7 +1945,6 @@
     "zoom": {
       "collections": {
         "gameGroup": "File del gioco",
-        "close": "Chiudi",
         "changePlatform": "Cambia piattaforma",
         "description": "Questo prodotto include più di un file. Scegli cosa installare.",
         "loadError": "Impossibile caricare i file.",
@@ -2118,8 +2068,7 @@
       "sync": {
         "force_download_warning": "I salvataggi locali verranno eliminati. Vuoi procedere?",
         "force_upload_warning": "I salvataggi nel cloud verranno sovrascritti. Vuoi procedere?"
-      },
-      "cancel": "Annulla"
+      }
     },
     "button": {
       "add_to_favourites": "Aggiungi Ai Preferiti",
@@ -2394,7 +2343,6 @@
       "presets": {
         "add": "Aggiungi",
         "badge-launcher": "Launcher",
-        "cancel": "Annulla",
         "closing": {
           "cancel": "Continua l'installazione",
           "continue": "Chiudi comunque",
@@ -2413,7 +2361,6 @@
           "setup-desc": "Prefix e versione di Wine"
         },
         "warning": {
-          "cancel": "Annulla",
           "continue": "Continua comunque"
         },
         "add-again": "Aggiungi di nuovo",
@@ -2614,7 +2561,6 @@
       }
     },
     "store_status_warning": {
-      "cancel": "Annulla",
       "agree": "Accetto",
       "delisted": "{{title}} non è più in vendita su Steam.\n\nDovrebbe funzionare ancora, ma potrebbe non ricevere più aggiornamenti.",
       "removed": "{{title}} è stato rimosso da Steam.\n\nLe funzioni online potrebbero non funzionare, e il gioco stesso potrebbe non avviarsi.",
@@ -2622,7 +2568,6 @@
     },
     "scan-games": {
       "button": "Cerca giochi installati",
-      "cancel": "Annulla",
       "title": "Cerca giochi installati",
       "add-selected": "Aggiungi i selezionati",
       "adding": "Aggiunta…",

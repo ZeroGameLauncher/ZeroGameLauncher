@@ -205,7 +205,6 @@
       "yes": "IGEN",
       "dontShowAgain": "Ne jelenjen meg újra",
       "choose-nile-binary": "Nile bináris kiválasztása",
-      "cancel": "Mégse",
       "choose-aurelia-binary": "Aurelia bináris kiválasztása",
       "steam": {
         "cloudIncomplete": {
@@ -224,8 +223,7 @@
         "keepCloud": "Felhőmentések használata",
         "keepLocal": "A számítógépen lévő mentések használata",
         "message": "A(z) {{game}} felhő- és helyi mentései eltérnek egymástól. Válaszd ki, melyik másolatot szeretnéd megtartani.",
-        "detail": "A számítógépen található mentések használata véglegesen felülírja a felhőbeli másolatot. A felhőmentések nem szerepelnek a helyi biztonsági mentésekben.",
-        "cancel": "Mégse"
+        "detail": "A számítógépen található mentések használata véglegesen felülírja a felhőbeli másolatot. A felhőmentések nem szerepelnek a helyi biztonsági mentésekben."
       },
       "windowsSteamPrefix": "Válaszd ki a windowsos Steam környezetmappáját",
       "apply": "Alkalmaz",
@@ -235,14 +233,15 @@
       "ok": "OK"
     },
     "button": {
+      "back": "Vissza",
+      "backToLibrary": "Vissza a könyvtárhoz",
       "cancel": "Mégse",
-      "continue": "Folytatás",
       "close": "Bezárás",
-      "backToLibrary": "Vissza a könyvtárhoz"
+      "continue": "Folytatás",
+      "next": "Következő"
     },
     "controller": {
       "hints": {
-        "back": "Vissza",
         "close_dialog": "Párbeszédablak bezárása",
         "close_keyboard": "Billentyűzet bezárása",
         "close_options": "Beállítások bezárása",
@@ -758,7 +757,6 @@
       "egs-sync": "Szinkronizálás a telepített Epic Gamesszel",
       "enableFSRHack": "Wine FSR 1 (fshack, csak X11)",
       "eosOverlay": {
-        "cancelInstall": "Mégse",
         "checkForUpdates": "Frissítések keresése",
         "checkingForUpdates": "Frissítések keresése…",
         "currentVersion": "Jelenlegi verzió: {{version}}",
@@ -1431,15 +1429,12 @@
     },
     "two_col_table": {
       "save_hint": "A táblázat módosításai nem kerülnek automatikusan mentésre. Kattints a + gombra.",
-      "add": "Hozzáadás",
-      "edit": "Szerkesztés",
       "remove": "Eltávolítás"
     },
     "userselector": {
       "logging_out": "Kijelentkezés folyamatban",
       "logout": "Kijelentkezés",
       "quit": "Kilépés",
-      "cancel": "Mégse",
       "quitMessage": "Biztosan kilépsz?"
     },
     "webview": {
@@ -1490,8 +1485,6 @@
       "no-components": "Nincsenek elérhető összetevők"
     },
     "category-settings": {
-      "cancel": "Mégse",
-      "warning": "Figyelmeztetés",
       "remove-category": "Kategória eltávolítása",
       "delete-question": "A folytatás végleg törli a kategóriát és minden játék hozzárendelését megszünteti. Folytatod?",
       "new-category": "Új kategória",
@@ -1499,7 +1492,6 @@
     },
     "window": {
       "maximize": "Ablak nagyítása",
-      "close": "Bezárás",
       "restore": "Ablak helyreállítása",
       "minimize": "Ablak minimalizálása"
     },
@@ -1519,7 +1511,6 @@
     },
     "categories-manager": {
       "add-placeholder": "Új kategória hozzáadása",
-      "add": "Hozzáadás",
       "cancel-remove": "A(z) „{{name}}” eltávolításának megszakítása",
       "cancel-rename": "A(z) „{{name}}” átnevezésének megszakítása",
       "confirm-remove": "A(z) „{{name}}” eltávolításának megerősítése",
@@ -1552,7 +1543,6 @@
         "emptyTitle": "Töltsük meg ezt!",
         "searchTitle": "Keresés"
       },
-      "next": "Következő",
       "sidebar": {
         "welcome": {
           "intro": "Üdvözlünk a Zeróban! Ez az oldalsáv a fő navigációs felületed minden képernyőn."
@@ -1565,7 +1555,6 @@
       },
       "skip": "Kihagyás",
       "startTour": "Bemutató indítása",
-      "back": "Vissza",
       "done": "Kész"
     },
     "launch": {
@@ -1573,38 +1562,6 @@
     },
     "discounts": {
       "region": {
-        "countries": {
-          "IT": "Olaszország",
-          "ES": "Spanyolország",
-          "FI": "Finnország",
-          "GR": "Görögország",
-          "RO": "Románia",
-          "NO": "Norvégia",
-          "KR": "Dél-Korea",
-          "US": "Egyesült Államok",
-          "HU": "Magyarország",
-          "PT": "Portugália",
-          "NL": "Hollandia",
-          "AU": "Ausztrália",
-          "TW": "Tajvan",
-          "IL": "Izrael",
-          "JP": "Japán",
-          "DK": "Dánia",
-          "DE": "Németország",
-          "CZ": "Csehország",
-          "FR": "Franciaország",
-          "UA": "Ukrajna",
-          "GB": "Egyesült Királyság",
-          "SE": "Svédország",
-          "CN": "Kína",
-          "RU": "Oroszország",
-          "CA": "Kanada",
-          "PL": "Lengyelország",
-          "BR": "Brazília",
-          "CH": "Svájc",
-          "TR": "Törökország",
-          "ZA": "Dél-afrikai Köztársaság"
-        },
         "auto": "Automatikus ({{code}})",
         "label": "Áruház régiója"
       },
@@ -1760,8 +1717,6 @@
     "next": "Következő",
     "common": {
       "add": "Hozzáadás",
-      "cancel": "Mégse",
-      "warning": "Figyelmeztetés",
       "clear_all": "Összes törlése",
       "confirm": "Megerősítés",
       "duplicate": "Duplikálás",
@@ -1771,7 +1726,6 @@
     },
     "General": "Általános",
     "cloudSync": {
-      "back": "Vissza",
       "button": {
         "download": "Letöltés",
         "sync": "Szinkronizálás",
@@ -1837,10 +1791,7 @@
         "ignore": "Megtartás",
         "defaultPrefix": "Alapértelmezett környezet használata"
       },
-      "back": "Vissza",
-      "close": "Bezárás",
       "installed-games": "Telepített játékok",
-      "next": "Következő",
       "per-game": "Játék beállításai",
       "rollback": {
         "saved": "Mentve",
@@ -2020,7 +1971,6 @@
         "extrasSummary_one": "{{count}} fájl · {{size}}",
         "extrasSummary_other": "{{count}} fájl · {{size}}",
         "gameGroup": "Játékfájlok",
-        "close": "Bezárás",
         "noBuild": "Ehhez a platformhoz nem érhetők el játékfájlok.",
         "noBuildHint": "Válassz másik platformot a fájlok megtekintéséhez.",
         "title": "Telepítendő fájlok kiválasztása",
@@ -2126,7 +2076,6 @@
         "playAnyway": "Indítás így is",
         "title": "Offline figyelmeztetés"
       },
-      "cancel": "Mégse",
       "ok": "OK"
     },
     "button": {
@@ -2412,7 +2361,6 @@
       "presets": {
         "add": "Hozzáadás",
         "badge-launcher": "Indító",
-        "cancel": "Mégse",
         "closing": {
           "cancel": "Telepítés folytatása",
           "continue": "Bezárás mindenképp",
@@ -2446,7 +2394,6 @@
           "install-options-desc": "Csendes telepítés"
         },
         "warning": {
-          "cancel": "Mégse",
           "continue": "Folytatás mindenképp"
         },
         "retry": "Újra",
@@ -2649,14 +2596,12 @@
     },
     "store_status_warning": {
       "agree": "Elfogadom",
-      "cancel": "Mégse",
       "title": "Figyelem",
       "delisted": "A(z) {{title}} már nincs listázva a Steamen.\n\nFutnia kellene, de lehet, hogy már nem fog frissítéseket kapni.",
       "removed": "A(z) {{title}} el lett távolítva a Steamről.\n\nElőfordulhat, hogy az online funkciók nem működnek, vagy maga a játék sem indul el."
     },
     "scan-games": {
       "button": "Telepített játékok keresése",
-      "cancel": "Mégse",
       "title": "Telepített játékok keresése",
       "add-selected": "Kijelöltek hozzáadása",
       "adding": "Hozzáadás…",

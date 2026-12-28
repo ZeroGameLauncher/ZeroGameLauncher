@@ -98,7 +98,7 @@ export default function ControllerHints() {
     if (target.closest('.Menu')) {
       return {
         main: select,
-        back: t('controller.hints.back'),
+        back: t('button.back'),
         context: t('controller.hints.close_options')
       }
     }
@@ -173,12 +173,7 @@ export default function ControllerHints() {
   // Each entry is one place in the bar, two hints in it are above each other
   const buttonHints: Hint[][] = [
     [[hints.main, boundButtons.main]],
-    [
-      [
-        hints.back || (canGoBack ? t('controller.hints.back') : ''),
-        boundButtons.back
-      ]
-    ],
+    [[hints.back || (canGoBack ? t('button.back') : ''), boundButtons.back]],
     [[hints.context, boundButtons.context]],
     [[hints.alt, boundButtons.alt]]
   ]

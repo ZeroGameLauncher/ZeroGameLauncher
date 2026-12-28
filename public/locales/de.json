@@ -206,7 +206,6 @@
       "dontShowAgain": "Nicht erneut anzeigen",
       "choose-nile-binary": "Nile-Binärdatei auswählen",
       "choose-aurelia-binary": "Aurelia-Binärdatei auswählen",
-      "cancel": "Abbrechen",
       "steam": {
         "cloudIncomplete": {
           "message": "Es konnten nicht alle Cloud-Spielstände für {{game}} heruntergeladen werden, daher sind die Spielstände auf diesem PC unvollständig. Wenn du jetzt spielst, können die in der Cloud vorhandenen Fortschritte überschrieben werden.\\n\\n{{details}}",
@@ -220,7 +219,6 @@
         }
       },
       "saveConflict": {
-        "cancel": "Abbrechen",
         "keepCloud": "Cloud-Spielstände verwenden",
         "message": "Die Cloud-Spielstände und die lokalen Spielstände für {{game}} unterscheiden sich. Wähle, welche Kopie behalten werden soll.",
         "title": "Spielstandkonflikt",
@@ -234,14 +232,15 @@
       "windowsSteamPrefix": "Ordner des Windows-Steam-Präfixes auswählen"
     },
     "button": {
+      "back": "Zurück",
+      "backToLibrary": "Zurück zur Bibliothek",
       "cancel": "Abbrechen",
-      "continue": "Weiter",
       "close": "Schließen",
-      "backToLibrary": "Zurück zur Bibliothek"
+      "continue": "Weiter",
+      "next": "Weiter"
     },
     "controller": {
       "hints": {
-        "back": "Zurück",
         "backspace": "Rücktaste",
         "close_dialog": "Dialog schließen",
         "close_keyboard": "Tastatur schließen",
@@ -736,7 +735,6 @@
       "egs-sync": "Mit installiertem Epic Games synchronisieren",
       "enableFSRHack": "Wine FSR 1 (fshack, nur X11)",
       "eosOverlay": {
-        "cancelInstall": "Abbrechen",
         "checkForUpdates": "Nach Aktualisierungen suchen",
         "checkingForUpdates": "Nach Aktualisierungen wird gesucht …",
         "currentVersion": "Aktuelle Version: {{version}}",
@@ -1395,15 +1393,12 @@
     },
     "two_col_table": {
       "save_hint": "Änderungen in dieser Tabelle werden nicht automatisch gespeichert. Klicke auf die +-Schaltfläche",
-      "add": "Hinzufügen",
-      "edit": "Bearbeiten",
       "remove": "Entfernen"
     },
     "userselector": {
       "logging_out": "Abmeldung läuft",
       "logout": "Abmelden",
       "quit": "Beenden",
-      "cancel": "Abbrechen",
       "quitMessage": "Möchtest du Zero wirklich beenden?"
     },
     "webview": {
@@ -1454,8 +1449,6 @@
       "loading-available": "Verfügbare Komponenten werden geladen …"
     },
     "category-settings": {
-      "cancel": "Abbrechen",
-      "warning": "Warnung",
       "remove-category": "Kategorie entfernen",
       "delete-question": "Wenn du fortfährst, wird diese Kategorie dauerhaft entfernt und ihre Zuordnung zu allen Spielen aufgehoben. Weiter?",
       "new-category": "Neue Kategorie",
@@ -1464,7 +1457,6 @@
     "window": {
       "minimize": "Fenster minimieren",
       "maximize": "Fenster maximieren",
-      "close": "Schließen",
       "restore": "Fenster wiederherstellen"
     },
     "wineExplanation": {
@@ -1490,11 +1482,9 @@
       "no-categories": "Noch keine Kategorien.",
       "title": "Kategorien verwalten",
       "remove": "„{{name}}“ entfernen",
-      "add": "Hinzufügen",
       "cancel-remove": "Entfernen von „{{name}}“ abbrechen"
     },
     "tour": {
-      "back": "Zurück",
       "library": {
         "end": {
           "intro": "Das war's! Deine Bibliothek ist bereit. Viel Spaß beim Spielen!"
@@ -1528,7 +1518,6 @@
         "general": "Unter „Allgemein“ findest du deine Bibliothek, die Stores (mit Anmeldung), Gratisspiele & Angebote, Downloads und die Einstellungen von Zero. Ganz unten kannst du Zero beenden.",
         "versionTitle": "Version und Hilfe"
       },
-      "next": "Weiter",
       "startTour": "Tour starten",
       "skip": "Überspringen"
     },
@@ -1537,32 +1526,6 @@
     },
     "discounts": {
       "region": {
-        "countries": {
-          "IT": "Italien",
-          "ES": "Spanien",
-          "FI": "Finnland",
-          "GR": "Griechenland",
-          "RO": "Rumänien",
-          "NO": "Norwegen",
-          "KR": "Südkorea",
-          "US": "Vereinigte Staaten",
-          "HU": "Ungarn",
-          "NL": "Niederlande",
-          "AU": "Australien",
-          "DK": "Dänemark",
-          "DE": "Deutschland",
-          "CZ": "Tschechien",
-          "FR": "Frankreich",
-          "GB": "Vereinigtes Königreich",
-          "SE": "Schweden",
-          "RU": "Russland",
-          "CA": "Kanada",
-          "PL": "Polen",
-          "BR": "Brasilien",
-          "CH": "Schweiz",
-          "TR": "Türkei",
-          "ZA": "Südafrika"
-        },
         "label": "Store-Region",
         "auto": "Automatisch ({{code}})"
       },
@@ -1717,8 +1680,6 @@
     "next": "Weiter",
     "common": {
       "add": "Hinzufügen",
-      "cancel": "Abbrechen",
-      "warning": "Warnung",
       "clear_all": "Alle löschen",
       "confirm": "Bestätigen",
       "duplicate": "Duplizieren",
@@ -1728,7 +1689,6 @@
     },
     "General": "Allgemein",
     "cloudSync": {
-      "back": "Zurück",
       "button": {
         "view": "Ansehen",
         "keep": "Behalten",
@@ -1794,10 +1754,7 @@
         "browse": "Durchsuchen",
         "defaultPrefix": "Standardpräfix verwenden"
       },
-      "back": "Zurück",
-      "close": "Schließen",
       "installed-games": "Installierte Spiele",
-      "next": "Weiter",
       "per-game": "Spiel-Einstellungen",
       "rollback": {
         "saved": "Gespeichert",
@@ -1964,7 +1921,6 @@
         "extrasSummary_one": "{{count}} Datei · {{size}}",
         "extrasSummary_other": "{{count}} Dateien · {{size}}",
         "gameGroup": "Spieldateien",
-        "close": "Schließen",
         "changePlatform": "Plattform wechseln",
         "description": "Dieses Produkt enthält mehrere Dateien. Wähle aus, was du installieren möchtest.",
         "loadError": "Die Dateien konnten nicht geladen werden.",
@@ -2092,8 +2048,7 @@
         "message": "Dieses Spiel funktioniert offline möglicherweise nicht richtig. Möchtest du es trotzdem spielen?",
         "playAnyway": "Trotzdem spielen",
         "title": "Offline-Warnung"
-      },
-      "cancel": "Abbrechen"
+      }
     },
     "button": {
       "add_to_favourites": "Zu Favoriten hinzufügen",
@@ -2382,10 +2337,8 @@
           "title": "Installation läuft noch"
         },
         "warning": {
-          "cancel": "Abbrechen",
           "continue": "Trotzdem fortfahren"
         },
-        "cancel": "Abbrechen",
         "installed": "Installiert",
         "add": "Hinzufügen",
         "badge-launcher": "Launcher",
@@ -2608,7 +2561,6 @@
     },
     "store_status_warning": {
       "agree": "Ich stimme zu",
-      "cancel": "Abbrechen",
       "title": "Achtung",
       "delisted": "{{title}} wird auf Steam nicht mehr angeboten.\n\nEs sollte weiterhin laufen, bekommt aber eventuell keine Updates mehr.",
       "removed": "{{title}} wurde von Steam entfernt.\n\nOnline-Funktionen funktionieren eventuell nicht, und das Spiel selbst läuft vielleicht nicht."
@@ -2617,7 +2569,6 @@
       "added": "Hinzugefügt",
       "button-short": "Spiele suchen",
       "button": "Nach installierten Spielen suchen",
-      "cancel": "Abbrechen",
       "title": "Nach installierten Spielen suchen",
       "add-selected": "Ausgewählte hinzufügen",
       "adding": "Wird hinzugefügt…",

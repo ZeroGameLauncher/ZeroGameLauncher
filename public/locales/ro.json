@@ -215,8 +215,7 @@
         "keepCloud": "Folosește salvările din cloud",
         "keepLocal": "Folosește salvările de pe acest PC",
         "message": "Salvările din cloud și cele locale pentru {{game}} diferă. Alege copia pe care o păstrezi.",
-        "title": "Conflict de salvări",
-        "cancel": "Anulare"
+        "title": "Conflict de salvări"
       },
       "steam": {
         "cloudConflict": {
@@ -231,18 +230,18 @@
         }
       },
       "windowsSteamPrefix": "Selectează dosarul prefix pentru Windows Steam",
-      "choose-nile-binary": "Selectează executabilul Nile",
-      "cancel": "Anulare"
+      "choose-nile-binary": "Selectează executabilul Nile"
     },
     "button": {
-      "continue": "Continuă",
-      "close": "Închide",
+      "back": "Înapoi",
       "backToLibrary": "Înapoi la bibliotecă",
-      "cancel": "Anulare"
+      "cancel": "Anulare",
+      "close": "Închide",
+      "continue": "Continuă",
+      "next": "Înainte"
     },
     "controller": {
       "hints": {
-        "back": "Înapoi",
         "close_dialog": "Închide caseta de dialog",
         "close_keyboard": "Închide tastatura",
         "game_details": "Detalii joc",
@@ -732,7 +731,6 @@
       "egs-sync": "Sincronizare cu Epic Games instalat",
       "enableFSRHack": "Wine FSR 1 (fshack, doar X11)",
       "eosOverlay": {
-        "cancelInstall": "Anulare",
         "checkForUpdates": "Verifică pentru actualizări",
         "checkingForUpdates": "Se verifică actualizările...",
         "currentVersion": "Versiunea curentă: {{version}}",
@@ -1398,16 +1396,13 @@
     },
     "two_col_table": {
       "save_hint": "Modificările din acest tabel nu se salvează automat. Apasă butonul +",
-      "add": "Adaugă",
-      "edit": "Editează",
       "remove": "Elimină"
     },
     "userselector": {
       "logout": "Deconectare",
       "quit": "Părăsește",
       "quitMessage": "Sigur vrei să ieși?",
-      "logging_out": "Se deconectează",
-      "cancel": "Anulare"
+      "logging_out": "Se deconectează"
     },
     "webview": {
       "controls": {
@@ -1449,18 +1444,14 @@
       "add-new-category": "Adaugă o categorie nouă",
       "remove-category": "Șterge categoria",
       "delete-question": "Dacă continui, această categorie va fi ștearsă definitiv și eliminată de la toate jocurile. Vrei să continui?",
-      "new-category": "Categorie nouă",
-      "cancel": "Anulare",
-      "warning": "Avertizare"
+      "new-category": "Categorie nouă"
     },
     "window": {
-      "close": "Închide",
       "maximize": "Maximizează fereastra",
       "minimize": "Minimizează fereastra",
       "restore": "Restaurează fereastra"
     },
     "tour": {
-      "back": "Înapoi",
       "library": {
         "searchTitle": "Caută",
         "actions": "Această bară comută între grilă și listă, sortează de la A la Z, pune primele jocurile instalate, activează bara alfabetică, reîmprospătează biblioteca și reia acest tur.",
@@ -1495,11 +1486,9 @@
       },
       "skip": "Omite",
       "startTour": "Începe turul",
-      "done": "Gata",
-      "next": "Înainte"
+      "done": "Gata"
     },
     "categories-manager": {
-      "add": "Adaugă",
       "add-placeholder": "Adaugă o categorie nouă",
       "cancel-remove": "Anulează ștergerea lui \"{{name}}\"",
       "cancel-rename": "Anulează redenumirea lui \"{{name}}\"",
@@ -1553,38 +1542,6 @@
       },
       "region": {
         "auto": "Automat ({{code}})",
-        "countries": {
-          "CA": "Canada",
-          "CN": "China",
-          "FR": "Franța",
-          "IL": "Israel",
-          "JP": "Japonia",
-          "PT": "Portugalia",
-          "TW": "Taiwan",
-          "UA": "Ucraina",
-          "AU": "Australia",
-          "BR": "Brazilia",
-          "CH": "Elveția",
-          "CZ": "Cehia",
-          "DE": "Germania",
-          "DK": "Danemarca",
-          "ES": "Spania",
-          "FI": "Finlanda",
-          "GB": "Regatul Unit",
-          "GR": "Grecia",
-          "HU": "Ungaria",
-          "IT": "Italia",
-          "KR": "Coreea de Sud",
-          "NL": "Țările de Jos",
-          "NO": "Norvegia",
-          "PL": "Polonia",
-          "RO": "România",
-          "RU": "Rusia",
-          "SE": "Suedia",
-          "TR": "Turcia",
-          "US": "Statele Unite",
-          "ZA": "Africa de Sud"
-        },
         "label": "Regiunea magazinului"
       },
       "tabs": {
@@ -1713,12 +1670,9 @@
       "duplicate": "Duplică",
       "edit": "Editează",
       "remove": "Elimină",
-      "save": "Salvează",
-      "cancel": "Anulare",
-      "warning": "Avertizare"
+      "save": "Salvează"
     },
     "cloudSync": {
-      "back": "Înapoi",
       "button": {
         "sync": "Sincronizare",
         "upload": "Încarcă",
@@ -1780,8 +1734,6 @@
       "lastSync": "Ultima sincronizare: {{when}}"
     },
     "import-export": {
-      "back": "Înapoi",
-      "close": "Închide",
       "installed-games": "Jocuri instalate",
       "stage": {
         "globalSettings": "Setări generale",
@@ -1935,7 +1887,6 @@
       "summaryProperty": "Proprietate",
       "validating": "Se verifică...",
       "wizard-title": "Importă copia de rezervă Zero",
-      "next": "Înainte",
       "per-game": "Setări per joc",
       "platform": "Platformă",
       "summaryValue": "Valoare",
@@ -1958,7 +1909,6 @@
     },
     "zoom": {
       "collections": {
-        "close": "Închide",
         "changePlatform": "Schimbă platforma",
         "description": "Acest produs include mai multe fișiere. Alege ce vrei să instalezi.",
         "loadError": "Fișierele nu au putut fi încărcate.",
@@ -2136,7 +2086,6 @@
         "force_download_warning": "Salvările locale vor fi șterse. Vrei să continui?",
         "force_upload_warning": "Salvările din cloud vor fi suprascrise. Vrei să continui?"
       },
-      "cancel": "Anulare",
       "warning": {
         "title": "Avertizare"
       }
@@ -2462,10 +2411,8 @@
         },
         "retry": "Încearcă din nou",
         "warning": {
-          "continue": "Continuă oricum",
-          "cancel": "Anulare"
-        },
-        "cancel": "Anulare"
+          "continue": "Continuă oricum"
+        }
       },
       "advanced": {
         "title": "Avansat",
@@ -2636,8 +2583,7 @@
         "title": "Adăugat în biblioteca ta"
       },
       "added": "Adăugat",
-      "button-short": "Scanează jocurile",
-      "cancel": "Anulare"
+      "button-short": "Scanează jocurile"
     },
     "add-games": {
       "add_one": "Adaugă {{count}} joc",
@@ -2692,8 +2638,7 @@
       "agree": "Sunt de acord",
       "delisted": "{{title}} a fost retras de la vânzare pe Steam.\n\nAr trebui să ruleze în continuare, dar s-ar putea să nu mai primească actualizări.",
       "removed": "{{title}} a fost eliminat din Steam.\n\nFuncțiile online s-ar putea să nu funcționeze și nici jocul în sine.",
-      "title": "Atenție",
-      "cancel": "Anulare"
+      "title": "Atenție"
     },
     "launch": {
       "default": "Implicit"

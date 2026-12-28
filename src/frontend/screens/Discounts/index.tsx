@@ -13,6 +13,7 @@ import {
 import { DismissibleBanner, UpdateComponent } from 'frontend/components/UI'
 import { SegmentedControl } from 'frontend/components/UI/layout'
 import { SelectField } from 'frontend/components/UI/fields'
+import { toIntlLocale } from 'common/utils'
 import ContextProvider from 'frontend/state/ContextProvider'
 import DiscountFilters from './Filters'
 import FreeGames from './FreeGames'
@@ -97,7 +98,7 @@ export default function Discounts() {
   const { t, i18n } = useTranslation()
   const { gog } = useContext(ContextProvider)
   const isGogLoggedIn = !!gog.username
-  const locale = i18n.language.replace('_', '-')
+  const locale = toIntlLocale(i18n.language)
 
   const [region, setRegion] = useSavedChoice(
     REGION_KEY,
@@ -222,8 +223,10 @@ export default function Discounts() {
 
   const getSelector = () => {
     if (storeTab === 'humble') return null
+    const names = new Intl.DisplayNames([locale], {
+      type: storeTab === 'gmg' ? 'currency' : 'region'
+    })
     if (storeTab === 'gmg') {
-      const names = new Intl.DisplayNames([locale], { type: 'currency' })
       return (
         <Choice
           id="discountsScreen__currencySelect"
@@ -249,9 +252,9 @@ export default function Discounts() {
           updateFilters(DEFAULT_FILTERS)
         }}
         automatic={`${localeSettings.countryCode} · ${localeSettings.currencyCode}`}
-        options={REGION_OPTIONS.map(({ countryCode, currencyCode, label }) => ({
+        options={REGION_OPTIONS.map(({ countryCode, currencyCode }) => ({
           code: countryCode,
-          label: t(`discounts.region.countries.${countryCode}`, label),
+          label: names.of(countryCode) ?? countryCode,
           currency: currencyCode
         })).sort((a, b) => a.label.localeCompare(b.label, locale))}
       />

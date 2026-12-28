@@ -210,8 +210,7 @@
         "keepCloud": "Koristi spremanja iz oblaka",
         "keepLocal": "Koristi spremanja s ovog računara",
         "message": "Spremanja u oblaku i lokalna spremanja za {{game}} se razlikuju. Odaberi koju kopiju želiš zadržati.",
-        "title": "Sukob spremanja",
-        "cancel": "Otkaži"
+        "title": "Sukob spremanja"
       },
       "steam": {
         "cloudConflict": {
@@ -230,18 +229,18 @@
       "runexe": {
         "title": "Odaberi EXE za pokretanje"
       },
-      "choose-nile-binary": "Odaberi izvršnu datoteku za Nile",
-      "cancel": "Otkaži"
+      "choose-nile-binary": "Odaberi izvršnu datoteku za Nile"
     },
     "button": {
-      "continue": "Nastavi",
+      "back": "Natrag",
       "backToLibrary": "Natrag u biblioteku",
+      "cancel": "Otkaži",
       "close": "Zatvori",
-      "cancel": "Otkaži"
+      "continue": "Nastavi",
+      "next": "Dalje"
     },
     "controller": {
       "hints": {
-        "back": "Nazad",
         "close_dialog": "Zatvori dijalog",
         "close_keyboard": "Zatvorite tastaturu",
         "game_details": "Detalji igre",
@@ -695,7 +694,6 @@
       "egs-sync": "Sinhronizacija s instaliranim Epic igrama",
       "enableFSRHack": "Wine FSR 1 (fshack, samo X11)",
       "eosOverlay": {
-        "cancelInstall": "Otkaži",
         "checkForUpdates": "Provjerite ima li ažuriranja",
         "checkingForUpdates": "Provjera ažuriranja...",
         "currentVersion": "Trenutna verzija: {{version}}",
@@ -1361,16 +1359,13 @@
     },
     "two_col_table": {
       "save_hint": "Promjene u ovoj tabeli se ne pohranjuju automatski. Kliknite na dugme +",
-      "edit": "Uredi",
-      "remove": "Ukloni",
-      "add": "Dodaj"
+      "remove": "Ukloni"
     },
     "userselector": {
       "logout": "Odjavite se",
       "quit": "Zatvori program",
       "quitMessage": "Jeste li sigurni da želite zatvoriti program?",
-      "logging_out": "Odjava",
-      "cancel": "Otkaži"
+      "logging_out": "Odjava"
     },
     "webview": {
       "controls": {
@@ -1446,9 +1441,7 @@
       },
       "startTour": "Započni obilazak",
       "skip": "Preskoči",
-      "done": "Gotovo",
-      "next": "Dalje",
-      "back": "Natrag"
+      "done": "Gotovo"
     },
     "discounts": {
       "filters": {
@@ -1477,38 +1470,6 @@
       },
       "region": {
         "auto": "Automatski ({{code}})",
-        "countries": {
-          "CA": "Kanada",
-          "CN": "Kina",
-          "FR": "Francuska",
-          "IL": "Izrael",
-          "JP": "Japan",
-          "PT": "Portugal",
-          "TW": "Tajvan",
-          "UA": "Ukrajina",
-          "AU": "Australija",
-          "BR": "Brazil",
-          "CH": "Švicarska",
-          "CZ": "Češka",
-          "DE": "Njemačka",
-          "DK": "Danska",
-          "ES": "Španija",
-          "FI": "Finska",
-          "GB": "Ujedinjeno Kraljevstvo",
-          "GR": "Grčka",
-          "HU": "Mađarska",
-          "IT": "Italija",
-          "KR": "Južna Koreja",
-          "NL": "Nizozemska",
-          "NO": "Norveška",
-          "PL": "Poljska",
-          "RO": "Rumunija",
-          "RU": "Rusija",
-          "SE": "Švedska",
-          "TR": "Turska",
-          "US": "Sjedinjene Države",
-          "ZA": "Južna Afrika"
-        },
         "label": "Regija trgovine"
       },
       "tabs": {
@@ -1696,8 +1657,7 @@
       },
       "keepCloud": "Riješi: zadrži Steam Cloud spremanja",
       "keepLocal": "Riješi: zadrži spremanja s ovog računara",
-      "lastSync": "Zadnja sinhronizacija: {{when}}",
-      "back": "Natrag"
+      "lastSync": "Zadnja sinhronizacija: {{when}}"
     },
     "import-export": {
       "stage": {
@@ -1854,12 +1814,9 @@
       "validating": "Provjera...",
       "wizard-title": "Uvezi sigurnosnu kopiju Zeroa",
       "installed-games": "Instalirane igre",
-      "next": "Dalje",
       "summaryValue": "Vrijednost",
       "per-game": "Postavke pojedinih igara",
       "platform": "Platforma",
-      "back": "Natrag",
-      "close": "Zatvori",
       "heroic": {
         "title": "Uvoz iz Heroica",
         "question": "Zero je pronašao podatke Heroica. Želite li kopirati prijave, postavke, biblioteku i vrijeme igranja u Zero? Heroic zadržava svoje podatke.",
@@ -1893,8 +1850,7 @@
         "extrasSummary_one": "{{count}} datoteka · {{size}}",
         "extrasSummary_few": "{{count}} datoteke · {{size}}",
         "extrasSummary_other": "{{count}} datoteka · {{size}}",
-        "retry": "Pokušaj ponovo",
-        "close": "Zatvori"
+        "retry": "Pokušaj ponovo"
       }
     },
     "carousel": {
@@ -1994,9 +1950,7 @@
       "edit": "Uredi",
       "remove": "Ukloni",
       "save": "Spremi",
-      "add": "Dodaj",
-      "cancel": "Otkaži",
-      "warning": "Upozorenje"
+      "add": "Dodaj"
     },
     "wineExplanation": {
       "gpt": "Game Porting Toolkit razvija Apple i preporučuje se za Macove s Apple Siliconom (M1 i noviji). Najbolje radi s novijim igrama koje koriste DX12.",
@@ -2025,24 +1979,20 @@
       "no-categories": "Još nema kategorija.",
       "remove": "Ukloni \"{{name}}\"",
       "rename": "Preimenuj \"{{name}}\"",
-      "title": "Upravljaj kategorijama",
-      "add": "Dodaj"
+      "title": "Upravljaj kategorijama"
     },
     "category-settings": {
       "delete-question": "Nastavkom se ova kategorija trajno uklanja i skida sa svih igara. Nastaviti?",
       "new-category": "Nova kategorija",
       "remove-category": "Ukloni kategoriju",
-      "add-new-category": "Dodaj novu kategoriju",
-      "cancel": "Otkaži",
-      "warning": "Upozorenje"
+      "add-new-category": "Dodaj novu kategoriju"
     },
     "please-wait": "Sačekaj...",
     "uncategorized": "Bez kategorije",
     "window": {
       "maximize": "Maksimiziraj prozor",
       "minimize": "Minimiziraj prozor",
-      "restore": "Vrati prozor",
-      "close": "Zatvori"
+      "restore": "Vrati prozor"
     },
     "add_game": "Dodaj igru",
     "label": {
@@ -2135,7 +2085,6 @@
       "runexe": {
         "title": "Odaberi EXE za pokretanje"
       },
-      "cancel": "Otkaži",
       "close": "Zatvori",
       "warning": {
         "title": "Upozorenje"
@@ -2438,11 +2387,9 @@
         "badge-launcher": "Pokretač",
         "retry": "Pokušaj ponovo",
         "warning": {
-          "continue": "Svejedno nastavi",
-          "cancel": "Otkaži"
+          "continue": "Svejedno nastavi"
         },
-        "add": "Dodaj",
-        "cancel": "Otkaži"
+        "add": "Dodaj"
       },
       "advanced": {
         "title": "Napredno",
@@ -2670,8 +2617,7 @@
       "added": "Dodano",
       "button": "Pretraži instalirane igre",
       "button-short": "Pretraži igre",
-      "title": "Pretraži instalirane igre",
-      "cancel": "Otkaži"
+      "title": "Pretraži instalirane igre"
     },
     "setting": {
       "winecrossoverbottle": "CrossOver boca",
@@ -2683,8 +2629,7 @@
       "agree": "Slažem se",
       "delisted": "{{title}} je povučeno iz prodaje na Steamu.\n\nIgra bi i dalje trebala raditi, ali možda više neće dobivati ažuriranja.",
       "removed": "{{title}} je uklonjeno sa Steama.\n\nMrežne funkcije možda neće raditi, a možda ni sama igra.",
-      "title": "Pozor",
-      "cancel": "Otkaži"
+      "title": "Pozor"
     },
     "launch": {
       "default": "Zadano"

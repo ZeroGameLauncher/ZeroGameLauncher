@@ -204,9 +204,7 @@
       "yes": "SÍ",
       "dontShowAgain": "No volver a mostrar",
       "choose-nile-binary": "Seleccionar el binario de Nile",
-      "cancel": "Cancelar",
       "saveConflict": {
-        "cancel": "Cancelar",
         "detail": "Usar los guardados de este PC reemplazará de forma permanente la copia de la nube. Los guardados en la nube no se incluyen en las copias locales.",
         "keepCloud": "Usar los guardados de la nube",
         "keepLocal": "Usar los guardados de este PC",
@@ -233,14 +231,15 @@
       "windowsSteamPrefix": "Seleccionar la carpeta del prefijo de Windows Steam"
     },
     "button": {
+      "back": "Volver",
+      "backToLibrary": "Volver a la biblioteca",
       "cancel": "Cancelar",
-      "continue": "Continuar",
       "close": "Cerrar",
-      "backToLibrary": "Volver a la biblioteca"
+      "continue": "Continuar",
+      "next": "Siguiente"
     },
     "controller": {
       "hints": {
-        "back": "Volver",
         "backspace": "Retroceso",
         "close_dialog": "Cerrar diálogo",
         "close_keyboard": "Ocultar teclado",
@@ -754,7 +753,6 @@
       "egs-sync": "Sincronizar con los juegos de Epic Games instalados",
       "enableFSRHack": "Wine FSR 1 (fshack, solo X11)",
       "eosOverlay": {
-        "cancelInstall": "Cancelar",
         "checkForUpdates": "Buscar actualizaciones",
         "checkingForUpdates": "Buscando actualizaciones...",
         "currentVersion": "Versión actual: {{version}}",
@@ -1429,15 +1427,12 @@
     },
     "two_col_table": {
       "save_hint": "Los cambios en esta tabla no se guardan automáticamente. Haga clic en el botón «+»",
-      "add": "Añadir",
-      "edit": "Editar",
       "remove": "Quitar"
     },
     "userselector": {
       "logging_out": "Cerrando sesión",
       "logout": "Cerrar sesión",
       "quit": "Salir",
-      "cancel": "Cancelar",
       "quitMessage": "¿Seguro que quiere salir?"
     },
     "webview": {
@@ -1490,16 +1485,13 @@
     "window": {
       "maximize": "Maximizar la ventana",
       "minimize": "Minimizar la ventana",
-      "close": "Cerrar",
       "restore": "Restablecer la ventana"
     },
     "category-settings": {
       "remove-category": "Eliminar la categoría",
       "delete-question": "Esto eliminará la categoría de forma permanente y la quitará de todos los juegos. ¿Continuar?",
       "new-category": "Nueva categoría",
-      "add-new-category": "Añadir una nueva categoría",
-      "cancel": "Cancelar",
-      "warning": "Advertencia"
+      "add-new-category": "Añadir una nueva categoría"
     },
     "emptyLibrary": {
       "noResults": "Los filtros actuales no produjeron resultados.",
@@ -1514,7 +1506,6 @@
       "cancel-rename": "Cancelar el cambio de nombre de \"{{name}}\"",
       "no-categories": "Aún no hay categorías.",
       "remove": "Eliminar \"{{name}}\"",
-      "add": "Añadir",
       "confirm-rename": "Confirmar el cambio de nombre de \"{{oldName}}\" a \"{{newName}}\"",
       "title": "Administrar categorías",
       "rename": "Cambiar nombre de \"{{name}}\"",
@@ -1528,7 +1519,6 @@
       "proton-ge": "GE-Proton es una variante de Proton creada por Glorious Eggroll. Está pensada para usarse con el lanzador umu (predeterminado en Zero)."
     },
     "tour": {
-      "back": "Volver",
       "done": "Listo",
       "library": {
         "end": {
@@ -1552,7 +1542,6 @@
         "welcomeTitle": "Su biblioteca",
         "searchTitle": "Buscar"
       },
-      "next": "Siguiente",
       "sidebar": {
         "version": "Haga clic en la versión para leer el registro de cambios. El botón con el signo de interrogación que hay al lado repite esta visita guiada.",
         "welcome": {
@@ -1570,35 +1559,6 @@
     },
     "discounts": {
       "region": {
-        "countries": {
-          "IT": "Italia",
-          "ES": "España",
-          "FI": "Finlandia",
-          "GR": "Grecia",
-          "RO": "Rumania",
-          "NO": "Noruega",
-          "KR": "Corea del Sur",
-          "US": "Estados Unidos",
-          "HU": "Hungría",
-          "NL": "Países Bajos",
-          "TW": "Taiwán",
-          "IL": "Israel",
-          "JP": "Japón",
-          "DK": "Dinamarca",
-          "DE": "Alemania",
-          "CZ": "República Checa",
-          "FR": "Francia",
-          "UA": "Ucrania",
-          "GB": "Reino Unido",
-          "SE": "Suecia",
-          "RU": "Rusia",
-          "CA": "Canadá",
-          "PL": "Polonia",
-          "BR": "Brasil",
-          "CH": "Suiza",
-          "TR": "Turquía",
-          "ZA": "Sudáfrica"
-        },
         "label": "Región de la tienda",
         "auto": "Automático ({{code}})"
       },
@@ -1754,8 +1714,6 @@
     "next": "Siguiente",
     "common": {
       "add": "Añadir",
-      "cancel": "Cancelar",
-      "warning": "Advertencia",
       "clear_all": "Borrar todo",
       "confirm": "Confirmar",
       "duplicate": "Duplicar",
@@ -1764,7 +1722,6 @@
       "save": "Guardar"
     },
     "cloudSync": {
-      "back": "Volver",
       "button": {
         "download": "Descargar",
         "upload": "Subir",
@@ -1822,10 +1779,7 @@
       "lastSync": "Última sincronización: {{when}}"
     },
     "import-export": {
-      "back": "Volver",
-      "close": "Cerrar",
       "installed-games": "Juegos instalados",
-      "next": "Siguiente",
       "per-game": "Configuración del juego",
       "stage": {
         "credentials": "Inicios de sesión en las tiendas",
@@ -1994,7 +1948,6 @@
     "zoom": {
       "collections": {
         "gameGroup": "Archivos del juego",
-        "close": "Cerrar",
         "changePlatform": "Cambiar de plataforma",
         "description": "Este producto incluye más de un archivo. Elija lo que quiere instalar.",
         "loadError": "No se pudieron cargar los archivos.",
@@ -2118,8 +2071,7 @@
       "sync": {
         "force_download_warning": "Los guardados locales se borrarán. ¿Quiere continuar?",
         "force_upload_warning": "Los guardados de la nube se sobrescribirán. ¿Quiere continuar?"
-      },
-      "cancel": "Cancelar"
+      }
     },
     "button": {
       "add_to_favourites": "Añadir a favoritos",
@@ -2400,10 +2352,8 @@
           "title": "La instalación sigue en curso"
         },
         "warning": {
-          "cancel": "Cancelar",
           "continue": "Continuar de todos modos"
         },
-        "cancel": "Cancelar",
         "installed": "Instalado",
         "add": "Añadir",
         "badge-launcher": "Lanzador",
@@ -2614,7 +2564,6 @@
       }
     },
     "store_status_warning": {
-      "cancel": "Cancelar",
       "agree": "Acepto",
       "delisted": "{{title}} se ha retirado de la venta en Steam.\n\nDebería seguir funcionando, pero es posible que no reciba más actualizaciones.",
       "removed": "{{title}} se ha eliminado de Steam.\n\nEs posible que las funciones en línea no funcionen y que el propio juego no se ejecute.",
@@ -2622,7 +2571,6 @@
     },
     "scan-games": {
       "button": "Buscar juegos instalados",
-      "cancel": "Cancelar",
       "title": "Buscar juegos instalados",
       "add-selected": "Añadir seleccionados",
       "adding": "Añadiendo…",

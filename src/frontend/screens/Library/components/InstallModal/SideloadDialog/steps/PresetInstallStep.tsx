@@ -56,7 +56,7 @@ export default function PresetInstallStep({
   const logContent = useInstallerLog(appName, phase === 'running')
   const cancelButton = (
     <Button variant="ghost" onClick={onCancel}>
-      {t('sideload.presets.cancel')}
+      {t('button.cancel')}
     </Button>
   )
 

@@ -206,9 +206,7 @@
       "yes": "YA",
       "dontShowAgain": "Jangan tampilkan lagi",
       "choose-nile-binary": "Pilih biner Nile",
-      "cancel": "Batalkan",
       "saveConflict": {
-        "cancel": "Batalkan",
         "detail": "Memakai simpanan PC ini akan mengganti salinan cloud secara permanen. Simpanan cloud tidak termasuk dalam cadangan lokal.",
         "keepCloud": "Pakai simpanan cloud",
         "keepLocal": "Pakai simpanan PC ini",
@@ -235,14 +233,15 @@
       "windowsSteamPrefix": "Pilih folder prefiks Windows Steam"
     },
     "button": {
+      "back": "Kembali",
+      "backToLibrary": "Kembali ke pustaka",
       "cancel": "Batalkan",
-      "continue": "Lanjutkan",
       "close": "Tutup",
-      "backToLibrary": "Kembali ke pustaka"
+      "continue": "Lanjutkan",
+      "next": "Berikutnya"
     },
     "controller": {
       "hints": {
-        "back": "Kembali",
         "backspace": "Backspace",
         "close_dialog": "Tutup dialog",
         "close_keyboard": "Tutup papan ketik",
@@ -756,7 +755,6 @@
       "egs-sync": "Sinkronkan dengan Epic Games yang Terinstal",
       "enableFSRHack": "Wine FSR 1 (fshack, hanya X11)",
       "eosOverlay": {
-        "cancelInstall": "Batalkan",
         "checkForUpdates": "Periksa pembaruan",
         "checkingForUpdates": "Memeriksa pembaruan...",
         "currentVersion": "Versi Saat Ini: {{version}}",
@@ -1432,15 +1430,12 @@
     },
     "two_col_table": {
       "save_hint": "Perubahan di tabel ini tidak disimpan secara otomatis. Klik tombol +",
-      "add": "Tambah",
-      "remove": "Hapus",
-      "edit": "Sunting"
+      "remove": "Hapus"
     },
     "userselector": {
       "logging_out": "Keluar",
       "logout": "Keluar akun",
       "quit": "Keluar",
-      "cancel": "Batalkan",
       "quitMessage": "Apakah Anda yakin ingin keluar?"
     },
     "webview": {
@@ -1491,15 +1486,12 @@
       "search": "Cari font atau komponen"
     },
     "category-settings": {
-      "cancel": "Batalkan",
-      "warning": "Peringatan",
       "remove-category": "Hapus Kategori",
       "new-category": "Kategori Baru",
       "add-new-category": "Buat Kategori Baru",
       "delete-question": "Melanjutkan akan menghapus kategori ini secara permanen dan melepaskannya dari semua gim. Lanjutkan?"
     },
     "window": {
-      "close": "Tutup",
       "maximize": "Maksimalkan jendela",
       "minimize": "Minimalkan jendela",
       "restore": "Kembalikan ukuran jendela"
@@ -1507,7 +1499,6 @@
     "categories-manager": {
       "add-placeholder": "Buat Kategori Baru",
       "cancel-remove": "Batalkan penghapusan \"{{name}}\"",
-      "add": "Tambah",
       "confirm-remove": "Konfirmasi penghapusan \"{{name}}\"",
       "confirm-rename": "Konfirmasi penggantian nama \"{{oldName}}\" menjadi \"{{newName}}\"",
       "cancel-rename": "Batalkan penggantian nama \"{{name}}\"",
@@ -1517,7 +1508,6 @@
       "title": "Kelola Kategori"
     },
     "tour": {
-      "back": "Kembali",
       "done": "Selesai",
       "library": {
         "end": {
@@ -1541,7 +1531,6 @@
         "sectionActionsTitle": "Mode Konsol dan Tambahkan Gim",
         "welcomeTitle": "Pustaka Anda"
       },
-      "next": "Berikutnya",
       "sidebar": {
         "version": "Klik versi untuk membaca catatan perubahan; tombol tanda tanya di sebelahnya mengulang tur ini.",
         "welcome": {
@@ -1574,38 +1563,6 @@
     },
     "discounts": {
       "region": {
-        "countries": {
-          "IT": "Italia",
-          "ES": "Spanyol",
-          "FI": "Finlandia",
-          "GR": "Yunani",
-          "RO": "Rumania",
-          "NO": "Norwegia",
-          "KR": "Korea Selatan",
-          "US": "Amerika Serikat",
-          "HU": "Hungaria",
-          "NL": "Belanda",
-          "JP": "Jepang",
-          "DE": "Jerman",
-          "CZ": "Ceko",
-          "FR": "Prancis",
-          "UA": "Ukraina",
-          "GB": "Britania Raya",
-          "SE": "Swedia",
-          "CN": "Tiongkok",
-          "RU": "Rusia",
-          "CA": "Kanada",
-          "PL": "Polandia",
-          "BR": "Brasil",
-          "CH": "Swiss",
-          "TR": "Turki",
-          "ZA": "Afrika Selatan",
-          "IL": "Israel",
-          "PT": "Portugal",
-          "TW": "Taiwan",
-          "AU": "Australia",
-          "DK": "Denmark"
-        },
         "auto": "Otomatis ({{code}})",
         "label": "Wilayah toko"
       },
@@ -1761,8 +1718,6 @@
     "next": "Berikutnya",
     "common": {
       "add": "Tambah",
-      "cancel": "Batalkan",
-      "warning": "Peringatan",
       "clear_all": "Hapus Semua",
       "confirm": "Konfirmasi",
       "duplicate": "Duplikasikan",
@@ -1772,7 +1727,6 @@
     },
     "General": "Umum",
     "cloudSync": {
-      "back": "Kembali",
       "button": {
         "sync": "Sinkronisasi",
         "upload": "Unggah",
@@ -1826,10 +1780,7 @@
       "lastSync": "Sinkronisasi terakhir: {{when}}"
     },
     "import-export": {
-      "back": "Kembali",
-      "close": "Tutup",
       "installed-games": "Gim Terinstal",
-      "next": "Berikutnya",
       "per-game": "Pengaturan gim",
       "rollback": {
         "saved": "Tersimpan",
@@ -1990,7 +1941,6 @@
     "zoom": {
       "collections": {
         "gameGroup": "Berkas gim",
-        "close": "Tutup",
         "changePlatform": "Ganti platform",
         "description": "Produk ini berisi lebih dari satu berkas. Pilih yang ingin Anda pasang.",
         "loadError": "Tidak dapat memuat berkas.",
@@ -2115,7 +2065,6 @@
         "playAnyway": "Tetap Mainkan",
         "title": "Peringatan Offline"
       },
-      "cancel": "Batalkan",
       "ok": "Oke"
     },
     "button": {
@@ -2398,10 +2347,8 @@
           "title": "Pemasangan masih berjalan"
         },
         "warning": {
-          "cancel": "Batalkan",
           "continue": "Tetap lanjutkan"
         },
-        "cancel": "Batalkan",
         "installed": "Terpasang",
         "add": "Tambah",
         "badge-launcher": "Peluncur",
@@ -2612,7 +2559,6 @@
       }
     },
     "store_status_warning": {
-      "cancel": "Batalkan",
       "agree": "Saya setuju",
       "delisted": "{{title}} tidak lagi dijual di Steam.\n\nGim ini seharusnya masih berjalan, tetapi mungkin tidak mendapat pembaruan lagi.",
       "removed": "{{title}} telah dihapus dari Steam.\n\nFitur daring mungkin tidak berfungsi, dan gimnya sendiri mungkin tidak berjalan.",
@@ -2620,7 +2566,6 @@
     },
     "scan-games": {
       "button": "Pindai gim terinstal",
-      "cancel": "Batalkan",
       "title": "Pindai gim terinstal",
       "add-selected": "Tambahkan yang dipilih",
       "adding": "Menambahkan…",

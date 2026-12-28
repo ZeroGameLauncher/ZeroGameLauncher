@@ -210,7 +210,7 @@ const FullGameCard = ({
             void navigate(`/store-page?store-url=${url}`)
           }
         },
-        { text: t2('box.cancel') }
+        { text: t2('button.cancel') }
       ]
     })
   }

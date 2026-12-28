@@ -282,7 +282,7 @@ function ScanGamesDialog({
                 onClick={() => setConfirmingRemoval(false)}
                 disabled={removing}
               >
-                {t('box.cancel')}
+                {t('button.cancel')}
               </Button>
             </div>
           </div>
@@ -356,7 +356,7 @@ function ScanGamesDialog({
         </Button>
         <div className="scanGamesDialog__footerRight">
           <Button variant="ghost" onClick={onClose} disabled={adding}>
-            {t('scan-games.cancel')}
+            {t('button.cancel')}
           </Button>
           <Button
             variant="primary"

@@ -170,9 +170,7 @@
           "message": "Ar tikrai norite atstatyti „Zero“? Bus pašalinti visi nustatymai ir podėlis, bet ne įdiegti žaidimai ar prisijungimai prie parduotuvių. Po to „Zero“ bus paleista iš naujo."
         }
       },
-      "cancel": "Atšaukti",
       "saveConflict": {
-        "cancel": "Atšaukti",
         "detail": "Naudojant šio kompiuterio išsaugojimus, kopija debesyje bus negrįžtamai pakeista. Debesies išsaugojimai neįtraukiami į vietines atsargines kopijas.",
         "keepCloud": "Naudoti debesies išsaugojimus",
         "keepLocal": "Naudoti šio kompiuterio išsaugojimus",
@@ -252,10 +250,12 @@
       "free-game": "Dabar nemokamai ir visam laikui. Spustelėkite, kad atvertumėte parduotuvės puslapį."
     },
     "button": {
-      "continue": "Tęsti",
+      "back": "Atgal",
+      "backToLibrary": "Grįžti į biblioteką",
       "cancel": "Atšaukti",
       "close": "Uždaryti",
-      "backToLibrary": "Grįžti į biblioteką"
+      "continue": "Tęsti",
+      "next": "Kitas"
     },
     "controller": {
       "hints": {
@@ -264,7 +264,6 @@
         "install_game": "Įdiegti žaidimą",
         "play_game": "Žaisti žaidimą",
         "update_game": "Atnaujinti žaidimą",
-        "back": "Atgal",
         "options": "Parinktys",
         "scroll": "Slinkti",
         "game_details": "Žaidimo išsamumas",
@@ -514,7 +513,6 @@
         "install": "Įdiegti",
         "remove": "Išdiegti",
         "updateNow": "Atnaujinti",
-        "cancelInstall": "Atšaukti",
         "updating": "Atnaujinama...",
         "currentVersion": "Dabartinė versija: {{version}}",
         "latestVersion": "Naujausia versija: {{version}}",
@@ -1183,7 +1181,6 @@
       "preparing": "Ruošiama…"
     },
     "window": {
-      "close": "Uždaryti",
       "restore": "Atkurti langą",
       "maximize": "Maksimalizuoti langą",
       "minimize": "Minimizuoti langą"
@@ -1254,7 +1251,6 @@
       "removed": "Apsauga nuo sukčiavimo pašalinta"
     },
     "categories-manager": {
-      "add": "Pridėti",
       "remove": "Pašalinti „{{name}}“",
       "rename": "Pervadinti „{{name}}“",
       "title": "Tvarkyti kategorijas",
@@ -1266,8 +1262,6 @@
       "cancel-rename": "Atšaukti „{{name}}“ pervadinimą"
     },
     "category-settings": {
-      "cancel": "Atšaukti",
-      "warning": "Įspėjimas",
       "new-category": "Nauja kategorija",
       "remove-category": "Pašalinti kategoriją",
       "delete-question": "Tęsiant, visam laikui pašalins šią kategoriją ir atsies ją iš visų žaidimų. Tęsti?",
@@ -1393,7 +1387,6 @@
       "reload": "Įkelti iš naujo"
     },
     "userselector": {
-      "cancel": "Atšaukti",
       "logging_out": "Atsijungiama",
       "logout": "Atsijungti",
       "quit": "Išeiti",
@@ -1467,8 +1460,6 @@
     },
     "two_col_table": {
       "save_hint": "Šios lentelės pakeitimai automatiškai neišsaugomi. Spustelėkite mygtuką +",
-      "add": "Pridėti",
-      "edit": "Redaguoti",
       "remove": "Pašalinti"
     },
     "webview": {
@@ -1532,8 +1523,6 @@
       }
     },
     "tour": {
-      "back": "Atgal",
-      "next": "Kitas",
       "sidebar": {
         "welcome": {
           "intro": "Sveiki atvykę į Zero! Ši šoninė juosta yra pagrindinis naršymo meniu kiekviename ekrane."
@@ -1595,38 +1584,6 @@
         "showMature": "Rodyti suaugusiesiems skirtą turinį"
       },
       "region": {
-        "countries": {
-          "IT": "Italija",
-          "ES": "Ispanija",
-          "FI": "Suomija",
-          "GR": "Graikija",
-          "RO": "Rumunija",
-          "NO": "Norvegija",
-          "KR": "P. Korėja",
-          "US": "JAV",
-          "HU": "Vengrija",
-          "PT": "Portugalija",
-          "NL": "Nyderlandai",
-          "AU": "Australija",
-          "TW": "Taivanas",
-          "IL": "Izraelis",
-          "JP": "Japonija",
-          "DK": "Danija",
-          "DE": "Vokietija",
-          "CZ": "Čekija",
-          "FR": "Prancūzija",
-          "UA": "Ukraina",
-          "GB": "Jungtinė karalystė",
-          "SE": "Švedija",
-          "CN": "K. Kinija",
-          "RU": "Rusija",
-          "CA": "Kanada",
-          "PL": "Lenkija",
-          "BR": "Brazilija",
-          "CH": "Šveicarija",
-          "TR": "Turkija",
-          "ZA": "Pietų Afrika"
-        },
         "auto": "Automatiškai ({{code}})",
         "label": "Parduotuvės regionas"
       },
@@ -1770,8 +1727,6 @@
     },
     "common": {
       "add": "Pridėti",
-      "cancel": "Atšaukti",
-      "warning": "Įspėjimas",
       "clear_all": "Išvalyti viską",
       "confirm": "Patvirtinti",
       "duplicate": "Dubliuoti",
@@ -1781,7 +1736,6 @@
     },
     "General": "Bendri",
     "cloudSync": {
-      "back": "Atgal",
       "button": {
         "download": "Atsisiųsti",
         "sync": "Sinchronizuoti",
@@ -1852,10 +1806,7 @@
         "defaultPrefix": "Naudoti numatytąjį prefiksą",
         "ignore": "Palikti"
       },
-      "back": "Atgal",
-      "close": "Uždaryti",
       "installed-games": "Įdiegti žaidimai",
-      "next": "Kitas",
       "per-game": "Žaidimo nustatymai",
       "platform": "Platforma",
       "stage": {
@@ -2035,7 +1986,6 @@
     "zoom": {
       "collections": {
         "gameGroup": "Žaidimo failai",
-        "close": "Uždaryti",
         "changePlatform": "Keisti platformą",
         "description": "Šį produktą sudaro keli failai. Pasirinkite, ką norite įdiegti.",
         "loadError": "Nepavyko įkelti failų.",
@@ -2172,8 +2122,7 @@
       "sync": {
         "force_download_warning": "Vietiniai išsaugojimai bus pašalinti. Ar norite tęsti?",
         "force_upload_warning": "Debesies išsaugojimai bus perrašyti. Ar norite tęsti?"
-      },
-      "cancel": "Atšaukti"
+      }
     },
     "button": {
       "add_to_favourites": "Pridėti prie mėgstamiausių",
@@ -2462,10 +2411,8 @@
           "title": "Įdiegimas dar vyksta"
         },
         "warning": {
-          "cancel": "Atšaukti",
           "continue": "Vis tiek tęsti"
         },
-        "cancel": "Atšaukti",
         "installed": "Įdiegta",
         "add": "Pridėti",
         "badge-launcher": "Paleidyklė",
@@ -2672,7 +2619,6 @@
       }
     },
     "store_status_warning": {
-      "cancel": "Atšaukti",
       "agree": "Sutinku",
       "delisted": "„{{title}}“ nebeparduodamas „Steam“.\n\nJis vis dar turėtų veikti, bet gali nebegauti atnaujinimų.",
       "removed": "„{{title}}“ pašalintas iš „Steam“.\n\nGali neveikti interneto funkcijos ir pats žaidimas.",
@@ -2680,7 +2626,6 @@
     },
     "scan-games": {
       "button": "Ieškoti įdiegtų žaidimų",
-      "cancel": "Atšaukti",
       "title": "Ieškoti įdiegtų žaidimų",
       "add-selected": "Pridėti pasirinktus",
       "adding": "Pridedama…",

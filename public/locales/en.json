@@ -55,7 +55,6 @@
         "message": "Zero cache cleared.",
         "title": "Cache cleared"
       },
-      "cancel": "Cancel",
       "choose": "Choose",
       "choose-aurelia-binary": "Select Aurelia binary",
       "choose-egs-prefix": "Choose prefix where EGS is installed",
@@ -155,7 +154,6 @@
         "title": "Select EXE to run"
       },
       "saveConflict": {
-        "cancel": "Cancel",
         "detail": "Using this PC's saves will permanently replace the cloud copy. Cloud saves are not included in local backups.",
         "keepCloud": "Use cloud saves",
         "keepLocal": "Use this PC's saves",
@@ -235,10 +233,12 @@
       "yes": "Yes"
     },
     "button": {
+      "back": "Back",
       "backToLibrary": "Back to library",
       "cancel": "Cancel",
       "close": "Close",
-      "continue": "Continue"
+      "continue": "Continue",
+      "next": "Next"
     },
     "carousel": {
       "close": "Close full screen view",
@@ -254,7 +254,6 @@
       "slide": "slide"
     },
     "categories-manager": {
-      "add": "Add",
       "add-placeholder": "Add new category",
       "cancel-remove": "Cancel removal of \"{{name}}\"",
       "cancel-rename": "Cancel rename of \"{{name}}\"",
@@ -267,17 +266,14 @@
     },
     "category-settings": {
       "add-new-category": "Add new category",
-      "cancel": "Cancel",
       "delete-question": "Proceeding will permanently remove this category and unassign it from all games. Continue?",
       "new-category": "New category",
-      "remove-category": "Remove category",
-      "warning": "Warning"
+      "remove-category": "Remove category"
     },
     "changelog": {
       "view_full": "View full changelog on GitHub"
     },
     "cloudSync": {
-      "back": "Back",
       "button": {
         "download": "Download",
         "keep": "Keep",
@@ -336,14 +332,12 @@
     },
     "common": {
       "add": "Add",
-      "cancel": "Cancel",
       "clear_all": "Clear all",
       "confirm": "Confirm",
       "duplicate": "Duplicate",
       "edit": "Edit",
       "remove": "Remove",
-      "save": "Save",
-      "warning": "Warning"
+      "save": "Save"
     },
     "console": {
       "cancel": {
@@ -416,7 +410,6 @@
     },
     "controller": {
       "hints": {
-        "back": "Back",
         "backspace": "Backspace",
         "close_dialog": "Close dialog",
         "close_keyboard": "Close keyboard",
@@ -483,38 +476,6 @@
       },
       "region": {
         "auto": "Auto ({{code}})",
-        "countries": {
-          "AU": "Australia",
-          "BR": "Brazil",
-          "CA": "Canada",
-          "CH": "Switzerland",
-          "CN": "China",
-          "CZ": "Czechia",
-          "DE": "Germany",
-          "DK": "Denmark",
-          "ES": "Spain",
-          "FI": "Finland",
-          "FR": "France",
-          "GB": "United Kingdom",
-          "GR": "Greece",
-          "HU": "Hungary",
-          "IL": "Israel",
-          "IT": "Italy",
-          "JP": "Japan",
-          "KR": "South Korea",
-          "NL": "Netherlands",
-          "NO": "Norway",
-          "PL": "Poland",
-          "PT": "Portugal",
-          "RO": "Romania",
-          "RU": "Russia",
-          "SE": "Sweden",
-          "TR": "Turkey",
-          "TW": "Taiwan",
-          "UA": "Ukraine",
-          "US": "United States",
-          "ZA": "South Africa"
-        },
         "label": "Store region"
       },
       "sidebar": "Free Games & Deals",
@@ -805,9 +766,7 @@
       },
       "apply": "Apply backup",
       "applying": "Applying...",
-      "back": "Back",
       "categories": "Custom categories",
-      "close": "Close",
       "created": "Created",
       "different-platform": "different from current ({{current}})",
       "export": {
@@ -832,7 +791,6 @@
       },
       "installed-games": "Installed games",
       "invalid-backup": "This file is not a valid Zero backup.",
-      "next": "Next",
       "per-game": "Per-game settings",
       "pick-backup": "Choose a Zero backup archive",
       "platform": "Platform",
@@ -1335,7 +1293,6 @@
       "enableFSRHack": "Wine FSR 1 (fshack, X11 only)",
       "enableFSRHack-description": "Legacy fullscreen upscaling for DirectX games (X11 only)",
       "eosOverlay": {
-        "cancelInstall": "Cancel",
         "checkForUpdates": "Check for updates",
         "checkingForUpdates": "Checking for updates...",
         "currentVersion": "Current version: {{version}}",
@@ -1925,7 +1882,6 @@
       "removepath": "Remove path"
     },
     "tour": {
-      "back": "Back",
       "done": "Done",
       "library": {
         "actions": "This pill switches between grid and list, sorts A to Z, groups installed games first, toggles the alphabet bar, refreshes your library and replays this tour.",
@@ -1949,7 +1905,6 @@
         },
         "welcomeTitle": "Your library"
       },
-      "next": "Next",
       "sidebar": {
         "general": "General is where you access your Library, game Stores (including login), Free Games & Deals, Downloads and Zero Settings, with Quit at the bottom.",
         "generalTitle": "General",
@@ -1970,14 +1925,11 @@
       "show": "Show"
     },
     "two_col_table": {
-      "add": "Add",
-      "edit": "Edit",
       "remove": "Remove",
       "save_hint": "Changes in this table are not saved automatically. Click the + button"
     },
     "uncategorized": "Uncategorized",
     "userselector": {
-      "cancel": "Cancel",
       "logging_out": "Logging out",
       "logout": "Log out",
       "quit": "Quit",
@@ -1995,7 +1947,6 @@
       }
     },
     "window": {
-      "close": "Close",
       "maximize": "Maximize window",
       "minimize": "Minimize window",
       "restore": "Restore window"
@@ -2039,7 +1990,6 @@
     "zoom": {
       "collections": {
         "changePlatform": "Change platform",
-        "close": "Close",
         "description": "This product includes more than one file. Pick what you want to install.",
         "extrasGroup": "Extras",
         "extrasSummary_one": "{{count}} file · {{size}}",
@@ -2072,7 +2022,6 @@
       "title": "Add several games"
     },
     "box": {
-      "cancel": "Cancel",
       "change": {
         "message": "This will change the install location of this game, are you sure?",
         "path": "Choose a new install path",
@@ -2446,7 +2395,6 @@
       "adding": "Adding…",
       "button": "Scan installed games",
       "button-short": "Scan games",
-      "cancel": "Cancel",
       "empty": "No installed games were found. Install a game through {{launcher}}, then use Rescan.",
       "error": {
         "add": "Could not add the selected games: {{error}}",
@@ -2548,7 +2496,6 @@
         "battlenet": {
           "description": "Blizzard's launcher for World of Warcraft, Diablo, Overwatch and more."
         },
-        "cancel": "Cancel",
         "check-again": "Check again",
         "closing": {
           "cancel": "Keep installing",
@@ -2625,7 +2572,6 @@
           "note": "Ubisoft Connect can be picky about Wine versions. If it does not start, try another version."
         },
         "warning": {
-          "cancel": "Cancel",
           "continue": "Continue anyway"
         },
         "xbox-cloud": {
@@ -2701,7 +2647,6 @@
     },
     "store_status_warning": {
       "agree": "I Agree",
-      "cancel": "Cancel",
       "delisted": "{{title}} has been delisted from Steam.\n\nIt should still run, but it may not get updates anymore.",
       "removed": "{{title}} has been removed from Steam.\n\nOnline features may not work, and the game itself may not run.",
       "title": "Attention"

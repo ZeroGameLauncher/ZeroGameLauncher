@@ -205,9 +205,7 @@
       "yes": "SIM",
       "dontShowAgain": "Não mostrar novamente",
       "choose-nile-binary": "Selecione o binário do Nile",
-      "cancel": "Cancelar",
       "saveConflict": {
-        "cancel": "Cancelar",
         "detail": "Usar os jogos gravados deste PC substituirá definitivamente a cópia na nuvem. Os jogos gravados na nuvem não são incluídos nas cópias de segurança locais.",
         "keepCloud": "Usar os jogos gravados na nuvem",
         "keepLocal": "Usar os jogos gravados deste PC",
@@ -235,14 +233,15 @@
       "ok": "OK"
     },
     "button": {
+      "back": "Atrás",
+      "backToLibrary": "Voltar à Biblioteca",
       "cancel": "Cancelar",
-      "continue": "Continuar",
       "close": "Fechar",
-      "backToLibrary": "Voltar à Biblioteca"
+      "continue": "Continuar",
+      "next": "Seguinte"
     },
     "controller": {
       "hints": {
-        "back": "Recuar",
         "backspace": "Apagar",
         "close_dialog": "Fechar janela de diálogo",
         "close_keyboard": "Fechar o teclado",
@@ -761,7 +760,6 @@
       "egs-sync": "Sincronizar com a Epic Games instalada",
       "enableFSRHack": "Wine FSR 1 (fshack, apenas X11)",
       "eosOverlay": {
-        "cancelInstall": "Cancelar",
         "checkForUpdates": "Procurar por atualizações",
         "checkingForUpdates": "A procurar atualizações...",
         "currentVersion": "Versão Atual: {{version}}",
@@ -1437,15 +1435,12 @@
     },
     "two_col_table": {
       "save_hint": "As alterações feitas nesta tabela não vão ser gravadas automaticamente. Clique no botão +",
-      "add": "Adicionar",
-      "edit": "Editar",
       "remove": "Remover"
     },
     "userselector": {
       "logging_out": "A terminar sessão",
       "logout": "Terminar sessão",
       "quit": "Sair",
-      "cancel": "Cancelar",
       "quitMessage": "Tem a certeza de que pretende sair?"
     },
     "webview": {
@@ -1496,8 +1491,6 @@
       "no-components": "Nenhum componente disponível"
     },
     "category-settings": {
-      "cancel": "Cancelar",
-      "warning": "Aviso",
       "remove-category": "Remover Categoria",
       "delete-question": "Ao proceder irá remover permanentemente esta categoria e a sua associação a todos os jogos. Pretende continuar?",
       "new-category": "Nova Categoria",
@@ -1506,7 +1499,6 @@
     "window": {
       "minimize": "Minimizar a janela",
       "maximize": "Maximizar a janela",
-      "close": "Fechar",
       "restore": "Restaurar a janela"
     },
     "categories-manager": {
@@ -1518,8 +1510,7 @@
       "confirm-rename": "Confirmar alteração do nome de \"{{oldName}}\" para \"{{newName}}\"",
       "no-categories": "Ainda sem categorias.",
       "rename": "Alterar o Nome de \"{{name}}\"",
-      "title": "Gerir Categorias",
-      "add": "Adicionar"
+      "title": "Gerir Categorias"
     },
     "emptyLibrary": {
       "noResults": "Não foram obtidos resultados com os filtros atuais.",
@@ -1536,7 +1527,6 @@
       "proton-cachyos": "O Proton-CachyOS é uma variante do Proton mantida pela equipa do CachyOS. Inclui ferramentas adicionais como o DXVK-Sarek e o D7VK."
     },
     "tour": {
-      "back": "Atrás",
       "library": {
         "end": {
           "intro": "É tudo! A sua biblioteca está pronta. Divirta-se!"
@@ -1570,7 +1560,6 @@
         "versionTitle": "Versão e ajuda"
       },
       "done": "Concluído",
-      "next": "Seguinte",
       "skip": "Saltar",
       "startTour": "Iniciar Visita Guiada"
     },
@@ -1579,38 +1568,6 @@
     },
     "discounts": {
       "region": {
-        "countries": {
-          "IT": "Itália",
-          "ES": "Espanha",
-          "FI": "Finlândia",
-          "GR": "Grécia",
-          "RO": "Roménia",
-          "NO": "Noruega",
-          "KR": "Coreia do Sul",
-          "US": "Estados Unidos",
-          "HU": "Hungria",
-          "NL": "Países Baixos",
-          "AU": "Austrália",
-          "JP": "Japão",
-          "DK": "Dinamarca",
-          "DE": "Alemanha",
-          "CZ": "Chéquia",
-          "FR": "França",
-          "UA": "Ucrânia",
-          "GB": "Reino Unido",
-          "SE": "Suécia",
-          "RU": "Rússia",
-          "CA": "Canadá",
-          "PL": "Polónia",
-          "BR": "Brasil",
-          "CH": "Suíça",
-          "TR": "Turquia",
-          "CN": "China",
-          "IL": "Israel",
-          "PT": "Portugal",
-          "TW": "Taiwan",
-          "ZA": "África do Sul"
-        },
         "auto": "Automático ({{code}})",
         "label": "Região da Loja"
       },
@@ -1766,8 +1723,6 @@
     "next": "Seguinte",
     "common": {
       "add": "Adicionar",
-      "cancel": "Cancelar",
-      "warning": "Aviso",
       "clear_all": "Limpar tudo",
       "confirm": "Confirmar",
       "duplicate": "Duplicar",
@@ -1777,7 +1732,6 @@
     },
     "General": "Geral",
     "cloudSync": {
-      "back": "Atrás",
       "button": {
         "download": "Transferir",
         "sync": "Sincronizar",
@@ -1835,10 +1789,7 @@
       "lastSync": "Última sincronização: {{when}}"
     },
     "import-export": {
-      "back": "Atrás",
-      "close": "Fechar",
       "installed-games": "Jogos Instalados",
-      "next": "Seguinte",
       "per-game": "Definições dos jogos",
       "stage": {
         "credentials": "Sessões nas lojas",
@@ -2007,7 +1958,6 @@
     "zoom": {
       "collections": {
         "gameGroup": "Ficheiros do jogo",
-        "close": "Fechar",
         "changePlatform": "Mudar de plataforma",
         "description": "Este produto inclui mais do que um ficheiro. Escolha o que quer instalar.",
         "loadError": "Não foi possível carregar os ficheiros.",
@@ -2132,7 +2082,6 @@
         "playAnyway": "Jogar mesmo assim",
         "title": "Aviso de modo offline"
       },
-      "cancel": "Cancelar",
       "ok": "OK"
     },
     "button": {
@@ -2415,10 +2364,8 @@
           "title": "A instalação ainda está a decorrer"
         },
         "warning": {
-          "cancel": "Cancelar",
           "continue": "Continuar mesmo assim"
         },
-        "cancel": "Cancelar",
         "installed": "Instalado",
         "add": "Adicionar",
         "badge-launcher": "Iniciador",
@@ -2656,7 +2603,6 @@
       }
     },
     "store_status_warning": {
-      "cancel": "Cancelar",
       "agree": "Concordo",
       "delisted": "{{title}} foi retirado da venda na Steam.\n\nDeve continuar a funcionar, mas pode já não receber atualizações.",
       "removed": "{{title}} foi removido da Steam.\n\nAs funções online podem não funcionar, e o próprio jogo pode não arrancar.",
@@ -2664,7 +2610,6 @@
     },
     "scan-games": {
       "button": "Procurar jogos instalados",
-      "cancel": "Cancelar",
       "title": "Procurar jogos instalados",
       "add-selected": "Adicionar os selecionados",
       "adding": "A adicionar…",

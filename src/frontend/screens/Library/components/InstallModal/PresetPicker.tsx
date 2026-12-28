@@ -215,7 +215,7 @@ export default function PresetPicker({ onSelectPreset, onCustom }: Props) {
             variant: 'primary',
             onClick: () => onSelectPreset(preset)
           },
-          { text: t('sideload.presets.warning.cancel') }
+          { text: t('button.cancel') }
         ],
         type: 'MESSAGE'
       })
