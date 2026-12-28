@@ -2,6 +2,7 @@ import { exec, spawn } from 'child_process'
 import { existsSync, realpathSync } from 'graceful-fs'
 import { EventEmitter } from 'events'
 import { lstat, rename } from 'fs/promises'
+import { PassThrough } from 'stream'
 import { moveGame } from '../utils'
 
 jest.mock('child_process', () => ({ spawn: jest.fn(), exec: jest.fn() }))
@@ -24,13 +25,13 @@ jest.mock('graceful-fs', () => ({
   realpathSync: jest.fn((value: string) => value)
 }))
 
-type FakeChild = EventEmitter & { stdout: EventEmitter; stderr: EventEmitter }
+type FakeChild = EventEmitter & { stdout: PassThrough; stderr: PassThrough }
 
 function mockRun(exitCode: number) {
   ;(spawn as unknown as jest.Mock).mockImplementation(() => {
     const child = new EventEmitter() as FakeChild
-    child.stdout = new EventEmitter()
-    child.stderr = new EventEmitter()
+    child.stdout = new PassThrough()
+    child.stderr = new PassThrough()
     setImmediate(() => child.emit('close', exitCode))
     return child
   })

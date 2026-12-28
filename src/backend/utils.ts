@@ -639,13 +639,14 @@ export const spawnAsync = async (
   const stdout = memoryLog()
   const stderr = memoryLog()
 
-  child.stdout?.on('data', (data: Buffer) => {
-    onOutput?.(data.toString())
-    stdout.push(data.toString())
+  // Keeps characters whole which are split between two chunks
+  child.stdout?.setEncoding('utf-8').on('data', (data: string) => {
+    onOutput?.(data)
+    stdout.push(data)
   })
-  child.stderr?.on('data', (data: Buffer) => {
-    onOutput?.(data.toString())
-    stderr.push(data.toString())
+  child.stderr?.setEncoding('utf-8').on('data', (data: string) => {
+    onOutput?.(data)
+    stderr.push(data)
   })
 
   return new Promise((resolve, reject) => {
