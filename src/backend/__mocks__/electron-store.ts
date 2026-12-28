@@ -1,4 +1,4 @@
-import { StoreOptions } from './../../common/types/electron_store'
+import type { Options } from 'electron-store'
 import tmp from 'tmp'
 import { join } from 'path'
 
@@ -8,7 +8,7 @@ const tmpStoreRootDirectory = tmp.dirSync({ unsafeCleanup: true })
 export default class Store<
   T extends Record<string, any> = Record<string, unknown>
 > extends OriginalStore<T> {
-  constructor(options: StoreOptions<T> = {}) {
+  constructor(options: Options<T> = {}) {
     super({
       ...options,
       cwd: join(tmpStoreRootDirectory.name, options.cwd ?? '')

@@ -28,10 +28,7 @@ import { existsSync } from 'fs'
 import { gogRedistPath } from 'backend/storeManagers/gog/constants'
 import { onConnectivityChange } from 'backend/online_monitor'
 
-const downloadManager = new TypeCheckedStoreBackend('downloadManager', {
-  cwd: 'settings',
-  name: 'download-manager'
-})
+const downloadManager = new TypeCheckedStoreBackend('downloadManager')
 
 /*
 #### Private ####

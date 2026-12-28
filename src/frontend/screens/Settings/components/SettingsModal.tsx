@@ -12,7 +12,7 @@ type Props = {
   tab?: string
 }
 
-function SettingsModal({ gameInfo, tab }: Props) {
+export default function SettingsModal({ gameInfo, tab }: Props) {
   const { t } = useTranslation()
   const { closeSettingsModal } = useGlobalState.keys('closeSettingsModal')
 
@@ -43,14 +43,4 @@ function SettingsModal({ gameInfo, tab }: Props) {
       </ModalContent>
     </Modal>
   )
-}
-
-export function SettingsModalWrapper() {
-  const { settingsModalProps } = useGlobalState.keys('settingsModalProps')
-
-  if (!settingsModalProps.isOpen) {
-    return <></>
-  }
-
-  return <SettingsModal {...settingsModalProps} />
 }

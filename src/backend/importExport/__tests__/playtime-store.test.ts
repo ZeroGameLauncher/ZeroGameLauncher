@@ -4,13 +4,8 @@ import { TypeCheckedStoreBackend } from 'backend/electron_store'
 
 describe('playtime store replacement', () => {
   it('updates other store instances and preserves game IDs with dots', () => {
-    const options = { cwd: 'playtime-test', name: 'timestamp' }
-    const backend = new TypeCheckedStoreBackend('timestampStore', {
-      ...options
-    })
-    const frontend = new TypeCheckedStoreBackend('timestampStore', {
-      ...options
-    })
+    const backend = new TypeCheckedStoreBackend('timestampStore')
+    const frontend = new TypeCheckedStoreBackend('timestampStore')
     const history = {
       'game.with.dots': {
         firstPlayed: '2020-01-01',

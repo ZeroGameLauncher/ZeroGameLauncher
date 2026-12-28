@@ -1,122 +1,51 @@
-import { Get } from 'type-fest'
-
-import {
-  ValidStoreName,
-  StoreOptions,
-  StoreStructure,
-  TypeCheckedStore,
-  UnknownGuard
-} from 'common/types/electron_store'
-import { GameInfo } from 'common/types'
+import type { GameInfo } from 'common/types'
+import { TypedStore, type StoreName } from 'common/typed_store'
 
 class TypeCheckedStoreFrontend<
-  Name extends ValidStoreName
-> implements TypeCheckedStore<Name> {
-  private storeName: ValidStoreName
-
-  constructor(name: Name, options: StoreOptions<StoreStructure[Name]>) {
-    this.storeName = name
-    // @ts-expect-error This looks like a bug in electron-store's type definitions
-    window.api.storeNew(name, options)
-  }
-
-  public has(key: string) {
-    return window.api.storeHas(this.storeName, key)
-  }
-
-  public get<KeyType extends string>(
-    key: KeyType,
-    defaultValue: NonNullable<UnknownGuard<Get<StoreStructure[Name], KeyType>>>
-  ) {
-    return window.api.storeGet(
-      this.storeName,
-      key,
-      defaultValue
-    ) as NonNullable<UnknownGuard<Get<StoreStructure[Name], KeyType>>>
-  }
-
-  public get_nodefault<KeyType extends string>(key: KeyType) {
-    return window.api.storeGet(this.storeName, key) as UnknownGuard<
-      Get<StoreStructure[Name], KeyType> | undefined
-    >
-  }
-
-  public set<KeyType extends string>(
-    key: KeyType,
-    value: UnknownGuard<Get<StoreStructure[Name], KeyType>>
-  ) {
-    window.api.storeSet(this.storeName, key, value)
-  }
-
-  public delete<KeyType extends string>(key: KeyType) {
-    window.api.storeDelete(this.storeName, key)
-  }
-
-  public clear() {
-    throw new Error('Not implemented for TypeCheckedStoreFrontend')
+  Name extends StoreName
+> extends TypedStore<Name> {
+  constructor(name: Name) {
+    super({
+      has: (key) => window.api.storeHas(name, key),
+      get: (key, fallback) => window.api.storeGet(name, key, fallback),
+      set: (key, value) => window.api.storeSet(name, key, value)
+    })
   }
 }
 
 /** The games of a store, as written by the backend */
 class LibraryStore<KeyType extends string> {
-  constructor(private readonly storeName: string) {
-    window.api.storeNew(storeName, {
-      cwd: 'store_cache',
-      name: storeName,
-      clearInvalidConfig: true
-    })
-  }
+  constructor(private readonly storeName: string) {}
 
   public get(key: KeyType, fallback: GameInfo[]) {
     return window.api.storeGet(this.storeName, key, fallback) as GameInfo[]
   }
 }
 
-export const configStore = new TypeCheckedStoreFrontend('configStore', {
-  cwd: 'settings'
-})
+export const configStore = new TypeCheckedStoreFrontend('configStore')
 
 export const libraryStore = new LibraryStore<'library'>('legendary_library')
 
 export const wineDownloaderInfoStore = new TypeCheckedStoreFrontend(
-  'wineDownloaderInfoStore',
-  {
-    cwd: 'settings',
-    name: 'wine-downloader-info'
-  }
+  'wineDownloaderInfoStore'
 )
 
 export const gogLibraryStore = new LibraryStore<'games'>('gog_library')
 export const gogInstalledGamesStore = new TypeCheckedStoreFrontend(
-  'gogInstalledGamesStore',
-  {
-    cwd: 'stores/gog_store',
-    name: 'installed'
-  }
+  'gogInstalledGamesStore'
 )
-export const gogConfigStore = new TypeCheckedStoreFrontend('gogConfigStore', {
-  cwd: 'stores/gog_store'
-})
+export const gogConfigStore = new TypeCheckedStoreFrontend('gogConfigStore')
 
 export const zoomLibraryStore = new LibraryStore<'games'>('zoom_library')
 export const zoomInstalledGamesStore = new TypeCheckedStoreFrontend(
-  'zoomInstalledGamesStore',
-  {
-    cwd: 'stores/zoom_store',
-    name: 'installed'
-  }
+  'zoomInstalledGamesStore'
 )
-export const zoomConfigStore = new TypeCheckedStoreFrontend('zoomConfigStore', {
-  cwd: 'stores/zoom_store'
-})
+export const zoomConfigStore = new TypeCheckedStoreFrontend('zoomConfigStore')
 export const humbleBundleLibraryStore = new LibraryStore<'games'>(
   'humble_bundle_library'
 )
 export const humbleBundleConfigStore = new TypeCheckedStoreFrontend(
-  'humbleConfigStore',
-  {
-    cwd: 'stores/humble_bundle_store'
-  }
+  'humbleConfigStore'
 )
 
 export const eaLibraryStore = new LibraryStore<'games'>('ea_library')
@@ -124,54 +53,26 @@ export const ubisoftLibraryStore = new LibraryStore<'games'>('ubisoft_library')
 
 export const steamLibraryStore = new LibraryStore<'games'>('steam_library')
 export const steamInstalledGamesStore = new TypeCheckedStoreFrontend(
-  'steamInstalledGamesStore',
-  {
-    cwd: 'stores/steam_store',
-    name: 'installed'
-  }
+  'steamInstalledGamesStore'
 )
-export const steamConfigStore = new TypeCheckedStoreFrontend(
-  'steamConfigStore',
-  {
-    cwd: 'stores/steam_store'
-  }
-)
+export const steamConfigStore = new TypeCheckedStoreFrontend('steamConfigStore')
 
 export const nileLibraryStore = new LibraryStore<'library'>('nile_library')
-export const nileConfigStore = new TypeCheckedStoreFrontend('nileConfigStore', {
-  cwd: 'stores/nile_store'
-})
+export const nileConfigStore = new TypeCheckedStoreFrontend('nileConfigStore')
 
 export const itchioLibraryStore = new LibraryStore<'library'>('itchio_library')
 export const itchioConfigStore = new TypeCheckedStoreFrontend(
-  'itchioConfigStore',
-  {
-    cwd: 'stores/itchio_store'
-  }
+  'itchioConfigStore'
 )
 
-export const timestampStore = new TypeCheckedStoreFrontend('timestampStore', {
-  cwd: 'settings',
-  name: 'timestamp'
-})
+export const timestampStore = new TypeCheckedStoreFrontend('timestampStore')
 
-export const sideloadLibrary = new TypeCheckedStoreFrontend('sideloadedStore', {
-  cwd: 'stores/sideload_apps',
-  name: 'library'
-})
+export const sideloadLibrary = new TypeCheckedStoreFrontend('sideloadedStore')
 
 export const downloadManagerStore = new TypeCheckedStoreFrontend(
-  'downloadManager',
-  {
-    cwd: 'settings',
-    name: 'download-manager'
-  }
+  'downloadManager'
 )
 
 export const gameOverridesStore = new TypeCheckedStoreFrontend(
-  'gameOverridesStore',
-  {
-    cwd: 'settings',
-    name: 'game-overrides'
-  }
+  'gameOverridesStore'
 )

@@ -1,6 +1,6 @@
 import { webFrame } from 'electron'
-import type Store from 'electron-store'
 import CachedStore from 'common/cached_store'
+import { storeOptions, type StoreName } from 'common/typed_store'
 import { makeListenerCaller, makeHandlerInvoker, frontendListenerSlot, getFilePath } from './ipc'
 
 const stores: Record<string, CachedStore> = {}
@@ -9,6 +9,12 @@ const interfaceSettings = new CachedStore({ cwd: 'settings', name: 'interface', 
 // The backend decides where the lists of games are
 const CACHE_FLAG = '--store-cache='
 const storeCachePath = process.argv.find((flag) => flag.startsWith(CACHE_FLAG))?.slice(CACHE_FLAG.length)
+
+// The lists of games are caches, the others files of the user
+const store = (name: string) =>
+  (stores[name] ??= new CachedStore(
+    name.endsWith('_library') ? { cwd: storeCachePath, name, clearInvalidConfig: true } : storeOptions(name as StoreName)
+  ))
 
 export default {
   // misc
@@ -99,15 +105,10 @@ export default {
   saveInterfaceSettings: (settings: Record<string, string>) => {
     interfaceSettings.store = settings
   },
-  storeNew: (storeName: string, options: Store.Options<Record<string, unknown>>) => {
-    const cwd = options.cwd === 'store_cache' ? storeCachePath : options.cwd
-    stores[storeName] = new CachedStore({ ...options, cwd })
-  },
-  storeSet: (storeName: string, key: string, value?: unknown) => stores[storeName].set(key, value),
-  storeHas: (storeName: string, key: string) => stores[storeName].has(key),
+  storeSet: (storeName: string, key: string, value?: unknown) => store(storeName).set(key, value),
+  storeHas: (storeName: string, key: string) => store(storeName).has(key),
   // Copied anyway on its way to the interface
-  storeGet: (storeName: string, key: string, defaultValue?: unknown) => stores[storeName].peek(key, defaultValue),
-  storeDelete: (storeName: string, key: string) => stores[storeName].delete(key),
+  storeGet: (storeName: string, key: string, defaultValue?: unknown) => store(storeName).peek(key, defaultValue),
 
   // helpers
   notify: makeListenerCaller('notify'),

@@ -320,18 +320,10 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
   )
 }
 
-export function InstallGameWrapper() {
-  const installGameModalState = useInstallGameModal()
-
-  if (!installGameModalState.isOpen) {
-    return <></>
-  }
+export default function InstallGameWrapper() {
+  const { appName, runner, gameInfo } = useInstallGameModal()
 
   return (
-    <InstallModal
-      appName={installGameModalState.appName!}
-      runner={installGameModalState.runner!}
-      gameInfo={installGameModalState.gameInfo}
-    />
+    <InstallModal appName={appName!} runner={runner!} gameInfo={gameInfo} />
   )
 }

@@ -6,7 +6,7 @@ import { render, screen } from '@testing-library/react'
 import { GameInfo } from 'common/types'
 import { ContextType } from 'frontend/types'
 import ContextProvider from 'frontend/state/ContextProvider'
-import { InstallGameWrapper } from '../index'
+import InstallGameWrapper from '../index'
 
 let mockModalState: Record<string, unknown> = {}
 

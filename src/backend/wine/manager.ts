@@ -28,11 +28,7 @@ import { join } from 'path'
 import { backendEvents } from 'backend/backend_events'
 
 export const wineDownloaderInfoStore = new TypeCheckedStoreBackend(
-  'wineDownloaderInfoStore',
-  {
-    cwd: 'settings',
-    name: 'wine-downloader-info'
-  }
+  'wineDownloaderInfoStore'
 )
 
 type ToolRelease = Exclude<

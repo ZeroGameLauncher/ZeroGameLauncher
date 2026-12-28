@@ -50,10 +50,7 @@ const migrations: Record<string, () => Promise<void>> = {
 }
 
 export async function applyMigrations() {
-  const store = new TypeCheckedStoreBackend('migrationsStore', {
-    cwd: 'settings',
-    name: 'migrations'
-  })
+  const store = new TypeCheckedStoreBackend('migrationsStore')
   const applied = store.get('appliedMigrations', [])
   const missing = Object.keys(migrations).filter(
     (name) => !applied.includes(name)

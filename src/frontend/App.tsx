@@ -31,21 +31,17 @@ import AppErrorBoundary, {
   PageErrorBoundary
 } from './components/UI/AppErrorBoundary'
 
-const InstallModal = lazy(() =>
-  import('./screens/Library/components/InstallModal').then((module) => ({
-    default: module.InstallGameWrapper
-  }))
+// Their code is only loaded once one of them is opened
+const InstallModal = lazy(
+  () => import('./screens/Library/components/InstallModal')
 )
 const AddGamesDialog = lazy(
   () => import('./screens/Library/components/InstallModal/AddGamesDialog')
 )
-const SettingsModal = lazy(() =>
-  import('./screens/Settings/components/SettingsModal').then((module) => ({
-    default: module.SettingsModalWrapper
-  }))
+const SettingsModal = lazy(
+  () => import('./screens/Settings/components/SettingsModal')
 )
 
-// Their code is only loaded once one of them is opened
 function LazyModals() {
   const isInstallOpen = useInstallGameModal((state) => state.isOpen)
   const isAddingGames = useAddGames((state) => !!state.games)
@@ -56,7 +52,7 @@ function LazyModals() {
     <Suspense fallback={null}>
       {isInstallOpen && <InstallModal />}
       {isAddingGames && <AddGamesDialog />}
-      {settingsModalProps.isOpen && <SettingsModal />}
+      {settingsModalProps.isOpen && <SettingsModal {...settingsModalProps} />}
     </Suspense>
   )
 }

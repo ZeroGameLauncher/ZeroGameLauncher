@@ -1,17 +1,10 @@
 import { TypeCheckedStoreBackend } from './electron_store'
 import { GameInfo, GameMetadataOverride } from 'common/types'
 import { logInfo, logError, LogPrefix } from 'backend/logger'
-import { userDataPath } from 'backend/constants/paths'
-import { join } from 'node:path'
 
 /** Changes of the user, shown instead of the title and images of the store */
 export const gameOverridesStore = new TypeCheckedStoreBackend(
-  'gameOverridesStore',
-  {
-    cwd: join(userDataPath, 'settings'),
-    name: 'game-overrides',
-    clearInvalidConfig: true
-  }
+  'gameOverridesStore'
 )
 
 const logPrefix: LogPrefix = 'GameOverrides'

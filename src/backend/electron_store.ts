@@ -1,74 +1,44 @@
 import './constants/portable'
-import type Store from 'electron-store'
 import CachedStore from 'common/cached_store'
-
 import {
-  StoreStructure,
-  TypeCheckedStore,
-  UnknownGuard,
-  ValidStoreName
-} from 'common/types/electron_store'
-import { Get } from 'type-fest'
+  storeOptions,
+  TypedStore,
+  type StoreName,
+  type StoreValue
+} from 'common/typed_store'
+import type { StoreStructure } from 'common/types/electron_store'
 
-export class TypeCheckedStoreBackend<
-  Name extends ValidStoreName
-> implements TypeCheckedStore<Name> {
-  private store: CachedStore
-
-  constructor(name: Name, options: Store.Options<StoreStructure[Name]>) {
-    // @ts-expect-error This looks like a bug in electron-store's type definitions
-    this.store = new CachedStore(options)
-  }
-
-  public has(key: string) {
-    return this.store.has(key)
-  }
-
-  public get<KeyType extends string>(
-    key: KeyType,
-    defaultValue: NonNullable<UnknownGuard<Get<StoreStructure[Name], KeyType>>>
-  ) {
-    return this.store.get(key, defaultValue) as NonNullable<
-      UnknownGuard<Get<StoreStructure[Name], KeyType>>
-    >
+export class TypeCheckedStoreBackend<Name extends StoreName> extends TypedStore<
+  Name,
+  CachedStore
+> {
+  constructor(name: Name) {
+    super(new CachedStore(storeOptions(name)))
   }
 
   /** Like `get`, but without a copy. The result must not be changed. */
-  public peek<KeyType extends string>(
+  peek<KeyType extends string>(
     key: KeyType,
-    defaultValue: NonNullable<UnknownGuard<Get<StoreStructure[Name], KeyType>>>
+    defaultValue: NonNullable<StoreValue<Name, KeyType>>
   ) {
     return this.store.peek(key, defaultValue) as Readonly<
-      NonNullable<UnknownGuard<Get<StoreStructure[Name], KeyType>>>
+      NonNullable<StoreValue<Name, KeyType>>
     >
   }
 
-  public get_nodefault<KeyType extends string>(key: KeyType) {
-    return this.store.get(key) as UnknownGuard<
-      Get<StoreStructure[Name], KeyType> | undefined
-    >
-  }
-
-  public set<KeyType extends string>(
-    key: KeyType,
-    value: UnknownGuard<Get<StoreStructure[Name], KeyType>>
-  ) {
-    this.store.set(key, value)
-  }
-
-  public delete<KeyType extends string>(key: KeyType) {
+  delete(key: string) {
     this.store.delete(key)
   }
 
-  public clear() {
+  clear() {
     this.store.clear()
   }
 
-  public get raw_store() {
+  get raw_store() {
     return this.store.store as StoreStructure[Name]
   }
 
-  public replace(data: StoreStructure[Name]) {
+  replace(data: StoreStructure[Name]) {
     this.store.store = data
   }
 }

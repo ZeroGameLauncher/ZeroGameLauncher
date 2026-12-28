@@ -7,6 +7,4 @@ export const libraryStore = new CacheStore<GameInfo[], 'library'>(
   null
 )
 
-export const configStore = new TypeCheckedStoreBackend('itchioConfigStore', {
-  cwd: 'stores/itchio_store'
-})
+export const configStore = new TypeCheckedStoreBackend('itchioConfigStore')

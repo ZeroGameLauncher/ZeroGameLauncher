@@ -338,14 +338,12 @@ class GlobalState extends PureComponent<Props> {
     document.documentElement.lang = language
   }
 
-  setTheme = (newThemeName: string) => {
-    configStore.set('theme', newThemeName)
-    this.setState({ theme: newThemeName })
-    void window.setTheme(newThemeName).then((theme) => {
-      if (theme !== newThemeName) {
-        configStore.set('theme', theme)
-        this.setState({ theme })
-      }
+  setTheme = (theme: string) => {
+    configStore.set('theme', theme)
+    this.setState({ theme })
+    // A custom one which is gone becomes the default one
+    void window.setTheme(theme).then((applied) => {
+      if (applied !== theme) this.setState({ theme: applied })
     })
   }
 
@@ -989,18 +987,6 @@ class GlobalState extends PureComponent<Props> {
     this.setState({ isFullscreen, isFrameless, isIntelMac, isLinuxArm })
   }
 
-  // Re-apply the theme with the same fallback used on startup, so a stale
-  // theme value ends up as the default theme in the selector as well.
-  private checkTheme = async () => {
-    const { theme } = this.state
-    if (isBuiltinTheme(theme)) return
-    const appliedTheme = await window.setTheme(theme)
-    if (appliedTheme !== theme) {
-      configStore.set('theme', appliedTheme)
-      this.setState({ theme: appliedTheme })
-    }
-  }
-
   private listen() {
     window.api.handleInstallGame(async (e, appName, runner) => {
       const isInstalling = this.state.libraryStatus.some(
@@ -1045,13 +1031,13 @@ class GlobalState extends PureComponent<Props> {
 
   async componentDidMount() {
     this.listen()
+    if (!isBuiltinTheme(this.state.theme)) this.setTheme(this.state.theme)
     window.api
       .getConnectivityStatus()
       .then((connectivity) => this.setState({ connectivity }))
 
     const [steamSupported] = await Promise.all([
       window.api.isSteamSupported().catch(() => false),
-      this.checkTheme(),
       this.checkWindow()
     ])
     if (steamSupported !== this.state.steam.enabled) {

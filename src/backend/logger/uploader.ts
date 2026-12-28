@@ -8,11 +8,7 @@ import { readBytes } from '../utils/filesystem'
 
 import type { UploadedLogData } from 'common/types'
 
-const uploadedLogFileStore = new TypeCheckedStoreBackend('uploadedLogs', {
-  cwd: 'settings',
-  name: 'uploadedLogs',
-  accessPropertiesByDotNotation: false
-})
+const uploadedLogFileStore = new TypeCheckedStoreBackend('uploadedLogs')
 
 const MAX_UPLOAD_SIZE = 10 * 1024 * 1024
 const EXPIRY_DAYS = 2

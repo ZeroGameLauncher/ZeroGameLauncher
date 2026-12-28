@@ -1,6 +1,3 @@
-import Store from 'electron-store'
-import { Get } from 'type-fest'
-
 import {
   WineVersionInfo,
   InstalledInfo,
@@ -10,7 +7,6 @@ import {
   DMQueueElement,
   GOGLoginData,
   AppSettings,
-  WikiInfo,
   GameInfo,
   GameMetadataOverride,
   WindowProps,
@@ -141,9 +137,6 @@ export interface StoreStructure {
   gogPrivateBranches: {
     [appName: string]: string
   }
-  wikigameinfo: {
-    [title: string]: WikiInfo
-  }
   uploadedLogs: Record<string, UploadedLogData>
   migrationsStore: {
     appliedMigrations: string[]
@@ -154,38 +147,4 @@ export interface StoreStructure {
   gameOverridesStore: {
     overrides: Record<string, GameMetadataOverride>
   }
-}
-
-export type StoreOptions<T extends Record<string, unknown>> = Store.Options<T>
-export type ValidStoreName = keyof StoreStructure
-
-// This is `T`, *except* for when `T` is `unknown`; it then is `never`
-// Credits for this goes to michael#7468 on the TS Community Discord server
-export type UnknownGuard<T> = unknown extends T
-  ? [T] extends [null]
-    ? T
-    : never
-  : T
-
-export abstract class TypeCheckedStore<Name extends ValidStoreName> {
-  abstract has(key: string): boolean
-
-  abstract get<KeyType extends string>(
-    key: KeyType,
-    defaultValue: NonNullable<UnknownGuard<Get<StoreStructure[Name], KeyType>>>
-  ): NonNullable<UnknownGuard<Get<StoreStructure[Name], KeyType>>>
-
-  abstract get_nodefault<KeyType extends string>(
-    key: KeyType
-  ): UnknownGuard<Get<StoreStructure[Name], KeyType> | undefined>
-
-  abstract set<KeyType extends string>(
-    key: KeyType,
-    value: UnknownGuard<Get<StoreStructure[Name], KeyType>>
-  ): void
-
-  // FIXME: This is currently not type-checked properly
-  abstract delete<KeyType extends string>(key: KeyType): void
-
-  abstract clear(): void
 }

@@ -4,16 +4,10 @@ import { ExtraInfo, GameInfo } from 'common/types'
 import { SteamInstallInfo } from 'common/types/steam'
 
 export const installedGamesStore = new TypeCheckedStoreBackend(
-  'steamInstalledGamesStore',
-  {
-    cwd: 'stores/steam_store',
-    name: 'installed'
-  }
+  'steamInstalledGamesStore'
 )
 
-export const configStore = new TypeCheckedStoreBackend('steamConfigStore', {
-  cwd: 'stores/steam_store'
-})
+export const configStore = new TypeCheckedStoreBackend('steamConfigStore')
 
 export const libraryStore = new CacheStore<GameInfo[], 'games'>(
   'steam_library',
