@@ -20,7 +20,7 @@ function createWindow() {
     show: change('open'),
     restore: change('open'),
     // The interface stays, as if it was at a login
-    webContents: { getURL: () => 'login', once: jest.fn() }
+    webContents: { getURL: () => 'file:///index.html#/login', once: jest.fn() }
   }
   initWindowSuspend(window as unknown as BrowserWindow)
   return { window, state: () => state }

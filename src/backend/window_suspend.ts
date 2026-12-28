@@ -37,7 +37,7 @@ function schedule() {
 function suspend() {
   if (!window || !isHidden() || suspended) return
   // Do not throw away a login the user is in the middle of
-  if (/login/i.test(window.webContents.getURL())) return
+  if (/#\/login/.test(window.webContents.getURL())) return
   suspended = true
   loading = false
   window.webContents.forcefullyCrashRenderer()
