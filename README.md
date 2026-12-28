@@ -137,11 +137,11 @@ Memory, measured on a real PC with 1000+ games:
 
 | | Heroic | Zero |
 |---|---|---|
-| Open | 1 GB, 650 MB video | 1 GB, 500 MB video |
+| Open, scrolling fast | 1 GB, 650 MB video | **630 MB**, 500 MB video |
 | Minimized | 740 MB, 256 MB video | **112 MB, 40 MB video** |
 
 **Minimized, Zero uses about 85% less memory and 84% less video memory than
-Heroic.** Open, it uses about the same memory and 23% less video memory.
+Heroic.** Open, it uses about 37% less memory and 23% less video memory.
 
 Browser games run inside the launcher, so nothing is unloaded when you start one.
 
