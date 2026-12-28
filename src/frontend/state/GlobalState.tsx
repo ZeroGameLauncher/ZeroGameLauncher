@@ -7,7 +7,6 @@ import {
   InstalledInfo,
   RefreshOptions,
   Runner,
-  LibraryTopSectionOptions,
   ExperimentalFeatures,
   Status
 } from 'common/types'
@@ -111,8 +110,6 @@ type StateProps = { [K in StoreKey]: Fields<ContextType[K]> } & Pick<
     shownGames: HiddenGame[]
     favouriteGames: HiddenGame[]
     customCategories: Record<string, string[]>
-    primaryFontFamily: string
-    secondaryFontFamily: string
     sideloadedLibrary: GameInfo[]
     helpItems: ContextType['help']['items']
   }
@@ -127,12 +124,10 @@ const loadCurrentCategories = () => {
 
 type GameOverride = NonNullable<GameInfo['overrides']>
 
-const currentOverrides = () => useGlobalState.getState().gameOverrides
-
-const applyGameOverrides = (
-  lib: GameInfo[],
-  overrides: Record<string, GameOverride> = currentOverrides()
-) => attachGameOverrides(lib, overrides)
+const withOverrides = (
+  games: GameInfo[],
+  overrides = useGlobalState.getState().gameOverrides
+) => attachGameOverrides(games, overrides)
 
 function withInstalled(games: GameInfo[], installed: InstalledInfo[]) {
   const byName = new Map(installed.map((info) => [info.appName, info]))
@@ -205,10 +200,10 @@ const storeKeys = Object.keys(stores) as StoreKey[]
 const loadLibrary = (
   store: StoreKey,
   overrides?: Record<string, GameOverride>
-) => applyGameOverrides(stores[store].read(), overrides)
+) => withOverrides(stores[store].read(), overrides)
 
 const loadSideloaded = (overrides?: Record<string, GameOverride>) =>
-  applyGameOverrides(sideloadLibrary.get('games', []), overrides)
+  withOverrides(sideloadLibrary.get('games', []), overrides)
 
 /** Games in these states keep the computer awake */
 const PENDING: Status[] = [
@@ -226,6 +221,31 @@ const PENDING: Status[] = [
 ]
 
 const NO_GAMES: GameInfo[] = []
+
+const FONTS = {
+  actionsFontFamily: '--primary-font-family',
+  contentFontFamily: '--secondary-font-family'
+}
+type Font = keyof typeof FONTS
+const fonts = Object.keys(FONTS) as Font[]
+
+const applyFont = (key: Font, font: string) =>
+  document.documentElement.style.setProperty(FONTS[key], font)
+
+for (const key of fonts) {
+  const font = configStore.get_nodefault(key)
+  if (font) applyFont(key, font)
+}
+
+const GAME_LISTS = {
+  hiddenGames: 'games.hidden',
+  // Unhidden games which are hidden by default
+  shownGames: 'games.shown',
+  favouriteGames: 'games.favourites'
+} as const
+
+const without = (games: HiddenGame[], name: string) =>
+  games.filter(({ appName }) => appName !== name)
 
 class GlobalState extends PureComponent<Props> {
   state: StateProps = {
@@ -282,16 +302,6 @@ class GlobalState extends PureComponent<Props> {
     isFullscreen: false,
     isFrameless: false,
     zoomPercent: configStore.get('zoomPercent', 100),
-    secondaryFontFamily:
-      configStore.get_nodefault('contentFontFamily') ||
-      getComputedStyle(document.documentElement).getPropertyValue(
-        '--default-secondary-font-family'
-      ),
-    primaryFontFamily:
-      configStore.get_nodefault('actionsFontFamily') ||
-      getComputedStyle(document.documentElement).getPropertyValue(
-        '--default-primary-font-family'
-      ),
     allTilesInColor: configStore.get('allTilesInColor', false),
     titlesAlwaysVisible: configStore.get('titlesAlwaysVisible', false),
     activeController: '',
@@ -323,9 +333,9 @@ class GlobalState extends PureComponent<Props> {
     this.setState({ currentCustomCategories: newCustomCategories })
   }
 
-  setLanguage = (newLanguage: string) => {
-    this.setState({ language: newLanguage })
-    document.querySelector('html')?.setAttribute('lang', newLanguage)
+  setLanguage = (language: string) => {
+    this.setState({ language })
+    document.documentElement.lang = language
   }
 
   setTheme = (newThemeName: string) => {
@@ -351,21 +361,13 @@ class GlobalState extends PureComponent<Props> {
     }, 500)
   }
 
-  setPrimaryFontFamily = (newFontFamily: string, saveToFile = true) => {
-    if (saveToFile) configStore.set('actionsFontFamily', newFontFamily)
-    document.documentElement.style.setProperty(
-      '--primary-font-family',
-      newFontFamily
-    )
+  private setFont = (key: Font) => (font: string) => {
+    configStore.set(key, font)
+    applyFont(key, font)
   }
 
-  setSecondaryFontFamily = (newFontFamily: string, saveToFile = true) => {
-    if (saveToFile) configStore.set('contentFontFamily', newFontFamily)
-    document.documentElement.style.setProperty(
-      '--secondary-font-family',
-      newFontFamily
-    )
-  }
+  setPrimaryFontFamily = this.setFont('actionsFontFamily')
+  setSecondaryFontFamily = this.setFont('contentFontFamily')
 
   private storedFlag =
     (
@@ -385,82 +387,47 @@ class GlobalState extends PureComponent<Props> {
   setDisableDialogBackdropClose = this.storedFlag('disableDialogBackdropClose')
   setDisableAnimations = this.storedFlag('disableAnimations')
 
-  setHideChangelogsOnStartup = (value: boolean) => {
-    this.setState({ hideChangelogsOnStartup: value })
+  private setter =
+    <K extends keyof StateProps>(key: K) =>
+    (value: StateProps[K]) =>
+      this.setState({ [key]: value })
+
+  setHideChangelogsOnStartup = this.setter('hideChangelogsOnStartup')
+  setDisableDiscounts = this.setter('disableDiscounts')
+  setLastChangelogShown = this.setter('lastChangelogShown')
+  handleLibraryTopSection = this.setter('libraryTopSection')
+
+  private setGames = (list: keyof typeof GAME_LISTS, games: HiddenGame[]) => {
+    this.setState({ [list]: games })
+    configStore.set(GAME_LISTS[list], games)
   }
 
-  setDisableDiscounts = (value: boolean) => {
-    this.setState({ disableDiscounts: value })
-  }
-
-  setLastChangelogShown = (value: string) => {
-    this.setState({ lastChangelogShown: value })
-  }
-
-  hideGame = (appNameToHide: string, appTitle: string) => {
-    const newHiddenGames = [
-      ...this.state.hiddenGames,
-      { appName: appNameToHide, title: appTitle }
-    ]
-    this.setShownGames(
-      this.state.shownGames.filter(({ appName }) => appName !== appNameToHide)
-    )
-
-    this.setState({
-      hiddenGames: newHiddenGames
-    })
-    configStore.set('games.hidden', newHiddenGames)
+  hideGame = (appName: string, title: string) => {
+    const { hiddenGames, shownGames } = this.state
+    this.setGames('shownGames', without(shownGames, appName))
+    this.setGames('hiddenGames', [...hiddenGames, { appName, title }])
   }
 
   // Title keeps a default-hidden game shown
-  unhideGame = (appNameToUnhide: string, appTitle?: string) => {
-    const newHiddenGames = this.state.hiddenGames.filter(
-      ({ appName }) => appName !== appNameToUnhide
-    )
-    if (appTitle !== undefined) {
-      this.setShownGames([
-        ...this.state.shownGames.filter(
-          ({ appName }) => appName !== appNameToUnhide
-        ),
-        { appName: appNameToUnhide, title: appTitle }
+  unhideGame = (appName: string, title?: string) => {
+    const { hiddenGames, shownGames } = this.state
+    if (title !== undefined) {
+      this.setGames('shownGames', [
+        ...without(shownGames, appName),
+        { appName, title }
       ])
     }
-
-    this.setState({
-      hiddenGames: newHiddenGames
-    })
-    configStore.set('games.hidden', newHiddenGames)
+    this.setGames('hiddenGames', without(hiddenGames, appName))
   }
 
-  setShownGames = (shownGames: HiddenGame[]) => {
-    this.setState({ shownGames })
-    configStore.set('games.shown', shownGames)
-  }
+  addGameToFavourites = (appName: string, title: string) =>
+    this.setGames('favouriteGames', [
+      ...without(this.state.favouriteGames, appName),
+      { appName, title }
+    ])
 
-  addGameToFavourites = (appNameToAdd: string, appTitle: string) => {
-    const newFavouriteGames = [
-      ...this.state.favouriteGames.filter(
-        (fav) => fav.appName !== appNameToAdd
-      ),
-      { appName: appNameToAdd, title: appTitle }
-    ]
-
-    this.setState({
-      favouriteGames: newFavouriteGames
-    })
-    configStore.set('games.favourites', newFavouriteGames)
-  }
-
-  removeGameFromFavourites = (appNameToRemove: string) => {
-    const newFavouriteGames = this.state.favouriteGames.filter(
-      ({ appName }) => appName !== appNameToRemove
-    )
-
-    this.setState({
-      favouriteGames: newFavouriteGames
-    })
-    configStore.set('games.favourites', newFavouriteGames)
-  }
+  removeGameFromFavourites = (appName: string) =>
+    this.setGames('favouriteGames', without(this.state.favouriteGames, appName))
 
   getCustomCategories = () => Object.keys(this.state.customCategories).sort()
 
@@ -553,10 +520,6 @@ class GlobalState extends PureComponent<Props> {
     })
   }
 
-  handleLibraryTopSection = (value: LibraryTopSectionOptions) => {
-    this.setState({ libraryTopSection: value })
-  }
-
   /**
    * The experimental Steam integration can be turned on after the app started,
    * so an existing session was never refreshed while it was disabled. Refresh
@@ -646,58 +609,12 @@ class GlobalState extends PureComponent<Props> {
     window.location.reload()
   }
 
-  epicLogin = async (sid: string) =>
-    this.login('epic', window.api.login(sid), ({ data }) => ({
-      username: data?.displayName
-    }))
-
-  epicLogout = async () => this.logout(window.api.logoutLegendary())
-
-  humbleLogin = async () =>
-    this.login('humbleBundle', window.api.authHumbleBundle(), ({ data }) => ({
-      ...data
-    }))
-
-  humbleLogout = async () => this.logout(window.api.logoutHumble())
-
-  gogLogin = async (token: string) =>
-    this.login('gog', window.api.authGOG(token), ({ data }) => ({
-      username: data?.username
-    }))
-
-  gogLogout = async () => this.logout(window.api.logoutGOG())
-
-  amazonLogin = async (data: NileRegisterData) =>
-    this.login('amazon', window.api.authAmazon(data), ({ user }) => ({
-      user_id: user?.user_id,
-      username: user?.name
-    }))
-
-  amazonLogout = async () => this.logout(window.api.logoutAmazon())
-
-  itchioLogin = async (data: ItchioRegisterData) =>
-    this.login('itchio', window.api.authItchio(data), ({ user }) => ({
-      username: user?.username
-    }))
-
-  itchioOAuthLogin = async (data: ItchioOAuthCodeData) =>
-    this.login('itchio', window.api.authItchioOAuth(data), ({ user }) => ({
-      username: user?.username
-    }))
-
-  itchioLogout = async () => this.logout(window.api.logoutItchio())
-
   private authZoom = async (url: string) => {
     const { status } = await window.api.authZoom(url)
     const user =
       status === 'done' ? await window.api.getZoomUserInfo() : undefined
     return { status, username: user?.username }
   }
-
-  zoomLogin = async (url: string) =>
-    this.login('zoom', this.authZoom(url), ({ username }) => ({ username }))
-
-  zoomLogout = async () => this.logout(window.api.logoutZoom())
 
   // Shared post-login handling for both the credentials and QR Steam flows.
   private finishSteamLogin = async (
@@ -751,6 +668,63 @@ class GlobalState extends PureComponent<Props> {
       return { steam: { ...steam, users, username } }
     })
     void this.refreshLibrary({ runInBackground: true })
+  }
+
+  private accounts = {
+    epic: {
+      login: async (sid: string) =>
+        this.login('epic', window.api.login(sid), ({ data }) => ({
+          username: data?.displayName
+        })),
+      logout: async () => this.logout(window.api.logoutLegendary())
+    },
+    gog: {
+      login: async (token: string) =>
+        this.login('gog', window.api.authGOG(token), ({ data }) => ({
+          username: data?.username
+        })),
+      logout: async () => this.logout(window.api.logoutGOG())
+    },
+    amazon: {
+      login: async (data: NileRegisterData) =>
+        this.login('amazon', window.api.authAmazon(data), ({ user }) => ({
+          user_id: user?.user_id,
+          username: user?.name
+        })),
+      logout: async () => this.logout(window.api.logoutAmazon())
+    },
+    zoom: {
+      login: async (url: string) =>
+        this.login('zoom', this.authZoom(url), ({ username }) => ({
+          username
+        })),
+      logout: async () => this.logout(window.api.logoutZoom())
+    },
+    itchio: {
+      login: async (data: ItchioRegisterData) =>
+        this.login('itchio', window.api.authItchio(data), ({ user }) => ({
+          username: user?.username
+        })),
+      loginWithOAuthCode: async (data: ItchioOAuthCodeData) =>
+        this.login('itchio', window.api.authItchioOAuth(data), ({ user }) => ({
+          username: user?.username
+        })),
+      logout: async () => this.logout(window.api.logoutItchio())
+    },
+    steam: {
+      login: this.steamLogin,
+      loginQr: this.steamLoginQr,
+      logoutUser: this.logoutSteamUser
+    },
+    humbleBundle: {
+      login: async () =>
+        this.login(
+          'humbleBundle',
+          window.api.authHumbleBundle(),
+          ({ data }) => ({ ...data })
+        ),
+      logout: async () => this.logout(window.api.logoutHumble())
+    }
   }
 
   updateGameOverrides = (overrides: Record<string, GameOverride>) => {
@@ -916,7 +890,7 @@ class GlobalState extends PureComponent<Props> {
 
   applyPushedGames = () => {
     // They come without the name and covers the user chose
-    const games = applyGameOverrides([...this.pushedGames.values()])
+    const games = withOverrides([...this.pushedGames.values()])
     this.pushedGames.clear()
     this.pushTimer = undefined
 
@@ -1071,8 +1045,6 @@ class GlobalState extends PureComponent<Props> {
 
   async componentDidMount() {
     this.listen()
-    this.setPrimaryFontFamily(this.state.primaryFontFamily, false)
-    this.setSecondaryFontFamily(this.state.secondaryFontFamily, false)
     window.api
       .getConnectivityStatus()
       .then((connectivity) => this.setState({ connectivity }))
@@ -1091,27 +1063,26 @@ class GlobalState extends PureComponent<Props> {
 
     // Accounts which are logged in, and how to refresh what is known of them
     const checks: (() => Promise<unknown>)[] = []
-    if (humbleBundleConfigStore.has('userData')) {
-      checks.push(window.api.getHumbleBundleUserInfo)
+    const check = (hasAccount: boolean, getUser: () => Promise<unknown>) => {
+      if (hasAccount) checks.push(getUser)
     }
-    if (configStore.has('userInfo')) checks.push(window.api.getUserInfo)
-    if (gogConfigStore.has('userData')) checks.push(async () => undefined)
-    if (nileConfigStore.has('userData')) {
-      checks.push(window.api.getAmazonUserInfo)
-    }
-    if (zoomConfigStore.get('isLoggedIn', false)) {
-      checks.push(window.api.getZoomUserInfo)
-    }
-    if (itchioConfigStore.has('userData')) {
-      // Re-establish butlerd session and refresh cached profile data
-      checks.push(window.api.getItchioUserInfo)
-    }
-    if (steamSupported && steamConfigStore.get('isLoggedIn', false)) {
-      checks.push(async () => {
+    check(
+      humbleBundleConfigStore.has('userData'),
+      window.api.getHumbleBundleUserInfo
+    )
+    check(configStore.has('userInfo'), window.api.getUserInfo)
+    check(gogConfigStore.has('userData'), async () => undefined)
+    check(nileConfigStore.has('userData'), window.api.getAmazonUserInfo)
+    check(zoomConfigStore.get('isLoggedIn', false), window.api.getZoomUserInfo)
+    // Also starts its helper again
+    check(itchioConfigStore.has('userData'), window.api.getItchioUserInfo)
+    check(
+      steamSupported && steamConfigStore.get('isLoggedIn', false),
+      async () => {
         const user = await window.api.getSteamUserInfo()
         this.updateSteam({ username: user?.username })
-      })
-    }
+      }
+    )
     await Promise.all(checks.map(this.checkAccount))
 
     // Not when the window comes back, only the interface was ended meanwhile
@@ -1192,67 +1163,31 @@ class GlobalState extends PureComponent<Props> {
   }
 
   render() {
-    const {
-      language,
-      epic,
-      gog,
-      amazon,
-      zoom,
-      itchio,
-      steam,
-      humbleBundle,
-      favouriteGames,
-      customCategories,
-      hiddenGames,
-      shownGames,
-      libraryStatus
-    } = this.state
+    const { language, steam, libraryStatus } = this.state
     const isRTL = RTL_LANGUAGES.includes(language)
 
     const installingEpicGame = libraryStatus.some(
       (game) => game.status === 'installing' && game.runner === 'legendary'
     )
 
+    // With what can be done with its account
+    const store = <K extends keyof typeof this.accounts>(
+      key: K,
+      state = this.state[key]
+    ) => this.keep(key, { ...state, ...this.accounts[key] })
     const stores = {
-      epic: this.keep('epic', {
-        ...epic,
-        login: this.epicLogin,
-        logout: this.epicLogout
-      }),
-      gog: this.keep('gog', {
-        ...gog,
-        login: this.gogLogin,
-        logout: this.gogLogout
-      }),
-      amazon: this.keep('amazon', {
-        ...amazon,
-        login: this.amazonLogin,
-        logout: this.amazonLogout
-      }),
-      zoom: this.keep('zoom', {
-        ...zoom,
-        login: this.zoomLogin,
-        logout: this.zoomLogout
-      }),
-      itchio: this.keep('itchio', {
-        ...itchio,
-        login: this.itchioLogin,
-        loginWithOAuthCode: this.itchioOAuthLogin,
-        logout: this.itchioLogout
-      }),
-      steam: this.keep('steam', {
-        ...(steam.enabled
+      epic: store('epic'),
+      gog: store('gog'),
+      amazon: store('amazon'),
+      zoom: store('zoom'),
+      itchio: store('itchio'),
+      steam: store(
+        'steam',
+        steam.enabled
           ? steam
-          : { library: NO_GAMES, enabled: false, users: steam.users }),
-        login: this.steamLogin,
-        loginQr: this.steamLoginQr,
-        logoutUser: this.logoutSteamUser
-      }),
-      humbleBundle: this.keep('humbleBundle', {
-        ...humbleBundle,
-        login: this.humbleLogin,
-        logout: this.humbleLogout
-      })
+          : { ...steam, library: NO_GAMES, username: undefined }
+      ),
+      humbleBundle: store('humbleBundle')
     }
 
     return (
@@ -1278,18 +1213,18 @@ class GlobalState extends PureComponent<Props> {
           refreshLibrary: this.refreshLibrary,
           checkGames: this.checkGames,
           hiddenGames: this.keep('hiddenGames', {
-            list: hiddenGames,
-            shown: shownGames,
+            list: this.state.hiddenGames,
+            shown: this.state.shownGames,
             add: this.hideGame,
             remove: this.unhideGame
           }),
           favouriteGames: this.keep('favouriteGames', {
-            list: favouriteGames,
+            list: this.state.favouriteGames,
             add: this.addGameToFavourites,
             remove: this.removeGameFromFavourites
           }),
           customCategories: this.keep('customCategories', {
-            list: customCategories,
+            list: this.state.customCategories,
             listCategories: this.getCustomCategories,
             addToGame: this.addGameToCustomCategory,
             removeFromGame: this.removeGameFromCustomCategory,

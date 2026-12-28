@@ -130,8 +130,8 @@ export interface ContextType {
   setTitlesAlwaysVisible: (value: boolean) => void
   activeController: string
   connectivity: { status: ConnectivityStatus; retryIn: number }
-  setSecondaryFontFamily: (newFontFamily: string, saveToFile?: boolean) => void
-  setPrimaryFontFamily: (newFontFamily: string, saveToFile?: boolean) => void
+  setSecondaryFontFamily: (newFontFamily: string) => void
+  setPrimaryFontFamily: (newFontFamily: string) => void
   dialogModalOptions: DialogModalOptions
   showDialogModal: (options: DialogModalOptions) => void
   showResetDialog: () => void
@@ -204,18 +204,7 @@ export interface SettingsContextType {
   isLinuxNative: boolean
 }
 
-export interface StoresFilters {
-  legendary: boolean
-  gog: boolean
-  nile: boolean
-  sideload: boolean
-  zoom: boolean
-  itchio: boolean
-  steam: boolean
-  'humble-bundle': boolean
-  ea: boolean
-  ubisoft: boolean
-}
+export type StoresFilters = Record<Runner, boolean>
 
 export interface PlatformsFilters {
   win: boolean

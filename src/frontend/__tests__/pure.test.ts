@@ -739,7 +739,7 @@ describe('games settings search entries', () => {
     )
     expect(linuxEntries).toContainEqual(
       expect.objectContaining({
-        id: 'gamescopeHDRToggle',
+        id: 'enableHDR',
         tab: 'games_settings',
         panel: 'gamescope',
         title: 'Enable HDR'
