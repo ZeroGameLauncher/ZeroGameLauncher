@@ -26,11 +26,8 @@ export const addRecentGame = (game: GameInfo) => {
 
 export const removeRecentGame = (appName: string) => {
   const games = getRecentGames()
-
-  if (games.length) {
-    const updatedList = games.filter((a) => a.appName && a.appName !== appName)
-    setRecentGames(updatedList)
-  }
+  if (!games.length) return
+  setRecentGames(games.filter((a) => a.appName && a.appName !== appName))
 }
 
 /** Hide Steam games while logged out. */

@@ -1,4 +1,10 @@
-import type { GameInfo, GameSettings, InstallPlatform, Runner } from './types'
+import type {
+  GameInfo,
+  GameSettings,
+  InstallPlatform,
+  Runner,
+  TagSize
+} from './types'
 
 export const REPO_URL = 'https://github.com/ZeroGameLauncher/ZeroGameLauncher'
 export const COPYRIGHT =
@@ -151,3 +157,9 @@ export type ExternalRunner = 'ea' | 'ubisoft'
 /** The launcher of these stores installs, updates and removes the games */
 export const isExternal = (runner?: Runner) =>
   runner === 'ea' || runner === 'ubisoft'
+
+/** The size of the chosen optional parts of an Epic game */
+export const sumTagSizes = (chosen: string[] = [], sizes: TagSize[] = []) =>
+  sizes
+    .filter(({ tag }) => chosen.includes(tag))
+    .reduce((sum, { size }) => sum + size, 0)

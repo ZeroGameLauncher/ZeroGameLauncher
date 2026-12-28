@@ -1,11 +1,15 @@
 import JSON5 from 'json5'
 import { LogPrefix, logDebug, logError, logInfo } from 'backend/logger'
-import { CallRunnerOptions, ExecResult, GameInfo } from 'common/types'
+import {
+  CallRunnerOptions,
+  ExecResult,
+  GameInfo,
+  InstallInfo
+} from 'common/types'
 import {
   FuelSchema,
   NileGameDownloadInfo,
   NileGameInfo,
-  NileInstallInfo,
   NileInstallMetadataInfo
 } from 'common/types/nile'
 import { existsSync, readFileSync, writeFileSync } from 'graceful-fs'
@@ -220,12 +224,11 @@ export default class NileLibraryManager implements LibraryManager {
    * Get game info for a particular game.
    *
    * @param appName The AppName of the game you want the info of
-   * @param forceReload Discards game info in `library` and always reads info from metadata files
    * @returns GameInfo
    */
-  getGameInfo(appName: string, forceReload = false): GameInfo | undefined {
+  getGameInfo(appName: string): GameInfo | undefined {
     const loaded = this.library.get(appName)
-    if (loaded && !forceReload) return loaded
+    if (loaded) return loaded
 
     logInfo(['Loading', appName, 'from metadata files'], LogPrefix.Nile)
     this.refreshInstalled()
@@ -244,7 +247,7 @@ export default class NileLibraryManager implements LibraryManager {
   /**
    * Get game info for a particular game.
    */
-  async getInstallInfo(appName: string): Promise<NileInstallInfo> {
+  async getInstallInfo(appName: string): Promise<InstallInfo> {
     const cache = installStore.get(appName)
     if (cache) {
       logDebug('Using cached install info', LogPrefix.Nile)
@@ -252,13 +255,10 @@ export default class NileLibraryManager implements LibraryManager {
     }
 
     logInfo('Getting more details', LogPrefix.Nile)
-    this.refreshInstalled()
-
     const game = this.library.get(appName)
     if (!game) {
       logError(['Could not find game with id', appName], LogPrefix.Nile)
     }
-    const metadata = this.installedGames.get(appName)
     let download_size = 0
     if (game) {
       const { stdout } = await this.runRunnerCommand(
@@ -269,21 +269,8 @@ export default class NileLibraryManager implements LibraryManager {
       download_size = info.download_size
     }
 
-    const installInfo: NileInstallInfo = {
-      game: {
-        id: game ? appName : '',
-        path: '',
-        version: '',
-        launch_options: [],
-        owned_dlc: [],
-        app_name: game?.app_name ?? '',
-        cloud_saves_supported: false,
-        external_activation: '',
-        is_dlc: false,
-        platform_versions: { Windows: metadata?.version ?? '' },
-        title: game?.title ?? '',
-        ...metadata
-      },
+    const installInfo: InstallInfo = {
+      game: { owned_dlc: [] },
       manifest: { download_size, disk_size: download_size }
     }
     if (game) installStore.set(appName, installInfo)

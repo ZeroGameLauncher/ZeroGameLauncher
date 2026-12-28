@@ -62,8 +62,6 @@ interface Texts {
 interface Options {
   // Value of a setting which was never changed
   initial?: boolean
-  // The switch shows the opposite of the setting
-  inverted?: boolean
   // Leaves the switch out
   when?: (state: State) => boolean
   // Shows the switch as off, and disabled
@@ -91,7 +89,7 @@ const toggle = (
   options: Options = {}
 ) =>
   function SettingToggle() {
-    const { initial = false, inverted, confirm, work, after, More } = options
+    const { initial = false, confirm, work, after, More } = options
     const { t } = useTranslation()
     const context = useContext(ContextProvider)
     const settings = useContext(SettingsContext)
@@ -149,7 +147,7 @@ const toggle = (
       <>
         <ToggleSwitch
           htmlId={htmlId}
-          value={!isOff && value !== Boolean(inverted)}
+          value={!isOff && value}
           handleChange={handleChange}
           title={(busy && busyTitle) || title}
           fading={busy}

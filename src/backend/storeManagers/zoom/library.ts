@@ -3,13 +3,12 @@ import { availablePlatforms } from 'common/utils'
 import { findGameInfo, logGamesList } from '../storeManagerCommon/games'
 import { sendFrontendMessage } from '../../ipc'
 import { ZoomUser } from './user'
-import { GameInfo, InstalledInfo, ExecResult } from 'common/types'
+import { ExecResult, GameInfo, InstalledInfo, InstallInfo } from 'common/types'
 import {
   ZoomGameInfo,
   ZoomLibraryResponse,
   ZoomDownloadFile,
-  ZoomFilesResponse,
-  ZoomInstallInfo
+  ZoomFilesResponse
 } from 'common/types/zoom'
 import ZoomGame from './games'
 
@@ -145,7 +144,7 @@ export default class ZoomLibraryManager implements LibraryManager {
   async getInstallInfo(
     appName: string,
     installPlatform = 'windows'
-  ): Promise<ZoomInstallInfo | undefined> {
+  ): Promise<InstallInfo | undefined> {
     logInfo(
       `Getting install info for ${appName} on ${installPlatform}`,
       LogPrefix.Zoom
@@ -177,26 +176,8 @@ export default class ZoomLibraryManager implements LibraryManager {
       const storedIds = this.getInstalledFileIds(appName, installPlatform)
 
       return {
-        game: {
-          app_name: appName,
-          title: gameData.title,
-          owned_dlc: [],
-          version: 'N/A',
-          launch_options: [],
-          branches: [],
-          buildId: 'N/A'
-        },
-        manifest: {
-          disk_size: sizeInBytes,
-          download_size: sizeInBytes,
-          app_name: appName,
-          languages: [],
-          versionEtag: '',
-          dependencies: [],
-          perLangSize: {
-            '*': { download_size: sizeInBytes, disk_size: sizeInBytes }
-          }
-        },
+        game: { owned_dlc: [] },
+        manifest: { download_size: sizeInBytes, disk_size: sizeInBytes },
         files,
         installedFileIds: storedIds?.filter((id) => knownIds.has(id))
       }

@@ -1,5 +1,3 @@
-import type { GogInstallInfo } from './gog'
-
 export type ZoomInstallPlatform = 'windows' | 'linux'
 
 export interface ZoomCredentials {
@@ -37,12 +35,4 @@ export interface ZoomFilesResponse {
   soundtrack: ZoomDownloadFile[]
   windows?: ZoomDownloadFile[]
   linux?: ZoomDownloadFile[]
-}
-
-export interface ZoomInstallInfo extends GogInstallInfo {
-  files?: {
-    game: ZoomDownloadFile[]
-    extras: ZoomDownloadFile[]
-  }
-  installedFileIds?: string[]
 }

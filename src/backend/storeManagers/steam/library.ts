@@ -29,8 +29,8 @@ import {
   aureliaBinaryStamp,
   runAurelia,
   runAureliaCommand,
-  getSteamLibraryPath,
-  getSteamInstallLibraries
+  getSteamInstallLibraries,
+  getSteamLibraryPath
 } from './aurelia'
 import {
   aureliaPlatform,
@@ -45,7 +45,7 @@ import {
   reportSteamRunning
 } from './utils'
 import type { SteamInstallLibrary } from 'common/types/steam'
-import { join } from 'path'
+
 import SteamGame from './games'
 import { dryRunLanguages, dryRunDlcs } from './helpers'
 import { withLinuxRuntimeEvents } from './linux_runtime'
@@ -336,7 +336,6 @@ export default class SteamLibraryManager implements LibraryManager {
       return cache
     }
 
-    const game = this.getGameInfo(appName)
     return steamCall<InstallInfo | undefined>(
       async () => {
         // PICS size estimate, no files fetched.
@@ -347,12 +346,6 @@ export default class SteamLibraryManager implements LibraryManager {
           ...platformArgs(platform)
         ])
 
-        const launchOptions = await this.fetchLaunchOptions(appName, platform)
-        const libraryPath = await getSteamLibraryPath()
-        const installPath = libraryPath
-          ? join(libraryPath, 'steamapps', 'common')
-          : ''
-
         const info: SteamInstallInfo = {
           manifest: {
             download_size: dryRun.download_size,
@@ -361,17 +354,8 @@ export default class SteamLibraryManager implements LibraryManager {
             ...dryRunLanguages(dryRun)
           },
           game: {
-            id: appName,
-            version: '',
-            path: installPath,
-            app_name: appName,
-            cloud_saves_supported: false,
-            external_activation: '',
-            is_dlc: false,
-            launch_options: launchOptions,
             owned_dlc: dryRunDlcs(dryRun),
-            platform_versions: {},
-            title: game?.title ?? appName
+            path: await getSteamLibraryPath()
           },
           aurelia: stamp
         }

@@ -1,29 +1,3 @@
-import { LaunchOption } from 'common/types'
-
-interface GameManifest {
-  download_size: number
-  disk_size: number
-}
-
-interface DLCInfo {
-  app_name: string
-  title: string
-}
-
-interface GameInstallInfo {
-  id: string
-  version: string
-  path: string
-  app_name: string
-  cloud_saves_supported: boolean
-  external_activation: string
-  is_dlc: boolean
-  launch_options: Array<LaunchOption>
-  owned_dlc: Array<DLCInfo>
-  platform_versions: Record<NileInstallPlatform, string>
-  title: string
-}
-
 export interface NileInstallMetadataInfo {
   id: string
   version: string
@@ -31,16 +5,10 @@ export interface NileInstallMetadataInfo {
   size?: number
 }
 
-export interface NileInstallInfo {
-  manifest: GameManifest
-  game: GameInstallInfo
-}
-
 // Amazon Games only supports Windows games
 export type NileInstallPlatform = 'Windows'
 
 export interface NileGameInfo {
-  id: string
   product: NileGameProduct
 }
 
@@ -59,8 +27,6 @@ interface NileGameProductDetails {
     developer: string
     genres: string[]
     logoUrl: string
-    pegiRating: string
-    publisher: string
     releaseDate: string
     screenshots: string[]
     shortDescription: string
@@ -74,10 +40,6 @@ interface FuelPostInstall {
 
 export interface FuelSchema {
   PostInstall?: FuelPostInstall[]
-  Main: {
-    Command: string
-    Args: string[]
-  }
 }
 
 export interface NileUserData {

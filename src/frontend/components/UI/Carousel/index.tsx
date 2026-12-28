@@ -6,7 +6,6 @@ import Button from '../Button'
 import CachedImage from '../CachedImage'
 import { Icon } from '../basics'
 import FullscreenViewer from './FullscreenViewer'
-import { resolveThumbnailSource } from './thumbnail'
 
 export interface CarouselImage {
   src: string
@@ -18,18 +17,25 @@ export interface CarouselImage {
 interface CarouselProps {
   images: CarouselImage[]
   label: string
-  autoplayInterval?: number
   badge?: ReactNode
   placeholder?: ReactNode
   className?: string
 }
 
-const DEFAULT_AUTOPLAY_INTERVAL = 6000
+const AUTOPLAY_INTERVAL = 6000
+
+/**
+ * Some stores send no thumbnail, or one that does not exist anymore. The full
+ * screenshot is a better fallback than the placeholder.
+ */
+export const resolveThumbnailSource = (
+  { src, thumbnail }: Pick<CarouselImage, 'src' | 'thumbnail'>,
+  failedSources: ReadonlySet<string>
+) => (thumbnail && !failedSources.has(thumbnail) ? thumbnail : src)
 
 const Carousel = ({
   images,
   label,
-  autoplayInterval = DEFAULT_AUTOPLAY_INTERVAL,
   badge,
   placeholder,
   className
@@ -37,7 +43,6 @@ const Carousel = ({
   const { t } = useTranslation()
   const total = images.length
   const hasMany = total > 1
-  const canAutoplay = hasMany && autoplayInterval > 0
 
   const [current, setCurrent] = useState(0)
   const [isPausedByUser, setIsPausedByUser] = useState(false)
@@ -51,7 +56,7 @@ const Carousel = ({
   const lastInputRef = useRef<'keyboard' | 'pointer'>('pointer')
 
   const activeIndex = current < total ? current : 0
-  const isPlaying = canAutoplay && !isPausedByUser
+  const isPlaying = hasMany && !isPausedByUser
   const isRotating = isPlaying && !hasKeyboardFocus && !isFullscreen
 
   useEffect(() => {
@@ -73,10 +78,10 @@ const Carousel = ({
     if (!isRotating) return
     const timer = window.setTimeout(
       () => setCurrent((index) => (index + 1) % total),
-      autoplayInterval
+      AUTOPLAY_INTERVAL
     )
     return () => window.clearTimeout(timer)
-  }, [isRotating, activeIndex, total, autoplayInterval])
+  }, [isRotating, activeIndex, total])
 
   useEffect(() => {
     const list = thumbnailsRef.current
@@ -164,7 +169,7 @@ const Carousel = ({
     >
       <div className="Carousel__stage">
         {badge && <div className="Carousel__badge">{badge}</div>}
-        {(canZoom || canAutoplay) && (
+        {(canZoom || hasMany) && (
           <div className="Carousel__controls">
             {canZoom && (
               <Button
@@ -177,7 +182,7 @@ const Carousel = ({
                 icon={<Icon glyph={Maximize2} size="sm" />}
               />
             )}
-            {canAutoplay && (
+            {hasMany && (
               <Button
                 variant="ghost"
                 size="sm"

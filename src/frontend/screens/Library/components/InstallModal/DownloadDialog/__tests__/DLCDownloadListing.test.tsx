@@ -2,7 +2,7 @@
  * @jest-environment jsdom
  */
 import { fireEvent, render, screen } from '@testing-library/react'
-import { DLCInfo } from 'common/types/legendary'
+import type { DLCInfo } from 'common/types'
 import { DLCDownloadListing } from '../DLCDownloadListing'
 
 const dlcs = [

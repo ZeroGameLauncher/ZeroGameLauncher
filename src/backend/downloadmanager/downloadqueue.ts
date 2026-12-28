@@ -1,3 +1,4 @@
+import { sumTagSizes } from 'common/utils'
 import { libraryManagerMap } from 'backend/storeManagers'
 import { TypeCheckedStoreBackend } from './../electron_store'
 import { logError, logInfo, LogPrefix, logWarning } from 'backend/logger'
@@ -324,24 +325,16 @@ export async function addToQueue(
         })
 
       const manifest = installInfo?.manifest
-      const tagSizes =
-        manifest && 'tag_download_size' in manifest
-          ? manifest.tag_download_size
-          : undefined
-      const taggedSize = (element.params.sdlList ?? []).reduce(
-        (sum, tag) =>
-          sum + (tagSizes?.find((tagged) => tagged.tag === tag)?.size ?? 0),
-        0
-      )
-      element.params.sizeBytes = taggedSize || manifest?.download_size
+      element.params.sizeBytes =
+        sumTagSizes(element.params.sdlList, manifest?.tag_download_size) ||
+        manifest?.download_size
 
       if (
         runner === 'gog' &&
         platformToInstall.toLowerCase() === 'windows' &&
-        manifest &&
-        'dependencies' in manifest
+        manifest
       ) {
-        const dependencies = (manifest.dependencies || []).filter((id) =>
+        const dependencies = (manifest.dependencies ?? []).filter((id) =>
           isRedistNeeded(id)
         )
         if (dependencies.length || !existsSync(gogRedistPath)) {

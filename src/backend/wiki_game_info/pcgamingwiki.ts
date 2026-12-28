@@ -17,7 +17,7 @@ const API_URL = `${PCGW_BASE_URL}/w/api.php`
 const GOG_REDIRECT_URL = `${PCGW_BASE_URL}/api/gog.php`
 
 type SearchResponse = {
-  query: { search: Array<{ pageid: string; title?: string }> }
+  query: { search: Array<{ pageid: string }> }
 }
 
 type ImageInfoResponse = {

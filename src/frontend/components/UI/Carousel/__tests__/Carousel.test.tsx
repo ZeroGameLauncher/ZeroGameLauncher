@@ -16,14 +16,7 @@ const twelveImages: CarouselImage[] = Array.from(
 const images = twelveImages.slice(0, 2)
 
 const renderCarousel = (props: Partial<ComponentProps<typeof Carousel>> = {}) =>
-  render(
-    <Carousel
-      images={images}
-      label="Screenshots"
-      autoplayInterval={0}
-      {...props}
-    />
-  )
+  render(<Carousel images={images} label="Screenshots" {...props} />)
 
 const openViewer = (carouselImages = images) => {
   renderCarousel({
@@ -154,9 +147,9 @@ describe('Carousel fullscreen viewer', () => {
   it('pauses autoplay while open and resumes from the same image', () => {
     jest.useFakeTimers()
     try {
-      renderCarousel({ autoplayInterval: 1000 })
+      renderCarousel()
 
-      act(() => jest.advanceTimersByTime(1000))
+      act(() => jest.advanceTimersByTime(6000))
       expect(screen.getByRole('group').getAttribute('aria-label')).toBe(
         '2 of 2'
       )
@@ -168,13 +161,13 @@ describe('Carousel fullscreen viewer', () => {
         screen.getByRole('button', { name: 'View image full screen' })
       )
 
-      act(() => jest.advanceTimersByTime(5000))
+      act(() => jest.advanceTimersByTime(20_000))
       expect(screen.getByRole('dialog').textContent).toContain('2 of 2')
 
       fireEvent.click(
         screen.getByRole('button', { name: 'Close full screen view' })
       )
-      act(() => jest.advanceTimersByTime(1000))
+      act(() => jest.advanceTimersByTime(6000))
 
       expect(screen.getByRole('group').getAttribute('aria-label')).toBe(
         '1 of 2'
@@ -222,10 +215,10 @@ describe('Carousel fullscreen viewer', () => {
   it('autoplay rotates through every image, not only the visible thumbnails', () => {
     jest.useFakeTimers()
     try {
-      renderCarousel({ images: twelveImages, autoplayInterval: 1000 })
+      renderCarousel({ images: twelveImages })
 
       for (let step = 0; step < 5; step++) {
-        act(() => jest.advanceTimersByTime(1000))
+        act(() => jest.advanceTimersByTime(6000))
       }
 
       expect(screen.getByRole('group').getAttribute('aria-label')).toBe(
@@ -233,7 +226,7 @@ describe('Carousel fullscreen viewer', () => {
       )
 
       for (let step = 0; step < 7; step++) {
-        act(() => jest.advanceTimersByTime(1000))
+        act(() => jest.advanceTimersByTime(6000))
       }
 
       expect(screen.getByRole('group').getAttribute('aria-label')).toBe(

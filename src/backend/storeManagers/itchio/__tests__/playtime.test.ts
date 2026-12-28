@@ -11,7 +11,6 @@ jest.mock('../electronStores', () => ({
   configStore: {
     get_nodefault: (key: string) => mockGetNodefault(key)
   },
-  installStore: { get: jest.fn(), set: jest.fn() },
   libraryStore: { get: () => [], set: jest.fn() }
 }))
 jest.mock('../user', () => ({

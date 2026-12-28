@@ -1,4 +1,3 @@
-import { SteamInstallInfo } from 'common/types/steam'
 import {
   ModalContent,
   ModalFooter,
@@ -11,7 +10,6 @@ import { GameLanguageSelector } from 'frontend/screens/Library/components/Instal
 import { useEffect, useState } from 'react'
 import { UpdateComponent } from 'frontend/components/UI'
 import { GameInfo, InstallInfo } from 'common/types'
-import { LegendaryInstallInfo } from 'common/types/legendary'
 import { useTranslation } from 'react-i18next'
 import DLCList from 'frontend/components/UI/DLCList'
 import GOGModifyInstallModal from './GOG'
@@ -28,7 +26,7 @@ function SteamModifyInstallModal({
   const { t } = useTranslation('gamepage')
   const { t: tr } = useTranslation()
   const platform = gameInfo.install.platform ?? 'Windows'
-  const [installInfo, setInstallInfo] = useState<SteamInstallInfo | null>()
+  const [installInfo, setInstallInfo] = useState<InstallInfo | null>()
   const [language, setLanguage] = useState('')
 
   useEffect(() => {
@@ -40,9 +38,8 @@ function SteamModifyInstallModal({
         platform
       ).catch(() => null)
       if (cancelled) return
-      const steamInfo = info as SteamInstallInfo | null
-      setInstallInfo(steamInfo)
-      const manifest = steamInfo?.manifest
+      setInstallInfo(info)
+      const manifest = info?.manifest
       setLanguage(
         manifest?.installed_language ?? manifest?.default_language ?? ''
       )
@@ -143,7 +140,7 @@ export default function ModifyInstallModal({
           {gameInfo.runner === 'legendary' && (
             <ModalContent>
               <DLCList
-                dlcs={(gameInstallInfo as LegendaryInstallInfo)?.game.owned_dlc}
+                dlcs={gameInstallInfo.game.owned_dlc}
                 runner="legendary"
                 mainAppInfo={gameInfo}
                 onClose={onClose}

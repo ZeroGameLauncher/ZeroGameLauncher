@@ -299,18 +299,16 @@ interface EmptyStateProps {
   glyph?: LucideIcon
   description?: ReactNode
   action?: ReactNode
-  className?: string
 }
 
 export function EmptyState({
   title,
   glyph,
   description,
-  action,
-  className
+  action
 }: EmptyStateProps) {
   return (
-    <div className={classNames('EmptyState', className)}>
+    <div className="EmptyState">
       {glyph && (
         <span className="EmptyState__icon">
           <Icon glyph={glyph} size="xl" />
@@ -450,7 +448,6 @@ export function NavList({
 interface SegmentedControlItem<T extends string> {
   value: T
   label: string
-  glyph?: LucideIcon
 }
 
 interface SegmentedControlProps<T extends string> {
@@ -487,7 +484,6 @@ export function SegmentedControl<T extends string>({
             })}
             onClick={() => onChange(item.value)}
           >
-            {item.glyph && <Icon glyph={item.glyph} size="sm" />}
             {item.label}
           </button>
         )
@@ -613,19 +609,19 @@ export function Table<T>({
   className
 }: TableProps<T>) {
   const cellClassName = (column: TableColumn<T>) =>
-    classNames(
-      'Table__cell',
-      `Table__cell--${column.align ?? 'start'}`,
-      column.className,
-      { 'Table__cell--collapse': column.collapseOnNarrow }
-    )
+    classNames(`Table__cell--${column.align ?? 'start'}`, column.className, {
+      'Table__cell--collapse': column.collapseOnNarrow
+    })
 
   const renderBody = () => {
     if (loading) {
       return Array.from({ length: loadingRows }, (_, index) => (
         <tr className="Table__row" key={`skeleton-${index}`}>
           {columns.map((column) => (
-            <td className={cellClassName(column)} key={column.key}>
+            <td
+              className={`Table__cell ${cellClassName(column)}`}
+              key={column.key}
+            >
               <div className="Table__cellInner">
                 <Skeleton height="14px" width="60%" />
               </div>
@@ -648,7 +644,10 @@ export function Table<T>({
     return rows.map((row) => (
       <tr key={rowKey(row)} className="Table__row">
         {columns.map((column) => (
-          <td className={cellClassName(column)} key={column.key}>
+          <td
+            className={`Table__cell ${cellClassName(column)}`}
+            key={column.key}
+          >
             <div className="Table__cellInner">{column.render(row)}</div>
           </td>
         ))}
@@ -671,12 +670,7 @@ export function Table<T>({
                 key={column.key}
                 scope="col"
                 style={column.width ? { width: column.width } : undefined}
-                className={classNames(
-                  'Table__headCell',
-                  `Table__cell--${column.align ?? 'start'}`,
-                  column.className,
-                  { 'Table__cell--collapse': column.collapseOnNarrow }
-                )}
+                className={`Table__headCell ${cellClassName(column)}`}
               >
                 {column.header}
               </th>

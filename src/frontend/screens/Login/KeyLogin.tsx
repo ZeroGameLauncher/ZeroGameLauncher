@@ -14,16 +14,14 @@ import ContextProvider from 'frontend/state/ContextProvider'
 export function LoginModal({
   title,
   onClose,
-  className,
   children
 }: {
   title: string
   onClose: () => void
-  className?: string
   children: ReactNode
 }) {
   return (
-    <Modal onClose={onClose} showCloseButton className={className}>
+    <Modal onClose={onClose} showCloseButton>
       <ModalHeader>{title}</ModalHeader>
       <ModalContent className="loginDialog">{children}</ModalContent>
     </Modal>

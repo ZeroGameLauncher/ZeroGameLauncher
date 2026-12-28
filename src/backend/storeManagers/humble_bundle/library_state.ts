@@ -344,28 +344,11 @@ export function getInstallInfo(
 ): InstallInfo | undefined {
   const download = getDownloadForApp(appName, toHumblePlatform(installPlatform))
   if (!download) return
-  const { item, struct } = download
-  const downloadSize = struct.fileSize || 0
+  const size = download.struct.fileSize || 0
 
   return {
-    manifest: {
-      download_size: downloadSize,
-      disk_size: downloadSize,
-      app_name: appName
-    },
-    game: {
-      id: appName,
-      version: struct.md5?.slice(0, 8) || '',
-      cloud_saves_supported: false,
-      external_activation: '',
-      app_name: appName,
-      is_dlc: false,
-      launch_options: [],
-      path: '',
-      owned_dlc: [],
-      platform_versions: { Windows: '' },
-      title: item.title
-    }
+    game: { owned_dlc: [] },
+    manifest: { download_size: size, disk_size: size }
   }
 }
 

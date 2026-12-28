@@ -612,24 +612,8 @@ export default class GOGLibraryManager implements LibraryManager {
       )
       if (res.stderr.includes("Game doesn't support content system api")) {
         return {
-          game: {
-            app_name: appName,
-            title: gameData.title,
-            launch_options: [],
-            owned_dlc: [],
-            version: '',
-            branches: [],
-            buildId: ''
-          },
-          manifest: {
-            app_name: appName,
-            disk_size: 0,
-            download_size: 0,
-            languages: [],
-            versionEtag: '',
-            dependencies: [],
-            perLangSize: { '*': { download_size: 0, disk_size: 0 } }
-          }
+          game: { owned_dlc: [], version: '', buildId: '' },
+          manifest: { download_size: 0, disk_size: 0, versionEtag: '' }
         }
       }
       return
@@ -708,15 +692,12 @@ export default class GOGLibraryManager implements LibraryManager {
 
     const info: GogInstallInfo = {
       game: {
-        app_name: appName,
-        title: gameData.title,
         owned_dlc: gogInfo.dlcs.map((dlc) => ({
           app_name: dlc.id,
           title: dlc.title,
           perLangSize: dlc.size
         })),
         version: gogInfo.versionName,
-        launch_options: [],
         branches: gogInfo.available_branches,
         buildId: gogInfo.buildId
       },
@@ -724,7 +705,6 @@ export default class GOGLibraryManager implements LibraryManager {
         download_size: gogInfo.download_size || sumSizes('download_size'),
         disk_size: gogInfo.disk_size || sumSizes('disk_size'),
         perLangSize: gogInfo.size,
-        app_name: appName,
         languages: gogInfo.languages,
         versionEtag: gogInfo.versionEtag,
         builds: gogInfo?.builds?.items,
@@ -937,13 +917,12 @@ export default class GOGLibraryManager implements LibraryManager {
    * Fetches data from gog about game
    * https://api.gog.com/v2/games
    * @param appName
-   * @param lang optional language (falls back to english if is not supported)
    * @returns plain API response
    */
-  async getGamesData(appName: string, lang?: string) {
+  async getGamesData(appName: string) {
     const response = await axiosClient
       .get(`https://api.gog.com/v2/games/${appName}`, {
-        params: { locale: lang || 'en-US' }
+        params: { locale: 'en-US' }
       })
       .catch(() => null)
     return response?.data ?? null

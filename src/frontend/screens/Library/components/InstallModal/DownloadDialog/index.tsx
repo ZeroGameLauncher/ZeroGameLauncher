@@ -1,3 +1,4 @@
+import { sumTagSizes } from 'common/utils'
 import {
   Download,
   HardDrive,
@@ -10,15 +11,11 @@ import {
   InstallProgress,
   InstallInfo,
   InstallPlatform,
+  InstallSize,
   Runner,
   WineInstallation
 } from 'common/types'
-import {
-  SelectiveDownload,
-  DLCInfo as LegendaryDLCInfo
-} from 'common/types/legendary'
-import { DLCInfo as GOGDLCInfo } from 'common/types/gog'
-import { ZoomInstallInfo } from 'common/types/zoom'
+import { SelectiveDownload } from 'common/types/legendary'
 import {
   canInstallZoomSelection,
   carryZoomSelection,
@@ -88,7 +85,6 @@ import {
 } from './installTabs'
 import { DLCDownloadListing } from './DLCDownloadListing'
 import {
-  SteamInstallDlcInfo,
   SteamInstallLibrary,
   SteamWindowsRuntimeStatus
 } from 'common/types/steam'
@@ -117,9 +113,6 @@ const storage: Storage = window.localStorage
 
 const HUMBLE_WIN_WARNING_KEY = 'humble-windows-install-warning-hidden'
 const NO_ZOOM_FILES: ZoomFileGroups = { game: [], extras: [] }
-
-type DLC = GOGDLCInfo | LegendaryDLCInfo | SteamInstallDlcInfo
-type Sizes = { download_size: number; disk_size: number }
 
 const getSdlKey = ({ tags }: SelectiveDownload) => tags?.join(',') ?? ''
 
@@ -187,23 +180,16 @@ export default function DownloadDialog({
   const [zoomRetryKey, setZoomRetryKey] = useState(0)
 
   const manifest = installInfo?.manifest
-  const game = installInfo && 'game' in installInfo ? installInfo.game : null
-  const DLCList: DLC[] = game?.owned_dlc ?? []
+  const DLCList = installInfo?.game.owned_dlc ?? []
   const languages = useMemo(
-    () =>
-      manifest && 'languages' in manifest
-        ? [...(manifest.languages ?? [])].sort()
-        : [],
+    () => [...(manifest?.languages ?? [])].sort(),
     [manifest]
   )
-  const languageLocales =
-    manifest && 'language_locales' in manifest
-      ? manifest.language_locales
-      : undefined
-  const branches = (game && 'branches' in game && game.branches) || []
+  const languageLocales = manifest?.language_locales
+  const branches = installInfo?.game.branches ?? []
   const gameBuilds = useMemo(
     () =>
-      ((manifest && 'builds' in manifest && manifest.builds) || [])
+      (manifest?.builds ?? [])
         .filter(
           (build) => (!branch && !build.branch) || build.branch === branch
         )
@@ -372,21 +358,16 @@ export default function DownloadDialog({
 
   const applyInstallInfo = (info: InstallInfo | null) => {
     setInstallInfo(info)
-    setDlcsToInstall(
-      info && 'game' in info
-        ? (info.game.owned_dlc ?? []).map(({ app_name }: DLC) => app_name)
-        : []
-    )
+    setDlcsToInstall(info?.game.owned_dlc.map(({ app_name }) => app_name) ?? [])
 
     const manifest = info?.manifest
-    if (manifest && 'languages' in manifest && manifest.languages?.length) {
+    if (manifest?.languages?.length) {
       const available = [...manifest.languages].sort()
       if (available.includes(installLanguage)) return
       // Steam: Aurelia's default goes first
       setInstallLanguage(
-        ('default_language' in manifest
-          ? manifest.default_language
-          : undefined) ?? getPreferredInstallLanguage(available, i18n.languages)
+        manifest.default_language ??
+          getPreferredInstallLanguage(available, i18n.languages)
       )
     } else if (isSteam) {
       // Older Aurelia lists no languages
@@ -417,8 +398,7 @@ export default function DownloadDialog({
 
         if (isZoom) {
           if (!info) throw new Error(`No install info for ${appName}`)
-          const { files = NO_ZOOM_FILES, installedFileIds } =
-            info as ZoomInstallInfo
+          const { files = NO_ZOOM_FILES, installedFileIds } = info
           setZoomFiles(files)
           setSelectedZoomFiles((previous) =>
             carryZoomSelection(files, previous, installedFileIds)
@@ -489,7 +469,7 @@ export default function DownloadDialog({
         await window.api.getSteamInstallLibraries(platformToInstall)
       setSteamLibraries(libraries)
       if (!libraries.length) return
-      const configuredPath = game && 'path' in game ? game.path : ''
+      const configuredPath = installInfo?.game.path ?? ''
       const preselected =
         libraries.find((lib) => configuredPath.startsWith(lib.path))?.path ??
         libraries.find((lib) => lib.source === 'windows')?.path ??
@@ -666,7 +646,7 @@ export default function DownloadDialog({
     }
   }, [installPath])
 
-  const sizes = useMemo<Sizes>(() => {
+  const sizes = useMemo<InstallSize>(() => {
     if (isZoom) {
       const { game, extras } = selectedZoomFileGroups(
         zoomFiles,
@@ -678,23 +658,18 @@ export default function DownloadDialog({
     if (!manifest) return { download_size: 0, disk_size: 0 }
 
     // Steam: base plus picked DLCs
-    if ('base' in manifest && manifest.base) {
-      return selectedInstallSize(
-        manifest.base,
-        DLCList as SteamInstallDlcInfo[],
-        dlcsToInstall
-      )
+    if (manifest.base) {
+      return selectedInstallSize(manifest.base, DLCList, dlcsToInstall)
     }
 
-    if ('perLangSize' in manifest && manifest.perLangSize) {
+    if (manifest.perLangSize) {
       const chosen = DLCList.filter(({ app_name }) =>
         dlcsToInstall.includes(app_name)
       )
-      const total = (key: keyof Sizes) =>
+      const total = (key: keyof InstallSize) =>
         [manifest, ...chosen].reduce((sum, part) => {
-          if (!('perLangSize' in part)) return sum
           const { [installLanguage]: language, '*': universal } =
-            part.perLangSize
+            part.perLangSize ?? {}
           return sum + (language?.[key] ?? 0) + (universal?.[key] ?? 0)
         }, 0)
       return {
@@ -703,15 +678,13 @@ export default function DownloadDialog({
       }
     }
 
-    const tagged = (tags: { tag: string; size: number }[] | undefined) =>
-      (tags ?? [])
-        .filter(({ tag }) => sdlList.includes(tag))
-        .reduce((sum, { size }) => sum + size, 0)
-    const withTags = 'tag_disk_size' in manifest ? manifest : undefined
     return {
       download_size:
-        tagged(withTags?.tag_download_size) || (manifest.download_size ?? 0),
-      disk_size: tagged(withTags?.tag_disk_size) || (manifest.disk_size ?? 0)
+        sumTagSizes(sdlList, manifest.tag_download_size) ||
+        (manifest.download_size ?? 0),
+      disk_size:
+        sumTagSizes(sdlList, manifest.tag_disk_size) ||
+        (manifest.disk_size ?? 0)
     }
   }, [
     installInfo,
@@ -725,9 +698,10 @@ export default function DownloadDialog({
 
   const dlcSizes = isSteam
     ? Object.fromEntries(
-        (DLCList as SteamInstallDlcInfo[])
-          .filter((dlc) => dlc.download_size)
-          .map((dlc) => [dlc.app_name, size(dlc.download_size!)])
+        DLCList.filter((dlc) => dlc.download_size).map((dlc) => [
+          dlc.app_name,
+          size(dlc.download_size!)
+        ])
       )
     : undefined
 

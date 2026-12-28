@@ -47,36 +47,28 @@ const SIZES: Record<IconSize, number> = {
   xl: 26
 }
 
-const DEFAULT_STROKE = 1.75
-
 interface IconProps {
   glyph: LucideIcon
   size?: IconSize
   strokeWidth?: number
   className?: string
-  label?: string
   fill?: string
-  fillOpacity?: number
 }
 
 export function Icon({
   glyph: Glyph,
   size = 'lg',
-  strokeWidth,
+  strokeWidth = 1.75,
   className,
-  label,
-  fill = 'none',
-  fillOpacity
+  fill = 'none'
 }: IconProps) {
   return (
     <Glyph
       className={className}
       size={SIZES[size]}
-      strokeWidth={strokeWidth ?? DEFAULT_STROKE}
+      strokeWidth={strokeWidth}
       fill={fill}
-      {...(fillOpacity === undefined ? {} : { fillOpacity })}
-      aria-hidden={label ? undefined : true}
-      aria-label={label}
+      aria-hidden
     />
   )
 }
@@ -657,15 +649,12 @@ export function TextWithProgress({ text, onClick }: TextWithProgressProps) {
   )
 }
 
-type MenuItemTone = 'default' | 'danger'
-
 interface MenuItemProps {
   children: ReactNode
   glyph?: LucideIcon
   icon?: ReactNode
-  tone?: MenuItemTone
+  tone?: 'default' | 'danger'
   disabled?: boolean
-  className?: string
   onClick?: () => void
 }
 
@@ -675,7 +664,6 @@ export function MenuItem({
   icon,
   tone = 'default',
   disabled = false,
-  className,
   onClick
 }: MenuItemProps) {
   return (
@@ -684,7 +672,7 @@ export function MenuItem({
       role="menuitem"
       disabled={disabled}
       onClick={onClick}
-      className={classNames('MenuItem', `MenuItem--${tone}`, className)}
+      className={`MenuItem MenuItem--${tone}`}
     >
       <span className="MenuItem__icon">
         {glyph ? <Icon glyph={glyph} size="md" /> : icon}
@@ -709,21 +697,9 @@ function toneFor(value?: string | null) {
   return 'mid'
 }
 
-export function ScoreValue({
-  value,
-  className
-}: {
-  value?: string | null
-  className?: string
-}) {
+export function ScoreValue({ value }: { value?: string | null }) {
   return (
-    <span
-      className={classNames(
-        'Score__value',
-        `Score__value--${toneFor(value)}`,
-        className
-      )}
-    >
+    <span className={`Score__value Score__value--${toneFor(value)}`}>
       {value ?? '?'}
     </span>
   )

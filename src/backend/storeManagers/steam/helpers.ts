@@ -1,9 +1,7 @@
+import type { DLCInfo } from 'common/types'
 import { tmpdir } from 'os'
 import { join } from 'path'
-import type {
-  SteamInstallDlcInfo,
-  SteamInstallLanguages
-} from 'common/types/steam'
+import type { SteamInstallLanguages } from 'common/types/steam'
 import type { AureliaDryRunResponse } from './aurelia_types'
 
 /** Aurelia's Windows marker: temp, pipe-named. */
@@ -28,7 +26,7 @@ export function syncDirectionFromArg(arg: string): 'up' | 'down' | undefined {
 // Owned DLCs the install can pick
 export function dryRunDlcs(
   dryRun: Pick<AureliaDryRunResponse, 'dlcs'>
-): SteamInstallDlcInfo[] {
+): DLCInfo[] {
   return (dryRun.dlcs ?? [])
     .filter((dlc) => dlc.owned !== false)
     .map((dlc) => ({

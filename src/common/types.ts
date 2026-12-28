@@ -1,28 +1,23 @@
 import type LogWriter from 'backend/logger/log_writer'
 import type { GamePrograms } from 'backend/running_game'
 import {
+  BuildItem,
   GOGCloudSavesLocation,
-  GogInstallInfo,
   GogInstallPlatform
 } from './types/gog'
-import {
-  LegendaryInstallPlatform,
-  GameMetadataInner,
-  LegendaryInstallInfo
-} from './types/legendary'
-import { NileInstallInfo, NileInstallPlatform } from './types/nile'
+import { LegendaryInstallPlatform, GameMetadataInner } from './types/legendary'
+import { NileInstallPlatform } from './types/nile'
 import {
   ItchioGameClassification,
   ItchioGameSource,
-  ItchioGameStatus,
-  ItchioInstallInfo
+  ItchioGameStatus
 } from './types/itchio'
 import type { DisplayUnits } from './format'
 import type { FreeGameStore } from './types/discounts'
-import { ZoomInstallPlatform, ZoomInstallInfo } from './types/zoom'
+import { ZoomDownloadFile, ZoomInstallPlatform } from './types/zoom'
 import {
   SteamDrmInfo,
-  SteamInstallInfo,
+  SteamInstallLanguages,
   SteamLinuxRuntimeChoice
 } from './types/steam'
 import { TitleBarOverlay } from 'electron'
@@ -987,13 +982,46 @@ export interface GameScopeSettings {
   additionalOptions: string
 }
 
-export type InstallInfo =
-  | LegendaryInstallInfo
-  | GogInstallInfo
-  | NileInstallInfo
-  | ZoomInstallInfo
-  | ItchioInstallInfo
-  | SteamInstallInfo
+export interface InstallSize {
+  download_size: number
+  disk_size: number
+}
+
+/** The part for all languages is `*` */
+export type PerLanguageSize = Record<string, InstallSize | undefined>
+
+export interface DLCInfo extends Partial<InstallSize> {
+  app_name: string
+  title: string
+  perLangSize?: PerLanguageSize
+}
+
+export interface TagSize {
+  tag: string
+  size: number
+}
+
+/** What a game needs and offers before its install. Optional: some stores */
+export interface InstallInfo {
+  game: {
+    owned_dlc: DLCInfo[]
+    branches?: (string | null)[]
+    // Folder of the default library of Steam
+    path?: string
+  }
+  manifest: InstallSize & {
+    // Without DLCs
+    base?: InstallSize
+    perLangSize?: PerLanguageSize
+    tag_disk_size?: TagSize[]
+    tag_download_size?: TagSize[]
+    builds?: BuildItem[]
+    // Redistributables
+    dependencies?: string[]
+  } & Partial<SteamInstallLanguages>
+  files?: { game: ZoomDownloadFile[]; extras: ZoomDownloadFile[] }
+  installedFileIds?: string[]
+}
 
 export interface KnownFixesInfo {
   title: string

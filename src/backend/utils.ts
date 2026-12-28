@@ -166,9 +166,7 @@ export async function getWineFromProton(
   return { wineVersion, winePrefix }
 }
 
-export async function isEpicServiceOffline(
-  type: 'Epic Games Store' | 'Fortnite' | 'Rocket League' = 'Epic Games Store'
-) {
+export async function isEpicServiceOffline() {
   if (!isOnline()) return true
 
   const epicStatusApi = 'https://status.epicgames.com/api/v2/components.json'
@@ -178,11 +176,13 @@ export async function isEpicServiceOffline(
       components: { name: string; status: string }[]
     }>(epicStatusApi)
 
-    const component = data.components.find(({ name }) => name === type)
+    const component = data.components.find(
+      ({ name }) => name === 'Epic Games Store'
+    )
     if (component?.status !== 'major_outage') return false
 
     new Notification({
-      title: `${type} ${t('epic.offline-notification-title')}`,
+      title: `Epic Games Store ${t('epic.offline-notification-title')}`,
       body: t('epic.offline-notification-body')
     }).show()
     return true

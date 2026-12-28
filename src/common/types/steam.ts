@@ -1,4 +1,4 @@
-import { LaunchOption } from 'common/types'
+import type { InstallInfo } from 'common/types'
 
 export interface SteamLoginData {
   username: string
@@ -91,39 +91,7 @@ export interface SteamInstallLanguages {
   language_locales: Record<string, string>
 }
 
-interface SteamInstallSize {
-  download_size: number
-  disk_size: number
-}
-
-interface SteamInstallManifest
-  extends Partial<SteamInstallLanguages>, SteamInstallSize {
-  // Without DLCs, set when Aurelia lists them
-  base?: SteamInstallSize
-}
-
-export interface SteamInstallDlcInfo extends Partial<SteamInstallSize> {
-  app_name: string
-  title: string
-}
-
-interface SteamGameInstallInfo {
-  id: string
-  version: string
-  path: string
-  app_name: string
-  cloud_saves_supported: boolean
-  external_activation: string
-  is_dlc: boolean
-  launch_options: Array<LaunchOption>
-  owned_dlc: Array<SteamInstallDlcInfo>
-  platform_versions: Record<string, string>
-  title: string
-}
-
-export interface SteamInstallInfo {
-  manifest: SteamInstallManifest
-  game: SteamGameInstallInfo
+export interface SteamInstallInfo extends InstallInfo {
   /** Aurelia binary that produced this info */
   aurelia?: string
 }

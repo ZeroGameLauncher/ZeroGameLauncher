@@ -1,9 +1,9 @@
 import CacheStore from 'backend/cache'
 import { TypeCheckedStoreBackend } from 'backend/electron_store'
 import { GameInfo } from 'common/types'
-import { NileInstallInfo } from 'common/types/nile'
+import type { InstallInfo } from 'common/types'
 
-export const installStore = new CacheStore<NileInstallInfo>('nile_install_info')
+export const installStore = new CacheStore<InstallInfo>('nile_install_info')
 export const libraryStore = new CacheStore<GameInfo[], 'library'>(
   'nile_library',
   null

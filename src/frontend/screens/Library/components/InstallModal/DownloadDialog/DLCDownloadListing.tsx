@@ -2,7 +2,7 @@ import React from 'react'
 import { ToggleSwitch } from 'frontend/components/UI/fields'
 import { SettingsCard } from 'frontend/components/UI/layout'
 import { useTranslation } from 'react-i18next'
-import { DLCInfo } from 'common/types/legendary'
+import type { DLCInfo } from 'common/types'
 import { DlcMasterState, getDlcMasterState, toggleAllDlcs } from './installTabs'
 
 interface Props {

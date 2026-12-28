@@ -66,9 +66,6 @@ jest.mock('../library', () => ({
     mockGame['is_installed'] = installed
   }
 }))
-jest.mock('../electronStores', () => ({
-  installStore: { set: () => undefined, delete: () => undefined }
-}))
 jest.mock('../screenshots', () => ({}))
 jest.mock('backend/ipc', () => ({ sendFrontendMessage: () => true }))
 jest.mock('backend/main_window', () => ({}))

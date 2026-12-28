@@ -56,7 +56,7 @@ const offeredProjects = (): [Type, ToolRelease][] =>
 // Refresh incompatible cached assets even if the release date is unchanged.
 function localVersionNeedsUpdate(
   localVersion: WineVersionInfo | undefined,
-  latestRelease: { published_at: string; tag: string }
+  latestRelease: { published_at: string }
 ) {
   if (!localVersion) return false
 

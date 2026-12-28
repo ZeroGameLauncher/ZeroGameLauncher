@@ -1,3 +1,5 @@
+import type { DLCInfo, InstallSize } from 'common/types'
+
 export type InstallTab = 'installation' | 'components' | 'dlcs' | 'wine'
 
 export type DlcMasterState = 'all' | 'partial' | 'none'
@@ -36,15 +38,10 @@ export function toggleAllDlcs(state: DlcMasterState, all: string[]): string[] {
   return state === 'all' ? [] : [...all]
 }
 
-interface InstallSize {
-  download_size: number
-  disk_size: number
-}
-
 // Base plus picked DLC sizes
 export function selectedInstallSize(
   base: InstallSize,
-  dlcs: Array<{ app_name: string } & Partial<InstallSize>>,
+  dlcs: DLCInfo[],
   selected: string[]
 ): InstallSize {
   return dlcs

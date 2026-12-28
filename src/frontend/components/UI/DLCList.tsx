@@ -1,6 +1,6 @@
 import { Download, LoaderCircle, Trash2, X } from 'lucide-react'
 import React, { useContext, useEffect, useState } from 'react'
-import { DLCInfo } from 'common/types/legendary'
+import type { DLCInfo } from 'common/types'
 import { useTranslation } from 'react-i18next'
 import { getGameInfo, getInstallInfo, size } from 'frontend/helpers'
 import { install } from 'frontend/helpers/library'

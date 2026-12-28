@@ -1,6 +1,5 @@
 import { CircleX, GripHorizontal } from 'lucide-react'
-import { GameInfo } from 'common/types'
-import { GogInstallInfo } from 'common/types/gog'
+import { GameInfo, InstallInfo } from 'common/types'
 import {
   InfoBox,
   ToggleSwitch,
@@ -32,8 +31,7 @@ export default function GOGModifyInstallModal({
   const { t, i18n } = useTranslation('gamepage')
   const { t: tr } = useTranslation()
   const isLinux = gameInfo.install.platform === 'linux'
-  const [gameInstallInfo, setGameInstallInfo] =
-    useState<GogInstallInfo | null>()
+  const [gameInstallInfo, setGameInstallInfo] = useState<InstallInfo | null>()
 
   const [installLanguage, setInstallLanguage] = useState<string>(
     gameInfo.install.language ?? 'en-US'
@@ -126,13 +124,13 @@ export default function GOGModifyInstallModal({
   useEffect(() => {
     let isCurrent = true
     const load = async () => {
-      const info = (await getInstallInfo(
+      const info = await getInstallInfo(
         gameInfo.app_name,
         'gog',
         gameInfo.install.platform || 'windows',
         undefined,
         branch
-      ).catch(() => null)) as GogInstallInfo | null
+      ).catch(() => null)
       if (!isCurrent) return
       if (!info) {
         // What is known from another branch stays

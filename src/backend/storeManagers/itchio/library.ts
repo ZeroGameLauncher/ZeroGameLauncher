@@ -1,9 +1,4 @@
-import {
-  ExecResult,
-  GameInfo,
-  InstallInfo,
-  InstallPlatform
-} from 'common/types'
+import { ExecResult, GameInfo, InstallPlatform } from 'common/types'
 import {
   ItchioGame,
   ItchioGameInteraction,
@@ -33,7 +28,7 @@ import { BACKUP_PATHS, countInFile } from 'backend/importExport/constants'
 import { sendFrontendMessage } from 'backend/ipc'
 
 import { getClient, type ButlerdClient } from './butlerd'
-import { configStore, installStore, libraryStore } from './electronStores'
+import { configStore, libraryStore } from './electronStores'
 import {
   butlerDbPath,
   itchioConfigPath,
@@ -622,11 +617,9 @@ async function fetchInstallInfo(
       return undefined
     }
     return {
-      game: { ...info, id: gameId, owned_dlc: [] } as unknown as ItchioGame,
+      // butlerd gets the game back for the install
+      game: { ...info, id: gameId, owned_dlc: [] },
       upload,
-      install_size: upload.size,
-      download_size: upload.size,
-      launch_options: [],
       manifest: { disk_size: upload.size, download_size: upload.size }
     }
   } catch (err) {
@@ -642,14 +635,8 @@ async function fetchInstallInfo(
 // call can render size/metadata even when no upload matches the host
 // platform. Must satisfy the LibraryManager contract, third arg is
 // fixed by Zero, not customisable here.
-async function getInstallInfo(
-  appName: string,
-  installPlatform: InstallPlatform
-): Promise<InstallInfo | undefined> {
-  const installInfo = await fetchInstallInfo(appName, installPlatform, false)
-  if (installInfo) installStore.set(appName, installInfo)
-  return installInfo as unknown as InstallInfo | undefined
-}
+const getInstallInfo = (appName: string, installPlatform: InstallPlatform) =>
+  fetchInstallInfo(appName, installPlatform, false)
 
 // Strict: only returns an upload that advertises the requested platform.
 // Used by `install()` so the user's platform choice is honoured exactly.

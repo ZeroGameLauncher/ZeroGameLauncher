@@ -3,7 +3,6 @@ import { axiosClient } from 'backend/utils'
 import { umuStore } from './electronStore'
 
 interface GameObject {
-  title: string
   umu_id: string
 }
 const storeMapping: Record<Runner, string> = {

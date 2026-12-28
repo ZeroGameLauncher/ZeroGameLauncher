@@ -1,3 +1,4 @@
+import { sumTagSizes } from 'common/utils'
 import { copyFileSync, existsSync } from 'graceful-fs'
 
 import { getGamePrograms } from 'backend/running_game'
@@ -448,13 +449,7 @@ export default class LegendaryGame implements Game {
       platformToInstall
     )
 
-    const tagSizes =
-      ('tag_download_size' in manifest && manifest.tag_download_size) || []
-    const taggedSize = (sdlList ?? []).reduce(
-      (sum, tag) =>
-        sum + (tagSizes.find((tagged) => tagged.tag === tag)?.size ?? 0),
-      0
-    )
+    const taggedSize = sumTagSizes(sdlList, manifest.tag_download_size)
 
     const res = await this.download(
       'install',

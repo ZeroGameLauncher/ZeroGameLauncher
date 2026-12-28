@@ -2,7 +2,7 @@ import {
   isLogTooLarge,
   scrubSensitive
 } from '../components/UI/AppErrorPanel/report'
-import { resolveThumbnailSource } from '../components/UI/Carousel/thumbnail'
+import { resolveThumbnailSource } from '../components/UI/Carousel'
 import {
   ValidGamepadAction,
   type GameInfo,
@@ -553,9 +553,9 @@ describe('DLC master state', () => {
 describe('selectedInstallSize', () => {
   const base = { download_size: 10, disk_size: 20 }
   const dlcs = [
-    { app_name: '2', download_size: 1, disk_size: 2 },
-    { app_name: '3', download_size: 4, disk_size: 8 },
-    { app_name: '4' }
+    { app_name: '2', title: 'B', download_size: 1, disk_size: 2 },
+    { app_name: '3', title: 'C', download_size: 4, disk_size: 8 },
+    { app_name: '4', title: 'D' }
   ]
 
   it('adds only the picked DLCs', () => {

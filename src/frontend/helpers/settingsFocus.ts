@@ -99,21 +99,12 @@ function focusNeighbour(scope: HTMLElement, direction: 1 | -1): boolean {
   return !!next
 }
 
-export function focusFirstControlIn(
-  scope: HTMLElement,
-  preferToggle = true
-): boolean {
+export function focusFirstControlIn(scope: HTMLElement): boolean {
   const controls = getFocusableControls(scope)
   if (!controls.length) return false
 
   const target =
-    (preferToggle &&
-      controls.find(
-        (element) =>
-          element.classList.contains('ToggleSwitch__input') ||
-          !!element.closest('.ToggleSwitch')
-      )) ||
-    controls[0]
+    controls.find((element) => element.closest('.ToggleSwitch')) ?? controls[0]
 
   focusControl(target)
   return true

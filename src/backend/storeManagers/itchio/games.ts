@@ -51,7 +51,6 @@ import { addShortcuts, removeShortcuts } from 'backend/shortcuts/shortcuts'
 import { removeNonSteamGame } from 'backend/shortcuts/nonesteamgame/nonesteamgame'
 
 import { getClient } from './butlerd'
-import { installStore } from './electronStores'
 import {
   butlerdPlatformKey,
   changeGameInstallPath,
@@ -60,11 +59,7 @@ import {
   getStrictInstallInfo,
   installState as setLibraryInstallState
 } from './library'
-import {
-  ItchioGame as ItchioGameData,
-  ItchioInstallInfo,
-  ItchioUpload
-} from 'common/types/itchio'
+import { ItchioInstallInfo, ItchioUpload } from 'common/types/itchio'
 import {
   pickLaunchCandidate,
   isDebugSymbolFile,
@@ -284,11 +279,8 @@ function caveInstallInfo(
   const download_size = upload.size ?? 0
   const install_size = cave.installInfo?.installedSize ?? download_size
   return {
-    game: { ...info, id: gameId, owned_dlc: [] } as unknown as ItchioGameData,
+    game: { ...info, id: gameId, owned_dlc: [] },
     upload,
-    install_size,
-    download_size,
-    launch_options: [],
     manifest: { disk_size: install_size, download_size }
   }
 }
@@ -454,7 +446,6 @@ async function importGame(
   const installInfo = await getStrictInstallInfo(appName, platform).catch(
     () => undefined
   )
-  if (installInfo) installStore.set(appName, installInfo)
 
   if (existsSync(join(path, '.itch', 'receipt.json.gz'))) {
     const adopted = await adoptCaveFromScan(
@@ -573,8 +564,6 @@ async function persistInstalledCave(
   installInfo: ItchioInstallInfo,
   requestedPlatform: InstallPlatform
 ): Promise<void> {
-  installStore.set(appName, installInfo)
-
   // Re-fetch the cave: butlerd may resolve to a different upload, and
   // the verdict/installFolder live there.
   const { cave } = await client
@@ -621,8 +610,8 @@ async function persistInstalledCave(
   if (cachedInfo) {
     cachedInfo.install = {
       install_path: installFolder,
-      install_size: String(installInfo.install_size),
-      install_size_bytes: installInfo.install_size,
+      install_size: String(installInfo.manifest.disk_size),
+      install_size_bytes: installInfo.manifest.disk_size,
       is_dlc: false,
       version: installedUpload?.channelName ?? '0',
       platform: installedPlatform,
@@ -1062,7 +1051,6 @@ async function update(appName: string): Promise<InstallResult> {
 }
 
 function forceUninstall(appName: string): void {
-  installStore.delete(appName)
   saveInstallState(appName, false)
 }
 

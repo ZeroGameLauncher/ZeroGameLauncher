@@ -18,7 +18,6 @@ jest.mock('../electronStores', () => ({
       mockConfig[key] = value
     }
   },
-  installStore: { get: jest.fn(), set: jest.fn() },
   libraryStore: {
     get: () => [],
     set: (key: string, value: unknown) => mockLibrarySet(key, value)
@@ -66,9 +65,8 @@ function makeGame(id: number, title: string): ItchioGame {
     id,
     title,
     url: `https://example.itch.io/${id}`,
-    user: { id: 1, username: 'dev', url: 'https://example.itch.io' },
-    platforms: { windows: true },
-    owned_dlc: []
+    user: { username: 'dev' },
+    platforms: { windows: true }
   }
 }
 

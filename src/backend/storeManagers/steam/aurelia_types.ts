@@ -5,9 +5,7 @@ import type { SteamLinuxRuntimeChoice } from 'common/types/steam'
 /** One `{event:"progress"}` line emitted by install/update/verify/move. */
 export interface AureliaProgressEvent {
   event?: string
-  state?: string
   bytes_downloaded?: number
-  total_bytes?: number
   percent?: number
   speed_bps?: number
   eta_seconds?: number | null
@@ -17,12 +15,8 @@ export interface AureliaProgressEvent {
 /** One `aurelia install list --json` row. */
 export interface AureliaInstallListEntry {
   app_id: number
-  name?: string
   /** `running`, `paused`, `aborted`, `interrupted`. */
   state?: string
-  total_bytes?: number
-  percent?: number
-  status?: string
   /** Backlog only: `windows`, `linux` or `macos`. */
   platform?: string
   /** Backlog only: library root. */
@@ -35,7 +29,6 @@ interface AureliaAssets {
   capsule?: string
   hero?: string
   background?: string
-  logo?: string
 }
 
 export interface AureliaLibraryGame {
@@ -69,30 +62,19 @@ interface AureliaDlcEntry {
 }
 
 export interface AureliaDlcResponse {
-  app_id: number
   dlc: AureliaDlcEntry[]
 }
 
 export interface AureliaInfoResponse {
-  app_id: number
-  name?: string
-  type?: string
   description?: string
   full_description?: string
-  developers?: string[]
-  publishers?: string[]
   release_date?: string | null
-  price?: string | null
   platforms?: string[]
-  reviews?: string
   store_url?: string
   assets?: AureliaAssets
   extended?: {
-    categories?: string[]
     genres?: string[]
-    tags?: string[]
     metacritic?: number | null
-    website?: string | null
     drm_notice?: string | null
     requirements?: {
       minimum?: string[]
@@ -102,8 +84,6 @@ export interface AureliaInfoResponse {
 }
 
 export interface AureliaDryRunResponse {
-  app_id: number
-  platform?: string
   download_size: number
   disk_size: number
   // Steam language names, Aurelia 0.3.1+
@@ -126,7 +106,6 @@ interface AureliaDryRunDlc extends AureliaInstallSize {
   name?: string | null
   // null when Steam didn't answer
   owned?: boolean | null
-  selected?: boolean
 }
 
 export interface AureliaConfigShowResponse {
@@ -174,11 +153,9 @@ export interface AureliaLaunchOption {
   arguments?: string
   working_dir?: string
   oslist?: string
-  type?: string
 }
 
 export interface AureliaLaunchOptionsResponse {
-  app_id: number
   launch_options: AureliaLaunchOption[]
 }
 
@@ -207,7 +184,6 @@ export interface AureliaGameLinuxRuntimeResponse {
 export interface AureliaLinuxRuntimeEvent {
   event: 'linux_runtime'
   state: 'installing' | 'progress' | 'installed' | 'install_failed' | 'applied'
-  runtime: string
   name: string
   percent?: number
   error?: string
@@ -216,8 +192,6 @@ export interface AureliaLinuxRuntimeEvent {
 /** Result of `aurelia capabilities <command> --json`. */
 export interface AureliaCapabilitiesResponse {
   flags?: Array<{ long: string }>
-  // Behaviours, listed by the root command only
-  features?: string[]
 }
 
 /** One entry from `aurelia launch-targets <id> --json`. */
@@ -233,7 +207,6 @@ export interface AureliaLaunchTarget {
 }
 
 export interface AureliaLaunchTargetsResponse {
-  app_id: number
   targets: AureliaLaunchTarget[]
 }
 
@@ -247,14 +220,10 @@ interface AureliaAchievement {
   image_url_unlocked?: string
   image_url_locked?: string
   rarity?: number
-  unlocked?: boolean
   date_unlocked?: string | null
 }
 
 export interface AureliaAchievementsResponse {
-  app_id: number
-  unlocked?: number
-  total?: number
   achievements: AureliaAchievement[]
 }
 
@@ -264,26 +233,18 @@ export interface AureliaCloudConflict {
 }
 
 /** Cloud file with no local path. */
-interface AureliaCloudSkip {
-  filename: string
-  reason: string
-}
+interface AureliaCloudSkip {}
 
 /** A cloud file whose transfer failed. */
 interface AureliaCloudFailure {
   filename: string
-  direction: 'up' | 'down'
   error: string
 }
 
 /** Result of `aurelia cloud sync <id> --json`. */
 export interface AureliaCloudSyncResponse {
-  app_id: number
-  direction: 'up' | 'down' | 'both'
   /** Not `ok` means files are missing. */
   status: 'ok' | 'conflicts' | 'failed' | 'incomplete'
-  downloaded?: string[]
-  uploaded?: string[]
   conflicts?: AureliaCloudConflict[]
   skipped?: AureliaCloudSkip[]
   /** Distinct unresolvable root tokens. */
@@ -299,14 +260,10 @@ export interface AureliaAccount {
   account_name: string
   /** Public persona **/
   persona_name?: string | null
-  country?: string
-  email?: string
 }
 
 /** Final line of `aurelia move --json`. */
 export interface AureliaMoveResult {
-  status: 'moved'
-  library: string
   /** Notes the user should see, e.g. a destination without symlink support. */
   warnings?: string[]
 }
