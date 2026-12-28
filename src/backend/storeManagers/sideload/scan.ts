@@ -121,31 +121,22 @@ const isUninstallSection = ({ name }: RegistrySection) =>
     name
   )
 
+/** Where a path of the registry is on this computer, if it exists */
 function registryPathToLocal(
   prefixRoot: string,
-  windowsPath: string | undefined
+  windowsPath = ''
 ): string | undefined {
-  if (!windowsPath) {
-    return undefined
-  }
-  const normalized = windowsPath.replaceAll('\\', '/')
-  const match = /^([a-zA-Z]):\/(.*)$/.exec(normalized)
-  if (!match) {
-    return undefined
-  }
-  const parts = match[2].split('/').filter(Boolean)
-  const drive = match[1].toLowerCase()
-
-  if (drive === 'c') {
-    return join(prefixRoot, 'drive_c', ...parts)
-  }
-
-  // Other drives are exposed by Wine as dosdevices/<letter>: symlinks.
-  const driveRoot = join(prefixRoot, 'dosdevices', `${drive}:`)
-  if (!existsSync(driveRoot)) {
-    return undefined
-  }
-  return join(driveRoot, ...parts)
+  const [, letter, path] =
+    /^([a-z]):\/(.*)$/i.exec(windowsPath.replaceAll('\\', '/')) ?? []
+  if (!letter) return undefined
+  const drive = letter.toLowerCase()
+  const local = join(
+    prefixRoot,
+    // Wine has the other drives as links
+    ...(drive === 'c' ? ['drive_c'] : ['dosdevices', `${drive}:`]),
+    ...path.split('/').filter(Boolean)
+  )
+  return existsSync(local) ? local : undefined
 }
 
 export function stripTrademarks(value: string): string {
@@ -220,170 +211,118 @@ async function findExecutableInDirectory(
   return best?.path
 }
 
-function getDisplayIconExecutable(
-  prefixRoot: string,
-  displayIcon: string | undefined
-): string | undefined {
-  if (!displayIcon) {
-    return undefined
-  }
-  const cleanPath = displayIcon
+function getDisplayIconExecutable(prefixRoot: string, displayIcon = '') {
+  const path = displayIcon
     .replace(/^"|"$/g, '')
     .replace(/,\s*\d+$/, '')
     .trim()
-  if (!/\.exe$/i.test(cleanPath)) {
-    return undefined
-  }
-  const localPath = registryPathToLocal(prefixRoot, cleanPath)
-  return localPath && existsSync(localPath) ? localPath : undefined
+  return /\.exe$/i.test(path)
+    ? registryPathToLocal(prefixRoot, path)
+    : undefined
 }
 
 function scanUbisoft(
   prefixRoot: string,
-  sections: RegistrySection[]
-): ScannedSideloadGame[] {
-  const games: ScannedSideloadGame[] = []
-  const seen = new Set<string>()
-
-  for (const section of sections) {
-    const match =
-      /^Software\\(?:Wow6432Node\\)?Ubisoft\\Launcher\\Installs\\([^\\]+)$/i.exec(
-        section.name
-      )
-    if (!match) {
-      continue
-    }
-
-    const gameId = match[1]
-    if (seen.has(gameId)) {
-      continue
-    }
-
-    const installDir = registryPathToLocal(
-      prefixRoot,
-      section.values['InstallDir']
-    )
-    if (!installDir || !existsSync(installDir)) {
-      continue
-    }
-
-    seen.add(gameId)
-    const title = basename(installDir.replace(/[\\/]+$/, ''))
-    games.push({
-      id: gameId,
-      source: 'ubisoft',
-      title,
-      installDir,
-      launchUrl: `uplay://launch/${gameId}/0`,
-      added: false
-    })
+  { name, values }: RegistrySection
+): ScannedSideloadGame | undefined {
+  const id =
+    /^Software\\(?:Wow6432Node\\)?Ubisoft\\Launcher\\Installs\\([^\\]+)$/i.exec(
+      name
+    )?.[1]
+  const installDir = registryPathToLocal(prefixRoot, values['InstallDir'])
+  if (!id || !installDir) return undefined
+  return {
+    id,
+    source: 'ubisoft',
+    title: basename(installDir),
+    installDir,
+    launchUrl: `uplay://launch/${id}/0`,
+    added: false
   }
-
-  return games
 }
 
 async function scanEA(
   prefixRoot: string,
-  sections: RegistrySection[]
-): Promise<ScannedSideloadGame[]> {
-  const games: ScannedSideloadGame[] = []
-  const seen = new Set<string>()
-
-  for (const section of sections.filter(isUninstallSection)) {
-    const displayName = stripTrademarks(section.values['DisplayName'] ?? '')
-    const publisher = section.values['Publisher'] ?? ''
-    const installDir = registryPathToLocal(
-      prefixRoot,
-      section.values['InstallLocation']
-    )
-
-    if (
-      !displayName ||
-      !installDir ||
-      !existsSync(installDir) ||
-      !/electronic arts/i.test(publisher) ||
-      /ea app|origin|visual c|directx|redistributable|touchup|cleanup|error reporter/i.test(
-        displayName
-      ) ||
-      /EA Desktop[\\/]?/i.test(installDir)
-    ) {
-      continue
-    }
-
-    const executable =
-      (await findExecutableInDirectory(installDir)) ??
-      getDisplayIconExecutable(prefixRoot, section.values['DisplayIcon'])
-    if (!executable) {
-      continue
-    }
-
-    const key = (installDir + '|' + executable).toLowerCase()
-    if (seen.has(key)) {
-      continue
-    }
-    seen.add(key)
-
-    games.push({
-      id: section.name.split('\\').at(-1) ?? displayName,
-      source: 'ea',
-      title: displayName,
-      installDir,
-      executable,
-      added: false
-    })
+  section: RegistrySection
+): Promise<ScannedSideloadGame | undefined> {
+  if (!isUninstallSection(section)) return undefined
+  const { DisplayName, Publisher, InstallLocation, DisplayIcon } =
+    section.values
+  const title = stripTrademarks(DisplayName ?? '')
+  const installDir = registryPathToLocal(prefixRoot, InstallLocation)
+  if (
+    !title ||
+    !installDir ||
+    !/electronic arts/i.test(Publisher ?? '') ||
+    /ea app|origin|visual c|directx|redistributable|touchup|cleanup|error reporter/i.test(
+      title
+    ) ||
+    /EA Desktop[\\/]?/i.test(installDir)
+  ) {
+    return undefined
   }
 
-  return games
+  const executable =
+    (await findExecutableInDirectory(installDir)) ??
+    getDisplayIconExecutable(prefixRoot, DisplayIcon)
+  if (!executable) return undefined
+  return {
+    id: section.name.split('\\').at(-1) ?? title,
+    source: 'ea',
+    title,
+    installDir,
+    executable,
+    added: false
+  }
 }
 
 async function scanBattleNet(
   prefixRoot: string,
+  section: RegistrySection,
   sections: RegistrySection[]
-): Promise<ScannedSideloadGame[]> {
-  const games: ScannedSideloadGame[] = []
-  const seen = new Set<string>()
-  const hasBattlenetProtocol = sections.some((section) =>
-    /^Software\\Classes\\battlenet$/i.test(section.name)
+): Promise<ScannedSideloadGame | undefined> {
+  if (!isUninstallSection(section)) return undefined
+  const { DisplayName, UninstallString, InstallLocation, DisplayIcon } =
+    section.values
+  const id = /Blizzard Uninstaller\.exe.*--uid=([^\s"]+)/i.exec(
+    UninstallString ?? ''
+  )?.[1]
+  const installDir = registryPathToLocal(prefixRoot, InstallLocation)
+  if (!id || id.toLowerCase() === 'battle.net' || !installDir) return undefined
+
+  const executable =
+    getDisplayIconExecutable(prefixRoot, DisplayIcon) ??
+    (await findExecutableInDirectory(installDir))
+  if (!executable) return undefined
+  const hasLinks = sections.some(({ name }) =>
+    /^Software\\Classes\\battlenet$/i.test(name)
   )
-
-  for (const section of sections.filter(isUninstallSection)) {
-    const uninstallString = section.values['UninstallString'] ?? ''
-    if (!/Blizzard Uninstaller\.exe/i.test(uninstallString)) {
-      continue
-    }
-    const uid = /--uid=([^\s"]+)/i.exec(uninstallString)?.[1]
-    if (!uid || uid.toLowerCase() === 'battle.net' || seen.has(uid)) {
-      continue
-    }
-
-    const installDir = registryPathToLocal(
-      prefixRoot,
-      section.values['InstallLocation']
-    )
-    if (!installDir || !existsSync(installDir)) {
-      continue
-    }
-
-    const executable =
-      getDisplayIconExecutable(prefixRoot, section.values['DisplayIcon']) ??
-      (await findExecutableInDirectory(installDir))
-    if (!executable) {
-      continue
-    }
-
-    seen.add(uid)
-    games.push({
-      id: uid,
-      source: 'battlenet',
-      title: stripTrademarks(section.values['DisplayName'] ?? uid),
-      installDir,
-      executable,
-      launchUrl: hasBattlenetProtocol ? `battlenet://${uid}` : undefined,
-      added: false
-    })
+  return {
+    id,
+    source: 'battlenet',
+    title: stripTrademarks(DisplayName ?? id),
+    installDir,
+    executable,
+    launchUrl: hasLinks ? `battlenet://${id}` : undefined,
+    added: false
   }
+}
 
-  return games
+type MaybePromise<T> = T | Promise<T>
+
+const scanners: Partial<
+  Record<
+    string,
+    (
+      prefixRoot: string,
+      section: RegistrySection,
+      sections: RegistrySection[]
+    ) => MaybePromise<ScannedSideloadGame | undefined>
+  >
+> = {
+  'ubisoft-connect': scanUbisoft,
+  'ea-app': scanEA,
+  battlenet: scanBattleNet
 }
 
 export async function scanGamesForPreset(
@@ -391,16 +330,17 @@ export async function scanGamesForPreset(
   prefixRoot: string,
   sections: RegistrySection[]
 ): Promise<ScannedSideloadGame[]> {
-  switch (preset.id) {
-    case 'ubisoft-connect':
-      return scanUbisoft(prefixRoot, sections)
-    case 'ea-app':
-      return scanEA(prefixRoot, sections)
-    case 'battlenet':
-      return scanBattleNet(prefixRoot, sections)
-    default:
-      return []
+  const scan = scanners[preset.id]
+  const games = new Map<string, ScannedSideloadGame>()
+  if (!scan) return []
+  for (const section of sections) {
+    const game = await scan(prefixRoot, section, sections)
+    if (!game) continue
+    // Some are listed twice, for 32 and 64 bit
+    const key = game.launchUrl ?? game.executable ?? game.id
+    if (!games.has(key)) games.set(key, game)
   }
+  return [...games.values()]
 }
 
 function markAlreadyAdded(
