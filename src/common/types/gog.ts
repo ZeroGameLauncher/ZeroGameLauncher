@@ -209,7 +209,7 @@ export interface GOGv1Manifest {
   version: 1
   product: {
     timestamp: number
-    depots: Array<{} | { redist: string }>
+    depots: Array<{ redist?: string }>
 
     support_commands: {
       languages: string[]

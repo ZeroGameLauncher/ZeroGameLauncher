@@ -101,7 +101,9 @@ export const STORE_FILES: Partial<Record<Runner, StoreFiles>> = {
       itchioLibrary.path,
       libraryCache.itchioLibrary,
       (data) =>
-        data.library?.filter((game?: { is_installed?: boolean }) => game?.is_installed)
+        data.library?.filter(
+          (game?: { is_installed?: boolean }) => game?.is_installed
+        )
     ]
   }
 }

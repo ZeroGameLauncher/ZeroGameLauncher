@@ -222,9 +222,6 @@ export interface AureliaCloudConflict {
   filename: string
 }
 
-/** Cloud file with no local path. */
-interface AureliaCloudSkip {}
-
 /** A cloud file whose transfer failed. */
 interface AureliaCloudFailure {
   filename: string
@@ -236,7 +233,7 @@ export interface AureliaCloudSyncResponse {
   /** Not `ok` means files are missing. */
   status: 'ok' | 'conflicts' | 'failed' | 'incomplete'
   conflicts?: AureliaCloudConflict[]
-  skipped?: AureliaCloudSkip[]
+  skipped?: unknown[]
   /** Distinct unresolvable root tokens. */
   skipped_root_tokens?: string[]
   failed?: AureliaCloudFailure[]

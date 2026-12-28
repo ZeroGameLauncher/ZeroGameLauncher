@@ -13,7 +13,9 @@ const storeCachePath = process.argv.find((flag) => flag.startsWith(CACHE_FLAG))?
 // The lists of games are caches, the others files of the user
 const store = (name: string) =>
   (stores[name] ??= new CachedStore(
-    name.endsWith('_library') ? { cwd: storeCachePath, name, clearInvalidConfig: true } : storeOptions(name as StoreName)
+    name.endsWith('_library')
+      ? { cwd: storeCachePath, name, clearInvalidConfig: true }
+      : storeOptions(name as StoreName)
   ))
 
 export default {

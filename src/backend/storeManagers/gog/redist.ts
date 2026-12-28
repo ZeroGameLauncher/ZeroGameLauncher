@@ -151,7 +151,7 @@ export function getManifestDependencies(
 ): string[] {
   if (manifest.version === 1) {
     return manifest.product.depots.flatMap((depot) =>
-      'redist' in depot ? [depot.redist] : []
+      depot.redist ? [depot.redist] : []
     )
   }
   return manifest.dependencies ?? []

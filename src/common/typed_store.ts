@@ -6,11 +6,7 @@ export type StoreName = keyof StoreStructure
 
 // This is `T`, *except* for when `T` is `unknown`; it then is `never`
 // Credits for this goes to michael#7468 on the TS Community Discord server
-type UnknownGuard<T> = unknown extends T
-  ? [T] extends [null]
-    ? T
-    : never
-  : T
+type UnknownGuard<T> = unknown extends T ? ([T] extends [null] ? T : never) : T
 
 export type StoreValue<
   Name extends StoreName,
