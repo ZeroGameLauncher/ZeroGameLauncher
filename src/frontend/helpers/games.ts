@@ -1,5 +1,11 @@
 import fallbackImage from 'frontend/assets/fallback_card.png'
-import type { GameInfo, HiddenGame, Runner, AntiCheatInfo } from 'common/types'
+import type {
+  AntiCheatInfo,
+  GameInfo,
+  HiddenGame,
+  Runner,
+  WikiInfo
+} from 'common/types'
 import { toIntlLocale } from 'common/utils'
 import type { ContextType, StoresFilters } from 'frontend/types'
 
@@ -186,4 +192,12 @@ export function getImageFormatting(cover: string, runner: Runner) {
   return runner === 'legendary' && cover.startsWith('http')
     ? `${cover}?h=400&resize=1&w=300`
     : cover
+}
+
+/** The page of a game on ProtonDB, or a search for it */
+export function protonDbUrl(wikiInfo: WikiInfo | null, title: string) {
+  const steamID = wikiInfo?.pcgamingwiki?.steamID || wikiInfo?.gamesdb?.steamID
+  return steamID
+    ? `https://www.protondb.com/app/${steamID}`
+    : `https://www.protondb.com/search?q=${encodeURIComponent(title)}`
 }

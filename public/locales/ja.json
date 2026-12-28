@@ -2269,19 +2269,9 @@
         "title": "Humble Bundle のゲームをインストールします"
       },
       "steam": {
-        "checking-windows-steam": "Windows 版 Steam を確認中…",
         "install-steam": "Steam をインストール",
-        "install-windows-steam": "Windows 版 Steam をインストール",
         "open-settings": "Steam の設定を開く",
-        "open-windows-steam": "Windows 版 Steam を開く",
-        "sign-in-windows-steam": "Windows 版 Steam にサインイン",
-        "windows-installed": "Windows 版 Steam をインストールしました。ゲームをインストールする前にサインインしてください。",
-        "windows-not-installed": "Windows 版 Steam がインストールされていません。macOS で Steam ゲームをプレイするにはインストールしてください。",
-        "windows-not-signed-in": "ライブラリフォルダを見つけるには、Windows 版 Steam にサインインしてください。",
-        "windows-sign-in-opened": "Windows 版 Steam のウィンドウでサインインしてください。",
-        "windows-signed-in": "Windows 版 Steam にサインイン済みです。",
-        "windows-steam-open": "Windows 版 Steam が開いています。そのウィンドウでサインインしてください。",
-        "windows-unsupported": "この Aurelia のバージョンでは Windows 版 Steam を実行できません。"
+        "open-windows-steam": "Windows 版 Steam を開く"
       },
       "steam-windows-library": "Windows 版 Steam",
       "components": {

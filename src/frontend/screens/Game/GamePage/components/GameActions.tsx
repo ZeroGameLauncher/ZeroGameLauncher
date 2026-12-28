@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { GameInfo } from 'common/types'
 import { Button, Icon, Tooltip } from 'frontend/components/UI'
 import useGlobalState from 'frontend/state/GlobalStateV2'
-import { useContext, useRef, useState, useMemo } from 'react'
+import { useContext, useRef, useState } from 'react'
 import { useDismiss } from 'frontend/hooks'
 import GameContext from '../../GameContext'
 import GameSubMenu from '../../GameSubMenu'
@@ -21,28 +21,6 @@ import MainButton from './MainButton'
 import { CloudSyncStatus } from 'frontend/components/UI/CloudSyncStatus'
 import ScanGamesButton from './ScanGames'
 
-interface SettingsButtonProps {
-  gameInfo: GameInfo
-}
-
-const SettingsButton = ({ gameInfo }: SettingsButtonProps) => {
-  const { t } = useTranslation()
-  const { openGameSettingsModal } = useGlobalState.keys('openGameSettingsModal')
-
-  const label = t('game.settings')
-
-  return (
-    <Tooltip content={label}>
-      <Button
-        variant="ghost"
-        aria-label={label}
-        onClick={() => openGameSettingsModal(gameInfo)}
-        icon={<Icon glyph={Settings} size="lg" />}
-      />
-    </Tooltip>
-  )
-}
-
 interface DotsMenuProps {
   gameInfo: GameInfo
   handleUpdate: () => void
@@ -50,8 +28,7 @@ interface DotsMenuProps {
 
 const DotsMenu = ({ gameInfo, handleUpdate }: DotsMenuProps) => {
   const { t } = useTranslation('gamepage')
-  const { appName, gameExtraInfo, gameInstallInfo, is } =
-    useContext(GameContext)
+  const { gameExtraInfo, gameInstallInfo } = useContext(GameContext)
   const [showRequirements, setShowRequirements] = useState(false)
   const [showChangelog, setShowChangelog] = useState(false)
   const [showModifyInstallModal, setShowModifyInstallModal] = useState(false)
@@ -60,9 +37,7 @@ const DotsMenu = ({ gameInfo, handleUpdate }: DotsMenuProps) => {
 
   useDismiss(menuRef, showMenu, () => setShowMenu(false))
 
-  const { is_installed, title } = gameInfo
-
-  const hasRequirements = (gameExtraInfo?.reqs || []).length > 0
+  const hasRequirements = !!gameExtraInfo?.reqs?.length
 
   return (
     <>
@@ -81,25 +56,13 @@ const DotsMenu = ({ gameInfo, handleUpdate }: DotsMenuProps) => {
 
         <div onClick={() => setShowMenu(false)}>
           <GameSubMenu
-            appName={appName}
-            isInstalled={is_installed}
-            title={title}
-            storeUrl={
-              gameExtraInfo?.storeUrl ||
-              ('store_url' in gameInfo && gameInfo.store_url !== undefined
-                ? gameInfo.store_url
-                : '')
-            }
-            changelog={gameExtraInfo?.changelog}
-            runner={gameInfo.runner}
+            gameInfo={gameInfo}
             handleUpdate={handleUpdate}
-            handleChangeLog={() => setShowChangelog(true)}
-            disableUpdate={is.installing || is.updating}
+            onShowChangelog={() => setShowChangelog(true)}
             onShowRequirements={
               hasRequirements ? () => setShowRequirements(true) : undefined
             }
             onShowModifyInstall={() => setShowModifyInstallModal(true)}
-            gameInfo={gameInfo}
           />
         </div>
       </div>
@@ -157,15 +120,19 @@ const GameActions = ({
   hideMainButton = false
 }: GameActionsProps) => {
   const { t } = useTranslation('gamepage')
+  const settingsLabel = t('translation:game.settings')
+  const { openGameSettingsModal } = useGlobalState.keys('openGameSettingsModal')
   const { favouriteGames, platform } = useContext(ContextProvider)
   const { appName } = useContext(GameContext)
 
   const title = gameInfo.overrides?.title || gameInfo.title
 
-  const isFavourite = useMemo(
-    () => !!favouriteGames.list.find((game) => game.appName === appName),
-    [favouriteGames, appName]
+  const isFavourite = favouriteGames.list.some(
+    (game) => game.appName === appName
   )
+  const favouriteLabel = isFavourite
+    ? t('button.unfavourite')
+    : t('button.favourite')
 
   const preset =
     (gameInfo.presetId ? getSideloadPreset(gameInfo.presetId) : undefined) ??
@@ -195,18 +162,20 @@ const GameActions = ({
         <ScanGamesButton presetId={preset.id} launcherTitle={preset.title} />
       )}
 
-      <SettingsButton gameInfo={gameInfo} />
+      <Tooltip content={settingsLabel}>
+        <Button
+          variant="ghost"
+          aria-label={settingsLabel}
+          onClick={() => openGameSettingsModal(gameInfo)}
+          icon={<Icon glyph={Settings} size="lg" />}
+        />
+      </Tooltip>
 
-      <Tooltip
-        content={isFavourite ? t('button.unfavourite') : t('button.favourite')}
-        asChild
-      >
+      <Tooltip content={favouriteLabel} asChild>
         <Button
           variant="ghost"
           className="gameActions__favourite"
-          aria-label={
-            isFavourite ? t('button.unfavourite') : t('button.favourite')
-          }
+          aria-label={favouriteLabel}
           aria-pressed={isFavourite}
           onClick={() =>
             isFavourite

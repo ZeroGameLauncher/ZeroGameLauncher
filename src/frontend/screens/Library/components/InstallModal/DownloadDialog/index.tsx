@@ -84,10 +84,8 @@ import {
   selectedInstallSize
 } from './installTabs'
 import { DLCDownloadListing } from './DLCDownloadListing'
-import {
-  SteamInstallLibrary,
-  SteamWindowsRuntimeStatus
-} from 'common/types/steam'
+import { SteamInstallLibrary } from 'common/types/steam'
+import { WindowsSteamRuntime } from 'frontend/screens/Settings/components/runners'
 import { useAnticheatInfo } from 'frontend/hooks/game'
 import { anticheatConfirmationFor } from 'frontend/helpers/games'
 import ZoomCollections, { type ZoomCollectionsStatus } from './ZoomCollections'
@@ -166,12 +164,6 @@ export default function DownloadDialog({
   const [steamLibraries, setSteamLibraries] = useState<
     SteamInstallLibrary[] | null
   >(null)
-  const [steamRuntime, setSteamRuntime] =
-    useState<SteamWindowsRuntimeStatus | null>(null)
-  const [steamRuntimeBusy, setSteamRuntimeBusy] = useState(false)
-  const [steamRuntimeMessage, setSteamRuntimeMessage] = useState('')
-  const [steamRuntimeError, setSteamRuntimeError] = useState('')
-  const [steamSigningIn, setSteamSigningIn] = useState(false)
 
   const [zoomFiles, setZoomFiles] = useState(NO_ZOOM_FILES)
   const [selectedZoomFiles, setSelectedZoomFiles] = useState<string[]>([])
@@ -486,138 +478,30 @@ export default function DownloadDialog({
     void loadSteamLibraries()
   }, [isSteam, loadSteamLibraries])
 
-  useEffect(() => {
-    if (!needsWindowsSteam) {
-      setSteamRuntime(null)
-      return
-    }
-    let cancelled = false
-    void window.api
-      .getSteamRuntimeStatus()
-      .then((status) => {
-        if (!cancelled) setSteamRuntime(status)
-      })
-      .catch(() => {
-        if (!cancelled) setSteamRuntime(null)
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [needsWindowsSteam, steamLibraries])
-
-  useEffect(() => {
-    if (!needsWindowsSteam || !steamSigningIn) return
-    const timer = setInterval(() => {
-      void window.api
-        .getSteamRuntimeStatus()
-        .then((status) => {
-          setSteamRuntime(status)
-          if (status.loggedIn || status.savedLogin) {
-            setSteamSigningIn(false)
-            setSteamRuntimeMessage(t('install.steam.windows-signed-in'))
-            void loadSteamLibraries()
-          }
-        })
-        .catch(() => undefined)
-    }, 3000)
-    return () => clearInterval(timer)
-  }, [needsWindowsSteam, steamSigningIn, loadSteamLibraries, t])
-
-  const runSteamRuntimeAction = async (
-    action: () => Promise<{ status: 'done' | 'error'; error?: string }>,
-    doneMessage: string
-  ): Promise<boolean> => {
-    setSteamRuntimeBusy(true)
-    setSteamRuntimeMessage('')
-    setSteamRuntimeError('')
-    try {
-      const result = await action()
-      if (result.status === 'error') {
-        setSteamRuntimeError(result.error ?? '')
-        return false
-      }
-      setSteamRuntimeMessage(doneMessage)
-      setSteamRuntime(await window.api.getSteamRuntimeStatus())
-      await loadSteamLibraries()
-      return true
-    } catch (error) {
-      setSteamRuntimeError(String(error))
-      return false
-    } finally {
-      setSteamRuntimeBusy(false)
-    }
-  }
-
-  const installWindowsSteam = () =>
-    runSteamRuntimeAction(
-      () => window.api.installSteamWineRuntime(),
-      t('install.steam.windows-installed')
-    )
-
-  const signInWindowsSteam = async () => {
-    setSteamSigningIn(true)
-    const started = await runSteamRuntimeAction(
-      () => window.api.loginSteamWineRuntime(),
-      t('install.steam.windows-sign-in-opened')
-    )
-    if (!started) setSteamSigningIn(false)
-  }
-
-  const openSteamSettings = () => {
-    backdropClick()
-    navigate('/settings/runners')
-  }
-
-  const steamSignedIn = steamRuntime?.loggedIn || steamRuntime?.savedLogin
-  const steamButton = (label: string, onClick: () => unknown) => (
-    <Button
-      variant="secondary"
-      disabled={steamRuntimeBusy}
-      onClick={() => void onClick()}
-    >
-      {label}
-    </Button>
-  )
-
-  const steamEmptyMessage =
-    steamRuntimeError ||
-    steamRuntimeMessage ||
-    (needsWindowsSteam && !steamRuntime
-      ? t('install.steam.checking-windows-steam')
-      : needsWindowsSteam && !steamRuntime?.supported
-        ? t('install.steam.windows-unsupported')
-        : needsWindowsSteam && !steamRuntime?.installed
-          ? t('install.steam.windows-not-installed')
-          : needsWindowsSteam && !steamSignedIn
-            ? t('install.steam.windows-not-signed-in')
-            : t('install.steam-no-libraries'))
-
   const steamEmptyActions = (
     <>
-      {steamRuntime?.supported &&
-        !steamRuntime.installed &&
-        steamButton(
-          t('install.steam.install-windows-steam'),
-          installWindowsSteam
-        )}
-      {steamRuntime?.installed &&
-        !steamSignedIn &&
-        !steamRuntime.running &&
-        steamButton(
-          t('install.steam.sign-in-windows-steam'),
-          signInWindowsSteam
-        )}
-      {steamRuntime?.running && !steamSignedIn && (
-        <span>{t('install.steam.windows-steam-open')}</span>
+      {needsWindowsSteam && (
+        <WindowsSteamRuntime onReady={loadSteamLibraries} />
       )}
-      {steamRuntime?.installed &&
-        steamSignedIn &&
-        steamButton(t('install.steam.open-windows-steam'), signInWindowsSteam)}
-      {steamButton(t('install.steam.open-settings'), openSteamSettings)}
-      {!needsWindowsSteam &&
-        steamButton(t('install.steam.install-steam'), () =>
-          window.api.openExternalUrl('https://store.steampowered.com/about/')
-        )}
+      <Button
+        variant="secondary"
+        onClick={() => {
+          backdropClick()
+          navigate('/settings/runners')
+        }}
+      >
+        {t('install.steam.open-settings')}
+      </Button>
+      {!needsWindowsSteam && (
+        <Button
+          variant="secondary"
+          onClick={() =>
+            window.api.openExternalUrl('https://store.steampowered.com/about/')
+          }
+        >
+          {t('install.steam.install-steam')}
+        </Button>
+      )}
     </>
   )
 
@@ -858,7 +742,6 @@ export default function DownloadDialog({
             libraries={steamLibraries}
             selectedPath={installPath}
             onChange={setInstallPath}
-            emptyMessage={steamEmptyMessage}
             emptyActions={steamEmptyActions}
           />
         )

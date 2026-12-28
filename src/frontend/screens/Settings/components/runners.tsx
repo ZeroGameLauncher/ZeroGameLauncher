@@ -1,4 +1,4 @@
-import { useEffect, useState, useContext, useCallback } from 'react'
+import { useEffect, useRef, useState, useContext, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { type TFunction } from 'i18next'
 import {
@@ -386,7 +386,12 @@ export async function openWindowsSteam(): Promise<{
   return { running: false }
 }
 
-export function WindowsSteamRuntime() {
+export function WindowsSteamRuntime({
+  onReady
+}: {
+  /** Called when Windows Steam got installed or signed in */
+  onReady?: () => unknown
+}) {
   const { t } = useTranslation()
   const { platform } = useContext(ContextProvider)
   const [status, setStatus] = useState<SteamWindowsRuntimeStatus | null>(null)
@@ -422,6 +427,14 @@ export function WindowsSteamRuntime() {
     const timer = setInterval(() => void refresh(), 3000)
     return () => clearInterval(timer)
   }, [status, refresh, signingIn])
+
+  const isSignedIn = status?.loggedIn || status?.savedLogin
+  const ready = status && `${status.installed} ${isSignedIn}`
+  const previous = useRef(ready)
+  useEffect(() => {
+    if (previous.current && previous.current !== ready) onReady?.()
+    previous.current = ready
+  }, [ready])
 
   if (platform !== 'darwin') return null
 
@@ -504,8 +517,6 @@ export function WindowsSteamRuntime() {
       t('setting.windowsSteamRuntime.stopped')
     )
 
-  const isSignedIn = status?.loggedIn || status?.savedLogin
-
   const getStatusText = () => {
     if (!status) {
       return t('setting.windowsSteamRuntime.checking')
@@ -562,11 +573,13 @@ export function WindowsSteamRuntime() {
           {t('setting.windowsSteamRuntime.install')}
         </Button>
       )}
-      {status?.installed && !isSignedIn && !status.running && (
+      {status?.installed && !status.running && (!isSignedIn || onReady) && (
         <Button variant="secondary" disabled={busy} onClick={login}>
           {busy
             ? t('setting.windowsSteamRuntime.opening')
-            : t('setting.windowsSteamRuntime.signIn')}
+            : isSignedIn
+              ? t('gamepage:install.steam.open-windows-steam')
+              : t('setting.windowsSteamRuntime.signIn')}
         </Button>
       )}
       {status?.running && !isSignedIn && (

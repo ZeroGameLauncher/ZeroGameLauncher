@@ -56,11 +56,10 @@ describe('SteamLibrarySelector empty states', () => {
 
   it('shows the provided message and actions when no library exists', () => {
     renderSelector([], {
-      emptyMessage: 'Windows Steam is not installed.',
       emptyActions: <button>Install Windows Steam</button>
     })
 
-    expect(screen.getByText('Windows Steam is not installed.')).toBeTruthy()
+    expect(screen.getByText(/No Steam library folders/)).toBeTruthy()
     expect(
       screen.getByRole('button', { name: 'Install Windows Steam' })
     ).toBeTruthy()

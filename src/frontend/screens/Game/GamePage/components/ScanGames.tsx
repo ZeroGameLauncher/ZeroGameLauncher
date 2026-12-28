@@ -216,6 +216,15 @@ function ScanGamesDialog({
     }
   }
 
+  const isLoaded = !loading && !error
+  const missingTitles = (
+    <ul>
+      {missing.map((game) => (
+        <li key={game.appName}>{game.title}</li>
+      ))}
+    </ul>
+  )
+
   return (
     <Modal showCloseButton onClose={onClose} className="scanGamesDialog">
       <ModalHeader>{t('scan-games.title')}</ModalHeader>
@@ -233,18 +242,14 @@ function ScanGamesDialog({
 
         {!loading && error && <Alert variant="error">{errorMessage()}</Alert>}
 
-        {!loading && !error && missing.length > 0 && !confirmingRemoval && (
+        {isLoaded && missing.length > 0 && !confirmingRemoval && (
           <div className="scanGamesDialog__missing">
             <div>
               <strong>{t('scan-games.missing.title')}</strong>
               <p>
                 {t('scan-games.missing.banner', { launcher: launcherTitle })}
               </p>
-              <ul>
-                {missing.map((game) => (
-                  <li key={game.appName}>{game.title}</li>
-                ))}
-              </ul>
+              {missingTitles}
             </div>
             <Button variant="dangerSubtle" onClick={askRemoveMissing}>
               {t('scan-games.missing.remove')}
@@ -252,7 +257,7 @@ function ScanGamesDialog({
           </div>
         )}
 
-        {!loading && !error && confirmingRemoval && (
+        {isLoaded && confirmingRemoval && (
           <div className="scanGamesDialog__confirm">
             <strong>{t('scan-games.missing.confirm-title')}</strong>
             <p>
@@ -260,11 +265,7 @@ function ScanGamesDialog({
                 launcher: launcherTitle
               })}
             </p>
-            <ul>
-              {missing.map((game) => (
-                <li key={game.appName}>{game.title}</li>
-              ))}
-            </ul>
+            {missingTitles}
             {removeError && <Alert variant="error">{removeError}</Alert>}
             <div className="scanGamesDialog__confirmActions">
               <Button
@@ -287,8 +288,7 @@ function ScanGamesDialog({
           </div>
         )}
 
-        {!loading &&
-          !error &&
+        {isLoaded &&
           games.length === 0 &&
           missing.length === 0 &&
           !confirmingRemoval && (
@@ -297,7 +297,7 @@ function ScanGamesDialog({
             </Alert>
           )}
 
-        {!loading && !error && games.length > 0 && (
+        {isLoaded && games.length > 0 && (
           <div className="scanGamesDialog__list">
             {games.map((game) => (
               <label

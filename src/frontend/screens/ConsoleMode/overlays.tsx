@@ -285,7 +285,11 @@ export function InstallOverlay({ game, onDismiss }: OverlayProps) {
       : platforms.length - 1
   )
   const platformToInstall = platforms[platformIndex].value
-  const hasWine = platformToInstall === 'Windows' && !isWin
+  // Steam picks its own Proton on Linux
+  const hasWine =
+    platformToInstall === 'Windows' &&
+    !isWin &&
+    (game.runner !== 'steam' || platform === 'darwin')
 
   const [wineList, setWineList] = useState<WineInstallation[]>()
   const [wineIndex, setWineIndex] = useState(0)

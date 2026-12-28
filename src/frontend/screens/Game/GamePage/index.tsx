@@ -344,25 +344,10 @@ function GamePageContent({
   }, [status, allGames, gameInfo, settingsModalProps.isOpen, isOffline])
 
   useEffect(() => {
-    const loadWikiInfo = async () => {
-      const info = await window.api.getWikiGameInfo(appName, runner)
-      // Scores come from their own providers, so keep the wiki info even when
-      // PCGamingWiki/AppleGamingWiki/HowLongToBeat have nothing for the game.
-      const hasScores = Boolean(
-        info?.scores?.metacritic?.score || info?.scores?.opencritic?.score
-      )
-
-      if (
-        info &&
-        (info.applegamingwiki ||
-          info.howlongtobeat ||
-          info.pcgamingwiki ||
-          hasScores)
-      ) {
-        setWikiInfo(info)
-      }
-    }
-    loadWikiInfo().catch(logRejection)
+    window.api
+      .getWikiGameInfo(appName, runner)
+      .then(setWikiInfo)
+      .catch(logRejection)
   }, [appName])
 
   useEffect(() => {

@@ -218,8 +218,6 @@ interface SteamLibrarySelectorProps {
   onChange: (path: string) => void
   /** Overrides the default "Install Path" label. */
   label?: string
-  /** Replaces the default no-library message. */
-  emptyMessage?: string
   /** Actions shown under the no-library message. */
   emptyActions?: ReactNode
 }
@@ -235,7 +233,6 @@ export function SteamLibrarySelector({
   selectedPath,
   onChange,
   label: customLabel,
-  emptyMessage,
   emptyActions
 }: SteamLibrarySelectorProps) {
   const { t } = useTranslation('gamepage')
@@ -253,7 +250,7 @@ export function SteamLibrarySelector({
   if (!libraries.length) {
     return (
       <div className="InstallModal__steamLibraryNotice">
-        <span>{emptyMessage ?? t('install.steam-no-libraries')}</span>
+        <span>{t('install.steam-no-libraries')}</span>
         {emptyActions && (
           <div className="InstallModal__steamLibraryActions">
             {emptyActions}

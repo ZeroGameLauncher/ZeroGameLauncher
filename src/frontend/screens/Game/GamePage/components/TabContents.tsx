@@ -21,6 +21,7 @@ import { GameAchievement, GameInfo } from 'common/types'
 import { useMemo, useContext, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { createNewWindow, size } from 'frontend/helpers'
+import { protonDbUrl } from 'frontend/helpers/games'
 import {
   DetailList,
   Panel,
@@ -122,12 +123,6 @@ export const CompatibilityInfo = ({ gameInfo }: CompatibilityInfoProps) => {
   const items: DetailItem[] = []
 
   if (steamInfo.compatibilityLevel) {
-    const steamID =
-      wikiInfo?.pcgamingwiki?.steamID || wikiInfo?.gamesdb?.steamID
-    const protonDBurl = steamID
-      ? `https://www.protondb.com/app/${steamID}`
-      : `https://www.protondb.com/search?q=${encodeURIComponent(gameInfo.title)}`
-
     items.push({
       glyph: Wine,
       label: t('info.protondb-compatibility-info'),
@@ -135,7 +130,7 @@ export const CompatibilityInfo = ({ gameInfo }: CompatibilityInfoProps) => {
         steamInfo.compatibilityLevel.charAt(0).toUpperCase() +
         steamInfo.compatibilityLevel.slice(1),
       title: t('info.clickToOpen'),
-      onClick: () => createNewWindow(protonDBurl)
+      onClick: () => createNewWindow(protonDbUrl(wikiInfo, gameInfo.title))
     })
   }
 

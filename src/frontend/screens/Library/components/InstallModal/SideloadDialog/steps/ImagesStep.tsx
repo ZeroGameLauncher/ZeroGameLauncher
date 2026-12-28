@@ -145,6 +145,33 @@ export default function ImagesStep({
     )
   }
 
+  const preview = (
+    target: 'cover' | 'square',
+    image: JSX.Element,
+    isBusy = false
+  ) => (
+    <div
+      className={classNames('appImageContainer', {
+        hasSgdbKey,
+        loading: isBusy
+      })}
+      {...pressable(hasSgdbKey ? () => setSgdbTarget(target) : undefined)}
+    >
+      {image}
+      {isBusy ? (
+        <div className="imageLoadingOverlay">
+          <Icon glyph={LoaderCircle} size="xl" className="lucide-spin" />
+        </div>
+      ) : (
+        hasSgdbKey && (
+          <div className="imageHoverOverlay">
+            <Icon glyph={Search} size="xl" />
+          </div>
+        )
+      )}
+    </div>
+  )
+
   return (
     <div className="sideloadImagesStep">
       <div className="sideloadImagesMain">
@@ -179,16 +206,8 @@ export default function ImagesStep({
           {t('sideload.images.preview')}
         </span>
         <div className="sideloadImages">
-          <div
-            className={classNames('appImageContainer', {
-              hasSgdbKey,
-              searching,
-              loading: imageLoading
-            })}
-            {...pressable(
-              hasSgdbKey ? () => setSgdbTarget('square') : undefined
-            )}
-          >
+          {preview(
+            'square',
             <CachedImage
               className={classNames('appImage', {
                 blackWhiteImage: searching
@@ -197,36 +216,16 @@ export default function ImagesStep({
               fallback={heroUrl || fallbackImage}
               onLoad={() => setImageLoading(false)}
               onError={() => setImageLoading(false)}
-            />
-            {(searching || imageLoading) && (
-              <div className="imageLoadingOverlay">
-                <Icon glyph={LoaderCircle} size="xl" className="lucide-spin" />
-              </div>
-            )}
-            {hasSgdbKey && !searching && !imageLoading && (
-              <div className="imageHoverOverlay">
-                <Icon glyph={Search} size="xl" />
-              </div>
-            )}
-          </div>
-          <div
-            className={classNames('appImageContainer', {
-              hasSgdbKey
-            })}
-            {...pressable(
-              hasSgdbKey ? () => setSgdbTarget('cover') : undefined
-            )}
-          >
+            />,
+            searching || imageLoading
+          )}
+          {preview(
+            'cover',
             <CachedImage
               className="appImage heroImage"
               src={heroUrl || imageUrl || fallbackImage}
             />
-            {hasSgdbKey && (
-              <div className="imageHoverOverlay">
-                <Icon glyph={Search} size="xl" />
-              </div>
-            )}
-          </div>
+          )}
         </div>
       </div>
     </div>

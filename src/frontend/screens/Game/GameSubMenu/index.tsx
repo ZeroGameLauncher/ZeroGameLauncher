@@ -1,9 +1,10 @@
 import { useContext, useEffect, useState } from 'react'
 
-import { canUpdateAndRepair, GameInfo, MoveUnify, Runner } from 'common/types'
+import { canUpdateAndRepair, GameInfo, MoveUnify } from 'common/types'
 
 import { EOS_OVERLAY, isExternal } from 'common/utils'
 import { createNewWindow } from 'frontend/helpers'
+import { protonDbUrl } from 'frontend/helpers/games'
 import { repair } from 'frontend/helpers/library'
 import { useTranslation } from 'react-i18next'
 import ContextProvider from 'frontend/state/ContextProvider'
@@ -33,34 +34,26 @@ import {
 import { Icon, MenuItem, BrandIcon } from 'frontend/components/UI'
 
 interface Props {
-  appName: string
-  isInstalled: boolean
-  title: string
-  storeUrl: string
-  changelog?: string
-  runner: Runner
-  handleUpdate: () => void
-  handleChangeLog: () => void
-  disableUpdate: boolean
-  onShowRequirements?: () => void
-  onShowModifyInstall?: () => void
   gameInfo: GameInfo
+  handleUpdate: () => void
+  onShowChangelog: () => void
+  onShowRequirements?: () => void
+  onShowModifyInstall: () => void
 }
 
 export default function GamesSubmenu({
-  appName,
-  isInstalled,
-  title,
-  storeUrl,
-  changelog,
-  runner,
+  gameInfo,
   handleUpdate,
-  handleChangeLog,
-  disableUpdate,
+  onShowChangelog,
   onShowRequirements,
-  onShowModifyInstall,
-  gameInfo
+  onShowModifyInstall
 }: Props) {
+  const {
+    app_name: appName,
+    runner,
+    title,
+    is_installed: isInstalled
+  } = gameInfo
   const {
     refreshing,
     refreshLibrary,
@@ -69,7 +62,8 @@ export default function GamesSubmenu({
     libraryStatus,
     showDialogModal
   } = useContext(ContextProvider)
-  const { is, gameSettings } = useContext(GameContext)
+  const { is, gameSettings, gameExtraInfo, wikiInfo } = useContext(GameContext)
+  const storeUrl = gameExtraInfo?.storeUrl || gameInfo.store_url
   const isLinux = platform === 'linux'
 
   const [steamRefresh, setSteamRefresh] = useState<boolean>(false)
@@ -79,9 +73,6 @@ export default function GamesSubmenu({
   const [eosOverlayRefresh, setEosOverlayRefresh] = useState<boolean>(false)
   const [showUninstallModal, setShowUninstallModal] = useState(false)
   const [showSteamMoveModal, setShowSteamMoveModal] = useState(false)
-  const [protonDBurl, setProtonDBurl] = useState(
-    `https://www.protondb.com/search?q=${encodeURIComponent(title)}`
-  )
   const { t } = useTranslation('gamepage')
   const isSideloaded = runner === 'sideload'
   const isThirdPartyManaged = !!gameInfo.thirdPartyManagedApp
@@ -231,17 +222,6 @@ export default function GamesSubmenu({
     }
   }, [isInstalled])
 
-  useEffect(() => {
-    if (!isLinux) return
-    // Get steam id and set direct proton db link
-    void window.api.getWikiGameInfo(appName, runner).then((info) => {
-      const steamID = info?.pcgamingwiki?.steamID || info?.gamesdb?.steamID
-      if (steamID) {
-        setProtonDBurl(`https://www.protondb.com/app/${steamID}`)
-      }
-    })
-  }, [title, appName])
-
   const isOverlayInstalling = libraryStatus.some(
     (game) => game.appName === EOS_OVERLAY
   )
@@ -251,7 +231,6 @@ export default function GamesSubmenu({
   )
 
   const showModifyItem =
-    !!onShowModifyInstall &&
     ['legendary', 'gog', 'steam'].includes(runner) &&
     isInstalled &&
     !isThirdPartyManaged
@@ -318,7 +297,7 @@ export default function GamesSubmenu({
               <MenuItem
                 glyph={ArrowUpCircle}
                 onClick={handleUpdate}
-                disabled={disableUpdate}
+                disabled={is.installing || is.updating}
               >
                 {t('button.force_update')}
               </MenuItem>
@@ -376,15 +355,15 @@ export default function GamesSubmenu({
             <span className="MenuItem__label">{t('submenu.store')}</span>
           </NavLink>
         )}
-        {!isSideloaded && !!changelog?.length && (
-          <MenuItem glyph={Info} onClick={handleChangeLog}>
+        {!isSideloaded && gameExtraInfo?.changelog && (
+          <MenuItem glyph={Info} onClick={onShowChangelog}>
             {t('button.changelog')}
           </MenuItem>
         )}
         {!isSideloaded && isLinux && (
           <MenuItem
             icon={<BrandIcon name="linux" />}
-            onClick={() => createNewWindow(protonDBurl)}
+            onClick={() => createNewWindow(protonDbUrl(wikiInfo, title))}
           >
             {t('submenu.protondb')}
           </MenuItem>

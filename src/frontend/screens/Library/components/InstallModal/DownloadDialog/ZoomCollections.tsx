@@ -75,41 +75,39 @@ export default function ZoomCollections({
   const title = t('zoom.collections.title')
   const description = t('zoom.collections.description')
 
-  if (status === 'loading') {
-    return (
-      <SettingsCard className="ZoomCollections" title={title}>
-        <p className="ZoomCollections__loading" role="status">
-          {t('zoom.collections.loading')}
-        </p>
-      </SettingsCard>
-    )
-  }
+  const closeButton = (
+    <Button variant="secondary" onClick={onClose}>
+      {t('zoom.collections.close')}
+    </Button>
+  )
 
-  if (status === 'error') {
+  if (status !== 'ready') {
     return (
       <SettingsCard className="ZoomCollections" title={title}>
-        <Alert variant="error">
-          {error || t('zoom.collections.loadError')}
-        </Alert>
-        <div className="ZoomCollections__stateActions">
-          <Button onClick={onRetry}>{t('zoom.collections.retry')}</Button>
-          <Button variant="secondary" onClick={onClose}>
-            {t('zoom.collections.close')}
-          </Button>
-        </div>
-      </SettingsCard>
-    )
-  }
-
-  if (status === 'empty' || (!files.game.length && !files.extras.length)) {
-    return (
-      <SettingsCard className="ZoomCollections" title={title}>
-        <p className="ZoomCollections__empty">
-          {t('zoom.collections.noFiles')}
-        </p>
-        <Button variant="secondary" onClick={onClose}>
-          {t('zoom.collections.close')}
-        </Button>
+        {status === 'loading' && (
+          <p className="ZoomCollections__loading" role="status">
+            {t('zoom.collections.loading')}
+          </p>
+        )}
+        {status === 'error' && (
+          <>
+            <Alert variant="error">
+              {error || t('zoom.collections.loadError')}
+            </Alert>
+            <div className="ZoomCollections__stateActions">
+              <Button onClick={onRetry}>{t('zoom.collections.retry')}</Button>
+              {closeButton}
+            </div>
+          </>
+        )}
+        {status === 'empty' && (
+          <>
+            <p className="ZoomCollections__empty">
+              {t('zoom.collections.noFiles')}
+            </p>
+            {closeButton}
+          </>
+        )}
       </SettingsCard>
     )
   }
@@ -142,9 +140,7 @@ export default function ZoomCollections({
                 </Button>
               </>
             ) : (
-              <Button variant="secondary" onClick={onClose}>
-                {t('zoom.collections.close')}
-              </Button>
+              closeButton
             )}
           </div>
         ) : (

@@ -33,125 +33,99 @@ const InstalledInfo = ({ gameInfo }: Props) => {
     return null
   }
 
-  const isSideloaded = runner === 'sideload'
-  const isThirdParty = !!gameInfo.thirdPartyManagedApp
-
-  const {
-    install: { platform: installPlatform },
-    canRunOffline,
-    folder_name
-  } = gameInfo
-
-  const items: DetailItem[] = []
-
-  if (installPlatform === 'Browser') {
-    items.push({
-      glyph: MonitorPlay,
-      label: t('info.installedPlatform'),
-      value: installPlatform
-    })
-
+  const { canRunOffline, install, folder_name, thirdPartyManagedApp } = gameInfo
+  const platform: DetailItem = {
+    glyph: MonitorPlay,
+    label: t('info.installedPlatform'),
+    value: install.platform === 'osx' ? 'macOS' : install.platform
+  }
+  if (install.platform === 'Browser') {
     return (
       <div className="installationInfo">
-        <DetailList items={items} columns={2} />
+        <DetailList items={[platform]} columns={2} />
       </div>
     )
   }
 
-  const install_path = isSideloaded ? undefined : gameInfo.install.install_path
-  const install_size = isSideloaded
-    ? undefined
-    : gameInfo.install.install_size_bytes !== undefined
-      ? formatSize(gameInfo.install.install_size_bytes, units)
-      : gameInfo.install.install_size
-  const version = isSideloaded ? undefined : gameInfo.install.version
-  const appLocation = install_path || folder_name
+  const { install_path, install_size_bytes, install_size, version } =
+    runner === 'sideload' ? ({} as GameInfo['install']) : install
+  const size =
+    install_size_bytes !== undefined
+      ? formatSize(install_size_bytes, units)
+      : install_size
 
-  if (!isSideloaded && !isThirdParty && install_size) {
-    items.push({
-      glyph: HardDrive,
-      label: t('info.size'),
-      value: install_size
-    })
-  }
+  const folder = (label: string, path: string | undefined): DetailItem[] =>
+    path
+      ? [
+          {
+            glyph: FolderOpen,
+            label,
+            value: <span className="truncatedPath">{path}</span>,
+            title: t('info.clickToOpen'),
+            onClick: () => window.api.openFolder(path)
+          }
+        ]
+      : []
 
-  items.push({
-    glyph: MonitorPlay,
-    label: t('info.installedPlatform'),
-    value: installPlatform === 'osx' ? 'macOS' : installPlatform
-  })
-
-  if (!isSideloaded && !isThirdParty && version) {
-    items.push({
-      glyph: TagGlyph,
-      label: t('info.version'),
-      value: version
-    })
-  }
-
-  items.push({
-    glyph: Wifi,
-    label: t('info.canRunOffline'),
-    value: t(canRunOffline ? 'box.no' : 'box.yes')
-  })
-
-  if (isThirdParty) {
-    items.push({
-      glyph: Package,
-      label: t('info.third-party-app'),
-      value: gameInfo.isEAManaged ? 'EA app' : gameInfo.thirdPartyManagedApp
-    })
-  } else if (appLocation) {
-    items.push({
-      glyph: FolderOpen,
-      label: t('info.path'),
-      value: <span className="truncatedPath">{appLocation}</span>,
-      title: t('info.clickToOpen'),
-      onClick: () => window.api.openFolder(appLocation)
-    })
-  }
-
-  if (!is.win && !is.native) {
+  const wineItems = (): DetailItem[] => {
     const { wineVersion, wineCrossoverBottle } = gameSettings
-    // Steam: custom folder, else compatdata
-    const winePrefix =
-      runner === 'steam'
-        ? gameSettings.steamPrefix ||
-          steamCompatdataPrefix(install_path, gameInfo.app_name)
-        : gameSettings.winePrefix
     let wineName = wineVersion.name
       .replace('Wine - ', '')
       .replace('Proton - ', '')
     if (wineName.includes('Default')) {
       wineName = wineName.split('-')[0]
     }
-
-    items.push({ glyph: Wine, label: 'Wine', value: wineName })
-
-    if (wineVersion.type === 'crossover') {
-      items.push({
-        glyph: Wine,
-        label: t2('setting.winecrossoverbottle'),
-        value: wineCrossoverBottle
-      })
-    } else if (winePrefix) {
-      items.push({
-        glyph: FolderOpen,
-        label: t2('setting.wineprefix'),
-        value: <span className="truncatedPath">{winePrefix}</span>,
-        title: t('info.clickToOpen'),
-        onClick: () => window.api.openFolder(winePrefix)
-      })
-    }
+    return [
+      { glyph: Wine, label: 'Wine', value: wineName },
+      ...(wineVersion.type === 'crossover'
+        ? [
+            {
+              glyph: Wine,
+              label: t2('setting.winecrossoverbottle'),
+              value: wineCrossoverBottle
+            }
+          ]
+        : folder(
+            t2('setting.wineprefix'),
+            // Steam: custom folder, else compatdata
+            runner === 'steam'
+              ? gameSettings.steamPrefix ||
+                  steamCompatdataPrefix(install_path, gameInfo.app_name)
+              : gameSettings.winePrefix
+          ))
+    ]
   }
 
-  if (cloudSave.item) {
-    items.push(cloudSave.item)
-  }
+  const items: (DetailItem | false | '' | null | undefined)[] = [
+    !thirdPartyManagedApp &&
+      size && { glyph: HardDrive, label: t('info.size'), value: size },
+    platform,
+    !thirdPartyManagedApp &&
+      version && { glyph: TagGlyph, label: t('info.version'), value: version },
+    {
+      glyph: Wifi,
+      label: t('info.canRunOffline'),
+      value: t(canRunOffline ? 'box.no' : 'box.yes')
+    },
+    ...(thirdPartyManagedApp
+      ? [
+          {
+            glyph: Package,
+            label: t('info.third-party-app'),
+            value: gameInfo.isEAManaged ? 'EA app' : thirdPartyManagedApp
+          }
+        ]
+      : folder(t('info.path'), install_path || folder_name)),
+    ...(is.win || is.native ? [] : wineItems()),
+    cloudSave.item
+  ]
 
   return (
     <div className="installationInfo">
-      <DetailList items={items} columns={2} />
+      <DetailList
+        items={items.filter((item): item is DetailItem => !!item)}
+        columns={2}
+      />
       {cloudSave.menu}
     </div>
   )

@@ -2271,19 +2271,9 @@
         "title": "Installation d'un jeu Humble Bundle"
       },
       "steam": {
-        "checking-windows-steam": "Vérification de Steam Windows…",
         "install-steam": "Installer Steam",
-        "install-windows-steam": "Installer Steam Windows",
         "open-settings": "Ouvrir les paramètres de Steam",
-        "open-windows-steam": "Ouvrir Steam Windows",
-        "sign-in-windows-steam": "Se connecter à Steam Windows",
-        "windows-installed": "Steam Windows est installé. Connectez-vous-y avant d'installer.",
-        "windows-not-installed": "Steam Windows n'est pas installé. Installez-le pour jouer aux jeux Steam sous macOS.",
-        "windows-not-signed-in": "Connectez-vous à Steam Windows pour trouver ses dossiers de bibliothèque.",
-        "windows-sign-in-opened": "Connectez-vous dans la fenêtre de Steam Windows.",
-        "windows-signed-in": "Steam Windows est connecté.",
-        "windows-steam-open": "Steam Windows est ouvert. Connectez-vous dans cette fenêtre.",
-        "windows-unsupported": "Cette version d'Aurelia ne peut pas exécuter Steam Windows."
+        "open-windows-steam": "Ouvrir Steam Windows"
       },
       "steam-windows-library": "Steam Windows"
     },

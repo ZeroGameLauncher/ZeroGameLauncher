@@ -83,15 +83,10 @@ const renderMenu = (
     <ContextProvider.Provider value={context}>
       <GameContext.Provider value={gameContext}>
         <GamesSubmenu
-          appName={gameInfo.app_name}
-          isInstalled={isInstalled}
-          title={gameInfo.title}
-          storeUrl=""
-          runner={runner}
+          gameInfo={{ ...gameInfo, runner, is_installed: isInstalled }}
           handleUpdate={jest.fn()}
-          handleChangeLog={jest.fn()}
-          disableUpdate={false}
-          gameInfo={gameInfo}
+          onShowChangelog={jest.fn()}
+          onShowModifyInstall={jest.fn()}
         />
       </GameContext.Provider>
     </ContextProvider.Provider>
@@ -102,8 +97,7 @@ beforeEach(() => {
   Object.assign(window, {
     api: {
       isAddedToSteam: jest.fn().mockResolvedValue(false),
-      shortcutsExists: jest.fn().mockResolvedValue(false),
-      getWikiGameInfo: jest.fn().mockResolvedValue(null)
+      shortcutsExists: jest.fn().mockResolvedValue(false)
     }
   })
 })

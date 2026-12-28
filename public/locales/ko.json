@@ -2277,19 +2277,9 @@
         "title": "Humble Bundle 게임을 설치합니다"
       },
       "steam": {
-        "checking-windows-steam": "Windows Steam 확인 중…",
         "install-steam": "Steam 설치",
-        "install-windows-steam": "Windows Steam 설치",
         "open-settings": "Steam 설정 열기",
-        "open-windows-steam": "Windows Steam 열기",
-        "sign-in-windows-steam": "Windows Steam에 로그인",
-        "windows-installed": "Windows Steam이 설치되었습니다. 게임을 설치하기 전에 로그인하세요.",
-        "windows-not-installed": "Windows Steam이 설치되어 있지 않습니다. macOS에서 Steam 게임을 플레이하려면 설치하세요.",
-        "windows-not-signed-in": "라이브러리 폴더를 찾으려면 Windows Steam에 로그인하세요.",
-        "windows-sign-in-opened": "Windows Steam 창에서 로그인하세요.",
-        "windows-signed-in": "Windows Steam에 로그인되어 있습니다.",
-        "windows-steam-open": "Windows Steam이 열려 있습니다. 해당 창에서 로그인하세요.",
-        "windows-unsupported": "이 Aurelia 버전은 Windows Steam을 실행할 수 없습니다."
+        "open-windows-steam": "Windows Steam 열기"
       },
       "steam-windows-library": "Windows Steam",
       "components": {
