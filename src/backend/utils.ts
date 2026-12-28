@@ -304,7 +304,6 @@ const cachesOf: Partial<Record<Runner, { clear: () => void }[]>> = {
 
 /** Clears the caches of one store or all of them */
 export function clearCache(runner?: Runner) {
-  wikiGameInfoStore.clear()
   const caches = runner ? cachesOf[runner] : Object.values(cachesOf).flat()
   caches?.forEach((cache) => cache.clear())
   if (!runner || runner === 'legendary') {
@@ -313,9 +312,12 @@ export function clearCache(runner?: Runner) {
       { abortId: 'legandary-cleanup' }
     )
   }
+  // The rest belongs to all stores
+  if (runner) return
+  wikiGameInfoStore.clear()
   deviceNameCache.clear()
   vendorNameCache.clear()
-  if (!runner) void clearBrowserCaches()
+  void clearBrowserCaches()
   // Clear the downloaded image cache so covers are re-fetched fresh.
   try {
     clearImagesCache()
