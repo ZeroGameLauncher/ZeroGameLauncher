@@ -136,12 +136,15 @@ body:has(.libraryStickyTop) {
   }
 }
 
-/* Keeps its place while it is out of sight */
+/* Keeps its place while it is out of sight or flies past */
 .gameCard[data-invisible]::before {
   content: '';
   display: block;
   width: 100%;
   aspect-ratio: var(--card-ratio);
+  border-radius: inherit;
+  outline: 1px solid var(--border-subtle);
+  outline-offset: -1px;
 }
 
 /* room for the sticky library header when a card is scrolled into view */
