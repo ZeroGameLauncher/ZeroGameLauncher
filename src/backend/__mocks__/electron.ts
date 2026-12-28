@@ -22,7 +22,8 @@ export const app = {
   getVersion(): string {
     // TODO: What should we return here?
     return '1.0.0'
-  }
+  },
+  commandLine: { appendSwitch: jest.fn() }
 }
 
 export class Notification {
@@ -79,6 +80,10 @@ export const screen = {
       }
     }
   },
+  getDisplayMatching: () => ({
+    size: { width: 1920, height: 1280 },
+    scaleFactor: 1
+  }),
   getAllDisplays: () => [
     { workArea: { x: 0, y: 0, width: 1920, height: 1280 } }
   ]

@@ -9,6 +9,7 @@ import {
 import { mainPreloadPath } from './constants/paths'
 import { storeCachePath } from './constants/portable'
 import { configStore } from './constants/key_value_stores'
+import { limitTileMemory } from './video_memory'
 
 let mainWindow: BrowserWindow | null = null
 
@@ -93,6 +94,7 @@ export const createMainWindow = () => {
     }
   }
 
+  limitTileMemory(windowProps)
   // Create the browser window.
   mainWindow = new BrowserWindow({
     ...windowProps,

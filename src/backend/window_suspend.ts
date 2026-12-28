@@ -6,6 +6,7 @@ import { runInNewContext } from 'vm'
 
 import { showBlackScreen } from './black_screen'
 import { isWindows } from './constants/environment'
+import { limitTileMemory } from './video_memory'
 
 // The interface is the largest part of Zero's memory use and is not needed
 // while nobody looks at it: launches, downloads and save syncs all run in the
@@ -90,6 +91,8 @@ function resume() {
   clearTimeout(timer)
   if (!window || !suspended || loading) return
   loading = true
+  // It may come back on another screen
+  limitTileMemory(window.getBounds())
   window.webContents.reload()
 }
 

@@ -170,10 +170,12 @@ import {
 import { supportedLanguages } from 'common/languages'
 import { translationsFrom } from 'common/translations'
 import { applyMigrations } from './migration'
+import { limitImageMemory } from './video_memory'
 
 if (isLinux) app.commandLine?.appendSwitch('--gtk-version', '3')
 // Every store page has its own browser cache, each may have 50 MB
 app.commandLine?.appendSwitch('disk-cache-size', `${50 * 1024 * 1024}`)
+limitImageMemory()
 
 // Closing the window may only hide it. The dock, a shutdown of macOS and the
 // reset of the settings really want to end Zero.

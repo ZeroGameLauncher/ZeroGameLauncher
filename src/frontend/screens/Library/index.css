@@ -109,11 +109,7 @@ body:has(.libraryStickyTop) {
 .gameCard {
   --card-ratio: 3 / 4;
   --card-action-size: 40px;
-  --card-button-surface: color-mix(
-    in srgb,
-    var(--color-neutral-700) 92%,
-    transparent
-  );
+  --card-button-surface: var(--color-neutral-700);
 
   position: relative;
   display: flex;
@@ -390,7 +386,6 @@ body:has(.libraryStickyTop) {
   width: 36px;
   height: 36px;
   background: var(--card-button-surface);
-  backdrop-filter: blur(8px);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
 
   > svg {
@@ -470,11 +465,6 @@ body:has(.libraryStickyTop) {
       opacity: 0;
       transform: translateY(-4px);
       pointer-events: none;
-    }
-
-    /* Each blur has a layer of its own on the graphics card, also unseen */
-    > .icons > .settingsIcon {
-      backdrop-filter: none;
     }
   }
 
