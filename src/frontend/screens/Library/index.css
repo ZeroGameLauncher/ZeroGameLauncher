@@ -468,6 +468,11 @@ body:has(.libraryStickyTop) {
       transform: translateY(-4px);
       pointer-events: none;
     }
+
+    /* Each blur has a layer of its own on the graphics card, also unseen */
+    > .icons > .settingsIcon {
+      backdrop-filter: none;
+    }
   }
 
   :not(.titlesAlwaysVisible)

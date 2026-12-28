@@ -71,12 +71,37 @@ export function useDismiss(
   }, [isOpen])
 }
 
-const MARGIN = '800px'
+const MARGIN = 800
+/** Pixels per millisecond at which the margin is passed in a sixth of a second */
+const FAST = MARGIN / 160
 
 type Callback = (isNear: boolean, height: number) => void
 
 const callbacks = new WeakMap<Element, Callback>()
 let observer: IntersectionObserver | undefined
+
+/** What came close to the screen and has to wait while it only flies past */
+const waiting = new Map<Element, number>()
+let isLooking = false
+
+/** Looks once per frame, and only while something waits */
+function showWhenSlow(lastTop: number, lastTime: number) {
+  isLooking = waiting.size > 0
+  if (!isLooking) return
+  requestAnimationFrame((time) => {
+    const top = document.body.scrollTop
+    if (Math.abs(top - lastTop) > FAST * (time - lastTime)) {
+      showWhenSlow(top, time)
+      return
+    }
+    isLooking = false
+    const elements = [...waiting]
+    waiting.clear()
+    for (const [element, height] of elements) {
+      callbacks.get(element)?.(true, height)
+    }
+  })
+}
 
 // One observer for every card. The body is what scrolls, so the margin only
 // has an effect with it as the root.
@@ -84,17 +109,24 @@ function getObserver() {
   observer ??= new IntersectionObserver(
     (entries) => {
       for (const { target, isIntersecting, boundingClientRect } of entries) {
-        callbacks.get(target)?.(isIntersecting, boundingClientRect.height)
+        if (isIntersecting) waiting.set(target, boundingClientRect.height)
+        else {
+          waiting.delete(target)
+          callbacks.get(target)?.(false, boundingClientRect.height)
+        }
+      }
+      if (!isLooking) {
+        showWhenSlow(document.body.scrollTop, performance.now())
       }
     },
-    { root: document.body, rootMargin: MARGIN }
+    { root: document.body, rootMargin: `${MARGIN}px` }
   )
   return observer
 }
 
 /**
  * Tells whether an element is on screen or close to it, so that what is far
- * away does not have to exist.
+ * away does not have to exist. What flies past does not count.
  * @returns The height is the last one the element had while it was near
  */
 export function useIsNearViewport(ref: RefObject<HTMLElement>) {
@@ -119,6 +151,7 @@ export function useIsNearViewport(ref: RefObject<HTMLElement>) {
 
     return () => {
       getObserver().unobserve(element)
+      waiting.delete(element)
       callbacks.delete(element)
     }
   }, [])
