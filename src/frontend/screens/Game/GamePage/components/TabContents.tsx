@@ -122,8 +122,10 @@ export const CompatibilityInfo = ({ gameInfo }: CompatibilityInfoProps) => {
   const items: DetailItem[] = []
 
   if (steamInfo.compatibilityLevel) {
-    const protonDBurl = wikiInfo?.pcgamingwiki?.steamID
-      ? `https://www.protondb.com/app/${wikiInfo.pcgamingwiki.steamID}`
+    const steamID =
+      wikiInfo?.pcgamingwiki?.steamID || wikiInfo?.gamesdb?.steamID
+    const protonDBurl = steamID
+      ? `https://www.protondb.com/app/${steamID}`
       : `https://www.protondb.com/search?q=${encodeURIComponent(gameInfo.title)}`
 
     items.push({

@@ -12,7 +12,6 @@ import './feeds'
 
 interface CatalogResponse {
   pages: number
-  productCount: number
   products: CatalogProduct[]
 }
 
@@ -66,16 +65,51 @@ const buildUrl = (
   return `${CATALOG_URL}?${params.toString()}`
 }
 
+/** Leaves out the screenshots and everything else that is not shown */
+const pickShown = ({
+  id,
+  title,
+  coverHorizontal,
+  coverVertical,
+  price,
+  productType,
+  storeLink,
+  releaseDate,
+  operatingSystems,
+  genres,
+  features,
+  tags,
+  reviewsRating,
+  ratings
+}: CatalogProduct): CatalogProduct => ({
+  id,
+  title,
+  coverHorizontal,
+  coverVertical,
+  price,
+  productType,
+  storeLink,
+  releaseDate,
+  operatingSystems,
+  genres,
+  features,
+  tags,
+  reviewsRating,
+  ratings
+})
+
 const fetchPage = async (
   page: number,
   locale: CatalogLocaleSettings,
   hideOwned: boolean,
   token: string | undefined
-) =>
-  getJson<CatalogResponse>(
+) => {
+  const { pages, products } = await getJson<CatalogResponse>(
     buildUrl(page, locale, hideOwned),
     hideOwned ? token : undefined
   )
+  return { pages, products: products.map(pickShown) }
+}
 
 const fetchAllDiscounts = async (
   locale: CatalogLocaleSettings,

@@ -2,7 +2,7 @@ import { getInfoFromGamesDB } from 'backend/wiki_game_info/gamesdb'
 import { getInfoFromProtonDB, getSteamDeckComp } from './steamRatings'
 import { wikiGameInfoStore } from './electronStore'
 import { removeSpecialcharacters } from 'common/utils'
-import { PCGamingWikiInfo, SteamInfo, WikiInfo } from 'common/types'
+import { SteamInfo, WikiInfo } from 'common/types'
 import { logError, logInfo, LogPrefix } from 'backend/logger'
 import { getInfoFromAppleGamingWiki } from './applegamingwiki'
 import { getHowLongToBeat } from './howlongtobeat'
@@ -26,44 +26,6 @@ async function getSteamInfo(steamID?: string): Promise<SteamInfo | null> {
   }
 }
 
-async function getSteamWikiInfo(
-  title: string,
-  appName: string,
-  game: Game
-): Promise<{ info: WikiInfo; cacheable: boolean }> {
-  const pcgwResult = await fetchPCGamingWikiInfo(title)
-  const pcgw = pcgwResult.status === 'found' ? pcgwResult.info : null
-
-  const pcgamingwiki: PCGamingWikiInfo = {
-    steamID: pcgw?.steamID || appName,
-    howLongToBeatID: pcgw?.howLongToBeatID || '',
-    metacritic: pcgw?.metacritic ?? { score: '', urlid: '' },
-    opencritic: pcgw?.opencritic ?? { score: '', urlid: '' },
-    igdb: pcgw?.igdb ?? { score: '', urlid: '' },
-    direct3DVersions: pcgw?.direct3DVersions ?? [],
-    genres: pcgw?.genres ?? [],
-    releaseDate: pcgw?.releaseDate ?? [],
-    cover: pcgw?.cover || undefined
-  }
-
-  const [howlongtobeat, steamInfo] = await Promise.all([
-    getHowLongToBeat(game, pcgamingwiki.howLongToBeatID || undefined),
-    getSteamInfo(appName)
-  ])
-
-  return {
-    info: {
-      pcgamingwiki,
-      applegamingwiki: null,
-      howlongtobeat,
-      gamesdb: null,
-      steamInfo,
-      umuId: null
-    },
-    cacheable: pcgwResult.status !== 'failed'
-  }
-}
-
 export async function getWikiGameInfo(game: Game): Promise<WikiInfo | null> {
   const gameInfo = game.getGameInfo()
   const appName = gameInfo.app_name
@@ -77,7 +39,8 @@ export async function getWikiGameInfo(game: Game): Promise<WikiInfo | null> {
     const scoresPromise = getGameScores(title)
 
     // Steam titles can collide across apps
-    const cacheKey = runner === 'steam' ? `steam:${appName}` : title
+    const isSteam = runner === 'steam'
+    const cacheKey = isSteam ? `steam:${appName}` : title
 
     // check if we have a cached response
     const cachedResponse = wikiGameInfoStore.get(cacheKey)
@@ -93,19 +56,13 @@ export async function getWikiGameInfo(game: Game): Promise<WikiInfo | null> {
 
     logInfo(`Getting ExtraGameInfo data for ${title}`, LogPrefix.ExtraGameInfo)
 
-    if (runner === 'steam') {
-      const { info, cacheable } = await getSteamWikiInfo(title, appName, game)
-      if (cacheable) {
-        wikiGameInfoStore.set(cacheKey, info)
-      }
-      return { ...info, scores: await scoresPromise }
-    }
-
     const [pcgwResult, gamesdb, applegamingwiki, umuId] = await Promise.all([
       fetchPCGamingWikiInfo(title, runner === 'gog' ? appName : undefined),
-      getInfoFromGamesDB(title, appName, runner),
-      isMac ? getInfoFromAppleGamingWiki(title) : null,
-      isLinux ? getUmuId(appName, runner) : null
+      isSteam
+        ? { steamID: appName }
+        : getInfoFromGamesDB(title, appName, runner),
+      isMac && !isSteam ? getInfoFromAppleGamingWiki(title) : null,
+      isLinux && !isSteam ? getUmuId(appName, runner) : null
     ])
     const pcgamingwiki = pcgwResult.status === 'found' ? pcgwResult.info : null
 

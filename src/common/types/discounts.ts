@@ -2,23 +2,7 @@ interface CatalogPrice {
   final: string
   base: string
   discount: string
-  finalMoney?: { amount: string; currency: string }
-  baseMoney?: { amount: string; currency: string }
-}
-
-interface CatalogGenre {
-  name: string
-  slug: string
-}
-
-interface CatalogFeature {
-  name: string
-  slug: string
-}
-
-interface CatalogTag {
-  name: string
-  slug: string
+  finalMoney?: { amount: string }
 }
 
 interface CatalogRating {
@@ -81,12 +65,10 @@ export interface CatalogProduct {
   productType: string
   storeLink: string
   releaseDate?: string
-  developers?: string[]
-  publishers?: string[]
   operatingSystems?: string[]
-  genres?: CatalogGenre[]
-  features?: CatalogFeature[]
-  tags?: CatalogTag[]
+  genres?: { name: string }[]
+  features?: { name: string }[]
+  tags?: { slug: string }[]
   reviewsRating?: number
   ratings?: CatalogRating[]
 }

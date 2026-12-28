@@ -117,7 +117,7 @@ async function findIcon(gameInfo: GameInfo): Promise<string | undefined> {
 
 async function findSteamID(game: Game) {
   const wikiInfo = await getWikiGameInfo(game)
-  return wikiInfo?.pcgamingwiki?.steamID ?? wikiInfo?.gamesdb?.steamID
+  return wikiInfo?.pcgamingwiki?.steamID || wikiInfo?.gamesdb?.steamID
 }
 
 /**

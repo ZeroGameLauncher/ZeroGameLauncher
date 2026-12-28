@@ -5,17 +5,12 @@ import { umuStore } from './electronStore'
 interface GameObject {
   umu_id: string
 }
-const storeMapping: Record<Runner, string> = {
+const storeMapping: Partial<Record<Runner, string>> = {
   gog: 'gog',
   legendary: 'egs',
   nile: 'amazon',
-  sideload: 'sideload',
   zoom: 'zoomplatform',
-  itchio: 'itchio',
-  steam: 'none',
-  'humble-bundle': 'humble',
-  ea: 'none',
-  ubisoft: 'none'
+  'humble-bundle': 'humble'
 }
 
 export async function getUmuId(
@@ -27,7 +22,7 @@ export async function getUmuId(
     return null
   }
 
-  const store = storeMapping[runner]
+  const store = storeMapping[runner] ?? 'none'
   const key = `${runner}_${appName}`
   const cachedValue = umuStore.get(key)
   if (cachedValue !== undefined) {

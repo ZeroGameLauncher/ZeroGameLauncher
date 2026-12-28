@@ -78,8 +78,7 @@ const normalizeItem = (
       final: formatPrice(current, currency),
       base: formatPrice(base, currency),
       discount: `-${discountPercent}%`,
-      finalMoney: { amount: current.toFixed(2), currency },
-      baseMoney: { amount: base.toFixed(2), currency }
+      finalMoney: { amount: current.toFixed(2) }
     },
     productType: 'game',
     operatingSystems:
@@ -87,12 +86,7 @@ const normalizeItem = (
     // Text1 holds the key's redemption DRM ('steam', 'uplay', ...)
     features:
       store === 'gmg' && item.Text1
-        ? [
-            {
-              name: item.Text1.charAt(0).toUpperCase() + item.Text1.slice(1),
-              slug: item.Text1.toLowerCase()
-            }
-          ]
+        ? [{ name: item.Text1.charAt(0).toUpperCase() + item.Text1.slice(1) }]
         : undefined,
     storeLink: item.Url,
     store
