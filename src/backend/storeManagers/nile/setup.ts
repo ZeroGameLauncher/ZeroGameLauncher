@@ -34,7 +34,7 @@ export default async function setup(
     return
   }
 
-  if (!fuel.PostInstall.length) {
+  if (!fuel.PostInstall?.length) {
     logInfo(['No PostInstall instructions for', title], LogPrefix.Nile)
     return
   }

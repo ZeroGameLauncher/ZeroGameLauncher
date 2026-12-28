@@ -73,7 +73,7 @@ interface FuelPostInstall {
 }
 
 export interface FuelSchema {
-  PostInstall: FuelPostInstall[]
+  PostInstall?: FuelPostInstall[]
   Main: {
     Command: string
     Args: string[]
