@@ -23,9 +23,12 @@ import {
   FilterX,
   RefreshCw
 } from 'lucide-react'
-import LibraryContext from 'frontend/screens/Library/LibraryContext'
+import LibraryContext, {
+  SWITCHES,
+  type Switches
+} from 'frontend/screens/Library/LibraryContext'
 import { FilterOption, FilterOptionList } from 'frontend/components/UI/fields'
-import { PlatformsFilters, StoresFilters } from 'frontend/types'
+import type { PlatformsFilters } from 'frontend/types'
 import {
   Button,
   CountBadge,
@@ -366,43 +369,17 @@ function CategoryFilter() {
   )
 }
 
-type StoreKey = keyof StoresFilters
-
 function LibraryFilters() {
   const { t } = useTranslation()
+  const { platform, itchio } = useContext(ContextProvider)
   const {
-    platform,
-    epic,
-    gog,
-    amazon,
-    zoom,
-    itchio,
-    steam,
-    humbleBundle,
-    ea,
-    ubisoft
-  } = useContext(ContextProvider)
-  const {
-    setShowFavourites,
-    setShowHidden,
-    setShowInstalledOnly,
-    setShowNonAvailable,
-    showFavourites,
-    showHidden,
-    showInstalledOnly,
-    showNonAvailable,
+    usedStores,
     storesFilters,
     setStoresFilters,
     platformsFilters,
     setPlatformsFilters,
-    showFreeOnly,
-    setShowFreeOnly,
-    showBundlesOnly,
-    setShowBundlesOnly,
-    showItchioSoftwareOnly,
-    setShowItchioSoftwareOnly,
-    showUpdatesOnly,
-    setShowUpdatesOnly
+    switches,
+    setSwitches
   } = useContext(LibraryContext)
 
   const toggle = <T extends object>(filters: T, key: keyof T): T => ({
@@ -420,20 +397,6 @@ function LibraryFilters() {
 
   const onlyLabel = t('header.only')
 
-  const offered: [store: StoreKey, show: unknown][] = [
-    ['legendary', epic.username],
-    ['gog', gog.username],
-    ['steam', steam.enabled],
-    ['nile', amazon.user_id],
-    ['zoom', zoom.username],
-    ['itchio', itchio.username],
-    ['humble-bundle', humbleBundle.email],
-    ['ea', ea.library.length],
-    ['ubisoft', ubisoft.library.length],
-    ['sideload', true]
-  ]
-  const stores = offered.filter(([, show]) => show).map(([store]) => store)
-
   const platforms: (keyof PlatformsFilters)[] = [
     'win',
     ...(platform === 'linux' ? ['linux' as const] : []),
@@ -441,82 +404,47 @@ function LibraryFilters() {
     'browser'
   ]
 
-  const allOptions = [
-    {
-      key: 'favourites',
-      label: t('header.show_favourites_only'),
-      checked: showFavourites,
-      set: setShowFavourites
-    },
-    {
-      key: 'installed',
-      label: t('header.show_installed_only'),
-      checked: showInstalledOnly,
-      set: setShowInstalledOnly
-    },
-    {
-      key: 'updates',
-      label: t('header.show_updates_only'),
-      checked: showUpdatesOnly,
-      set: setShowUpdatesOnly
-    },
-    {
-      key: 'bundles',
-      label: t('header.show_bundles_only'),
-      checked: showBundlesOnly,
-      set: setShowBundlesOnly,
-      show:
-        !!itchio.username &&
-        (showBundlesOnly ||
-          itchio.library.some((game) => isItchioBundleGame(game)))
-    },
-    {
-      key: 'free',
-      label: t('header.show_free_only'),
-      checked: showFreeOnly,
-      set: setShowFreeOnly,
-      show:
-        !!itchio.username &&
-        (showFreeOnly ||
-          itchio.library.some((game) => game.itchio_status === 'free'))
-    },
-    {
-      key: 'itchioSoftware',
-      label: t('header.show_itchio_software_only'),
-      checked: showItchioSoftwareOnly,
-      set: setShowItchioSoftwareOnly,
-      show:
-        !!itchio.username &&
-        (showItchioSoftwareOnly ||
-          itchio.library.some((game) => isItchioSoftwareGame(game)))
-    },
-    {
-      key: 'hidden',
-      label: t('header.hidden'),
-      checked: showHidden,
-      set: setShowHidden
-    },
-    {
-      key: 'nonAvailable',
-      label: t('header.non_available'),
-      checked: showNonAvailable,
-      set: setShowNonAvailable,
-      defaultChecked: true
-    }
+  const allOptions: [
+    name: keyof Switches,
+    label: string,
+    /** Only offered while the library has such games */
+    matches?: (game: GameInfo) => boolean
+  ][] = [
+    ['showFavourites', t('header.show_favourites_only')],
+    ['showInstalledOnly', t('header.show_installed_only')],
+    ['showUpdatesOnly', t('header.show_updates_only')],
+    ['showBundlesOnly', t('header.show_bundles_only'), isItchioBundleGame],
+    [
+      'showFreeOnly',
+      t('header.show_free_only'),
+      (game) => game.itchio_status === 'free'
+    ],
+    [
+      'showItchioSoftwareOnly',
+      t('header.show_itchio_software_only'),
+      isItchioSoftwareGame
+    ],
+    ['showHidden', t('header.hidden')],
+    ['showNonAvailable', t('header.non_available')]
   ]
-  const options = allOptions.filter(({ show = true }) => show)
+  const options = allOptions.filter(
+    ([name, , matches]) =>
+      !matches ||
+      (!!itchio.username && (switches[name] || itchio.library.some(matches)))
+  )
 
   const resetFilters = () => {
     setStoresFilters({ ...defaultStoresFilters })
     setPlatformsFilters({ win: true, linux: true, mac: true, browser: true })
-    allOptions.forEach((option) => option.set(!!option.defaultChecked))
+    setSwitches(
+      Object.fromEntries(allOptions.map(([name]) => [name, SWITCHES[name][1]]))
+    )
   }
 
   const activeFilterCount =
-    stores.filter((store) => !storesFilters[store]).length +
+    usedStores.filter((store) => !storesFilters[store]).length +
     platforms.filter((name) => !platformsFilters[name]).length +
-    options.filter((option) => option.checked !== !!option.defaultChecked)
-      .length
+    options.filter(([name]) => switches[name] !== SWITCHES[name][1]).length
 
   return (
     <Dropdown
@@ -537,7 +465,7 @@ function LibraryFilters() {
     >
       <FilterSection label={t('stores')}>
         <FilterOptionList>
-          {stores.map((store) => (
+          {usedStores.map((store) => (
             <FilterOption
               key={store}
               label={store === 'sideload' ? t('Other') : getStoreName(store)}
@@ -569,12 +497,12 @@ function LibraryFilters() {
 
       <FilterSection label={t('header.display')}>
         <FilterOptionList>
-          {options.map((option) => (
+          {options.map(([name, label]) => (
             <FilterOption
-              key={option.key}
-              label={option.label}
-              checked={option.checked}
-              onChange={() => option.set(!option.checked)}
+              key={name}
+              label={label}
+              checked={switches[name]}
+              onChange={() => setSwitches({ [name]: !switches[name] })}
             />
           ))}
         </FilterOptionList>
@@ -666,45 +594,35 @@ const ActionIcons = React.memo(function ActionIcons() {
     )
   }
 
-  const {
-    handleLayout,
-    layout,
-    sortDescending,
-    setSortDescending,
-    sortInstalled,
-    setSortInstalled,
-    showAlphabetFilter,
-    onToggleAlphabetFilter
-  } = useContext(LibraryContext)
+  const { handleLayout, layout, switches, setSwitches } =
+    useContext(LibraryContext)
+  const { sortDescending, sortInstalled, showAlphabetFilter } = switches
 
   const isBusy = refreshing || spinning
+  const otherLayout = layout === 'grid' ? 'list' : 'grid'
   const buttons = [
-    layout === 'grid'
-      ? {
-          key: 'view-toggle',
-          label: t('library.toggleLayout.list'),
-          glyph: List,
-          onClick: () => handleLayout('list')
-        }
-      : {
-          key: 'view-toggle',
-          label: t('library.toggleLayout.grid'),
-          glyph: LayoutGrid,
-          onClick: () => handleLayout('grid')
-        },
+    {
+      key: 'view-toggle',
+      label:
+        layout === 'grid'
+          ? t('library.toggleLayout.list')
+          : t('library.toggleLayout.grid'),
+      glyph: layout === 'grid' ? List : LayoutGrid,
+      onClick: () => handleLayout(otherLayout)
+    },
     {
       key: 'sort-az',
       label: sortDescending
         ? t('library.sortDescending')
         : t('library.sortAscending'),
       glyph: sortDescending ? ArrowDownZA : ArrowDownAZ,
-      onClick: () => setSortDescending(!sortDescending)
+      onClick: () => setSwitches({ sortDescending: !sortDescending })
     },
     {
       key: 'sort-installed',
       label: t('library.sortByStatus'),
       glyph: HardDrive,
-      onClick: () => setSortInstalled(!sortInstalled),
+      onClick: () => setSwitches({ sortInstalled: !sortInstalled }),
       icon: sortInstalled
         ? { strokeWidth: 2.25, fill: 'currentColor', fillOpacity: 0.15 }
         : { fillOpacity: 0 }
@@ -715,7 +633,7 @@ const ActionIcons = React.memo(function ActionIcons() {
         ? t('library.hideAlphabetFilter')
         : t('library.showAlphabetFilter'),
       glyph: showAlphabetFilter ? FilterX : ListFilter,
-      onClick: onToggleAlphabetFilter
+      onClick: () => setSwitches({ showAlphabetFilter: !showAlphabetFilter })
     },
     {
       key: 'refresh',

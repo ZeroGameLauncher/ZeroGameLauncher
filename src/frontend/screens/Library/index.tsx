@@ -21,7 +21,7 @@ import LibraryHeader from './components/LibraryHeader'
 import { normalizeTitle, countGames } from 'frontend/helpers/library'
 import { isGameHidden, normalizeStoresFilters } from 'frontend/helpers/games'
 import RecentlyPlayed from './components/RecentlyPlayed'
-import LibraryContext from './LibraryContext'
+import LibraryContext, { SWITCHES, type Switches } from './LibraryContext'
 import { matchesItchioFilters } from './itchioFilters'
 import type {
   LibraryContextType,
@@ -69,6 +69,14 @@ const readStored = <T,>(key: string, fallback: T): T => {
   const stored = storage.getItem(key)
   return stored === null ? fallback : (JSON.parse(stored) as T)
 }
+
+const readSwitches = () =>
+  Object.fromEntries(
+    Object.entries(SWITCHES).map(([name, [key, initial]]) => [
+      name,
+      readStored<boolean>(key, initial)
+    ])
+  ) as Switches
 
 /** A state that is still there the next time */
 function useStored<T>(key: string, fallback: T) {
@@ -174,38 +182,17 @@ export default React.memo(function Library(): JSX.Element {
     'platformsFilters',
     { win: true, linux: true, mac: true, browser: true }
   )
-  const [showHidden, setShowHidden] = useStored('show_hidden', false)
-  const [showFavouritesLibrary, setShowFavourites] = useStored(
-    'show_favorites',
-    false
-  )
-  const [showInstalledOnly, setShowInstalledOnly] = useStored(
-    'show_installed_only',
-    false
-  )
-  const [showNonAvailable, setShowNonAvailable] = useStored(
-    'show_non_available',
-    true
-  )
-  const [showUpdatesOnly, setShowUpdatesOnly] = useStored(
-    'show_updates_only',
-    false
-  )
-  const [showFreeOnly, setShowFreeOnly] = useStored('show_free_only', false)
-  const [showBundlesOnly, setShowBundlesOnly] = useStored(
-    'show_bundles_only',
-    false
-  )
-  const [showItchioSoftwareOnly, setShowItchioSoftwareOnly] = useStored(
-    'show_itchio_software_only',
-    false
-  )
-  const [showAlphabetFilter, setShowAlphabetFilter] = useStored(
-    'showAlphabetFilter',
-    true
-  )
-  const [sortDescending, setSortDescending] = useStored('sortDescending', false)
-  const [sortInstalled, setSortInstalled] = useStored('sortInstalled', true)
+  const [switches, setAllSwitches] = useState(readSwitches)
+  const setSwitches = (changes: Partial<Switches>) => {
+    for (const name of Object.keys(changes) as (keyof Switches)[]) {
+      storage.setItem(SWITCHES[name][0], JSON.stringify(changes[name]))
+    }
+    setAllSwitches((others) => ({ ...others, ...changes }))
+    // A letter that can't be seen must not filter
+    if (changes.showAlphabetFilter === false) setAlphabetFilterLetter(null)
+  }
+  const { showHidden, showAlphabetFilter, sortDescending, sortInstalled } =
+    switches
 
   const [filterText, setFilterText] = useState('')
   const [showCategories, setShowCategories] = useState(false)
@@ -282,16 +269,16 @@ export default React.memo(function Library(): JSX.Element {
     libraryTopSection === 'favourites' && !!favourites.length
 
   const usedStores = [
-    'sideload',
     epic.username && 'legendary',
     gog.username && 'gog',
+    steam.enabled && 'steam',
     (amazon.user_id || amazon.username) && 'nile',
     zoom.username && 'zoom',
     itchio.username && 'itchio',
-    steam.enabled && 'steam',
     humbleBundle.email && 'humble-bundle',
     ea.library.length && 'ea',
-    ubisoft.library.length && 'ubisoft'
+    ubisoft.library.length && 'ubisoft',
+    'sideload'
   ].filter((store): store is keyof StoresFilters => !!store)
   const chosenStores = usedStores.filter((store) => storesFilters[store])
   const stores = (chosenStores.length ? chosenStores : usedStores).join()
@@ -301,7 +288,7 @@ export default React.memo(function Library(): JSX.Element {
       (game) => stores.split(',').includes(game.runner)
     ]
 
-    if (showFavouritesLibrary) {
+    if (switches.showFavourites) {
       const favouriteIds = new Set(favourites.map(gameId))
       conditions.push((game) => favouriteIds.has(gameId(game)))
     } else {
@@ -325,19 +312,24 @@ export default React.memo(function Library(): JSX.Element {
             (withUncategorized && !categorized.has(gameId(game)))
         )
       }
-      if (showUpdatesOnly) {
+      if (switches.showUpdatesOnly) {
         conditions.push((game) => gameUpdates.includes(game.app_name))
       }
       if (itchio.username) {
-        if (showFreeOnly) {
+        if (switches.showFreeOnly) {
           conditions.push((game) => game.itchio_status === 'free')
         }
         conditions.push((game) =>
-          matchesItchioFilters(game, showBundlesOnly, showItchioSoftwareOnly)
+          matchesItchioFilters(
+            game,
+            switches.showBundlesOnly,
+            switches.showItchioSoftwareOnly
+          )
         )
       }
-      if (showInstalledOnly) conditions.push((game) => game.is_installed)
-      if (!showNonAvailable) {
+      if (switches.showInstalledOnly)
+        conditions.push((game) => game.is_installed)
+      if (!switches.showNonAvailable) {
         conditions.push((game) => !isKnownAsNonAvailable(game.app_name))
       }
     }
@@ -356,18 +348,11 @@ export default React.memo(function Library(): JSX.Element {
     itchio.username,
     platform,
     filterText,
-    showHidden,
+    switches,
     hiddenGames,
-    showFavouritesLibrary,
     favourites,
     currentCustomCategories,
     customCategories,
-    showInstalledOnly,
-    showNonAvailable,
-    showUpdatesOnly,
-    showFreeOnly,
-    showBundlesOnly,
-    showItchioSoftwareOnly,
     gameUpdates
   ])
 
@@ -404,6 +389,7 @@ export default React.memo(function Library(): JSX.Element {
     })
 
   const context: LibraryContextType = {
+    usedStores,
     storesFilters,
     setStoresFilters,
     platformsFilters,
@@ -412,34 +398,10 @@ export default React.memo(function Library(): JSX.Element {
     handleLayout,
     filterText,
     handleSearch: setFilterText,
-    showHidden,
-    setShowHidden,
-    showFavourites: showFavouritesLibrary,
-    setShowFavourites,
-    showInstalledOnly,
-    setShowInstalledOnly,
-    showNonAvailable,
-    setShowNonAvailable,
-    showUpdatesOnly,
-    setShowUpdatesOnly,
-    showFreeOnly,
-    setShowFreeOnly,
-    showBundlesOnly,
-    setShowBundlesOnly,
-    showItchioSoftwareOnly,
-    setShowItchioSoftwareOnly,
-    sortDescending,
-    setSortDescending,
-    sortInstalled,
-    setSortInstalled,
+    switches,
+    setSwitches,
     handleAddGameButtonClick: addGame,
     setShowCategories,
-    showAlphabetFilter,
-    onToggleAlphabetFilter: () => {
-      setShowAlphabetFilter(!showAlphabetFilter)
-      // A letter that can't be seen must not filter
-      setAlphabetFilterLetter(null)
-    },
     gamesForAlphabetFilter,
     alphabetFilterLetter,
     setAlphabetFilterLetter
@@ -464,7 +426,7 @@ export default React.memo(function Library(): JSX.Element {
           />
         )}
 
-        {showFavourites && !showFavouritesLibrary && (
+        {showFavourites && !switches.showFavourites && (
           <>
             <SectionHeader
               className="librarySectionHeader"
@@ -482,7 +444,7 @@ export default React.memo(function Library(): JSX.Element {
             <SectionHeader
               className="librarySectionHeader"
               title={
-                showFavouritesLibrary ? t('favourites') : t('title.allGames')
+                switches.showFavourites ? t('favourites') : t('title.allGames')
               }
               subtitle={gamesCount(libraryToShow)}
             />

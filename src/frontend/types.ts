@@ -1,3 +1,4 @@
+import type { Switches } from './screens/Library/LibraryContext'
 import {
   AppSettings,
   GameInfo,
@@ -214,38 +215,20 @@ export interface PlatformsFilters {
 }
 
 export interface LibraryContextType {
+  /** The stores with an account or games, in the order they are shown */
+  usedStores: (keyof StoresFilters)[]
   storesFilters: StoresFilters
   platformsFilters: PlatformsFilters
+  switches: Switches
+  setSwitches: (changes: Partial<Switches>) => void
   filterText: string
   setStoresFilters: (filters: StoresFilters) => void
   setPlatformsFilters: (filters: PlatformsFilters) => void
   handleLayout: (value: string) => void
   handleSearch: (input: string) => void
   layout: string
-  showHidden: boolean
-  setShowHidden: (value: boolean) => void
-  showFavourites: boolean
-  setShowFavourites: (value: boolean) => void
-  showInstalledOnly: boolean
-  setShowInstalledOnly: (value: boolean) => void
-  showNonAvailable: boolean
-  setShowNonAvailable: (value: boolean) => void
-  sortDescending: boolean
-  setSortDescending: (value: boolean) => void
-  sortInstalled: boolean
-  setSortInstalled: (value: boolean) => void
-  showFreeOnly: boolean
-  setShowFreeOnly: (value: boolean) => void
-  showBundlesOnly: boolean
-  setShowBundlesOnly: (value: boolean) => void
-  showItchioSoftwareOnly: boolean
-  setShowItchioSoftwareOnly: (value: boolean) => void
-  showUpdatesOnly: boolean
-  setShowUpdatesOnly: (value: boolean) => void
   handleAddGameButtonClick: () => void
   setShowCategories: (value: boolean) => void
-  showAlphabetFilter: boolean
-  onToggleAlphabetFilter: () => void
   alphabetFilterLetter: string | null
   setAlphabetFilterLetter: (letter: string | null) => void
   gamesForAlphabetFilter: GameInfo[]
