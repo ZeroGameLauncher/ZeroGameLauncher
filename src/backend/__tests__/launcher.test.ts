@@ -41,7 +41,9 @@ describe('getRunnerCallWithoutCredentials', () => {
       ['auth', '--token', 'secret-token'],
       ['update', '1207664643', '--password', 'secret-branch-password'],
       ['-p', 'secret-password'],
-      ['--guard', 'secret-guard']
+      ['--guard', 'secret-guard'],
+      ['register', '--code-verifier', 'secret-verifier'],
+      ['register', '--serial', 'secret-serial']
     ]
 
     for (const command of commands) {

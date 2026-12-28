@@ -1859,6 +1859,8 @@ export function getRunnerCallWithoutCredentials(
   // GOGDL, password (`-p`)/Steam Guard code for Aurelia)
   for (const sensitiveArg of [
     '--code',
+    '--code-verifier',
+    '--serial',
     '--token',
     '--password',
     '-p',
