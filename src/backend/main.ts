@@ -835,32 +835,29 @@ addHandler('itchioAddGameToCatalog', async (_event, appName) => {
     : { status: 'done' as const }
 })
 
-addHandler('authZoom', async (event, url) => {
-  const login = await ZoomUser.login(url)
-  if (login.status === 'done') {
-    await ZoomUser.getUserDetails()
-  }
-  return login
-})
+/** The name of the account is read right after its login */
+async function loginWithDetails<T extends { status: string }>(
+  login: Promise<T>,
+  user: { getUserDetails: () => Promise<unknown> }
+) {
+  const result = await login
+  if (result.status === 'done') await user.getUserDetails()
+  return result
+}
+
+addHandler('authZoom', async (event, url) =>
+  loginWithDetails(ZoomUser.login(url), ZoomUser)
+)
 
 addListener('logoutZoom', () => ZoomUser.logout())
 addHandler('getZoomUserInfo', async () => ZoomUser.getUserDetails())
 
-addHandler('loginSteam', async (event, credentials) => {
-  const login = await SteamUser.login(credentials)
-  if (login.status === 'done') {
-    await SteamUser.getUserDetails()
-  }
-  return login
-})
-
-addHandler('loginSteamQr', async () => {
-  const login = await SteamUser.loginQr()
-  if (login.status === 'done') {
-    await SteamUser.getUserDetails()
-  }
-  return login
-})
+addHandler('loginSteam', async (event, credentials) =>
+  loginWithDetails(SteamUser.login(credentials), SteamUser)
+)
+addHandler('loginSteamQr', async () =>
+  loginWithDetails(SteamUser.loginQr(), SteamUser)
+)
 
 addListener('cancelSteamQrLogin', () => SteamUser.cancelQrLogin())
 addListener('submitSteamGuardCode', (_e, code) =>
