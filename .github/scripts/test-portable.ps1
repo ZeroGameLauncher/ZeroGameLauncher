@@ -155,6 +155,13 @@ if ($Part -eq 'start') {
   Start-Sleep 1
   if (-not (WaitFor 20 { (IsFull) -eq $false })) { Fail 'the window stays in full screen outside of console mode' }
   Note 'notice' 'ok  full screen ends with console mode'
+
+  # A page may ask for WebGPU, whose compiler is not included
+  Invoke-Interface "(async () => { try { const adapter = await navigator.gpu?.requestAdapter(); window.webgpu = adapter ? (await adapter.requestDevice(), 'works') : 'not available' } catch (error) { window.webgpu = 'refused: ' + error.message } })()"
+  $null = WaitFor 20 { Invoke-Interface 'window.webgpu' }
+  $answer = Invoke-Interface 'window.webgpu'
+  if (-not (IsReady)) { Fail 'the interface did not survive a page that asks for WebGPU' }
+  Note 'notice' "ok  interface runs on after a request for WebGPU: $(if ($answer) { $answer } else { 'no answer' })"
 }
 
 if ($Part -eq 'play') {
