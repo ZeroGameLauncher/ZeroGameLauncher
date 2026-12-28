@@ -74,6 +74,8 @@ jobs:
           done
           ! git diff --quiet
       - uses: ./.github/actions/install-deps
+        env:
+          ANY_VERSION: 1
       # The start test below fails if it finds their files outside of Zero
       - name: Check what Zero asks of them
         env:
