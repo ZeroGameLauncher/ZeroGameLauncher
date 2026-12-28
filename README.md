@@ -35,6 +35,82 @@ build it. The website in `docs` is not counted.
 
 </dd></dl>
 
+## Get started
+
+<dl><dd>
+
+<details>
+	<summary>How to run Zero Game Launcher</summary>
+
+<dl><dd>
+
+1. Download the file for your system from the
+	[releases page](https://github.com/ZeroGameLauncher/ZeroGameLauncher/releases):
+
+	| System | File |
+	|---|---|
+	| Windows | `Zero-Windows-x64-Portable` |
+	| Windows on ARM, such as Snapdragon | `Zero-Windows-ARM64-Portable` |
+	| Linux | `Zero-Linux-x64-Portable` |
+	| Linux on ARM | `Zero-Linux-ARM64-Portable` |
+	| macOS on Apple Silicon | `Zero-macOS-ARM64-Portable` |
+	| macOS on Intel | `Zero-macOS-x64-Portable` |
+
+2. Unpack it into a folder of its own, anywhere writable, a USB drive included. On Linux
+	the drive needs a Linux file system such as ext4, for the games that run with Wine.
+	Epic and GOG need Python 3 there, and Steam and GOG Galaxy need Ubuntu 24.04 or a
+	system that is as new (glibc 2.39).
+3. Start Zero from that folder, with `Zero.exe` on Windows, `Zero` on Linux and `Zero.app`
+	on macOS. On macOS, first run `xattr -dr com.apple.quarantine` with the path of the
+	folder, once.
+
+The ARM and macOS builds are new. They pass the automatic tests, but nobody has played
+real games with them yet.
+
+</dd></dl>
+
+</details>
+
+<details id="update">
+	<summary>How to update Zero Game Launcher</summary>
+
+<dl><dd>
+
+**From inside Zero, the easy way:**
+
+1. Click **Update Zero** in the sidebar. It appears when there is a new version.
+2. Click **Restart to update** when the download is done.
+
+Zero checks the signature of every update and only installs genuine ones. Your `data` and
+`Games` stay as they are. The check for updates can be turned off in the settings.
+
+**By hand:**
+
+**Only replace the program, never the `data` folder.** It holds your logins, settings
+and library. Delete it and they are gone.
+
+| In your folder | What it is | When you update |
+|---|---|---|
+| `Zero.exe`, or `Zero` on Linux | Starts the launcher | Replace |
+| `zero_files` | The launcher itself | Replace |
+| `data` | Your logins, settings and library | **Keep** |
+| `Games` | Your installed games | **Keep** |
+
+1. Download the new version from the
+	[releases page](https://github.com/ZeroGameLauncher/ZeroGameLauncher/releases).
+2. Quit the launcher from the tray icon.
+3. Delete the items marked "Replace" above.
+4. Unpack the new version into the same folder. It only has those items in it.
+
+Coming from a version without `zero_files`? Delete everything in the folder except
+`data`, `Games` and your own files first.
+
+</dd></dl>
+
+</details>
+
+</dd></dl>
+
 ## Zero Game Launcher Main Features
 
 <dl><dd>
@@ -355,82 +431,6 @@ seamless move. Press Esc to close the black screen.
 </details>
 
 </dd></dl>
-
-</dd></dl>
-
-## Get started
-
-<dl><dd>
-
-<details>
-	<summary>How to run Zero Game Launcher</summary>
-
-<dl><dd>
-
-1. Download the file for your system from the
-	[releases page](https://github.com/ZeroGameLauncher/ZeroGameLauncher/releases):
-
-	| System | File |
-	|---|---|
-	| Windows | `Zero-Windows-x64-Portable` |
-	| Windows on ARM, such as Snapdragon | `Zero-Windows-ARM64-Portable` |
-	| Linux | `Zero-Linux-x64-Portable` |
-	| Linux on ARM | `Zero-Linux-ARM64-Portable` |
-	| macOS on Apple Silicon | `Zero-macOS-ARM64-Portable` |
-	| macOS on Intel | `Zero-macOS-x64-Portable` |
-
-2. Unpack it into a folder of its own, anywhere writable, a USB drive included. On Linux
-	the drive needs a Linux file system such as ext4, for the games that run with Wine.
-	Epic and GOG need Python 3 there, and Steam and GOG Galaxy need Ubuntu 24.04 or a
-	system that is as new (glibc 2.39).
-3. Start Zero from that folder, with `Zero.exe` on Windows, `Zero` on Linux and `Zero.app`
-	on macOS. On macOS, first run `xattr -dr com.apple.quarantine` with the path of the
-	folder, once.
-
-The ARM and macOS builds are new. They pass the automatic tests, but nobody has played
-real games with them yet.
-
-</dd></dl>
-
-</details>
-
-<details id="update">
-	<summary>How to update Zero Game Launcher</summary>
-
-<dl><dd>
-
-**From inside Zero, the easy way:**
-
-1. Click **Update Zero** in the sidebar. It appears when there is a new version.
-2. Click **Restart to update** when the download is done.
-
-Zero checks the signature of every update and only installs genuine ones. Your `data` and
-`Games` stay as they are. The check for updates can be turned off in the settings.
-
-**By hand:**
-
-**Only replace the program, never the `data` folder.** It holds your logins, settings
-and library. Delete it and they are gone.
-
-| In your folder | What it is | When you update |
-|---|---|---|
-| `Zero.exe`, or `Zero` on Linux | Starts the launcher | Replace |
-| `zero_files` | The launcher itself | Replace |
-| `data` | Your logins, settings and library | **Keep** |
-| `Games` | Your installed games | **Keep** |
-
-1. Download the new version from the
-	[releases page](https://github.com/ZeroGameLauncher/ZeroGameLauncher/releases).
-2. Quit the launcher from the tray icon.
-3. Delete the items marked "Replace" above.
-4. Unpack the new version into the same folder. It only has those items in it.
-
-Coming from a version without `zero_files`? Delete everything in the folder except
-`data`, `Games` and your own files first.
-
-</dd></dl>
-
-</details>
 
 </dd></dl>
 
