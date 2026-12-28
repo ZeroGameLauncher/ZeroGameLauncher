@@ -188,7 +188,7 @@ export interface AsyncIPCFunctions {
   getMaxCpus: () => number
   getAppVersion: () => string
   getAppUpdate: () => AppUpdate | undefined
-  checkForAppUpdate: () => Promise<boolean | undefined>
+  checkForAppUpdate: () => Promise<boolean>
   getControllerBatteries: () => Promise<ControllerBattery[]>
   getHelperVersion: (name: HelperName) => Promise<string>
   isFullscreen: () => boolean

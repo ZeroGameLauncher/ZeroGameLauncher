@@ -1,5 +1,5 @@
 import { generateKeyPairSync, sign } from 'crypto'
-import { keepTrying, readBuild } from '../updater'
+import { keepTrying, readBuild, readChanges } from '../updater'
 
 jest.mock('../logger')
 jest.mock('../config')
@@ -47,5 +47,15 @@ describe('updater', () => {
     }
   ])('rejects a build that is $reason', ({ signed, key }) => {
     expect(() => readBuild(signed, key)).toThrow('signature')
+  })
+
+  it('reads the changes from the page of a release', () => {
+    const downloads = '<p>Unpack it anywhere and run it</p><h3>Windows</h3>'
+    const changes = '<h4>New</h4>\n<ul><li>One</li></ul>'
+    const page = `<h3>Changes</h3>\n${changes}\n`
+    expect(readChanges(page + downloads)).toBe(changes)
+    expect(readChanges(downloads + page)).toBe(changes)
+    expect(readChanges(downloads)).toBeUndefined()
+    expect(readChanges('')).toBeUndefined()
   })
 })

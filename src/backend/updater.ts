@@ -30,6 +30,7 @@ MCowBQYDK2VwAyEATSyagoNjE6Znl3aUL9atcA2i5XlsVb7QbamXzfbG3Ps=
 -----END PUBLIC KEY-----
 `
 const DOWNLOADS = `${REPO_URL}/releases/latest/download`
+const RELEASE = `${REPO_URL.replace('github.com', 'api.github.com/repos')}/releases/latest`
 /** The signed description of a build, and the build itself */
 const system =
   (isWindows ? 'Windows' : isMac ? 'macOS' : 'Linux') +
@@ -47,6 +48,8 @@ open "$2"`
 
 interface Build {
   version: string
+  /** Older releases do not tell it */
+  commit?: string
   /** Several builds can have the same version, the latest one is the newest */
   built: number
   sha256: string
@@ -107,16 +110,45 @@ async function fetchNewerBuild(tries?: number) {
   return latest.built > built ? latest : undefined
 }
 
-/** Whether there is a newer Zero, undefined when that is not known */
-async function check(tries?: number) {
+/** What is under the heading `Changes`. publish.yml puts the downloads after it */
+export const readChanges = (page: string) =>
+  page
+    .split(/<h\d[^>]*>\s*Changes\s*<\/h\d>/)[1]
+    ?.split('<p>Unpack it anywhere')[0]
+    .trim() || undefined
+
+async function fetchChanges() {
   try {
-    if (!update && (await fetchNewerBuild(tries))) {
-      setUpdate(update ?? { status: 'available' })
-    }
-    return !!update
+    const { data } = await axiosClient.get<{ body_html?: string }>(RELEASE, {
+      headers: { Accept: 'application/vnd.github.html+json' },
+      timeout: 10_000
+    })
+    return readChanges(data.body_html ?? '')
+  } catch (error) {
+    logWarning(['Could not get the changes:', error], LogPrefix.Backend)
+    return undefined
+  }
+}
+
+const isInstalling = () =>
+  update?.status === 'downloading' || update?.status === 'ready'
+
+/** Looks for a newer Zero. Returns false when that did not work */
+async function check(tries?: number) {
+  if (isInstalling()) return true
+  try {
+    const latest = await fetchNewerBuild(tries)
+    const changes = latest && (await fetchChanges())
+    // The download may have been started in the meantime
+    if (isInstalling()) return true
+    if (latest) {
+      const { version, commit } = latest
+      setUpdate({ status: 'available', version, commit, changes })
+    } else setUpdate({ status: 'current' })
+    return true
   } catch (error) {
     logWarning(['Could not check for a new Zero:', error], LogPrefix.Backend)
-    return undefined
+    return false
   }
 }
 
@@ -128,10 +160,17 @@ const checkInBackground = () => {
 async function download(folder: string) {
   const packed = join(folder, PROGRAM_FILE)
   const unpacked = join(folder, 'unpacked')
-  setUpdate({ status: 'downloading', percent: 0 })
+  let details = { ...update }
+  setUpdate({ ...details, status: 'downloading', percent: 0 })
   try {
     const latest = await fetchNewerBuild()
     if (!latest) throw new Error('The new version is gone')
+    // It may be newer than the one that was found before
+    details = {
+      ...details,
+      version: latest.version,
+      commit: latest.commit
+    }
     await removeAll(folder)
     mkdirSync(unpacked, { recursive: true })
     await keepTrying(() =>
@@ -139,7 +178,11 @@ async function download(folder: string) {
         url: `${DOWNLOADS}/${PROGRAM_FILE}`,
         dest: packed,
         progressCallback: (bytes, speed, percent) =>
-          setUpdate({ status: 'downloading', percent: Math.floor(percent) })
+          setUpdate({
+            ...details,
+            status: 'downloading',
+            percent: Math.floor(percent)
+          })
       })
     )
     const hash = createHash('sha256')
@@ -164,10 +207,10 @@ async function download(folder: string) {
       `Zero ${latest.version} is ready to be installed`,
       LogPrefix.Backend
     )
-    setUpdate({ status: 'ready' })
+    setUpdate({ ...details, status: 'ready' })
   } catch (error) {
     logError(['Could not download the new Zero:', error], LogPrefix.Backend)
-    setUpdate({ status: 'available' })
+    setUpdate({ ...details, status: 'available' })
     showDialogBoxModalAuto({
       title: i18next.t('app-update.failed'),
       message: i18next.t('app-update.failed-message'),

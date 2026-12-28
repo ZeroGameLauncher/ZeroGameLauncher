@@ -392,10 +392,15 @@ export type Status =
   | 'extracting'
   | 'winetricks'
 
-/** A newer Zero */
+/** What the last check for a newer Zero found, `current` is no newer one */
 export interface AppUpdate {
-  status: 'available' | 'downloading' | 'ready'
+  status: 'current' | 'available' | 'downloading' | 'ready'
   percent?: number
+  version?: string
+  /** Several builds can have the same version */
+  commit?: string
+  /** From the page of the release, as HTML */
+  changes?: string
 }
 
 export interface GameStatus {

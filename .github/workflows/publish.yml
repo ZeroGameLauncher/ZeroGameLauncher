@@ -65,10 +65,15 @@ jobs:
           node .github/scripts/sign-update.mjs dist $COMMIT
       # GitHub sorts the attached files by name, the notes list them in this order.
       # The _ in the names of the update files puts those last.
+      # What someone wrote under a `### Changes` heading stays, Zero shows it.
       - name: List the downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          gh release view $GITHUB_REF_NAME --json body --jq .body > old.md || true
           url=https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME
           {
+            tr -d '\r' < old.md | awk '/^Unpack it anywhere/ { on = 0 } /^#+ Changes *$/ { on = 1 } on'
             echo 'Unpack it anywhere and run Zero.exe on Windows, Zero on Linux. ARM64 is for Snapdragon and other ARM computers. The 7z has the same content as the zip and is smaller.'
             for system in Windows Linux macOS; do
               title="### $system"

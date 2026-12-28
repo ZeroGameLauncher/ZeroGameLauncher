@@ -34,6 +34,8 @@ import { EOS_OVERLAY, REPO_URL } from 'common/utils'
 import { Icon, Link as ExternalLink } from 'frontend/components/UI/basics'
 import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
 import { ProgressBar } from 'frontend/components/UI/UpdateComponent'
+import Button from 'frontend/components/UI/Button'
+import { RemoteHtml } from 'frontend/components/UI/RemoteHtml'
 import {
   TourButton,
   SIDEBAR_TOUR_ID,
@@ -160,7 +162,31 @@ const CurrentDownload = React.memo(function CurrentDownload({
   )
 })
 
-function VersionModal({
+function useAppUpdate() {
+  const [update, setUpdate] = useState<AppUpdate>()
+
+  useEffect(() => {
+    void window.api.getAppUpdate().then(setUpdate)
+    return window.api.onAppUpdate((e, changed) => setUpdate(changed))
+  }, [])
+
+  return update
+}
+
+/** What a click on the update does next, or what it is doing */
+const useUpdateLabel = (status?: AppUpdate['status']) => {
+  const { t } = useTranslation()
+  if (status === 'current') return t('app-update.up-to-date')
+  if (status === 'available') return t('app-update.available')
+  if (status === 'downloading') return t('app-update.downloading')
+  if (status === 'ready') return t('app-update.restart')
+  return ''
+}
+
+const versionName = (version = '', commit = '') =>
+  [version, commit && `(${commit})`].filter(Boolean).join(' ')
+
+export function VersionModal({
   version,
   onClose
 }: {
@@ -168,30 +194,49 @@ function VersionModal({
   onClose: () => void
 }) {
   const { t } = useTranslation()
-  const [status, setStatus] = useState(t('app-update.checking'))
+  const update = useAppUpdate()
+  const label = useUpdateLabel(update?.status)
+  // Undefined until the check has ended
+  const [isChecked, setIsChecked] = useState<boolean>()
 
   useEffect(() => {
-    void window.api
-      .checkForAppUpdate()
-      .then((isAvailable) =>
-        setStatus(
-          isAvailable === undefined
-            ? t('app-update.unknown')
-            : isAvailable
-              ? t('app-update.new-version')
-              : t('app-update.up-to-date')
-        )
-      )
+    void window.api.checkForAppUpdate().then(setIsChecked)
   }, [])
+
+  const isNewer = !!update && update.status !== 'current'
+  const newVersion = versionName(update?.version, update?.commit)
 
   return (
     <div className="versionModal">
       <Modal onClose={onClose} showCloseButton={true}>
-        <ModalHeader>
-          Zero {version} {commit && `(${commit})`}
-        </ModalHeader>
+        <ModalHeader>Zero {versionName(version, commit)}</ModalHeader>
         <ModalContent>
-          <p role="status">{status}</p>
+          <p role="status">
+            {isNewer
+              ? t('app-update.new-version')
+              : isChecked === undefined
+                ? t('app-update.checking')
+                : isChecked
+                  ? t('app-update.up-to-date')
+                  : t('app-update.unknown')}
+          </p>
+          {isNewer && (
+            <>
+              {newVersion && <h3>Zero {newVersion}</h3>}
+              {update.changes && (
+                <div className="changelogModalContent">
+                  <RemoteHtml html={update.changes} />
+                </div>
+              )}
+              <Button
+                disabled={update.status === 'downloading'}
+                onClick={() => window.api.installAppUpdate()}
+              >
+                {label}
+                {update.status === 'downloading' && ` ${update.percent}%`}
+              </Button>
+            </>
+          )}
           <ExternalLink href={`${REPO_URL}#update`}>
             {t('app-update.manual')}
           </ExternalLink>
@@ -210,6 +255,8 @@ const lastVersion = storage.getItem('last_version')?.replaceAll('"', '')
 const AppVersion = React.memo(function AppVersion() {
   const { t } = useTranslation()
   const [appVersion, setAppVersion] = useState('')
+  const update = useAppUpdate()
+  const label = useUpdateLabel(update?.status)
   // Undefined until it was opened or closed by hand
   const [isOpen, setIsOpen] = useState<boolean>()
 
@@ -241,6 +288,21 @@ const AppVersion = React.memo(function AppVersion() {
           }}
         />
       )}
+      {update && (
+        <span
+          className={classNames('appVersion', 'appVersion__update', {
+            'appVersion__update--new': update.status !== 'current'
+          })}
+          title={t('app-update.check')}
+          {...pressable(() => setIsOpen(true))}
+        >
+          {label}
+          {update.status === 'downloading' && ` ${update.percent}%`}
+          {update.status !== 'current' && update.version && (
+            <span>{versionName(update.version, update.commit)}</span>
+          )}
+        </span>
+      )}
       <div className="appVersionWrapper">
         <span
           className="appVersion"
@@ -261,15 +323,10 @@ const AppVersion = React.memo(function AppVersion() {
 
 /** Shown while there is a newer Zero: a click gets it, another one restarts */
 function UpdateButton() {
-  const { t } = useTranslation()
-  const [update, setUpdate] = useState<AppUpdate>()
+  const update = useAppUpdate()
+  const label = useUpdateLabel(update?.status)
 
-  useEffect(() => {
-    void window.api.getAppUpdate().then(setUpdate)
-    return window.api.onAppUpdate((e, changed) => setUpdate(changed))
-  }, [])
-
-  if (!update) return null
+  if (!update || update.status === 'current') return null
   const { status, percent } = update
 
   return (
@@ -281,13 +338,7 @@ function UpdateButton() {
       <div className="Sidebar__itemIcon">
         <Icon glyph={CircleArrowUp} />
       </div>
-      <span>
-        {status === 'available'
-          ? t('app-update.available')
-          : status === 'ready'
-            ? t('app-update.restart')
-            : t('app-update.downloading')}
-      </span>
+      <span>{label}</span>
       <span className="Sidebar__itemBadge">
         {status === 'downloading' ? `${percent}%` : '!'}
       </span>

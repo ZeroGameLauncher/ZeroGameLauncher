@@ -26,7 +26,13 @@ if (UPDATE_KEY) {
     const name = `Zero_update-${system}.json`
     const hash = createHash('sha256').update(readFileSync(`${folder}/${file}`))
     const sha256 = hash.digest('hex')
-    const info = JSON.stringify({ version, built, sha256 })
+    const info = JSON.stringify({
+      version,
+      // As short as in electron.vite.config.ts
+      commit: commit.slice(0, 7),
+      built,
+      sha256
+    })
     const signature = sign(null, Buffer.from(info), UPDATE_KEY)
     writeFileSync(
       `${folder}/${name}`,
