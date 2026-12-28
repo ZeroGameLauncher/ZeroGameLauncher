@@ -1,7 +1,7 @@
-import axios from 'axios'
 import { SGDBGame, SGDBGrid } from 'common/types'
-import { app, safeStorage } from 'electron'
+import { safeStorage } from 'electron'
 import { logWarning, LogPrefix } from 'backend/logger'
+import { axiosClient } from 'backend/utils'
 
 const SGDB_API_URL = 'https://www.steamgriddb.com/api/v2'
 
@@ -11,18 +11,19 @@ interface SGDBResponse<T> {
   errors?: string[]
 }
 
-const userAgent = `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) ZeroGameLauncher/${app.getVersion()}`
-
 async function request<T>(
   apiKey: string,
   path: string,
   params?: Record<string, string | undefined>
 ): Promise<T> {
-  const { data } = await axios.get<SGDBResponse<T>>(`${SGDB_API_URL}/${path}`, {
-    params,
-    timeout: 15_000,
-    headers: { Authorization: `Bearer ${apiKey}`, 'User-Agent': userAgent }
-  })
+  const { data } = await axiosClient.get<SGDBResponse<T>>(
+    `${SGDB_API_URL}/${path}`,
+    {
+      params,
+      timeout: 15_000,
+      headers: { Authorization: `Bearer ${apiKey}` }
+    }
+  )
   if (!data.success) {
     throw new Error(data.errors?.join(', ') || `Failed to get ${path}`)
   }
@@ -59,7 +60,7 @@ export async function getArtwork(
 /** A cover for a game which came without one */
 export async function findCover(title: string): Promise<string | undefined> {
   try {
-    const { data } = await axios.get<unknown>(
+    const { data } = await axiosClient.get<unknown>(
       `https://steamgrid.usebottles.com/api/search/${encodeURIComponent(title)}`,
       { timeout: 5000 }
     )

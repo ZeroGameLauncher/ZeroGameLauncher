@@ -1,17 +1,13 @@
-import axios from 'axios'
-import { app } from 'electron'
+import { axiosClient } from 'backend/utils'
 import { getArtwork, searchGame } from '../steamgrid'
 
-jest.mock('axios')
-const mockedAxios = axios as jest.Mocked<typeof axios>
+jest.mock('backend/utils', () => ({ axiosClient: { get: jest.fn() } }))
+const get = jest.mocked(axiosClient.get)
 
 const apiKey = 'test-api-key'
-const headers = {
-  Authorization: `Bearer ${apiKey}`,
-  'User-Agent': `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) ZeroGameLauncher/${app.getVersion()}`
-}
+const headers = { Authorization: `Bearer ${apiKey}` }
 const answer = (data: object) =>
-  mockedAxios.get.mockResolvedValueOnce({ data: { success: true, ...data } })
+  get.mockResolvedValueOnce({ data: { success: true, ...data } })
 
 describe('SteamGridDB', () => {
   it('finds games', async () => {
@@ -19,7 +15,7 @@ describe('SteamGridDB', () => {
     answer({ data })
 
     await expect(searchGame(apiKey, 'query')).resolves.toEqual(data)
-    expect(mockedAxios.get).toHaveBeenCalledWith(
+    expect(get).toHaveBeenCalledWith(
       'https://www.steamgriddb.com/api/v2/search/autocomplete/query',
       { headers, timeout: 15_000 }
     )
@@ -36,7 +32,7 @@ describe('SteamGridDB', () => {
         styles: ['alternate', 'blurred']
       })
     ).resolves.toEqual(data)
-    expect(mockedAxios.get).toHaveBeenCalledWith(
+    expect(get).toHaveBeenCalledWith(
       'https://www.steamgriddb.com/api/v2/grids/game/123',
       {
         params: {

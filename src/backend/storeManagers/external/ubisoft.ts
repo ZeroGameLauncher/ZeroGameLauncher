@@ -92,7 +92,7 @@ export function readLaunchNames(info: string) {
 }
 
 /** @returns For each installed game, the names of all ways to start it */
-export async function findLaunchNames() {
+async function findLaunchNames() {
   const folder = join(process.env.LOCALAPPDATA ?? '', 'Ubisoft Game Launcher')
   const path = join(folder, 'cache', 'configuration', 'configurations.vdat')
   const found = new Map<string, string[]>()

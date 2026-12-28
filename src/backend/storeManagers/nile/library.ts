@@ -8,14 +8,13 @@ import {
   NileInstallInfo,
   NileInstallMetadataInfo
 } from 'common/types/nile'
-import { cpSync, existsSync, readFileSync, writeFileSync } from 'graceful-fs'
+import { existsSync, readFileSync, writeFileSync } from 'graceful-fs'
 import { installStore, libraryStore } from './electronStores'
 import { getFileSize, getNileBin } from 'backend/utils'
 import { removeSpecialcharacters } from 'common/utils'
 import { callRunner } from 'backend/launcher'
 import { isOnline } from 'backend/online_monitor'
 import { dirname, join } from 'path'
-import { app } from 'electron'
 import { NileUser } from './user'
 import {
   nileConfigPath,
@@ -29,7 +28,6 @@ import type {
   RunnerBackupPaths
 } from 'common/types/game_manager'
 import { BACKUP_PATHS, countInFile } from 'backend/importExport/constants'
-import { portableRoot } from 'backend/constants/portable'
 import { getUrlScreenshots } from '../storeManagerCommon/screenshots'
 
 export default class NileLibraryManager implements LibraryManager {
@@ -38,16 +36,7 @@ export default class NileLibraryManager implements LibraryManager {
   private readonly gameCache: Map<string, NileGame> = new Map()
 
   async init() {
-    // Migrate user data from global Nile config if necessary
-    const globalNileConfig = join(app.getPath('appData'), 'nile')
-    if (
-      !portableRoot &&
-      !existsSync(nileConfigPath) &&
-      existsSync(globalNileConfig)
-    ) {
-      cpSync(globalNileConfig, nileConfigPath, { recursive: true })
-      await NileUser.getUserData()
-    } else if (existsSync(nileUserData)) {
+    if (existsSync(nileUserData)) {
       // Recover a Nile session that Zero no longer has cached, otherwise
       // Amazon shows as logged out while Nile still refuses to start a login.
       try {

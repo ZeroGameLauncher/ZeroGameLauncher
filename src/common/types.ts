@@ -1043,7 +1043,6 @@ export interface SGDBGame {
 
 export type ReleasesInfo = Record<
   | 'ge-proton'
-  | 'wine-ge'
   | 'game-porting-toolkit'
   | 'proton-cachyos'
   | 'wine-staging'
