@@ -299,8 +299,20 @@ export const launchEventCallback = async ({
     .then(async (started) => {
       finishedPlayingDate = new Date()
       // The window would cover a game that could still run
-      if (isTracked || !started) {
-        restoreWindow?.()
+      const isOver = isTracked || !started
+      if (isOver) restoreWindow?.()
+
+      // Before anything slow, since the interface reads this when it loads
+      tsStore.set(`${appName}.lastPlayed`, finishedPlayingDate.toISOString())
+      if (isTracked) {
+        const minutes =
+          (finishedPlayingDate.getTime() - launchedAt.getTime()) / 1000 / 60
+        const total = minutes + tsStore.get(`${appName}.totalPlayed`, 0)
+        tsStore.set(`${appName}.totalPlayed`, Math.round(total))
+      }
+      addRecentGame(gameInfo)
+
+      if (isOver) {
         await runLaunchScript(gameInfo, gameSettings, 'after', logWriter).catch(
           (error) => logError(error, LogPrefix.Backend)
         )
@@ -315,17 +327,6 @@ export const launchEventCallback = async ({
   }
   logInfo('Stopping Display Power Saver Blocker', LogPrefix.Backend)
   powerSaveBlocker.stop(displayBlocker)
-
-  // Update playtime and last played date
-  tsStore.set(`${appName}.lastPlayed`, finishedPlayingDate.toISOString())
-  // Playtime of this session in minutes
-  const sessionPlaytime =
-    (finishedPlayingDate.getTime() - launchedAt.getTime()) / 1000 / 60
-  const totalPlaytime =
-    sessionPlaytime + tsStore.get(`${appName}.totalPlayed`, 0)
-  if (isTracked) {
-    tsStore.set(`${appName}.totalPlayed`, Math.round(totalPlaytime))
-  }
 
   const { disablePlaytimeSync } = GlobalConfig.get().getSettings()
   if (!disablePlaytimeSync && isTracked) {
@@ -349,7 +350,6 @@ export const launchEventCallback = async ({
       { prefix: LogPrefix.Backend }
     )
   }
-  addRecentGame(gameInfo)
 
   if (isTracked) await syncSaves('upload')
 
