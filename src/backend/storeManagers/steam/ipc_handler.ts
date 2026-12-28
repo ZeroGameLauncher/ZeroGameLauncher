@@ -1,4 +1,4 @@
-import { addHandler, addListener } from 'backend/ipc'
+import { addHandler } from 'backend/ipc'
 import { SteamUser } from './user'
 import { libraryManagerMap } from '..'
 import {
@@ -195,6 +195,4 @@ addHandler('stopSteamWineRuntime', async () =>
   })
 )
 
-addListener('logoutSteamAccount', () => {
-  void SteamUser.logout()
-})
+addHandler('logoutSteamAccount', async () => SteamUser.logout())

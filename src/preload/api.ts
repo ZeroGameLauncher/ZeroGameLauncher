@@ -79,7 +79,7 @@ export default {
   handleGoToScreen: frontendListenerSlot('openScreen'),
   handleShowDialog: frontendListenerSlot('showDialog'),
   getSteamUsers: makeHandlerInvoker('getSteamUsers'),
-  logoutSteamAccount: makeListenerCaller('logoutSteamAccount'),
+  logoutSteamAccount: makeHandlerInvoker('logoutSteamAccount'),
   getWikiGameInfo: makeHandlerInvoker('getWikiGameInfo'),
   fetchPlaytimeFromServer: makeHandlerInvoker('getPlaytimeFromRunner'),
   getUploadedLogFiles: makeHandlerInvoker('getUploadedLogFiles'),

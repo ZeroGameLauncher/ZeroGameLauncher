@@ -742,8 +742,8 @@ class GlobalState extends PureComponent<Props> {
     this.updateSteam({ users })
   }
 
-  logoutSteamUser = (steamId: string) => {
-    window.api.logoutSteamAccount(steamId)
+  logoutSteamUser = async (steamId: string) => {
+    await window.api.logoutSteamAccount()
     this.setState((prev) => {
       const { steam } = prev as StateProps
       const users = steam.users.filter((user) => user.steamId !== steamId)

@@ -170,7 +170,6 @@ export interface SyncIPCFunctions {
   logoutZoom: () => void
   cancelSteamQrLogin: () => void
   submitSteamGuardCode: (code: string) => void
-  logoutSteamAccount: (steamId: string) => void
   setGameMetadataOverride: (
     args: GameMetadataOverride & { appName: string }
   ) => void
@@ -448,6 +447,7 @@ export interface AsyncIPCFunctions {
   isIntelMac: () => boolean
   isLinuxArm: () => boolean
   getSteamUsers: () => Promise<SteamAccount[]>
+  logoutSteamAccount: () => Promise<void>
   getGogDealsRegion: () => Promise<GogDealsRegion | null>
   getGogDiscounts: (
     locale: CatalogLocaleSettings,

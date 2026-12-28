@@ -113,7 +113,7 @@ export interface ContextType {
     ) => Promise<{ status: 'done' | 'error'; error?: string }>
     enabled: boolean
     users: SteamAccount[]
-    logoutUser: (steamId: string) => void
+    logoutUser: (steamId: string) => Promise<void>
   }
   humbleBundle: {
     library: GameInfo[]
