@@ -283,20 +283,18 @@ async function initializeWindow(): Promise<BrowserWindow> {
     }
   )
 
-  // Changelog links workaround
-  const isOwnPage = (url: string) =>
-    url.startsWith(process.env.ELECTRON_RENDERER_URL ?? 'file://')
-
+  // Only the interface itself may run in this window, as it can use the backend
   mainWindow.webContents.on('will-navigate', (event, url) => {
-    if (!isOwnPage(url)) {
-      event.preventDefault()
-      openUrlOrFile(url)
-    }
+    const [ownPage] = mainWindow.webContents.getURL().split('#')
+    if (url.split('#')[0] === ownPage) return
+    event.preventDefault()
+    if (/^(https?|mailto):/i.test(url)) void openUrlOrFile(url)
   })
 
-  mainWindow.webContents.setWindowOpenHandler(({ url }) => ({
-    action: isOwnPage(url) ? 'deny' : 'allow'
-  }))
+  mainWindow.webContents.setWindowOpenHandler(({ url }) => {
+    if (/^https?:/i.test(url)) openPage(url)
+    return { action: 'deny' }
+  })
 
   addListener('setZoomFactor', (event, zoomFactor) =>
     setZoom(mainWindow, parseFloat(zoomFactor))
@@ -743,9 +741,11 @@ addHandler('clearImagesCache', () => {
 
 addListener('resetApp', () => resetApp())
 
-addListener('createNewWindow', (e, url) => {
-  new BrowserWindow({ height: 700, width: 1200 }).loadURL(url)
-})
+/** Opens a page in a window of its own, without access to the backend */
+function openPage(url: string) {
+  void new BrowserWindow({ height: 700, width: 1200 }).loadURL(url)
+}
+addListener('createNewWindow', (e, url) => openPage(url))
 
 addHandler('isGameAvailable', async (e, { appName, runner }) =>
   getGame(appName, runner).isGameAvailable()
