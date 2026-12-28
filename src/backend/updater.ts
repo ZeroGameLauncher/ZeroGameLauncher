@@ -1,10 +1,15 @@
 import { isAxiosError } from 'axios'
 import { createHash, verify } from 'crypto'
 import { app } from 'electron'
-import { existsSync, mkdirSync, renameSync } from 'graceful-fs'
-import { readFile } from 'fs/promises'
+import {
+  createReadStream,
+  existsSync,
+  mkdirSync,
+  renameSync
+} from 'graceful-fs'
 import i18next from 'i18next'
 import { dirname, join } from 'path'
+import { pipeline } from 'stream/promises'
 
 import type { AppUpdate } from 'common/types'
 import { built } from 'common/build'
@@ -136,7 +141,8 @@ async function download(folder: string) {
           setUpdate({ status: 'downloading', percent: Math.floor(percent) })
       })
     )
-    const hash = createHash('sha256').update(await readFile(packed))
+    const hash = createHash('sha256')
+    await pipeline(createReadStream(packed), hash)
     if (hash.digest('hex') !== latest.sha256) {
       throw new Error('The downloaded file is not the signed one')
     }
