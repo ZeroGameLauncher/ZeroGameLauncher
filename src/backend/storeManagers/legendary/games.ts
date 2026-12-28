@@ -44,22 +44,10 @@ import { sendFrontendMessage } from '../../ipc'
 import { Game, InstallResult } from 'common/types/game_manager'
 import { parseLegendaryOutput } from 'backend/cloud_saves/parse'
 import { backupSaves } from 'backend/cloud_saves/backup'
-import {
-  AllowedWineFlags,
-  getWineFlags
-} from 'backend/utils/compatibility_layers'
-import {
-  LegendaryAppName,
-  LegendaryPlatform,
-  NonEmptyString,
-  PositiveInteger,
-  LegendaryCommand
-} from './commands'
 import { removeOldManifests } from './manifests'
-import { isRetryableStatus } from './playtime'
+import { isPosted, isRetryableStatus } from './playtime'
 import { LegendaryUser } from './user'
 import thirdParty, { formatEpicTags } from './thirdParty'
-import { Path } from 'backend/schemas'
 import { mkdirSync } from 'fs'
 import { configStore } from 'backend/constants/key_value_stores'
 import { epicRedistPath } from './constants'
@@ -73,7 +61,9 @@ import {
   launchParameters,
   isInstalledOnDisk,
   missingGameInfo,
-  prepareStoreLaunch
+  overrideExeArgs,
+  prepareStoreLaunch,
+  wrapperArgs
 } from '../storeManagerCommon/games'
 import type LogWriter from 'backend/logger/log_writer'
 
@@ -114,7 +104,7 @@ const queryEpicStore = async <T>(query: string): Promise<T> => {
 }
 
 export default class LegendaryGame implements Game {
-  private readonly appName: LegendaryAppName
+  private readonly appName: string
 
   private readonly progress: DownloadProgress
 
@@ -122,7 +112,7 @@ export default class LegendaryGame implements Game {
     return libraryManagerMap['legendary']
   }
 
-  constructor(appName: LegendaryAppName) {
+  constructor(appName: string) {
     this.appName = appName
     this.progress = new DownloadProgress(
       appName,
@@ -340,7 +330,7 @@ export default class LegendaryGame implements Game {
   /** Installs, updates or repairs the game with legendary */
   private async download(
     subcommand: 'install' | 'update' | 'repair',
-    options: Partial<LegendaryCommand>,
+    options: string[],
     downloadSize = 0
   ): Promise<ExecResult> {
     const { maxWorkers, downloadNoHttps } = GlobalConfig.get().getSettings()
@@ -349,19 +339,17 @@ export default class LegendaryGame implements Game {
       'legendary',
       subcommand
     )
-    const run = async (moreOptions: Partial<LegendaryCommand> = {}) =>
+    const run = async (...moreOptions: string[]) =>
       this.library.runRunnerCommand(
-        {
+        [
           subcommand,
-          appName: this.appName,
-          '-y': true,
-          ...(maxWorkers && {
-            '--max-workers': PositiveInteger.parse(maxWorkers)
-          }),
-          ...(downloadNoHttps && { '--no-https': true }),
+          this.appName,
+          '-y',
+          ...(maxWorkers ? ['--max-workers', `${maxWorkers}`] : []),
+          ...(downloadNoHttps ? ['--no-https'] : []),
           ...options,
           ...moreOptions
-        } as LegendaryCommand,
+        ],
         {
           abortId: this.appName,
           logWriters: [logWriter],
@@ -380,7 +368,7 @@ export default class LegendaryGame implements Game {
     let res = await run()
     // Try again with a higher memory limit
     if (res.stderr.includes('MemoryError:')) {
-      res = await run({ '--max-shared-memory': PositiveInteger.parse(5000) })
+      res = await run('--max-shared-memory', '5000')
     }
     if (res.error && !res.abort) {
       logError(
@@ -402,7 +390,7 @@ export default class LegendaryGame implements Game {
     )
     const res = await this.download(
       'update',
-      { '--skip-sdl': true },
+      ['--skip-sdl'],
       manifest?.download_size
     )
     if (res.abort) return { status: 'abort' }
@@ -453,14 +441,16 @@ export default class LegendaryGame implements Game {
 
     const res = await this.download(
       'install',
-      {
-        '--platform': LegendaryPlatform.parse(platformToInstall),
-        '--base-path': Path.parse(path),
-        '--skip-dlcs': true,
+      [
+        '--platform',
+        platformToInstall,
+        '--base-path',
+        path,
+        '--skip-dlcs',
         ...(sdlList?.length
-          ? { sdlList: sdlList.map((tag) => NonEmptyString.parse(tag)) }
-          : { '--skip-sdl': true })
-      },
+          ? ['', ...sdlList].map((tag) => `--install-tag=${tag}`)
+          : ['--skip-sdl'])
+      ],
       taggedSize || manifest.download_size
     )
     if (res.abort) return { status: 'abort' }
@@ -511,16 +501,13 @@ export default class LegendaryGame implements Game {
       return { stdout: '', stderr: '' }
     }
 
-    const command: LegendaryCommand = {
-      subcommand: 'uninstall',
-      appName: this.appName,
-      '-y': true
-    }
-
-    const res = await this.library.runRunnerCommand(command, {
-      abortId: this.appName,
-      logMessagePrefix: `Uninstalling ${this.appName}`
-    })
+    const res = await this.library.runRunnerCommand(
+      ['uninstall', this.appName, '-y'],
+      {
+        abortId: this.appName,
+        logMessagePrefix: `Uninstalling ${this.appName}`
+      }
+    )
 
     if (res.error) {
       logError(
@@ -542,21 +529,13 @@ export default class LegendaryGame implements Game {
    * Does NOT check for online connectivity.
    */
   async repair(): Promise<ExecResult> {
-    return this.download('repair', { '--skip-sdl': true })
+    return this.download('repair', ['--skip-sdl'])
   }
 
   async importGame(
     folderPath: string,
     platform: InstallPlatform
   ): Promise<ExecResult> {
-    const command: LegendaryCommand = {
-      subcommand: 'import',
-      appName: this.appName,
-      installationDirectory: Path.parse(folderPath),
-      '--with-dlcs': true,
-      '--platform': LegendaryPlatform.parse(platform)
-    }
-
     logInfo(`Importing ${this.appName}.`, LogPrefix.Legendary)
 
     const logWriter = await createGameLogWriter(
@@ -564,10 +543,17 @@ export default class LegendaryGame implements Game {
       'legendary',
       'import'
     )
-    const res = await this.library.runRunnerCommand(command, {
-      abortId: this.appName,
-      logWriters: [logWriter]
-    })
+    const res = await this.library.runRunnerCommand(
+      [
+        'import',
+        this.appName,
+        folderPath,
+        '--with-dlcs',
+        '--platform',
+        platform
+      ],
+      { abortId: this.appName, logWriters: [logWriter] }
+    )
     const errorMatch = res.stderr.match(/^.*ERROR:.*$/gm)?.join('') ?? ''
     res.error = (res.error ?? '') + errorMatch
     if (res.error) {
@@ -619,20 +605,22 @@ export default class LegendaryGame implements Game {
       }
     }
 
-    const command: LegendaryCommand = {
-      subcommand: 'sync-saves',
-      appName: this.appName,
-      [arg]: true,
-      '--save-path': Path.parse(path),
-      '-y': true
-    }
-
     let fullOutput = ''
-    const res = await this.library.runRunnerCommand(command, {
-      abortId: this.appName,
-      logMessagePrefix: `Syncing saves for ${title}`,
-      onOutput: (output) => (fullOutput += output)
-    })
+    const res = await this.library.runRunnerCommand(
+      [
+        'sync-saves',
+        this.appName,
+        ...(arg ? [arg] : []),
+        '--save-path',
+        path,
+        '-y'
+      ],
+      {
+        abortId: this.appName,
+        logMessagePrefix: `Syncing saves for ${title}`,
+        onOutput: (output) => (fullOutput += output)
+      }
+    )
 
     if (res.error) {
       logError(
@@ -673,8 +661,7 @@ export default class LegendaryGame implements Game {
       logWriter
     )
     if (!prepared) return false
-    const { gameSettings, gameInfo, rpcClient, offlineMode, env, wrappers } =
-      prepared
+    const { gameSettings, gameInfo, rpcClient, offlineMode, env } = prepared
 
     const languageCode =
       gameSettings.language || configStore.get('language', '')
@@ -701,43 +688,30 @@ export default class LegendaryGame implements Game {
       }
     }
 
-    let wineFlags: AllowedWineFlags = {}
-    if (!prepared.isNative) {
-      wineFlags = await getWineFlags(gameSettings, shlex.join(wrappers))
-    } else if (wrappers.length) {
-      wineFlags = {
-        '--wrapper': NonEmptyString.parse(shlex.join(wrappers))
-      }
-    }
+    const extraArguments = [
+      ...args,
+      launchParameters(launchArguments),
+      gameSettings.launcherArgs
+    ]
+      .filter(Boolean)
+      .join(' ')
 
-    const appNameToLaunch =
+    const command = [
+      'launch',
       launchArguments?.type === 'dlc'
         ? launchArguments.dlcAppName
-        : this.appName
-
-    const command: LegendaryCommand = {
-      subcommand: 'launch',
-      appName: LegendaryAppName.parse(appNameToLaunch),
-      extraArguments: [
-        ...args,
-        launchParameters(launchArguments),
-        gameSettings.launcherArgs
-      ]
-        .filter(Boolean)
-        .join(' '),
-      ...wineFlags
-    }
-    if (skipVersionCheck || gameSettings.ignoreGameUpdates)
-      command['--skip-version-check'] = true
-    if (languageCode) command['--language'] = NonEmptyString.parse(languageCode)
-    if (launchArguments?.type === 'altExe')
-      command['--override-exe'] = launchArguments.executable
-    else if (gameSettings.targetExe)
-      command['--override-exe'] = Path.parse(gameSettings.targetExe)
-    if (offlineMode) command['--offline'] = true
-    if (isCLINoGui) command['--skip-version-check'] = true
-    if (gameInfo.isEAManaged) command['--origin'] = true
-    if (gameInfo.isUbisoftManaged) command['--ubisoft'] = true
+        : this.appName,
+      ...shlex.split(extraArguments),
+      ...(await wrapperArgs(prepared)),
+      ...overrideExeArgs(launchArguments, gameSettings),
+      ...(languageCode ? ['--language', languageCode] : []),
+      ...(offlineMode ? ['--offline'] : []),
+      ...(skipVersionCheck || gameSettings.ignoreGameUpdates || isCLINoGui
+        ? ['--skip-version-check']
+        : []),
+      ...(gameInfo.isEAManaged ? ['--origin'] : []),
+      ...(gameInfo.isUbisoftManaged ? ['--ubisoft'] : [])
+    ]
 
     sendGameStatusUpdate({
       appName: this.appName,
@@ -765,12 +739,7 @@ export default class LegendaryGame implements Game {
   async forceUninstall() {
     // Changes legendary's list of installed games
     await this.library.runRunnerCommand(
-      {
-        subcommand: 'uninstall',
-        appName: this.appName,
-        '-y': true,
-        '--keep-files': true
-      },
+      ['uninstall', this.appName, '-y', '--keep-files'],
       { abortId: this.appName }
     )
     sendFrontendMessage('refreshLibrary', 'legendary')
@@ -822,13 +791,9 @@ export default class LegendaryGame implements Game {
       return
     }
 
-    const response = await this.library
-      .postEpicPlaytimeSession(session)
-      .catch(() => null)
-
-    const status = response?.status
-    if (!status || status < 200 || status >= 300) {
-      if (status && !isRetryableStatus(status)) {
+    const status = await this.library.postEpicPlaytimeSession(session)
+    if (!isPosted(status)) {
+      if (!isRetryableStatus(status)) {
         logWarning(
           ['Discarding playtime session rejected with HTTP', status],
           LogPrefix.Legendary

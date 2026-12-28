@@ -54,8 +54,7 @@ jest.mock('../butlerd', () => ({
       mockCalls.push(`${method} ${params.caveId ?? ''}`.trim())
       return mockButler[method](params)
     },
-    on: () => () => undefined,
-    handle: () => () => undefined
+    on: () => () => undefined
   })
 }))
 jest.mock('../library', () => ({

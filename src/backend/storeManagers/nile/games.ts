@@ -17,7 +17,6 @@ import {
   createGameLogWriter
 } from 'backend/logger'
 import { launchCleanup } from 'backend/launcher'
-import { getWineFlagsArray } from 'backend/utils/compatibility_layers'
 import shlex from 'shlex'
 import {
   killPattern,
@@ -41,7 +40,8 @@ import {
   missingGameInfo,
   noCloudSaves,
   overrideExeArgs,
-  prepareStoreLaunch
+  prepareStoreLaunch,
+  wrapperArgs
 } from '../storeManagerCommon/games'
 import type LogWriter from 'backend/logger/log_writer'
 
@@ -169,23 +169,13 @@ export default class NileGameManager implements Game {
   ): Promise<boolean> {
     const prepared = await prepareStoreLaunch(this, this.id, 'nile', logWriter)
     if (!prepared) return false
-    const { gameSettings, gameInfo, rpcClient, env, wrappers } = prepared
-
-    let wineFlag: string[] = []
-    if (!prepared.isNative) {
-      wineFlag = [
-        ...(await getWineFlagsArray(gameSettings, shlex.join(wrappers))),
-        '--wine-prefix',
-        gameSettings.winePrefix
-      ]
-    } else if (wrappers.length) {
-      wineFlag = ['--wrapper', shlex.join(wrappers)]
-    }
+    const { gameSettings, gameInfo, rpcClient, env, isNative } = prepared
 
     const commandParts = [
       'launch',
       ...overrideExeArgs(launchArguments, gameSettings),
-      ...wineFlag,
+      ...(await wrapperArgs(prepared)),
+      ...(isNative ? [] : ['--wine-prefix', gameSettings.winePrefix]),
       ...shlex.split(launchParameters(launchArguments)),
       ...shlex.split(gameSettings.launcherArgs ?? ''),
       this.id,

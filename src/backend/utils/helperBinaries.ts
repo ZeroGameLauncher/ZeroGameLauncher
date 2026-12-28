@@ -41,10 +41,7 @@ export const getLegendaryVersion = async () =>
   cachedVersion('legendary', getLegendaryBin(), async () => {
     const { stdout, error, abort } = await libraryManagerMap[
       'legendary'
-    ].runRunnerCommand(
-      { subcommand: undefined, '--version': true },
-      { abortId: 'legendary-version' }
-    )
+    ].runRunnerCommand(['--version'], { abortId: 'legendary-version' })
     if (error ?? abort) return 'invalid'
 
     const [, version, codename] = stdout.match(/"([\d.]*)".*"(.*)"$/m) ?? []

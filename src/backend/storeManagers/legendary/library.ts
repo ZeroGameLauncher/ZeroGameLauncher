@@ -42,17 +42,9 @@ import {
 } from './electronStores'
 import { callRunner } from '../../launcher'
 import { GlobalConfig } from 'backend/config'
-import { dirname, join } from 'path'
+import { dirname, isAbsolute, join } from 'path'
 import { isOnline } from 'backend/online_monitor'
-import {
-  LegendaryCommand,
-  LegendaryAppName,
-  LegendaryPlatform
-} from './commands'
-import { Path } from 'backend/schemas'
-import shlex from 'shlex'
 import thirdParty from './thirdParty'
-import { Entries } from 'type-fest'
 import {
   legendaryConfigPath,
   legendaryInstalled,
@@ -65,8 +57,8 @@ import { LibraryManager, RunnerBackupPaths } from 'common/types/game_manager'
 import { BACKUP_PATHS, countInFile } from 'backend/importExport/constants'
 import LegendaryGame from './games'
 import {
-  buildPlaytimeSession,
   getPlaytimeTotals,
+  isPosted,
   isRetryableStatus,
   postPlaytimeSession
 } from './playtime'
@@ -99,15 +91,14 @@ function getEpicMachineId(): string {
 }
 
 export default class LegendaryLibraryManager implements LibraryManager {
-  private readonly gameCache: Map<LegendaryAppName, LegendaryGame> = new Map()
+  private readonly gameCache: Map<string, LegendaryGame> = new Map()
 
   async init() {
     this.loadGamesInAccount()
     this.refreshInstalled()
   }
 
-  getGame(id: string): LegendaryGame {
-    const appName = LegendaryAppName.parse(id)
+  getGame(appName: string): LegendaryGame {
     const game = this.gameCache.get(appName) ?? new LegendaryGame(appName)
     this.gameCache.set(appName, game)
     return game
@@ -132,10 +123,9 @@ export default class LegendaryLibraryManager implements LibraryManager {
       const result = await last.result
       if (!result.error && !result.abort) return result
     }
-    const result = this.runRunnerCommand(
-      { subcommand: 'list', '--third-party': true },
-      { abortId: 'legendary-refresh' }
-    )
+    const result = this.runRunnerCommand(['list', '--third-party'], {
+      abortId: 'legendary-refresh'
+    })
     this.lastListing = { time: Date.now(), result }
     return result
   }
@@ -173,22 +163,24 @@ export default class LegendaryLibraryManager implements LibraryManager {
     ])
   }
 
+  /** Asks once more with a new token if Epic refuses the current one */
+  private async withToken<T>(
+    request: (accessToken: string, accountId: string) => Promise<T>
+  ): Promise<T | undefined> {
+    const ask = async (isRefused = false) => {
+      const auth = await LegendaryUser.getAuthToken(isRefused)
+      return auth && request(auth.accessToken, auth.accountId)
+    }
+    return ask().catch(async (error) => {
+      if (httpStatus(error) !== 401) throw error
+      return ask(true)
+    })
+  }
+
   async getEpicPlaytime(appName: string): Promise<number | undefined> {
     if (!isOnline()) return
     try {
-      const auth = await LegendaryUser.getAuthToken()
-      if (!auth) return
-      const totals = await getPlaytimeTotals(
-        auth.accessToken,
-        auth.accountId
-      ).catch(async (error) => {
-        if (httpStatus(error) !== 401) throw error
-        const fresh = await LegendaryUser.getAuthToken(true)
-        if (!fresh) return undefined
-        return getPlaytimeTotals(fresh.accessToken, fresh.accountId, {
-          forceRefresh: true
-        })
-      })
+      const totals = await this.withToken(getPlaytimeTotals)
       return totals?.[appName] || undefined
     } catch (error) {
       logWarning(
@@ -199,57 +191,30 @@ export default class LegendaryLibraryManager implements LibraryManager {
     }
   }
 
-  async postEpicPlaytimeSession(
-    session: EpicPlaytimeSession
-  ): Promise<{ status: number } | null> {
-    const body = buildPlaytimeSession(
-      session.appName,
-      new Date(session.startTime),
-      new Date(session.endTime),
-      getEpicMachineId()
-    )
-
-    const post = async (auth: { accessToken: string; accountId: string }) => {
-      try {
-        const status = await postPlaytimeSession(
-          auth.accessToken,
-          auth.accountId,
-          body
-        )
-        return { status }
-      } catch (error) {
-        const status = httpStatus(error)
-        if (status === undefined) {
-          logDebug(
-            ['Failed to post playtime session:', summarizeError(error)],
-            LogPrefix.Legendary
-          )
-          return null
-        }
-        return { status }
-      }
-    }
-
-    let auth = await LegendaryUser.getAuthToken()
-    if (!auth) {
-      logWarning(
-        'Unable to post playtime session, credentials not present',
+  /** @returns The HTTP status, undefined if there was no answer */
+  async postEpicPlaytimeSession({
+    appName,
+    startTime,
+    endTime
+  }: EpicPlaytimeSession): Promise<number | undefined> {
+    try {
+      return await this.withToken(async (accessToken, accountId) =>
+        postPlaytimeSession(accessToken, accountId, {
+          machineId: getEpicMachineId(),
+          artifactId: appName,
+          startTime,
+          endTime,
+          startSegment: true,
+          endSegment: true
+        })
+      )
+    } catch (error) {
+      logDebug(
+        ['Failed to post playtime session:', summarizeError(error)],
         LogPrefix.Legendary
       )
-      return null
+      return httpStatus(error)
     }
-
-    let result = await post(auth)
-
-    if (result?.status === 401) {
-      auth = await LegendaryUser.getAuthToken(true)
-      if (!auth) {
-        return result
-      }
-      result = await post(auth)
-    }
-
-    return result
   }
 
   async syncQueuedEpicPlaytime() {
@@ -285,19 +250,16 @@ export default class LegendaryLibraryManager implements LibraryManager {
           continue
         }
 
-        const response = await this.postEpicPlaytimeSession(item.session)
+        const status = await this.postEpicPlaytimeSession(item.session)
+        if (isPosted(status)) continue
 
-        if (response && response.status >= 200 && response.status < 300) {
-          continue
-        }
-
-        if (response && !isRetryableStatus(response.status)) {
+        if (!isRetryableStatus(status)) {
           logWarning(
             [
               'Discarding playtime session for',
               item.session.appName,
               'rejected with HTTP',
-              `${response.status}`
+              `${status}`
             ],
             LogPrefix.Legendary
           )
@@ -372,10 +334,12 @@ export default class LegendaryLibraryManager implements LibraryManager {
    */
   async getInstallInfo(
     appName: string,
-    installPlatform: InstallPlatform,
+    platform: InstallPlatform,
     { retries = 3 }: { retries?: number } = {}
   ): Promise<LegendaryInstallInfo> {
-    const platform = LegendaryPlatform.parse(installPlatform)
+    if (!['Win32', 'Windows', 'Mac'].includes(platform)) {
+      throw Error(`Epic has no games for ${platform}`)
+    }
     const cacheKey = `${appName}_${platform}`
     const cache = installStore.get(cacheKey)
     if (cache?.manifest) {
@@ -384,13 +348,8 @@ export default class LegendaryLibraryManager implements LibraryManager {
     }
 
     logInfo(`Getting more details with 'legendary info'`, LogPrefix.Legendary)
-    const command: LegendaryCommand = {
-      subcommand: 'info',
-      appName: LegendaryAppName.parse(appName),
-      '--json': true,
-      '--platform': platform
-    }
-    if (await isEpicServiceOffline()) command['--offline'] = true
+    const command = ['info', appName, '--json', '--platform', platform]
+    if (await isEpicServiceOffline()) command.push('--offline')
 
     for (; ; retries--) {
       const res = await this.runRunnerCommand(command, { abortId: appName })
@@ -513,12 +472,7 @@ export default class LegendaryLibraryManager implements LibraryManager {
     }
 
     const { error } = await this.runRunnerCommand(
-      {
-        subcommand: 'move',
-        appName: LegendaryAppName.parse(appName),
-        newBasePath: Path.parse(dirname(newPath)),
-        '--skip-move': true
-      },
+      ['move', appName, dirname(newPath), '--skip-move'],
       { abortId: appName }
     )
 
@@ -668,29 +622,23 @@ export default class LegendaryLibraryManager implements LibraryManager {
   hasGame = (appName: string) => allGames.has(appName)
 
   async runRunnerCommand(
-    command: LegendaryCommand,
-    options?: CallRunnerOptions
+    commandParts: string[],
+    options: CallRunnerOptions = {}
   ): Promise<ExecResult> {
     const { dir, bin } = getLegendaryBin()
 
     // Set LEGENDARY_CONFIG_PATH to a custom, Zero-specific location so user-made
     // changes to Legendary's main config file don't affect us
-    options ??= {}
     options.env ??= {}
     options.env['LEGENDARY_CONFIG_PATH'] = legendaryConfigPath
 
-    const commandParts = this.commandToArgsArray(command)
-
-    // Legendary only honors global options like `-A` before the subcommand,
-    // so they are added here instead of through `LegendaryCommand`.
     // Unset (0) keeps Legendary's own default of 10 seconds
     const { legendaryApiTimeout = 0 } = GlobalConfig.get().getSettings()
-    if (legendaryApiTimeout > 0) {
-      commandParts.unshift('-A', legendaryApiTimeout.toString())
-    }
+    const timeout =
+      legendaryApiTimeout > 0 ? ['-A', `${legendaryApiTimeout}`] : []
 
     return callRunner(
-      commandParts,
+      [...timeout, ...commandParts],
       { name: 'legendary', logPrefix: LogPrefix.Legendary, bin, dir },
       options
     )
@@ -759,22 +707,13 @@ export default class LegendaryLibraryManager implements LibraryManager {
       }
     }
 
-    const command: LegendaryCommand = {
-      subcommand: 'egl-sync',
-      '-y': true
-    }
-
-    if (path_or_action === 'unlink') {
-      command['--unlink'] = true
-    } else {
-      command['--enable-sync'] = true
+    const command = ['egl-sync', '-y']
+    if (path_or_action === 'unlink') command.push('--unlink')
+    else {
+      command.push('--enable-sync')
       if (!isWindows) {
-        const pathParse = Path.safeParse(path_or_action)
-        if (pathParse.success) {
-          command['--egl-wine-prefix'] = pathParse.data
-        } else {
-          return 'Error'
-        }
+        if (!isAbsolute(path_or_action)) return 'Error'
+        command.push('--egl-wine-prefix', path_or_action)
       }
     }
 
@@ -790,65 +729,6 @@ export default class LegendaryLibraryManager implements LibraryManager {
     }
     logInfo(stdout, LogPrefix.Legendary)
     return `${stdout} - ${stderr}`
-  }
-
-  /*
-   * Converts a LegendaryCommand to a parameter list passable to Legendary
-   * @param command
-   */
-  commandToArgsArray(command: LegendaryCommand): string[] {
-    const commandParts: string[] = []
-
-    if (command.subcommand) commandParts.push(command.subcommand)
-
-    // Some commands need special handling
-    switch (command.subcommand) {
-      case 'install':
-        commandParts.push(command.appName)
-        if (command.sdlList) {
-          commandParts.push('--install-tag=')
-          for (const sdlTag of command.sdlList)
-            commandParts.push('--install-tag', sdlTag)
-        }
-        break
-      case 'launch':
-        commandParts.push(command.appName)
-        if (command.extraArguments)
-          commandParts.push(...shlex.split(command.extraArguments))
-        break
-      case 'update':
-      case 'info':
-      case 'sync-saves':
-      case 'uninstall':
-      case 'repair':
-        commandParts.push(command.appName)
-        break
-      case 'move':
-        commandParts.push(command.appName, command.newBasePath)
-        break
-      case 'eos-overlay':
-        commandParts.push(command.action)
-        break
-      case 'import':
-        commandParts.push(command.appName, command.installationDirectory)
-        break
-    }
-
-    // Append parameters (anything starting with -)
-    for (const [parameter, value] of Object.entries(
-      command
-    ) as Entries<LegendaryCommand>) {
-      if (!parameter.startsWith('-')) continue
-      if (!value) continue
-      // Boolean values (specifically `true`) have to be handled differently
-      // Parameters that have a boolean type are just signified
-      // by the parameter being present, they don't have a value.
-      // Thus, we only add the key (parameter) here, instead of the key & value
-      if (value === true) commandParts.push(parameter)
-      else commandParts.push(parameter, value.toString())
-    }
-
-    return commandParts
   }
 
   async getLaunchOptions(appName: string): Promise<LaunchOption[]> {

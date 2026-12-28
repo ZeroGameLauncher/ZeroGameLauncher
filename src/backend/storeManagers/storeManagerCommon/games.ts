@@ -47,7 +47,10 @@ import {
 import { getGamePrograms, waitForEnd } from 'backend/running_game'
 import { BrowserWindow, dialog, Menu, shell } from 'electron'
 import { sendGameStatusUpdate, sendProgressUpdate } from 'backend/utils'
-import { isUmuSupported } from 'backend/utils/compatibility_layers'
+import {
+  getWineFlags,
+  isUmuSupported
+} from 'backend/utils/compatibility_layers'
 import { getUmuId } from 'backend/wiki_game_info/umu'
 import { isLinux, isMac, isWindows } from 'backend/constants/environment'
 import { windowIcon } from 'backend/constants/paths'
@@ -152,13 +155,28 @@ export const launchParameters = (option?: LaunchOption) =>
     ? option.parameters
     : ''
 
-/** For gogdl and nile, which take the program to start the same way */
+/** The program to start for legendary, gogdl and nile */
 export const overrideExeArgs = (
   option: LaunchOption | undefined,
   { targetExe }: GameSettings
 ) => {
   const exe = option?.type === 'altExe' ? option.executable : targetExe
   return exe ? ['--override-exe', exe] : []
+}
+
+/** What legendary, gogdl and nile start the game with */
+export async function wrapperArgs({
+  gameSettings,
+  isNative,
+  wrappers
+}: {
+  gameSettings: GameSettings
+  isNative: boolean
+  wrappers: string[]
+}): Promise<string[]> {
+  const wrapper = shlex.join(wrappers)
+  if (!isNative) return getWineFlags(gameSettings, wrapper)
+  return wrapper ? ['--wrapper', wrapper] : []
 }
 
 const readNumber = (data: string, pattern: RegExp) => {

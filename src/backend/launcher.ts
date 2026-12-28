@@ -56,7 +56,6 @@ import { isOnline } from './online_monitor'
 import { showDialogBoxModalAuto } from './dialog'
 import { legendarySetup } from './storeManagers/legendary/setup'
 import { libraryManagerMap } from 'backend/storeManagers'
-import { LegendaryCommand } from './storeManagers/legendary/commands'
 import { setTimeout as sleep } from 'timers/promises'
 import { searchForExecutableOnPath } from './utils/path'
 import {
@@ -1852,13 +1851,10 @@ export async function callRunner(
  * @returns
  */
 export function getRunnerCallWithoutCredentials(
-  command: string[] | LegendaryCommand,
+  command: string[],
   env: Record<string, string> | NodeJS.ProcessEnv = {},
   runnerPath: string
 ): string {
-  if (!Array.isArray(command))
-    command = libraryManagerMap['legendary'].commandToArgsArray(command)
-
   const modifiedCommand = [...command]
   // Redact sensitive arguments (Authorization Code for Legendary, token for
   // GOGDL, password (`-p`)/Steam Guard code for Aurelia)

@@ -62,7 +62,6 @@ import { showDialogBoxModalAuto } from '../../dialog'
 import { sendFrontendMessage } from '../../ipc'
 import { getGogScreenshots } from '../storeManagerCommon/screenshots'
 import { Game, InstallResult, RemoveArgs } from 'common/types/game_manager'
-import { getWineFlagsArray } from 'backend/utils/compatibility_layers'
 import { removeAll } from 'backend/utils/filesystem'
 import { summarizeError } from 'backend/utils/text'
 import type { AxiosResponse } from 'axios'
@@ -83,7 +82,8 @@ import {
   isInstalledOnDisk,
   missingGameInfo,
   overrideExeArgs,
-  prepareStoreLaunch
+  prepareStoreLaunch,
+  wrapperArgs
 } from '../storeManagerCommon/games'
 import type LogWriter from 'backend/logger/log_writer'
 
@@ -461,21 +461,14 @@ export default class GOGGame implements Game {
 
     const prepared = await prepareStoreLaunch(this, this.id, 'gog', logWriter)
     if (!prepared) return false
-    const { rpcClient, env, wrappers, isNative } = prepared
-
-    let wineFlag: string[] = []
-    if (!isNative) {
-      wineFlag = await getWineFlagsArray(gameSettings, shlex.join(wrappers))
-    } else if (wrappers.length) {
-      wineFlag = ['--wrapper', shlex.join(wrappers)]
-    }
+    const { rpcClient, env, isNative } = prepared
 
     const commandParts = [
       'launch',
       install_path,
       ...overrideExeArgs(launchArguments, gameSettings),
       cyberpunk?.modsEnabled ? REDMOD_ID : this.id,
-      ...wineFlag,
+      ...(await wrapperArgs(prepared)),
       '--platform',
       platform.toLowerCase(),
       ...shlex.split(launchParameters(launchArguments)),

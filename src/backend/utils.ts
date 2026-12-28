@@ -307,10 +307,9 @@ export function clearCache(runner?: Runner) {
   const caches = runner ? cachesOf[runner] : Object.values(cachesOf).flat()
   caches?.forEach((cache) => cache.clear())
   if (!runner || runner === 'legendary') {
-    libraryManagerMap['legendary'].runRunnerCommand(
-      { subcommand: 'cleanup' },
-      { abortId: 'legandary-cleanup' }
-    )
+    libraryManagerMap['legendary'].runRunnerCommand(['cleanup'], {
+      abortId: 'legandary-cleanup'
+    })
   }
   // The rest belongs to all stores
   if (runner) return

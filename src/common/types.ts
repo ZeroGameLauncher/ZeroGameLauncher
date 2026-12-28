@@ -23,7 +23,6 @@ import {
 import { TitleBarOverlay } from 'electron'
 import { ChildProcess } from 'child_process'
 import type { HowLongToBeatInfo } from 'backend/wiki_game_info/howlongtobeat'
-import type { Path } from 'backend/schemas'
 
 export type Runner =
   | 'legendary'
@@ -79,7 +78,7 @@ interface BaseLaunchOption {
 // Option to launch an alternative executable instead
 interface AltExeLaunchOption {
   type: 'altExe'
-  executable: Path
+  executable: string
 }
 
 // Option to launch a DLC (another game) instead of the base game

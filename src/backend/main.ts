@@ -16,7 +16,7 @@ import {
   canUpdateAndRepair
 } from 'common/types'
 import type { InstallResult, LibraryManager } from 'common/types/game_manager'
-import path, { join } from 'path'
+import path, { join, parse } from 'path'
 import {
   BrowserWindow,
   Menu,
@@ -82,8 +82,6 @@ import {
 import { kwinActivateWindow } from './utils/kwin_activate'
 
 import { getDiskInfo, isWritable } from './utils/filesystem'
-
-import { Path } from './schemas'
 
 import { uninstallGameCallback } from './utils/uninstaller'
 import {
@@ -574,12 +572,12 @@ addListener('unlock', () => {
 
 addHandler('checkDiskSpace', async (_e, folder): Promise<DiskSpaceData> => {
   // FIXME: Propagate errors
-  const path = Path.parse(folder)
-  const { freeSpace, totalSpace } = await getDiskInfo(path)
+  if (!parse(folder).root) throw new Error(`${folder} is not a full path`)
+  const { freeSpace, totalSpace } = await getDiskInfo(folder)
   return {
     free: freeSpace,
     diskSize: totalSpace,
-    validPath: await isWritable(path),
+    validPath: await isWritable(folder),
     message: `${getFileSize(freeSpace)} / ${getFileSize(totalSpace)}`
   }
 })

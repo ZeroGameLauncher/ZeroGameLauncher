@@ -27,7 +27,6 @@ import {
 } from 'graceful-fs'
 import { app } from 'electron'
 import { libraryManagerMap } from 'backend/storeManagers'
-import { LegendaryAppName } from './storeManagers/legendary/commands'
 import { legendaryInstalled } from './storeManagers/legendary/constants'
 
 const migrateSavePaths = async (
@@ -128,13 +127,13 @@ async function getDefaultLegendarySavePath(appName: string): Promise<string> {
 
   logInfo(['Computing default save path for', appName], LogPrefix.Legendary)
   const res = await libraryManagerMap['legendary'].runRunnerCommand(
-    {
-      subcommand: 'sync-saves',
-      appName: LegendaryAppName.parse(appName),
-      '--skip-upload': true,
-      '--skip-download': true,
-      '--accept-path': true
-    },
+    [
+      'sync-saves',
+      appName,
+      '--skip-upload',
+      '--skip-download',
+      '--accept-path'
+    ],
     {
       abortId: appName + '-savePath',
       logMessagePrefix: 'Getting default save path',

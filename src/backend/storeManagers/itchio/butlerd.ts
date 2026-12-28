@@ -23,6 +23,7 @@ import {
   logWarning
 } from 'backend/logger'
 import { getButlerBin } from 'backend/utils'
+import { onLines } from 'backend/utils/text'
 
 import { butlerDbPath } from './constants'
 
@@ -36,30 +37,22 @@ interface ButlerdHandshake {
 /** Butler is ended when it had nothing to do for this long */
 const IDLE_MS = 60_000
 
-type JsonRpcId = number
-
 type PendingCall = {
   resolve: (value: unknown) => void
   reject: (err: Error) => void
 }
 
-type NotificationHandler = (params: unknown) => void
-type RequestHandler = (params: unknown) => unknown
+type Handler = (params: unknown) => unknown
 
 export class ButlerdClient {
   private daemon?: ChildProcess
   private socket?: Socket
   private secret?: string
   private nextId = 1
-  private buffer = ''
   private starting?: Promise<void>
   private idleTimer?: NodeJS.Timeout
-  private readonly pending = new Map<JsonRpcId, PendingCall>()
-  private readonly notificationHandlers = new Map<
-    string,
-    Set<NotificationHandler>
-  >()
-  private readonly requestHandlers = new Map<string, RequestHandler>()
+  private readonly pending = new Map<number, PendingCall>()
+  private readonly handlers = new Map<string, Handler>()
 
   constructor(
     private readonly butlerBin: string,
@@ -100,31 +93,14 @@ export class ButlerdClient {
       )
       this.daemon = daemon
 
-      let handshakeBuffer = ''
-
       daemon.stdout.setEncoding('utf8')
-      daemon.stdout.on('data', (chunk: string) => {
-        // Once the secret is set we've completed the handshake; any further
-        // stdout data is just butler being chatty and can be ignored.
-        if (this.secret) return
-        handshakeBuffer += chunk
+      daemon.stdout.on(
+        'data',
+        onLines((line) => {
+          // Everything after the handshake is only butler being chatty
+          if (this.secret) return
 
-        // butlerd emits a stream of structured log lines on stdout
-        // BEFORE the listen-notification, e.g.
-        //   {"type":"log","level":"debug",...}
-        //   {"type":"log","level":"debug",...}
-        //   {"type":"butlerd/listen-notification","secret":"...","tcp":...}
-        // Process every newline-terminated line we've buffered so we don't
-        // starve the handshake out of a single multi-line chunk.
-        let newlineIndex = handshakeBuffer.indexOf('\n')
-        while (newlineIndex !== -1 && !this.secret) {
-          const line = handshakeBuffer.slice(0, newlineIndex).trim()
-          handshakeBuffer = handshakeBuffer.slice(newlineIndex + 1)
-          newlineIndex = handshakeBuffer.indexOf('\n')
-
-          if (!line) continue
-
-          let parsed: ButlerdHandshake | { type?: string }
+          let parsed: Partial<ButlerdHandshake>
           try {
             parsed = JSON.parse(line)
           } catch (err) {
@@ -137,20 +113,20 @@ export class ButlerdClient {
               ],
               LogPrefix.Itchio
             )
-            continue
+            return
           }
 
+          // It logs some lines before it is ready
           if (parsed.type !== 'butlerd/listen-notification') {
-            // Routine pre-handshake log spam: keep it at debug, not warning.
             logDebug(['butlerd stdout:', line], LogPrefix.Itchio)
-            continue
+            return
           }
 
-          const handshake = parsed as ButlerdHandshake
-          this.secret = handshake.secret
-          this.connectTcp(handshake.tcp.address).then(resolve).catch(reject)
-        }
-      })
+          const { secret, tcp } = parsed as ButlerdHandshake
+          this.secret = secret
+          this.connectTcp(tcp.address).then(resolve).catch(reject)
+        })
+      )
 
       daemon.stderr.setEncoding('utf8')
       daemon.stderr.on('data', (text: string) => {
@@ -195,7 +171,10 @@ export class ButlerdClient {
 
       // Decodes characters which are split between two chunks correctly
       socket.setEncoding('utf8')
-      socket.on('data', (chunk: string) => this.onSocketData(chunk))
+      socket.on(
+        'data',
+        onLines((line) => this.handleMessage(line))
+      )
       socket.on('error', (err) => {
         logError(['butlerd socket error:', err.message], LogPrefix.Itchio)
       })
@@ -214,20 +193,9 @@ export class ButlerdClient {
     })
   }
 
-  private onSocketData(chunk: string): void {
-    this.buffer += chunk
-    let newlineIndex = this.buffer.indexOf('\n')
-    while (newlineIndex !== -1) {
-      const line = this.buffer.slice(0, newlineIndex).trim()
-      this.buffer = this.buffer.slice(newlineIndex + 1)
-      if (line) this.handleMessage(line)
-      newlineIndex = this.buffer.indexOf('\n')
-    }
-  }
-
   private handleMessage(line: string): void {
     let msg: {
-      id?: JsonRpcId
+      id?: number
       method?: string
       params?: unknown
       result?: unknown
@@ -243,47 +211,20 @@ export class ButlerdClient {
       return
     }
 
-    const hasMethod = typeof msg.method === 'string'
-    const hasId = msg.id !== undefined
-
-    // Server -> client REQUEST: has both `id` and `method`. We must respond.
-    if (hasMethod && hasId) {
-      this.handleServerRequest(msg.id as JsonRpcId, msg.method!, msg.params)
+    const { id, method, params, result, error } = msg
+    if (method) {
+      void this.handleServerMessage(method, params, id)
       return
     }
 
-    // Response to one of our outbound calls.
-    if (hasId) {
-      const resolver = this.pending.get(msg.id as JsonRpcId)
-      if (!resolver) return
-      this.pending.delete(msg.id as JsonRpcId)
-      this.stopWhenIdle()
-      if (msg.error) {
-        resolver.reject(
-          new Error(`butlerd error ${msg.error.code}: ${msg.error.message}`)
-        )
-      } else {
-        resolver.resolve(msg.result)
-      }
-      return
-    }
-
-    // Server -> client NOTIFICATION (no id, no response expected).
-    if (hasMethod) {
-      const handlers = this.notificationHandlers.get(msg.method!)
-      handlers?.forEach((handler) => {
-        try {
-          handler(msg.params)
-        } catch (err) {
-          logError(
-            [
-              `butlerd notification handler for ${msg.method} threw:`,
-              (err as Error).message
-            ],
-            LogPrefix.Itchio
-          )
-        }
-      })
+    const call = id !== undefined && this.pending.get(id)
+    if (!call) return
+    this.pending.delete(id)
+    this.stopWhenIdle()
+    if (error) {
+      call.reject(new Error(`butlerd error ${error.code}: ${error.message}`))
+    } else {
+      call.resolve(result)
     }
   }
 
@@ -291,26 +232,29 @@ export class ButlerdClient {
     this.socket?.write(JSON.stringify({ jsonrpc: '2.0', ...message }) + '\n')
   }
 
-  private handleServerRequest(
-    id: JsonRpcId,
+  /** Requests have an id. Without an answer butlerd would wait forever */
+  private async handleServerMessage(
     method: string,
-    params: unknown
-  ): void {
-    const handler = this.requestHandlers.get(method)
-    if (!handler) {
-      // No handler registered: send an error so butlerd doesn't hang.
-      this.send({
-        id,
-        error: { code: -32601, message: `no client handler for ${method}` }
-      })
-      return
-    }
-    Promise.resolve()
-      .then(() => handler(params))
-      .then((result) => this.send({ id, result }))
-      .catch((err: Error) =>
-        this.send({ id, error: { code: -32000, message: err.message } })
+    params: unknown,
+    id?: number
+  ) {
+    const handler = this.handlers.get(method)
+    let answer: Record<string, unknown>
+    try {
+      answer = handler
+        ? { result: await handler(params) }
+        : {
+            error: { code: -32601, message: `no client handler for ${method}` }
+          }
+    } catch (err) {
+      const { message } = err as Error
+      logError(
+        [`butlerd handler of ${method} failed:`, message],
+        LogPrefix.Itchio
       )
+      answer = { error: { code: -32000, message } }
+    }
+    if (id !== undefined) this.send({ id, ...answer })
   }
 
   /**
@@ -336,34 +280,12 @@ export class ButlerdClient {
   }
 
   /**
-   * Register a handler for a server-initiated REQUEST (e.g.
-   * `PickManifestAction`). The handler's resolved value is sent back as the
-   * RPC result. Only one handler per method; calling again replaces it.
-   * Returns an unregister function.
+   * Calls the handler for the requests (its result is the answer) and the
+   * notifications with this name, until the returned function is called.
    */
-  handle(method: string, handler: RequestHandler): () => void {
-    this.requestHandlers.set(method, handler)
-    return () => {
-      if (this.requestHandlers.get(method) === handler) {
-        this.requestHandlers.delete(method)
-      }
-    }
-  }
-
-  /**
-   * Register a handler for server-initiated notifications (e.g. `Progress`,
-   * `TaskStarted`). Returns an unsubscribe function.
-   */
-  on(method: string, handler: NotificationHandler): () => void {
-    let handlers = this.notificationHandlers.get(method)
-    if (!handlers) {
-      handlers = new Set()
-      this.notificationHandlers.set(method, handlers)
-    }
-    handlers.add(handler)
-    return () => {
-      this.notificationHandlers.get(method)?.delete(handler)
-    }
+  on(method: string, handler: Handler): () => void {
+    this.handlers.set(method, handler)
+    return () => this.handlers.delete(method)
   }
 
   private stopWhenIdle(): void {
@@ -386,9 +308,6 @@ export class ButlerdClient {
     this.daemon = undefined
     this.secret = undefined
     this.starting = undefined
-    // A partial line left over from a dead connection would otherwise
-    // corrupt the first message of the next one.
-    this.buffer = ''
   }
 }
 

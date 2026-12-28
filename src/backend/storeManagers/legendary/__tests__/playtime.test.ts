@@ -2,10 +2,8 @@ import { AxiosError, AxiosResponse } from 'axios'
 import 'backend/storeManagers'
 import LegendaryLibraryManager from '../library'
 import LegendaryGame from '../games'
-import { LegendaryAppName } from '../commands'
 import {
   EPIC_PLAYTIME_HOST,
-  buildPlaytimeSession,
   getPlaytimeTotals,
   isRetryableStatus,
   parsePlaytimeTotals,
@@ -107,26 +105,6 @@ describe('parsePlaytimeTotals', () => {
   })
 })
 
-describe('buildPlaytimeSession', () => {
-  test('builds the exact session body', () => {
-    expect(
-      buildPlaytimeSession(
-        'SomeApp',
-        new Date('2026-01-02T03:04:05.000Z'),
-        new Date('2026-01-02T04:05:06.000Z'),
-        'machine-id'
-      )
-    ).toEqual({
-      machineId: 'machine-id',
-      artifactId: 'SomeApp',
-      startTime: '2026-01-02T03:04:05.000Z',
-      endTime: '2026-01-02T04:05:06.000Z',
-      startSegment: true,
-      endSegment: true
-    })
-  })
-})
-
 describe('isRetryableStatus', () => {
   test('retries network errors, 401, 429 and 5xx', () => {
     expect(isRetryableStatus(undefined)).toBe(true)
@@ -164,12 +142,14 @@ describe('getPlaytimeTotals', () => {
 describe('postPlaytimeSession', () => {
   test('returns the HTTP status of the PUT', async () => {
     mockAxiosPut.mockResolvedValue({ status: 204 })
-    const body = buildPlaytimeSession(
-      'Artifact',
-      new Date('2026-01-02T03:04:05.000Z'),
-      new Date('2026-01-02T04:05:06.000Z'),
-      'machine-id'
-    )
+    const body = {
+      machineId: 'machine-id',
+      artifactId: 'Artifact',
+      startTime: '2026-01-02T03:04:05.000Z',
+      endTime: '2026-01-02T04:05:06.000Z',
+      startSegment: true,
+      endSegment: true
+    }
 
     await expect(
       postPlaytimeSession('token', 'account-post', body)
@@ -257,16 +237,16 @@ describe('LegendaryLibraryManager playtime', () => {
 
     await expect(
       manager.postEpicPlaytimeSession(playedSession('PostedGame'))
-    ).resolves.toEqual({ status: 204 })
+    ).resolves.toBe(204)
     expect(mockGetAuthToken).toHaveBeenLastCalledWith(true)
   })
 
-  test('returns null when the post fails without a status', async () => {
+  test('returns nothing when the post fails without a status', async () => {
     mockAxiosPut.mockRejectedValue(new AxiosError('timeout', 'ETIMEDOUT'))
 
     await expect(
       manager.postEpicPlaytimeSession(playedSession('PostedGame'))
-    ).resolves.toBeNull()
+    ).resolves.toBeUndefined()
   })
 
   test('sync drops non-retryable sessions and keeps retryable ones', async () => {
@@ -284,8 +264,8 @@ describe('LegendaryLibraryManager playtime', () => {
     epicPlaytimeSyncQueue.set('queue', queue)
 
     const post = jest.spyOn(manager, 'postEpicPlaytimeSession')
-    post.mockResolvedValueOnce({ status: 400 })
-    post.mockResolvedValueOnce({ status: 500 })
+    post.mockResolvedValueOnce(400)
+    post.mockResolvedValueOnce(500)
 
     await manager.syncQueuedEpicPlaytime()
 
@@ -345,20 +325,10 @@ describe('LegendaryLibraryManager playtime', () => {
 
     expect(epicPlaytimeSyncQueue.get('queue', [])).toEqual([item])
   })
-
-  test('converts the get-token command to arguments', () => {
-    expect(
-      manager.commandToArgsArray({
-        subcommand: 'get-token',
-        '--bearer': true,
-        '--json': true
-      })
-    ).toEqual(['get-token', '--bearer', '--json'])
-  })
 })
 
 describe('LegendaryGame.updateEpicPlaytime', () => {
-  const game = new LegendaryGame(LegendaryAppName.parse('PlayedApp'))
+  const game = new LegendaryGame('PlayedApp')
   const start = new Date('2026-01-02T03:04:05.000Z')
   const end = new Date('2026-01-02T04:05:06.000Z')
 

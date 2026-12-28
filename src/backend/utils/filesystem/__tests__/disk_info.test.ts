@@ -6,7 +6,6 @@ import {
   isWritable,
   readLastBytes
 } from 'backend/utils/filesystem'
-import type { Path } from 'backend/schemas'
 
 jest.mock('backend/logger', () => ({ logError: jest.fn() }))
 
@@ -16,20 +15,20 @@ describe('filesystem', () => {
   afterAll(() => rmSync(folder, { recursive: true }))
 
   it('reads the space of the disk a folder is on', async () => {
-    const { freeSpace, totalSpace } = await getDiskInfo(folder as Path)
+    const { freeSpace, totalSpace } = await getDiskInfo(folder)
     expect(freeSpace).toBeGreaterThan(0)
     expect(totalSpace).toBeGreaterThanOrEqual(freeSpace)
   })
 
   it('works for folders which do not exist yet', async () => {
-    const existing = await getDiskInfo(folder as Path)
-    const { totalSpace } = await getDiskInfo(missing as Path)
+    const existing = await getDiskInfo(folder)
+    const { totalSpace } = await getDiskInfo(missing)
     expect(totalSpace).toBe(existing.totalSpace)
   })
 
   it('leaves nothing behind when testing if a folder is writable', async () => {
-    await expect(isWritable(folder as Path)).resolves.toBe(true)
-    await expect(isWritable(missing as Path)).resolves.toBe(true)
+    await expect(isWritable(folder)).resolves.toBe(true)
+    await expect(isWritable(missing)).resolves.toBe(true)
     expect(existsSync(missing)).toBe(false)
     expect(readdirSync(folder)).toEqual([])
   })

@@ -2,7 +2,6 @@ import { access, mkdtemp, rmdir, stat, statfs } from 'fs/promises'
 import { closeSync, openSync, readSync } from 'graceful-fs'
 import { promises as originalFs } from 'original-fs'
 import { dirname, join } from 'path'
-import type { Path } from 'backend/schemas'
 import { logError } from 'backend/logger'
 
 /**
@@ -54,7 +53,7 @@ async function findFirstExistingPath(path: string): Promise<string> {
  * Gathers information about the disk `path` is on.
  * `path` does not have to exist.
  */
-export async function getDiskInfo(path: Path): Promise<DiskInfo> {
+export async function getDiskInfo(path: string): Promise<DiskInfo> {
   try {
     const { bavail, blocks, bsize } = await statfs(
       await findFirstExistingPath(path)
@@ -70,7 +69,7 @@ export async function getDiskInfo(path: Path): Promise<DiskInfo> {
  * Whether `path` can be written to, or created if it does not exist. Trying it
  * is the only answer that covers groups, read-only disks and portable drives.
  */
-export async function isWritable(path: Path): Promise<boolean> {
+export async function isWritable(path: string): Promise<boolean> {
   try {
     const folder = await findFirstExistingPath(path)
     await rmdir(await mkdtemp(join(folder, '.zero-')))

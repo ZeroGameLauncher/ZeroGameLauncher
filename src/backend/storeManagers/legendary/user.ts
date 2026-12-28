@@ -5,7 +5,6 @@ import { clearCache, clearStoreSession } from '../../utils'
 import { logError, logWarning, LogPrefix } from 'backend/logger'
 import { userInfo as user } from 'os'
 import { libraryManagerMap } from '..'
-import { LegendaryCommand, NonEmptyString } from './commands'
 import { configStore } from 'backend/constants/key_value_stores'
 import { legendaryUserInfo } from './constants'
 
@@ -16,10 +15,7 @@ export class LegendaryUser {
     let failure: string | undefined
     try {
       const res = await libraryManagerMap['legendary'].runRunnerCommand(
-        {
-          subcommand: 'auth',
-          '--code': NonEmptyString.parse(authorizationCode)
-        },
+        ['auth', '--code', authorizationCode],
         { abortId: 'legendary-login', logMessagePrefix: 'Logging in' }
       )
       if (res.stderr.includes('ERROR: Logging in ')) failure = res.stderr
@@ -39,12 +35,13 @@ export class LegendaryUser {
   }
 
   public static async logout() {
-    const command: LegendaryCommand = { subcommand: 'auth', '--delete': true }
-
-    const res = await libraryManagerMap['legendary'].runRunnerCommand(command, {
-      abortId: 'legendary-logout',
-      logMessagePrefix: 'Logging out'
-    })
+    const res = await libraryManagerMap['legendary'].runRunnerCommand(
+      ['auth', '--delete'],
+      {
+        abortId: 'legendary-logout',
+        logMessagePrefix: 'Logging out'
+      }
+    )
 
     if (res.error || res.abort) {
       logError(
@@ -103,7 +100,7 @@ export class LegendaryUser {
     if (forceRefresh || expiresSoon) {
       try {
         const res = await libraryManagerMap['legendary'].runRunnerCommand(
-          { subcommand: 'get-token', '--bearer': true, '--json': true },
+          ['get-token', '--bearer', '--json'],
           {
             abortId: 'legendary-get-token',
             logMessagePrefix: 'Refreshing login token'

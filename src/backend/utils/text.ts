@@ -134,3 +134,14 @@ export function* jsonValues(text: string): Generator<unknown> {
     }
   }
 }
+
+/** `data` handler which passes on each whole line that is not empty */
+export function onLines(handle: (line: string) => void) {
+  // The start of a line whose end comes with the next data
+  let rest = ''
+  return (data: string) => {
+    const lines = (rest + data).split('\n')
+    rest = lines.pop() ?? ''
+    for (const line of lines) if (line.trim()) handle(line)
+  }
+}

@@ -1,6 +1,7 @@
 import { dialog, app } from 'electron'
 import { logError, logInfo, LogPrefix } from './logger'
 import i18next from 'i18next'
+import { parse } from 'path'
 import { GameInfo, Runner } from 'common/types'
 import { getMainWindow } from './main_window'
 import { sendFrontendMessage } from './ipc'
@@ -8,7 +9,6 @@ import { libraryManagerMap } from './storeManagers'
 import { launchEventCallback } from './launcher'
 import { z } from 'zod'
 import { windowIcon } from './constants/paths'
-import { Path } from './schemas'
 import { isCLINoGui } from './constants/environment'
 import { GlobalConfig } from './config'
 
@@ -97,7 +97,7 @@ async function handleLaunch(url: URL) {
   let appName
   let runnerStr
   let args: string[] = []
-  let altExe: Path | undefined = undefined
+  let altExe: string | undefined
 
   // Windows automatically adds a trailing / to shortcuts
   if (url.pathname && url.pathname !== '/') {
@@ -114,11 +114,8 @@ async function handleLaunch(url: URL) {
     runnerStr = url.searchParams.get('runner')
     args = url.searchParams.getAll('arg').map(decode)
 
-    const altExeParameter = url.searchParams.get('altExe')
-    if (altExeParameter) {
-      const altExeParse = Path.safeParse(decode(altExeParameter))
-      if (altExeParse.success) altExe = altExeParse.data
-    }
+    const program = decode(url.searchParams.get('altExe') ?? '')
+    if (parse(program).root) altExe = program
   }
 
   if (!appName) {
@@ -157,7 +154,9 @@ async function handleLaunch(url: URL) {
       runner: gameInfo.runner,
       skipVersionCheck: settings.ignoreGameUpdates,
       args,
-      launchArguments: altExe && { type: 'altExe', executable: altExe }
+      launchArguments: altExe
+        ? { type: 'altExe', executable: altExe }
+        : undefined
     })
   }
 

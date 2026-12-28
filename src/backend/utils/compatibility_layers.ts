@@ -7,11 +7,6 @@ import { existsSync, mkdirSync, readFileSync, readdirSync } from 'graceful-fs'
 import { homedir } from 'os'
 import { dirname, join } from 'path'
 import { PlistObject, parse as plistParse } from 'plist'
-import {
-  LaunchCommand,
-  NonEmptyString
-} from '../storeManagers/legendary/commands'
-import { Path } from 'backend/schemas'
 import { searchForExecutableOnPath } from './path'
 import {
   configPath,
@@ -278,13 +273,8 @@ export async function getMacWines(): Promise<WineInstallation[]> {
   return wines
 }
 
-export type AllowedWineFlags = Pick<
-  LaunchCommand,
-  '--wine' | '--wrapper' | '--no-wine'
->
-
 /**
- * Returns a LegendaryCommand with the required flags to use a specified Wine version
+ * The flags of legendary, gogdl and nile for a Wine version
  * @param wineBin The full path to the Wine binary (`wine`/`wine64`/`proton`)
  * @param wineType The type of the Wine version
  * @param wrapper Any wrappers to be used, may be `''`
@@ -292,7 +282,7 @@ export type AllowedWineFlags = Pick<
 export async function getWineFlags(
   gameSettings: GameSettings,
   wrapper: string
-): Promise<AllowedWineFlags> {
+): Promise<string[]> {
   const { type: wineType, bin: wineExec } = gameSettings.wineVersion
 
   // Fix for people with old config
@@ -305,31 +295,14 @@ export async function getWineFlags(
     // We only need to add the `proton` binary if we're not running with umu
     // If umu is used, it will automatically do this for us
     const addProtonBin = !(await isUmuSupported(gameSettings))
-    return {
-      '--no-wine': true,
-      '--wrapper': NonEmptyString.parse(
-        addProtonBin ? `${wrapper} "${wineBin}" waitforexitandrun` : wrapper
-      )
-    }
+    return [
+      '--no-wine',
+      '--wrapper',
+      addProtonBin ? `${wrapper} "${wineBin}" waitforexitandrun` : wrapper
+    ]
   }
 
-  return {
-    '--wine': Path.parse(wineBin),
-    ...(wrapper && { '--wrapper': NonEmptyString.parse(wrapper) })
-  }
-}
-
-/**
- * Like {@link getWineFlags}, but returns a `string[]` with the flags instead
- */
-export async function getWineFlagsArray(
-  gameSettings: GameSettings,
-  wrapper: string
-): Promise<string[]> {
-  const flags = await getWineFlags(gameSettings, wrapper)
-  return Object.entries(flags).flatMap(([key, value]) =>
-    value === true ? [key] : [key, value]
-  )
+  return ['--wine', wineBin, ...(wrapper ? ['--wrapper', wrapper] : [])]
 }
 
 export const getUmuPath = async () =>

@@ -47,39 +47,18 @@ export function parsePlaytimeTotals(list: unknown): Record<string, number> {
   return totals
 }
 
-export function buildPlaytimeSession(
-  appName: string,
-  startTime: Date,
-  endTime: Date,
-  machineId: string
-): EpicPlaytimeSessionBody {
-  return {
-    machineId,
-    artifactId: appName,
-    startTime: startTime.toISOString(),
-    endTime: endTime.toISOString(),
-    startSegment: true,
-    endSegment: true
-  }
-}
+export const isPosted = (status = 0) => status >= 200 && status < 300
 
-export function isRetryableStatus(status: number | undefined): boolean {
-  if (!status) {
-    return true
-  }
-
-  return status === 401 || status === 429 || status >= 500
-}
+export const isRetryableStatus = (status?: number) =>
+  !status || status === 401 || status === 429 || status >= 500
 
 export async function getPlaytimeTotals(
   token: string,
-  accountId: string,
-  options?: { forceRefresh?: boolean }
+  accountId: string
 ): Promise<Record<string, number>> {
   const now = Date.now()
 
   if (
-    !options?.forceRefresh &&
     cache?.accountId === accountId &&
     now - cache.timestamp < CACHE_LIFESPAN
   ) {

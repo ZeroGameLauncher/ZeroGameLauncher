@@ -7,8 +7,6 @@ import { logError, LogPrefix, logWarning } from 'backend/logger'
 import { callAbortController } from 'backend/utils/aborthandler'
 import { sendGameStatusUpdate } from 'backend/utils'
 import { libraryManagerMap } from '..'
-import { LegendaryCommand, ValidWinePrefix } from './commands'
-import { Path } from 'backend/schemas'
 import { toolsPath } from 'backend/constants/paths'
 import { legendaryConfigPath } from './constants'
 import { isLinux } from 'backend/constants/environment'
@@ -22,10 +20,8 @@ const installedVersionPath = () =>
   join(legendaryConfigPath, 'overlay_install.json')
 const defaultInstallPath = () => join(toolsPath, 'eos_overlay')
 
-type OverlayCommand = Extract<LegendaryCommand, { subcommand: 'eos-overlay' }>
-
 const runLegendary = async (
-  command: LegendaryCommand,
+  command: string[],
   options: Omit<CallRunnerOptions, 'abortId'> = {}
 ) =>
   libraryManagerMap['legendary'].runRunnerCommand(command, {
@@ -93,10 +89,9 @@ export async function updateInfo() {
     return
   }
 
-  await runLegendary(
-    { subcommand: 'status' },
-    { logMessagePrefix: 'Updating EOS Overlay information' }
-  )
+  await runLegendary(['status'], {
+    logMessagePrefix: 'Updating EOS Overlay information'
+  })
 }
 
 /**
@@ -106,11 +101,7 @@ export async function updateInfo() {
 export async function install() {
   sendStatus(isInstalled() ? 'updating' : 'installing')
 
-  const command: OverlayCommand = {
-    subcommand: 'eos-overlay',
-    action: 'install',
-    '--path': Path.parse(defaultInstallPath())
-  }
+  const command = ['eos-overlay', 'install', '--path', defaultInstallPath()]
 
   let downloadSize = 0
   // Run download without -y to get the install size
@@ -129,19 +120,16 @@ export async function install() {
   game.setCurrentDownloadSize(downloadSize)
 
   // And now actually install it
-  const { error } = await runLegendary(
-    { ...command, '-y': true },
-    {
-      logMessagePrefix: 'Installing EOS Overlay',
-      onOutput: (output: string) => {
-        game.onInstallOrUpdateOutput(
-          'installing',
-          output,
-          downloadSize * 1024 ** 2
-        )
-      }
+  const { error } = await runLegendary([...command, '-y'], {
+    logMessagePrefix: 'Installing EOS Overlay',
+    onOutput: (output: string) => {
+      game.onInstallOrUpdateOutput(
+        'installing',
+        output,
+        downloadSize * 1024 ** 2
+      )
     }
-  )
+  })
 
   sendStatus('done')
 
@@ -163,11 +151,7 @@ export async function remove(): Promise<boolean> {
     return false
   }
 
-  await runLegendary({
-    '-y': true,
-    subcommand: 'eos-overlay',
-    action: 'remove'
-  })
+  await runLegendary(['eos-overlay', 'remove', '-y'])
   return true
 }
 
@@ -240,10 +224,10 @@ async function runForGame(
   const prefix = await getWinePrefixFolder(appName)
   if (prefix === false) return false
 
-  const command: OverlayCommand = { subcommand: 'eos-overlay', action }
-  if (prefix) command['--prefix'] = prefix
-
-  await runLegendary(command, options)
+  await runLegendary(
+    ['eos-overlay', action, ...(prefix ? ['--prefix', prefix] : [])],
+    options
+  )
   return true
 }
 
@@ -269,11 +253,11 @@ export async function isEnabled(appName?: string): Promise<boolean> {
  * Returns the path to the "real" Wineprefix folder (where "drive_c" and "user.reg" is) for a game
  * @returns null if a prefix can't be returned (we're not on Linux / don't have an AppName)
  * @returns false if parsing the prefix path failed (in other words there is a prefix path set, but it doesn't contain a valid prefix)
- * @returns ValidWinePrefix (a folder that is verified to contain a Wineprefix) otherwise
+ * @returns The folder otherwise, which is verified to contain a Wineprefix
  */
 async function getWinePrefixFolder(
   appName?: string
-): Promise<ValidWinePrefix | null | false> {
+): Promise<string | null | false> {
   if (!isLinux || !appName) return null
 
   const { winePrefix, wineVersion } = await libraryManagerMap['legendary']
@@ -281,6 +265,5 @@ async function getWinePrefixFolder(
     .getSettings()
   const prefixPath =
     wineVersion.type === 'proton' ? join(winePrefix, 'pfx') : winePrefix
-  const maybePrefix = ValidWinePrefix.safeParse(prefixPath)
-  return maybePrefix.success ? maybePrefix.data : false
+  return existsSync(join(prefixPath, 'user.reg')) && prefixPath
 }
