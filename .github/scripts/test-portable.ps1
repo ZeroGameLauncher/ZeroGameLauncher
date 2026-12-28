@@ -301,8 +301,7 @@ if ($Part -eq 'launch') {
   & "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe" /nologo /target:winexe "/out:$store\ask.exe" "$store\ask.cs"
   New-Item -Force 'HKCU:\Software\Classes\uplay\shell\open\command' -Value "`"$store\ask.exe`" `"%1`"" | Out-Null
   Invoke-Interface "window.api.launch({ appName: 'ubisoft_4711', runner: 'ubisoft', launchArguments: { name: 'Settings', parameters: '1' } })"
-  if (-not (WaitFor 60 { Test-Path "$store\asked" })) { Fail 'the link of Ubisoft Connect was not opened' }
-  Start-Sleep 1
+  if (-not (WaitFor 60 { (Test-Path "$store\asked") -and (Get-Content "$store\asked") })) { Fail 'the link of Ubisoft Connect was not opened' }
   if ((Get-Content "$store\asked") -ne 'uplay://launch/4711/1') { Fail "the link of Ubisoft Connect was $(Get-Content "$store\asked")" }
   Start-Sleep 5
   if ((Renderers) -ne 0) { Fail 'Zero came back before the game of Ubisoft Connect ran' }
