@@ -1,4 +1,4 @@
-import { ReactNode, useCallback, useEffect, useRef, useState } from 'react'
+import { ReactNode, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
@@ -42,52 +42,27 @@ const FullscreenViewer = ({
   const previousRef = useRef<HTMLButtonElement>(null)
   const nextRef = useRef<HTMLButtonElement>(null)
 
-  const goTo = useCallback(
-    (offset: number) => {
-      onChange((index + offset + total) % total)
-    },
-    [index, total, onChange]
-  )
+  const goTo = (offset: number) => onChange((index + offset + total) % total)
 
-  const handleKeyDown = useCallback(
-    (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        event.preventDefault()
-        onClose()
-        return
-      }
-
-      if (event.key === 'Tab') {
-        const buttons = [closeRef, previousRef, nextRef]
-          .map((ref) => ref.current)
-          .filter((button) => button !== null)
-        if (buttons.length === 0) return
-
-        event.preventDefault()
-        const activeIndex = buttons.indexOf(
-          document.activeElement as HTMLButtonElement
-        )
-        const direction = event.shiftKey ? -1 : 1
-        const nextIndex =
-          activeIndex === -1
-            ? 0
-            : (activeIndex + direction + buttons.length) % buttons.length
-        buttons[nextIndex].focus()
-        return
-      }
-
-      if (!hasMany) return
-
-      if (event.key === 'ArrowLeft') {
-        event.preventDefault()
-        goTo(-1)
-      } else if (event.key === 'ArrowRight') {
-        event.preventDefault()
-        goTo(1)
-      }
-    },
-    [goTo, hasMany, onClose]
-  )
+  const handleKeyDown = (event: KeyboardEvent) => {
+    if (event.key === 'Tab') {
+      const buttons = [closeRef, previousRef, nextRef]
+        .map((ref) => ref.current)
+        .filter((button) => button !== null)
+      const focused = buttons.indexOf(
+        document.activeElement as HTMLButtonElement
+      )
+      const next = focused < 0 ? 0 : focused + (event.shiftKey ? -1 : 1)
+      buttons.at(next % buttons.length)?.focus()
+    } else if (event.key === 'Escape') {
+      onClose()
+    } else if (hasMany && event.key === 'ArrowLeft') {
+      goTo(-1)
+    } else if (hasMany && event.key === 'ArrowRight') {
+      goTo(1)
+    } else return
+    event.preventDefault()
+  }
 
   // Move focus into the dialog on open, and keep the keys inside it.
   useEffect(() => {
@@ -96,10 +71,8 @@ const FullscreenViewer = ({
 
   useEffect(() => {
     document.addEventListener('keydown', handleKeyDown)
-    return () => {
-      document.removeEventListener('keydown', handleKeyDown)
-    }
-  }, [handleKeyDown])
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  })
 
   return createPortal(
     <div

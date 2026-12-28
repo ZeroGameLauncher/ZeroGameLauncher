@@ -1,6 +1,7 @@
 import type { TFunction } from 'i18next'
 import { Link, Alert } from 'frontend/components/UI/basics'
-import { MouseEvent, useContext, useId, useState } from 'react'
+import classNames from 'classnames'
+import { useContext, useId, useState } from 'react'
 import { AntiCheatInfo, Runner } from 'common/types'
 import { createNewWindow } from 'frontend/helpers'
 import { isFortniteOnLinux } from 'frontend/helpers/games'
@@ -72,8 +73,6 @@ type Props = {
   compact?: boolean
 }
 
-const awacyUrl = 'https://areweanticheatyet.com/'
-
 const VARIANTS = {
   Supported: 'success',
   Running: 'success',
@@ -90,7 +89,7 @@ export default function Anticheat({
 }: Props) {
   const { t } = useTranslation()
   const { platform } = useContext(ContextProvider)
-  const [expanded, setExpanded] = useState(!compact)
+  const [expanded, setExpanded] = useState(false)
   const detailsId = useId()
 
   // Fortnite on Linux has its own notice, shown even when AreWeAntiCheatYet
@@ -109,18 +108,20 @@ export default function Anticheat({
   )
 
   const latestUpdate =
-    anticheatInfo.reference ||
-    anticheatInfo.updates[anticheatInfo.updates.length - 1]?.reference
+    anticheatInfo.reference || anticheatInfo.updates.at(-1)?.reference
 
-  const onLastReferenceClick = (event: MouseEvent) => {
-    event.preventDefault()
-    createNewWindow(latestUpdate)
-  }
-
-  const onAWACYClick = (event: MouseEvent) => {
-    event.preventDefault()
-    createNewWindow(awacyUrl)
-  }
+  const link = (url: string, text: string) => (
+    <a
+      className="link"
+      href="#"
+      onClick={(event) => {
+        event.preventDefault()
+        createNewWindow(url)
+      }}
+    >
+      {text}
+    </a>
+  )
 
   const items = [
     {
@@ -135,12 +136,7 @@ export default function Anticheat({
         <>
           {anticheatInfo.status}
           {latestUpdate && (
-            <>
-              {' '}
-              <a className="link" href="#" onClick={onLastReferenceClick}>
-                ({t('anticheat.reference')})
-              </a>
-            </>
+            <> {link(latestUpdate, `(${t('anticheat.reference')})`)}</>
           )}
         </>
       )
@@ -150,11 +146,7 @@ export default function Anticheat({
   if (platform === 'linux') {
     items.push({
       label: t('anticheat.source'),
-      value: (
-        <a className="link" href="#" onClick={onAWACYClick}>
-          AreWeAntiCheatYet
-        </a>
-      )
+      value: link('https://areweanticheatyet.com/', 'AreWeAntiCheatYet')
     })
   }
 
@@ -169,47 +161,43 @@ export default function Anticheat({
     </>
   )
 
-  if (compact) {
-    return (
-      <Alert
-        className="anticheatInfo anticheatInfo--compact"
-        title={t('anticheat.title')}
-        variant={variant}
-      >
-        {mayNotWork && !expanded && (
-          <span className="anticheatInfo__summary">
-            {t('anticheat.multiplayer_may_not_work')}
-          </span>
-        )}
-        <Button
-          variant="link"
-          className="anticheatInfo__detailsToggle"
-          aria-expanded={expanded}
-          aria-controls={detailsId}
-          onClick={() => setExpanded((value) => !value)}
-        >
-          {expanded
-            ? t('install.anticheat.hideDetails')
-            : t('install.anticheat.details')}
-        </Button>
-        <div
-          id={detailsId}
-          className="anticheatInfo__details"
-          hidden={!expanded}
-        >
-          {body}
-        </div>
-      </Alert>
-    )
-  }
-
   return (
     <Alert
-      className="anticheatInfo"
+      className={classNames('anticheatInfo', {
+        'anticheatInfo--compact': compact
+      })}
       title={t('anticheat.title')}
       variant={variant}
     >
-      {body}
+      {compact ? (
+        <>
+          {mayNotWork && !expanded && (
+            <span className="anticheatInfo__summary">
+              {t('anticheat.multiplayer_may_not_work')}
+            </span>
+          )}
+          <Button
+            variant="link"
+            className="anticheatInfo__detailsToggle"
+            aria-expanded={expanded}
+            aria-controls={detailsId}
+            onClick={() => setExpanded(!expanded)}
+          >
+            {expanded
+              ? t('install.anticheat.hideDetails')
+              : t('install.anticheat.details')}
+          </Button>
+          <div
+            id={detailsId}
+            className="anticheatInfo__details"
+            hidden={!expanded}
+          >
+            {body}
+          </div>
+        </>
+      ) : (
+        body
+      )}
     </Alert>
   )
 }

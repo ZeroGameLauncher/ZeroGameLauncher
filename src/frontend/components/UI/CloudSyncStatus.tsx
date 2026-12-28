@@ -214,6 +214,18 @@ export function SteamCloudSyncPanel({
   )
 
   const stateAlert = STATES[current.state]
+  const { conflicts = 0, failed = 0, skipped = 0 } = current
+  const counts = (
+    [
+      [
+        conflicts,
+        'error',
+        t('cloudSync.count.conflicts', { count: conflicts })
+      ],
+      [failed, 'error', t('cloudSync.count.failed', { count: failed })],
+      [skipped, 'warning', t('cloudSync.count.skipped', { count: skipped })]
+    ] as const
+  ).filter(([count]) => count)
 
   const fileColumns: TableColumn<SteamCloudFile>[] = [
     {
@@ -286,25 +298,13 @@ export function SteamCloudSyncPanel({
                 {current.message ?? t('cloudSync.genericIssue')}
               </span>
             )}
-            {!!(current.conflicts || current.failed || current.skipped) && (
+            {counts.length > 0 && (
               <span className="cloudSyncCounts">
-                {!!current.conflicts && (
-                  <Badge variant="error">
-                    {t('cloudSync.count.conflicts', {
-                      count: current.conflicts
-                    })}
+                {counts.map(([, variant, label]) => (
+                  <Badge key={label} variant={variant}>
+                    {label}
                   </Badge>
-                )}
-                {!!current.failed && (
-                  <Badge variant="error">
-                    {t('cloudSync.count.failed', { count: current.failed })}
-                  </Badge>
-                )}
-                {!!current.skipped && (
-                  <Badge variant="warning">
-                    {t('cloudSync.count.skipped', { count: current.skipped })}
-                  </Badge>
-                )}
+                ))}
               </span>
             )}
           </Alert>
