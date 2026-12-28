@@ -37,7 +37,7 @@ export class ZoomUser {
       return
     }
     logInfo('Checking if login is valid', LogPrefix.Zoom)
-    if (!(await this.isLoggedIn())) {
+    if (!configStore.get('isLoggedIn', false)) {
       logWarning('User is not logged in', LogPrefix.Zoom)
       return
     }

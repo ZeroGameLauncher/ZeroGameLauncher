@@ -1,3 +1,4 @@
+import { wait } from 'backend/utils/with_timeout'
 import {
   writeBuffer,
   parseBuffer,
@@ -425,7 +426,7 @@ async function findWrapperShortcutAppId(
         return appId
       }
     }
-    await new Promise((resolve) => setTimeout(resolve, 500))
+    await wait(500)
   }
   return undefined
 }
@@ -475,7 +476,7 @@ async function addNonSteamGameViaSteamClient(props: {
           )
         )
         if (!persisted) {
-          await new Promise((resolve) => setTimeout(resolve, 500))
+          await wait(500)
         }
       }
       if (!persisted) {

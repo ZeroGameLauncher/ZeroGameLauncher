@@ -1,3 +1,4 @@
+import { wait } from 'backend/utils/with_timeout'
 import { app } from 'electron'
 import {
   isAxiosError,
@@ -20,36 +21,10 @@ export class PCGamingWikiRateLimitedError extends Error {
   }
 }
 
-interface LimiterOptions {
-  limit?: number
-  windowMs?: number
-  now?: () => number
-  sleep?: (ms: number) => Promise<void>
-}
-
-const wait = async (ms: number) =>
-  new Promise<void>((resolve) => setTimeout(resolve, ms))
-
 export class RequestLimiter {
-  private readonly limit: number
-  private readonly windowMs: number
-  private readonly now: () => number
-  private readonly sleep: (ms: number) => Promise<void>
   private readonly sentAt: number[] = []
   private blockedUntil = 0
   private queue: Promise<void> = Promise.resolve()
-
-  constructor({
-    limit = REQUESTS_PER_WINDOW,
-    windowMs = WINDOW_MS,
-    now = Date.now,
-    sleep = wait
-  }: LimiterOptions = {}) {
-    this.limit = limit
-    this.windowMs = windowMs
-    this.now = now
-    this.sleep = sleep
-  }
 
   async acquire(): Promise<void> {
     const turn = this.queue.then(async () => this.takeSlot())
@@ -63,21 +38,21 @@ export class RequestLimiter {
 
   private async takeSlot(): Promise<void> {
     for (;;) {
-      const now = this.now()
+      const now = Date.now()
       if (this.blockedUntil > now) {
         throw new PCGamingWikiRateLimitedError(this.blockedUntil)
       }
 
-      while (this.sentAt.length && now - this.sentAt[0] >= this.windowMs) {
+      while (this.sentAt.length && now - this.sentAt[0] >= WINDOW_MS) {
         this.sentAt.shift()
       }
 
-      if (this.sentAt.length < this.limit) {
+      if (this.sentAt.length < REQUESTS_PER_WINDOW) {
         this.sentAt.push(now)
         return
       }
 
-      await this.sleep(this.windowMs - (now - this.sentAt[0]))
+      await wait(WINDOW_MS - (now - this.sentAt[0]))
     }
   }
 }
@@ -97,12 +72,7 @@ export function parseRetryAfter(
   return Number.isNaN(date) ? null : Math.max(date, now)
 }
 
-export function pcgamingWikiUserAgent(
-  version = app.getVersion(),
-  electronVersion = process.versions.electron
-) {
-  return `ZeroGameLauncher/${version} (${REPO_URL}) Electron/${electronVersion}`
-}
+const userAgent = `ZeroGameLauncher/${app.getVersion()} (${REPO_URL}) Electron/${process.versions.electron}`
 
 const limiter = new RequestLimiter()
 // AppleGamingWiki is a separate MediaWiki install with its own limits, but the
@@ -119,7 +89,7 @@ async function throttledGet<T>(
   try {
     return await axiosClient.get<T>(url, {
       ...config,
-      headers: { 'User-Agent': pcgamingWikiUserAgent(), ...config?.headers }
+      headers: { 'User-Agent': userAgent, ...config?.headers }
     })
   } catch (error) {
     if (isAxiosError(error) && error.response?.status === 429) {

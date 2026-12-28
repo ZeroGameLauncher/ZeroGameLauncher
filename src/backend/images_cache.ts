@@ -1,3 +1,4 @@
+import { wait } from 'backend/utils/with_timeout'
 import {
   existsSync,
   createWriteStream,
@@ -124,7 +125,7 @@ async function downloadImage(
   await acquireSlot()
   try {
     // small spacing to avoid bursts on the CDN
-    await new Promise((r) => setTimeout(r, DOWNLOAD_SPACING_MS))
+    await wait(DOWNLOAD_SPACING_MS)
 
     const response = await axios.request({
       method: 'get',

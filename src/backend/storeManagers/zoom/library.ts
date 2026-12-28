@@ -1,3 +1,4 @@
+import { wait } from 'backend/utils/with_timeout'
 import { basename } from 'path'
 import { availablePlatforms } from 'common/utils'
 import { findGameInfo, logGamesList } from '../storeManagerCommon/games'
@@ -96,7 +97,7 @@ export default class ZoomLibraryManager implements LibraryManager {
         )
         games.push(...response.games)
         if (page >= response.total_pages) return games
-        await new Promise((resolve) => setTimeout(resolve, 1000)) // Avoid hitting API too fast
+        await wait(1000) // Avoid hitting API too fast
       }
     } catch (error) {
       logError(['Error fetching Zoom library:', error], LogPrefix.Zoom)

@@ -1,3 +1,4 @@
+import { wait } from 'backend/utils/with_timeout'
 import { ChildProcess, spawn } from 'child_process'
 import { existsSync } from 'graceful-fs'
 import { join } from 'path'
@@ -9,9 +10,6 @@ import { readSteamValue } from './aurelia'
 
 /** A cold start from a slow disk takes its time */
 const SIGN_IN_SECONDS = 120
-
-const wait = async (ms: number) =>
-  new Promise((resolve) => setTimeout(resolve, ms))
 
 const games = new Set<string>()
 let isOurs = false

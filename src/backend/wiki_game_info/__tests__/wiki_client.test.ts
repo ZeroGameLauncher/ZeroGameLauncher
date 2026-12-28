@@ -2,26 +2,8 @@ import { AxiosError, AxiosHeaders } from 'axios'
 import {
   PCGamingWikiRateLimitedError,
   RequestLimiter,
-  parseRetryAfter,
-  pcgamingWikiUserAgent
+  parseRetryAfter
 } from '../wiki_client'
-
-function fakeClock(start = 0) {
-  let time = start
-  const sleeps: number[] = []
-  return {
-    now: () => time,
-    sleep: (ms: number) => {
-      sleeps.push(ms)
-      time += ms
-      return Promise.resolve()
-    },
-    advance: (ms: number) => {
-      time += ms
-    },
-    sleeps
-  }
-}
 
 function tooManyRequests(retryAfter?: string) {
   const headers = new AxiosHeaders()
@@ -36,56 +18,33 @@ function tooManyRequests(retryAfter?: string) {
 }
 
 describe('RequestLimiter', () => {
-  it('lets requests through up to the limit without waiting', async () => {
-    const clock = fakeClock()
-    const limiter = new RequestLimiter({ limit: 3, windowMs: 1000, ...clock })
+  beforeEach(() => jest.useFakeTimers({ now: 0 }))
+  afterEach(() => jest.useRealTimers())
 
+  it('waits for the oldest request to leave the window, in order', async () => {
+    const limiter = new RequestLimiter()
     await limiter.acquire()
-    await limiter.acquire()
-    await limiter.acquire()
+    jest.setSystemTime(10_000)
+    for (let i = 1; i < 30; i++) await limiter.acquire()
 
-    expect(clock.sleeps).toEqual([])
-  })
-
-  it('waits for the oldest request to leave the window', async () => {
-    const clock = fakeClock()
-    const limiter = new RequestLimiter({ limit: 2, windowMs: 1000, ...clock })
-
-    await limiter.acquire()
-    clock.advance(300)
-    await limiter.acquire()
-    await limiter.acquire()
-
-    expect(clock.sleeps).toEqual([700])
-    expect(clock.now()).toBe(1000)
-  })
-
-  it('serves waiting requests in arrival order', async () => {
-    const clock = fakeClock()
-    const limiter = new RequestLimiter({ limit: 1, windowMs: 1000, ...clock })
     const order: number[] = []
-
-    await Promise.all(
-      [1, 2, 3].map(async (id) => {
-        await limiter.acquire()
-        order.push(id)
-      })
-    )
-
-    expect(order).toEqual([1, 2, 3])
-    expect(clock.now()).toBe(2000)
+    for (const id of [1, 2]) void limiter.acquire().then(() => order.push(id))
+    await jest.advanceTimersByTimeAsync(49_999)
+    expect(order).toEqual([])
+    await jest.advanceTimersByTimeAsync(1)
+    expect(order).toEqual([1])
+    await jest.advanceTimersByTimeAsync(10_000)
+    expect(order).toEqual([1, 2])
   })
 
   it('fails fast while blocked and recovers afterwards', async () => {
-    const clock = fakeClock(10_000)
-    const limiter = new RequestLimiter({ limit: 30, windowMs: 1000, ...clock })
-
+    const limiter = new RequestLimiter()
     limiter.blockUntil(15_000)
     await expect(limiter.acquire()).rejects.toBeInstanceOf(
       PCGamingWikiRateLimitedError
     )
 
-    clock.advance(5_000)
+    jest.setSystemTime(15_000)
     await expect(limiter.acquire()).resolves.toBeUndefined()
   })
 })
@@ -112,14 +71,6 @@ describe('parseRetryAfter', () => {
     expect(parseRetryAfter('', now)).toBeNull()
     expect(parseRetryAfter('soon', now)).toBeNull()
     expect(parseRetryAfter('-5', now)).toBeNull()
-  })
-})
-
-describe('pcgamingWikiUserAgent', () => {
-  it('names Zero, its website and the Electron version', () => {
-    expect(pcgamingWikiUserAgent('3.0.0', '45.1.0')).toBe(
-      'ZeroGameLauncher/3.0.0 (https://github.com/ZeroGameLauncher/ZeroGameLauncher) Electron/45.1.0'
-    )
   })
 })
 

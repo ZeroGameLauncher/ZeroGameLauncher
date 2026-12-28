@@ -1,4 +1,5 @@
 import { withTimeout } from 'backend/utils/with_timeout'
+import { jsonValues } from 'backend/utils/text'
 import { createHash } from 'crypto'
 import { dirname, join } from 'path'
 import { tmpdir, userInfo } from 'os'
@@ -472,47 +473,6 @@ export async function runAurelia<T = unknown>(
   return parseAureliaJson<T>(res)
 }
 
-/**
- * Extracts every top-level JSON value (object/array) found in `text`, in order.
- */
-function extractJsonValues(text: string): unknown[] {
-  const values: unknown[] = []
-  let depth = 0
-  let start = -1
-  let inString = false
-  let escaped = false
-
-  for (let i = 0; i < text.length; i++) {
-    const ch = text[i]
-    if (inString) {
-      if (escaped) escaped = false
-      else if (ch === '\\') escaped = true
-      else if (ch === '"') inString = false
-      continue
-    }
-    if (ch === '"') {
-      inString = true
-    } else if (ch === '{' || ch === '[') {
-      if (depth === 0) start = i
-      depth++
-    } else if (ch === '}' || ch === ']') {
-      if (depth > 0) {
-        depth--
-        if (depth === 0 && start !== -1) {
-          try {
-            values.push(JSON.parse(text.slice(start, i + 1)))
-          } catch {
-            // Not valid JSON
-          }
-          start = -1
-        }
-      }
-    }
-  }
-
-  return values
-}
-
 /** The last non-empty line of `text`, used to surface plain-text errors. */
 const lastNonEmptyLine = (text: string) =>
   text.trim().split('\n').at(-1)!.trim()
@@ -525,9 +485,8 @@ export function parseAureliaJson<T>(res: ExecResult): T {
   // fall back to scanning stderr
   const stdout = stripAnsi(res.stdout)
   const stderr = stripAnsi(res.stderr)
-  const stdoutValues = extractJsonValues(stdout)
-  const values = stdoutValues.length ? stdoutValues : extractJsonValues(stderr)
-  const parsed = values.at(-1)
+  const parsed =
+    [...jsonValues(stdout)].at(-1) ?? [...jsonValues(stderr)].at(-1)
 
   if (parsed === undefined) {
     const raw =

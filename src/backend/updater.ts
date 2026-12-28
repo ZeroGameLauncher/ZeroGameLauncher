@@ -1,3 +1,4 @@
+import { wait } from 'backend/utils/with_timeout'
 import { isAxiosError } from 'axios'
 import { createHash, verify } from 'crypto'
 import { app } from 'electron'
@@ -88,7 +89,7 @@ export async function keepTrying<T>(
       const hasAnswer = isAxiosError(error) && error.response
       if (tries <= 1 || hasAnswer) throw error
       logWarning(['Trying again:', error], LogPrefix.Backend)
-      await new Promise((resolve) => setTimeout(resolve, pauseMs))
+      await wait(pauseMs)
     }
   }
 }

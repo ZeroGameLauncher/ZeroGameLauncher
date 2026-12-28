@@ -1,3 +1,5 @@
+import { jsonValues } from 'backend/utils/text'
+
 export function extractChunkUrls(html: string): string[] {
   const matches =
     html.match(/\/_next\/static\/chunks\/[A-Za-z0-9._-]+\.js/g) ?? []
@@ -39,36 +41,7 @@ export function extractJsonAfter(text: string, key: string): unknown {
   if (keyIndex < 0) {
     return undefined
   }
-  const start = text.indexOf('{', keyIndex + key.length)
-  if (start < 0) {
-    return undefined
-  }
-
-  let depth = 0
-  let inString = false
-  let escaped = false
-  for (let index = start; index < text.length; index++) {
-    const char = text[index]
-    if (inString) {
-      if (escaped) escaped = false
-      else if (char === '\\') escaped = true
-      else if (char === '"') inString = false
-      continue
-    }
-    if (char === '"') inString = true
-    else if (char === '{') depth++
-    else if (char === '}') {
-      depth--
-      if (depth === 0) {
-        try {
-          return JSON.parse(text.slice(start, index + 1))
-        } catch {
-          return undefined
-        }
-      }
-    }
-  }
-  return undefined
+  return jsonValues(text.slice(keyIndex + key.length)).next().value
 }
 
 export function parseActionId(

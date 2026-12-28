@@ -1,3 +1,4 @@
+import { wait } from 'backend/utils/with_timeout'
 import {
   copyFileSync,
   existsSync,
@@ -349,7 +350,7 @@ export async function detectPresetExecutable(
       return found
     }
     if (attempt < attempts - 1) {
-      await new Promise((resolve) => setTimeout(resolve, intervalMs))
+      await wait(intervalMs)
     }
   }
 

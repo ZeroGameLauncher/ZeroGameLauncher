@@ -1,3 +1,4 @@
+import { wait } from 'backend/utils/with_timeout'
 import { logInfo, logWarning, LogPrefix } from 'backend/logger'
 import { AureliaError, hasAureliaSession, runAurelia } from './aurelia'
 import type { AureliaInstallListEntry } from './aurelia_types'
@@ -9,10 +10,6 @@ const BACKLOG_STATES = new Set(['paused', 'aborted', 'interrupted'])
 /** Retry while a stop winds down. */
 const FORGET_RETRIES = 20
 const FORGET_RETRY_MS = 500
-
-function sleep(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms))
-}
 
 /** Aurelia's unfinished installs, not running ones. */
 export async function getSteamBacklog(): Promise<AureliaInstallListEntry[]> {
@@ -65,7 +62,7 @@ export async function forgetSteamInstall(
       if (error instanceof AureliaError && error.kind === 'not_found') return
       // Still stopping: retry shortly.
       if (/is downloading/i.test(describeError(error))) {
-        await sleep(FORGET_RETRY_MS)
+        await wait(FORGET_RETRY_MS)
         continue
       }
       logWarning(

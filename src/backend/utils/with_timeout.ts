@@ -1,3 +1,6 @@
+export const wait = async (ms: number) =>
+  new Promise<void>((resolve) => setTimeout(resolve, ms))
+
 /**
  * Resolves with the result of `promise`, or with `fallback` if it takes longer
  * than `ms`. The original promise keeps running in the background, so any work

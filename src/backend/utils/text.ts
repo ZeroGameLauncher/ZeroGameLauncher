@@ -112,3 +112,25 @@ export const redactJson =
       return line
     }
   }
+
+/** The JSON objects and arrays in a text, one after the other */
+export function* jsonValues(text: string): Generator<unknown> {
+  let depth = 0
+  let start = 0
+  let inString = false
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i]
+    if (inString && char === '\\') i++
+    else if (char === '"') inString = !inString
+    else if (inString) continue
+    else if (char === '{' || char === '[') {
+      if (!depth++) start = i
+    } else if ((char === '}' || char === ']') && depth && !--depth) {
+      try {
+        yield JSON.parse(text.slice(start, i + 1))
+      } catch {
+        // Only looked like JSON
+      }
+    }
+  }
+}

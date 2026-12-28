@@ -1,6 +1,6 @@
 import { availablePlatforms } from 'common/utils'
 import { findGameInfo, logGamesList } from '../storeManagerCommon/games'
-import { mapLimit } from 'backend/utils/with_timeout'
+import { mapLimit, wait } from 'backend/utils/with_timeout'
 import { sendFrontendMessage } from '../../ipc'
 import type { AxiosError, AxiosResponse } from 'axios'
 import { GOGUser } from './user'
@@ -125,7 +125,6 @@ const CYBERPUNK_ID = '1423049311'
 
 let isSyncingPlaytime = false
 const saveSyncClientIds = new Map<string, string>()
-const saveSyncLastKnown = new Map<string, GOGCloudSavesInfo>()
 const remoteConfigCache = new Map<
   string,
   { info: GOGCloudSavesInfo; fetchedAt: number }
@@ -299,14 +298,13 @@ export default class GOGLibraryManager implements LibraryManager {
 
     if (!clientId) {
       logWarning(`No clientId for ${appName}. Cannot resolve save path`)
-      return saveSyncLastKnown.get(appName)
+      return undefined
     }
     saveSyncClientIds.set(appName, clientId)
 
     const cacheKey = `${clientId}:${syncPlatform}`
     const cached = remoteConfigCache.get(cacheKey)
     if (cached && Date.now() - cached.fetchedAt < GOG_REMOTE_CONFIG_TTL) {
-      saveSyncLastKnown.set(appName, cached.info)
       return cached.info
     }
 
@@ -325,7 +323,6 @@ export default class GOGLibraryManager implements LibraryManager {
     const saveInfo = parseGOGCloudStorage(response?.data, syncPlatform)
     if (saveInfo) {
       remoteConfigCache.set(cacheKey, { info: saveInfo, fetchedAt: Date.now() })
-      saveSyncLastKnown.set(appName, saveInfo)
       return saveInfo
     }
 
@@ -333,7 +330,7 @@ export default class GOGLibraryManager implements LibraryManager {
       ['Using previously discovered save locations for', appName],
       LogPrefix.Gog
     )
-    return saveSyncLastKnown.get(appName)
+    return cached?.info
   }
 
   private async getGalaxyLibrary(): Promise<GalaxyLibraryEntry[]> {
@@ -517,7 +514,7 @@ export default class GOGLibraryManager implements LibraryManager {
           `Error getting gamesdb data for ${appName} retries: ${retries}/5`,
           LogPrefix.Gog
         )
-        if (retries) await new Promise((resolve) => setTimeout(resolve, 2000))
+        if (retries) await wait(2000)
       }
     }
 
