@@ -330,14 +330,19 @@ export const launchEventCallback = async ({
 
   const { disablePlaytimeSync } = GlobalConfig.get().getSettings()
   if (!disablePlaytimeSync && isTracked) {
-    if (runner === 'gog') {
-      await libraryManagerMap['gog']
-        .getGame(appName)
-        .updateGOGPlaytime(launchedAt, finishedPlayingDate)
-    } else if (runner === 'legendary') {
-      await libraryManagerMap['legendary']
-        .getGame(appName)
-        .updateEpicPlaytime(launchedAt, finishedPlayingDate)
+    try {
+      if (runner === 'gog') {
+        await libraryManagerMap['gog']
+          .getGame(appName)
+          .updateGOGPlaytime(launchedAt, finishedPlayingDate)
+      } else if (runner === 'legendary') {
+        await libraryManagerMap['legendary']
+          .getGame(appName)
+          .updateEpicPlaytime(launchedAt, finishedPlayingDate)
+      }
+    } catch (error) {
+      // The saves still have to be uploaded
+      logError(['Could not post the playtime:', error], LogPrefix.Backend)
     }
   } else if (runner === 'gog' || runner === 'legendary') {
     logWarning(
