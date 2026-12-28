@@ -1,10 +1,4 @@
-import {
-  useEffect,
-  useState,
-  ChangeEvent,
-  useContext,
-  useCallback
-} from 'react'
+import { useEffect, useState, useContext, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { type TFunction } from 'i18next'
 import {
@@ -272,15 +266,14 @@ export const AureliaDaemonIdleTimeout = () => {
 
   if (minutes === undefined) return <></>
 
-  const handleChange = async (event: ChangeEvent<HTMLSelectElement>) => {
+  const handleChange = async (value: number | typeof WITH_APP) => {
     const previous = { minutes, withApp }
-    const linked = event.target.value === WITH_APP
+    const linked = value === WITH_APP
     setSaving(true)
     try {
       setWithApp(await window.api.setAureliaExitWithApp(linked))
       // Owner link overrides the timeout
       if (!linked) {
-        const value = Number(event.target.value)
         setMinutes(value)
         setMinutes(await window.api.setAureliaIdleTimeout(value))
       }
@@ -305,19 +298,22 @@ export const AureliaDaemonIdleTimeout = () => {
       htmlId="setting-aurelia-idle-timeout"
       label={t('setting.aurelia-idle-timeout')}
       info={t('setting.aurelia-idle-timeout-description')}
-      value={withApp ? WITH_APP : String(minutes)}
+      value={withApp ? WITH_APP : minutes}
       disabled={saving}
-      onChange={(event) => void handleChange(event)}
-    >
-      <option value={WITH_APP}>{t('setting.aurelia-idle-timeout-app')}</option>
-      {options.map((value) => (
-        <option key={value} value={String(value)}>
-          {value === 0
-            ? t('setting.aurelia-idle-timeout-never')
-            : t('setting.aurelia-idle-timeout-minutes', { count: value })}
-        </option>
-      ))}
-    </SelectField>
+      onChange={(value) => void handleChange(value)}
+      options={[
+        [WITH_APP, t('setting.aurelia-idle-timeout-app')],
+        ...options.map(
+          (value) =>
+            [
+              value,
+              value === 0
+                ? t('setting.aurelia-idle-timeout-never')
+                : t('setting.aurelia-idle-timeout-minutes', { count: value })
+            ] as const
+        )
+      ]}
+    />
   )
 }
 
@@ -545,18 +541,13 @@ export function WindowsSteamRuntime() {
                 : t('setting.windowsSteamRuntime.wineVersionDescription')
             }
             value={status.runnerPath ?? ''}
-            onChange={(event) => void setRunner(event.target.value)}
+            onChange={(path) => void setRunner(path)}
             disabled={busy}
-          >
-            <option value="">
-              {t('setting.windowsSteamRuntime.wineVersionAutomatic')}
-            </option>
-            {runnerOptions.map((wine) => (
-              <option key={wine.bin} value={wine.bin}>
-                {wine.name}
-              </option>
-            ))}
-          </SelectField>
+            options={[
+              ['', t('setting.windowsSteamRuntime.wineVersionAutomatic')],
+              ...runnerOptions.map(({ bin, name }) => [bin, name] as const)
+            ]}
+          />
           {status.winePrefix && (
             <p>
               {t('setting.windowsSteamRuntime.prefix', {

@@ -1,4 +1,4 @@
-import { ChangeEvent, useContext, useEffect, useMemo, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { LayoutGrid, MousePointerClick, Palette, Type } from 'lucide-react'
@@ -59,23 +59,9 @@ export default function AccessibilitySettings() {
       )
   }, [])
 
-  const handleContentFontFamily = (event: ChangeEvent<HTMLSelectElement>) => {
-    setSecondaryFontFamily(event.target.value)
-    setContentFont(event.target.value)
-  }
-
-  const handleActionsFontFamily = (event: ChangeEvent<HTMLSelectElement>) => {
-    setPrimaryFontFamily(event.target.value)
-    setActionFont(event.target.value)
-  }
-
-  const options = useMemo(() => {
-    return fonts.map((font) => (
-      <option key={font} value={font} style={{ fontFamily: font }}>
-        {font}
-      </option>
-    ))
-  }, [fonts])
+  const options = fonts.map(
+    (font) => [font, font, { style: { fontFamily: font } }] as const
+  )
 
   return (
     <div className="settingsSections">
@@ -102,24 +88,28 @@ export default function AccessibilitySettings() {
         <SelectField
           htmlId="content-font-family"
           value={contentFont}
-          onChange={handleContentFontFamily}
+          onChange={(font) => {
+            setSecondaryFontFamily(font)
+            setContentFont(font)
+          }}
           label={t('accessibility.content_font_family_default', {
             fontFamily: defaultSecondaryFont.split(',')[0]
           })}
-        >
-          {options}
-        </SelectField>
+          options={options}
+        />
 
         <SelectField
           htmlId="actions-font-family"
           value={actionFont}
-          onChange={handleActionsFontFamily}
+          onChange={(font) => {
+            setPrimaryFontFamily(font)
+            setActionFont(font)
+          }}
           label={t('accessibility.actions_font_family_default', {
             fontFamily: defaultPrimaryFont.split(',')[0]
           })}
-        >
-          {options}
-        </SelectField>
+          options={options}
+        />
       </SettingsCard>
 
       <SettingsCard

@@ -76,15 +76,12 @@ export function BuildSelector({
           htmlId="buildsSelectorField"
           value={selectedBuild}
           disabled={gameBuilds.length <= 1}
-          onChange={(e) => setSelectedBuild(e.target.value)}
-        >
-          {gameBuilds.map((build) => (
-            <option key={`build-${build.build_id}`} value={build.build_id}>
-              {t('game.builds.version')} {build.version_name} -{' '}
-              {formatDate(build.date_published)}
-            </option>
-          ))}
-        </SelectField>
+          onChange={setSelectedBuild}
+          options={gameBuilds.map((build) => [
+            build.build_id,
+            `${t('game.builds.version')} ${build.version_name} - ${formatDate(build.date_published)}`
+          ])}
+        />
       )}
     </>
   )
@@ -98,6 +95,8 @@ interface BranchSelectorProps {
   setBranch: (branch?: string) => void
   onPasswordChange: (password: string) => void
 }
+
+const UPDATE_PASSWORD = 'update-password'
 
 export function BranchSelector({
   appName,
@@ -157,27 +156,19 @@ export function BranchSelector({
       <SelectField
         label={t('game.branch.select')}
         htmlId="modify-branches"
-        value={branch ?? 'null'}
-        onChange={(e) => {
-          const value = e.target.value
-          if (value === 'null') {
-            setBranch()
-          } else if (value === 'update-password') {
-            setShowBranchPasswordInput(true)
-          } else {
-            setBranch(value)
-          }
+        value={branch}
+        onChange={(value) => {
+          if (value === UPDATE_PASSWORD) setShowBranchPasswordInput(true)
+          else setBranch(value)
         }}
-      >
-        {branches.map((branch) => (
-          <option value={String(branch)} key={String(branch)}>
-            {branch || t('game.branch.disabled')}
-          </option>
-        ))}
-        <option value="update-password">
-          {t('game.branch.setPrivateBranchPassword')}
-        </option>
-      </SelectField>
+        options={[
+          ...branches.map(
+            (name) =>
+              [name ?? undefined, name || t('game.branch.disabled')] as const
+          ),
+          [UPDATE_PASSWORD, t('game.branch.setPrivateBranchPassword')]
+        ]}
+      />
     </div>
   )
 }
@@ -215,14 +206,9 @@ export function GameLanguageSelector({
       htmlId="languagePick"
       value={installLanguage}
       disabled={installLanguages.length === 1}
-      onChange={(e) => setInstallLanguage(e.target.value)}
-    >
-      {installLanguages.map((value) => (
-        <option value={value} key={value}>
-          {getLanguageName(value)}
-        </option>
-      ))}
-    </SelectField>
+      onChange={setInstallLanguage}
+      options={installLanguages.map((id) => [id, getLanguageName(id)])}
+    />
   )
 }
 
@@ -296,13 +282,8 @@ export function SteamLibrarySelector({
       label={label}
       htmlId="steamLibrarySelector"
       value={value}
-      onChange={(e) => onChange(e.target.value)}
-    >
-      {libraries.map((lib) => (
-        <option key={lib.path} value={lib.path}>
-          {describe(lib)}
-        </option>
-      ))}
-    </SelectField>
+      onChange={onChange}
+      options={libraries.map((lib) => [lib.path, describe(lib)])}
+    />
   )
 }

@@ -1,4 +1,5 @@
 import { SliderField } from 'frontend/components/UI/fields'
+import type { SelectOption } from 'frontend/components/UI/fields'
 import { updateGamepadActions } from 'frontend/helpers/gamepad'
 import { useSetting } from 'frontend/hooks'
 import { useTranslation } from 'react-i18next'
@@ -98,20 +99,20 @@ const ACTIONS: RemappableGamepadAction[] = [
   'guide'
 ]
 
-const BUTTONS: Array<{ value: number; label: string }> = [
-  { value: 0, label: 'A / Cross' },
-  { value: 1, label: 'B / Circle' },
-  { value: 2, label: 'X / Square' },
-  { value: 3, label: 'Y / Triangle' },
-  { value: 4, label: 'L1 / LB' },
-  { value: 5, label: 'R1 / RB' },
-  { value: 6, label: 'L2 / LT' },
-  { value: 7, label: 'R2 / RT' },
-  { value: 8, label: 'View / Share' },
-  { value: 9, label: 'Menu / Options' },
-  { value: 10, label: 'L3' },
-  { value: 11, label: 'R3' },
-  { value: 16, label: 'Guide / PS' }
+const BUTTONS: SelectOption<number | null>[] = [
+  [0, 'A / Cross'],
+  [1, 'B / Circle'],
+  [2, 'X / Square'],
+  [3, 'Y / Triangle'],
+  [4, 'L1 / LB'],
+  [5, 'R1 / RB'],
+  [6, 'L2 / LT'],
+  [7, 'R2 / RT'],
+  [8, 'View / Share'],
+  [9, 'Menu / Options'],
+  [10, 'L3'],
+  [11, 'R3'],
+  [16, 'Guide / PS']
 ]
 
 export const GamepadButtonMapping = () => {
@@ -136,8 +137,7 @@ export const GamepadButtonMapping = () => {
       ? DEFAULT_GAMEPAD_BUTTONS[action]
       : mapping[action]
 
-  const update = (action: RemappableGamepadAction, value: string) => {
-    const button = value === 'none' ? null : Number(value)
+  const update = (action: RemappableGamepadAction, button: number | null) => {
     const next: Partial<Record<RemappableGamepadAction, number | null>> = {
       ...mapping,
       [action]: button
@@ -169,16 +169,10 @@ export const GamepadButtonMapping = () => {
           key={action}
           htmlId={`gamepad-binding-${action}`}
           label={labels[action]}
-          value={String(resolve(action) ?? 'none')}
-          onChange={(event) => update(action, event.target.value)}
-        >
-          {BUTTONS.map((button) => (
-            <option key={button.value} value={String(button.value)}>
-              {button.label}
-            </option>
-          ))}
-          <option value="none">{t('settings.gamepad.button.unbound')}</option>
-        </SelectField>
+          value={resolve(action)}
+          onChange={(button) => update(action, button)}
+          options={[...BUTTONS, [null, t('settings.gamepad.button.unbound')]]}
+        />
       ))}
       <Button variant="ghost" size="sm" onClick={reset}>
         {t('settings.gamepad.button.reset')}

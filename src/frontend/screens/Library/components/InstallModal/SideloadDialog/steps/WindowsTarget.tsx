@@ -44,17 +44,12 @@ export function StoreAppField({ value, onPick }: StoreAppFieldProps) {
       htmlId="sideload-store-app"
       label={t('sideload.info.store-app')}
       value={apps.some(({ id }) => id === value) ? value : ''}
-      onChange={(event) =>
-        onPick(apps.find(({ id }) => id === event.target.value))
-      }
-    >
-      <option value="">{t('sideload.placeholder.store-app')}</option>
-      {apps.map(({ id, name }) => (
-        <option key={id} value={id}>
-          {name}
-        </option>
-      ))}
-    </SelectField>
+      onChange={(picked) => onPick(apps.find(({ id }) => id === picked))}
+      options={[
+        ['', t('sideload.placeholder.store-app')],
+        ...apps.map(({ id, name }) => [id, name] as const)
+      ]}
+    />
   )
 }
 

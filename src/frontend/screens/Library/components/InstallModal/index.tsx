@@ -168,18 +168,18 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
           htmlId="platformPick"
           value={platformToInstall}
           startIcon={<PlatformGlyph platform={platformToInstall} />}
-          onChange={(e) => {
+          onChange={(platform) => {
             userPickedPlatform.current = true
-            setPlatformToInstall(e.target.value as InstallPlatform)
+            setPlatformToInstall(platform)
           }}
-        >
-          {availablePlatforms.map((p, i) => (
-            <option value={p.value} key={i}>
-              <PlatformGlyph platform={p.value} />
-              {p.name}
-            </option>
-          ))}
-        </SelectField>
+          options={availablePlatforms.map(({ value, name }) => [
+            value,
+            <>
+              <PlatformGlyph platform={value} />
+              {name}
+            </>
+          ])}
+        />
         {showArmWarning && (
           <Alert variant="warning">
             {t('install.linux-arm-native-warning')}

@@ -23,17 +23,12 @@ export function LanguageSelector() {
   return (
     <SelectField
       htmlId="languageSelector"
-      onChange={(event) => handleChangeLanguage(event.target.value)}
+      onChange={(language) => handleChangeLanguage(language)}
       value={currentLanguage}
       label={t('setting.language')}
       extraClass="languageSelector"
-    >
-      {Object.entries(languageLabels).map(([lang, label]) => (
-        <option key={lang} value={lang}>
-          {label}
-        </option>
-      ))}
-    </SelectField>
+      options={Object.entries(languageLabels)}
+    />
   )
 }
 
@@ -65,15 +60,10 @@ export const ThemeSelector = () => {
       <SelectField
         htmlId="theme_selector"
         label={t('setting.select_theme')}
-        onChange={(event) => setTheme(event.target.value)}
+        onChange={(theme) => setTheme(theme)}
         value={selectedTheme}
-      >
-        {sortedThemes.map((key) => (
-          <option key={key} value={key}>
-            {themeLabel(key)}
-          </option>
-        ))}
-      </SelectField>
+        options={sortedThemes.map((key) => [key, themeLabel(key)])}
+      />
 
       <PathSelectionBox
         label={t('setting.custom_themes_path')}

@@ -1,18 +1,16 @@
 import { InfoTooltip, SvgButton } from './basics'
 import { Menu } from './Menu'
 import React, {
-  Children,
   CSSProperties,
   InputHTMLAttributes,
-  isValidElement,
   KeyboardEvent,
+  OptionHTMLAttributes,
   ReactNode,
   useContext,
   useEffect,
   useRef,
   useState,
   FocusEvent,
-  ChangeEvent,
   ChangeEventHandler
 } from 'react'
 import ContextProvider from 'frontend/state/ContextProvider'
@@ -80,12 +78,19 @@ export function FilterOption({
   )
 }
 
-interface SelectFieldProps {
+type SelectValue = string | number | boolean | null | undefined
+
+export type SelectOption<V extends SelectValue> = readonly [
+  value: V,
+  label: ReactNode,
+  attributes?: OptionHTMLAttributes<HTMLOptionElement>
+]
+
+interface SelectFieldProps<V extends SelectValue> {
   htmlId: string
-  value: string
-  onChange: (event: ChangeEvent<HTMLSelectElement>) => void
-  /** `option` elements */
-  children: ReactNode
+  value: V
+  onChange: (value: V) => void
+  options: readonly SelectOption<V>[]
   afterSelect?: ReactNode
   ariaLabel?: string
   label?: string
@@ -97,7 +102,7 @@ interface SelectFieldProps {
   startIcon?: ReactNode
 }
 
-export function SelectField({
+export function SelectField<V extends SelectValue>({
   htmlId,
   value,
   onChange,
@@ -109,14 +114,11 @@ export function SelectField({
   afterSelect,
   startIcon,
   ariaLabel,
-  children
-}: SelectFieldProps) {
+  options
+}: SelectFieldProps<V>) {
   const { isRTL } = useContext(ContextProvider)
-  const hasValue = Children.toArray(children).some(
-    (option) =>
-      isValidElement<{ value: string | number }>(option) &&
-      String(option.props.value) === value
-  )
+  // Elements only have texts as values
+  const find = (text: string) => options.find(([id]) => String(id) === text)
 
   return (
     <div
@@ -139,8 +141,11 @@ export function SelectField({
       )}
       <select
         id={htmlId}
-        value={value}
-        onChange={onChange}
+        value={String(value)}
+        onChange={({ target }) => {
+          const option = find(target.value)
+          if (option) onChange(option[0])
+        }}
         disabled={disabled}
         aria-label={ariaLabel}
         // The arrow keys move on to the next control, for the controller
@@ -152,8 +157,12 @@ export function SelectField({
         }}
       >
         {/* The browser would show the first option for an unknown value */}
-        {!hasValue && <option value={value} hidden />}
-        {children}
+        {!find(String(value)) && <option value={String(value)} hidden />}
+        {options.map(([id, text, attributes], index) => (
+          <option key={index} value={String(id)} {...attributes}>
+            {text}
+          </option>
+        ))}
       </select>
       {afterSelect}
     </div>

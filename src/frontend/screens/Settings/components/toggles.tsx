@@ -227,15 +227,13 @@ const SaveBackupSize = () => {
       label={t('setting.maxSaveBackupSize')}
       htmlId="setMaxSaveBackupSize"
       extraClass="smaller"
-      onChange={(event) => setMaxSize(Number(event.target.value))}
-      value={maxSize.toString()}
-    >
-      {[1, 2, 5, 10].map((gib) => (
-        <option key={gib} value={gib}>
-          {formatSize(gib * 1024 ** 3, units)}
-        </option>
-      ))}
-    </SelectField>
+      onChange={setMaxSize}
+      value={maxSize}
+      options={[1, 2, 5, 10].map((gib) => [
+        gib,
+        formatSize(gib * 1024 ** 3, units)
+      ])}
+    />
   )
 }
 
@@ -659,17 +657,12 @@ const FsrSharpness = () => {
   return (
     <SelectField
       htmlId="setFsrSharpness"
-      onChange={(event) => setFsrSharpness(Number(event.target.value))}
-      value={maxSharpness.toString()}
+      onChange={setFsrSharpness}
+      value={maxSharpness}
       label={t('setting.FsrSharpnessStrenght')}
       extraClass="smaller"
-    >
-      {[1, 2, 3, 4, 5].map((n) => (
-        <option key={n} value={n}>
-          {n}
-        </option>
-      ))}
-    </SelectField>
+      options={[1, 2, 3, 4, 5].map((n) => [n, n])}
+    />
   )
 }
 

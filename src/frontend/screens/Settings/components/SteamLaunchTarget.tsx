@@ -1,4 +1,5 @@
-import { ChangeEvent, useContext, useEffect, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
+import type { SelectOption } from 'frontend/components/UI/fields'
 import { useTranslation } from 'react-i18next'
 import {
   Button,
@@ -12,8 +13,6 @@ import { openWindowsSteam } from './runners'
 import type { InstallPlatform } from 'common/types'
 import type { SteamLaunchTarget as Target } from 'common/types/steam'
 import type { SteamLaunchTargetsState } from 'frontend/hooks/launchOptions'
-
-const AUTOMATIC = 'automatic'
 
 const PLATFORMS: Record<Target['platform'], InstallPlatform> = {
   linux: 'linux',
@@ -100,8 +99,7 @@ const SteamLaunchTarget = ({ state }: Props) => {
   const current = targets.find((target) => target.id === selected)
   const missing = current?.missing
 
-  const handleChange = async (event: ChangeEvent<HTMLSelectElement>) => {
-    const value = event.target.value === AUTOMATIC ? '' : event.target.value
+  const handleChange = async (value: string) => {
     setError('')
     setMessage('')
     await select(value)
@@ -201,23 +199,26 @@ const SteamLaunchTarget = ({ state }: Props) => {
         <SelectField
           htmlId="steamLaunchTarget"
           extraClass="steamLaunchTarget__select"
-          value={selected || AUTOMATIC}
+          value={selected}
           onChange={handleChange}
-        >
-          <option value={AUTOMATIC}>
-            <span className="steamLaunchTarget__label">
-              {t('setting.steamLaunchTarget.automatic')}
-              {fallback && <>({labelFor(fallback)})</>}
-            </span>
-          </option>
-          {targets.map((target) => (
-            <option key={target.id} value={target.id}>
-              <span className="steamLaunchTarget__option">
-                {labelFor(target)}
+          options={[
+            [
+              '',
+              <span key="automatic" className="steamLaunchTarget__label">
+                {t('setting.steamLaunchTarget.automatic')}
+                {fallback && <>({labelFor(fallback)})</>}
               </span>
-            </option>
-          ))}
-        </SelectField>
+            ],
+            ...targets.map(
+              (target): SelectOption<string> => [
+                target.id,
+                <span key={target.id} className="steamLaunchTarget__option">
+                  {labelFor(target)}
+                </span>
+              ]
+            )
+          ]}
+        />
         {canDownload && (
           <Button
             variant="secondary"

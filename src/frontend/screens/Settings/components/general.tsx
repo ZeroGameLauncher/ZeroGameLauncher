@@ -32,7 +32,7 @@ import {
 } from 'common/types'
 import SettingsContext from '../SettingsContext'
 import { useDisplayUnits } from 'frontend/state/DisplayUnits'
-import { type DisplayUnits, MEBIBYTES, MEGABYTES } from 'common/format'
+import { MEBIBYTES, MEGABYTES } from 'common/format'
 import { Brush, RefreshCw, Trash2 } from 'lucide-react'
 
 export const DefaultInstallPath = () => {
@@ -99,10 +99,9 @@ export const LibraryTopSection = () => {
     'disabled'
   )
 
-  const onSectionChange = (event: ChangeEvent<HTMLSelectElement>) => {
-    const newValue = event.target.value as LibraryTopSectionOptions
-    handleLibraryTopSection(newValue)
-    setLibraryTopSection(newValue)
+  const onSectionChange = (section: LibraryTopSectionOptions) => {
+    handleLibraryTopSection(section)
+    setLibraryTopSection(section)
   }
 
   return (
@@ -111,20 +110,16 @@ export const LibraryTopSection = () => {
       htmlId="library_top_section_selector"
       onChange={onSectionChange}
       value={libraryTopSection}
-    >
-      <option value="recently_played">
-        {t('setting.library_top_option.recently_played')}
-      </option>
-      <option value="recently_played_installed">
-        {t('setting.library_top_option.recently_played_installed')}
-      </option>
-      <option value="favourites">
-        {t('setting.library_top_option.favourites')}
-      </option>
-      <option value="disabled">
-        {t('setting.library_top_option.disabled')}
-      </option>
-    </SelectField>
+      options={[
+        ['recently_played', t('setting.library_top_option.recently_played')],
+        [
+          'recently_played_installed',
+          t('setting.library_top_option.recently_played_installed')
+        ],
+        ['favourites', t('setting.library_top_option.favourites')],
+        ['disabled', t('setting.library_top_option.disabled')]
+      ]}
+    />
   )
 }
 
@@ -132,8 +127,7 @@ export const Logo = () => {
   const { t } = useTranslation()
   const [logo, setLogo] = useSetting('logo', 'worn')
 
-  const onLogoChange = (event: ChangeEvent<HTMLSelectElement>) => {
-    const newLogo = event.target.value as typeof logo
+  const onLogoChange = (newLogo: typeof logo) => {
     setLogo(newLogo)
     document.documentElement.dataset.logo = newLogo
   }
@@ -144,11 +138,12 @@ export const Logo = () => {
       htmlId="logo_selector"
       onChange={onLogoChange}
       value={logo}
-    >
-      <option value="clean">{t('setting.logo.clean')}</option>
-      <option value="worn">{t('setting.logo.worn')}</option>
-      <option value="cut">{t('setting.logo.cut')}</option>
-    </SelectField>
+      options={[
+        ['clean', t('setting.logo.clean')],
+        ['worn', t('setting.logo.worn')],
+        ['cut', t('setting.logo.cut')]
+      ]}
+    />
   )
 }
 
@@ -227,19 +222,16 @@ export const LaunchDelay = () => {
       htmlId="launchDelay"
       label={t('setting.launch-delay.label')}
       description={t('setting.launch-delay.description')}
-      onChange={({ target }) => setDelay(Number(target.value))}
-      value={delay.toString()}
+      onChange={setDelay}
+      value={delay}
       extraClass="smaller"
-    >
-      {!isDefault && (
-        <option value={-1}>{t('setting.launch-delay.general')}</option>
-      )}
-      {[0, 1, 2, 3, 4, 5, 10, 15, 20, 30].map((seconds) => (
-        <option key={seconds} value={seconds}>
-          {seconds}
-        </option>
-      ))}
-    </SelectField>
+      options={[
+        ...(isDefault
+          ? []
+          : [[-1, t('setting.launch-delay.general')] as const]),
+        ...[0, 1, 2, 3, 4, 5, 10, 15, 20, 30].map((n) => [n, n] as const)
+      ]}
+    />
   )
 }
 
@@ -284,19 +276,14 @@ export const MaxWorkers = () => {
       htmlId="max_workers"
       label={t('setting.maxworkers')}
       description={t('setting.maxworkers-description')}
-      onChange={(event) => setMaxWorkers(Number(event.target.value))}
-      value={maxWorkers.toString()}
+      onChange={setMaxWorkers}
+      value={maxWorkers}
       extraClass="smaller"
-    >
-      {Array.from(Array(maxCpus).keys()).map((n) => (
-        <option key={n + 1} value={n + 1}>
-          {n + 1}
-        </option>
-      ))}
-      <option key={0} value={0}>
-        Max
-      </option>
-    </SelectField>
+      options={[
+        ...Array.from({ length: maxCpus }, (_, n) => [n + 1, n + 1] as const),
+        [0, 'Max']
+      ]}
+    />
   )
 }
 
@@ -317,15 +304,12 @@ export const DownloadUnits = () => {
       info={t('setting.units-info', { mib: MEBIBYTES, mb: MEGABYTES })}
       value={units}
       extraClass="downloadUnitsSelect"
-      onChange={(event) => setUnitsSetting(event.target.value as DisplayUnits)}
-    >
-      <option value="mib">
-        {t('setting.units-option-mib', { unit: MEBIBYTES })}
-      </option>
-      <option value="mb">
-        {t('setting.units-option-mb', { unit: MEGABYTES })}
-      </option>
-    </SelectField>
+      onChange={setUnitsSetting}
+      options={[
+        ['mib', t('setting.units-option-mib', { unit: MEBIBYTES })],
+        ['mb', t('setting.units-option-mb', { unit: MEGABYTES })]
+      ]}
+    />
   )
 }
 

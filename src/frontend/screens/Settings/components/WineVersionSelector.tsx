@@ -129,8 +129,8 @@ export default function WineVersionSelector() {
         isLinux ? t('setting.wineversion') : t('setting.crossover-version')
       }
       htmlId="setWineVersion"
-      onChange={(event) =>
-        setWineVersion(altWine.find(({ name }) => name === event.target.value)!)
+      onChange={(name) =>
+        setWineVersion(altWine.find((version) => version.name === name)!)
       }
       value={wineVersion.name}
       afterSelect={
@@ -186,16 +186,11 @@ export default function WineVersionSelector() {
           )}
         </>
       }
-    >
-      {altWine.map((version, i) => (
-        <option
-          key={i}
-          value={version.name}
-          disabled={protonOnly && version.type !== 'proton'}
-        >
-          <WineVersionListItem version={version} />
-        </option>
-      ))}
-    </SelectField>
+      options={altWine.map((version) => [
+        version.name,
+        <WineVersionListItem key={version.name} version={version} />,
+        { disabled: protonOnly && version.type !== 'proton' }
+      ])}
+    />
   )
 }

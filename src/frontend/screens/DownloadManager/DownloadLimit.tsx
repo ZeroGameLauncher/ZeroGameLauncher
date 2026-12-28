@@ -1,4 +1,4 @@
-import { ChangeEvent, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Gauge } from 'lucide-react'
 import { Icon, SelectField, Tooltip } from 'frontend/components/UI'
@@ -24,9 +24,9 @@ export default function DownloadLimit() {
     }
   }, [])
 
-  const handleChange = async (event: ChangeEvent<HTMLSelectElement>) => {
+  const handleChange = async (next: number | undefined) => {
+    if (next === undefined) return
     const previous = limit
-    const next = Number(event.target.value)
     setLimit(next)
     setSaving(true)
     try {
@@ -65,20 +65,17 @@ export default function DownloadLimit() {
       <div className="DownloadLimit">
         <SelectField
           htmlId="steam_download_limit"
-          value={limit === undefined ? '' : String(limit)}
-          onChange={(event) => void handleChange(event)}
+          value={limit}
+          onChange={(next) => void handleChange(next)}
           disabled={limit === undefined || saving}
           ariaLabel={label}
           extraClass="DownloadLimit__select"
           startIcon={<Icon glyph={Gauge} size="sm" />}
-        >
-          <option value="0">{unlimitedLabel}</option>
-          {presets.map((kbit) => (
-            <option key={kbit} value={String(kbit)}>
-              {limitText(kbit)}
-            </option>
-          ))}
-        </SelectField>
+          options={[
+            [0, unlimitedLabel],
+            ...presets.map((kbit) => [kbit, limitText(kbit)] as const)
+          ]}
+        />
       </div>
     </Tooltip>
   )

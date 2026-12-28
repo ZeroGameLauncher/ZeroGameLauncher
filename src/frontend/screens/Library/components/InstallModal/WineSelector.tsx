@@ -166,19 +166,17 @@ export default function WineSelector({
         htmlId="wineVersion"
         value={wineVersion?.name || ''}
         disabled={useSharedPrefix || wineVersionList.length === 0}
-        onChange={(e) => {
+        onChange={(name) => {
           onWineVersionPicked()
           setWineVersion(
-            wineVersionList.find((version) => version.name === e.target.value)
+            wineVersionList.find((version) => version.name === name)
           )
         }}
-      >
-        {wineVersionList.map((version, i) => (
-          <option key={i} value={version.name}>
-            <WineVersionListItem version={version} />
-          </option>
-        ))}
-      </SelectField>
+        options={wineVersionList.map((version) => [
+          version.name,
+          <WineVersionListItem key={version.name} version={version} />
+        ])}
+      />
     </>
   )
 

@@ -68,15 +68,10 @@ export default function DiscountFilters({
       <SelectField
         htmlId={`discountFilters__${htmlId}`}
         value={value}
-        onChange={(e) => onSelect(e.target.value)}
+        onChange={onSelect}
         extraClass="discountFilters__dropdown"
-      >
-        {options.map(([value, label]) => (
-          <option key={value} value={value}>
-            {label}
-          </option>
-        ))}
-      </SelectField>
+        options={options}
+      />
     </FilterSection>
   )
 

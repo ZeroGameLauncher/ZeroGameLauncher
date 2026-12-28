@@ -1,4 +1,5 @@
 import { CircleMinus, SquarePlus } from 'lucide-react'
+import type { SelectOption } from 'frontend/components/UI/fields'
 import { useContext, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import ContextProvider from 'frontend/state/ContextProvider'
@@ -13,11 +14,7 @@ import {
 import SettingsContext from '../SettingsContext'
 import { defaultWineVersion } from '../util'
 import { steamCompatdataPrefix } from 'common/steamPrefix'
-import {
-  type HDRMode,
-  type NVAPIMode,
-  type SteamRuntimeName
-} from 'common/types'
+import { type SteamRuntimeName } from 'common/types'
 import { Tooltip } from 'frontend/components/UI/basics'
 import {
   type SteamLinuxRuntimeChoice,
@@ -174,7 +171,7 @@ export function CustomWineProton() {
       disabled={!customWinePaths.length}
       extraClass="rightButtons"
       value={selectedPath}
-      onChange={(e) => setSelectedPath(e.target.value)}
+      onChange={setSelectedPath}
       afterSelect={
         <div className="iconsWrapper rightButtons addRemoveSvgButtons">
           <SvgButton onClick={() => removeCustomPath()}>
@@ -202,13 +199,8 @@ export function CustomWineProton() {
           </SvgButton>
         </div>
       }
-    >
-      {customWinePaths.map((path: string) => (
-        <option key={path} value={path}>
-          {path}
-        </option>
-      ))}
-    </SelectField>
+      options={customWinePaths.map((path) => [path, path])}
+    />
   )
 }
 
@@ -227,13 +219,14 @@ export const HdrMode = () => {
       htmlId="hdrMode"
       label={t('setting.hdrMode.label')}
       value={hdrMode}
-      onChange={(event) => setHdrMode(event.target.value as HDRMode)}
+      onChange={setHdrMode}
       info={t('help.hdrMode')}
-    >
-      <option value="auto">{t('setting.hdrMode.auto')}</option>
-      <option value="force">{t('setting.hdrMode.force')}</option>
-      <option value="off">{t('setting.hdrMode.off')}</option>
-    </SelectField>
+      options={[
+        ['auto', t('setting.hdrMode.auto')],
+        ['force', t('setting.hdrMode.force')],
+        ['off', t('setting.hdrMode.off')]
+      ]}
+    />
   )
 }
 
@@ -252,23 +245,24 @@ export const ProtonNvapi = () => {
       htmlId="nvapiMode"
       label={t('setting.nvapiMode.label')}
       value={nvapiMode}
-      onChange={(event) => setNvapiMode(event.target.value as NVAPIMode)}
+      onChange={setNvapiMode}
       info={t('help.nvapiMode')}
-    >
-      <option value="auto">{t('setting.nvapiMode.auto')}</option>
-      <option value="off">{t('setting.nvapiMode.off')}</option>
-      <option value="force">{t('setting.nvapiMode.force')}</option>
-    </SelectField>
+      options={[
+        ['auto', t('setting.nvapiMode.auto')],
+        ['off', t('setting.nvapiMode.off')],
+        ['force', t('setting.nvapiMode.force')]
+      ]}
+    />
   )
 }
 
 // Names as they appear in the Steam client
-const RUNTIME_NAMES = {
-  'umu-scout': 'Steam Linux Runtime 1.0 (scout-on-soldier)',
-  'umu-soldier': 'Steam Linux Runtime 2.0 (soldier)',
-  'umu-sniper': 'Steam Linux Runtime 3.0 (sniper)',
-  'umu-steamrt4': 'Steam Linux Runtime 4.0'
-} as const satisfies Record<SteamRuntimeName, string>
+const RUNTIMES: SelectOption<SteamRuntimeName>[] = [
+  ['umu-scout', 'Steam Linux Runtime 1.0 (scout-on-soldier)'],
+  ['umu-soldier', 'Steam Linux Runtime 2.0 (soldier)'],
+  ['umu-sniper', 'Steam Linux Runtime 3.0 (sniper)'],
+  ['umu-steamrt4', 'Steam Linux Runtime 4.0']
+]
 
 export function SteamRuntime() {
   const { t } = useTranslation()
@@ -304,22 +298,13 @@ export function SteamRuntime() {
       }
       info={t('help.steamruntime')}
       htmlId="steamruntime"
-      onChange={({ target }) =>
-        setSteamRuntime(
-          target.value !== 'none' && (target.value as SteamRuntimeName)
-        )
-      }
-      value={steamRuntime || 'none'}
-    >
-      <option value={'none'}>
-        {t('setting.steamRuntime.noRuntimeOption')}
-      </option>
-      {Object.entries(RUNTIME_NAMES).map(([id, name]) => (
-        <option key={id} value={id}>
-          {name}
-        </option>
-      ))}
-    </SelectField>
+      onChange={setSteamRuntime}
+      value={steamRuntime}
+      options={[
+        [false, t('setting.steamRuntime.noRuntimeOption')],
+        ...RUNTIMES
+      ]}
+    />
   )
 }
 
@@ -397,21 +382,17 @@ export function AureliaLinuxRuntime() {
       htmlId="aureliaLinuxRuntime"
       label={t('setting.aureliaLinuxRuntime.label')}
       info={t('help.aureliaLinuxRuntime')}
-      onChange={(event) =>
-        void change(event.target.value as SteamLinuxRuntimeChoice)
-      }
+      onChange={(value) => void change(value)}
       value={CHOICES.includes(choice) ? choice : 'auto'}
-    >
-      {CHOICES.map((id) => (
-        <option key={id} value={id}>
-          {id === 'auto'
-            ? autoLabel
-            : id === 'none'
-              ? t('setting.aureliaLinuxRuntime.none')
-              : AURELIA_RUNTIMES[id]}
-        </option>
-      ))}
-    </SelectField>
+      options={CHOICES.map((id) => [
+        id,
+        id === 'auto'
+          ? autoLabel
+          : id === 'none'
+            ? t('setting.aureliaLinuxRuntime.none')
+            : AURELIA_RUNTIMES[id]
+      ])}
+    />
   )
 }
 

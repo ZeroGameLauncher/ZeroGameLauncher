@@ -254,23 +254,16 @@ function StoreSync({ runner }: { runner: 'legendary' | 'gog' }) {
         >
           <SelectField
             htmlId="selectSyncType"
-            onChange={(event) => setSyncType(event.target.value as SyncType)}
+            onChange={setSyncType}
             value={syncType}
             disabled={!hasAllLocations}
-          >
-            <option value="--skip-upload">
-              {t('setting.manualsync.download')}
-            </option>
-            <option value="--skip-download">
-              {t('setting.manualsync.upload')}
-            </option>
-            <option value="--force-download">
-              {t('setting.manualsync.forcedownload')}
-            </option>
-            <option value="--force-upload">
-              {t('setting.manualsync.forceupload')}
-            </option>
-          </SelectField>
+            options={[
+              ['--skip-upload', t('setting.manualsync.download')],
+              ['--skip-download', t('setting.manualsync.upload')],
+              ['--force-download', t('setting.manualsync.forcedownload')],
+              ['--force-upload', t('setting.manualsync.forceupload')]
+            ]}
+          />
           <Button
             variant="ghost"
             data-testid="setSync"

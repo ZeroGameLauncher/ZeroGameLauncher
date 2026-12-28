@@ -145,20 +145,16 @@ export const LaunchOptionSelector = ({
       {showTitle && <label>{t('settings.launchOptions')}</label>}
       <SelectField
         htmlId="launch_options_settings"
-        onChange={(event) =>
-          setLastUsedLaunchOption(launchOptions[Number(event.target.value)])
-        }
-        value={selectedIndex.toString()}
-      >
-        {selectedIndex === -1 && (
-          <option value={-1}>{t('launch.options')}</option>
-        )}
-        {launchOptions.map((option, index) => (
-          <option key={index} value={index.toString()}>
-            {launchOptionLabel(option, tGame)}
-          </option>
-        ))}
-      </SelectField>
+        onChange={(index) => setLastUsedLaunchOption(launchOptions[index])}
+        value={selectedIndex}
+        options={[
+          ...(selectedIndex === -1 ? [[-1, t('launch.options')] as const] : []),
+          ...launchOptions.map(
+            (option, index) =>
+              [index, launchOptionLabel(option, tGame)] as const
+          )
+        ]}
+      />
     </div>
   )
 }

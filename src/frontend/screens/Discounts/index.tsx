@@ -1,5 +1,6 @@
 import './index.scss'
 
+import type { SelectOption } from 'frontend/components/UI/fields'
 import { useContext, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router-dom'
@@ -71,19 +72,23 @@ function Choice({
       <SelectField
         htmlId={id}
         value={value}
-        onChange={(e) => onChange(e.target.value)}
+        onChange={onChange}
         extraClass="discountsScreen__regionSelect"
-      >
-        <option value="">
-          {t('discounts.region.auto', { code: automatic })}
-        </option>
-        {options.map(({ code, label, currency }) => (
-          <option key={code} value={code}>
-            {label}
-            <span className="discountsScreen__regionCurrency">{currency}</span>
-          </option>
-        ))}
-      </SelectField>
+        options={[
+          ['', t('discounts.region.auto', { code: automatic })],
+          ...options.map(
+            ({ code, label, currency }): SelectOption<string> => [
+              code,
+              <>
+                {label}
+                <span className="discountsScreen__regionCurrency">
+                  {currency}
+                </span>
+              </>
+            ]
+          )
+        ]}
+      />
     </div>
   )
 }

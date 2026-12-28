@@ -162,34 +162,6 @@ const Gamescope = () => {
     return <Alert variant="error">{t('setting.gamescope.missingMsg')}</Alert>
   }
 
-  const upscaleMethods = [
-    { name: 'AMD FidelityFX™ Super Resolution 1.0 (FSR)', value: 'fsr' },
-    {
-      name: t('options.gamescope.nis'),
-      value: 'nis'
-    },
-    {
-      name: t('options.gamescope.interger'),
-      value: 'integer'
-    },
-    { name: t('options.gamescope.stretch'), value: 'stretch' }
-  ]
-
-  const windowTypes = [
-    {
-      name: t('options.gamescope.fullscreen'),
-      value: 'fullscreen'
-    },
-    {
-      name: t('options.gamescope.borderless'),
-      value: 'borderless'
-    },
-    {
-      name: t('options.gamescope.windowed'),
-      value: 'windowed'
-    }
-  ]
-
   return (
     <div className="gamescopeSettings">
       <SettingsCard
@@ -209,17 +181,15 @@ const Gamescope = () => {
               label={t('options.gamescope.upscaleMethod')}
               htmlId="upscaleMethod"
               info={t('help.gamescope.upscaleMethod')}
-              onChange={(event) =>
-                update({ upscaleMethod: event.target.value })
-              }
+              onChange={(upscaleMethod) => update({ upscaleMethod })}
               value={gamescope.upscaleMethod}
-            >
-              {upscaleMethods.map((el) => (
-                <option value={el.value} key={el.value}>
-                  {el.name}
-                </option>
-              ))}
-            </SelectField>
+              options={[
+                ['fsr', 'AMD FidelityFX™ Super Resolution 1.0 (FSR)'],
+                ['nis', t('options.gamescope.nis')],
+                ['integer', t('options.gamescope.interger')],
+                ['stretch', t('options.gamescope.stretch')]
+              ]}
+            />
             <div className="rowWithAction">
               <div className="row">
                 <TextInputField
@@ -273,15 +243,14 @@ const Gamescope = () => {
               label={t('options.gamescope.windowType')}
               htmlId="windowType"
               info={t('help.gamescope.windowType')}
-              onChange={(event) => update({ windowType: event.target.value })}
+              onChange={(windowType) => update({ windowType })}
               value={gamescope.windowType}
-            >
-              {windowTypes.map((el) => (
-                <option value={el.value} key={el.value}>
-                  {el.name}
-                </option>
-              ))}
-            </SelectField>
+              options={[
+                ['fullscreen', t('options.gamescope.fullscreen')],
+                ['borderless', t('options.gamescope.borderless')],
+                ['windowed', t('options.gamescope.windowed')]
+              ]}
+            />
           </>
         )}
       </SettingsCard>

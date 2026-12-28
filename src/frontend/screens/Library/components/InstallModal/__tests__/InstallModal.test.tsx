@@ -57,8 +57,10 @@ jest.mock('../WineSelector', () => ({
 
 jest.mock('frontend/components/UI', () => ({
   Alert: () => null,
-  SelectField: ({ children }: { children?: React.ReactNode }) =>
-    mockReact.createElement('div', null, children)
+  SelectField: ({ options }: { options: [string, React.ReactNode][] }) =>
+    options.map(([value, label]) =>
+      mockReact.createElement('div', { key: value }, label)
+    )
 }))
 
 const gameInfo = {
