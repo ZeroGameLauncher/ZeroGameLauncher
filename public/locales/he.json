@@ -574,7 +574,6 @@
         "steamRunning": "Windows Steam פתוח. יש להתחבר בחלון ההוא.",
         "title": "גרסת המשחק להפעלה"
       },
-      "aurelia-idle-timeout-never": "לעולם לא",
       "adddesktopshortcuts-description": "יצירת קיצור דרך בשולחן העבודה בכל התקנת משחק.",
       "addgamestoapplications-description": "יצירת קיצור דרך לאפליקציה בכל התקנת משחק.",
       "addgamestosteam-real-description": "הוספת כל משחק מותקן לספריית Steam כקיצור דרך.",
@@ -582,12 +581,6 @@
       "allow-broken-anticheat": {
         "description": "התקנת משחקים גם כשידוע שהאנטי-צ'יט שלהם אינו פועל במערכת זו"
       },
-      "aurelia-idle-timeout": "עצירת שירות הרקע של Steam לאחר",
-      "aurelia-idle-timeout-description": "שירות הרקע של Aurelia שומר על חיבור Steam מוכן ונסגר לאחר חוסר פעילות של זמן זה. הוא לעולם אינו נעצר באמצע הורדה או העברה. שירות פעיל מאמץ שינוי תוך דקה. עם \"סגירת Zero\" הוא נעצר כאשר Zero נסגר.",
-      "aurelia-idle-timeout-app": "סגירת Zero",
-      "aurelia-idle-timeout-minutes_one": "דקה אחת",
-      "aurelia-idle-timeout-minutes_two": "{{count}} דקות",
-      "aurelia-idle-timeout-minutes_other": "{{count}} דקות",
       "aureliaLinuxRuntime": {
         "auto": "אוטומטי",
         "autoNative": "אוטומטי ({{name}})",

@@ -5,11 +5,6 @@ export interface SteamLoginData {
   password: string
 }
 
-export interface SteamAccount {
-  steamId: string
-  username: string
-}
-
 export interface SteamDLCInfo {
   appId: string
   title: string

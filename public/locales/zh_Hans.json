@@ -1108,7 +1108,6 @@
       "units-option-mib": "{{unit}}（二进制）",
       "units-info": "1 {{mib}} = 1,048,576 字节，而 1 {{mb}} = 1,000,000 字节。因此在相同大小或速度下，以 {{mb}} 显示的数值会高出约 5%。",
       "steamPlatformSwitchInstall": "平台切换时，立即下载 Steam 游戏版本",
-      "aurelia-idle-timeout-never": "从不",
       "adddesktopshortcuts-description": "每次安装游戏时创建桌面快捷方式。",
       "addgamestoapplications-description": "每次安装游戏时创建应用快捷方式。",
       "addgamestosteam-real-description": "将每个已安装的游戏作为快捷方式添加到 Steam 库。",
@@ -1116,11 +1115,6 @@
       "allow-broken-anticheat": {
         "description": "即使已知反作弊在此系统上无法工作，也允许安装游戏"
       },
-      "aurelia-idle-timeout": "停止 Steam 后台服务的时机",
-      "aurelia-idle-timeout-description": "Aurelia 的后台服务让您的 Steam 会话保持就绪，空闲达到此时长后退出。它绝不会在下载或移动过程中停止。正在运行的服务会在一分钟内应用更改。选择“Zero 关闭时”，它会随 Zero 一起停止。",
-      "aurelia-idle-timeout-app": "Zero 关闭时",
-      "aurelia-idle-timeout-minutes_one": "{{count}} 分钟后",
-      "aurelia-idle-timeout-minutes_other": "{{count}} 分钟后",
       "autodxvk-description": "将 DirectX 9、10 和 11 调用转换为 Vulkan 以提升性能",
       "autodxvknvapi-description": "让通过 DXVK 运行的游戏可以使用 DLSS 等 NVIDIA 功能",
       "autovkd3d-description": "将 DirectX 12 调用转换为 Vulkan",

@@ -209,8 +209,7 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
       'setting.steam_linux_runtime.auto-install',
       'steamLinuxRuntimeAutoInstall',
       'linux'
-    ],
-    ['setting.aurelia-idle-timeout', 'setting-aurelia-idle-timeout']
+    ]
   ),
   ...section('runners', 'settings.section.itchio', undefined, [
     'setting.itchio-collections.label',

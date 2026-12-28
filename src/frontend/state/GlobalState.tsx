@@ -275,8 +275,7 @@ class GlobalState extends PureComponent<Props> {
       library: loadLibrary('steam'),
       username: steamConfigStore.get_nodefault('username'),
       // On macOS the backend confirms that the Aurelia helper exists.
-      enabled: isSteamEnabled(globalSettings?.experimentalFeatures),
-      users: []
+      enabled: isSteamEnabled(globalSettings?.experimentalFeatures)
     },
     humbleBundle: {
       library: loadLibrary('humbleBundle'),
@@ -531,8 +530,6 @@ class GlobalState extends PureComponent<Props> {
       return
     }
 
-    await this.loadSteamUsers()
-
     if (!steamConfigStore.get('isLoggedIn', false)) return
 
     this.updateSteam({ username: steamConfigStore.get_nodefault('username') })
@@ -624,14 +621,11 @@ class GlobalState extends PureComponent<Props> {
   ) => {
     if (response.status === 'done') {
       onAuthenticated?.()
-      const userInfo = await window.api.getSteamUserInfo()
       this.updateSteam({
         library: [],
-        username: userInfo?.username,
+        username: steamConfigStore.get_nodefault('username'),
         enabled: true
       })
-
-      await this.loadSteamUsers()
       this.handleSuccessfulLogin('steam')
     }
 
@@ -651,20 +645,9 @@ class GlobalState extends PureComponent<Props> {
     return this.finishSteamLogin(response, onAuthenticated)
   }
 
-  loadSteamUsers = async () => {
-    const users = await window.api.getSteamUsers()
-    // Updater: batched with username refresh
-    this.updateSteam({ users })
-  }
-
-  logoutSteamUser = async (steamId: string) => {
+  logoutSteam = async () => {
     await window.api.logoutSteamAccount()
-    this.setState((prev) => {
-      const { steam } = prev as StateProps
-      const users = steam.users.filter((user) => user.steamId !== steamId)
-      const username = users.length ? steam.username : undefined
-      return { steam: { ...steam, users, username } }
-    })
+    this.updateSteam({ username: undefined })
     void this.refreshLibrary({ runInBackground: true })
   }
 
@@ -712,7 +695,7 @@ class GlobalState extends PureComponent<Props> {
     steam: {
       login: this.steamLogin,
       loginQr: this.steamLoginQr,
-      logoutUser: this.logoutSteamUser
+      logout: this.logoutSteam
     },
     humbleBundle: {
       login: async () =>
@@ -793,7 +776,7 @@ class GlobalState extends PureComponent<Props> {
       // Steam, so they come after it.
       for (const runner of ['steam', 'ea', 'ubisoft', 'sideload'] as const) {
         await window.api
-          .refreshLibrary(runner)
+          .refreshLibrary([runner])
           .catch((error) => window.api.logError(String(error)))
       }
       this.updateLibraries()
@@ -849,8 +832,9 @@ class GlobalState extends PureComponent<Props> {
     })
     window.api.logInfo(`Refreshing ${library} Library`)
     const finished = { refreshing: false, refreshingInTheBackground: true }
+    let gameUpdates: string[] | undefined
     try {
-      const runners = [library]
+      const runners: (Runner | 'all')[] = [library]
       if (library !== 'all') {
         // Stores with an account but without games did not load yet
         for (const store of storeKeys) {
@@ -860,21 +844,13 @@ class GlobalState extends PureComponent<Props> {
           }
         }
       }
-      await Promise.all(runners.map((it) => window.api.refreshLibrary(it)))
+      gameUpdates = await window.api.refreshLibrary(runners, checkForUpdates)
     } catch (error) {
       window.api.logError(`Library refresh failed: ${String(error)}`)
       this.setState(finished)
       return
     }
 
-    let gameUpdates: string[] | undefined
-    if (checkForUpdates) {
-      try {
-        gameUpdates = await window.api.checkGameUpdates()
-      } catch (error) {
-        window.api.logError(`Game update check failed: ${String(error)}`)
-      }
-    }
     this.updateLibraries(undefined, {
       ...finished,
       ...(gameUpdates && { gameUpdates })
@@ -1043,9 +1019,9 @@ class GlobalState extends PureComponent<Props> {
     if (steamSupported !== this.state.steam.enabled) {
       this.updateSteam({ enabled: steamSupported })
     }
-    if (steamSupported) {
-      void this.loadSteamUsers()
-    }
+
+    // Not when the window comes back, only the interface was ended meanwhile
+    const isStart = !sessionStorage.getItem('refreshed')
 
     // Accounts which are logged in, and how to refresh what is known of them
     const checks: (() => Promise<unknown>)[] = []
@@ -1063,7 +1039,7 @@ class GlobalState extends PureComponent<Props> {
     // Also starts its helper again
     check(itchioConfigStore.has('userData'), window.api.getItchioUserInfo)
     check(
-      steamSupported && steamConfigStore.get('isLoggedIn', false),
+      isStart && steamSupported && steamConfigStore.get('isLoggedIn', false),
       async () => {
         const user = await window.api.getSteamUserInfo()
         this.updateSteam({ username: user?.username })
@@ -1071,8 +1047,7 @@ class GlobalState extends PureComponent<Props> {
     )
     await Promise.all(checks.map(this.checkAccount))
 
-    // Not when the window comes back, only the interface was ended meanwhile
-    if (checks.length && !sessionStorage.getItem('refreshed')) {
+    if (checks.length && isStart) {
       void this.refreshLibrary({
         checkForUpdates: true,
         // The library stays covered otherwise

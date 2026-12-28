@@ -86,7 +86,6 @@ import type {
   HeroicImportError
 } from './importExport'
 import type {
-  SteamAccount,
   SteamCloudFile,
   SteamCloudSyncDirection,
   SteamCloudSyncStatus,
@@ -186,7 +185,6 @@ export interface AsyncIPCFunctions {
   ) => Promise<{ stdout: string; stderr: string }>
   winetricksInstalled: (runner: Runner, appName: string) => Promise<string[]>
   winetricksAvailable: (runner: Runner, appName: string) => Promise<string[]>
-  checkGameUpdates: () => Promise<string[]>
   getMaxCpus: () => number
   getAppVersion: () => string
   getAppUpdate: () => AppUpdate | undefined
@@ -242,10 +240,6 @@ export interface AsyncIPCFunctions {
     platform?: InstallPlatform
   ) => Promise<SteamInstallLibrary[]>
   getSteamDownloadLimit: () => Promise<number>
-  getAureliaIdleTimeout: () => Promise<number | undefined>
-  setAureliaIdleTimeout: (minutes: number) => Promise<number>
-  getAureliaExitWithApp: () => boolean
-  setAureliaExitWithApp: (enabled: boolean) => Promise<boolean>
   setSteamDownloadLimit: (kbit: number) => Promise<number>
   getSteamPlatformSwitchInstall: () => Promise<'play' | 'switch' | undefined>
   setSteamPlatformSwitchInstall: (
@@ -313,7 +307,11 @@ export interface AsyncIPCFunctions {
   requestAppSettings: () => AppSettings
   requestGameSettings: (appName: string) => Promise<GameSettings>
   writeConfig: (args: { appName: string; config: Partial<AppSettings> }) => void
-  refreshLibrary: (library?: Runner | 'all') => Promise<void>
+  /** @returns The games with updates, if they were asked for */
+  refreshLibrary: (
+    libraries: (Runner | 'all')[],
+    checkForUpdates?: boolean
+  ) => Promise<string[] | undefined>
   launch: (args: LaunchParams) => StatusPromise
   openDialog: (args: OpenDialogOptions) => Promise<string | false>
   openFilesDialog: (args: OpenDialogOptions) => Promise<string[]>
@@ -445,7 +443,6 @@ export interface AsyncIPCFunctions {
   getCustomCSS: () => Promise<string>
   isIntelMac: () => boolean
   isLinuxArm: () => boolean
-  getSteamUsers: () => Promise<SteamAccount[]>
   logoutSteamAccount: () => Promise<void>
   getGogDealsRegion: () => Promise<GogDealsRegion | null>
   getGogDiscounts: (

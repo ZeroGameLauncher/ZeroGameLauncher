@@ -757,7 +757,6 @@
         "steamRunning": "„Windows Steam“ atverta. Prisijunkite tame lange.",
         "title": "Paleidžiama žaidimo versija"
       },
-      "aurelia-idle-timeout-never": "Niekada",
       "adddesktopshortcuts-description": "Įdiegus kiekvieną žaidimą sukurti nuorodą darbalaukyje.",
       "addgamestoapplications-description": "Įdiegus kiekvieną žaidimą sukurti programos nuorodą.",
       "addgamestosteam-real-description": "Pridėti kiekvieną įdiegtą žaidimą prie „Steam“ bibliotekos kaip nuorodą.",
@@ -765,13 +764,6 @@
       "allow-broken-anticheat": {
         "description": "Diegti žaidimus, net jei žinoma, kad jų apsauga nuo sukčiavimo šioje sistemoje neveikia"
       },
-      "aurelia-idle-timeout": "Sustabdyti „Steam“ foninę tarnybą po",
-      "aurelia-idle-timeout-description": "„Aurelia“ foninė tarnyba laiko parengtą jūsų „Steam“ seansą ir baigia darbą po tokio neveikimo laiko. Ji niekada nesustoja vidury atsisiuntimo ar perkėlimo. Veikianti tarnyba į pakeitimą sureaguoja per minutę. Pasirinkus „Zero uždarymo“, ji sustoja kartu su Zero.",
-      "aurelia-idle-timeout-app": "Zero uždarymo",
-      "aurelia-idle-timeout-minutes_one": "{{count}} minutės",
-      "aurelia-idle-timeout-minutes_few": "{{count}} minučių",
-      "aurelia-idle-timeout-minutes_many": "{{count}} minutės",
-      "aurelia-idle-timeout-minutes_other": "{{count}} minučių",
       "aureliaLinuxRuntime": {
         "auto": "Automatiškai",
         "autoNative": "Automatiškai ({{name}})",

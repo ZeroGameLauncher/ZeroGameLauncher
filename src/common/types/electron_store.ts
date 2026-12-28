@@ -98,10 +98,6 @@ export interface StoreStructure {
   }
   steamConfigStore: {
     isLoggedIn: boolean
-    // Zero's idle default written once
-    aureliaIdleTimeoutSeeded?: boolean
-    // Daemon exits with Zero
-    aureliaExitWithHeroic?: boolean
     username?: string
     pendingDlc?: SteamPendingDlcChange[]
     // Per-game chosen `aurelia launch-targets` id

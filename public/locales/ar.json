@@ -978,7 +978,6 @@
         "steamRunning": "Windows Steam مفتوح. سجل الدخول في تلك النافذة.",
         "title": "إصدار اللعبة المراد تشغيله"
       },
-      "aurelia-idle-timeout-never": "أبدًا",
       "adddesktopshortcuts-description": "أنشئ اختصارًا على سطح المكتب عند تثبيت أي لعبة.",
       "addgamestoapplications-description": "أنشئ اختصار تطبيق عند تثبيت أي لعبة.",
       "addgamestosteam-real-description": "أضف كل لعبة مثبتة إلى مكتبة Steam كاختصار.",
@@ -986,15 +985,6 @@
       "allow-broken-anticheat": {
         "description": "ثبّت الألعاب حتى إذا كان معروفًا أن مكافحة الغش فيها لا تعمل على هذا النظام"
       },
-      "aurelia-idle-timeout": "أوقف خدمة Steam الخلفية بعد",
-      "aurelia-idle-timeout-description": "تُبقي خدمة Aurelia الخلفية جلسة Steam جاهزة وتُغلق بعد هذه المدة من الخمول. لا تتوقف أبدًا وسط تنزيل أو نقل. تتبع الخدمة العاملة التغيير خلال دقيقة. مع خيار \"إغلاق Zero\" تتوقف عند إغلاق Zero.",
-      "aurelia-idle-timeout-app": "إغلاق Zero",
-      "aurelia-idle-timeout-minutes_zero": "{{count}} دقيقة",
-      "aurelia-idle-timeout-minutes_one": "دقيقة واحدة ({{count}})",
-      "aurelia-idle-timeout-minutes_two": "دقيقتين ({{count}})",
-      "aurelia-idle-timeout-minutes_few": "{{count}} دقائق",
-      "aurelia-idle-timeout-minutes_many": "{{count}} دقيقة",
-      "aurelia-idle-timeout-minutes_other": "{{count}} دقيقة",
       "aureliaLinuxRuntime": {
         "auto": "تلقائي",
         "autoNative": "تلقائي ({{name}})",

@@ -136,14 +136,12 @@ function clickToFinish() {
 describe('SideloadDialog Finish', () => {
   let addNewApp: jest.Mock
   let writeConfig: jest.Mock
-  let checkGameUpdates: jest.Mock
   let getGameInfo: jest.Mock
   let scanSideloadPresetGames: jest.Mock
 
   beforeEach(() => {
     addNewApp = jest.fn()
     writeConfig = jest.fn(() => Promise.resolve(undefined))
-    checkGameUpdates = jest.fn(() => Promise.resolve([]))
     getGameInfo = jest.fn(() => Promise.resolve(mockGameInfo))
     scanSideloadPresetGames = jest.fn(() => Promise.resolve({ games: [] }))
 
@@ -153,7 +151,6 @@ describe('SideloadDialog Finish', () => {
         steamgriddb: { hasApiKey: jest.fn(() => Promise.resolve(false)) },
         addNewApp,
         writeConfig,
-        checkGameUpdates,
         getGameInfo,
         scanSideloadPresetGames,
         getSideloadPresetArtwork: jest.fn(() =>
@@ -178,7 +175,7 @@ describe('SideloadDialog Finish', () => {
     })
   })
 
-  it('closes and navigates to the added game without waiting for refresh or checking updates', async () => {
+  it('closes and navigates to the added game without waiting for refresh', async () => {
     const never = jest.fn(() => new Promise<void>(() => undefined))
 
     const { backdropClick, refreshLibrary } = renderDialog({}, never)
@@ -200,7 +197,6 @@ describe('SideloadDialog Finish', () => {
       { state: { gameInfo: mockGameInfo } }
     )
     expect(refreshLibrary).not.toHaveBeenCalled()
-    expect(checkGameUpdates).not.toHaveBeenCalled()
   })
 
   it('navigates a launcher preset with autoScanGames when the scan finds games', async () => {
@@ -250,7 +246,6 @@ describe('SideloadDialog Finish', () => {
       { state: { gameInfo: mockGameInfo, autoScanGames: true } }
     )
     expect(refreshLibrary).not.toHaveBeenCalled()
-    expect(checkGameUpdates).not.toHaveBeenCalled()
   })
 
   it('allows finishing in edit mode without a valid wine selection', async () => {
@@ -289,6 +284,5 @@ describe('SideloadDialog Finish', () => {
     expect(writeConfig).not.toHaveBeenCalled()
     expect(mockNavigate).not.toHaveBeenCalled()
     expect(refreshLibrary).not.toHaveBeenCalled()
-    expect(checkGameUpdates).not.toHaveBeenCalled()
   })
 })

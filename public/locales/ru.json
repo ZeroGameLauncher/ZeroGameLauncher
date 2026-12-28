@@ -993,7 +993,6 @@
         "steamRunning": "Windows Steam открыт. Войдите в его окне.",
         "title": "Запускаемая версия игры"
       },
-      "aurelia-idle-timeout-never": "Никогда",
       "adddesktopshortcuts-description": "Создавать ярлык на рабочем столе при установке каждой игры.",
       "addgamestoapplications-description": "Создавать ярлык приложения при установке каждой игры.",
       "addgamestosteam-real-description": "Добавлять каждую установленную игру в библиотеку Steam как ярлык.",
@@ -1001,13 +1000,6 @@
       "allow-broken-anticheat": {
         "description": "Устанавливать игры, даже если известно, что их античит не работает в этой системе"
       },
-      "aurelia-idle-timeout": "Останавливать фоновую службу Steam через",
-      "aurelia-idle-timeout-description": "Фоновая служба Aurelia держит сеанс Steam наготове и завершается после такого времени простоя. Она никогда не останавливается во время загрузки или перемещения. Работающая служба учитывает изменение в течение минуты. В варианте «закрытие Zero» она останавливается вместе с Zero.",
-      "aurelia-idle-timeout-app": "закрытие Zero",
-      "aurelia-idle-timeout-minutes_one": "{{count}} минуту",
-      "aurelia-idle-timeout-minutes_few": "{{count}} минуты",
-      "aurelia-idle-timeout-minutes_many": "{{count}} минут",
-      "aurelia-idle-timeout-minutes_other": "{{count}} минуты",
       "aureliaLinuxRuntime": {
         "auto": "Авто",
         "autoNative": "Авто ({{name}})",

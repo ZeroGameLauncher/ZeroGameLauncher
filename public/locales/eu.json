@@ -872,11 +872,6 @@
       "allow-broken-anticheat": {
         "description": "Instalatu jokoak, haien antitranpak sistema honetan ez dabilela jakin arren"
       },
-      "aurelia-idle-timeout": "Gelditu Steamen atzeko planoko zerbitzua honen ondoren",
-      "aurelia-idle-timeout-description": "Aureliaren atzeko planoko zerbitzuak zure Steam saioa prest mantentzen du eta denbora honetan ezer egin gabe egonda itxi egiten da. Ez da inoiz gelditzen deskarga edo eramate baten erdian. Martxan dagoen zerbitzuak minutu baten barruan hartzen du aldaketa. \"Zero ixtean\" aukerarekin, Zero ixtean gelditzen da.",
-      "aurelia-idle-timeout-app": "Zero ixtean",
-      "aurelia-idle-timeout-minutes_one": "Minutu {{count}}",
-      "aurelia-idle-timeout-minutes_other": "{{count}} minutu",
       "aureliaLinuxRuntime": {
         "auto": "Automatikoa",
         "autoNative": "Automatikoa ({{name}})",
@@ -1166,8 +1161,7 @@
         "auto": "Automatikoa (gomendatua)",
         "force": "Behartuta",
         "off": "Desaktibatuta"
-      },
-      "aurelia-idle-timeout-never": "Inoiz ez"
+      }
     },
     "settings": {
       "battlEyeRuntime": {

@@ -16,6 +16,7 @@ const mockInstallInfoSet = jest.fn<void, [string, unknown]>()
 
 jest.mock('../aurelia', () => ({
   aureliaBinaryStamp: () => 'aurelia:2',
+  keepAurelia: async <T>(job: () => Promise<T>) => job(),
   runAurelia: jest.fn(),
   runAureliaCommand: jest.fn(),
   getSteamLibraryPath: jest.fn(),

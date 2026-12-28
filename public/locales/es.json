@@ -979,7 +979,6 @@
         "steamRunning": "Windows Steam está abierto. Inicie sesión en esa ventana.",
         "title": "Versión del juego que se inicia"
       },
-      "aurelia-idle-timeout-never": "Nunca",
       "adddesktopshortcuts-description": "Crear un acceso directo en el escritorio cada vez que se instala un juego.",
       "addgamestoapplications-description": "Crear un acceso directo de aplicación cada vez que se instala un juego.",
       "addgamestosteam-real-description": "Añadir cada juego instalado a su biblioteca de Steam como acceso directo.",
@@ -987,11 +986,6 @@
       "allow-broken-anticheat": {
         "description": "Instalar juegos aunque se sepa que su antitrampas no funciona en este sistema"
       },
-      "aurelia-idle-timeout": "Detener el servicio de Steam en segundo plano tras",
-      "aurelia-idle-timeout-description": "El servicio en segundo plano de Aurelia mantiene lista su sesión de Steam y se cierra tras este tiempo de inactividad. Nunca se detiene en mitad de una descarga o un traslado. Un servicio en marcha aplica los cambios en menos de un minuto. Con «cerrar Zero» se detiene al salir de Zero.",
-      "aurelia-idle-timeout-app": "cerrar Zero",
-      "aurelia-idle-timeout-minutes_one": "{{count}} minuto",
-      "aurelia-idle-timeout-minutes_other": "{{count}} minutos",
       "aureliaLinuxRuntime": {
         "auto": "Automático",
         "autoNative": "Automático ({{name}})",

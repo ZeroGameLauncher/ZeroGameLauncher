@@ -949,7 +949,6 @@
         "running": "In esecuzione..."
       },
       "alt-aurelia-bin": "Scegli un binario Aurelia alternativo",
-      "aurelia-idle-timeout-never": "Mai",
       "adddesktopshortcuts-description": "Crea un collegamento sul desktop ogni volta che si installa un gioco.",
       "addgamestoapplications-description": "Crea un collegamento tra le applicazioni ogni volta che si installa un gioco.",
       "addgamestosteam-real-description": "Aggiungi ogni gioco installato alla libreria Steam come collegamento.",
@@ -957,11 +956,6 @@
       "allow-broken-anticheat": {
         "description": "Installa i giochi anche quando è noto che il loro anti-cheat non funziona su questo sistema"
       },
-      "aurelia-idle-timeout": "Ferma il servizio Steam in background dopo",
-      "aurelia-idle-timeout-description": "Il servizio in background di Aurelia tiene pronta la tua sessione di Steam e si chiude dopo questo periodo di inattività. Non si ferma mai durante un download o uno spostamento. Un servizio in esecuzione applica le modifiche entro un minuto. Con \"la chiusura di Zero\" si ferma insieme a Zero.",
-      "aurelia-idle-timeout-app": "la chiusura di Zero",
-      "aurelia-idle-timeout-minutes_one": "{{count}} minuto",
-      "aurelia-idle-timeout-minutes_other": "{{count}} minuti",
       "aureliaLinuxRuntime": {
         "auto": "Automatico",
         "autoNative": "Automatico ({{name}})",

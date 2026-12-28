@@ -55,7 +55,6 @@ import {
   libraryStore as humbleBundleLibraryStore
 } from './storeManagers/humble_bundle/electronStores'
 import gogPresence from './storeManagers/gog/presence'
-import { stopAureliaDaemonOnExit } from './storeManagers/steam/aurelia'
 import {
   installStore as nileInstallStore,
   libraryStore as nileLibraryStore
@@ -225,7 +224,6 @@ export async function handleExit(relaunch?: Electron.RelaunchOptions) {
 
   mainWindow?.hide()
   await gogPresence.deletePresence()
-  await stopAureliaDaemonOnExit()
   await withTimeout(cleanStorePages(), 3000, undefined)
 
   if (relaunch) app.relaunch(relaunch)

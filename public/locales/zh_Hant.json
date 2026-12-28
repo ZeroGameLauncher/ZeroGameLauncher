@@ -960,11 +960,6 @@
       "allow-broken-anticheat": {
         "description": "即使已知反作弊無法在此系統運作，仍可安裝遊戲"
       },
-      "aurelia-idle-timeout": "停止 Steam 背景服務的時機",
-      "aurelia-idle-timeout-description": "Aurelia 的背景服務會讓 Steam 工作階段保持就緒，閒置達此時間後結束。它不會在下載或移動途中停止。執行中的服務會在一分鐘內套用變更。選擇「Zero 關閉時」則會在 Zero 結束時停止。",
-      "aurelia-idle-timeout-app": "Zero 關閉時",
-      "aurelia-idle-timeout-minutes_one": "{{count}} 分鐘",
-      "aurelia-idle-timeout-minutes_other": "{{count}} 分鐘",
       "aureliaLinuxRuntime": {
         "auto": "自動",
         "autoNative": "自動（{{name}}）",
@@ -1185,8 +1180,7 @@
         "auto": "自動（建議）",
         "force": "強制",
         "off": "關閉"
-      },
-      "aurelia-idle-timeout-never": "從不"
+      }
     },
     "settings": {
       "battlEyeRuntime": {

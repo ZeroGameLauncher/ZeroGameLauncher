@@ -738,7 +738,6 @@
         "selectExe": "EXE തിരഞ്ഞെടുക്കുക",
         "running": "പ്രവർത്തിക്കുന്നു..."
       },
-      "aurelia-idle-timeout-never": "ഒരിക്കലുമില്ല",
       "adddesktopshortcuts-description": "കളി ഇൻസ്റ്റാൾ ചെയ്യുമ്പോഴെല്ലാം ഡെസ്ക്ടോപ്പ് കുറുക്കുവഴി ഉണ്ടാക്കുക.",
       "addgamestoapplications-description": "കളി ഇൻസ്റ്റാൾ ചെയ്യുമ്പോഴെല്ലാം ആപ്പ് കുറുക്കുവഴി ഉണ്ടാക്കുക.",
       "addgamestosteam-real-description": "ഇൻസ്റ്റാൾ ചെയ്ത ഓരോ കളിയും Steam ലൈബ്രറിയിൽ കുറുക്കുവഴിയായി ചേർക്കുക.",
@@ -746,11 +745,6 @@
       "allow-broken-anticheat": {
         "description": "ആന്റിചീറ്റ് ഈ സിസ്റ്റത്തിൽ പ്രവർത്തിക്കില്ലെന്ന് അറിയാമെങ്കിലും കളികൾ ഇൻസ്റ്റാൾ ചെയ്യുക"
       },
-      "aurelia-idle-timeout": "Steam പശ്ചാത്തല സേവനം നിർത്തേണ്ട സമയം",
-      "aurelia-idle-timeout-description": "Aurelia-യുടെ പശ്ചാത്തല സേവനം നിങ്ങളുടെ Steam സെഷൻ തയ്യാറാക്കി വെക്കുന്നു, ഇത്രയും നേരം വെറുതെയിരുന്നാൽ അടയും. ഡൗൺലോഡിന്റെയോ മാറ്റലിന്റെയോ ഇടയ്ക്ക് നിൽക്കില്ല. പ്രവർത്തിക്കുന്ന സേവനം ഒരു മിനിറ്റിനകം മാറ്റം സ്വീകരിക്കും. \"Zero അടയ്ക്കുമ്പോൾ\" എന്നാണെങ്കിൽ Zero പുറത്തുകടക്കുമ്പോൾ നിൽക്കും.",
-      "aurelia-idle-timeout-app": "Zero അടയ്ക്കുമ്പോൾ",
-      "aurelia-idle-timeout-minutes_one": "{{count}} മിനിറ്റ്",
-      "aurelia-idle-timeout-minutes_other": "{{count}} മിനിറ്റ്",
       "aureliaLinuxRuntime": {
         "auto": "സ്വയം",
         "autoNative": "സ്വയം ({{name}})",

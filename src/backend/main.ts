@@ -60,6 +60,7 @@ import { ITCHIO_OAUTH_REDIRECT_URI } from 'common/types/itchio'
 import { serializeInstallInfoError } from 'common/utils'
 import { ZoomUser } from './storeManagers/zoom/user'
 import { HumbleBundleUser } from './storeManagers/humble_bundle/user'
+import { keepAurelia } from './storeManagers/steam/aurelia'
 import { SteamUser } from './storeManagers/steam/user'
 import {
   clearCache,
@@ -665,7 +666,7 @@ addHandler('runWineCommand', async (e, args) => {
   return runWineCommand(command)
 })
 
-addHandler('checkGameUpdates', async (): Promise<string[]> => {
+async function checkGameUpdates(): Promise<string[]> {
   const { autoUpdateGames } = GlobalConfig.get().getSettings()
   // Stores without an update flow never contribute to the update badges
   const runners = (Object.keys(libraryManagerMap) as Runner[]).filter(
@@ -686,7 +687,7 @@ addHandler('checkGameUpdates', async (): Promise<string[]> => {
     })
   )
   return updates.flat()
-})
+}
 
 addHandler('getMaxCpus', () => cpus().length)
 addHandler('getPrimaryDisplay', () => {
@@ -852,10 +853,12 @@ addListener('logoutZoom', () => ZoomUser.logout())
 addHandler('getZoomUserInfo', async () => ZoomUser.getUserDetails())
 
 addHandler('loginSteam', async (event, credentials) =>
-  loginWithDetails(SteamUser.login(credentials), SteamUser)
+  keepAurelia(async () =>
+    loginWithDetails(SteamUser.login(credentials), SteamUser)
+  )
 )
 addHandler('loginSteamQr', async () =>
-  loginWithDetails(SteamUser.loginQr(), SteamUser)
+  keepAurelia(async () => loginWithDetails(SteamUser.loginQr(), SteamUser))
 )
 
 addListener('cancelSteamQrLogin', () => SteamUser.cancelQrLogin())
@@ -899,7 +902,7 @@ addListener('setSetting', (event, { appName, key, value }) => {
   }
 })
 
-addHandler('refreshLibrary', async (e, library = 'all') => {
+async function refreshLibrary(library: Runner | 'all') {
   if (library !== 'all') {
     await libraryManagerMap[library].refresh()
     return
@@ -910,7 +913,14 @@ addHandler('refreshLibrary', async (e, library = 'all') => {
   )
   // Links to games of a store are looked up in its new list
   await sideload.refresh()
-})
+}
+
+addHandler('refreshLibrary', async (e, libraries, checkForUpdates) =>
+  keepAurelia(async () => {
+    await Promise.all(libraries.map(refreshLibrary))
+    return checkForUpdates ? checkGameUpdates() : undefined
+  })
+)
 
 addHandler('launch', (event, args) => launchEventCallback(args))
 

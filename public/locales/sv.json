@@ -1043,13 +1043,7 @@
       "addgamestoapplications-description": "Skapa en programgenväg varje gång ett spel installeras.",
       "addgamestosteam-real-description": "Lägg till varje installerat spel som en genväg i Steam-biblioteket.",
       "maxworkers-description": "Fler parallella processer kan ge snabbare hämtningar, men ökar processorbelastningen och tar mer bandbredd i anspråk. Med Max används alla processorkärnor.",
-      "aurelia-idle-timeout-never": "Aldrig",
       "adddesktopshortcuts-description": "Skapa en skrivbordsgenväg varje gång ett spel installeras.",
-      "aurelia-idle-timeout": "Stoppa Steams bakgrundstjänst efter",
-      "aurelia-idle-timeout-description": "Aurelias bakgrundstjänst håller din Steam-session redo och avslutas efter så här lång inaktivitet. Den stoppas aldrig mitt i en hämtning eller flytt. En tjänst som körs följer en ändring inom en minut. Med ”att Zero stängs” stoppas den när Zero avslutas.",
-      "aurelia-idle-timeout-app": "att Zero stängs",
-      "aurelia-idle-timeout-minutes_one": "{{count}} minut",
-      "aurelia-idle-timeout-minutes_other": "{{count}} minuter",
       "aureliaLinuxRuntime": {
         "auto": "Auto",
         "autoNative": "Auto ({{name}})",

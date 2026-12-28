@@ -80,6 +80,8 @@ import {
 import {
   getSteamPlatformSwitchInstall,
   disableAureliaCloudSync,
+  holdAurelia,
+  keepAurelia,
   getSteamRuntimeStatus,
   runAurelia,
   runAureliaCommand,
@@ -815,7 +817,11 @@ export default class SteamGame implements Game {
     return steamDrm || steamworks
   }
 
-  async getExtraInfo(lang = 'en-US'): Promise<ExtraInfo> {
+  async getExtraInfo(lang?: string): Promise<ExtraInfo> {
+    return keepAurelia(async () => this.fetchExtraInfo(lang))
+  }
+
+  private async fetchExtraInfo(lang = 'en-US'): Promise<ExtraInfo> {
     const steamLang = toSteamApiLanguage(lang)
     const cacheKey = `${this.id}-${steamLang}`
     const cached = extraInfoStore.get(cacheKey)
@@ -1111,7 +1117,11 @@ export default class SteamGame implements Game {
     extraInfoStore.delete(`${this.id}-${toSteamApiLanguage(language)}`)
   }
 
-  async install({
+  async install(args: InstallArgs): Promise<InstallResult> {
+    return keepAurelia(async () => this.download(args))
+  }
+
+  private async download({
     platformToInstall,
     path,
     installLanguage,
@@ -1512,6 +1522,20 @@ export default class SteamGame implements Game {
     logWriter: LogWriter,
     launchArguments?: LaunchOption
   ): Promise<boolean> {
+    const releaseAurelia = holdAurelia()
+    try {
+      return await this.start(logWriter, launchArguments, releaseAurelia)
+    } finally {
+      releaseAurelia()
+    }
+  }
+
+  private async start(
+    logWriter: LogWriter,
+    launchArguments: LaunchOption | undefined,
+    // For games which run without Aurelia
+    releaseAurelia: () => void
+  ): Promise<boolean> {
     if (!isSteamSupported()) {
       logWarning(
         `Steam import is disabled, cannot launch ${this.id}`,
@@ -1657,6 +1681,7 @@ export default class SteamGame implements Game {
     try {
       if (isMacWindows && !useWindowsSteam) {
         let launched = false
+        releaseAurelia()
         try {
           launched = await this.launchWindowsGameOnMac(
             gameInfo,
@@ -1679,6 +1704,7 @@ export default class SteamGame implements Game {
         const line = gameSettings.launcherArgs ?? ''
         const args = parseSteamLaunchLine(line)?.args ?? splitArgs(line)
         const since = new Date()
+        releaseAurelia()
         const isAsked = playInSteam(this.id, args)
         if (isAsked && programs) await waitForGame(programs, since, signal)
         deleteAbortController(this.id)
@@ -1932,16 +1958,18 @@ export default class SteamGame implements Game {
     if (isSteamLanguageName(language)) {
       return this.setLanguage(language)
     }
-    const result = await this.runStreamingCommand(
-      ['update', this.id],
-      'updating',
-      'update'
-    )
-    if (result.status === 'done') {
-      this.invalidateExtraInfoCache()
-      await libraryManagerMap['steam'].refresh()
-    }
-    return result
+    return keepAurelia(async () => {
+      const result = await this.runStreamingCommand(
+        ['update', this.id],
+        'updating',
+        'update'
+      )
+      if (result.status === 'done') {
+        this.invalidateExtraInfoCache()
+        await libraryManagerMap['steam'].refresh()
+      }
+      return result
+    })
   }
 
   /** Swaps the language depots, DLC included. */

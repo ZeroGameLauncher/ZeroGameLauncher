@@ -983,7 +983,6 @@
         "autoNative": "Automatique ({{name}})",
         "host": "aucun conteneur"
       },
-      "aurelia-idle-timeout-never": "Jamais",
       "adddesktopshortcuts-description": "Créer un raccourci sur le Bureau à chaque installation d'un jeu.",
       "addgamestoapplications-description": "Créer un raccourci d'application à chaque installation d'un jeu.",
       "addgamestosteam-real-description": "Ajouter chaque jeu installé à votre bibliothèque Steam comme raccourci.",
@@ -991,11 +990,6 @@
       "allow-broken-anticheat": {
         "description": "Installer les jeux même quand leur anti-triche est connu pour ne pas fonctionner sur ce système"
       },
-      "aurelia-idle-timeout": "Arrêter le service Steam en arrière-plan après",
-      "aurelia-idle-timeout-description": "Le service en arrière-plan d'Aurelia garde votre session Steam prête et s'arrête après cette durée d'inactivité. Il ne s'arrête jamais au milieu d'un téléchargement ou d'un déplacement. Un service déjà lancé prend en compte un changement en moins d'une minute. Avec « la fermeture de Zero », il s'arrête en même temps que Zero.",
-      "aurelia-idle-timeout-app": "la fermeture de Zero",
-      "aurelia-idle-timeout-minutes_one": "{{count}} minute",
-      "aurelia-idle-timeout-minutes_other": "{{count}} minutes",
       "autodxvk-description": "Traduire les appels DirectX 9, 10 et 11 en Vulkan pour de meilleures performances",
       "autodxvknvapi-description": "Rendre les fonctions NVIDIA comme DLSS accessibles aux jeux qui utilisent DXVK",
       "autoUpdateGames-description": "Télécharger les mises à jour des jeux dès leur sortie",

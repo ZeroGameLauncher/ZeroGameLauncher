@@ -13,7 +13,7 @@ const FORGET_RETRY_MS = 500
 
 /** Aurelia's unfinished installs, not running ones. */
 export async function getSteamBacklog(): Promise<AureliaInstallListEntry[]> {
-  // Asking would start Aurelia's daemon for nothing
+  // Asking would start Aurelia for nothing
   if (!isSteamSupported() || !hasAureliaSession()) return []
   try {
     const entries = await runAurelia<AureliaInstallListEntry[]>([

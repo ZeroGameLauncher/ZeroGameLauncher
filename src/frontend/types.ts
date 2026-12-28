@@ -20,7 +20,7 @@ import {
 } from 'common/types'
 import { NileRegisterData } from 'common/types/nile'
 import { ItchioOAuthCodeData, ItchioRegisterData } from 'common/types/itchio'
-import { SteamAccount, SteamLoginData } from 'common/types/steam'
+import { SteamLoginData } from 'common/types/steam'
 
 export interface ContextType {
   /** The games of every store and the added ones */
@@ -113,8 +113,7 @@ export interface ContextType {
       onAuthenticated?: () => void
     ) => Promise<{ status: 'done' | 'error'; error?: string }>
     enabled: boolean
-    users: SteamAccount[]
-    logoutUser: (steamId: string) => Promise<void>
+    logout: () => Promise<void>
   }
   humbleBundle: {
     library: GameInfo[]

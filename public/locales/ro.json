@@ -861,7 +861,6 @@
         "running": "Rulează...",
         "open": "Deschide"
       },
-      "aurelia-idle-timeout-never": "Niciodată",
       "adddesktopshortcuts-description": "Creează o scurtătură pe desktop de fiecare dată când se instalează un joc.",
       "addgamestoapplications-description": "Creează o scurtătură de aplicație de fiecare dată când se instalează un joc.",
       "addgamestosteam-real-description": "Adaugă fiecare joc instalat în biblioteca Steam ca scurtătură.",
@@ -869,12 +868,6 @@
       "allow-broken-anticheat": {
         "description": "Instalează jocurile chiar dacă se știe că anticheatul lor nu funcționează pe acest sistem"
       },
-      "aurelia-idle-timeout": "Oprește serviciul Steam din fundal după",
-      "aurelia-idle-timeout-description": "Serviciul din fundal al Aurelia păstrează sesiunea Steam pregătită și se închide după atâta timp de inactivitate. Nu se oprește niciodată în mijlocul unei descărcări sau mutări. Un serviciu activ aplică schimbarea într-un minut. Cu „închiderea Zero” se oprește odată cu Zero.",
-      "aurelia-idle-timeout-app": "închiderea Zero",
-      "aurelia-idle-timeout-minutes_one": "{{count}} minut",
-      "aurelia-idle-timeout-minutes_few": "{{count}} minute",
-      "aurelia-idle-timeout-minutes_other": "{{count}} de minute",
       "aureliaLinuxRuntime": {
         "auto": "Automat",
         "autoNative": "Automat ({{name}})",

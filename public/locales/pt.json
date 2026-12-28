@@ -981,7 +981,6 @@
         "steamRunning": "O Windows Steam está aberto. Inicie sessão nessa janela.",
         "title": "Versão do jogo a iniciar"
       },
-      "aurelia-idle-timeout-never": "Nunca",
       "adddesktopshortcuts-description": "Criar um atalho no ambiente de trabalho sempre que um jogo é instalado.",
       "addgamestoapplications-description": "Criar um atalho de aplicação sempre que um jogo é instalado.",
       "addgamestosteam-real-description": "Adicionar cada jogo instalado à biblioteca da Steam como atalho.",
@@ -989,11 +988,6 @@
       "allow-broken-anticheat": {
         "description": "Instalar jogos mesmo quando se sabe que o anti-batota não funciona neste sistema"
       },
-      "aurelia-idle-timeout": "Parar o serviço da Steam em segundo plano após",
-      "aurelia-idle-timeout-description": "O serviço do Aurelia em segundo plano mantém a sua sessão da Steam pronta e termina após este tempo de inatividade. Nunca para a meio de uma transferência ou mudança. Um serviço em execução aplica a alteração em menos de um minuto. Com \"o Zero fechar\", para quando sair do Zero.",
-      "aurelia-idle-timeout-app": "o Zero fechar",
-      "aurelia-idle-timeout-minutes_one": "{{count}} minuto",
-      "aurelia-idle-timeout-minutes_other": "{{count}} minutos",
       "aureliaLinuxRuntime": {
         "auto": "Automático",
         "autoNative": "Automático ({{name}})",

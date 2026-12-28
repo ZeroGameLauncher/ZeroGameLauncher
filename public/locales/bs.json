@@ -830,17 +830,10 @@
         "open": "Otvori"
       },
       "alt-aurelia-bin": "Odaberite alternativnu Aurelia binarnu datoteku",
-      "aurelia-idle-timeout-never": "Nikada",
       "advertiseAvxForRosetta-description": "Javi igrama da je AVX dostupan, što neke igre traže pod Rosettom",
       "allow-broken-anticheat": {
         "description": "Instaliraj igre i kad je poznato da njihova zaštita od varanja ne radi na ovom sistemu"
       },
-      "aurelia-idle-timeout": "Zaustavi pozadinsku uslugu Steama nakon",
-      "aurelia-idle-timeout-description": "Aurelijina pozadinska usluga drži tvoju Steam sesiju spremnom i gasi se nakon ovoliko mirovanja. Nikad se ne zaustavlja usred preuzimanja ili premještanja. Pokrenuta usluga prihvaća promjenu unutar jedne minute. Uz \"zatvaranja Zeroa\" zaustavlja se kad se Zero zatvori.",
-      "aurelia-idle-timeout-app": "zatvaranja Zeroa",
-      "aurelia-idle-timeout-minutes_one": "{{count}} minute",
-      "aurelia-idle-timeout-minutes_few": "{{count}} minute",
-      "aurelia-idle-timeout-minutes_other": "{{count}} minuta",
       "aureliaLinuxRuntime": {
         "auto": "Automatski",
         "autoNative": "Automatski ({{name}})",

@@ -3,10 +3,6 @@ import { SteamUser } from './user'
 import { libraryManagerMap } from '..'
 import {
   getSteamDownloadLimit,
-  getAureliaIdleTimeout,
-  setAureliaIdleTimeout,
-  getAureliaExitWithApp,
-  setAureliaExitWithApp,
   getSteamPlatformSwitchInstall,
   getSteamRuntimeStatus,
   runAurelia,
@@ -27,8 +23,6 @@ import {
   ensureSteamWineRunner
 } from './launch_options'
 
-addHandler('getSteamUsers', () => SteamUser.getAccounts())
-
 addHandler('isSteamSupported', () => isSteamSupported())
 
 addHandler('getSteamDlcInfo', async (_e, appName, noCache) =>
@@ -40,14 +34,6 @@ addHandler('getSteamInstallLibraries', async (_e, platform) =>
 )
 
 addHandler('getSteamDownloadLimit', async () => getSteamDownloadLimit())
-addHandler('getAureliaIdleTimeout', async () => getAureliaIdleTimeout())
-addHandler('setAureliaIdleTimeout', async (_e, minutes) =>
-  setAureliaIdleTimeout(minutes)
-)
-addHandler('getAureliaExitWithApp', () => getAureliaExitWithApp())
-addHandler('setAureliaExitWithApp', async (_e, enabled) =>
-  Promise.resolve(setAureliaExitWithApp(enabled))
-)
 
 addHandler('setSteamDownloadLimit', async (_e, kbit) =>
   setSteamDownloadLimit(kbit)

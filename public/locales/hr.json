@@ -791,7 +791,6 @@
         "running": "Pokrenuto..."
       },
       "alt-aurelia-bin": "Odaberi drugu verziju Aurelia programa",
-      "aurelia-idle-timeout-never": "Nikad",
       "adddesktopshortcuts-description": "Stvori prečac na radnoj površini kad se igra instalira.",
       "addgamestoapplications-description": "Stvori prečac aplikacije kad se igra instalira.",
       "addgamestosteam-real-description": "Dodaj svaku instaliranu igru u Steam biblioteku kao prečac.",
@@ -799,12 +798,6 @@
       "allow-broken-anticheat": {
         "description": "Instaliraj igre i kad je poznato da njihova zaštita od varanja ne radi na ovom sustavu"
       },
-      "aurelia-idle-timeout": "Zaustavi pozadinsku uslugu Steama nakon",
-      "aurelia-idle-timeout-description": "Aurelijina pozadinska usluga drži tvoju Steam sesiju spremnom i gasi se nakon ovoliko mirovanja. Nikad se ne zaustavlja usred preuzimanja ili premještanja. Pokrenuta usluga prihvaća promjenu unutar jedne minute. Uz \"zatvaranja Zeroa\" zaustavlja se kad se Zero zatvori.",
-      "aurelia-idle-timeout-app": "zatvaranja Zeroa",
-      "aurelia-idle-timeout-minutes_one": "{{count}} minute",
-      "aurelia-idle-timeout-minutes_few": "{{count}} minute",
-      "aurelia-idle-timeout-minutes_other": "{{count}} minuta",
       "aureliaLinuxRuntime": {
         "auto": "Automatski",
         "autoNative": "Automatski ({{name}})",

@@ -958,7 +958,6 @@
         "running": "実行中..."
       },
       "alt-aurelia-bin": "別の Aurelia 実行ファイルを選択",
-      "aurelia-idle-timeout-never": "停止しない",
       "adddesktopshortcuts-description": "ゲームをインストールするたびに、デスクトップにショートカットを作成します。",
       "addgamestoapplications-description": "ゲームをインストールするたびに、アプリのショートカットを作成します。",
       "addgamestosteam-real-description": "インストールしたゲームをショートカットとして Steam ライブラリに追加します。",
@@ -966,10 +965,6 @@
       "allow-broken-anticheat": {
         "description": "アンチチートがこのシステムで動作しないとわかっているゲームもインストールします"
       },
-      "aurelia-idle-timeout": "Steam のバックグラウンドサービスを停止するタイミング",
-      "aurelia-idle-timeout-description": "Aurelia のバックグラウンドサービスは Steam のセッションを維持し、この時間使われないと終了します。ダウンロードや移動の途中で止まることはありません。実行中のサービスには 1 分以内に変更が反映されます。「Zero の終了時」を選ぶと、Zero と一緒に停止します。",
-      "aurelia-idle-timeout-app": "Zero の終了時",
-      "aurelia-idle-timeout-minutes_other": "{{count}} 分後",
       "aureliaLinuxRuntime": {
         "auto": "自動",
         "autoNative": "自動（{{name}}）",

@@ -112,11 +112,6 @@ export interface AureliaConfigShowResponse {
   steam_library_path: string
 }
 
-/** Result of `aurelia config daemon-idle-timeout --json`. */
-export interface AureliaDaemonIdleTimeoutResponse {
-  daemon_idle_timeout_mins: number
-}
-
 /** Result of `aurelia config download-limit --json`. */
 export interface AureliaDownloadLimitResponse {
   download_limit_kbit: number
@@ -242,8 +237,6 @@ export interface AureliaCloudSyncResponse {
 }
 
 export interface AureliaAccount {
-  // FIXME: Aurelia prints the 64-bit SteamID as a JSON number;
-  steam_id: string | number
   account_name: string
   /** Public persona **/
   persona_name?: string | null

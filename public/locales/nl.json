@@ -893,7 +893,6 @@
         "running": "Bezig..."
       },
       "alt-aurelia-bin": "Kies een ander Aurelia-programma",
-      "aurelia-idle-timeout-never": "Nooit",
       "adddesktopshortcuts-description": "Maak een snelkoppeling op het bureaublad als een game wordt geïnstalleerd.",
       "addgamestoapplications-description": "Maak een app-snelkoppeling als een game wordt geïnstalleerd.",
       "addgamestosteam-real-description": "Voeg elke geïnstalleerde game als snelkoppeling toe aan je Steam-bibliotheek.",
@@ -901,11 +900,6 @@
       "allow-broken-anticheat": {
         "description": "Installeer games ook als bekend is dat hun anticheat niet op dit systeem werkt"
       },
-      "aurelia-idle-timeout": "Achtergronddienst van Steam stoppen na",
-      "aurelia-idle-timeout-description": "De achtergronddienst van Aurelia houdt je Steam-sessie klaar en stopt als hij zo lang niets doet. Hij stopt nooit midden in een download of verplaatsing. Een actieve dienst volgt een wijziging binnen een minuut. Met \"Zero sluiten\" stopt hij als Zero wordt afgesloten.",
-      "aurelia-idle-timeout-app": "Zero sluiten",
-      "aurelia-idle-timeout-minutes_one": "{{count}} minuut",
-      "aurelia-idle-timeout-minutes_other": "{{count}} minuten",
       "aureliaLinuxRuntime": {
         "auto": "Automatisch",
         "autoNative": "Automatisch ({{name}})",

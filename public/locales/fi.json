@@ -962,7 +962,6 @@
         "running": "Käynnissä..."
       },
       "alt-aurelia-bin": "Valitse vaihtoehtoinen Aurelia-suoritustiedosto",
-      "aurelia-idle-timeout-never": "Ei koskaan",
       "adddesktopshortcuts-description": "Luo työpöydän pikakuvake aina, kun peli asennetaan.",
       "addgamestoapplications-description": "Luo sovelluksen pikakuvake aina, kun peli asennetaan.",
       "addgamestosteam-real-description": "Lisää jokainen asennettu peli Steam-kirjastoosi pikakuvakkeena.",
@@ -970,11 +969,6 @@
       "allow-broken-anticheat": {
         "description": "Asenna pelit, vaikka niiden huijauksenesto ei tunnetusti toimi tässä järjestelmässä"
       },
-      "aurelia-idle-timeout": "Steamin taustapalvelun pysäytysaika",
-      "aurelia-idle-timeout-description": "Aurelian taustapalvelu pitää Steam-istuntosi valmiina ja sulkeutuu oltuaan näin kauan käyttämättä. Se ei koskaan pysähdy kesken latauksen tai siirron. Käynnissä oleva palvelu noudattaa muutosta minuutin kuluessa. Vaihtoehdolla \"Kun Zero suljetaan\" se pysähtyy, kun Zero suljetaan.",
-      "aurelia-idle-timeout-app": "Kun Zero suljetaan",
-      "aurelia-idle-timeout-minutes_one": "{{count}} minuutti",
-      "aurelia-idle-timeout-minutes_other": "{{count}} minuuttia",
       "aureliaLinuxRuntime": {
         "auto": "Automaattinen",
         "autoNative": "Automaattinen ({{name}})",

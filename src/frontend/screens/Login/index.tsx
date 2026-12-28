@@ -23,7 +23,6 @@ export default function Login() {
   const oldMac =
     os?.platform === 'darwin' && parseInt(os.version) < 12 && os.version
 
-  const steamUser = steam.users[0]
   const stores: (StoreCardProps | false)[] = [
     {
       runner: 'gog',
@@ -47,9 +46,9 @@ export default function Login() {
       runner: 'steam',
       title: t('login.title_steam'),
       description: t('login.description_steam'),
-      isLoggedIn: !!steamUser,
-      user: steamUser?.username || 'Unknown',
-      logout: () => steam.logoutUser(steamUser.steamId),
+      isLoggedIn: !!steam.username,
+      user: steam.username,
+      logout: steam.logout,
       loginAction: () => setDialog('steam')
     },
     {

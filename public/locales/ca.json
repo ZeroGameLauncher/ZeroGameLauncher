@@ -974,7 +974,6 @@
         "steamRunning": "Windows Steam és obert. Inicia la sessió en aquella finestra.",
         "title": "Versió del joc que s'inicia"
       },
-      "aurelia-idle-timeout-never": "Mai",
       "adddesktopshortcuts-description": "Crea una drecera a l'escriptori cada vegada que s'instal·la un joc.",
       "addgamestoapplications-description": "Crea una drecera d'aplicació cada vegada que s'instal·la un joc.",
       "addgamestosteam-real-description": "Afegeix cada joc instal·lat a la biblioteca de Steam com a drecera.",
@@ -982,11 +981,6 @@
       "allow-broken-anticheat": {
         "description": "Instal·la els títols encara que se sàpiga que el seu antitrampes no funciona en aquest sistema"
       },
-      "aurelia-idle-timeout": "Atura el servei de Steam en segon pla després de",
-      "aurelia-idle-timeout-description": "El servei en segon pla d'Aurelia manté a punt la teva sessió de Steam i es tanca després d'aquest temps d'inactivitat. No s'atura mai a mitja baixada o trasllat. Un servei en marxa aplica els canvis en menys d'un minut. Amb «tancar Zero» s'atura quan surts de Zero.",
-      "aurelia-idle-timeout-app": "tancar Zero",
-      "aurelia-idle-timeout-minutes_one": "{{count}} minut",
-      "aurelia-idle-timeout-minutes_other": "{{count}} minuts",
       "aureliaLinuxRuntime": {
         "auto": "Automàtic",
         "autoNative": "Automàtic ({{name}})",

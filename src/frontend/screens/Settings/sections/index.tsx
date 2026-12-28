@@ -52,7 +52,6 @@ import {
   AltGOGdlBin,
   AltLegendaryBin,
   AltNileBin,
-  AureliaDaemonIdleTimeout,
   DefaultSteamPath,
   EgsSettings,
   ItchioCollections,
@@ -171,7 +170,6 @@ export function RunnersSettings() {
         <WindowsSteamRuntime />
         <ShowValveProton />
         {isLinux && <SteamLinuxRuntimeSettings />}
-        <AureliaDaemonIdleTimeout />
       </SettingsCard>
 
       <SettingsCard glyph={Library} title={t('settings.section.itchio')}>

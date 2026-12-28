@@ -950,7 +950,6 @@
         "running": "Em execução..."
       },
       "alt-aurelia-bin": "Escolha um binário alternativo do Aurelia",
-      "aurelia-idle-timeout-never": "Nunca",
       "adddesktopshortcuts-description": "Cria um atalho na área de trabalho sempre que um jogo é instalado.",
       "addgamestoapplications-description": "Cria um atalho de aplicativo sempre que um jogo é instalado.",
       "addgamestosteam-real-description": "Adiciona cada jogo instalado à sua biblioteca Steam como atalho.",
@@ -958,11 +957,6 @@
       "allow-broken-anticheat": {
         "description": "Instala jogos mesmo quando se sabe que o antitrapaça deles não funciona neste sistema"
       },
-      "aurelia-idle-timeout": "Parar o serviço da Steam em segundo plano após",
-      "aurelia-idle-timeout-description": "O serviço do Aurelia em segundo plano mantém sua sessão da Steam pronta e é encerrado após esse tempo ocioso. Ele nunca para no meio de um download ou de uma mudança de pasta. Um serviço em execução aplica a mudança em até um minuto. Com \"fechar o Zero\", ele para quando o Zero é encerrado.",
-      "aurelia-idle-timeout-app": "fechar o Zero",
-      "aurelia-idle-timeout-minutes_one": "{{count}} minuto",
-      "aurelia-idle-timeout-minutes_other": "{{count}} minutos",
       "aureliaLinuxRuntime": {
         "auto": "Automático",
         "autoNative": "Automático ({{name}})",

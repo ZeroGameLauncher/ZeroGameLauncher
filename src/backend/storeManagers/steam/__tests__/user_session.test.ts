@@ -46,9 +46,7 @@ describe('Steam account checks', () => {
   it('never starts Aurelia without a session', async () => {
     session.mockReturnValue(false)
 
-    await expect(SteamUser.getAccounts()).resolves.toEqual([])
     await expect(SteamUser.getUserDetails()).resolves.toBeUndefined()
-    await expect(SteamUser.isLoggedIn()).resolves.toBe(false)
 
     expect(run).not.toHaveBeenCalled()
     expect(mockForget).toHaveBeenCalledWith('isLoggedIn')
@@ -56,11 +54,11 @@ describe('Steam account checks', () => {
 
   it('asks Aurelia when a session exists', async () => {
     session.mockReturnValue(true)
-    run.mockResolvedValueOnce({ steam_id: 7, account_name: 'gabe' })
+    run.mockResolvedValueOnce({ account_name: 'gabe' })
 
-    await expect(SteamUser.getAccounts()).resolves.toEqual([
-      { steamId: '7', username: 'gabe' }
-    ])
+    await expect(SteamUser.getUserDetails()).resolves.toEqual({
+      username: 'gabe'
+    })
     expect(run).toHaveBeenCalledWith(['account'])
   })
 
@@ -69,9 +67,9 @@ describe('Steam account checks', () => {
     mockUsername.mockReturnValue('gabe')
     run.mockRejectedValue(new Error('daemon not ready'))
 
-    await expect(SteamUser.getAccounts()).resolves.toEqual([
-      { steamId: '', username: 'gabe' }
-    ])
+    await expect(SteamUser.getUserDetails()).resolves.toEqual({
+      username: 'gabe'
+    })
     expect(mockForget).not.toHaveBeenCalled()
   })
 
@@ -82,7 +80,7 @@ describe('Steam account checks', () => {
       .mockRejectedValueOnce(new Error('not signed in'))
       .mockResolvedValueOnce({ logged_in: false, account: null })
 
-    await expect(SteamUser.getAccounts()).resolves.toEqual([])
+    await expect(SteamUser.getUserDetails()).resolves.toBeUndefined()
     expect(mockForget).toHaveBeenCalledWith('isLoggedIn')
   })
 })

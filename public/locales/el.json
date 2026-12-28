@@ -953,7 +953,6 @@
         "running": "Εκτελείται..."
       },
       "alt-aurelia-bin": "Επιλέξτε άλλο εκτελέσιμο Aurelia",
-      "aurelia-idle-timeout-never": "Ποτέ",
       "adddesktopshortcuts-description": "Δημιουργία συντόμευσης στην επιφάνεια εργασίας όποτε εγκαθίσταται ένα παιχνίδι.",
       "addgamestoapplications-description": "Δημιουργία συντόμευσης εφαρμογής όποτε εγκαθίσταται ένα παιχνίδι.",
       "addgamestosteam-real-description": "Προσθήκη κάθε εγκατεστημένου παιχνιδιού στη συλλογή Steam ως συντόμευση.",
@@ -961,11 +960,6 @@
       "allow-broken-anticheat": {
         "description": "Εγκατάσταση παιχνιδιών ακόμη κι όταν είναι γνωστό ότι το anticheat τους δεν λειτουργεί σε αυτό το σύστημα"
       },
-      "aurelia-idle-timeout": "Τερματισμός υπηρεσίας παρασκηνίου Steam μετά από",
-      "aurelia-idle-timeout-description": "Η υπηρεσία παρασκηνίου του Aurelia κρατά έτοιμη τη συνεδρία Steam και τερματίζεται αφού μείνει αδρανής για τόσο χρόνο. Δεν σταματά ποτέ στη μέση λήψης ή μετακίνησης. Μια ενεργή υπηρεσία ακολουθεί την αλλαγή μέσα σε ένα λεπτό. Με το \"Κλείσιμο του Zero\" σταματά όταν κλείνει το Zero.",
-      "aurelia-idle-timeout-app": "Κλείσιμο του Zero",
-      "aurelia-idle-timeout-minutes_one": "{{count}} λεπτό",
-      "aurelia-idle-timeout-minutes_other": "{{count}} λεπτά",
       "aureliaLinuxRuntime": {
         "auto": "Αυτόματα",
         "autoNative": "Αυτόματα ({{name}})",

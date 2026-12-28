@@ -106,7 +106,6 @@ import {
   followMovedOverlay,
   isEnabled
 } from './storeManagers/legendary/eos_overlay'
-import { stopAureliaDaemonOnExit } from './storeManagers/steam/aurelia'
 import { Game } from 'common/types/game_manager'
 import { isLink, isStoreApp, unquotePath } from 'common/utils'
 
@@ -356,10 +355,7 @@ export const launchEventCallback = async ({
   sendStatus('done')
 
   // Exit if we've been launched without UI
-  if (isCLINoGui) {
-    await stopAureliaDaemonOnExit()
-    app.exit()
-  }
+  if (isCLINoGui) app.exit()
 
   return { status: launchResult ? 'done' : 'error', error: launchErrorMsg }
 }
@@ -1614,7 +1610,7 @@ function appNameFromCommandParts(commandParts: string[], runner: Runner) {
 }
 
 // What can be ended when Zero quits: a started game keeps running, and Steam's
-// commands belong to its daemon
+// commands belong to its service
 const endedOnExit = new Set<AbortController>()
 
 export function endStoreCommands() {
@@ -1708,7 +1704,7 @@ export async function callRunner(
     // Ending only the process itself would leave the game or download it
     // started running. Registered before `spawn` adds its own listener, as the
     // children can't be found anymore once it is gone. Steam's commands may
-    // start the shared daemon, which has to stay.
+    // run in Aurelia's service, which others still use.
     if (isWindows && runner.name !== 'steam') {
       abortController.signal.addEventListener('abort', () => {
         if (!child.pid) return

@@ -940,7 +940,6 @@
       },
       "alt-aurelia-bin": "Eine alternative Aurelia-Binärdatei auswählen",
       "maxworkers-description": "Mehr parallele Prozesse laden schneller, brauchen aber mehr CPU und Bandbreite. Max verwendet jeden Kern.",
-      "aurelia-idle-timeout-never": "Nie",
       "adddesktopshortcuts-description": "Bei jeder Installation eines Spiels eine Desktop-Verknüpfung erstellen.",
       "addgamestoapplications-description": "Bei jeder Installation eines Spiels eine App-Verknüpfung erstellen.",
       "addgamestosteam-real-description": "Jedes installierte Spiel als Verknüpfung zur Steam-Bibliothek hinzufügen.",
@@ -948,11 +947,6 @@
       "allow-broken-anticheat": {
         "description": "Spiele auch dann installieren, wenn ihr Anti-Cheat auf diesem System bekanntermaßen nicht funktioniert"
       },
-      "aurelia-idle-timeout": "Steam-Hintergrunddienst beenden nach",
-      "aurelia-idle-timeout-description": "Der Hintergrunddienst von Aurelia hält deine Steam-Sitzung bereit und beendet sich, wenn er so lange nichts zu tun hatte. Er endet nie mitten in einem Download oder beim Verschieben. Ein laufender Dienst übernimmt Änderungen innerhalb einer Minute. Mit „Beenden von Zero“ endet er zusammen mit Zero.",
-      "aurelia-idle-timeout-app": "Beenden von Zero",
-      "aurelia-idle-timeout-minutes_one": "{{count}} Minute",
-      "aurelia-idle-timeout-minutes_other": "{{count}} Minuten",
       "aureliaLinuxRuntime": {
         "auto": "Automatisch",
         "autoNative": "Automatisch ({{name}})",

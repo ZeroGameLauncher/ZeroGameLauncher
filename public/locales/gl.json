@@ -962,7 +962,6 @@
         "running": "En execución..."
       },
       "alt-aurelia-bin": "Escolle un binario alternativo de Aurelia",
-      "aurelia-idle-timeout-never": "Nunca",
       "adddesktopshortcuts-description": "Crear un atallo no escritorio cada vez que se instala un xogo.",
       "addgamestoapplications-description": "Crear un atallo de aplicación cada vez que se instala un xogo.",
       "addgamestosteam-real-description": "Engadir cada xogo instalado á biblioteca de Steam como atallo.",
@@ -970,11 +969,6 @@
       "allow-broken-anticheat": {
         "description": "Instalar títulos aínda que se saiba que o seu antitrampas non funciona neste sistema"
       },
-      "aurelia-idle-timeout": "Deter o servizo de Steam en segundo plano despois de",
-      "aurelia-idle-timeout-description": "O servizo en segundo plano de Aurelia mantén lista a túa sesión de Steam e péchase tras este tempo de inactividade. Nunca se detén a metade dunha descarga ou dun traslado. Un servizo en marcha aplica o cambio en menos dun minuto. Con «pechar Zero» detense cando saes de Zero.",
-      "aurelia-idle-timeout-app": "pechar Zero",
-      "aurelia-idle-timeout-minutes_one": "{{count}} minuto",
-      "aurelia-idle-timeout-minutes_other": "{{count}} minutos",
       "aureliaLinuxRuntime": {
         "auto": "Automático",
         "autoNative": "Automático ({{name}})",

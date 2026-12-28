@@ -951,7 +951,6 @@
         "running": "Đang chạy..."
       },
       "alt-aurelia-bin": "Chọn tệp thực thi Aurelia khác để sử dụng",
-      "aurelia-idle-timeout-never": "Không Bao Giờ",
       "adddesktopshortcuts-description": "Tạo lối tắt trên màn hình nền mỗi khi cài một trò chơi.",
       "addgamestoapplications-description": "Tạo lối tắt ứng dụng mỗi khi cài một trò chơi.",
       "addgamestosteam-real-description": "Thêm mỗi trò chơi đã cài vào thư viện Steam dưới dạng lối tắt.",
@@ -959,10 +958,6 @@
       "allow-broken-anticheat": {
         "description": "Cài trò chơi ngay cả khi phần mềm chống gian lận của nó không hoạt động trên hệ thống này"
       },
-      "aurelia-idle-timeout": "Dừng dịch vụ nền Steam sau",
-      "aurelia-idle-timeout-description": "Dịch vụ nền của Aurelia giữ phiên Steam sẵn sàng và thoát sau khi rảnh trong thời gian này. Dịch vụ không bao giờ dừng giữa lúc tải hay di chuyển. Dịch vụ đang chạy áp dụng thay đổi trong vòng một phút. Với \"khi đóng Zero\", dịch vụ dừng khi Zero thoát.",
-      "aurelia-idle-timeout-app": "khi đóng Zero",
-      "aurelia-idle-timeout-minutes_other": "{{count}} phút",
       "aureliaLinuxRuntime": {
         "auto": "Tự động",
         "autoNative": "Tự động ({{name}})",

@@ -766,7 +766,6 @@
         "running": "Beží...",
         "open": "Otvoriť"
       },
-      "aurelia-idle-timeout-never": "Nikdy",
       "adddesktopshortcuts-description": "Po inštalácii hry vytvoriť odkaz na ploche.",
       "addgamestoapplications-description": "Po inštalácii hry vytvoriť odkaz medzi aplikáciami.",
       "addgamestosteam-real-description": "Pridať každú nainštalovanú hru do knižnice Steam ako odkaz.",
@@ -774,13 +773,6 @@
       "allow-broken-anticheat": {
         "description": "Inštalovať hry, aj keď je známe, že ich anticheat v tomto systéme nefunguje"
       },
-      "aurelia-idle-timeout": "Zastaviť službu Steamu na pozadí po uplynutí",
-      "aurelia-idle-timeout-description": "Služba Aurelie na pozadí udržiava tvoju reláciu Steamu pripravenú a po takomto čase nečinnosti sa vypne. Nikdy sa nezastaví počas sťahovania alebo presunu. Bežiaca služba zmenu prijme do minúty. S voľbou \"času do zatvorenia Zero\" sa zastaví pri zatvorení Zero.",
-      "aurelia-idle-timeout-app": "času do zatvorenia Zero",
-      "aurelia-idle-timeout-minutes_one": "{{count}} minúty",
-      "aurelia-idle-timeout-minutes_few": "{{count}} minút",
-      "aurelia-idle-timeout-minutes_many": "{{count}} minúty",
-      "aurelia-idle-timeout-minutes_other": "{{count}} minút",
       "aureliaLinuxRuntime": {
         "auto": "Automaticky",
         "autoNative": "Automaticky ({{name}})",

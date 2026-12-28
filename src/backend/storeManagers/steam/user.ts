@@ -3,7 +3,7 @@ import { logError, logInfo, LogPrefix, logWarning } from 'backend/logger'
 import { clearCache } from 'backend/utils'
 import { sendFrontendMessage } from 'backend/ipc'
 import { callAbortController } from 'backend/utils/aborthandler'
-import { SteamAccount, SteamLoginData } from 'common/types/steam'
+import { SteamLoginData } from 'common/types/steam'
 import {
   runAurelia,
   runAureliaCommand,
@@ -212,18 +212,12 @@ export class SteamUser {
         const health = await runAurelia<{
           logged_in?: boolean
           account?: string | null
-          steam_id?: string | number | null
         }>(['login', '--health'])
-        if (health.account) {
-          return {
-            steam_id: health.steam_id ?? '',
-            account_name: health.account
-          }
-        }
+        if (health.account) return { account_name: health.account }
       } catch {
         // Aurelia can't be asked, which says nothing about the session
         const username = configStore.get_nodefault('username')
-        if (username) return { steam_id: '', account_name: username }
+        if (username) return { account_name: username }
       }
       return undefined
     }
@@ -232,26 +226,16 @@ export class SteamUser {
   public static async getUserDetails(): Promise<
     { username: string } | undefined
   > {
-    const [account] = await this.getAccounts()
-    if (!account) {
-      logWarning('User is not logged in', LogPrefix.Steam)
-      return
-    }
-    return { username: account.username }
-  }
-
-  public static async getAccounts(): Promise<SteamAccount[]> {
     const account = await this.getAccount()
     if (!account) {
+      logWarning('User is not logged in', LogPrefix.Steam)
       forgetAccount()
-      return []
+      return
     }
     // Prefer the public persona
     const username = account.persona_name || account.account_name
-    // Heals sessions predating the flag
-    configStore.set('isLoggedIn', true)
     configStore.set('username', username)
-    return [{ steamId: String(account.steam_id), username }]
+    return { username }
   }
 
   public static async logout(): Promise<void> {
@@ -264,9 +248,5 @@ export class SteamUser {
     forgetAccount()
     notifyRecentGamesChanged()
     logInfo('Logging user out from Steam', LogPrefix.Steam)
-  }
-
-  public static async isLoggedIn(): Promise<boolean> {
-    return (await this.getAccount()) !== undefined
   }
 }

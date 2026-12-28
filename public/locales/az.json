@@ -823,11 +823,6 @@
       "allow-broken-anticheat": {
         "description": "Antiçitinin bu sistemdə işləmədiyi bilinən oyunları da quraşdır"
       },
-      "aurelia-idle-timeout": "Steam fon xidmətini dayandır, müddət:",
-      "aurelia-idle-timeout-description": "Aurelia-nın fon xidməti Steam sessiyanı hazır saxlayır və bu qədər boş qaldıqdan sonra bağlanır. Yükləmənin və ya köçürmənin ortasında heç vaxt dayanmır. İşləyən xidmət dəyişikliyi bir dəqiqə ərzində qəbul edir. \"Zero bağlananda\" seçimi ilə Zero-dan çıxanda dayanır.",
-      "aurelia-idle-timeout-app": "Zero bağlananda",
-      "aurelia-idle-timeout-minutes_one": "{{count}} dəqiqə",
-      "aurelia-idle-timeout-minutes_other": "{{count}} dəqiqə",
       "aureliaLinuxRuntime": {
         "auto": "Avto",
         "autoNative": "Avto ({{name}})",
@@ -1123,8 +1118,7 @@
         "auto": "Avto (tövsiyə olunur)",
         "force": "Məcburi",
         "off": "Söndürülüb"
-      },
-      "aurelia-idle-timeout-never": "Heç vaxt"
+      }
     },
     "settings": {
       "battlEyeRuntime": {

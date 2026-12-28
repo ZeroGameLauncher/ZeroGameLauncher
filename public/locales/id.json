@@ -959,7 +959,6 @@
         "running": "Berjalan..."
       },
       "alt-aurelia-bin": "Pilih biner Aurelia alternatif",
-      "aurelia-idle-timeout-never": "Tidak pernah",
       "adddesktopshortcuts-description": "Buat pintasan desktop setiap kali gim dipasang.",
       "addgamestoapplications-description": "Buat pintasan aplikasi setiap kali gim dipasang.",
       "addgamestosteam-real-description": "Tambahkan setiap gim yang dipasang ke pustaka Steam sebagai pintasan.",
@@ -967,10 +966,6 @@
       "allow-broken-anticheat": {
         "description": "Pasang gim meskipun anticheat-nya diketahui tidak berfungsi di sistem ini"
       },
-      "aurelia-idle-timeout": "Hentikan layanan latar Steam setelah",
-      "aurelia-idle-timeout-description": "Layanan latar Aurelia menjaga sesi Steam Anda tetap siap dan berhenti setelah menganggur selama ini. Layanan ini tidak pernah berhenti di tengah unduhan atau pemindahan. Layanan yang berjalan mengikuti perubahan dalam satu menit. Dengan \"Zero ditutup\", layanan berhenti saat Zero keluar.",
-      "aurelia-idle-timeout-app": "Zero ditutup",
-      "aurelia-idle-timeout-minutes_other": "{{count}} menit",
       "aureliaLinuxRuntime": {
         "auto": "Otomatis",
         "autoNative": "Otomatis ({{name}})",

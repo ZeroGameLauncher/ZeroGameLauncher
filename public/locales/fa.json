@@ -883,7 +883,6 @@
         "selectExe": "انتخاب EXE",
         "running": "در حال اجرا..."
       },
-      "aurelia-idle-timeout-never": "هرگز",
       "adddesktopshortcuts-description": "هر بار که بازی نصب می‌شود، روی دسکتاپ میانبر بساز.",
       "addgamestoapplications-description": "هر بار که بازی نصب می‌شود، میانبر برنامه بساز.",
       "addgamestosteam-real-description": "هر بازی نصب‌شده را به‌صورت میانبر به کتابخانه Steam اضافه کن.",
@@ -891,11 +890,6 @@
       "allow-broken-anticheat": {
         "description": "بازی‌ها را نصب کن حتی اگر آنتی چیت آن‌ها روی این سیستم کار نکند"
       },
-      "aurelia-idle-timeout": "توقف سرویس پس‌زمینه Steam پس از",
-      "aurelia-idle-timeout-description": "سرویس پس‌زمینه Aurelia نشست Steam شما را آماده نگه می‌دارد و پس از این مدت بیکاری بسته می‌شود. هرگز وسط دانلود یا انتقال متوقف نمی‌شود. سرویس در حال اجرا ظرف یک دقیقه تغییر را اعمال می‌کند. با گزینه \"بسته شدن Zero\" هنگام خروج Zero متوقف می‌شود.",
-      "aurelia-idle-timeout-app": "بسته شدن Zero",
-      "aurelia-idle-timeout-minutes_one": "{{count}} دقیقه",
-      "aurelia-idle-timeout-minutes_other": "{{count}} دقیقه",
       "aureliaLinuxRuntime": {
         "auto": "خودکار",
         "autoNative": "خودکار ({{name}})",

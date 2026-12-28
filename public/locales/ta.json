@@ -956,7 +956,6 @@
         "running": "இயங்குகிறது..."
       },
       "alt-aurelia-bin": "வேறு Aurelia இயக்கக் கோப்பைத் தேர்ந்தெடு",
-      "aurelia-idle-timeout-never": "ஒருபோதும் இல்லை",
       "adddesktopshortcuts-description": "விளையாட்டு நிறுவும்போதெல்லாம் திரைமுகப்பில் குறுக்குவழி உருவாக்கு.",
       "addgamestoapplications-description": "விளையாட்டு நிறுவும்போதெல்லாம் செயலிக் குறுக்குவழி உருவாக்கு.",
       "addgamestosteam-real-description": "நிறுவிய ஒவ்வொரு விளையாட்டையும் Steam நூலகத்தில் குறுக்குவழியாகச் சேர்.",
@@ -964,11 +963,6 @@
       "allow-broken-anticheat": {
         "description": "ஏமாற்று எதிர்ப்பு இந்தக் கணினியில் இயங்காது எனத் தெரிந்தாலும் விளையாட்டுகளை நிறுவு"
       },
-      "aurelia-idle-timeout": "Steam பின்னணிச் சேவையை நிறுத்தும் நேரம்",
-      "aurelia-idle-timeout-description": "Aurelia-வின் பின்னணிச் சேவை உங்கள் Steam அமர்வைத் தயாராக வைத்து, இவ்வளவு நேரம் செயலற்றிருந்தால் மூடும். பதிவிறக்கம் அல்லது நகர்த்தலின் நடுவில் நிற்காது. இயங்கும் சேவை ஒரு நிமிடத்திற்குள் மாற்றத்தை ஏற்கும். \"Zero மூடும்போது\" என்றால் Zero வெளியேறும்போது நிற்கும்.",
-      "aurelia-idle-timeout-app": "Zero மூடும்போது",
-      "aurelia-idle-timeout-minutes_one": "{{count}} நிமிடம்",
-      "aurelia-idle-timeout-minutes_other": "{{count}} நிமிடங்கள்",
       "aureliaLinuxRuntime": {
         "auto": "தானியங்கு",
         "autoNative": "தானியங்கு ({{name}})",

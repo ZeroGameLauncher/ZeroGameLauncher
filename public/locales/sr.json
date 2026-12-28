@@ -837,12 +837,6 @@
       "allow-broken-anticheat": {
         "description": "Инсталирај игре и кад је познато да њихов античит не ради на овом систему"
       },
-      "aurelia-idle-timeout": "Заустави позадинску услугу Steam-а након",
-      "aurelia-idle-timeout-description": "Aurelia позадинска услуга држи твоју Steam сесију спремном и гаси се након оволико мировања. Никад се не зауставља усред преузимања или премештања. Покренута услуга прихвата промену унутар једне минуте. Уз \"затварања Zero-а\" зауставља се кад се Zero затвори.",
-      "aurelia-idle-timeout-app": "затварања Zero-а",
-      "aurelia-idle-timeout-minutes_one": "{{count}} минуте",
-      "aurelia-idle-timeout-minutes_few": "{{count}} минуте",
-      "aurelia-idle-timeout-minutes_other": "{{count}} минута",
       "aureliaLinuxRuntime": {
         "auto": "Аутоматски",
         "autoNative": "Аутоматски ({{name}})",
@@ -1110,8 +1104,7 @@
         "auto": "Аутоматски (препоручено)",
         "force": "Присилно",
         "off": "Искључено"
-      },
-      "aurelia-idle-timeout-never": "Никад"
+      }
     },
     "settings": {
       "battlEyeRuntime": {

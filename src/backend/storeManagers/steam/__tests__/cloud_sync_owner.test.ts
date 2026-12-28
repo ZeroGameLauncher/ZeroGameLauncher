@@ -1,6 +1,6 @@
 import { callRunner } from 'backend/launcher'
 import { getHelperBin } from 'backend/utils'
-import { logInfo, logWarning } from 'backend/logger'
+import { logWarning } from 'backend/logger'
 import { disableAureliaCloudSync } from '../aurelia'
 import type { ExecResult } from 'common/types'
 
@@ -31,38 +31,14 @@ function calls(): string[][] {
 }
 
 describe('disableAureliaCloudSync', () => {
-  const ci = process.env.CI
-  beforeAll(() => {
-    // Skips spawning the Aurelia daemon.
-    process.env.CI = 'e2e'
-  })
-  afterAll(() => {
-    process.env.CI = ci
-  })
   beforeEach(() => {
     jest.mocked(getHelperBin).mockReturnValue({ dir: '', bin: 'aurelia' })
   })
 
-  it('turns an enabled global switch off', async () => {
-    runner
-      .mockResolvedValueOnce(
-        json({ enable_cloud_sync: true, game_overrides: {} })
-      )
-      .mockResolvedValueOnce(
-        json({ enable_cloud_sync: false, game_overrides: {} })
-      )
-    await expect(disableAureliaCloudSync('792100')).resolves.toBe('off')
-    expect(calls()).toEqual([
-      ['config', 'cloud-sync', '--json'],
-      ['config', 'cloud-sync', 'off', '--json']
-    ])
-    expect(logInfo).toHaveBeenCalled()
-  })
-
-  it('writes nothing when already off', async () => {
+  it('turns the global switch off', async () => {
     runner.mockResolvedValueOnce(json({ enable_cloud_sync: false }))
     await expect(disableAureliaCloudSync('792100')).resolves.toBe('off')
-    expect(calls()).toEqual([['config', 'cloud-sync', '--json']])
+    expect(calls()).toEqual([['config', 'cloud-sync', 'off', '--json']])
   })
 
   it('reports a per-game override that stays on', async () => {
@@ -91,9 +67,7 @@ describe('disableAureliaCloudSync', () => {
   })
 
   it('warns when the switch does not stick', async () => {
-    runner
-      .mockResolvedValueOnce(json({ enable_cloud_sync: true }))
-      .mockResolvedValueOnce(json({ download_limit_kbit: 0 }))
+    runner.mockResolvedValueOnce(json({ enable_cloud_sync: true }))
     await expect(disableAureliaCloudSync('792100')).resolves.toBe('unsupported')
     expect(logWarning).toHaveBeenCalled()
   })

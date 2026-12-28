@@ -27,6 +27,7 @@ import {
 import { isOnline, runOnceWhenOnline } from 'backend/online_monitor'
 import {
   aureliaBinaryStamp,
+  keepAurelia,
   runAurelia,
   runAureliaCommand,
   getSteamInstallLibraries,
@@ -99,6 +100,10 @@ export default class SteamLibraryManager implements LibraryManager {
   }
 
   async refresh(): Promise<ExecResult | null> {
+    return keepAurelia(async () => this.load())
+  }
+
+  private async load(): Promise<ExecResult | null> {
     if (!isSteamSupported()) {
       return { stdout: '', stderr: STEAM_UNSUPPORTED }
     }
@@ -486,8 +491,10 @@ export default class SteamLibraryManager implements LibraryManager {
     if (!this.getGameInfo(appName)?.is_installed) {
       return []
     }
-    const platform = await this.getGame(appName).getLaunchPlatform()
-    return this.fetchLaunchOptions(appName, platform)
+    return keepAurelia(async () => {
+      const platform = await this.getGame(appName).getLaunchPlatform()
+      return this.fetchLaunchOptions(appName, platform)
+    })
   }
 
   /**

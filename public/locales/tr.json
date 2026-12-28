@@ -1055,13 +1055,7 @@
         "auto": "Otomatik (önerilen)",
         "force": "Zorla"
       },
-      "aurelia-idle-timeout-never": "Hiç",
       "adddesktopshortcuts-description": "Her oyun kurulduğunda masaüstü kısayolu oluştur.",
-      "aurelia-idle-timeout": "Steam arka plan hizmetini durdurma süresi",
-      "aurelia-idle-timeout-description": "Aurelia'nın arka plan hizmeti Steam oturumunuzu hazır tutar ve bu süre boyunca boşta kalınca kapanır. İndirme veya taşıma sırasında asla durmaz. Çalışan hizmet, değişikliği bir dakika içinde uygular. \"Zero kapanınca\" seçeneğinde Zero ile birlikte durur.",
-      "aurelia-idle-timeout-app": "Zero kapanınca",
-      "aurelia-idle-timeout-minutes_one": "{{count}} dakika",
-      "aurelia-idle-timeout-minutes_other": "{{count}} dakika",
       "aureliaLinuxRuntime": {
         "auto": "Otomatik",
         "autoNative": "Otomatik ({{name}})",

@@ -1,4 +1,4 @@
-import { withTimeout } from 'backend/utils/with_timeout'
+import { wait, withTimeout } from 'backend/utils/with_timeout'
 import { jsonValues } from 'backend/utils/text'
 import { createHash } from 'crypto'
 import { dirname, join } from 'path'
@@ -10,11 +10,10 @@ import {
   readFileSync,
   renameSync,
   rmSync,
-  statSync,
-  writeFileSync
+  statSync
 } from 'graceful-fs'
 import { callRunner } from 'backend/launcher'
-import { isCLINoGui, isMac, isWindows } from 'backend/constants/environment'
+import { isMac, isWindows } from 'backend/constants/environment'
 import {
   getHelperBin,
   getSteamLibraries,
@@ -22,7 +21,6 @@ import {
   sendProgressUpdate
 } from 'backend/utils'
 import { storesPath, userHome } from 'backend/constants/paths'
-import { configStore } from './electronStores'
 import { logError, logInfo, logWarning, LogPrefix } from 'backend/logger'
 import type {
   CallRunnerOptions,
@@ -33,7 +31,6 @@ import type {
 import type {
   AureliaCloudSyncConfigResponse,
   AureliaConfigShowResponse,
-  AureliaDaemonIdleTimeoutResponse,
   AureliaDownloadLimitResponse,
   AureliaInfoResponse,
   AureliaLibrariesResponse,
@@ -72,32 +69,15 @@ function socketFolder(): string {
 }
 
 /**
- * Isolated daemon endpoint for Zero's aurelia commands.
+ * Aurelia's service, separate from the one of an Aurelia installed otherwise
  */
 const aureliaDaemonSocket =
   process.platform === 'win32'
     ? `\\\\.\\pipe\\aurelia-zero-${userInfo().username}`
     : join(socketFolder(), 'daemon.sock')
 
-let daemonReady: Promise<void> | undefined
-/** When the current daemon was spawned (ms). */
-let daemonSpawnedAt = 0
-/** Pid of the daemon we spawned. */
-let spawnedDaemonPid: number | undefined
-/** Zero's daemon idle default (minutes). */
-const DEFAULT_AURELIA_IDLE_MINUTES = 15
-/** Max exit wait for stop. */
-const DAEMON_STOP_WAIT_MS = 2_000
-/** Grace period before a freshly spawned daemon is expected to be up. */
-const DAEMON_STARTUP_GRACE_MS = 15_000
-
-/** Aurelia's own daemon marker. */
-interface AureliaDaemonInfo {
-  version: string
-  pid: number
-  /** Process the daemon exits with. */
-  owner_pid?: number
-}
+/** How long the service may take to start or to stop */
+const SERVICE_WAIT_MS = 10_000
 
 /** Elsewhere it sits beside the socket. */
 const aureliaDaemonInfoPath =
@@ -105,25 +85,14 @@ const aureliaDaemonInfoPath =
     ? windowsDaemonInfoPath(aureliaDaemonSocket)
     : join(dirname(aureliaDaemonSocket), 'daemon.info')
 
-/** Zero's record of the daemon's binary. */
-const aureliaDaemonStampPath = join(aureliaConfigDir, 'daemon.zero.json')
-
-function readJsonFile<T>(path: string): T | undefined {
-  try {
-    return JSON.parse(readFileSync(path, 'utf-8')) as T
-  } catch {
-    return undefined
-  }
-}
-
 function getAureliaPath(): string {
   const { dir, bin } = getHelperBin('aurelia')
   return dir ? join(dir, bin) : bin
 }
 
 /**
- * Identifies the Aurelia binary in use, so its daemon and cached results can be
- * dropped after it changes.
+ * Identifies the Aurelia binary in use, so cached results can be dropped after it
+ * changes.
  */
 export function aureliaBinaryStamp(): string {
   const path = getAureliaPath()
@@ -145,223 +114,159 @@ const badCpuFeatures =
 const aureliaEnv = {
   AURELIA_CONFIG_DIR: aureliaConfigDir,
   AURELIA_DAEMON_SOCKET: aureliaDaemonSocket,
+  // Only Zero starts the service, and only when Steam is needed
+  AURELIA_NO_SPAWN: '1',
   ...(badCpuFeatures && { OPENSSL_ia32cap: undefined })
 }
 
-function isProcessAlive(pid: number): boolean {
+/** Resolves once the service has ended */
+type Service = Promise<{ ended: Promise<void> } | undefined>
+
+/** The service holds the connection to Steam, so it is signed in to only once */
+let service: Service | undefined
+/** The last one, new commands are refused until it is gone */
+let ending: Promise<void> = Promise.resolve()
+let users = 0
+
+/** The service writes this file once it takes commands */
+function isServiceReady(): boolean {
   try {
-    process.kill(pid, 0)
-    return true
+    const info = JSON.parse(readFileSync(aureliaDaemonInfoPath, 'utf-8'))
+    return info.owner_pid === process.pid
   } catch {
     return false
   }
 }
 
-/** The daemon we know of, while it runs */
-function runningDaemon(): AureliaDaemonInfo | undefined {
-  const info = readJsonFile<AureliaDaemonInfo>(aureliaDaemonInfoPath)
-  return info?.pid && isProcessAlive(info.pid) ? info : undefined
-}
-
-/** Run an aurelia subcommand to completion. */
-function runAureliaDirect(
-  args: string[],
-  extraEnv: NodeJS.ProcessEnv = {}
-): Promise<void> {
-  return new Promise((resolve) => {
-    try {
-      const child = spawn(getAureliaPath(), args, {
-        stdio: 'ignore',
-        windowsHide: true,
-        env: { ...process.env, ...aureliaEnv, ...extraEnv }
-      })
-      child.on('error', () => resolve())
-      child.on('close', () => resolve())
-    } catch {
-      resolve()
-    }
-  })
-}
-
-/** Stop a daemon from another build. */
-async function stopStaleAureliaDaemon(stamp: string): Promise<void> {
-  if (readJsonFile<string>(aureliaDaemonStampPath) === stamp) return
-
-  const info = runningDaemon()
-  if (!info) return
-
-  logInfo(
-    [
-      'Aurelia binary changed since its daemon started. Restarting the daemon',
-      `(pid ${info.pid}, v${info.version})`
-    ],
-    LogPrefix.Steam
-  )
-  await runAureliaDirect(['daemon', 'stop', String(info.pid)])
-  if (isProcessAlive(info.pid)) {
-    logWarning(
-      `Aurelia daemon ${info.pid} did not stop and commands may run against the previous build`,
-      LogPrefix.Steam
-    )
-  }
-}
-
-function ensureAureliaDaemon(): Promise<void> {
-  const pastGrace = Date.now() - daemonSpawnedAt > DAEMON_STARTUP_GRACE_MS
-  if (daemonReady && pastGrace && !runningDaemon()) {
-    logWarning(
-      'Aurelia daemon is no longer running; starting a new one',
-      LogPrefix.Steam
-    )
-    daemonReady = undefined
-  }
-  daemonReady ??= startAureliaDaemon()
-  return daemonReady
-}
-
-/** Replace stale daemon, then start. */
-async function startAureliaDaemon(): Promise<void> {
-  // Orphan daemons break Playwright's app teardown.
+async function startService(): Service {
+  // One left behind would keep the test runner open
   if (process.env.CI === 'e2e') return
-
-  const stamp = aureliaBinaryStamp()
-  await stopStaleAureliaDaemon(stamp)
-  await seedAureliaIdleTimeout()
-  daemonSpawnedAt = Date.now()
   try {
     if (!isWindows) {
       mkdirSync(dirname(aureliaDaemonSocket), { recursive: true, mode: 0o700 })
     }
-    const ownerArgs = getAureliaExitWithApp()
-      ? ['--owner-pid', String(process.pid)]
-      : []
-    const child = spawn(getAureliaPath(), ['daemon', ...ownerArgs], {
-      detached: true,
-      stdio: 'ignore',
-      windowsHide: true,
-      env: { ...process.env, ...aureliaEnv }
-    })
-    spawnedDaemonPid = child.pid
-    child.on('error', (error) =>
-      logError(
-        ['Unable to start the Aurelia daemon', String(error)],
-        LogPrefix.Steam
-      )
+    const child = spawn(
+      getAureliaPath(),
+      // It also ends with Zero
+      ['daemon', '--owner-pid', String(process.pid)],
+      {
+        detached: true,
+        stdio: 'ignore',
+        windowsHide: true,
+        env: { ...process.env, ...aureliaEnv }
+      }
     )
     child.unref()
-    // Record only after a successful spawn
-    try {
-      writeFileSync(aureliaDaemonStampPath, JSON.stringify(stamp))
-    } catch (error) {
-      logWarning(
-        ['Could not record the Aurelia daemon binary', String(error)],
-        LogPrefix.Steam
-      )
+    let isRunning = true
+    const ended = new Promise<void>((resolve) => {
+      const end = (error?: unknown) => {
+        isRunning = false
+        if (error instanceof Error) {
+          logError(
+            ['Unable to start the Aurelia service', String(error)],
+            LogPrefix.Steam
+          )
+        }
+        resolve()
+      }
+      child.on('error', end)
+      child.on('exit', () => end())
+    })
+    // Until then every command would sign in to Steam on its own
+    const giveUp = Date.now() + SERVICE_WAIT_MS
+    while (isRunning && !isServiceReady() && Date.now() < giveUp) {
+      await wait(50)
     }
+    return { ended }
   } catch (error) {
     logError(
-      ['Unable to start the Aurelia daemon', String(error)],
+      ['Unable to start the Aurelia service', String(error)],
       LogPrefix.Steam
     )
+    return
   }
 }
 
-function callAurelia(
-  commandParts: string[],
-  options: CallRunnerOptions
-): Promise<ExecResult> {
-  const { dir, bin } = getHelperBin('aurelia')
-  return callRunner(
-    commandParts,
-    { name: 'steam', logPrefix: LogPrefix.Steam, bin, dir },
-    { ...options, env: { ...aureliaEnv, ...options.env } }
-  )
+/** The running service, or a new one */
+function ensureService(): Service {
+  if (!service) {
+    const started = startService()
+    service = started
+    void started
+      .then((running) => running?.ended)
+      .then(() => {
+        if (service === started) service = undefined
+      })
+  }
+  return service
 }
 
-/** Local commands only: skips the daemon. */
-async function runAureliaLocal<T>(commandParts: string[]): Promise<T> {
-  const res = await callAurelia([...commandParts, '--json'], {
-    fullOutput: true,
-    env: { AURELIA_NO_DAEMON: '1' }
-  })
-  return parseAureliaJson<T>(res)
+/** Only with no command running, it would pause a download */
+async function endService(running: Service) {
+  const ended = (await running)?.ended
+  if (!ended) return
+  spawn(getAureliaPath(), ['daemon', 'drain'], {
+    stdio: 'ignore',
+    windowsHide: true,
+    env: { ...process.env, ...aureliaEnv }
+  }).on('error', () => undefined)
+  await withTimeout(ended, SERVICE_WAIT_MS, undefined)
+}
+
+/**
+ * Keeps the service running until the returned function is called. For jobs of
+ * several commands, Steam limits how often one can sign in.
+ */
+export function holdAurelia(): () => void {
+  users++
+  let isHeld = true
+  return () => {
+    if (!isHeld) return
+    isHeld = false
+    users--
+    if (users || !service) return
+    // A failure must not stop the commands after it
+    ending = endService(service).catch(() => undefined)
+    service = undefined
+  }
+}
+
+/** Keeps the service running until the job is done, if a command starts it */
+export async function keepAurelia<T>(job: () => Promise<T>): Promise<T> {
+  const release = holdAurelia()
+  try {
+    return await job()
+  } finally {
+    release()
+  }
+}
+
+/** The other commands only read or change files on this computer */
+function needsSteam(commandParts: string[]): boolean {
+  const [command, action] = commandParts
+  if (command === 'config') return commandParts.includes('--platform')
+  if (command === 'install') {
+    return !['list', 'pause', 'stop', 'forget'].includes(action)
+  }
+  return !['libraries', 'steam-wine', 'stop'].includes(command)
 }
 
 type AureliaPresence = 'online' | 'offline'
 
 /** Configured Steam chat presence. */
 export async function getAureliaPresence(): Promise<AureliaPresence> {
-  const result = await runAureliaLocal<{ chat_presence: AureliaPresence }>([
+  const result = await runAurelia<{ chat_presence: AureliaPresence }>([
     'config',
     'presence'
   ])
   return result.chat_presence
 }
 
-/** Saves presence; daemon reads it lazily. */
+/** Saves presence; the service reads it lazily. */
 export async function setAureliaPresence(
   presence: AureliaPresence
 ): Promise<void> {
-  await runAureliaLocal(['config', 'presence', presence])
-}
-
-/** Idle minutes, 0 off; undefined when that is not known. */
-export async function getAureliaIdleTimeout(): Promise<number | undefined> {
-  try {
-    const result = await runAureliaLocal<AureliaDaemonIdleTimeoutResponse>([
-      'config',
-      'daemon-idle-timeout'
-    ])
-    return result.daemon_idle_timeout_mins ?? 0
-  } catch (error) {
-    logWarning(
-      ['Unable to read the Aurelia daemon idle timeout', error],
-      LogPrefix.Steam
-    )
-    return undefined
-  }
-}
-
-/** Zero keeps the daemon running. */
-export async function setAureliaIdleTimeout(minutes: number): Promise<number> {
-  const value = minutes > 0 ? String(Math.round(minutes)) : 'off'
-  const result = await runAureliaLocal<AureliaDaemonIdleTimeoutResponse>([
-    'config',
-    'daemon-idle-timeout',
-    value
-  ])
-  configStore.set('aureliaIdleTimeoutSeeded', true)
-  logInfo(['Aurelia daemon idle timeout set to', value], LogPrefix.Steam)
-  return result.daemon_idle_timeout_mins ?? 0
-}
-
-/** Write Zero's default once. */
-async function seedAureliaIdleTimeout(): Promise<void> {
-  if (configStore.get('aureliaIdleTimeoutSeeded', false)) return
-  const current = await getAureliaIdleTimeout()
-  if (current === undefined) return
-  try {
-    if (current === 0) {
-      await setAureliaIdleTimeout(DEFAULT_AURELIA_IDLE_MINUTES)
-    }
-    configStore.set('aureliaIdleTimeoutSeeded', true)
-  } catch (error) {
-    logWarning(
-      ['Unable to set the Aurelia daemon idle timeout', error],
-      LogPrefix.Steam
-    )
-  }
-}
-
-/** Whether the daemon exits with Zero */
-export const getAureliaExitWithApp = () =>
-  configStore.get('aureliaExitWithHeroic', true)
-
-/** Applies from the next daemon start. */
-export function setAureliaExitWithApp(enabled: boolean): boolean {
-  configStore.set('aureliaExitWithHeroic', enabled)
-  logInfo(['Aurelia daemon exits with Zero:', String(enabled)], LogPrefix.Steam)
-  return enabled
+  await runAurelia(['config', 'presence', presence])
 }
 
 /** Whether Aurelia holds a Steam session. */
@@ -415,47 +320,19 @@ export function steamCloudPathArgs(appId: string): string[] {
   }
 }
 
-/** Daemon only once logged in. */
-function runAureliaIfSession<T>(commandParts: string[]): Promise<T> {
-  return hasAureliaSession()
-    ? runAurelia<T>(commandParts)
-    : runAureliaLocal<T>(commandParts)
-}
-
-/** Safely stop an unneeded daemon. */
-export async function stopAureliaDaemonOnExit(): Promise<void> {
-  const info = runningDaemon()
-  if (!info) return
-  // Linked daemon exits by itself
-  if (info.owner_pid === process.pid) return
-  const startedHere = info.pid === spawnedDaemonPid
-  const keep =
-    hasAureliaSession() &&
-    !getAureliaExitWithApp() &&
-    // Steam waits on --no-gui's children
-    !(isCLINoGui && startedHere)
-  if (keep) return
-
-  logInfo(
-    `Stopping the Aurelia daemon (pid ${info.pid}) on exit`,
-    LogPrefix.Steam
-  )
-  // Pipe drain; continues after exit.
-  await withTimeout(
-    runAureliaDirect(['daemon', 'drain'], { AURELIA_NO_SPAWN: '1' }),
-    DAEMON_STOP_WAIT_MS,
-    undefined
-  )
-}
-
 export async function runAureliaCommand(
   commandParts: string[],
   options: CallRunnerOptions = {}
 ): Promise<ExecResult> {
-  await ensureAureliaDaemon()
-  return callAurelia(commandParts, {
-    ...options,
-    env: { AURELIA_NO_SPAWN: '1', ...options.env }
+  return keepAurelia(async () => {
+    await ending
+    await (needsSteam(commandParts) ? ensureService() : service)
+    const { dir, bin } = getHelperBin('aurelia')
+    return callRunner(
+      commandParts,
+      { name: 'steam', logPrefix: LogPrefix.Steam, bin, dir },
+      { ...options, env: { ...aureliaEnv, ...options.env } }
+    )
   })
 }
 
@@ -617,20 +494,13 @@ export async function disableAureliaCloudSync(
   appId: string
 ): Promise<AureliaCloudSyncOff> {
   try {
-    let state = await runAurelia<AureliaCloudSyncConfigResponse>([
+    const state = await runAurelia<AureliaCloudSyncConfigResponse>([
       'config',
-      'cloud-sync'
+      'cloud-sync',
+      'off'
     ])
     if (state.enable_cloud_sync !== false) {
-      state = await runAurelia<AureliaCloudSyncConfigResponse>([
-        'config',
-        'cloud-sync',
-        'off'
-      ])
-      if (state.enable_cloud_sync !== false) {
-        throw new Error('config cloud-sync off did not apply')
-      }
-      logInfo("Turned off Aurelia's own Steam Cloud sync", LogPrefix.Steam)
+      throw new Error('config cloud-sync off did not apply')
     }
     return state.game_overrides?.[appId] ? 'game-override' : 'off'
   } catch (error) {
@@ -691,7 +561,7 @@ export async function setSteamDownloadLimit(kbit: number): Promise<number> {
 type SteamPlatformSwitchInstall = 'play' | 'switch'
 
 export async function getSteamPlatformSwitchInstall(): Promise<SteamPlatformSwitchInstall> {
-  const result = await runAureliaIfSession<{
+  const result = await runAurelia<{
     platform_switch_install: SteamPlatformSwitchInstall
   }>(['config', 'platform-switch-install'])
   return result.platform_switch_install
@@ -700,7 +570,7 @@ export async function getSteamPlatformSwitchInstall(): Promise<SteamPlatformSwit
 export async function setSteamPlatformSwitchInstall(
   mode: SteamPlatformSwitchInstall
 ): Promise<SteamPlatformSwitchInstall> {
-  const result = await runAureliaIfSession<{
+  const result = await runAurelia<{
     platform_switch_install: SteamPlatformSwitchInstall
   }>(['config', 'platform-switch-install', mode])
   logInfo(['Steam platform switch install set to', mode], LogPrefix.Steam)
@@ -710,7 +580,7 @@ export async function setSteamPlatformSwitchInstall(
 /** The in-Wine Windows Steam runtime status. */
 export async function getSteamRuntimeStatus(): Promise<SteamWindowsRuntimeStatus> {
   try {
-    const status = await runAureliaIfSession<AureliaSteamRuntimeStatus>([
+    const status = await runAurelia<AureliaSteamRuntimeStatus>([
       'steam-wine',
       'status'
     ])
