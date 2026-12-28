@@ -327,7 +327,6 @@ addHandler('installWineVersion', async (e, release) => {
   }
   const result = await installWineVersion(release, onProgress)
   notify({ title: release.version, body: messages[result] })
-  onProgress({ status: 'idle' })
 })
 
 addHandler('refreshWineVersionInfo', async (e, fetch?) => {

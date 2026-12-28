@@ -6,38 +6,22 @@ import { sendFrontendMessage } from './ipc'
 import { isSteamDeckGameMode } from 'backend/constants/environment'
 
 export function showDialogBoxModalAuto({
-  event,
   title,
   message,
   type,
   buttons
 }: {
-  event?: Electron.IpcMainInvokeEvent
   title: string
   message: string
   type: DialogType
   buttons?: Array<ButtonOptions>
 }) {
-  if (event) {
-    event.sender.send('showDialog', title, message, type, buttons)
-    return
-  }
-
   try {
     sendFrontendMessage('showDialog', title, message, type, buttons)
   } catch (error) {
+    // The window is gone
     logWarning(['showDialogBoxModalAuto:', error], LogPrefix.Backend)
-
-    const window = getMainWindow()
-    if (type === 'ERROR') {
-      dialog.showErrorBox(title, message)
-    } else if (window) {
-      void dialog.showMessageBox(window, {
-        title,
-        message,
-        buttons: buttons?.map(({ text }) => text) ?? []
-      })
-    }
+    if (type === 'ERROR') dialog.showErrorBox(title, message)
   }
 }
 

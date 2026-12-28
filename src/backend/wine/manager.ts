@@ -4,7 +4,7 @@
  */
 
 import { rm } from 'fs/promises'
-import { existsSync, mkdirSync } from 'graceful-fs'
+import { existsSync } from 'graceful-fs'
 import { logError, logInfo, LogPrefix, logWarning } from 'backend/logger'
 import {
   WineVersionInfo,
@@ -220,7 +220,6 @@ export async function installWineVersion(
   )
 
   const installDir = getInstallDir(release)
-  mkdirSync(installDir, { recursive: true })
 
   const abortController = createAbortController(release.version)
 
@@ -249,6 +248,7 @@ export async function installWineVersion(
     }
   } finally {
     deleteAbortController(release.version)
+    onProgress({ status: 'idle' })
   }
 
   if (!updateStoredRelease(release.version, updatedInfo)) return 'error'

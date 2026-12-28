@@ -14,10 +14,14 @@ import { VersionInfo, Type, WineVersionInfo } from 'common/types'
 import {
   fetchReleases,
   isCompatibleDownload,
-  getFolderSize,
-  unzipFile
+  getFolderSize
 } from './downloader_utils'
-import { axiosClient, calculateEta, downloadFile } from 'backend/utils'
+import {
+  axiosClient,
+  calculateEta,
+  downloadFile,
+  extractFiles
+} from 'backend/utils'
 import type { WineManagerStatus } from 'common/types'
 import { backendEvents } from 'backend/backend_events'
 
@@ -144,7 +148,12 @@ export async function installVersion({
       isOldMoved = true
     }
     mkdirSync(installSubDir)
-    await unzipFile({ filePath: archive, unzipDir: installSubDir, onProgress })
+    onProgress({ status: 'unzipping' })
+    const { error } = await extractFiles({
+      path: archive,
+      destination: installSubDir
+    })
+    if (error) throw new Error(error)
     abortSignal?.throwIfAborted()
   } catch (error) {
     // A failed or aborted update keeps the version which is already installed

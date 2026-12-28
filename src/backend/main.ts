@@ -714,7 +714,6 @@ addListener('clearCache', (event, showDialog) => {
 
   if (showDialog) {
     showDialogBoxModalAuto({
-      event,
       title: i18next.t('box.cache-cleared.title'),
       message: i18next.t('box.cache-cleared.message'),
       type: 'MESSAGE',
@@ -1012,7 +1011,6 @@ addHandler(
         LogPrefix.Backend
       )
       showDialogBoxModalAuto({
-        event,
         title: i18next.t('box.error.title'),
         message: i18next.t('box.error.moving', { error: message }),
         type: 'ERROR'
@@ -1040,7 +1038,6 @@ addHandler(
   ) => {
     if (runner === 'legendary' && (await isEpicServiceOffline())) {
       showDialogBoxModalAuto({
-        event,
         title: i18next.t('box.warning.title'),
         message: i18next.t('box.warning.epic.import'),
         type: 'ERROR'

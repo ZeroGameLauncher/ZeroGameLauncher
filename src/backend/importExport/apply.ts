@@ -618,9 +618,6 @@ async function applyWineMetadata(
         )
       })
       .finally(() => {
-        sendFrontendMessage('progressOfWineManager', release.version, {
-          status: 'idle'
-        })
         wineImportTracker.pending.delete(release.version)
         emitWineImportProgress()
       })

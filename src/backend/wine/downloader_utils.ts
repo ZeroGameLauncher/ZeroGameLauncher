@@ -1,8 +1,7 @@
-import { existsSync, statSync } from 'graceful-fs'
 import { spawnSync } from 'child_process'
 
-import { VersionInfo, Type, type WineManagerStatus } from 'common/types'
-import { axiosClient, extractFiles } from 'backend/utils'
+import { VersionInfo, Type } from 'common/types'
+import { axiosClient } from 'backend/utils'
 import { isMac } from 'backend/constants/environment'
 
 interface fetchProps {
@@ -132,48 +131,4 @@ export function getFolderSize(folder: string): number {
 
   // on mac we get the size in kilobytes so we need to convert it to bytes
   return isMac ? value * 1024 : value
-}
-
-interface unzipProps {
-  filePath: string
-  unzipDir: string
-  onProgress: (state: WineManagerStatus) => void
-}
-
-/**
- * Helper to unzip an archive via tar.
- *
- * @param filePath url of the file
- * @param unzipDir absolute path to the unzip directory
- * @param onProgress callback to get unzip progress
- * @returns resolves or rejects with a message
- */
-export async function unzipFile({
-  filePath,
-  unzipDir,
-  onProgress
-}: unzipProps): Promise<string> {
-  if (!existsSync(filePath)) {
-    throw new Error(`Zip file ${filePath} does not exist!`)
-  }
-  if (statSync(filePath).isDirectory()) {
-    throw new Error(`Archive path ${filePath} is not a file!`)
-  }
-  if (!existsSync(unzipDir)) {
-    throw new Error(`Install path ${unzipDir} does not exist!`)
-  }
-
-  onProgress({ status: 'unzipping' })
-  try {
-    const { error } = await extractFiles({
-      path: filePath,
-      destination: unzipDir
-    })
-    if (error !== undefined) throw new Error(error)
-  } catch (error) {
-    throw new Error(`Unzip of ${filePath} failed with:\n ${error}!`)
-  } finally {
-    onProgress({ status: 'idle' })
-  }
-  return `Succesfully unzip ${filePath} to ${unzipDir}.`
 }
