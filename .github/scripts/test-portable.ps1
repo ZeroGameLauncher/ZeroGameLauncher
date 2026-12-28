@@ -287,7 +287,7 @@ if ($Part -eq 'launch') {
   $header = @(8, 1) + (Field 2 (@(8, 1) + (Field 2 $utf8.GetBytes('ci')) + (Field 3 $nonce) + (Field 4 $tag)))
   [IO.File]::WriteAllBytes("$connect\cache\configuration\configurations.vdat", [byte[]](Field 1 ((Field 1 $header) + (Field 2 $sealed))))
   [IO.File]::WriteAllBytes("$connect\store\ci.bin", [byte[]][Security.Cryptography.ProtectedData]::Protect($key, $null, 'CurrentUser'))
-  Invoke-Interface "window.api.refreshLibrary('ubisoft')"
+  Invoke-Interface "window.api.refreshLibrary(['ubisoft'])"
   $found = "$root\tools\store_cache\ubisoft_library.json"
   if (-not (WaitFor 30 { (Test-Path $found) -and (Select-String -Quiet 'ubisoft_4711' $found) })) { Fail 'the game of Ubisoft Connect was not found' }
   if (-not (Select-String -Quiet '"Settings"' $found)) { Fail 'the ways to start the game of Ubisoft Connect were not found' }
@@ -326,7 +326,7 @@ if ($Part -eq 'launch') {
   $json = @{ installInfos = @(@{ baseInstallPath = "$game\"; dlcSubPath = '' }) } | ConvertTo-Json -Depth 4
   $body = $aes.EncryptCbc([Text.Encoding]::UTF8.GetBytes($json), [Convert]::FromHexString('84efc4b836119c20419398c3f3f2bcef'))
   [IO.File]::WriteAllBytes("$list\IS", [byte[]]::new(64) + $body)
-  Invoke-Interface "window.api.refreshLibrary('ea')"
+  Invoke-Interface "window.api.refreshLibrary(['ea'])"
   $found = "$root\tools\store_cache\ea_library.json"
   if (-not (WaitFor 30 { (Test-Path $found) -and (Select-String -Quiet 'ea_4711' $found) })) { Fail 'the game of the EA app was not found' }
   Invoke-Interface "window.api.launch({ appName: 'ea_4711', runner: 'ea' })"
