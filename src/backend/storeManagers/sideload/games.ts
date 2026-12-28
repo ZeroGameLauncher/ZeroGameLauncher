@@ -1,6 +1,5 @@
 import {
   ExecResult,
-  ExtraInfo,
   GameInfo,
   GameSettings,
   LaunchOption,
@@ -17,13 +16,13 @@ import { removeShortcuts } from '../../shortcuts/shortcuts'
 import {
   getAppSettings,
   launchGame,
-  noCloudSaves
+  noCloudSaves,
+  isNativePlatform
 } from 'backend/storeManagers/storeManagerCommon/games'
 import { Game, InstallResult } from 'common/types/game_manager'
 import { removeRecentGame } from 'backend/recent_games'
-import { isLinux, isMac, isWindows } from 'backend/constants/environment'
 import { removeNonSteamGame } from 'backend/shortcuts/nonesteamgame/nonesteamgame'
-import { getSteamScreenshotsByTitle } from 'backend/storeManagers/storeManagerCommon/steam_storefront'
+import { getSteamExtraInfo } from 'backend/storeManagers/storeManagerCommon/steam_storefront'
 
 import type LogWriter from 'backend/logger/log_writer'
 
@@ -94,25 +93,10 @@ export default class SideloadGame implements Game {
 
   isNative(): boolean {
     const platform = this.getGameInfo().install?.platform
-    if (!platform) return false
-    return (
-      platform === 'Browser' ||
-      isWindows ||
-      (isMac && platform === 'Mac') ||
-      (isLinux && platform.toLowerCase() === 'linux')
-    )
+    return platform === 'Browser' || (!!platform && isNativePlatform(platform))
   }
 
-  async getExtraInfo(): Promise<ExtraInfo> {
-    return {
-      about: { description: '', shortDescription: '' },
-      reqs: [],
-      storeUrl: '',
-      screenshots: await getSteamScreenshotsByTitle(
-        this.getGameInfo().title ?? ''
-      )
-    }
-  }
+  getExtraInfo = async () => getSteamExtraInfo(this.getGameInfo().title)
 
   private warnNotImplemented(method: string) {
     logWarning(

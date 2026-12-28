@@ -1,6 +1,12 @@
-import { readFileSync, copyFileSync, mkdirSync } from 'graceful-fs'
+import {
+  copyFileSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync
+} from 'graceful-fs'
 import { join } from 'path'
-import { DirResult, dirSync } from 'tmp'
+import { tmpdir } from 'os'
 import { app } from 'electron'
 import {
   addNonSteamGame,
@@ -37,7 +43,7 @@ jest.mock('../steamClient', () => ({
   steamClientArtworkTypes: { grid: 0, hero: 1, logo: 2, wideGrid: 3 }
 }))
 
-let tmpDir = {} as DirResult
+let tmpDir = ''
 
 function makeGameMock(
   title = 'MyGame',
@@ -50,7 +56,7 @@ function makeGameMock(
 }
 
 function prepareUserConfigDir(user: string): string {
-  const configDir = join(tmpDir.name, 'userdata', user, 'config')
+  const configDir = join(tmpDir, 'userdata', user, 'config')
   mkdirSync(configDir, { recursive: true })
   return configDir
 }
@@ -65,8 +71,8 @@ function copyTestFile(file: string, targetDir: string) {
 describe('NonSteamGame regressions', () => {
   beforeEach(() => {
     jest.restoreAllMocks()
-    tmpDir = dirSync({ unsafeCleanup: true })
-    GlobalConfig.setConfigValue('defaultSteamPath', tmpDir.name)
+    tmpDir = mkdtempSync(join(tmpdir(), 'zero-steam-'))
+    GlobalConfig.setConfigValue('defaultSteamPath', tmpDir)
     jest.spyOn(app, 'getPath').mockReturnValue('/opt/heroic/heroic')
     ;(isSteamRunning as jest.Mock).mockReturnValue(false)
     ;(isSteamClientApiAvailable as jest.Mock).mockResolvedValue(false)
@@ -76,7 +82,7 @@ describe('NonSteamGame regressions', () => {
   })
 
   afterEach(() => {
-    tmpDir.removeCallback()
+    rmSync(tmpDir, { recursive: true })
   })
 
   test('skips a corrupted shortcuts.vdf without rejecting when adding', async () => {

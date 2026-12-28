@@ -52,7 +52,7 @@ import { mkdirSync } from 'fs'
 import { configStore } from 'backend/constants/key_value_stores'
 import { epicRedistPath } from './constants'
 import { getEpicScreenshots } from '../storeManagerCommon/screenshots'
-import { isCLINoGui, isMac, isWindows } from 'backend/constants/environment'
+import { isCLINoGui, isWindows } from 'backend/constants/environment'
 import { fakeEpicExePath } from 'backend/constants/paths'
 
 import {
@@ -63,7 +63,8 @@ import {
   missingGameInfo,
   overrideExeArgs,
   prepareStoreLaunch,
-  wrapperArgs
+  wrapperArgs,
+  isNativePlatform
 } from '../storeManagerCommon/games'
 import type LogWriter from 'backend/logger/log_writer'
 
@@ -733,7 +734,7 @@ export default class LegendaryGame implements Game {
   }
 
   isNative(): boolean {
-    return isWindows || (isMac && this.getGameInfo().install.platform === 'Mac')
+    return isNativePlatform(this.getGameInfo().install.platform)
   }
 
   async forceUninstall() {

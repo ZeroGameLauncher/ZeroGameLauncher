@@ -1,7 +1,6 @@
-import { mkdirSync, writeFileSync } from 'graceful-fs'
+import { mkdirSync, mkdtempSync, writeFileSync } from 'graceful-fs'
 import * as os from 'os'
 import { join } from 'path'
-import { dirSync } from 'tmp'
 
 jest.mock('electron')
 jest.mock('backend/logger')
@@ -49,7 +48,7 @@ describe('GlobalConfig - stored default Steam path', () => {
   }
 
   beforeEach(() => {
-    home = dirSync({ unsafeCleanup: true }).name
+    home = mkdtempSync(join(os.tmpdir(), 'zero-home-'))
     mkdirSync(join(home, flatpakSteam), { recursive: true })
   })
 

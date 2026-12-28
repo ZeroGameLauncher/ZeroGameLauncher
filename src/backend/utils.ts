@@ -66,7 +66,7 @@ import {
   libraryStore as steamLibraryStore,
   extraInfoStore as steamExtraInfoStore
 } from './storeManagers/steam/electronStores'
-import * as fileSize from 'filesize'
+import { formatSize } from 'common/format'
 import { Client as discordClient } from '@xhayper/discord-rpc'
 import { showDialogBoxModalAuto } from './dialog'
 import { getMainWindow } from './main_window'
@@ -121,9 +121,7 @@ export function getGame(id: string, runner: Runner): Game {
   return libraryManagerMap[runner].getGame(id)
 }
 
-export const getFileSize = fileSize.partial({ base: 2 }) as (
-  arg: unknown
-) => string
+export const getFileSize = (bytes: number) => formatSize(bytes, 'mib')
 
 export async function getWineFromProton(
   gameSettings: GameSettings

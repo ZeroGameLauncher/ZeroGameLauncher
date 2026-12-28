@@ -83,7 +83,8 @@ import {
   missingGameInfo,
   overrideExeArgs,
   prepareStoreLaunch,
-  wrapperArgs
+  wrapperArgs,
+  isNativePlatform
 } from '../storeManagerCommon/games'
 import type LogWriter from 'backend/logger/log_writer'
 
@@ -107,7 +108,7 @@ const promptGogSaveConflict = async (
     buttons: [
       t('box.saveConflict.keepCloud'),
       t('box.saveConflict.keepLocal'),
-      t('box.saveConflict.cancel')
+      t('button.cancel')
     ],
     cancelId: 2,
     defaultId: 2
@@ -413,12 +414,7 @@ export default class GOGGame implements Game {
   }
 
   isNative(): boolean {
-    const { platform } = this.getGameInfo().install
-    return (
-      isWindows ||
-      (isMac && platform === 'osx') ||
-      (isLinux && platform === 'linux')
-    )
+    return isNativePlatform(this.getGameInfo().install.platform)
   }
 
   private useDefaultSteamRuntime() {

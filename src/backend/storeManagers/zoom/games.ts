@@ -69,7 +69,8 @@ import {
   isInstalledOnDisk,
   missingGameInfo,
   noCloudSaves,
-  prepareStoreLaunch
+  prepareStoreLaunch,
+  isNativePlatform
 } from '../storeManagerCommon/games'
 import type LogWriter from 'backend/logger/log_writer'
 import {
@@ -512,12 +513,7 @@ export default class ZoomGame implements Game {
   }
 
   isNative(): boolean {
-    const { platform } = this.getGameInfo().install
-    return (
-      isWindows ||
-      (isMac && platform === 'osx') ||
-      (isLinux && platform === 'linux')
-    )
+    return isNativePlatform(this.getGameInfo().install.platform)
   }
 
   async launch(

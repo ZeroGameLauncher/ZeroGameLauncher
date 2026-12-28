@@ -44,9 +44,10 @@ import {
   isInstalledOnDisk,
   launchGame,
   noCloudSaves,
-  missingGameInfo
+  missingGameInfo,
+  isNativePlatform
 } from 'backend/storeManagers/storeManagerCommon/games'
-import { isLinux, isMac, isWindows } from 'backend/constants/environment'
+import { isWindows } from 'backend/constants/environment'
 import { getMainWindow } from 'backend/main_window'
 import { addShortcuts, removeShortcuts } from 'backend/shortcuts/shortcuts'
 import { removeNonSteamGame } from 'backend/shortcuts/nonesteamgame/nonesteamgame'
@@ -565,9 +566,7 @@ export default class ItchioGame implements Game {
 
   isNative(): boolean {
     const platform = getItchioLibraryGameInfo(this.appName)?.install?.platform
-    if (!platform) return false
-    const key = butlerdPlatformKey(platform)
-    return isWindows || (isMac && key === 'osx') || (isLinux && key === 'linux')
+    return !!platform && isNativePlatform(platform)
   }
 
   // itch.io is DRM-free, so we skip butlerd's Launch RPC (which insists

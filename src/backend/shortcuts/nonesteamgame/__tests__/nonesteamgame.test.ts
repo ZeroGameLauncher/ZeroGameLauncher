@@ -1,6 +1,12 @@
-import { readFileSync, copyFileSync, mkdirSync } from 'graceful-fs'
+import {
+  copyFileSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync
+} from 'graceful-fs'
 import { join } from 'path'
-import { DirResult, dirSync } from 'tmp'
+import { tmpdir } from 'os'
 import { addNonSteamGame, removeNonSteamGame } from '../nonesteamgame'
 import { showDialogBoxModalAuto } from 'backend/dialog'
 import { GlobalConfig } from 'backend/config'
@@ -17,7 +23,7 @@ jest.mock('../steamProcess', () => ({
   isSteamRunning: jest.fn().mockReturnValue(false)
 }))
 
-let tmpDir = {} as DirResult
+let tmpDir = ''
 
 function makeGameMock(title = 'MyGame', id = 'Game'): Game {
   return {
@@ -26,7 +32,7 @@ function makeGameMock(title = 'MyGame', id = 'Game'): Game {
 }
 
 function userFile(user = 'steam_user') {
-  const dir = join(tmpDir.name, 'userdata', user, 'config')
+  const dir = join(tmpDir, 'userdata', user, 'config')
   mkdirSync(dir, { recursive: true })
   return join(dir, 'shortcuts.vdf')
 }
@@ -53,13 +59,13 @@ const expectLogged = (log: unknown, ...messages: string[]) => {
 
 describe('NonSteamGame', () => {
   beforeEach(() => {
-    tmpDir = dirSync({ unsafeCleanup: true })
-    GlobalConfig.setConfigValue('defaultSteamPath', `'${tmpDir.name}'`)
+    tmpDir = mkdtempSync(join(tmpdir(), 'zero-steam-'))
+    GlobalConfig.setConfigValue('defaultSteamPath', `'${tmpDir}'`)
     userFile()
   })
 
   afterEach(() => {
-    tmpDir.removeCallback()
+    rmSync(tmpDir, { recursive: true })
   })
 
   test('does not touch shortcuts with the same title from other tools', async () => {

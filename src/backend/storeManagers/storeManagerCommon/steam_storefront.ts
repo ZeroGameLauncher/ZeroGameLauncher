@@ -1,4 +1,4 @@
-import { GameScreenshot } from 'common/types'
+import { ExtraInfo, GameScreenshot } from 'common/types'
 import { axiosClient } from 'backend/utils'
 import CacheStore from 'backend/cache'
 import { logWarning, LogPrefix } from 'backend/logger'
@@ -96,3 +96,11 @@ export async function getSteamScreenshotsByTitle(
 
   return screenshots
 }
+
+/** For stores which know nothing about a game but its title */
+export const getSteamExtraInfo = async (title = ''): Promise<ExtraInfo> => ({
+  about: { description: '', shortDescription: '' },
+  reqs: [],
+  storeUrl: '',
+  screenshots: await getSteamScreenshotsByTitle(title)
+})

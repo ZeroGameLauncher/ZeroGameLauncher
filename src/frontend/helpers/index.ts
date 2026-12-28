@@ -5,14 +5,12 @@ import type {
   CloudSyncResult
 } from 'common/types'
 
-import * as fileSize from 'filesize'
+import { formatSize } from 'common/format'
 
-const formatSize = fileSize.partial({ base: 2 }) as (arg: unknown) => string
-// filesize throws on NaN/undefined, which would crash the whole page, so
-// render nothing for missing or invalid sizes instead
+/** Nothing for missing or invalid sizes */
 export const size = (arg: unknown) =>
   arg != null && arg !== '' && Number.isFinite(Number(arg))
-    ? formatSize(arg)
+    ? formatSize(Number(arg), 'mib')
     : ''
 
 export const syncSaves = async (

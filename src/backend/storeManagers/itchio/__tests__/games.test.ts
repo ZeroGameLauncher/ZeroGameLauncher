@@ -77,7 +77,8 @@ jest.mock('backend/shortcuts/nonesteamgame/nonesteamgame', () => ({
   removeNonSteamGame: async () => true
 }))
 jest.mock('backend/storeManagers/storeManagerCommon/games', () => ({
-  execFailure: (error: string) => ({ stdout: '', stderr: error, error })
+  execFailure: (error: string) => ({ stdout: '', stderr: error, error }),
+  isNativePlatform: () => true
 }))
 jest.mock('backend/logger', () => ({
   createGameLogWriter: async () => ({

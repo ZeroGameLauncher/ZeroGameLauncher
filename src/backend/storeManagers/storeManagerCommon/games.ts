@@ -109,6 +109,12 @@ export function findGameInfo(
   return game && install ? { ...game, install, is_installed: true } : game
 }
 
+/** Whether games for the platform run here without Wine */
+export const isNativePlatform = (platform = '') =>
+  isWindows ||
+  (isMac && ['osx', 'mac'].includes(platform.toLowerCase())) ||
+  (isLinux && platform.toLowerCase() === 'linux')
+
 export const isInstalledOnDisk = ({ is_installed, install }: GameInfo) =>
   Boolean(
     is_installed && install.install_path && existsSync(install.install_path)

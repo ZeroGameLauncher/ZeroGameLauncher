@@ -4,7 +4,7 @@ import { isSteamDeckGameMode } from 'backend/constants/environment'
 import { genericSpawnWrapper } from '../processes'
 import { readFile } from 'fs/promises'
 import process from 'process'
-import { filesize } from 'filesize'
+import { formatSize } from 'common/format'
 import { commit } from 'common/build'
 import { getGpuInfo } from './gpu'
 import type { HelperName } from 'common/types'
@@ -35,7 +35,7 @@ function getSteamDeckInfo(cpus: CpuInfo[], gpus: GPUInfo[]): SteamDeckInfo {
   }
 }
 
-async function getMemoryInfo_linux(): Promise<PartialMemoryInfo> {
+async function getMemoryInfo_linux(): Promise<SystemInformation['memory']> {
   const meminfo = await readFile('/proc/meminfo', 'utf-8')
 
   const valueOf = (key: string) =>
@@ -75,7 +75,7 @@ async function getActiveAndWiredPages(): Promise<{
   }
 }
 
-async function getMemoryInfo_macos(): Promise<PartialMemoryInfo> {
+async function getMemoryInfo_macos(): Promise<SystemInformation['memory']> {
   const total = os.totalmem()
 
   const pageSize = await getPageSize()
@@ -85,7 +85,7 @@ async function getMemoryInfo_macos(): Promise<PartialMemoryInfo> {
   return { total, used }
 }
 
-function getMemoryInfo_windows(): PartialMemoryInfo {
+function getMemoryInfo_windows(): SystemInformation['memory'] {
   const { total, free } = process.getSystemMemoryInfo()
   return {
     total: total * 1024,
@@ -93,12 +93,7 @@ function getMemoryInfo_windows(): PartialMemoryInfo {
   }
 }
 
-type PartialMemoryInfo = Omit<
-  SystemInformation['memory'],
-  'totalFormatted' | 'usedFormatted'
->
-
-async function getMemoryInfo(): Promise<PartialMemoryInfo> {
+async function getMemoryInfo(): Promise<SystemInformation['memory']> {
   switch (process.platform) {
     case 'linux':
       return getMemoryInfo_linux()
@@ -182,8 +177,6 @@ export interface SystemInformation {
   memory: {
     used: number
     total: number
-    usedFormatted: string
-    totalFormatted: string
   }
   GPUs: GPUInfo[]
   OS: {
@@ -241,12 +234,7 @@ async function readSystemInfo(): Promise<SystemInformation> {
       //        physical CPU installed, but I'd say that's rather unlikely
       cores: cpus.length
     },
-    memory: {
-      total: memory.total,
-      used: memory.used,
-      totalFormatted: filesize(memory.total, { base: 2 }),
-      usedFormatted: filesize(memory.used, { base: 2 })
-    },
+    memory,
     GPUs: gpus,
     OS: {
       platform: process.platform,
@@ -270,7 +258,7 @@ export async function formatSystemInfo(
   info: SystemInformation
 ): Promise<string> {
   return `CPU: ${info.CPU.cores}x ${info.CPU.model}
-Memory: ${filesize(info.memory.total)} (used: ${filesize(info.memory.used)})
+Memory: ${formatSize(info.memory.total, 'mib')} (used: ${formatSize(info.memory.used, 'mib')})
 GPUs:
 ${info.GPUs.map(
   (gpu, index) => `  GPU ${index}:

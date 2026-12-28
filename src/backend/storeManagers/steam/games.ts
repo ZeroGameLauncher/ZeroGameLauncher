@@ -1496,7 +1496,7 @@ export default class SteamGame implements Game {
       buttons: [
         t('box.steam.cloudConflict.keepCloud'),
         t('box.steam.cloudConflict.keepLocal'),
-        t('box.cancel')
+        t('button.cancel')
       ],
       cancelId: 2,
       defaultId: 0

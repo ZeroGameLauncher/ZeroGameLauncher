@@ -1,11 +1,6 @@
 import { shell } from 'electron'
 import { existsSync } from 'graceful-fs'
-import type {
-  ExecResult,
-  ExtraInfo,
-  GameInfo,
-  LaunchOption
-} from 'common/types'
+import type { ExecResult, GameInfo, LaunchOption } from 'common/types'
 import type { Game, InstallResult } from 'common/types/game_manager'
 import type { ExternalRunner } from 'common/utils'
 import type LogWriter from 'backend/logger/log_writer'
@@ -20,7 +15,7 @@ import {
   noCloudSaves,
   prepareStoreLaunch
 } from 'backend/storeManagers/storeManagerCommon/games'
-import { getSteamScreenshotsByTitle } from 'backend/storeManagers/storeManagerCommon/steam_storefront'
+import { getSteamExtraInfo } from 'backend/storeManagers/storeManagerCommon/steam_storefront'
 import { sendGameStatusUpdate } from 'backend/utils'
 import {
   callAbortController,
@@ -59,16 +54,7 @@ export default class ExternalGame implements Game {
     return !!install?.install_path && existsSync(install.install_path)
   }
 
-  async getExtraInfo(): Promise<ExtraInfo> {
-    return {
-      about: { description: '', shortDescription: '' },
-      reqs: [],
-      storeUrl: '',
-      screenshots: await getSteamScreenshotsByTitle(
-        this.getGameInfo().title ?? ''
-      )
-    }
-  }
+  getExtraInfo = async () => getSteamExtraInfo(this.getGameInfo().title)
 
   async launch(
     logWriter: LogWriter,

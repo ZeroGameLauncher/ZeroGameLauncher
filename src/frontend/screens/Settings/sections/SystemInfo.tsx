@@ -14,6 +14,7 @@ import { built, commit } from 'common/build'
 import { COPYRIGHT, REPO_URL } from 'common/utils'
 import { Link } from 'frontend/components/UI/basics'
 import ZeroIcon from 'frontend/components/UI/ZeroIcon'
+import { size } from 'frontend/helpers'
 import { useAwaited } from 'frontend/hooks'
 import SteamDeckLogo from 'frontend/assets/steam-deck-logo.svg?react'
 
@@ -91,7 +92,7 @@ function GPUCard({ gpu, gpuNumber, showNumber }: GPUCardProps) {
 }
 
 function MemoryProgress({ memory }: { memory: SystemInformation['memory'] }) {
-  const { total, used, totalFormatted, usedFormatted } = memory
+  const { total, used } = memory
   const { t } = useTranslation()
 
   const memoryUsedInPercent = (used / total) * 100
@@ -100,8 +101,8 @@ function MemoryProgress({ memory }: { memory: SystemInformation['memory'] }) {
     <SpecCard title={t('settings.systemInformation.memory')}>
       <span className="SpecCard__value">
         {t('settings.systemInformation.memoryUsage', {
-          usedGib: usedFormatted,
-          totalGib: totalFormatted
+          usedGib: size(used),
+          totalGib: size(total)
         })}
       </span>
       <ProgressBar value={memoryUsedInPercent} tone="success" />
