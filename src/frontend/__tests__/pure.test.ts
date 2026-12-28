@@ -747,7 +747,7 @@ describe('games settings search entries', () => {
     )
     expect(linuxEntries).toContainEqual(
       expect.objectContaining({
-        id: 'esyncToggle',
+        id: 'enableEsync',
         tab: 'games_settings',
         panel: 'legacy',
         title: 'Enable Esync (legacy)'
@@ -778,7 +778,7 @@ describe('games settings search entries', () => {
     )
     expect(macEntries).toContainEqual(
       expect.objectContaining({
-        id: 'msyncToggle',
+        id: 'enableMsync',
         tab: 'games_settings',
         panel: 'wine',
         title: 'Enable Msync'

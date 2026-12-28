@@ -18,8 +18,7 @@ import { TextWithProgress } from 'frontend/components/UI/basics'
 import { syncSaves } from 'frontend/helpers'
 import { useSetting } from 'frontend/hooks'
 import ContextProvider from 'frontend/state/ContextProvider'
-import SettingsContext from '../SettingsContext'
-import { defaultWineVersion } from '../util'
+import SettingsContext, { defaultWineVersion } from '../SettingsContext'
 import SaveBackups from './SaveBackups'
 import {
   SteamCloudSyncPanel,

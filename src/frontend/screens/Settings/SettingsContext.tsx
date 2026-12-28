@@ -1,6 +1,13 @@
 import React from 'react'
+import type { WineInstallation } from 'common/types'
 
 import { SettingsContextType } from 'frontend/types'
+
+export const defaultWineVersion: WineInstallation = {
+  bin: '/usr/bin/wine',
+  name: 'Wine Default',
+  type: 'wine'
+}
 
 const initialContext: SettingsContextType = {
   getSetting: (key, fallback) => fallback,

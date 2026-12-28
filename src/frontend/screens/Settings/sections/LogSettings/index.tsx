@@ -76,10 +76,6 @@ export default function LogSettings() {
     }
   }, [showLogOf])
 
-  function showLogFileInFolder() {
-    window.api.showLogFileInFolder(showLogOf)
-  }
-
   const getLogName = () => {
     const { appName, runner } = showLogOf
     if (appName) {
@@ -110,22 +106,22 @@ export default function LogSettings() {
     }
   }
 
-  const logFilesToShow = useMemo<{ title: string; args: GetLogFileArgs }[]>(
+  const logFilesToShow = useMemo<
+    { title: string; args: GetLogFileArgs; show?: boolean }[]
+  >(
     () => [
       { title: 'Zero', args: {} },
       { title: 'Epic/Legendary', args: { runner: 'legendary' } },
       { title: 'GOG', args: { runner: 'gog' } },
       { title: 'Amazon/Nile', args: { runner: 'nile' } },
       { title: 'Humble Bundle', args: { runner: 'humble-bundle' } },
-      ...(zoom.username
-        ? [{ title: 'Zoom', args: { runner: 'zoom' } as const }]
-        : []),
-      ...(itchio.username
-        ? [{ title: 'itch.io', args: { runner: 'itchio' } as const }]
-        : []),
-      ...(steam.enabled
-        ? [{ title: 'Steam/Aurelia', args: { runner: 'steam' } as const }]
-        : []),
+      { title: 'Zoom', args: { runner: 'zoom' }, show: !!zoom.username },
+      { title: 'itch.io', args: { runner: 'itchio' }, show: !!itchio.username },
+      {
+        title: 'Steam/Aurelia',
+        args: { runner: 'steam' },
+        show: steam.enabled
+      },
       ...installedGames.map(({ app_name, runner, title, overrides }) => ({
         title: overrides?.title || title,
         args: { appName: app_name, runner }
@@ -147,7 +143,8 @@ export default function LogSettings() {
       >
         {isInSettingsMenu && (
           <span className="log-buttongroup">
-            {logFilesToShow.map(({ title, args }, i) => {
+            {logFilesToShow.map(({ title, args, show = true }, i) => {
+              if (!show) return null
               const isSelected =
                 args.appName === showLogOf.appName &&
                 args.runner === showLogOf.runner
@@ -187,8 +184,7 @@ export default function LogSettings() {
             <Button
               variant="ghost"
               icon={<Icon glyph={FolderOpen} size="md" />}
-              onClick={showLogFileInFolder}
-              title={t('setting.log.show-in-folder')}
+              onClick={() => window.api.showLogFileInFolder(showLogOf)}
             >
               {t('setting.log.show-in-folder')}
             </Button>
@@ -201,7 +197,6 @@ export default function LogSettings() {
                   name: getLogName()
                 })
               }}
-              title={t('setting.log.upload.button')}
             >
               {t('setting.log.upload.button')}
             </Button>
@@ -209,7 +204,6 @@ export default function LogSettings() {
               variant="ghost"
               icon={<MessageCircle />}
               onClick={() => window.api.openExternalUrl(NEW_ISSUE_URL)}
-              title={t('error.report-issue')}
             >
               {t('error.report-issue')}
             </Button>
@@ -222,7 +216,6 @@ export default function LogSettings() {
             onClick={() =>
               useGlobalState.setState({ showUploadedLogFileList: true })
             }
-            title={t('setting.log.show-uploads')}
           >
             {t('setting.log.show-uploads')}
           </Button>

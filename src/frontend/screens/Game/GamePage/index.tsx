@@ -544,12 +544,7 @@ function GamePageContent({
           <div className="gamePage__scrim" />
 
           <div className="gamePage__scroller">
-            <BackButton
-              className="gamePage__back"
-              to={backRoute}
-              label={t('button.backToLibrary')}
-              iconOnly
-            />
+            <BackButton to={backRoute} label={t('button.backToLibrary')} />
 
             <div className="gamePage__content">
               {runner === 'steam' && (

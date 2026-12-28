@@ -14,11 +14,6 @@ const GUIDE = 'https://www.easy.ac/support/articles#linux-setup'
 function FortniteLinuxCopy() {
   const { t } = useTranslation()
 
-  const onGuideClick = (event: MouseEvent) => {
-    event.preventDefault()
-    createNewWindow(GUIDE)
-  }
-
   return (
     <>
       <span className="fortniteLinuxCopy__body">
@@ -30,14 +25,7 @@ function FortniteLinuxCopy() {
       <span className="fortniteLinuxCopy__trackerNote">
         {t('anticheat.fortnite_linux.tracker_note')}
       </span>
-      <Link
-        external
-        href={GUIDE}
-        className="fortniteLinuxCopy__guide"
-        onClick={onGuideClick}
-      >
-        {t('anticheat.fortnite_linux.guide')}
-      </Link>
+      <Link href={GUIDE}>{t('anticheat.fortnite_linux.guide')}</Link>
     </>
   )
 }

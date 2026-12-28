@@ -100,10 +100,10 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     ['setting.disable-tracking', 'disableGameTracking', 'win32'],
     ['setting.disablePlaytimeSync', 'disablePlaytimeSync'],
     ['setting.backupSaves', 'backupSaves'],
-    ['setting.adddesktopshortcuts', 'shortcutsToDesktop', 'linux', 'win32'],
-    ['setting.addgamestostartmenu', 'shortcutsToMenu', 'linux', 'win32'],
-    ['setting.addgamestoapplications', 'shortcutsToMenu', 'darwin'],
-    ['setting.addgamestosteam', 'shortcutsToSteam']
+    ['setting.adddesktopshortcuts', 'addDesktopShortcuts', 'linux', 'win32'],
+    ['setting.addgamestostartmenu', 'addStartMenuShortcuts', 'linux', 'win32'],
+    ['setting.addgamestoapplications', 'addStartMenuShortcuts', 'darwin'],
+    ['setting.addgamestosteam', 'addSteamShortcuts']
   ),
   ...section(
     'general',
@@ -229,7 +229,7 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     ['setting.disableDiscounts', 'disableDiscounts'],
     [
       'setting.allow_installation_broken_anticheat.label',
-      'disableAnticheatCheck'
+      'allowInstallationBrokenAnticheat'
     ],
     ['setting.hide-window-on-protocol-launch', 'hideWindowOnProtocolLaunch']
   ),
@@ -271,9 +271,9 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     'games_settings',
     'settings.section.graphics',
     'wine',
-    ['setting.autodxvk', 'autodxvk', 'linux', 'darwin'],
-    ['setting.autodxvknvapi', 'autodxvknvapi', 'linux'],
-    ['setting.autovkd3d', 'autovkd3d', 'linux'],
+    ['setting.autodxvk', 'autoInstallDxvk', 'linux', 'darwin'],
+    ['setting.autodxvknvapi', 'autoInstallDxvkNvapi', 'linux'],
+    ['setting.autovkd3d', 'autoInstallVkd3d', 'linux'],
     ['setting.nvapiMode.label', 'nvapiMode', 'linux'],
     ['setting.fsr4Upgrade', 'fsr4Upgrade', 'linux'],
     ['setting.dlssUpgrade', 'dlssUpgrade', 'linux'],
@@ -285,28 +285,28 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     'games_settings',
     'settings.section.winePerformance',
     'wine',
-    ['setting.fsync', 'fsyncToggle', 'linux'],
+    ['setting.fsync', 'enableFsync', 'linux'],
     ['setting.disableNTSync', 'disableNTSync', 'linux'],
-    ['setting.wineWayland', 'wineWaylandToggle', 'linux'],
-    ['setting.WoW64', 'WoW64Toggle', 'linux'],
-    ['setting.msync', 'msyncToggle', 'darwin'],
-    ['setting.advertiseAvxForRosetta', 'advertiseAvxForRosettaToggle', 'darwin']
+    ['setting.wineWayland', 'enableWineWayland', 'linux'],
+    ['setting.WoW64', 'enableWoW64', 'linux'],
+    ['setting.msync', 'enableMsync', 'darwin'],
+    ['setting.advertiseAvxForRosetta', 'advertiseAvxForRosetta', 'darwin']
   ),
   ...section(
     'games_settings',
     'settings.section.performance',
     'other',
-    ['setting.showfps', 'showFPS', 'linux'],
-    ['setting.showMetalOverlay', 'showFPS', 'darwin'],
-    ['setting.mangohud', 'mongohud', 'linux'],
-    ['setting.gamemode', 'gamemode', 'linux'],
+    ['setting.showfps', 'showFps', 'linux'],
+    ['setting.showMetalOverlay', 'showFps', 'darwin'],
+    ['setting.mangohud', 'showMangohud', 'linux'],
+    ['setting.gamemode', 'useGameMode', 'linux'],
     ['setting.nvidiaprime.description', 'nvidiaPrime', 'linux']
   ),
   ...section(
     'games_settings',
     'settings.section.runtimes',
     'other',
-    ['setting.preferSystemLibs', 'systemLibsToggle', 'linux'],
+    ['setting.preferSystemLibs', 'preferSystemLibs', 'linux'],
     ['setting.steamRuntime.defaultLabel', 'steamruntime', 'linux']
   ),
   ...section('games_settings', 'settings.section.launch', 'advanced', [
@@ -356,7 +356,7 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     'games_settings',
     'settings.section.gamescopeUpscaling',
     'gamescope',
-    ['setting.gamescope.enableUpscaling', 'gamescopeUpscaleToggle', 'linux'],
+    ['setting.gamescope.enableUpscaling', 'enableUpscaling', 'linux'],
     ['options.gamescope.upscaleMethod', 'upscaleMethod', 'linux'],
     ['options.gamescope.gameWidth', 'gameWidth', 'linux'],
     ['options.gamescope.gameHeight', 'gameHeight', 'linux'],
@@ -368,7 +368,7 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     'games_settings',
     'settings.section.gamescopeLimiter',
     'gamescope',
-    ['setting.gamescope.enableLimiter', 'gamescopeLimiterToggle', 'linux'],
+    ['setting.gamescope.enableLimiter', 'enableLimiter', 'linux'],
     ['options.gamescope.fpsLimiter', 'fpsLimiter', 'linux'],
     ['options.gamescope.fpsLimiterNoFocus', 'fpsLimiterNoFocus', 'linux']
   ),
@@ -378,15 +378,11 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     'gamescope',
     [
       'setting.gamescope.enableForceGrabCursor',
-      'gamescopeForceGrabCursorToggle',
+      'enableForceGrabCursor',
       'linux'
     ],
-    ['setting.gamescope.enableHDR', 'gamescopeHDRToggle', 'linux'],
-    [
-      'setting.gamescope.enableAdaptiveSync',
-      'gamescopeAdaptiveSyncToggle',
-      'linux'
-    ]
+    ['setting.gamescope.enableHDR', 'enableHDR', 'linux'],
+    ['setting.gamescope.enableAdaptiveSync', 'enableAdaptiveSync', 'linux']
   ),
   ...section(
     'games_settings',
@@ -396,7 +392,7 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
   ),
   ...section('games_settings', 'settings.section.legacySync', 'legacy', [
     'setting.esync',
-    'esyncToggle',
+    'enableEsync',
     'linux'
   ]),
   ...section(

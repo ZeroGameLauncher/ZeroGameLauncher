@@ -11,8 +11,7 @@ import {
   SelectField,
   SvgButton
 } from 'frontend/components/UI'
-import SettingsContext from '../SettingsContext'
-import { defaultWineVersion } from '../util'
+import SettingsContext, { defaultWineVersion } from '../SettingsContext'
 import { steamCompatdataPrefix } from 'common/steamPrefix'
 import { type SteamRuntimeName } from 'common/types'
 import { Tooltip } from 'frontend/components/UI/basics'

@@ -192,10 +192,10 @@ function VersionModal({
         </ModalHeader>
         <ModalContent>
           <p role="status">{status}</p>
-          <ExternalLink href={`${REPO_URL}#update`} external>
+          <ExternalLink href={`${REPO_URL}#update`}>
             {t('app-update.manual')}
           </ExternalLink>
-          <ExternalLink href={`${REPO_URL}/releases/tag/v${version}`} external>
+          <ExternalLink href={`${REPO_URL}/releases/tag/v${version}`}>
             {t('changelog.view_full')}
           </ExternalLink>
         </ModalContent>

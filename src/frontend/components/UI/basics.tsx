@@ -14,7 +14,6 @@ import React, {
   ReactNode,
   FocusEvent as ReactFocusEvent,
   MouseEvent as ReactMouseEvent,
-  AnchorHTMLAttributes,
   CSSProperties,
   useEffect,
   useId,
@@ -212,61 +211,26 @@ export function SvgButton({
   )
 }
 
-interface LinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
-  children: ReactNode
-  external?: boolean
-  className?: string
-}
-
+/** Opens in a window of its own */
 export function Link({
-  children,
-  external = false,
-  className,
-  target,
-  rel,
-  ...rest
-}: LinkProps) {
+  href,
+  children
+}: {
+  href: string
+  children: ReactNode
+}) {
   return (
-    <a
-      className={classNames('Link', className)}
-      target={target ?? (external ? '_blank' : undefined)}
-      rel={rel ?? (external ? 'noreferrer' : undefined)}
-      {...rest}
-    >
+    <a className="Link" href={href} target="_blank" rel="noreferrer">
       <span className="Link__label">{children}</span>
-      {external && (
-        <Icon glyph={ExternalLink} size="sm" className="Link__icon" />
-      )}
+      <Icon glyph={ExternalLink} size="sm" className="Link__icon" />
     </a>
   )
 }
 
-interface BackButtonProps {
-  to: string
-  label: string
-  iconOnly?: boolean
-  className?: string
-}
-
-export function BackButton({
-  to,
-  label,
-  iconOnly = false,
-  className
-}: BackButtonProps) {
+export function BackButton({ to, label }: { to: string; label: string }) {
   return (
-    <NavLink
-      to={to}
-      title={label}
-      aria-label={iconOnly ? label : undefined}
-      className={classNames(
-        'BackButton',
-        { 'BackButton--iconOnly': iconOnly },
-        className
-      )}
-    >
+    <NavLink to={to} title={label} aria-label={label} className="BackButton">
       <Icon glyph={ArrowLeft} size="md" />
-      {!iconOnly && <span>{label}</span>}
     </NavLink>
   )
 }

@@ -72,10 +72,9 @@ import {
   Wine as WineIcon
 } from 'lucide-react'
 import ContextProvider from 'frontend/state/ContextProvider'
-import SettingsContext from '../SettingsContext'
+import SettingsContext, { defaultWineVersion } from '../SettingsContext'
 import { useSetting } from 'frontend/hooks'
 import { useSteamLaunchTargets } from 'frontend/hooks/launchOptions'
-import { defaultWineVersion } from '../util'
 import EditGame from 'frontend/components/UI/EditGame'
 import useGlobalState from 'frontend/state/GlobalStateV2'
 import CategorySettings from './CategorySettings'

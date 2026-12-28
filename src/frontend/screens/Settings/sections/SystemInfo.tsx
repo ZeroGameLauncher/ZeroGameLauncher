@@ -160,7 +160,7 @@ function AboutZero({ software }: SoftwareProps) {
     rows.push(
       [
         t('settings.about.commit'),
-        <Link key="commit" href={`${REPO_URL}/commit/${commit}`} external>
+        <Link key="commit" href={`${REPO_URL}/commit/${commit}`}>
           {commit}
         </Link>
       ],
@@ -172,7 +172,7 @@ function AboutZero({ software }: SoftwareProps) {
     [t('settings.about.license'), 'GPL-3.0'],
     [
       t('settings.about.source'),
-      <Link key="source" href={REPO_URL} external>
+      <Link key="source" href={REPO_URL}>
         GitHub
       </Link>
     ]
@@ -241,7 +241,7 @@ function Tools({ software }: SoftwareProps) {
     <SpecCard title={t('settings.about.tools')}>
       <Rows
         rows={tools.map(([name, version, usedFor, url]) => [
-          <Link key={name} href={url} external>
+          <Link key={name} href={url}>
             {name}
           </Link>,
           `${version} (${usedFor})`

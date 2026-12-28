@@ -78,14 +78,9 @@ function Settings() {
   const appName = 'default'
   const isLogSettings = type === 'log'
   const isSystemInfo = type === 'systeminfo'
-  const showSettingsSearch = [
-    'general',
-    'accessibility',
-    'gamepad',
-    'runners',
-    'advanced',
-    'games_settings'
-  ].includes(type)
+  const showSettingsSearch = !['systeminfo', 'log', 'importexport'].includes(
+    type
+  )
 
   const contextValues = useSettingsContext({ appName })
   const currentConfig = contextValues?.config

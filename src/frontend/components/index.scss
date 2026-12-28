@@ -2477,30 +2477,22 @@ body.gamepad-active
 }
 
 .BackButton {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
   display: inline-flex;
   align-items: center;
-  gap: var(--space-sm-fixed);
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
   height: 44px;
-  padding: 0 var(--space-lg-fixed);
   border-radius: var(--radius-sm);
   background: var(--background-darker);
   color: var(--text-default);
-  font-family: var(--primary-font-family);
-  font-size: var(--button-md);
-  font-weight: var(--semibold);
-  text-decoration: none;
-  white-space: nowrap;
   box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.8);
   transition:
     background-color 150ms ease,
     color 150ms ease;
-}
-
-.BackButton--iconOnly {
-  justify-content: center;
-  width: 44px;
-  padding: 0;
-  flex-shrink: 0;
 }
 
 .BackButton:hover,
@@ -4774,7 +4766,7 @@ body.isRTL .dropdownContainer .dropdown {
   color: var(--text-neutral-muted);
 }
 
-.fortniteLinuxCopy__guide {
+.fortniteLinuxCopy__trackerNote + .Link {
   margin-top: var(--space-xs);
 }
 

@@ -110,6 +110,7 @@ const Gamescope = () => {
       | 'enableHDR'
       | 'enableAdaptiveSync'
   ) => ({
+    htmlId: key,
     value: gamescope[key] || false,
     handleChange: () => update({ [key]: !gamescope[key] })
   })
@@ -169,7 +170,6 @@ const Gamescope = () => {
         title={t('settings.section.gamescopeUpscaling')}
       >
         <ToggleSwitch
-          htmlId="gamescopeUpscaleToggle"
           {...flag('enableUpscaling')}
           handleChange={toggleUpscaling}
           title={t('setting.gamescope.enableUpscaling')}
@@ -260,7 +260,6 @@ const Gamescope = () => {
         title={t('settings.section.gamescopeLimiter')}
       >
         <ToggleSwitch
-          htmlId="gamescopeLimiterToggle"
           {...flag('enableLimiter')}
           title={t('setting.gamescope.enableLimiter')}
           description={t('setting.gamescope.enableLimiter-description')}
@@ -286,19 +285,16 @@ const Gamescope = () => {
         title={t('settings.section.gamescopeDisplay')}
       >
         <ToggleSwitch
-          htmlId="gamescopeForceGrabCursorToggle"
           {...flag('enableForceGrabCursor')}
           title={t('setting.gamescope.enableForceGrabCursor')}
           info={t('help.gamescope.forceGrabCursor')}
         />
         <ToggleSwitch
-          htmlId="gamescopeHDRToggle"
           {...flag('enableHDR')}
           title={t('setting.gamescope.enableHDR')}
           info={t('help.gamescope.hdr')}
         />
         <ToggleSwitch
-          htmlId="gamescopeAdaptiveSyncToggle"
           {...flag('enableAdaptiveSync')}
           title={t('setting.gamescope.enableAdaptiveSync')}
           info={t('help.gamescope.adaptiveSync')}

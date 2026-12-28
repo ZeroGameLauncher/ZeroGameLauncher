@@ -25,8 +25,7 @@ import { useSetting } from 'frontend/hooks'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { useDisplayUnits } from 'frontend/state/DisplayUnits'
 import { ContextType } from 'frontend/types'
-import SettingsContext from '../SettingsContext'
-import { defaultWineVersion } from '../util'
+import SettingsContext, { defaultWineVersion } from '../SettingsContext'
 
 // The settings which are on or off
 type Flag = {
@@ -84,7 +83,6 @@ interface Options {
 
 const toggle = (
   flag: Flag,
-  htmlId: string,
   texts: (t: TFunction, state: State) => Texts,
   options: Options = {}
 ) =>
@@ -146,7 +144,7 @@ const toggle = (
     return (
       <>
         <ToggleSwitch
-          htmlId={htmlId}
+          htmlId={flag}
           value={!isOff && value}
           handleChange={handleChange}
           title={(busy && busyTitle) || title}
@@ -172,7 +170,6 @@ const withoutTray = ({ isOn }: State) => isOn('noTrayIcon')
 
 export const AutoUpdateGames = toggle(
   'autoUpdateGames',
-  'autoUpdateGames',
   (t) => ({
     title: t('setting.autoUpdateGames'),
     description: t('setting.autoUpdateGames-description')
@@ -181,7 +178,6 @@ export const AutoUpdateGames = toggle(
 )
 
 export const UseFramelessWindow = toggle(
-  'framelessWindow',
   'framelessWindow',
   (t) => ({
     title: t('setting.frameless-window.description'),
@@ -200,7 +196,6 @@ export const UseFramelessWindow = toggle(
 
 export const MinimizeOnGameLaunch = toggle(
   'minimizeOnLaunch',
-  'minimizeOnLaunch',
   (t) => ({
     title: t('setting.minimize-on-launch'),
     description: t('setting.minimizeOnLaunch.description')
@@ -208,14 +203,10 @@ export const MinimizeOnGameLaunch = toggle(
   { off: withoutTray }
 )
 
-export const PlaytimeSync = toggle(
-  'disablePlaytimeSync',
-  'disablePlaytimeSync',
-  (t) => ({
-    title: t('setting.disablePlaytimeSync'),
-    description: t('help.disablePlaytimeSync')
-  })
-)
+export const PlaytimeSync = toggle('disablePlaytimeSync', (t) => ({
+  title: t('setting.disablePlaytimeSync'),
+  description: t('help.disablePlaytimeSync')
+}))
 
 const SaveBackupSize = () => {
   const { t } = useTranslation()
@@ -239,7 +230,6 @@ const SaveBackupSize = () => {
 
 export const BackupSaves = toggle(
   'backupSaves',
-  'backupSaves',
   (t) => ({
     title: t('setting.backupSaves'),
     description: t('setting.backupSaves-description'),
@@ -250,7 +240,6 @@ export const BackupSaves = toggle(
 
 export const DesktopShortcuts = toggle(
   'addDesktopShortcuts',
-  'shortcutsToDesktop',
   (t) => ({
     title: t('setting.adddesktopshortcuts'),
     description: t('setting.adddesktopshortcuts-description')
@@ -260,7 +249,6 @@ export const DesktopShortcuts = toggle(
 
 export const MenuShortcuts = toggle(
   'addStartMenuShortcuts',
-  'shortcutsToMenu',
   (t, { isWin, isLinux }) => ({
     title:
       isWin || isLinux
@@ -270,21 +258,16 @@ export const MenuShortcuts = toggle(
   })
 )
 
-export const SteamShortcuts = toggle(
-  'addSteamShortcuts',
-  'shortcutsToSteam',
-  (t) => ({
-    title: t('setting.addgamestosteam'),
-    description: t('setting.addgamestosteam-real-description')
-  })
-)
+export const SteamShortcuts = toggle('addSteamShortcuts', (t) => ({
+  title: t('setting.addgamestosteam'),
+  description: t('setting.addgamestosteam-real-description')
+}))
 
-export const NoTrayIcon = toggle('noTrayIcon', 'noTrayIcon', (t) => ({
+export const NoTrayIcon = toggle('noTrayIcon', (t) => ({
   title: t('setting.no-tray-icon')
 }))
 
 export const ExitToTray = toggle(
-  'exitToTray',
   'exitToTray',
   (t) => ({
     title: t('setting.exit-to-tray'),
@@ -295,26 +278,20 @@ export const ExitToTray = toggle(
 
 export const StartInTray = toggle(
   'startInTray',
-  'startInTray',
   (t) => ({ title: t('setting.start-in-tray') }),
   { off: withoutTray, disabled: ({ isOn }) => !isOn('exitToTray') }
 )
 
-export const LightIcon = toggle('lightIcon', 'lightIcon', (t) => ({
+export const LightIcon = toggle('lightIcon', (t) => ({
   title: t('setting.program-icon.light')
 }))
 
-export const StartInConsoleMode = toggle(
-  'startInConsoleMode',
-  'startInConsoleMode',
-  (t) => ({
-    title: t('setting.start-in-console-mode'),
-    description: t('setting.start-in-console-mode-description')
-  })
-)
+export const StartInConsoleMode = toggle('startInConsoleMode', (t) => ({
+  title: t('setting.start-in-console-mode'),
+  description: t('setting.start-in-console-mode-description')
+}))
 
 export const RememberConsoleMode = toggle(
-  'rememberConsoleMode',
   'rememberConsoleMode',
   (t) => ({
     title: t('setting.remember-console-mode'),
@@ -324,7 +301,6 @@ export const RememberConsoleMode = toggle(
 )
 
 export const BlackScreen = toggle(
-  'blackScreen',
   'blackScreen',
   (t) => ({
     title: t('setting.black-screen'),
@@ -338,7 +314,6 @@ export const BlackScreen = toggle(
 
 export const DisableGameTracking = toggle(
   'disableGameTracking',
-  'disableGameTracking',
   (t) => ({
     title: t('setting.disable-tracking'),
     description: t('setting.disable-tracking-description')
@@ -348,7 +323,6 @@ export const DisableGameTracking = toggle(
 
 export const StartSteam = toggle(
   'startSteam',
-  'startSteam',
   (t) => ({
     title: t('setting.start-steam'),
     description: t('setting.start-steam-description')
@@ -356,17 +330,12 @@ export const StartSteam = toggle(
   { when: ({ isWin }) => isWin }
 )
 
-export const CheckForAppUpdates = toggle(
-  'checkForAppUpdates',
-  'checkForAppUpdates',
-  (t) => ({
-    title: t('setting.check-for-app-updates'),
-    description: t('setting.check-for-app-updates-description')
-  })
-)
+export const CheckForAppUpdates = toggle('checkForAppUpdates', (t) => ({
+  title: t('setting.check-for-app-updates'),
+  description: t('setting.check-for-app-updates-description')
+}))
 
 export const HideChangelogOnStartup = toggle(
-  'hideChangelogsOnStartup',
   'hideChangelogsOnStartup',
   (t) => ({
     title: t('setting.hideChangelogsOnStartup'),
@@ -375,7 +344,7 @@ export const HideChangelogOnStartup = toggle(
   { after: (value, { context }) => context.setHideChangelogsOnStartup(value) }
 )
 
-export const DiscordRPC = toggle('discordRPC', 'discordRPC', (t) => ({
+export const DiscordRPC = toggle('discordRPC', (t) => ({
   title: t('setting.discordRPC'),
   description: t('setting.discordRPC-description')
 }))
@@ -383,7 +352,6 @@ export const DiscordRPC = toggle('discordRPC', 'discordRPC', (t) => ({
 /* Gamepad */
 
 export const DisableController = toggle(
-  'disableController',
   'disableController',
   (t) => ({
     title: t('setting.disable_controller'),
@@ -394,7 +362,6 @@ export const DisableController = toggle(
 
 export const EnableControllerInConsoleMode = toggle(
   'enableControllerInConsoleMode',
-  'enableControllerInConsoleMode',
   (t) => ({
     title: t('setting.enable-controller-in-console-mode')
   }),
@@ -402,7 +369,6 @@ export const EnableControllerInConsoleMode = toggle(
 )
 
 export const DisableGuideButton = toggle(
-  'disableGuideButton',
   'disableGuideButton',
   (t) => ({
     title: t('setting.disable_guide_button'),
@@ -413,17 +379,12 @@ export const DisableGuideButton = toggle(
 
 /* Runners */
 
-export const DisableGOGPresence = toggle(
-  'disableGOGPresence',
-  'disableGOGPresence',
-  (t) => ({
-    title: t('setting.disable_gog_presence'),
-    description: t('setting.disable-gog-presence.description')
-  })
-)
+export const DisableGOGPresence = toggle('disableGOGPresence', (t) => ({
+  title: t('setting.disable_gog_presence'),
+  description: t('setting.disable-gog-presence.description')
+}))
 
 export const ShowValveProton = toggle(
-  'showValveProton',
   'showValveProton',
   (t) => ({
     title: t('setting.show_valve_proton.label')
@@ -441,7 +402,6 @@ export const ShowValveProton = toggle(
 
 export const DownloadProtonToSteam = toggle(
   'downloadProtonToSteam',
-  'download-proton-to-steam',
   (t) => ({
     title: t('setting.download-proton-steam'),
     info: t('help.download_proton_steam')
@@ -451,22 +411,17 @@ export const DownloadProtonToSteam = toggle(
 
 /* Advanced */
 
-export const DownloadNoHTTPS = toggle(
-  'downloadNoHttps',
-  'downloadNoHttps',
-  (t) => ({
-    title: t('setting.download-no-https'),
-    description: t('setting.download-no-https-description')
-  })
-)
+export const DownloadNoHTTPS = toggle('downloadNoHttps', (t) => ({
+  title: t('setting.download-no-https'),
+  description: t('setting.download-no-https-description')
+}))
 
-export const DisableLogs = toggle('disableLogs', 'disableLogs', (t) => ({
+export const DisableLogs = toggle('disableLogs', (t) => ({
   title: t('setting.disable_logs'),
   info: t('help.disable_logs')
 }))
 
 export const DisableDiscounts = toggle(
-  'disableDiscounts',
   'disableDiscounts',
   (t) => ({ title: t('setting.disableDiscounts') }),
   { after: (value, { context }) => context.setDisableDiscounts(value) }
@@ -474,7 +429,6 @@ export const DisableDiscounts = toggle(
 
 export const AllowInstallationBrokenAnticheat = toggle(
   'allowInstallationBrokenAnticheat',
-  'disableAnticheatCheck',
   (t) => ({
     title: t('setting.allow_installation_broken_anticheat.label'),
     description: t('setting.allow-broken-anticheat.description')
@@ -497,7 +451,6 @@ export const AllowInstallationBrokenAnticheat = toggle(
 
 export const HideWindowOnProtocolLaunch = toggle(
   'hideWindowOnProtocolLaunch',
-  'hideWindowOnProtocolLaunch',
   (t) => ({
     title: t('setting.hide-window-on-protocol-launch'),
     info: t('help.hide-window-on-protocol-launch')
@@ -508,7 +461,6 @@ export const HideWindowOnProtocolLaunch = toggle(
 
 export const VerboseLogs = toggle(
   'verboseLogs',
-  'verboseLogs',
   (t) => ({
     title: t('setting.verboseLogs.description'),
     description: t('setting.verboseLogs.hint')
@@ -517,7 +469,6 @@ export const VerboseLogs = toggle(
 )
 
 export const IgnoreGameUpdates = toggle(
-  'ignoreGameUpdates',
   'ignoreGameUpdates',
   (t) => ({
     title: t('setting.ignoreGameUpdates'),
@@ -549,7 +500,6 @@ const OfflineWarning = () => {
 
 export const OfflineMode = toggle(
   'offlineMode',
-  'offlinemode',
   (t) => ({
     title: t('setting.offlinemode'),
     description: t('setting.offlinemode-description')
@@ -564,7 +514,6 @@ export const OfflineMode = toggle(
 
 export const AutoDXVK = toggle(
   'autoInstallDxvk',
-  'autodxvk',
   (t) => ({
     title: t('setting.autodxvk'),
     busy: t('please-wait'),
@@ -582,7 +531,6 @@ export const AutoDXVK = toggle(
 
 export const AutoDXVKNVAPI = toggle(
   'autoInstallDxvkNvapi',
-  'autodxvknvapi',
   (t) => ({
     title: t('setting.autodxvknvapi'),
     busy: t('please-wait'),
@@ -602,7 +550,6 @@ export const AutoDXVKNVAPI = toggle(
 
 export const AutoVKD3D = toggle(
   'autoInstallVkd3d',
-  'autovkd3d',
   (t) => ({
     title: t('setting.autovkd3d'),
     busy: t('please-wait'),
@@ -619,7 +566,6 @@ export const AutoVKD3D = toggle(
 
 export const Fsr4Upgrade = toggle(
   'fsr4Upgrade',
-  'fsr4Upgrade',
   (t) => ({
     title: t('setting.fsr4Upgrade'),
     description: t('setting.fsr4Upgrade-description'),
@@ -630,7 +576,6 @@ export const Fsr4Upgrade = toggle(
 
 export const DlssUpgrade = toggle(
   'dlssUpgrade',
-  'dlssUpgrade',
   (t) => ({
     title: t('setting.dlssUpgrade'),
     description: t('setting.dlssUpgrade-description'),
@@ -640,7 +585,6 @@ export const DlssUpgrade = toggle(
 )
 
 export const UseOptiScaler = toggle(
-  'useOptiScaler',
   'useOptiScaler',
   (t) => ({
     title: t('setting.useOptiScaler'),
@@ -668,7 +612,6 @@ const FsrSharpness = () => {
 
 export const EnableFSR = toggle(
   'enableFSR',
-  'enableFSR',
   (t) => ({
     title: t('setting.enableFSRHack'),
     description: t('setting.enableFSRHack-description'),
@@ -693,7 +636,6 @@ const FpsCap = () => {
 
 export const EnableDXVKFpsLimit = toggle(
   'enableDXVKFpsLimit',
-  'enableDXVKFpsLimit',
   (t) => ({
     title: t('setting.dxfpslimit'),
     description: t('setting.dxfpslimit-description'),
@@ -711,7 +653,7 @@ export const EnableDXVKFpsLimit = toggle(
 
 /* Games, Wine performance */
 
-export const EnableEsync = toggle('enableEsync', 'esyncToggle', (t) => ({
+export const EnableEsync = toggle('enableEsync', (t) => ({
   title: t('setting.esync'),
   description: t('setting.esync-description'),
   info: t('help.esync')
@@ -719,7 +661,6 @@ export const EnableEsync = toggle('enableEsync', 'esyncToggle', (t) => ({
 
 export const EnableFsync = toggle(
   'enableFsync',
-  'fsyncToggle',
   (t) => ({
     title: t('setting.fsync'),
     description: t('setting.fsync-description'),
@@ -729,7 +670,6 @@ export const EnableFsync = toggle(
 )
 
 export const DisableNTSync = toggle(
-  'disableNTSync',
   'disableNTSync',
   (t) => ({
     title: t('setting.disableNTSync'),
@@ -741,7 +681,6 @@ export const DisableNTSync = toggle(
 
 export const EnableWineWayland = toggle(
   'enableWineWayland',
-  'wineWaylandToggle',
   (t) => ({
     title: t('setting.wineWayland'),
     description: t('setting.wineWayland-description'),
@@ -752,7 +691,6 @@ export const EnableWineWayland = toggle(
 
 export const EnableWoW64 = toggle(
   'enableWoW64',
-  'WoW64Toggle',
   (t) => ({
     title: t('setting.WoW64'),
     description: t('setting.wow64.description'),
@@ -763,7 +701,6 @@ export const EnableWoW64 = toggle(
 
 export const EnableMsync = toggle(
   'enableMsync',
-  'msyncToggle',
   (t) => ({
     title: t('setting.msync'),
     description: t('setting.msync-description'),
@@ -777,7 +714,6 @@ export const EnableMsync = toggle(
 
 export const AdvertiseAvxForRosetta = toggle(
   'advertiseAvxForRosetta',
-  'advertiseAvxForRosettaToggle',
   (t) => ({
     title: t('setting.advertiseAvxForRosetta'),
     description: t('setting.advertiseAvxForRosetta-description'),
@@ -793,7 +729,6 @@ export const AdvertiseAvxForRosetta = toggle(
 
 export const ShowFPS = toggle(
   'showFps',
-  'showFPS',
   (t, { isLinux }) => ({
     title: isLinux ? t('setting.showfps') : t('setting.showMetalOverlay'),
     description: t('setting.showfps-description')
@@ -803,7 +738,6 @@ export const ShowFPS = toggle(
 
 export const Mangohud = toggle(
   'showMangohud',
-  'mongohud',
   (t) => ({
     title: t('setting.mangohud'),
     description: t('setting.mangohud-description'),
@@ -814,7 +748,6 @@ export const Mangohud = toggle(
 
 export const GameMode = toggle(
   'useGameMode',
-  'gamemode',
   (t) => ({
     title: t('setting.gamemode'),
     description: t('setting.gamemode-description'),
@@ -831,7 +764,6 @@ const installRuntime = async (
 
 export const EacRuntime = toggle(
   'eacRuntime',
-  'eacRuntime',
   (t) => ({
     title: t('settings.eacRuntime.name'),
     busy: t('settings.eacRuntime.installing'),
@@ -844,7 +776,6 @@ export const EacRuntime = toggle(
 )
 
 export const BattlEyeRuntime = toggle(
-  'battlEyeRuntime',
   'battlEyeRuntime',
   (t) => ({
     title: t('settings.battlEyeRuntime.name'),
@@ -859,7 +790,6 @@ export const BattlEyeRuntime = toggle(
 
 export const PreferSystemLibs = toggle(
   'preferSystemLibs',
-  'systemLibsToggle',
   (t) => ({
     title: t('setting.preferSystemLibs'),
     description: t('setting.preferSystemLibs-description'),
@@ -876,7 +806,6 @@ export const PreferSystemLibs = toggle(
 
 export const DisableUMU = toggle(
   'disableUMU',
-  'disableUMU',
   (t) => ({
     title: t('setting.disableUMU'),
     description: t('setting.disableUMU-description')
@@ -885,7 +814,6 @@ export const DisableUMU = toggle(
 )
 
 export const DisableProtonFixes = toggle(
-  'disableProtonFixes',
   'disableProtonFixes',
   (t) => ({
     title: t('setting.disableProtonFixes'),
@@ -898,7 +826,7 @@ export const DisableProtonFixes = toggle(
 const PRIME_WIKI =
   'https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki/Hybrid-GPUs:-NVIDIA-Optimus-and-AMD-Dynamic-Switchable-Graphics'
 
-const PrimeToggle = toggle('nvidiaPrime', 'nvidiaPrime', (t) => ({
+const PrimeToggle = toggle('nvidiaPrime', (t) => ({
   title: t('setting.nvidiaprime.description'),
   description: t('setting.nvidiaPrime.description'),
   info: (
