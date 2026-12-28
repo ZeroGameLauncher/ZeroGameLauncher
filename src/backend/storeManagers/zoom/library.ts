@@ -1,3 +1,4 @@
+import { basename } from 'path'
 import { availablePlatforms } from 'common/utils'
 import { findGameInfo, logGamesList } from '../storeManagerCommon/games'
 import { sendFrontendMessage } from '../../ipc'
@@ -242,7 +243,8 @@ export default class ZoomLibraryManager implements LibraryManager {
 
       const toDownloadFile = (file: ZoomDownloadFile): ZoomDownloadFile => ({
         url: file.url,
-        filename: file.name,
+        // Joined with a folder later, so it must not be a path itself
+        filename: basename(file.name),
         total_size: parseSize(file.size),
         id: file.id,
         name: file.name,
