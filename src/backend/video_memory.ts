@@ -1,9 +1,9 @@
 import { app, screen, type Rectangle } from 'electron'
 
-/** For a 4K screen, about 4 times all of its pixels */
-const TILES_MB = 128
+/** For a 4K screen, about 8 times all of its pixels. Half of it flashes */
+const TILES_MB = 256
 const UHD_PIXELS = 3840 * 2160
-const MIN_TILES_MB = 64
+const MIN_TILES_MB = 128
 const IMAGES_MB = 96
 
 /**
