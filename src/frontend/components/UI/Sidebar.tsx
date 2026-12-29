@@ -259,8 +259,9 @@ const AppVersion = React.memo(function AppVersion() {
           title={t('app-update.check')}
           {...pressable(() => setIsOpen(true))}
         >
-          <span>{label}</span>
-          {newer?.name && <span>{newer.name}</span>}
+          {newer?.status === 'available'
+            ? t('app-update.update-to', { version: newer.name })
+            : label}
         </span>
       )}
     </div>

@@ -78,8 +78,9 @@ real games with them yet.
 
 **From inside Zero, the easy way:**
 
-1. Click **Update Zero** in the sidebar. It appears when there is a new version.
-2. Click **Restart to update** when the download is done.
+1. Click **Update to v...** in the sidebar. It appears when there is a new version.
+2. Click **Update Zero**.
+3. Click **Restart to update** when the download is done.
 
 Zero checks the signature of every update and only installs genuine ones. Your `data` and
 `Games` stay as they are. The check for updates can be turned off in the settings.
@@ -173,8 +174,8 @@ write their own saves and settings to the Windows profile.
 
 <dl><dd>
 
-- **Update Zero** appears in the sidebar when there is a new version. One click downloads
-	it, another one restarts into it.
+- **Update to v...** appears in the sidebar when there is a new version, and shows what is
+	new. One click downloads it, another one restarts into it.
 - Every update carries a digital signature (Ed25519) and a fingerprint (SHA-256). Zero
 	checks both and refuses anything that was changed or doesn't come from this project.
 - It never goes back to an older build, and never replaces files while you play.
