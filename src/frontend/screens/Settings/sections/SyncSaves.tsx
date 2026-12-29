@@ -127,6 +127,9 @@ function StoreSync({ runner }: { runner: 'legendary' | 'gog' }) {
       if (updated && found.length && (isGog || found[0].location)) {
         setLocations(found)
         setIsCustom(false)
+        // The next look at this page is not a reason to search again
+        setFingerprint(fingerprint)
+        setRetry(0)
       } else if (!cancelled) {
         setDetectError(true)
         if (isGog && !hasLocation) {
