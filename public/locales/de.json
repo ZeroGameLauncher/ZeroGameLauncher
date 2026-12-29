@@ -194,7 +194,7 @@
         },
         "itchio": {
           "installer": {
-            "message": "Zero hat festgestellt, dass die ausführbare Datei für „{{title}}“ ein Installationsprogramm ist ({{exe}}).\\n\\nZero wird versuchen, es im Hintergrund auszuführen und das Spiel hier zu installieren:\\n{{path}}\\n\\nSollte sich das Spiel danach nicht starten lassen, öffne die Spieleinstellungen > Erweitert > Alternative EXE und wähle die tatsächliche Programmdatei des Spiels.\\n\\nMit dem Start fortfahren?",
+            "message": "Zero hat festgestellt, dass die ausführbare Datei für „{{title}}“ ein Installationsprogramm ist ({{exe}}).\n\nZero wird versuchen, es im Hintergrund auszuführen und das Spiel hier zu installieren:\n{{path}}\n\nSollte sich das Spiel danach nicht starten lassen, öffne die Spieleinstellungen > Erweitert > Alternative EXE und wähle die tatsächliche Programmdatei des Spiels.\n\nMit dem Start fortfahren?",
             "title": "Installer erkannt"
           }
         },
@@ -209,14 +209,14 @@
       "choose-aurelia-binary": "Aurelia-Binärdatei auswählen",
       "steam": {
         "cloudIncomplete": {
-          "message": "Es konnten nicht alle Cloud-Spielstände für {{game}} heruntergeladen werden, daher sind die Spielstände auf diesem PC unvollständig. Wenn du jetzt spielst, können die in der Cloud vorhandenen Fortschritte überschrieben werden.\\n\\n{{details}}",
+          "message": "Es konnten nicht alle Cloud-Spielstände für {{game}} heruntergeladen werden, daher sind die Spielstände auf diesem PC unvollständig. Wenn du jetzt spielst, können die in der Cloud vorhandenen Fortschritte überschrieben werden.\n\n{{details}}",
           "title": "Steam-Cloud-Spielstände unvollständig"
         },
         "cloudConflict": {
           "title": "Konflikt der Steam-Cloud-Spielstände",
           "keepCloud": "Cloud-Spielstand verwenden",
           "keepLocal": "Lokalen Spielstand verwenden",
-          "message": "Die Cloud-Spielstände und die lokalen Spielstände für {{game}} unterscheiden sich. Wähle, welche Kopie behalten werden soll:\\n\\n{{files}}"
+          "message": "Die Cloud-Spielstände und die lokalen Spielstände für {{game}} unterscheiden sich. Wähle, welche Kopie behalten werden soll:\n\n{{files}}"
         }
       },
       "saveConflict": {
