@@ -56,6 +56,7 @@ function SteamLoginForm({ onClose }: Props) {
   const qrDone = useRef(false)
   const qrScannedRef = useRef(false)
   const loginActive = useRef(false)
+  const waitsForCode = useRef(false)
   const qrListeners = useRef<Array<() => void>>([])
 
   const finish = () => {
@@ -123,6 +124,7 @@ function SteamLoginForm({ onClose }: Props) {
     startQr()
 
     const removeGuard = window.api.handleSteamGuardRequired((_e, type) => {
+      waitsForCode.current = type !== 'device_confirmation'
       if (type === 'device_confirmation') {
         setPhase('device')
       } else {
@@ -143,6 +145,8 @@ function SteamLoginForm({ onClose }: Props) {
       removeStatus()
       qrListeners.current.forEach((remove) => remove())
       qrListeners.current = []
+      // Nothing can give it the code any more
+      if (waitsForCode.current) window.api.abort('steam-login')
       const inProgress = loginActive.current || qrScannedRef.current
       if (!inProgress && !qrDone.current) {
         window.api.cancelSteamQrLogin()
@@ -162,6 +166,7 @@ function SteamLoginForm({ onClose }: Props) {
       .login({ username, password }, markAuthenticated)
       .catch((error) => ({ status: 'error' as const, error: `${error}` }))
     loginActive.current = false
+    waitsForCode.current = false
     if (!mounted.current) return
     if (result.status === 'done') {
       finish()
@@ -179,6 +184,7 @@ function SteamLoginForm({ onClose }: Props) {
     if (!code.trim()) return
     setError(false)
     window.api.submitSteamGuardCode(code.trim())
+    waitsForCode.current = false
     setPhase('submitting')
   }
 
