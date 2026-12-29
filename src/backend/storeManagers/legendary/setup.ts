@@ -2,7 +2,7 @@ import { join } from 'path'
 import { libraryManagerMap } from '..'
 import { sendGameStatusUpdate } from 'backend/utils'
 import { enable, getStatus, isEnabled } from './eos_overlay'
-import { split } from 'shlex'
+import { splitArguments } from 'backend/utils/arguments'
 import { logError, LogPrefix } from 'backend/logger'
 import { runWineCommand } from 'backend/launcher'
 import { getGameSettings } from 'backend/game_config'
@@ -55,7 +55,10 @@ export const legendarySetup = async (appName: string, logWriter: LogWriter) => {
         await runWineCommand({
           gameSettings,
           gameInstallPath: install_path,
-          commandParts: [join(install_path, path), ...split(args ?? '')],
+          commandParts: [
+            join(install_path, path),
+            ...splitArguments(args, false)
+          ],
           wait: true,
           protonVerb: 'run'
         })

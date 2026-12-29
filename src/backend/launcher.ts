@@ -51,7 +51,7 @@ import { DXVK, runWineCommandOnGame, Winetricks } from './tools'
 import gogSetup from './storeManagers/gog/setup'
 import nileSetup from './storeManagers/nile/setup'
 import { spawn, spawnSync } from 'child_process'
-import shlex from 'shlex'
+import { splitArguments } from 'backend/utils/arguments'
 import { isOnline } from './online_monitor'
 import { showDialogBoxModalAuto } from './dialog'
 import { legendarySetup } from './storeManagers/legendary/setup'
@@ -626,7 +626,7 @@ export async function prepareLaunch(
         gameScopeBin,
         ...gamescopeArgs(gameScopeBin, gamescopeSettings),
         ...(gameSettings.showMangohud ? ['--mangoapp'] : []),
-        ...shlex.split(gamescopeSettings.additionalOptions ?? ''),
+        ...splitArguments(gamescopeSettings.additionalOptions),
         // Has to be the last option
         '--'
       )
@@ -1325,7 +1325,7 @@ export function setupWrappers(
   steamRuntime?: string[]
 ): Array<string> {
   const ownWrappers = (gameSettings.wrapperOptions ?? []).flatMap(
-    ({ exe, args }) => [exe, ...shlex.split(args ?? '')]
+    ({ exe, args }) => [exe, ...splitArguments(args)]
   )
   return [
     // let gamescope be first wrapper always
@@ -1667,7 +1667,7 @@ export async function callRunner(
   if (isScript) {
     const app = isStoreApp(bin) ? `shell:AppsFolder\\${bin}` : bin
     const line = [app.replaceAll('"', '%22'), ...commandParts]
-      .map(quoteWindowsArg)
+      .map((part) => quoteWindowsArg(part, '""'))
       .join(' ')
     const start = isLink(bin) ? 'start "" ' : ''
     commandParts = ['/d', '/s', '/c', `"${start}${line}"`]

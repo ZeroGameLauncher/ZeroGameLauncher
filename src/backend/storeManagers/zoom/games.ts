@@ -41,7 +41,7 @@ import {
 import { launchCleanup, callRunner, runWineCommand } from '../../launcher'
 import { removeShortcuts } from '../../shortcuts/shortcuts'
 import { removeNonSteamGame } from '../../shortcuts/nonesteamgame/nonesteamgame'
-import shlex from 'shlex'
+import { splitArguments } from 'backend/utils/arguments'
 import { ZoomInstallPlatform } from 'common/types/zoom'
 import {
   applyLinuxGameFiles,
@@ -543,8 +543,8 @@ export default class ZoomGame implements Game {
     const { rpcClient, env, wrappers, isNative } = prepared
 
     const commandParts = [
-      ...shlex.split(launchParameters(launchArguments)),
-      ...shlex.split(gameSettings.launcherArgs ?? ''),
+      ...splitArguments(launchParameters(launchArguments), isNative),
+      ...splitArguments(gameSettings.launcherArgs, isNative),
       ...args
     ]
 

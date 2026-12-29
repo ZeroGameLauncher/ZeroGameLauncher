@@ -26,10 +26,10 @@ import {
   toSteamApiLanguage,
   syncDirectionFromArg
 } from '../steam/helpers'
+import { quoteWord } from 'backend/utils/arguments'
 import {
   aureliaPrefixArgs,
   buildAureliaLaunchOptions,
-  quoteToken,
   steamToolPrefix,
   isGptkRunner,
   selectSteamRuntimeRunner
@@ -623,17 +623,17 @@ describe('installLanguageArgs', () => {
   )
 })
 
-describe('quoteToken', () => {
+describe('quoteWord', () => {
   it('leaves plain words alone', () => {
-    expect(quoteToken('-windowed')).toBe('-windowed')
-    expect(quoteToken('/usr/bin/gamemoderun')).toBe('/usr/bin/gamemoderun')
+    expect(quoteWord('-windowed')).toBe('-windowed')
+    expect(quoteWord('/usr/bin/gamemoderun')).toBe('/usr/bin/gamemoderun')
   })
 
   it('quotes spaces, quotes and empty words', () => {
-    expect(quoteToken('two words')).toBe("'two words'")
-    expect(quoteToken("it's")).toBe("'it'\\''s'")
-    expect(quoteToken('')).toBe("''")
-    expect(quoteToken('$HOME')).toBe("'$HOME'")
+    expect(quoteWord('two words')).toBe("'two words'")
+    expect(quoteWord("it's")).toBe("'it'\\''s'")
+    expect(quoteWord('')).toBe("''")
+    expect(quoteWord('$HOME')).toBe("'$HOME'")
   })
 })
 
@@ -723,6 +723,17 @@ describe('buildAureliaLaunchOptions', () => {
       line,
       skippedEnv: []
     })
+  })
+
+  it('keeps the folders of games which run with Proton', () => {
+    expect(
+      buildAureliaLaunchOptions({
+        env: {},
+        wrappers: [],
+        launcherArgs: "A=1 %command% -dir Z:\\my\\games -n it's",
+        isNative: false
+      }).line
+    ).toBe("A=1 %command% -dir 'Z:\\my\\games' -n 'it'\\''s'")
   })
 
   it('skips environment names Aurelia would not accept', () => {

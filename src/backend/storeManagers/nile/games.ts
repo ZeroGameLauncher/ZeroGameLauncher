@@ -17,7 +17,7 @@ import {
   createGameLogWriter
 } from 'backend/logger'
 import { launchCleanup } from 'backend/launcher'
-import shlex from 'shlex'
+import { splitArguments } from 'backend/utils/arguments'
 import {
   killPattern,
   sendGameStatusUpdate,
@@ -176,8 +176,8 @@ export default class NileGameManager implements Game {
       ...overrideExeArgs(launchArguments, gameSettings),
       ...(await wrapperArgs(prepared)),
       ...(isNative ? [] : ['--wine-prefix', gameSettings.winePrefix]),
-      ...shlex.split(launchParameters(launchArguments)),
-      ...shlex.split(gameSettings.launcherArgs ?? ''),
+      ...splitArguments(launchParameters(launchArguments), isNative),
+      ...splitArguments(gameSettings.launcherArgs, isNative),
       this.id,
       ...args
     ]

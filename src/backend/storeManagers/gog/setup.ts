@@ -7,7 +7,7 @@ import { logError, logInfo, LogPrefix, logWarning } from 'backend/logger'
 import { getWinePath, runWineCommand, prepareWineSetup } from '../../launcher'
 import { libraryManagerMap } from '..'
 import { readFile } from 'node:fs/promises'
-import shlex from 'shlex'
+import { splitArguments } from 'backend/utils/arguments'
 import {
   GOGRedistManifest,
   GOGv1Manifest,
@@ -266,7 +266,7 @@ async function setup(
       const exePath = path.join(gogRedistPath, foundDep.executable.path)
       const commandParts = [
         exePath,
-        ...shlex.split(foundDep.executable.arguments)
+        ...splitArguments(foundDep.executable.arguments, false)
       ]
 
       // HACKS zone

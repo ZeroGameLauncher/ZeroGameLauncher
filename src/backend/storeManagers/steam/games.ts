@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, writeFileSync } from 'graceful-fs'
 import { dirname, join, normalize } from 'path'
 import { dialog } from 'electron'
 import { t } from 'i18next'
-import { split as splitArgs } from 'shlex'
+import { splitArguments } from 'backend/utils/arguments'
 import {
   ExtraInfo,
   GameAchievement,
@@ -707,7 +707,7 @@ export default class SteamGame implements Game {
 
     mkdirSync(workingDir, { recursive: true })
 
-    const args = splitArgs(entry.arguments ?? '')
+    const args = splitArguments(entry.arguments, false)
     const launchWrappers = [...wrappers]
     const envOptions = (gameSettings.enviromentOptions ?? []).map((entry) => ({
       ...entry
@@ -723,14 +723,14 @@ export default class SteamGame implements Game {
 
     const launcherArgs = gameSettings.launcherArgs?.trim()
     if (launcherArgs?.includes('%command%')) {
-      const steamLine = parseSteamLaunchLine(launcherArgs)
+      const steamLine = parseSteamLaunchLine(launcherArgs, false)
       for (const [name, value] of steamLine?.env ?? []) {
         setEnv(name, value)
       }
       launchWrappers.push(...(steamLine?.wrappers ?? []))
       args.push(...(steamLine?.args ?? []))
     } else if (launcherArgs) {
-      args.push(...splitArgs(launcherArgs))
+      args.push(...splitArguments(launcherArgs, false))
     }
 
     setEnv('SteamAppId', this.id)
@@ -1333,7 +1333,8 @@ export default class SteamGame implements Game {
     const { line, skippedEnv } = buildAureliaLaunchOptions({
       env,
       wrappers,
-      launcherArgs: gameSettings.launcherArgs
+      launcherArgs: gameSettings.launcherArgs,
+      isNative: !usesProton
     })
     if (skippedEnv.length) {
       await logWriter.logWarning(
@@ -1702,7 +1703,7 @@ export default class SteamGame implements Game {
         if (!launched) return false
       } else if (isSteamPlaying) {
         const line = gameSettings.launcherArgs ?? ''
-        const args = parseSteamLaunchLine(line)?.args ?? splitArgs(line)
+        const args = parseSteamLaunchLine(line)?.args ?? splitArguments(line)
         const since = new Date()
         releaseAurelia()
         const isAsked = playInSteam(this.id, args)

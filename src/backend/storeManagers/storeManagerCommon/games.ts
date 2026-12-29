@@ -38,7 +38,7 @@ import {
 } from '../../launcher'
 import { isLink } from 'common/utils'
 import { access, chmod } from 'fs/promises'
-import shlex from 'shlex'
+import { quoteWord, splitArguments } from 'backend/utils/arguments'
 import { showDialogBoxModalAuto } from '../../dialog'
 import {
   createAbortController,
@@ -177,7 +177,7 @@ export async function wrapperArgs({
   isNative: boolean
   wrappers: string[]
 }): Promise<string[]> {
-  const wrapper = shlex.join(wrappers)
+  const wrapper = wrappers.map(quoteWord).join(' ')
   if (!isNative) return getWineFlags(gameSettings, wrapper)
   return wrapper ? ['--wrapper', wrapper] : []
 }
@@ -486,7 +486,7 @@ export async function launchGame(
       ? getSideloadPreset(gameInfo.presetId)
       : undefined
   const commandParts = [
-    ...shlex.split(settings.launcherArgs ?? ''),
+    ...splitArguments(settings.launcherArgs, game.isNative()),
     ...(preset ? getSideloadPresetLaunchArgs(preset, process.platform) : []),
     ...args
   ]

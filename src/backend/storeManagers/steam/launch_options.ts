@@ -1,5 +1,5 @@
 import { readBytes } from 'backend/utils/filesystem'
-import { split } from 'shlex'
+import { quoteWord, splitArguments } from 'backend/utils/arguments'
 import type {
   GameSettings,
   WineInstallation,
@@ -22,14 +22,7 @@ import { getSteamRuntimeStatus, runAurelia } from './aurelia'
 /** Aurelia's placeholder for the game command. */
 const COMMAND_MARKER = '%command%'
 
-const SAFE_TOKEN = /^[A-Za-z0-9_@%+=:,./-]+$/
 const ENV_NAME = /^[A-Za-z_][A-Za-z0-9_]*$/
-
-/** Quote a word for Aurelia's parser. */
-export function quoteToken(token: string): string {
-  if (token !== '' && SAFE_TOKEN.test(token)) return token
-  return `'${token.replaceAll("'", `'\\''`)}'`
-}
 
 interface AureliaLaunchOptionsInput {
   /** Environment variables for the game. */
@@ -38,6 +31,8 @@ interface AureliaLaunchOptionsInput {
   wrappers: string[]
   /** Zero's "Game arguments" field. */
   launcherArgs?: string
+  /** Whether the game runs without Proton. */
+  isNative?: boolean
 }
 
 interface AureliaLaunchOptions {
@@ -57,23 +52,22 @@ interface SteamLine {
 }
 
 /** Split a Steam launch line around `%command%`. */
-export function parseSteamLaunchLine(line: string): SteamLine | undefined {
+export function parseSteamLaunchLine(
+  line: string,
+  isNative = true
+): SteamLine | undefined {
   const at = line.indexOf(COMMAND_MARKER)
   if (at < 0) return undefined
-  try {
-    const before = split(line.slice(0, at))
-    const args = split(line.slice(at + COMMAND_MARKER.length))
-    const env: [string, string][] = []
-    while (before.length) {
-      const assignment = envAssignment(before[0])
-      if (!assignment) break
-      env.push(assignment)
-      before.shift()
-    }
-    return { env, wrappers: before, args }
-  } catch {
-    return undefined
+  const wrappers = splitArguments(line.slice(0, at))
+  const args = splitArguments(line.slice(at + COMMAND_MARKER.length), isNative)
+  const env: [string, string][] = []
+  while (wrappers.length) {
+    const assignment = envAssignment(wrappers[0])
+    if (!assignment) break
+    env.push(assignment)
+    wrappers.shift()
   }
+  return { env, wrappers, args }
 }
 
 /** `NAME=value` with a shell name. */
@@ -88,7 +82,8 @@ function envAssignment(token: string): [string, string] | undefined {
 export function buildAureliaLaunchOptions({
   env,
   wrappers,
-  launcherArgs = ''
+  launcherArgs = '',
+  isNative = true
 }: AureliaLaunchOptionsInput): AureliaLaunchOptions {
   const skippedEnv: string[] = []
   const merged = new Map<string, string>()
@@ -100,13 +95,7 @@ export function buildAureliaLaunchOptions({
     merged.set(name, value)
   }
 
-  const args = launcherArgs.trim()
-  const user = parseSteamLaunchLine(args)
-  if (args.includes(COMMAND_MARKER) && !user) {
-    // Unparsable; Aurelia reports it.
-    const prefix = [...envWords(merged), ...wrappers.map(quoteToken)]
-    return { line: [...prefix, args].join(' '), skippedEnv }
-  }
+  const user = parseSteamLaunchLine(launcherArgs, isNative)
 
   for (const [name, value] of user?.env ?? []) {
     const ours = name === DLL_OVERRIDES && merged.get(name)
@@ -116,9 +105,10 @@ export function buildAureliaLaunchOptions({
 
   const prefix = [
     ...envWords(merged),
-    ...[...wrappers, ...(user?.wrappers ?? [])].map(quoteToken)
+    ...[...wrappers, ...(user?.wrappers ?? [])].map(quoteWord)
   ]
-  const argWords = (user ? user.args : args ? split(args) : []).map(quoteToken)
+  const args = user?.args ?? splitArguments(launcherArgs, isNative)
+  const argWords = args.map(quoteWord)
   if (!prefix.length && !user) {
     return { line: argWords.join(' '), skippedEnv }
   }
@@ -127,7 +117,7 @@ export function buildAureliaLaunchOptions({
 }
 
 function envWords(env: Map<string, string>): string[] {
-  return [...env].map(([name, value]) => `${name}=${quoteToken(value)}`)
+  return [...env].map(([name, value]) => `${name}=${quoteWord(value)}`)
 }
 
 /** Aurelia args for a custom prefix. */

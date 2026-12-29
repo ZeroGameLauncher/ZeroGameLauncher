@@ -645,9 +645,13 @@ export const spawnAsync = async (
 const quotePowerShell = (text: string) =>
   `'${text.replace(/['\u2018-\u201b]/g, '$&$&')}'`
 
-/** Quotes an argument the way Windows programs split their command line */
-export const quoteWindowsArg = (arg: string) =>
-  `"${arg.replace(/(\\*)"/g, '$1$1\\"').replace(/\\+$/, '$&$&')}"`
+/**
+ * Quotes an argument the way Windows programs split their command line
+ * @param quote How one inside is written. For cmd.exe `\"` would end the text,
+ *   and it would run what comes after a `&` in the rest.
+ */
+export const quoteWindowsArg = (arg: string, quote = '\\"') =>
+  `"${arg.replace(/(\\*)"/g, `$1$1${quote}`).replace(/\\+$/, '$&$&')}"`
 
 /**
  * Runs a Windows program and waits for it, optionally asking for administrator
@@ -665,7 +669,7 @@ export const startWindowsProcess = async (
   }: { asAdmin?: boolean; ignoreChildren?: boolean; cwd?: string } = {}
 ) => {
   const quotedArgs = args.map((arg) =>
-    quotePowerShell(arg.includes(' ') ? quoteWindowsArg(arg) : arg)
+    quotePowerShell(!arg || arg.includes(' ') ? quoteWindowsArg(arg) : arg)
   )
   const script = [
     `$p = Start-Process -FilePath ${quotePowerShell(exe)} -PassThru`,

@@ -37,7 +37,7 @@ import { addShortcuts, removeShortcuts } from '../../shortcuts/shortcuts'
 import { basename, join } from 'path'
 import { epicPlaytimeSyncQueue, gameInfoStore } from './electronStores'
 import { removeNonSteamGame } from '../../shortcuts/nonesteamgame/nonesteamgame'
-import shlex from 'shlex'
+import { splitArguments } from 'backend/utils/arguments'
 import { isOnline, runOnceWhenOnline } from '../../online_monitor'
 import { Catalog, Product, EpicPlaytimeSession } from 'common/types/legendary'
 import { sendFrontendMessage } from '../../ipc'
@@ -656,7 +656,8 @@ export default class LegendaryGame implements Game {
       logWriter
     )
     if (!prepared) return false
-    const { gameSettings, gameInfo, rpcClient, offlineMode, env } = prepared
+    const { gameSettings, gameInfo, rpcClient, offlineMode, env, isNative } =
+      prepared
 
     const languageCode =
       gameSettings.language || configStore.get('language', '')
@@ -683,20 +684,14 @@ export default class LegendaryGame implements Game {
       }
     }
 
-    const extraArguments = [
-      ...args,
-      launchParameters(launchArguments),
-      gameSettings.launcherArgs
-    ]
-      .filter(Boolean)
-      .join(' ')
-
     const command = [
       'launch',
       launchArguments?.type === 'dlc'
         ? launchArguments.dlcAppName
         : this.appName,
-      ...shlex.split(extraArguments),
+      ...args,
+      ...splitArguments(launchParameters(launchArguments), isNative),
+      ...splitArguments(gameSettings.launcherArgs, isNative),
       ...(await wrapperArgs(prepared)),
       ...overrideExeArgs(launchArguments, gameSettings),
       ...(languageCode ? ['--language', languageCode] : []),

@@ -39,7 +39,7 @@ $gpu = @($all | Where-Object { $_.CommandLine -match '--type=gpu-process' })
 $size = ($gpu | Measure-Object PrivatePageCount -Sum).Sum / 1MB
 '{0} {1} {2:N0} {3}' -f @($all | Where-Object { $_.CommandLine -match '--type=renderer' }).Count, $gpu.Count, $size, ($gpu.ProcessId -join ',')
 '@ | Set-Content "$game\count.ps1"
-Set-Content "$game\start game.bat" "@echo off`r`npowershell -NoProfile -ExecutionPolicy Bypass -File `"%~dp0count.ps1`" >>`"%~dp0marker.txt`"`r`nif exist `"%~dp0long`" ping -n 62 127.0.0.1 >nul"
+Set-Content "$game\start game.bat" "@echo off`r`npowershell -NoProfile -ExecutionPolicy Bypass -File `"%~dp0count.ps1`" >>`"%~dp0marker.txt`"`r`nif exist `"%~dp0args.ps1`" powershell -NoProfile -ExecutionPolicy Bypass -File `"%~dp0args.ps1`" %*`r`nif exist `"%~dp0long`" ping -n 62 127.0.0.1 >nul"
 [IO.File]::WriteAllText("$data\location.txt", 'Q:\old place\Zero')
 @{ games = @(@{
   runner = 'sideload'; app_name = 'ci-bat'; title = 'CI bat'
@@ -81,11 +81,22 @@ function Stop-Zero {
 function Memory { '{0:N0} MB' -f ((Get-Process Zero | Measure-Object PrivateMemorySize64 -Sum).Sum / 1MB) }
 
 if ($Part -eq 'move') {
+  # Folders stay whole, and nothing of the text runs as a command
+  '$args[0..5] -join "|" | Set-Content "$PSScriptRoot\args.txt"' | Set-Content "$game\args.ps1"
+  New-Item -ItemType Directory -Force "$data\heroic\settings\GamesConfig" | Out-Null
+  $line = '-dir C:\Games\x "C:\my games\" it''s 100% "x\" & echo y >injected.txt & \"z"'
+  @{ 'ci-bat' = @{ launcherArgs = $line }; version = 'v0'; explicit = $true } |
+    ConvertTo-Json | Set-Content "$data\heroic\settings\GamesConfig\ci-bat.json"
+
   # 1. Launch without interface: works after a move, then exits by itself.
   $p = Start-Process $exe '--no-gui', '"heroic://launch?appName=ci-bat&runner=sideload"' -PassThru
   if (-not (WaitFor 90 { (Starts) -eq 1 })) { Fail 'the bat file did not start' }
   if (-not $p.WaitForExit(180000)) { Fail 'the app did not exit after the game' }
   Note 'notice' 'ok  bat file starts after the folder moved'
+  $passed = Get-Content "$game\args.txt" -ErrorAction Ignore
+  if (-not "$passed".StartsWith('-dir|C:\Games\x|C:\my games\|it''s|100%|x"')) { Fail "wrong arguments: $passed" }
+  if (Get-ChildItem $root -Recurse -Filter injected.txt) { Fail 'an argument ran as a command' }
+  Note 'notice' "ok  arguments arrive as they were typed: $passed"
 }
 
 function GraphicsMode { ((Graphics).CommandLine | Select-String '--use-(gl|angle)=\S+' -AllMatches).Matches.Value -join ' ' }

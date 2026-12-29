@@ -54,7 +54,7 @@ import { getWinePath, launchCleanup, runWineCommand } from '../../launcher'
 import { addShortcuts, removeShortcuts } from '../../shortcuts/shortcuts'
 import setup from './setup'
 import { removeNonSteamGame } from '../../shortcuts/nonesteamgame/nonesteamgame'
-import shlex from 'shlex'
+import { splitArguments } from 'backend/utils/arguments'
 import { GOGCloudSavesLocation, GogInstallPlatform } from 'common/types/gog'
 import { t } from 'i18next'
 import { dialog } from 'electron'
@@ -458,7 +458,7 @@ export default class GOGGame implements Game {
 
     const prepared = await prepareStoreLaunch(this, this.id, 'gog', logWriter)
     if (!prepared) return false
-    const { rpcClient, env } = prepared
+    const { rpcClient, env, isNative } = prepared
 
     const commandParts = [
       'launch',
@@ -468,8 +468,8 @@ export default class GOGGame implements Game {
       ...(await wrapperArgs(prepared)),
       '--platform',
       platform.toLowerCase(),
-      ...shlex.split(launchParameters(launchArguments)),
-      ...shlex.split(gameSettings.launcherArgs ?? ''),
+      ...splitArguments(launchParameters(launchArguments), isNative),
+      ...splitArguments(gameSettings.launcherArgs, isNative),
       ...args
     ]
 
