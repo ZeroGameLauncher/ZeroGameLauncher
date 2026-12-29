@@ -67,7 +67,8 @@ function KeyLogin({
       if (result === 'done') return onClose()
     }
     setStatus('error')
-    setTimeout(() => setStatus(''), 2500)
+    // Not while the next try runs
+    setTimeout(() => setStatus((now) => (now === 'error' ? '' : now)), 2500)
   }
 
   const paste = async () => {
