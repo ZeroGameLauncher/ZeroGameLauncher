@@ -22,11 +22,7 @@ import {
   SettingsCard,
   UpdateComponent
 } from 'frontend/components/UI'
-import {
-  UpdateDetails,
-  useAppUpdate,
-  versionName
-} from 'frontend/components/UI/AppUpdate'
+import { UpdateDetails, useAppUpdate } from 'frontend/components/UI/AppUpdate'
 import { downloadManagerStore } from 'frontend/helpers/electronStores'
 import { useHelp } from 'frontend/hooks'
 import type { DMQueue } from 'frontend/types'
@@ -70,7 +66,7 @@ export default function DownloadManager() {
   const [draggedApp, setDraggedApp] = useState<string>()
   // also read by the drag events which come before the next render
   const dragged = useRef<string>()
-  const { update, isNewer } = useAppUpdate()
+  const { newer } = useAppUpdate()
 
   useHelp(
     'downloadManager',
@@ -170,12 +166,12 @@ export default function DownloadManager() {
           title={t('download-manager.title')}
           description={t('download-manager.pageSubtitle')}
         />
-        {update && isNewer && (
+        {newer && (
           <SettingsCard
-            title={`Zero ${versionName(update.version, update.commit)}`}
+            title={`Zero ${newer.name ?? ''}`}
             glyph={CircleArrowUp}
           >
-            <UpdateDetails update={update} />
+            <UpdateDetails />
           </SettingsCard>
         )}
         <Panel

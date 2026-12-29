@@ -74,10 +74,14 @@ export function readBuild({ info, signature }: SignedBuild, key = PUBLIC_KEY) {
 
 let update: AppUpdate | undefined
 
-function setUpdate(changed: AppUpdate) {
-  update = changed
-  sendFrontendMessage('appUpdate', changed)
+/** Keeps the name and the changes that are known already */
+function setUpdate(status: AppUpdate['status'], changed?: Partial<AppUpdate>) {
+  update = { ...update, percent: undefined, ...changed, status }
+  sendFrontendMessage('appUpdate', update)
 }
+
+const nameOf = ({ version, commit }: Build) =>
+  commit ? `${version} (${commit})` : version
 
 /** A slow connection gets more than one chance */
 export async function keepTrying<T>(
@@ -141,10 +145,8 @@ async function check(tries?: number) {
     const changes = latest && (await fetchChanges())
     // The download may have been started in the meantime
     if (isInstalling()) return true
-    if (latest) {
-      const { version, commit } = latest
-      setUpdate({ status: 'available', version, commit, changes })
-    } else setUpdate({ status: 'current' })
+    if (latest) setUpdate('available', { name: nameOf(latest), changes })
+    else setUpdate('current')
     return true
   } catch (error) {
     logWarning(['Could not check for a new Zero:', error], LogPrefix.Backend)
@@ -160,17 +162,12 @@ const checkInBackground = () => {
 async function download(folder: string) {
   const packed = join(folder, PROGRAM_FILE)
   const unpacked = join(folder, 'unpacked')
-  let details = { ...update }
-  setUpdate({ ...details, status: 'downloading', percent: 0 })
+  setUpdate('downloading', { percent: 0 })
   try {
     const latest = await fetchNewerBuild()
     if (!latest) throw new Error('The new version is gone')
     // It may be newer than the one that was found before
-    details = {
-      ...details,
-      version: latest.version,
-      commit: latest.commit
-    }
+    setUpdate('downloading', { name: nameOf(latest), percent: 0 })
     await removeAll(folder)
     mkdirSync(unpacked, { recursive: true })
     await keepTrying(() =>
@@ -178,11 +175,7 @@ async function download(folder: string) {
         url: `${DOWNLOADS}/${PROGRAM_FILE}`,
         dest: packed,
         progressCallback: (bytes, speed, percent) =>
-          setUpdate({
-            ...details,
-            status: 'downloading',
-            percent: Math.floor(percent)
-          })
+          setUpdate('downloading', { percent: Math.floor(percent) })
       })
     )
     const hash = createHash('sha256')
@@ -207,10 +200,10 @@ async function download(folder: string) {
       `Zero ${latest.version} is ready to be installed`,
       LogPrefix.Backend
     )
-    setUpdate({ ...details, status: 'ready' })
+    setUpdate('ready')
   } catch (error) {
     logError(['Could not download the new Zero:', error], LogPrefix.Backend)
-    setUpdate({ ...details, status: 'available' })
+    setUpdate('available')
     showDialogBoxModalAuto({
       title: i18next.t('app-update.failed'),
       message: i18next.t('app-update.failed-message'),
@@ -244,7 +237,7 @@ export function initUpdater() {
   })
 
   // Files that were in use are put in place at another start
-  if (existsSync(join(folder, 'ready'))) return setUpdate({ status: 'ready' })
+  if (existsSync(join(folder, 'ready'))) return setUpdate('ready')
   // The version before this one. Until 0.5.0 it was in the data folder.
   for (const path of [
     folder,

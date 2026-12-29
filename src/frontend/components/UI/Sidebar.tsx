@@ -28,12 +28,7 @@ import { EOS_OVERLAY, REPO_URL } from 'common/utils'
 import { Icon, Link as ExternalLink } from 'frontend/components/UI/basics'
 import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
 import { ProgressBar } from 'frontend/components/UI/UpdateComponent'
-import {
-  UpdateDetails,
-  UpdateLabel,
-  useAppUpdate,
-  versionName
-} from 'frontend/components/UI/AppUpdate'
+import { UpdateDetails, useAppUpdate } from 'frontend/components/UI/AppUpdate'
 import {
   TourButton,
   SIDEBAR_TOUR_ID,
@@ -168,7 +163,7 @@ export function VersionModal({
   onClose: () => void
 }) {
   const { t } = useTranslation()
-  const { update, isNewer } = useAppUpdate()
+  const { newer } = useAppUpdate()
   // Undefined until the check has ended
   const [isChecked, setIsChecked] = useState<boolean>()
 
@@ -176,14 +171,14 @@ export function VersionModal({
     void window.api.checkForAppUpdate().then(setIsChecked)
   }, [])
 
-  const newVersion = versionName(update?.version, update?.commit)
-
   return (
     <Modal className="versionModal" onClose={onClose} showCloseButton>
-      <ModalHeader>Zero {versionName(version, commit)}</ModalHeader>
+      <ModalHeader>
+        Zero {version} {commit && `(${commit})`}
+      </ModalHeader>
       <ModalContent>
         <p role="status">
-          {isNewer
+          {newer
             ? t('app-update.new-version')
             : isChecked === undefined
               ? t('app-update.checking')
@@ -191,12 +186,8 @@ export function VersionModal({
                 ? t('app-update.up-to-date')
                 : t('app-update.unknown')}
         </p>
-        {update && isNewer && (
-          <>
-            {newVersion && <h3>Zero {newVersion}</h3>}
-            <UpdateDetails update={update} />
-          </>
-        )}
+        {newer?.name && <h3>Zero {newer.name}</h3>}
+        {newer && <UpdateDetails />}
         <ExternalLink href={`${REPO_URL}#update`}>
           {t('app-update.manual')}
         </ExternalLink>
@@ -214,7 +205,7 @@ const lastVersion = storage.getItem('last_version')?.replaceAll('"', '')
 const AppVersion = React.memo(function AppVersion() {
   const { t } = useTranslation()
   const [appVersion, setAppVersion] = useState('')
-  const { update, isNewer } = useAppUpdate()
+  const { label, newer } = useAppUpdate()
   // Undefined until it was opened or closed by hand
   const [isOpen, setIsOpen] = useState<boolean>()
 
@@ -260,20 +251,16 @@ const AppVersion = React.memo(function AppVersion() {
         </span>
         <TourButton tourId={SIDEBAR_TOUR_ID} className="sidebar-tour-button" />
       </div>
-      {update && (
+      {label && (
         <span
           className={classNames('appVersion', 'appVersion__update', {
-            'appVersion__update--new': isNewer
+            'appVersion__update--new': newer
           })}
           title={t('app-update.check')}
           {...pressable(() => setIsOpen(true))}
         >
-          <span>
-            <UpdateLabel update={update} />
-          </span>
-          {isNewer && update.version && (
-            <span>{versionName(update.version, update.commit)}</span>
-          )}
+          <span>{label}</span>
+          {newer?.name && <span>{newer.name}</span>}
         </span>
       )}
     </div>
@@ -332,8 +319,8 @@ function SidebarLinks() {
     (st) => st.status === 'installing' || st.status === 'queued'
   ).length
   // A newer Zero waits there as well
-  const { isNewer } = useAppUpdate()
-  const downloads = activeDownloads + Number(isNewer)
+  const { newer } = useAppUpdate()
+  const downloads = activeDownloads + (newer ? 1 : 0)
 
   const isSettings = location.pathname.includes('settings')
   const isWin = platform === 'win32'

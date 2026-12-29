@@ -396,9 +396,8 @@ export type Status =
 export interface AppUpdate {
   status: 'current' | 'available' | 'downloading' | 'ready'
   percent?: number
-  version?: string
-  /** Several builds can have the same version */
-  commit?: string
+  /** Its version and commit */
+  name?: string
   /** From the page of the release, as HTML */
   changes?: string
 }

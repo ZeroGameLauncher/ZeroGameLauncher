@@ -33,8 +33,7 @@ const open = async (isChecked: boolean, update?: AppUpdate) => {
 it('shows and installs a newer version', async () => {
   const api = await open(true, {
     status: 'available',
-    version: '0.7.1',
-    commit: 'abc1234',
+    name: '0.7.1 (abc1234)',
     changes: 'Faster'
   })
   expect(screen.getByText('Zero 0.7.1 (abc1234)')).toBeTruthy()
