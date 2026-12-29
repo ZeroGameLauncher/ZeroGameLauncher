@@ -82,7 +82,10 @@ export default function GOGModifyInstallModal({
     if (redModInstalled) {
       window.api.setCyberpunModConfig({
         enabled: modsEnabled,
-        modsToLoad: detectedMods.filter((mod) => enabledModsList.includes(mod))
+        // What was chosen before stays when the mods could not be read
+        modsToLoad: detectedMods.length
+          ? detectedMods.filter((mod) => enabledModsList.includes(mod))
+          : enabledModsList
       })
     }
 
