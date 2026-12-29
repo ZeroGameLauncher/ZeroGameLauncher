@@ -118,6 +118,7 @@ export class GlobalConfig {
   public reloadFromFile() {
     this.config = undefined
     this.config = this.getSettings()
+    configStore.set('settings', this.config)
   }
 
   /** Detects Wine/Proton on the user's system. */

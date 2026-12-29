@@ -1,7 +1,8 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'graceful-fs'
 import { join } from 'path'
 import { GlobalConfig } from '../config'
-import { gamesConfigPath } from '../constants/paths'
+import { configStore } from '../constants/key_value_stores'
+import { configPath, gamesConfigPath } from '../constants/paths'
 import { getGameSettings, setGameSetting } from '../game_config'
 
 jest.mock('electron')
@@ -27,4 +28,14 @@ it('sets a damaged file aside and starts with the global settings', () => {
   writeFileSync(path, '{ "b": ')
   expect(getGameSettings('b').language).toBe('')
   expect(readFileSync(`${path}.broken`, 'utf-8')).toBe('{ "b": ')
+})
+
+it('shows the interface the settings of an imported file', () => {
+  GlobalConfig.get().setSetting('framelessWindow', true)
+  writeFileSync(
+    configPath,
+    JSON.stringify({ defaultSettings: { framelessWindow: false } })
+  )
+  GlobalConfig.get().reloadFromFile()
+  expect(configStore.get_nodefault('settings')?.framelessWindow).toBe(false)
 })

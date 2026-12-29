@@ -367,6 +367,8 @@ export function resetApp() {
   for (const folder of [gamesConfigPath, configPath]) {
     rmSync(folder, { recursive: true, force: true })
   }
+  // The window and the interface read the settings from here when they start
+  configStore.delete('settings')
   // wait a sec to avoid racing conditions
   setTimeout(() => {
     app.relaunch()
