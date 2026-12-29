@@ -59,6 +59,8 @@ export default class NileLibraryManager implements LibraryManager {
    * Loads all the user's games into `library`
    */
   loadGamesInAccount() {
+    // Another account may be signed in by now
+    this.library.clear()
     for (const { product } of this.readList<NileGameInfo>(nileLibrary)) {
       const { id, title, productDetail } = product
       const { details, iconUrl } = productDetail

@@ -82,7 +82,6 @@ const sendStatus = (
 /** Stores the install and shows it in the library */
 function saveInstall(
   appName: string,
-  itemId: string,
   install: Pick<
     HumbleInstalledInfo,
     'install_path' | 'platform' | 'executable'
@@ -210,7 +209,6 @@ async function runDownloadAndInstall(
 
     saveInstall(
       appName,
-      item.id,
       { install_path: installPath, platform, executable },
       download
     )
@@ -286,7 +284,6 @@ export default class HumbleBundleGame implements Game {
 
     saveInstall(
       this.appName,
-      item.id,
       { install_path: path, platform: humblePlatform, executable },
       getDownloadForApp(this.appName, humblePlatform)
     )

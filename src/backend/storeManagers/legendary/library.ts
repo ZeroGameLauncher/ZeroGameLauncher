@@ -101,6 +101,7 @@ export default class LegendaryLibraryManager implements LibraryManager {
    * Loads all of the user's games into `allGames`
    */
   loadGamesInAccount() {
+    allGames.clear()
     if (!existsSync(legendaryMetadata)) return
     for (const filename of readdirSync(legendaryMetadata)) {
       // This shouldn't ever happen, but just in case
@@ -288,9 +289,9 @@ export default class LegendaryLibraryManager implements LibraryManager {
     this.loadGamesInAccount()
     this.refreshInstalled()
 
-    if (existsSync(legendaryMetadata)) {
-      allGames.forEach((appName) => this.loadFile(appName))
-    }
+    // Another account may be signed in by now
+    library.clear()
+    allGames.forEach((appName) => this.loadFile(appName))
     const arr = Array.from(library.values())
     libraryStore.set('library', arr)
     logInfo(
