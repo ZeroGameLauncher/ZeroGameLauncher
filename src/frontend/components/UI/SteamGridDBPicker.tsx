@@ -42,62 +42,69 @@ export default function SteamGridDBPicker({
     return () => opener?.focus()
   }, [])
 
-  const handleSelectGame = useCallback(
-    async (gameId: number) => {
-      setSelectedGameId(gameId)
+  // Only the answer to the latest request is shown
+  const latest = useRef(0)
+  const load = useCallback(
+    async <T,>(
+      request: Promise<T[]>,
+      show: (results: T[]) => void,
+      nothingFound: string,
+      failed: string
+    ) => {
+      const id = ++latest.current
       setLoading(true)
       setError(null)
       setGrids([])
-      try {
-        const { getHeroes, getGrids } = window.api.steamgriddb
-        const results = await (mode === 'heroes'
+      const results = await request.catch(console.error)
+      if (id !== latest.current) return
+      setLoading(false)
+      if (results?.length) show(results)
+      else setError(results ? nothingFound : failed)
+    },
+    []
+  )
+
+  const handleSelectGame = useCallback(
+    (gameId: number) => {
+      setSelectedGameId(gameId)
+      const { getHeroes, getGrids } = window.api.steamgriddb
+      void load(
+        mode === 'heroes'
           ? getHeroes({ gameId, styles: [], dimensions: [] })
           : getGrids({
               gameId,
               styles: GRID_STYLES,
               dimensions: GRID_DIMENSIONS
-            }))
-        setGrids(results)
-        if (results.length === 0) {
-          setError(t('steamgriddb.error.no-grids'))
-        }
-      } catch (err) {
-        setError(t('steamgriddb.error.grids'))
-        console.error(err)
-      } finally {
-        setLoading(false)
-      }
+            }),
+        setGrids,
+        t('steamgriddb.error.no-grids'),
+        t('steamgriddb.error.grids')
+      )
     },
-    [t, mode]
+    [t, mode, load]
   )
 
   const searchGames = useCallback(
-    async (searchQuery: string) => {
+    (searchQuery: string) => {
       if (!searchQuery) return
-      setLoading(true)
-      setError(null)
-      setGrids([])
       setGames([])
       setSelectedGameId(null)
-      try {
-        const results = await window.api.steamgriddb.searchGame(searchQuery)
-        setGames(results)
-        if (results.length === 1) {
-          await handleSelectGame(results[0].id)
-        } else if (results.length === 0) {
-          setError(t('steamgriddb.error.no-games'))
-        }
-      } catch (err) {
-        setError(t('steamgriddb.error.search'))
-        console.error(err)
-      } finally {
-        setLoading(false)
-      }
+      void load(
+        window.api.steamgriddb.searchGame(searchQuery),
+        (results) => {
+          setGames(results)
+          if (results.length === 1) handleSelectGame(results[0].id)
+        },
+        t('steamgriddb.error.no-games'),
+        t('steamgriddb.error.search')
+      )
     },
-    [t, handleSelectGame]
+    [t, load, handleSelectGame]
   )
 
   const goBack = () => {
+    latest.current++
+    setLoading(false)
     setSelectedGameId(null)
     setGrids([])
     setError(null)
@@ -105,7 +112,7 @@ export default function SteamGridDBPicker({
 
   useEffect(() => {
     if (initialTitle) {
-      void searchGames(initialTitle)
+      searchGames(initialTitle)
     }
   }, [initialTitle, searchGames])
 
@@ -132,10 +139,10 @@ export default function SteamGridDBPicker({
           value={query}
           onChange={setQuery}
           icon={<Icon glyph={Search} size="sm" />}
-          onIconClick={() => void searchGames(query)}
+          onIconClick={() => searchGames(query)}
           onKeyDown={(e) => {
             if (e.key === 'Enter') {
-              void searchGames(query)
+              searchGames(query)
             }
           }}
         />
@@ -154,10 +161,7 @@ export default function SteamGridDBPicker({
           <h4>{t('steamgriddb.picker.select-game')}</h4>
           <ul>
             {games.map((game) => (
-              <li
-                key={game.id}
-                {...pressable(() => void handleSelectGame(game.id))}
-              >
+              <li key={game.id} {...pressable(() => handleSelectGame(game.id))}>
                 {game.name}
               </li>
             ))}
