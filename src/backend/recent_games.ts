@@ -1,5 +1,6 @@
 import { GameInfo, RecentGame, Runner } from 'common/types'
 import { backendEvents } from './backend_events'
+import { attachOverrides } from './game_overrides'
 import { sendFrontendMessage } from './ipc'
 import { configStore } from 'backend/constants/key_value_stores'
 import { configStore as steamConfigStore } from 'backend/storeManagers/steam/electronStores'
@@ -18,7 +19,7 @@ export const addRecentGame = (game: GameInfo) => {
   )
   updatedList.unshift({
     appName: game.app_name,
-    title: game.title,
+    title: attachOverrides(game).overrides?.title || game.title,
     runner: game.runner
   })
   setRecentGames(updatedList)

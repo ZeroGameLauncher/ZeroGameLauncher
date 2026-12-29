@@ -58,7 +58,7 @@ export default function ImportDialog({
   return (
     <>
       <ModalHeader>
-        {gameInfo.title || '...'}
+        {gameInfo.overrides?.title || gameInfo.title || '...'}
         <PlatformIcons platforms={availablePlatforms} />
       </ModalHeader>
       <ModalContent>

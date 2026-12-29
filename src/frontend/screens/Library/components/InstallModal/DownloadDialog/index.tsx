@@ -866,7 +866,7 @@ export default function DownloadDialog({
       <ModalHeader
         meta={<div className="InstallModal__sizes">{sizeChips}</div>}
       >
-        {gameInfo.title || '...'}
+        {gameInfo.overrides?.title || gameInfo.title || '...'}
         <PlatformIcons platforms={availablePlatforms} />
       </ModalHeader>
       <Anticheat

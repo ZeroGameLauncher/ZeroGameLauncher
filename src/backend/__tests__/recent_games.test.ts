@@ -1,5 +1,9 @@
-import type { RecentGame } from 'common/types'
-import { tagRecentGames, visibleRecentGames } from '../recent_games'
+import type { GameInfo, RecentGame } from 'common/types'
+import {
+  addRecentGame,
+  tagRecentGames,
+  visibleRecentGames
+} from '../recent_games'
 
 let mockRecent: RecentGame[] = []
 const mockSteamLoggedIn = jest.fn<boolean, []>()
@@ -14,6 +18,10 @@ jest.mock('backend/constants/key_value_stores', () => ({
 }))
 jest.mock('backend/storeManagers/steam/electronStores', () => ({
   configStore: { get: () => mockSteamLoggedIn() }
+}))
+jest.mock('../game_overrides', () => ({
+  attachOverrides: (game: GameInfo) =>
+    game.app_name === '10' ? { ...game, overrides: { title: 'Mine' } } : game
 }))
 jest.mock('../ipc', () => ({ sendFrontendMessage: jest.fn() }))
 
@@ -48,4 +56,12 @@ describe('tagRecentGames', () => {
     tagRecentGames('steam', new Set(['10', '20']))
     expect(mockRecent.map((g) => g.runner)).toEqual(['steam', 'gog', undefined])
   })
+})
+
+it('puts the last game first, with the name the user gave it', () => {
+  mockRecent = [{ appName: '10', title: 'Store name' }]
+  for (const app_name of ['20', '10']) {
+    addRecentGame({ app_name, title: 'Store name' } as GameInfo)
+  }
+  expect(mockRecent.map((g) => g.title)).toEqual(['Mine', 'Store name'])
 })

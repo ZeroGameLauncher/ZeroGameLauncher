@@ -20,10 +20,11 @@ export default function StoreStatusWarning() {
 
   if (!gameInfo) return null
 
+  const title = gameInfo.overrides?.title || gameInfo.title
   const text =
     gameInfo.storeStatus === 'removed'
-      ? t('store_status_warning.removed', { title: gameInfo.title })
-      : t('store_status_warning.delisted', { title: gameInfo.title })
+      ? t('store_status_warning.removed', { title })
+      : t('store_status_warning.delisted', { title })
 
   return (
     <Modal
