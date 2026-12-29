@@ -19,13 +19,13 @@
       "select": {
         "button": "בחרו",
         "exe": "בחרו EXE",
-        "script": "בחירת סקריפט ..."
+        "script": "בחירת סקריפט..."
       },
       "choose": "בחרו",
       "error": {
         "cx-bottle-not-found": {
-          "title": "CrossOver bottle לא נמצא",
-          "message": "CrossOver bottle \"{{bottle_name}}\" אינו קיים, לא יכול להריץ!"
+          "title": "בקבוק CrossOver לא נמצא",
+          "message": "הבקבוק \"{{bottle_name}}\" של CrossOver אינו קיים, לא ניתן להפעיל!"
         },
         "dxvk": {
           "message": "שגיאה בהתקנת DXVK/VKD3D! נא לבדוק את החיבור שלכם לרשת!",
@@ -40,7 +40,7 @@
         "folder-not-found": {
           "title": "נראה שתיקיית המשחק נמחקה, אתם רוצים להסיר את המשחק מרשימת המותקנים?"
         },
-        "moving": "שגיאה בהזזת המשחק {{error}}",
+        "moving": "שגיאה בהזזת המשחק: {{error}}",
         "launchAborted": "הפעלה הופסקה",
         "legendary": {
           "generic": "אירעה שגיאה! נסו להתנתק ולהתחבר שוב לחשבון ה-Epic שלכם. {{newline}}  {{error}}",
@@ -48,8 +48,8 @@
         },
         "title": "שגיאה",
         "uncaught-exception": {
-          "title": "שגיאה שלא נתפסה ארעה!",
-          "message": "שגיאה שלא נתפסה ארעה:{{newLine}}{{error}}{{newLine}}{{newLine}} דווח על השגיאה אלינו ב-GitHub שלנו."
+          "title": "אירעה שגיאה לא צפויה!",
+          "message": "אירעה שגיאה לא צפויה:{{newLine}}{{error}}{{newLine}}{{newLine}} נא לדווח על השגיאה במאגר שלנו ב-GitHub."
         },
         "winetricks": {
           "message": "Winetricks החזיר את השגיאה הבאה בזמן ההפעלה:{{newLine}}{{error}}",
@@ -101,7 +101,7 @@
           "install": "לשרתי Epic יש הפסקה גדולה כרגע, לא ניתן להתקין את המשחק!"
         },
         "wine-change": {
-          "message": "לא יכולנו למצוא את גרסת ה-wine שנבחרה כדי להפעיל את התוכנה הזאת ({{selectedWine}}). {{newline}}מצאנו גרסה אחרת, אתם רוצים להפעיל בעזרת {{foundWine}}?",
+          "message": "לא יכולנו למצוא את גרסת ה-wine שנבחרה כדי להפעיל את המשחק הזה ({{selectedWine}}). {{newline}}מצאנו גרסה אחרת, אתם רוצים להפעיל בעזרת {{foundWine}}?",
           "title": "Wine לא נמצא!"
         },
         "sideload": {
@@ -137,11 +137,11 @@
       "default-install-path": "בחרו ברירת מחדל למיקום התקנה",
       "vcruntime": {
         "notfound": {
-          "message": "זמני הריצה של Microsoft Visual C++ אינם מותקנים, הם נדרשים על ידי כמה משחקים",
+          "message": "סביבות הריצה של Microsoft Visual C++ אינן מותקנות, והן נדרשות למשחקים מסוימים",
           "title": "VCRuntime אינו מותקן"
         },
         "install": {
-          "message": "קישורים להורדה ל- Visual C++ Runtimes נפתחו. נא להתקין את הגרסאות x86 ו- x64."
+          "message": "קישורי ההורדה של Visual C++ Runtimes נפתחו. נא להתקין את הגרסאות x86 ו-x64."
         }
       },
       "reset-app": {
@@ -161,9 +161,9 @@
         "title": "יציאה"
       },
       "shortcuts": {
-        "message": "קיצורי דרך נוצרו בשולחן העבודה ובתפריט הראשי",
+        "message": "קיצורי דרך נוצרו בשולחן העבודה ובתפריט התחל",
         "message-mac": "קיצורי דרך נוצרו בתיקיית האפליקציות",
-        "message-remove": "קיצורי דרך הוסרו משולחן העבודה ומהתפריט הראשי",
+        "message-remove": "קיצורי דרך הוסרו משולחן העבודה ומתפריט התחל",
         "message-remove-mac": "קיצורי דרך הוסרו מתיקיית האפליקציות",
         "title": "קיצורי דרך"
       },
@@ -219,7 +219,7 @@
       "back": "חזור",
       "backToLibrary": "חזרה לספריה",
       "cancel": "ביטול",
-      "close": "לסגור",
+      "close": "סגור",
       "continue": "המשך",
       "next": "הבא"
     },
@@ -234,12 +234,12 @@
         "backspace": "מקש לחזור אחורה (מחיקה)",
         "close_dialog": "סגור חלונית",
         "close_keyboard": "סגור מקלדת",
-        "close_options": "סגור הגדרות",
+        "close_options": "סגור אפשרויות",
         "game_settings": "הגדרות משחק",
         "move_cursor": "הזז סמן",
         "play_game": "שחק משחק",
         "open_virtual_keyboard": "פתח מקלדת וירטואלית",
-        "scroll": "גללו",
+        "scroll": "גלילה",
         "exit": "יציאה",
         "switch_tab": "החלפת לשונית",
         "toggle": "החלפה",
@@ -253,7 +253,7 @@
     "dlc": {
       "installDlcs": "התקן את כל ה-DLCים",
       "size": "גודל",
-      "noDlcFound": "שום DLCים לא נמצאו",
+      "noDlcFound": "לא נמצאו DLCים",
       "title": "כותרת",
       "actions": "פעולות"
     },
@@ -304,8 +304,8 @@
     "infobox": {
       "help": "עזרה",
       "wine-path-invalid": "נתיב Wine אינו חוקי, נא לבחור אחד אחר.",
-      "wine-path": "נתיב/מיקום Wine",
-      "wine-path-none-found": "לא נמצאה גרסת Wine, הורד אחת ממנהל גרסאות ה־Wine",
+      "wine-path": "נתיב Wine",
+      "wine-path-none-found": "לא נמצאה גרסת Wine, יש להוריד אחת ממנהל גרסאות Wine",
       "wine-repfix": {
         "message": "Wine משתמש במה שמכונה WINEPREFIX כדי לבודד את יישומי Windows. ה-prefix מכיל את קובצי ההגדרות של Wine ושכפול של היררכיית הקבצים בכונן C: (הכונן הראשי במערכת ההפעלה Windows). בשכפול זה של כונן C: נשמרים קובצי השמירה של המשחקים והרכיבים הנדרשים שהותקנו על ידי winetricks."
       },
@@ -415,9 +415,9 @@
       "wineversion": "גרסת Wine",
       "adddesktopshortcuts": "הוסף קיצורי דרך בשולחן העבודה באופן אוטומטי",
       "addgamestoapplications": "הוסף משחקים לאפליקציות באופן אוטומטי",
-      "addgamestostartmenu": "הוסף משחקים לתפריט הראשי באופן אוטומטי",
+      "addgamestostartmenu": "הוסף משחקים לתפריט התחל באופן אוטומטי",
       "addgamestosteam": "הוסף משחקים ל-Steam באופן אוטומטי",
-      "custom_themes_path": "מיקום ערכות נושא מותאם אישית",
+      "custom_themes_path": "מיקום ערכות נושא מותאמות אישית",
       "customWineProton": "מיקומי Wine/Proton מותאמים אישית",
       "defaultWinePrefix": "הגדרת תיקייה עבור prefixים חדשים של Wine",
       "disable_controller": "השבתת ניווט ב-Zero באמצעות בקר",
@@ -483,7 +483,7 @@
         "error": "שגיאה פנימית בקריאת קובץ הלוג",
         "show-uploads": "הצגת קובצי לוג שהועלו"
       },
-      "mangohud": "הפעל Mangohud (צריכה להיות התקנה של Mangohud)",
+      "mangohud": "הפעל MangoHud (צריכה להיות התקנה של MangoHud)",
       "manualsync": {
         "download": "הורד",
         "forcedownload": "כפה הורדה",
@@ -520,18 +520,18 @@
       "autodxvknvapi": "התקן או עדכן DXVK-NVAPI ב-prefix אוטומטית",
       "change-target-exe": "בחרו EXE חלופי להרצה",
       "autoUpdateGames": "עדכן משחקים אוטומטית",
-      "crossover-version": "גרסת Crossover/Wine",
+      "crossover-version": "גרסת CrossOver/Wine",
       "default-install-path": "נתיב התקנה ברירת מחדל",
       "default-steam-path": "נתיב Steam ברירת מחדל",
       "disable_logs": "השבתת לוגים",
-      "gamemode": "להשתמש ב-GameMode (צריכה להיות התקנה של Feral Game Mode)",
+      "gamemode": "להשתמש ב-GameMode (צריכה להיות התקנה של Feral GameMode)",
       "black-screen": "מסך שחור לפני משחקים ואחריהם",
       "black-screen-description": "מסתיר את שולחן העבודה בזמן שמשחק מופעל וכשהוא מסתיים. לסגירה, הזיזו את העכבר לפינה השמאלית העליונה ולחצו על האיקס, או הקישו Esc.",
       "disable-tracking": "ללא מעקב אחר משחקים פועלים",
-      "disable-tracking-description": "Zero רק מפעיל משחקים. זמן המשחק לא נספר, Zero לא חוזר מעצמו אחרי משחק ואין לחצן עצירה. תוכנות העזר והמפעילים של החנויות נשארים פתוחים, סקריפטים שאחרי המשחק לא רצים והשמירות מועלות לפני ההפעלה הבאה.",
+      "disable-tracking-description": "Zero רק מפעיל משחקים. זמן המשחק לא נספר, Zero לא חוזר מעצמו אחרי משחק ואין לחצן עצירה. תוכנות העזר והמשגרים של החנויות נשארים פתוחים, סקריפטים שאחרי המשחק לא רצים והשמירות מועלות לפני ההפעלה הבאה.",
       "minimize-on-launch": "מזעור למגש המערכת בזמן משחק",
       "showfps": "הצג FPS (קצב פריימים) (DX9, 10, ו-11)",
-      "start-in-tray": "התחל מצומצם",
+      "start-in-tray": "התחל ממוזער",
       "wineprefix": "תיקיית Wine prefix",
       "msync": "הפעל Msync",
       "frameless-window": {
@@ -690,7 +690,7 @@
       },
       "launch-delay": {
         "description": "נותן ל-Zero יותר זמן לשחרר את הזיכרון הגרפי. כדאי להגדיל אם משחק בוחר הגדרות נמוכות כי הוא בודק את הזיכרון מוקדם מדי.",
-        "general": "זהה להגדרה הכללית",
+        "general": "זהה להגדרה הגלובלית",
         "label": "המתנה לפני הפעלת משחק (שניות)"
       },
       "legendary-api-timeout": "זמן קצוב ל-Epic API (שניות)",
@@ -837,8 +837,8 @@
     "status": {
       "processing": "מעבד קבצים, נא לחכות",
       "installing": "מתקין",
-      "logging": "נכנס...",
-      "preparing_login": "מכין כניסה...",
+      "logging": "מתחבר...",
+      "preparing_login": "מכין את ההתחברות...",
       "installed": "מותקן",
       "preparing": "מכין…"
     },
@@ -916,7 +916,7 @@
     },
     "help": {
       "disable_logs": "הדליקו תיבת סימון זו על מנת לבטל את רוב הכתיבה לקבצי לוג (מידע קריטי תמיד נכתב). וודאו לכבות הגדרה הזאת לפני דיווח על בעיה.",
-      "dxvknvapi": "DXVK-NVAPI הוא יישום של NVAPI שנבנה על גבי DXVK וה-NVAPI של לינוקס, הוא מאפשר שימוש ב-DLSS על כרטיסים גרפיים מחברת Nvidia.",
+      "dxvknvapi": "DXVK-NVAPI הוא יישום של NVAPI שנבנה על גבי DXVK וה-NVAPI של לינוקס, הוא מאפשר שימוש ב-DLSS על כרטיסים גרפיים מחברת NVIDIA.",
       "other": {
         "part4": "השתמשו ב",
         "part7": " כדי לדלג על המשגר במשחקים מסוימים, וכו'.",
@@ -933,7 +933,7 @@
         "part1": "Zero מחפש גרסאות של Wine, Proton, ו-CrossOver בתיקיות הבאות:",
         "part2": "בשביל מקומות אחרים, השתמשו ב־symbolic link לאחת מהתיקיות האלה"
       },
-      "custom_themes_wiki": "בדקו את הויקי לפרטים נוספים על הוספת ערכות נושא מותאמים אישית. לחצו כאן.",
+      "custom_themes_wiki": "בדקו את הויקי לפרטים נוספים על הוספת ערכות נושא מותאמות אישית. לחצו כאן.",
       "dxvk": "DXVK הוא שכבת תרגום מבוססת Vulkan עבור משחקים עם DirectX מגרסה 9, 10 ו-11. הדלקה יכולה לשפר תאימות. עשוי לגרום לבעיות במיוחד עבור משחקי DirectX ישנים יותר.",
       "amdfsr": "FSR 1.0 של AMD למסך מלא עובד רק עם GE-Proton/TKG תחת X11. הוא אינו זמין ב-Proton של Valve או ב-Wine המקורי ואינו תואם ל-Wine-Wayland.",
       "esync": "Esync רלוונטי רק ל-Proton 10 ולגרסאות Wine מותאמות ישנות יותר. הוא הוסר מ-Proton 11, ו-Wine המקורי מתעלם ממנו.",
@@ -944,7 +944,7 @@
       },
       "gamemode": "Feral GameMode מחיל שינויים אוטומטיים וזמניים על המערכת בעת הפעלת משחקים. הפעלה עשויה לשפר את הביצועים.",
       "general": "סנכרנו עם EGL אם יש לכם התקנה תקינה של Epic Games Launcher במקום אחר ואתם רוצים לייבא את המשחקים שלכם כדי להימנע מהורדתם שוב.",
-      "mangohud": "MangoHUD הוא שכבת-על שמציגה ועוקבת אחרי FPS, טמפרטורות, עומס CPU/GPU ומשאבי מערכת אחרים.",
+      "mangohud": "MangoHud הוא שכבת-על שמציגה ועוקבת אחרי FPS, טמפרטורות, עומס CPU/GPU ומשאבי מערכת אחרים.",
       "preferSystemLibs": "גרסאות Wine מותאמות אישית (Wine-GE, Wine-Lutris) באות עם הספריות שלהן. על ידי הפעלת אפשרות זו, wine יתעלם מהספריות הנשלחות הללו, ויטען ספריות מערכת במקום זאת. אזהרה! בעיות עלולות להתרחש אם הספריות שיש בהן תלות לא קיימות.",
       "steam_path": {
         "info": "המיקום הזה נותן ל-Zero לקבוע באיזו גרסת Proton משתמש Steam, על מנת להוסיף משחקים שאינם מ-Steam ל-Steam."
@@ -983,11 +983,11 @@
         "additionalOptions": "דגלי שורת פקודה נוספים להעברה ל-gamescope.",
         "fpsLimiter": "מספר הפריימים ש-gamescope יגביל אליו. לדוגמה 60",
         "fpsLimiterNoFocus": "מגבלת הפריימים לשנייה של gamescope כאשר המשחק אינו במיקוד.",
-        "gameHeight": "רזולוציית הגובה של המשחק. gamescope מניח יחס 16:9.",
-        "gameWidth": "רזולוציית הרוחב של המשחק. gamescope מניח יחס 16:9.",
-        "upscaleHeight": "רזולוציית הגובה של gamescope. מונח יחס 16:9.",
+        "gameHeight": "גובה הרזולוציה של המשחק. gamescope מניח יחס 16:9.",
+        "gameWidth": "רוחב הרזולוציה של המשחק. gamescope מניח יחס 16:9.",
+        "upscaleHeight": "גובה הרזולוציה של gamescope. מונח יחס 16:9.",
         "upscaleMethod": "שיטת ההגדלה שבה gamescope ישתמש.",
-        "upscaleWidth": "רזולוציית הרוחב של gamescope. מונח יחס 16:9."
+        "upscaleWidth": "רוחב הרזולוציה של gamescope. מונח יחס 16:9."
       },
       "hdrMode": "אוטומטי מאפשר למשחק ולמנהל התצוגה לתאם HDR. כפייה מועילה במנהלי תצוגה שאינם מדווחים על מרווח HDR (למשל KDE Plasma או Hyprland). כבוי משבית HDR במשחקים עם תמונה דהויה או פגומה.",
       "nvapiMode": "Proton מפעיל את NVAPI כברירת מחדל. יש לכבות אם משחק קורס או קופא בכרטיס מסך שאינו של NVIDIA, או לכפות במשחקים שאינם מפעילים DLSS בעצמם.",
@@ -1006,7 +1006,7 @@
         "library": "מציג את כל המשחקים שבבעלותך.",
         "login": "התחברות לחנויות השונות.",
         "settingsDefault": "מציג את כל ההגדרות של Zero ואת ברירות המחדל למשחקים.",
-        "wineManager": "התקנת גרסאות שונות של Wine, Proton, Crossover ועוד."
+        "wineManager": "התקנת גרסאות שונות של Wine, Proton, CrossOver ועוד."
       },
       "disablePlaytimeSync": "משבית את סנכרון זמן המשחק עם שרתי החנות"
     },
@@ -1030,7 +1030,7 @@
           "space_in_key": "שמות משתנים אינם יכולים להכיל רווחים",
           "duplicate_key": "כבר קיים משתנה בשם זה"
         },
-        "example": "אל תכללו את סימן ה\"=\", למשל: להגדרה כגון \"MY_FLAG=123\", שימו את MY_FLAG בתוך NAME(שם) ואת 123 בתוך VALUE(ערך).",
+        "example": "אל תכללו את הסימן \"=\". למשל, עבור הגדרה כמו \"MY_FLAG=123\" כתבו MY_FLAG תחת \"שם\" ו-123 תחת \"ערך\".",
         "info": "בחרו משתני סביבה להוסיף לפקודה.",
         "add_new": "הוספת משתנה חדש",
         "bulk_edit": "עריכה מרוכזת",
@@ -1080,7 +1080,7 @@
       "aurelia-version": "גרסת Aurelia: "
     },
     "placeholder": {
-      "alt-gogdl-bin": "משתמש בגרסה המובנה של GOGDL...",
+      "alt-gogdl-bin": "משתמש בגרסה המובנית של GOGDL...",
       "alt-legendary-bin": "משתמש בגרסה המובנית של Legendary...",
       "alt-nile-bin": "משתמש בגרסה המובנית של Nile...",
       "custom_themes_path": "בחרו מיקום שבו לחפש את קבצי ה-CSS המותאמים אישית",
@@ -1093,7 +1093,7 @@
     "progress": "התקדמות",
     "search": "חיפוש משחקים",
     "settings": {
-      "clear-cache": "מחק מטמון של Zero",
+      "clear-cache": "ניקוי המטמון של Zero",
       "copyToClipboard": "העתק את כל ההגדרות",
       "default_hint": "שינויים בסעיף זה חלים רק כערכי ברירת מחדל בעת התקנת משחקים. אם אתם רוצים לשנות את ההגדרות של משחק שכבר מותקן, השתמשו בלחצן ההגדרות בדף המשחק.",
       "eacRuntime": {
@@ -1102,7 +1102,7 @@
         "name": "סביבת ריצה של EasyAntiCheat (ישן)"
       },
       "log": {
-        "long-log-hint": "הלוג קוצר, רק ה1000 שורות האחרונות מוצגות!"
+        "long-log-hint": "הלוג קוצר, רק 1000 השורות האחרונות מוצגות!"
       },
       "navbar": {
         "advanced": "מתקדם",
@@ -1120,7 +1120,7 @@
         "categories": "קטגוריות"
       },
       "open-config-file": "פתח את קובץ התצורה",
-      "reset-app": "אפס את Zero",
+      "reset-app": "איפוס Zero",
       "battlEyeRuntime": {
         "installing": "מתקין BattlEye Runtime...",
         "hint": "סביבת ריצה ישנה למשחקים מוגני BattlEye",
@@ -1134,7 +1134,7 @@
         "os": "מערכת הפעלה",
         "gpu": "מעבד גרפי",
         "osVersion": "גרסה {{versionNumber}}",
-        "systemModel": "מודל מערכת",
+        "systemModel": "דגם המערכת",
         "memory": "זיכרון",
         "copyToClipboard": "העתק ללוח הגזירים",
         "cpuCores": "{{numOfCores}} ליבות",
@@ -1144,7 +1144,7 @@
       "advanced": {
         "title": {
           "refreshGames": "רענון כל המשחקים",
-          "resetApp": "אפס את Zero",
+          "resetApp": "איפוס Zero",
           "clearImagesCache": "ניקוי מטמון התמונות",
           "clearCache": "ניקוי מטמון"
         },
@@ -1441,7 +1441,7 @@
     },
     "offline-message": {
       "offline": "לא מחובר לרשת",
-      "hint": "אנו בודקים את החיבור ל-:{{newline}}github.com{{newline}}gog.com{{newline}}store.epicgames.com {{newline}}cloudflare-dns.com",
+      "hint": "אנו בודקים את החיבור מול:{{newline}}github.com{{newline}}gog.com{{newline}}store.epicgames.com{{newline}}cloudflare-dns.com",
       "ignore": "התעלם",
       "offline-retry-in": "לא מחובר לרשת. מנסה שוב בעוד {{seconds}} שניות.",
       "retrying": "מנסה מחדש",
@@ -1459,7 +1459,7 @@
     "winetricks": {
       "install": "התקן",
       "loading": "טוען",
-      "loading-available": "טוען רכיבים זמינים ...",
+      "loading-available": "טוען רכיבים זמינים...",
       "no-components": "אין רכיבים זמינים",
       "installed": "רכיבים מותקנים:",
       "installing": "התקנה מתבצעת: {{component}}",
@@ -1619,7 +1619,7 @@
     },
     "console": {
       "sort": {
-        "last_played": "נפתח לאחרונה",
+        "last_played": "שוחק לאחרונה",
         "label": "מיון"
       },
       "hints": {
@@ -2004,18 +2004,18 @@
     "box": {
       "uninstall": {
         "title": "הסר התקנה",
-        "dlc": "אתם רוצים להסיר את ההתקנה של ״{{title}}״ (DLC)?",
+        "dlc": "אתם רוצים להסיר את ההתקנה של \"{{title}}\" (DLC)?",
         "prefix_warning": "ה-prefix של Wine למשחק זה הוא prefix ברירת המחדל. כדי למחוק אותו בכל זאת, יש לעשות זאת ידנית.",
-        "checkbox": "הסר prefix:{{prefix}}{{newLine}}שימו לב: פעולה זאת אינה ניתנת לביטול והיא גם תסיר קבצי שמירה שלא גובו.",
-        "message": "אתם רוצים להסיר את {{title}}?",
-        "settingcheckbox": "מחק הגדרות ומחק לוג{{newLine}}שימו לב: פעולה זאת לא ניתנת לביטול. כל הגדרות ששונו יישכחו והלוג יימחק.",
+        "checkbox": "הסר prefix: {{prefix}}{{newLine}}שימו לב: פעולה זאת אינה ניתנת לביטול והיא גם תסיר קבצי שמירה שלא גובו.",
+        "message": "אתם רוצים להסיר את \"{{title}}\"?",
+        "settingcheckbox": "מחק הגדרות ומחק לוג{{newLine}}שימו לב: פעולה זאת לא ניתנת לביטול. כל ההגדרות ששונו יישכחו והלוג יימחק.",
         "gameIsRunning": "{{title}} עדיין רץ. צריך לסגור אותו קודם לפני שניתן יהיה להסירו.",
         "steam_restart": "Steam נסגר בזמן הסרת המשחק ומופעל שוב אם היה פעיל.",
         "shared_prefix_warning": "משחק זה משתמש ב-prefix של המשגר, שעשוי להיות משותף למשחקים סרוקים אחרים. יש להסיר את המשגר עצמו כדי למחוק את ה-prefix.",
         "cannotUninstallEpic": "לא ניתן להסיר משחקי Epic בזמן שמשחק Epic אחר מותקן."
       },
       "change": {
-        "message": "‌זה ישנה את מיקום ההתקנה של המשחק הזה, אתם בטוחים?",
+        "message": "זה ישנה את מיקום ההתקנה של המשחק הזה, אתם בטוחים?",
         "path": "בחרו מיקום התקנה חדש",
         "title": "שנה מיקום התקנה של המשחק/ים"
       },
@@ -2143,7 +2143,7 @@
       "game-scores": "ציוני המשחק",
       "installedPlatform": "פלטפורמה מותקנת",
       "size": "גודל",
-      "steamdeck-compatibility-info": "התאמה ל-SteamDeck",
+      "steamdeck-compatibility-info": "תאימות ל-Steam Deck",
       "syncsaves": "סנכרון שמירות",
       "protondb-compatibility-info": "רמת תאימות Proton",
       "steamdeck": {
@@ -2354,7 +2354,7 @@
       "store": "דף החנות",
       "change": "שינוי מיקום התקנה",
       "enableEosOverlay": "הפעל שכבת-על של EOS",
-      "protondb": "בדוק התאמה",
+      "protondb": "בדיקת תאימות",
       "removeFromSteam": "הסר מ-Steam",
       "removeShortcut": "הסר קיצורי דרך",
       "disableEosOverlay": "השבת שכבת-על של EOS",
@@ -2376,7 +2376,7 @@
       "installSize": "גודל התקנה",
       "requirements": "דרישות מערכת",
       "language": "שפה",
-      "lastPlayed": "נפתח לאחרונה",
+      "lastPlayed": "שוחק לאחרונה",
       "neverPlayed": "מעולם לא",
       "platform": "בחר גרסת פלטפורמה להתקין",
       "totalPlayed": "זמן במשחק",
@@ -2421,7 +2421,7 @@
       "noDescription": "אין תיאור זמין"
     },
     "help": {
-      "cloud_save_unsupported": "המשחק הזה לא תומך בשמירה בענן. מידע זה מסופק על ידי מפתחי המשחק. לחלק מהמשחקים יש מערכת שמירת ענן משלהם",
+      "cloud_save_unsupported": "המשחק הזה לא תומך בשמירה בענן. מידע זה מסופק על ידי מפתחי המשחק. לחלק מהמשחקים יש מערכת שמירת ענן משלהם.",
       "content": {
         "gamePage": "הצגת כל הפרטים והפעולות של המשחק. אפשרויות נוספות בתפריט שלוש הנקודות."
       },
@@ -2494,12 +2494,12 @@
       "steam-single-library": "משחק זה יותקן בספריית Steam שלך"
     },
     "not_logged_in": {
-      "amazon": "אתה לא מחובר לחשבון Amazon ב-Zero. אל תשתמש בדף החנות כדי להתחבר, לחץ על הכפתור הבא במקום:",
+      "amazon": "לא קיימת התחברות עם חשבון Amazon ב-Zero. אין להתחבר דרך עמוד החנות, יש ללחוץ על הלחצן הבא:",
       "title": "אתה לא מחובר",
-      "epic": "אתה לא מחובר עם חשבון Epic ב-Zero. אל תשתמש בדף החנות כדי להתחבר, לחץ על הכפתור הבא במקום:",
-      "gog": "אתה לא מחובר לחשבון GOG ב-Zero. אל תשתמש בדף החנות כדי להתחבר, לחץ על הכפתור הבא במקום:",
+      "epic": "לא קיימת התחברות עם חשבון Epic ב-Zero. אין להתחבר דרך עמוד החנות, יש ללחוץ על הלחצן הבא:",
+      "gog": "לא קיימת התחברות עם חשבון GOG ב-Zero. אין להתחבר דרך עמוד החנות, יש ללחוץ על הלחצן הבא:",
       "login": "היכנס",
-      "zoom": "אתה לא מחובר לחשבון Zoom ב-Zero. אל תשתמש בדף החנות כדי להתחבר, לחץ על הכפתור הבא במקום:",
+      "zoom": "לא קיימת התחברות עם חשבון Zoom ב-Zero. אין להתחבר דרך עמוד החנות, יש ללחוץ על הלחצן הבא:",
       "humble-bundle": "לא קיימת התחברות עם חשבון Humble Bundle ב-Zero. אין להתחבר דרך עמוד החנות, יש ללחוץ על הלחצן הבא:"
     },
     "report_problem": "דיווח על בעיה בהפעלת המשחק",
@@ -2671,12 +2671,12 @@
       "itchio_error": "שגיאה, נסה מפתח API אחר"
     },
     "message": {
-      "part2": "פתח את ה",
-      "part3": "חנות ה-Epic כאן",
+      "part2": "פתחו את",
+      "part3": "חנות Epic כאן",
       "part1": "על מנת להיכנס ולהתקין את המשחקים שלכם, אתם צריכים קודם לבצע את השלבים הבאים:",
       "part4": ", היכנסו לחשבונכם והעתיקו את",
       "part5": "קוד ההרשאה",
-      "part6": "הדבק את ה",
+      "part6": "הדביקו את",
       "part7": "קוד ההרשאה",
       "part8": "בתיבה למטה ולחצו על כפתור הכניסה."
     },
