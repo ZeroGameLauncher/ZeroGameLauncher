@@ -16,7 +16,10 @@ const nextFrame = () => frames.splice(0).forEach((frame) => frame(0))
 
 const A = 0
 const B = 1
+const UP = 12
 const DOWN = 13
+const LEFT = 14
+const RIGHT = 15
 function press(button: number) {
   buttons[button] = { pressed: true, value: 1 }
   nextFrame()
@@ -65,6 +68,13 @@ beforeEach(() => {
     <div id="dialog" class="Modal" role="dialog" aria-modal="true" tabindex="-1">
       <button id="close" class="Modal__closeButton" aria-label="close"></button>
       <div class="settingsDialogContent">
+        <div class="settingsTabsRow">
+          <div role="tablist">
+            <button id="tab1" role="tab" aria-selected="true"></button>
+            <button id="tab2" role="tab" tabindex="-1"></button>
+          </div>
+          <div><button id="finish">Finish</button></div>
+        </div>
         <div role="tabpanel">
           <button id="one">1</button>
           <button id="two">2</button>
@@ -103,6 +113,39 @@ it('stays in place when the page took the focus of the used control', () => {
   get('three').blur()
   press(DOWN)
   expect(focusedId()).toBe('three')
+})
+
+it('reaches the button next to the tabs, and comes back', () => {
+  get('one').focus()
+  const path = [UP, RIGHT, RIGHT, RIGHT, LEFT, RIGHT, DOWN].map((button) => {
+    press(button)
+    return focusedId()
+  })
+  expect(path).toEqual([
+    'tab1',
+    'tab2',
+    'finish',
+    'finish',
+    'tab2',
+    'finish',
+    'one'
+  ])
+  expect(gamepadAction).not.toHaveBeenCalled()
+})
+
+it('stays on the last control instead of leaving the dialog', () => {
+  const footer = '<button id="footer"></button>'
+  document
+    .querySelector('[role="tabpanel"]')!
+    .insertAdjacentHTML('afterend', footer)
+  get('three').focus()
+  press(DOWN)
+  expect(focusedId()).toBe('footer')
+  get('footer').remove()
+  get('three').focus()
+  press(DOWN)
+  expect(focusedId()).toBe('three')
+  expect(gamepadAction).not.toHaveBeenCalled()
 })
 
 it('closes the dialog with one press when nothing has the focus', () => {

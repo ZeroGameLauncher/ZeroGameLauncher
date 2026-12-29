@@ -17,7 +17,9 @@ import {
   getActiveSettingsScope,
   isDialogOpen,
   isTabSwitchingBlocked,
+  moveAcrossTabsRow,
   moveFocusSequentially,
+  moveInTabsRow,
   moveSettingsFocus,
   moveSettingsFocusHorizontal,
   MODAL_SELECTOR,
@@ -574,10 +576,12 @@ export const initGamepad = () => {
             switch (action) {
               case 'padLeft':
               case 'leftStickLeft':
+                if (moveInTabsRow(-1)) return
                 if (isSettingsRow() && moveSettingsFocusHorizontal(-1)) return
                 break
               case 'padRight':
               case 'leftStickRight':
+                if (moveInTabsRow(1)) return
                 if (isSettingsRow() && moveSettingsFocusHorizontal(1)) return
                 break
               case 'padDown':
@@ -706,10 +710,17 @@ export const initGamepad = () => {
     if (currentElement()?.closest('.gameCard, .gameListItem')) {
       return moveThroughGames(direction)
     }
+    if (currentElement()?.closest('.settingsTabsRow')) {
+      return moveAcrossTabsRow(direction)
+    }
     const onSlider = isSlider()
     if (!onSlider && !isSettingsRow()) return false
 
     if (moveSettingsFocus(direction)) {
+      scrollFocusedIntoView()
+      return true
+    }
+    if (isSettingsRow() && moveAcrossTabsRow(direction)) {
       scrollFocusedIntoView()
       return true
     }

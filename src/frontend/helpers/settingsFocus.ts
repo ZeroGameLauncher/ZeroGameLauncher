@@ -224,6 +224,37 @@ export function moveSettingsFocusHorizontal(direction: 1 | -1): boolean {
   return focusNeighbour(row, direction)
 }
 
+const TABS_ROW = '.settingsTabsRow'
+
+/** Moves between the tabs of a game's settings and the button next to them */
+export function moveInTabsRow(direction: 1 | -1): boolean {
+  const active = document.activeElement as HTMLElement | null
+  const row = active?.closest(TABS_ROW)
+  if (!row) return false
+
+  const buttons = Array.from(
+    row.querySelectorAll<HTMLElement>('button:not(:disabled)')
+  )
+  const next = buttons[buttons.indexOf(active!) + direction]
+  if (next?.matches('[role="tab"]')) focusTabControl(next)
+  else if (next) focusControl(next)
+  return true
+}
+
+/** Between that row and the settings below it, without leaving the dialog */
+export function moveAcrossTabsRow(direction: 1 | -1): boolean {
+  const row = document.querySelector<HTMLElement>(TABS_ROW)
+  if (!row) return false
+  if (row.contains(document.activeElement)) {
+    return direction === 1 && focusFirstSettingsControl()
+  }
+  const tab = row.querySelector<HTMLElement>('[aria-selected="true"]')
+  // There can be a button below the settings
+  if (direction === 1) focusNeighbour(row.parentElement!, 1)
+  else if (tab) focusTabControl(tab)
+  return true
+}
+
 export function getVisibleTabButtons(tablist: HTMLElement): HTMLElement[] {
   return Array.from(
     tablist.querySelectorAll<HTMLElement>('[role="tab"]')
