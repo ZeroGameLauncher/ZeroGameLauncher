@@ -25,6 +25,7 @@ export async function uploadLogFile(
 ): Promise<false | [string, UploadedLogData]> {
   const fileLocation = getLogFilePath(getLogFileArgs)
   let response: Response
+  let responseText: string
   try {
     const content = readBytes(fileLocation, 0, MAX_UPLOAD_SIZE)
     if (!content.length) throw new Error(`Nothing to read in ${fileLocation}`)
@@ -36,6 +37,7 @@ export async function uploadLogFile(
       method: 'post',
       headers: { 'User-Agent': `ZeroGameLauncher/${app.getVersion()}` }
     })
+    responseText = (await response.text()).trim()
   } catch (error) {
     logError(
       ['Failed to send the log to dpaste.com:', error],
@@ -44,7 +46,6 @@ export async function uploadLogFile(
     return false
   }
 
-  const responseText = (await response.text()).trim()
   const maybeUrl = z.string().url().safeParse(responseText)
   if (!response.ok || !maybeUrl.success) {
     logError(
