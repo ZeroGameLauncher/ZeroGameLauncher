@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import type { AppUpdate } from 'common/types'
 import Button from './Button'
 import { RemoteHtml } from './RemoteHtml'
+import { ProgressBar } from './UpdateComponent'
 
 const LABELS = {
   current: 'app-update.up-to-date',
@@ -30,7 +31,7 @@ export function useAppUpdate() {
   }
 }
 
-/** What is new in a newer Zero, and the button that installs it */
+/** What is new in a newer Zero, with its download or the button for it */
 export function UpdateDetails() {
   const { label, newer } = useAppUpdate()
   return (
@@ -40,12 +41,14 @@ export function UpdateDetails() {
           <RemoteHtml html={newer.changes} />
         </div>
       )}
-      <Button
-        disabled={newer?.status === 'downloading'}
-        onClick={() => window.api.installAppUpdate()}
-      >
-        {label}
-      </Button>
+      {newer?.status === 'downloading' ? (
+        <div>
+          {label}
+          <ProgressBar value={newer.percent} label={label} size="md" />
+        </div>
+      ) : (
+        <Button onClick={() => window.api.installAppUpdate()}>{label}</Button>
+      )}
     </>
   )
 }

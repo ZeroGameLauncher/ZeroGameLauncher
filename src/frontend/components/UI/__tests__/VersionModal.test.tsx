@@ -44,6 +44,13 @@ it('shows and installs a newer version', async () => {
   expect(api.installAppUpdate).toHaveBeenCalled()
 })
 
+it('shows how far the download is', async () => {
+  await open(true, { status: 'downloading', name: '0.7.1', percent: 45 })
+  const bar = screen.getByRole('progressbar', { name: 'downloading 45%' })
+  expect(bar.getAttribute('aria-valuenow')).toBe('45')
+  expect(screen.queryByRole('button', { name: /downloading/ })).toBeNull()
+})
+
 it.each<[string, boolean, AppUpdate | undefined]>([
   ['up-to-date', true, { status: 'current' }],
   ['unknown', false, undefined]
