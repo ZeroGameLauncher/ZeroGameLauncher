@@ -2604,7 +2604,7 @@
       "select": "Odaberi {{title}}",
       "subtitle": "Igre koje je {{launcher}} instalirao u ovaj prefiks:",
       "success": {
-        "message_one": "Igra je dodana u tvoju biblioteku.",
+        "message_one": "{{count}} igra dodana je u tvoju biblioteku.",
         "message_few": "{{count}} igre dodane su u tvoju biblioteku.",
         "message_other": "{{count}} igara dodano je u tvoju biblioteku.",
         "none": "Nema novih igara, već su u tvojoj biblioteci.",
