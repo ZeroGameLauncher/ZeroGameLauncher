@@ -71,7 +71,11 @@ import { showDialogBoxModalAuto } from './dialog'
 import { getMainWindow } from './main_window'
 import { sendFrontendMessage } from './ipc'
 import { GlobalConfig } from './config'
-import { GameConfig } from './game_config'
+import {
+  getGameSettings,
+  saveGameSettings,
+  setGameSetting
+} from './game_config'
 import { endStoreCommands, validWine, runWineCommand } from './launcher'
 import { libraryManagerMap } from 'backend/storeManagers'
 import {
@@ -763,7 +767,7 @@ export async function checkWineBeforeLaunch(
       void logWriter.logInfo(['Changing wine version to', wine.name, '\n'])
     }
     gameSettings.wineVersion = wine
-    GameConfig.get(gameInfo.app_name).setSetting('wineVersion', wine)
+    setGameSetting(gameInfo.app_name, 'wineVersion', wine)
     return true
   }
 
@@ -1210,7 +1214,7 @@ export const writeConfig = async (
   const oldConfig =
     appName === 'default'
       ? GlobalConfig.get().getSettings()
-      : await GameConfig.get(appName).getSettings()
+      : getGameSettings(appName)
 
   // log only the changed setting
   const sharedKeys = (
@@ -1236,7 +1240,6 @@ export const writeConfig = async (
       configStore.set('settings', { ...currentConfigStore, ...config })
     }
   } else {
-    GameConfig.get(appName).config = config as GameSettings
-    GameConfig.get(appName).flush()
+    saveGameSettings(appName, config as GameSettings)
   }
 }

@@ -1,7 +1,7 @@
 import { GlobalConfig } from 'backend/config'
 import { defaultWinePrefix, sharedWinePrefix } from 'backend/constants/paths'
 import { notify } from 'backend/dialog'
-import { GameConfig } from 'backend/game_config'
+import { removeGameSettings } from 'backend/game_config'
 import { getLogFilePath, logError, logInfo, LogPrefix } from 'backend/logger'
 import { libraryManagerMap } from 'backend/storeManagers'
 import { sendGameStatusUpdate } from 'backend/utils'
@@ -54,7 +54,7 @@ export const removePrefix = async (appName: string, runner: Runner) => {
 
 const removeSettingsAndLogs = async (appName: string, runner: Runner) => {
   logInfo(`Removing settings and logs of ${appName}`, LogPrefix.Backend)
-  GameConfig.remove(appName)
+  removeGameSettings(appName)
   await removeAll(dirname(getLogFilePath({ appName, runner })))
 }
 

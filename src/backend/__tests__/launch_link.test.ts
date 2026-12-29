@@ -16,7 +16,7 @@ jest.mock('../constants/environment', () => ({
   isLinux: true
 }))
 jest.mock('../game_config', () => ({
-  GameConfig: { get: () => ({ config: {} }) }
+  getGameSettings: () => ({})
 }))
 
 it.each([

@@ -276,12 +276,6 @@ export default class LegendaryGame implements Game {
     return emptyExtraInfo
   }
 
-  /**
-   * Alias for `GameConfig.get(appName).config`
-   * If it doesn't exist, uses getSettings() instead.
-   *
-   * @returns GameConfig
-   */
   async getSettings(): Promise<GameSettings> {
     return getAppSettings(this.appName)
   }

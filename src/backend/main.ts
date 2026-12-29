@@ -45,7 +45,11 @@ import { readFile } from 'fs/promises'
 
 import i18next from 'i18next'
 import { DXVK, Winetricks } from './tools'
-import { GameConfig } from './game_config'
+import {
+  getGameSettings,
+  saveGameSettings,
+  setGameSetting
+} from './game_config'
 import { GlobalConfig } from './config'
 import { LegendaryUser } from 'backend/storeManagers/legendary/user'
 import { GOGUser } from './storeManagers/gog/user'
@@ -647,7 +651,7 @@ addListener('showConfigFileInFolder', async (event, appName) => {
   }
   const gameConfigPath = path.join(gamesConfigPath, `${appName}.json`)
   if (!existsSync(gameConfigPath)) {
-    GameConfig.get(appName).flush()
+    saveGameSettings(appName, getGameSettings(appName))
   }
   return openUrlOrFile(gameConfigPath)
 })
@@ -875,18 +879,12 @@ addHandler('getAlternativeWine', async () =>
 )
 
 addHandler('requestAppSettings', () => GlobalConfig.get().getSettings())
-addHandler('requestGameSettings', async (_e, appName) =>
-  GameConfig.get(appName).getSettings()
-)
+addHandler('requestGameSettings', (_e, appName) => getGameSettings(appName))
 
 const toggleTool =
   (tool: 'dxvk' | 'dxvk-nvapi' | 'vkd3d') =>
   async (event: unknown, { appName, action }: ToolArgs) =>
-    DXVK.installRemove(
-      await GameConfig.get(appName).getSettings(),
-      tool,
-      action
-    )
+    DXVK.installRemove(getGameSettings(appName), tool, action)
 
 addHandler('toggleDXVK', toggleTool('dxvk'))
 addHandler('toggleDXVKNVAPI', toggleTool('dxvk-nvapi'))
@@ -900,7 +898,7 @@ addListener('setSetting', (event, { appName, key, value }) => {
   if (appName === 'default') {
     GlobalConfig.get().setSetting(key, value)
   } else {
-    GameConfig.get(appName).setSetting(key, value)
+    setGameSetting(appName, key, value)
   }
 })
 

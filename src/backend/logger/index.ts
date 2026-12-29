@@ -1,4 +1,4 @@
-import { GameConfig } from 'backend/game_config'
+import { getGameSettings } from 'backend/game_config'
 import { GlobalConfig } from 'backend/config'
 import { formatSystemInfo, getSystemInfo } from 'backend/utils/systeminfo'
 import { backendEvents } from 'backend/backend_events'
@@ -53,9 +53,7 @@ export async function createGameLogWriter(
 ): Promise<LogWriter> {
   const logsDisabledGlobally = GlobalConfig.get().getSettings().disableLogs
   const logsDisabledPerGame =
-    type === 'launch'
-      ? !(await GameConfig.get(appName).getSettings()).verboseLogs
-      : false
+    type === 'launch' ? !getGameSettings(appName).verboseLogs : false
 
   return new LogWriter(
     getLogFilePath({ appName, runner, type }),

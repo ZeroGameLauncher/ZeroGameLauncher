@@ -2,7 +2,7 @@ import { existsSync } from 'graceful-fs'
 import path from 'node:path'
 import { InstalledInfo, WineCommandArgs } from 'common/types'
 import { sendGameStatusUpdate, startWindowsProcess } from '../../utils'
-import { GameConfig } from '../../game_config'
+import { getGameSettings } from '../../game_config'
 import { logError, logInfo, LogPrefix, logWarning } from 'backend/logger'
 import { getWinePath, runWineCommand, prepareWineSetup } from '../../launcher'
 import { libraryManagerMap } from '..'
@@ -70,7 +70,7 @@ async function setup(
     return
   }
 
-  const gameSettings = GameConfig.get(appName).config
+  const gameSettings = getGameSettings(appName)
   if (!isWindows && !(await prepareWineSetup(gameInfo, gameSettings))) return
 
   // Read game manifest

@@ -1,6 +1,6 @@
 import { existsSync } from 'graceful-fs'
 
-import { GameConfig } from 'backend/game_config'
+import { getGameSettings } from 'backend/game_config'
 import { runWineCommand } from 'backend/launcher'
 import { runPresetInstaller } from 'backend/storeManagers/sideload/presets'
 
@@ -11,7 +11,7 @@ jest.mock('graceful-fs', (): typeof import('graceful-fs') => ({
   existsSync: jest.fn()
 }))
 jest.mock('backend/launcher', () => ({ runWineCommand: jest.fn() }))
-jest.mock('backend/game_config', () => ({ GameConfig: { get: jest.fn() } }))
+jest.mock('backend/game_config', () => ({ getGameSettings: jest.fn() }))
 jest.mock('backend/logger', () => ({
   createGameLogWriter: jest.fn(() =>
     Promise.resolve({ writeString: jest.fn() })
@@ -35,8 +35,6 @@ jest.mock('backend/constants/paths', () => ({
 }))
 
 const runWineCommandMock = jest.mocked(runWineCommand)
-// eslint-disable-next-line @typescript-eslint/unbound-method
-const gameConfigMock = jest.mocked(GameConfig.get)
 const existsSyncMock = jest.mocked(existsSync)
 
 const gameSettings = {
@@ -47,9 +45,7 @@ const gameSettings = {
 describe('runPresetInstaller', () => {
   beforeEach(() => {
     existsSyncMock.mockReturnValue(true)
-    gameConfigMock.mockReturnValue({
-      config: gameSettings
-    } as unknown as ReturnType<typeof GameConfig.get>)
+    jest.mocked(getGameSettings).mockReturnValue(gameSettings)
   })
 
   it.each([

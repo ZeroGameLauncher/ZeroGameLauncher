@@ -1,6 +1,6 @@
 import { LogPrefix, logDebug, logError, logInfo } from 'backend/logger'
 import { libraryManagerMap } from '..'
-import { GameConfig } from 'backend/game_config'
+import { getGameSettings } from 'backend/game_config'
 import { sendGameStatusUpdate, startWindowsProcess } from 'backend/utils'
 import { runWineCommand, prepareWineSetup } from 'backend/launcher'
 import { isWindows } from 'backend/constants/environment'
@@ -41,7 +41,7 @@ export default async function setup(
 
   logInfo('Running setup instructions', LogPrefix.Nile)
 
-  const gameSettings = GameConfig.get(appName).config
+  const gameSettings = getGameSettings(appName)
   if (!isWindows && !(await prepareWineSetup(gameInfo, gameSettings))) return
 
   logDebug(['PostInstall:', fuel.PostInstall], LogPrefix.Nile)

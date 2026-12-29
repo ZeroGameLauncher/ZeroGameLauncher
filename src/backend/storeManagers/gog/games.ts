@@ -1,7 +1,7 @@
 import { libraryManagerMap } from '..'
 import { getGamePrograms } from 'backend/running_game'
 import { isAbsolute, join } from 'path'
-import { GameConfig } from '../../game_config'
+import { setGameSetting } from '../../game_config'
 import { GlobalConfig } from '../../config'
 import {
   errorHandler,
@@ -419,7 +419,8 @@ export default class GOGGame implements Game {
 
   private useDefaultSteamRuntime() {
     const globalConfig = GlobalConfig.get()
-    GameConfig.get(this.id).setSetting(
+    setGameSetting(
+      this.id,
       'steamRuntime',
       globalConfig.hasSetting('defaultSteamRuntime')
         ? globalConfig.getSettings().defaultSteamRuntime

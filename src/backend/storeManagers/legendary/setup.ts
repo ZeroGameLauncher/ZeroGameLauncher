@@ -5,7 +5,7 @@ import { enable, getStatus, isEnabled } from './eos_overlay'
 import { split } from 'shlex'
 import { logError, LogPrefix } from 'backend/logger'
 import { runWineCommand } from 'backend/launcher'
-import { GameConfig } from 'backend/game_config'
+import { getGameSettings } from 'backend/game_config'
 import { epicRedistPath } from './constants'
 import { isLinux } from 'backend/constants/environment'
 import LogWriter from 'backend/logger/log_writer'
@@ -23,7 +23,7 @@ export const legendarySetup = async (appName: string, logWriter: LogWriter) => {
     context: 'EPIC'
   })
 
-  const gameSettings = GameConfig.get(appName).config
+  const gameSettings = getGameSettings(appName)
 
   // Fixes games like Fallout New Vegas and Dishonored: Death of the Outsider
   await runWineCommand({

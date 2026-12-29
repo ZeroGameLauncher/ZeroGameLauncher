@@ -14,7 +14,7 @@ import {
   getSideloadPresetLaunchArgs,
   getSideloadPresetLaunchEnv
 } from 'common/sideload_presets'
-import { GameConfig } from '../../game_config'
+import { getGameSettings } from '../../game_config'
 import {
   getRunnerLogWriter,
   logError,
@@ -60,10 +60,7 @@ import type CacheStore from 'backend/cache'
 import { Game } from '../../../common/types/game_manager'
 
 export async function getAppSettings(appName: string): Promise<GameSettings> {
-  return (
-    GameConfig.get(appName).config ||
-    (await GameConfig.get(appName).getSettings())
-  )
+  return getGameSettings(appName)
 }
 
 /** What a store returns for a game which it does not know (anymore) */

@@ -9,14 +9,14 @@ import {
   type ScannedSideloadGame,
   type SideloadPreset
 } from 'common/sideload_presets'
-import { GameConfig } from 'backend/game_config'
+import { getGameSettings } from 'backend/game_config'
 import { isWindows } from 'backend/constants/environment'
 import { findCover } from 'backend/steamgrid'
 import { writeConfig } from 'backend/utils'
 import { logInfo, logWarning, LogPrefix } from 'backend/logger'
 
 import { libraryStore } from './electronStores'
-import { getPresetArtwork, getPresetGameSettings } from './presets'
+import { getPresetArtwork } from './presets'
 import { libraryManagerMap } from '..'
 
 import type { GameInfo } from 'common/types'
@@ -404,8 +404,8 @@ export async function scanPresetGames(
     return { games: [], missing: [], error: 'unsupported-platform' }
   }
 
-  const settings = await getPresetGameSettings(preset)
-  const prefix = settings?.winePrefix
+  const settings = getGameSettings(getSideloadPresetAppName(preset))
+  const prefix = settings.winePrefix
   if (!prefix || prefix === '...' || !existsSync(prefix)) {
     return { games: [], missing: [], error: 'prefix-not-found' }
   }
@@ -465,7 +465,7 @@ export async function addScannedGames(
   }
 
   const launcherAppName = getSideloadPresetAppName(preset)
-  const launcherSettings = await GameConfig.get(launcherAppName).getSettings()
+  const launcherSettings = getGameSettings(launcherAppName)
   const artwork = getPresetArtwork(presetId)
   const scannedArtwork = await Promise.all(
     selected.map((game) => findCover(game.title))

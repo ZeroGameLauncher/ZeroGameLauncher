@@ -7,7 +7,7 @@ import {
 import { GOGCloudSavesLocation, SaveFolderVariable } from 'common/types/gog'
 import { getWinePath, setupWineEnvVars, verifyWinePrefix } from './launcher'
 import { logDebug, LogPrefix, logInfo, logError, logWarning } from './logger'
-import { GameConfig } from './game_config'
+import { setGameSetting } from './game_config'
 import { getSavePathFingerprint } from 'common/utils'
 import {
   copyMissingSaveFiles,
@@ -344,7 +344,7 @@ async function readPathConfiguration(
     settings,
     process.platform !== 'win32'
   )
-  return { settings, fingerprint, gameConfig: GameConfig.get(appName) }
+  return { settings, fingerprint }
 }
 
 export async function detectAndPersistSavePaths(
@@ -359,10 +359,7 @@ export async function detectAndPersistSavePaths(
   const detectionKey = pathDetectionKey(appName, runner, origin)
   cancelledPathDetections.delete(detectionKey)
 
-  const { settings, fingerprint, gameConfig } = await readPathConfiguration(
-    appName,
-    runner
-  )
+  const { settings, fingerprint } = await readPathConfiguration(appName, runner)
 
   try {
     let paths: string | GOGCloudSavesLocation[]
@@ -392,9 +389,9 @@ export async function detectAndPersistSavePaths(
     }
 
     await migrateSavePaths(appName, runner, paths)
-    gameConfig.setSetting(runner === 'gog' ? 'gogSaves' : 'savesPath', paths)
-    gameConfig.setSetting('savesPathFingerprint', fingerprint)
-    gameConfig.setSetting('savePathIsCustom', false)
+    setGameSetting(appName, runner === 'gog' ? 'gogSaves' : 'savesPath', paths)
+    setGameSetting(appName, 'savesPathFingerprint', fingerprint)
+    setGameSetting(appName, 'savePathIsCustom', false)
     return { paths, updated: true }
   } catch (error) {
     cancelledPathDetections.delete(detectionKey)
@@ -421,10 +418,7 @@ export async function refreshSavePathsIfConfigurationChanged(
     return false
   }
 
-  const { settings, fingerprint, gameConfig } = await readPathConfiguration(
-    appName,
-    runner
-  )
+  const { settings, fingerprint } = await readPathConfiguration(appName, runner)
   const usable =
     runner === 'gog'
       ? (settings.gogSaves ?? []).some(({ location }) => isUsablePath(location))
@@ -433,8 +427,8 @@ export async function refreshSavePathsIfConfigurationChanged(
   // Existing installs have no fingerprint; adopt their configuration only when
   // it is usable, otherwise let the detection below try to resolve it.
   if (!settings.savesPathFingerprint && usable) {
-    gameConfig.setSetting('savesPathFingerprint', fingerprint)
-    gameConfig.setSetting('savePathIsCustom', true)
+    setGameSetting(appName, 'savesPathFingerprint', fingerprint)
+    setGameSetting(appName, 'savePathIsCustom', true)
     logInfo(
       ['Adopted the current save path configuration for', appName],
       LogPrefix.Backend
@@ -447,7 +441,7 @@ export async function refreshSavePathsIfConfigurationChanged(
   }
 
   if (shouldPreserveSavePaths(settings, fingerprint)) {
-    gameConfig.setSetting('savesPathFingerprint', fingerprint)
+    setGameSetting(appName, 'savesPathFingerprint', fingerprint)
     logInfo(
       [
         'Preserved custom save paths for',

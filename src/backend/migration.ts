@@ -2,7 +2,7 @@ import { readdir, cp, mkdir } from 'fs/promises'
 import { existsSync } from 'graceful-fs'
 import { parse, join } from 'path'
 import { gamesConfigPath, userHome } from 'backend/constants/paths'
-import { GameConfig } from 'backend/game_config'
+import { getGameSettings, setGameSetting } from 'backend/game_config'
 import { logDebug, logError, logInfo } from 'backend/logger'
 import { app } from 'electron'
 import { isLinux } from 'backend/constants/environment'
@@ -30,14 +30,13 @@ async function useUmuSteamRuntime() {
   for (const entry of await readdir(gamesConfigPath, { withFileTypes: true })) {
     const { name: appName, ext } = parse(entry.name)
     if (!entry.isFile() || ext !== '.json') continue
-    const config = GameConfig.get(appName)
-    const settings = (await config.getSettings()) as {
+    const settings = getGameSettings(appName) as {
       useSteamRuntime?: boolean
     }
     // NOTE: This will also set the option for non-native games, but the
     //       option is not actually used for them, so it should be fine
     if (settings.useSteamRuntime) {
-      config.setSetting('steamRuntime', 'umu-scout')
+      setGameSetting(appName, 'steamRuntime', 'umu-scout')
       logDebug(['Enabled new Steam Runtime option for', appName])
     }
   }

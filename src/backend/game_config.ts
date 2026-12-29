@@ -56,103 +56,73 @@ const INHERITED_SETTINGS = [
   'advertiseAvxForRosetta'
 ] as const satisfies (keyof AppSettings)[]
 
-/** The settings of one game. Use the static method get(). */
-export class GameConfig {
-  private static instances = new Map<string, GameConfig>()
+const settingsPath = (appName: string) =>
+  join(gamesConfigPath, `${appName}.json`)
 
-  public config: GameSettings
-  readonly path: string
+/**
+ * The settings of a game. They always come from its file and the current global
+ * ones, a copy in the memory would miss later changes of those.
+ */
+export function getGameSettings(appName: string): GameSettings {
+  const globalSettings = GlobalConfig.get().getSettings()
 
-  private constructor(readonly appName: string) {
-    this.path = join(gamesConfigPath, appName + '.json')
-    this.config = this.readSettings()
+  const defaults = {
+    ...Object.fromEntries(
+      INHERITED_SETTINGS.map((key) => [key, globalSettings[key]])
+    ),
+    enviromentOptions: [...globalSettings.enviromentOptions],
+    language: '', // we want to fallback to '' always here, fallback lang for games should be ''
+    steamRuntime: globalSettings.defaultSteamRuntime ?? false
+  } as GameSettings
+
+  // only set the `disableUMU` default value when getting settings for a new game
+  // we want it to be `undefined` for games that were installed already
+  const path = settingsPath(appName)
+  if (!existsSync(path)) defaults.disableUMU = false
+
+  const { data, error } = readConfigFile(path)
+  if (error) {
+    logError(
+      [`Settings file is damaged, please check ${path}:`, error],
+      LogPrefix.Backend
+    )
   }
+  const gameSettings = (data[appName] ?? {}) as GameSettings
+  migrateLegacyBooleans(gameSettings)
 
-  public static get(appName: string): GameConfig {
-    let instance = GameConfig.instances.get(appName)
-    if (!instance) {
-      instance = new GameConfig(appName)
-      GameConfig.instances.set(appName, instance)
+  if (!isWindows) {
+    defaults.wineVersion = globalSettings.wineVersion
+    defaults.winePrefix = globalSettings.winePrefix || sharedWinePrefix
+    if (isMac) {
+      defaults.wineCrossoverBottle = globalSettings.wineCrossoverBottle
     }
-    return instance
-  }
-
-  /** Makes every game read its file again, after a backup replaced them */
-  public static forgetAll() {
-    GameConfig.instances.clear()
-  }
-
-  /** Deletes the settings, a later installation starts with the default ones */
-  public static remove(appName: string) {
-    GameConfig.instances.delete(appName)
-    rmSync(join(gamesConfigPath, appName + '.json'), { force: true })
-  }
-
-  /** Always reads the file, regardless of `this.config`. */
-  public async getSettings(): Promise<GameSettings> {
-    return this.readSettings()
-  }
-
-  private readSettings(): GameSettings {
-    const globalSettings = GlobalConfig.get().getSettings()
-
-    const defaults = {
-      ...Object.fromEntries(
-        INHERITED_SETTINGS.map((key) => [key, globalSettings[key]])
-      ),
-      enviromentOptions: [...globalSettings.enviromentOptions],
-      language: '', // we want to fallback to '' always here, fallback lang for games should be ''
-      steamRuntime: globalSettings.defaultSteamRuntime ?? false
-    } as GameSettings
-
-    // only set the `disableUMU` default value when getting settings for a new game
-    // we want it to be `undefined` for games that were installed already
-    if (!existsSync(this.path)) defaults.disableUMU = false
-
-    const { data, error } = readConfigFile(this.path)
-    if (error) {
-      logError(
-        [`Settings file is damaged, please check ${this.path}:`, error],
-        LogPrefix.Backend
-      )
+    if (gameSettings.winePrefix) {
+      gameSettings.winePrefix = gameSettings.winePrefix.replace(/^~/, userHome)
     }
-    const gameSettings = (data[this.appName] ?? {}) as GameSettings
-    migrateLegacyBooleans(gameSettings)
-
-    if (!isWindows) {
-      defaults.wineVersion = globalSettings.wineVersion
-      defaults.winePrefix = globalSettings.winePrefix || sharedWinePrefix
-      if (isMac) {
-        defaults.wineCrossoverBottle = globalSettings.wineCrossoverBottle
-      }
-      if (gameSettings.winePrefix) {
-        gameSettings.winePrefix = gameSettings.winePrefix.replace(
-          /^~/,
-          userHome
-        )
-      }
-    }
-
-    return { ...defaults, ...gameSettings }
   }
 
-  public setSetting(key: string, value: unknown) {
-    this.config[key as keyof GameSettings] = value as never
-    logInfo(`${this.appName}: Setting ${key} to ${JSON.stringify(value)}`)
-    this.flush()
-  }
-
-  /** Values are written as they are, also when they match the global ones. */
-  public flush() {
-    const settings: Partial<GameSettings> = { ...this.config }
-    const { defaultSteamRuntime } = GlobalConfig.get().getSettings()
-    if (settings.steamRuntime === defaultSteamRuntime) {
-      delete settings.steamRuntime
-    }
-    writeConfigFile(this.path, {
-      [this.appName]: settings,
-      version: 'v0',
-      explicit: true
-    })
-  }
+  return { ...defaults, ...gameSettings }
 }
+
+/** Values are written as they are, also when they match the global ones. */
+export function saveGameSettings(appName: string, config: GameSettings) {
+  const settings: Partial<GameSettings> = { ...config }
+  const { defaultSteamRuntime } = GlobalConfig.get().getSettings()
+  if (settings.steamRuntime === defaultSteamRuntime) {
+    delete settings.steamRuntime
+  }
+  writeConfigFile(settingsPath(appName), {
+    [appName]: settings,
+    version: 'v0',
+    explicit: true
+  })
+}
+
+export function setGameSetting(appName: string, key: string, value: unknown) {
+  logInfo(`${appName}: Setting ${key} to ${JSON.stringify(value)}`)
+  saveGameSettings(appName, { ...getGameSettings(appName), [key]: value })
+}
+
+/** A later installation starts with the default ones */
+export const removeGameSettings = (appName: string) =>
+  rmSync(settingsPath(appName), { force: true })

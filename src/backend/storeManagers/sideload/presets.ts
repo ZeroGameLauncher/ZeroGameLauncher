@@ -22,7 +22,7 @@ import type {
   SideloadPresetArtwork,
   SideloadPresetLauncher
 } from 'common/sideload_presets'
-import { GameConfig } from 'backend/game_config'
+import { getGameSettings } from 'backend/game_config'
 import { runWineCommand } from 'backend/launcher'
 import {
   createGameLogWriter,
@@ -40,7 +40,6 @@ import {
   storesPath
 } from 'backend/constants/paths'
 import { libraryStore } from './electronStores'
-import type { GameSettings } from 'common/types'
 
 const presetRedistFolder = join(toolsPath, 'redist', 'presets')
 const presetArtworkFolder = join(storesPath, 'sideload_presets', 'art')
@@ -74,10 +73,8 @@ interface SideloadPresetStatus {
 }
 
 /**
- * Reads the prefix stored in the preset's own config file without creating a
- * config or falling back to the shared default prefix. GameConfig.get() starts
- * an asynchronous load, so reading `config` immediately could report the
- * shared prefix as if it belonged to the preset.
+ * The prefix in the preset's own settings file, without falling back to the
+ * shared one.
  */
 function getConfiguredPresetPrefix(appName: string): string | undefined {
   const configPath = join(gamesConfigPath, `${appName}.json`)
@@ -207,14 +204,6 @@ export async function downloadPresetInstaller(
   return { installerPath }
 }
 
-export async function getPresetGameSettings(
-  preset: SideloadPreset
-): Promise<GameSettings> {
-  const appName = getSideloadPresetAppName(preset)
-  const gameConfig = GameConfig.get(appName)
-  return gameConfig.config ?? (await gameConfig.getSettings())
-}
-
 type InstallerResult = { status: 'done' | 'error'; error?: string }
 
 /** Without a code the installer was killed, which is a failure too */
@@ -253,8 +242,8 @@ export async function runPresetInstaller(
       return installerResult(result.code)
     }
 
-    const gameSettings = await getPresetGameSettings(preset)
-    if (!gameSettings?.wineVersion?.bin) {
+    const gameSettings = getGameSettings(appName)
+    if (!gameSettings.wineVersion?.bin) {
       return { status: 'error', error: 'wine-not-configured' }
     }
 
@@ -327,10 +316,10 @@ export async function detectPresetExecutable(
   presetId: string
 ): Promise<string | null> {
   const preset = getLauncherPreset(presetId)
-  const gameSettings = await getPresetGameSettings(preset).catch(() => null)
+  const gameSettings = getGameSettings(getSideloadPresetAppName(preset))
   const options = {
     isWindows,
-    winePrefix: gameSettings?.winePrefix,
+    winePrefix: gameSettings.winePrefix,
     programFiles: process.env.ProgramFiles,
     programFilesX86: process.env['ProgramFiles(x86)']
   }
