@@ -77,34 +77,24 @@ export default function ImagesStep({
   // Follows the title, until the user picks an image
   useEffect(() => {
     if (!title || title === t('sideload.field.title')) return
-    const timer = setTimeout(() => void searchImage(), 600)
-    return () => clearTimeout(timer)
-  }, [title])
-
-  async function searchImage() {
-    if (currentImage.current !== foundImage.current) return
-    setSearching(true)
-
-    try {
-      const response = await fetch(
-        `https://steamgrid.usebottles.com/api/search/${encodeURIComponent(title)}`,
-        { signal: AbortSignal.timeout(3500) }
-      )
-      const image: unknown = await response.json()
-      if (
-        typeof image === 'string' &&
-        image.startsWith('http') &&
-        currentImage.current === foundImage.current
-      ) {
-        foundImage.current = image
-        setImageUrl(image)
-      }
-    } catch (error) {
-      window.api.logError(`${error}`)
-    } finally {
+    let isLatest = true
+    const isOwn = () => currentImage.current !== foundImage.current
+    const timer = setTimeout(async () => {
+      if (isOwn()) return
+      setSearching(true)
+      const image = await window.api.findCover(title)
+      if (!isLatest) return
       setSearching(false)
+      if (!image || isOwn()) return
+      foundImage.current = image
+      setImageUrl(image)
+    }, 600)
+    return () => {
+      isLatest = false
+      setSearching(false)
+      clearTimeout(timer)
     }
-  }
+  }, [title])
 
   async function handleSelectLocalImage(target: 'cover' | 'square') {
     const path = await window.api.openDialog({

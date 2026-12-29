@@ -8,11 +8,16 @@ import ImagesStep from 'frontend/screens/Library/components/InstallModal/Sideloa
 jest.mock('react-router-dom', () => ({ useNavigate: () => jest.fn() }))
 jest.mock('frontend/helpers/gamepad', () => ({ isUsingGamepad: () => true }))
 
-function Form() {
-  const [image, setImage] = useState('old')
+interface FormProps {
+  title?: string
+  first?: string
+}
+
+function Form({ title = '', first = 'old' }: FormProps) {
+  const [image, setImage] = useState(first)
   return (
     <ImagesStep
-      title=""
+      title={title}
       hasSgdbKey
       backdropClick={jest.fn()}
       imageUrl={image}
@@ -54,4 +59,23 @@ it('moves the controller into the search for covers, and back after it', async (
   expect(screen.getByDisplayValue('new')).toBeTruthy()
   expect(document.activeElement).toBe(preview)
   expect(preview.closest('[hidden]')).toBeNull()
+})
+
+it('ignores the cover of an earlier title that is found late', async () => {
+  jest.useFakeTimers()
+  const answers: Record<string, (image: string) => void> = {}
+  Object.assign(window, {
+    api: {
+      findCover: async (title: string) =>
+        new Promise((resolve) => (answers[title] = resolve))
+    }
+  })
+  const { rerender } = render(<Form first="" title="Half" />)
+  act(() => jest.advanceTimersByTime(600))
+  rerender(<Form first="" title="Half-Life" />)
+  act(() => jest.advanceTimersByTime(600))
+  await act(async () => answers['Half-Life']('right'))
+  await act(async () => answers['Half']('wrong'))
+  expect(screen.getByDisplayValue('right')).toBeTruthy()
+  jest.useRealTimers()
 })
