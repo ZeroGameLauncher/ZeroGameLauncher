@@ -7,6 +7,7 @@ import { handleExit, showAboutWindow } from './utils'
 import { GlobalConfig } from './config'
 import { backendEvents } from './backend_events'
 import { isMac } from 'backend/constants/environment'
+import { openMainWindow } from './main_window'
 import { programIcon } from './program_icon'
 
 const RECENT_GAMES = 5
@@ -38,7 +39,7 @@ export const initTrayIcon = (mainWindow: BrowserWindow) => {
     if (exitToTray && mainWindow.isVisible()) {
       mainWindow.hide()
     } else {
-      mainWindow.show()
+      openMainWindow()
     }
   })
 
@@ -81,7 +82,7 @@ const contextMenu = (
     ...recentsMenu,
     { type: 'separator' },
     {
-      click: () => mainWindow.show(),
+      click: openMainWindow,
       label: i18next.t('tray.show')
     },
     {

@@ -127,7 +127,12 @@ import {
 } from './cloud_saves/backup'
 import { initTrayIcon } from './tray_icon'
 import { initProgramIcon } from './program_icon'
-import { createMainWindow, getMainWindow, isFrameless } from './main_window'
+import {
+  createMainWindow,
+  getMainWindow,
+  isFrameless,
+  openMainWindow
+} from './main_window'
 import { initWindowSuspend, onInterfaceReady } from './window_suspend'
 
 import {
@@ -235,6 +240,11 @@ async function initializeWindow(): Promise<BrowserWindow> {
 
   initProgramIcon(mainWindow)
   app.commandLine.appendSwitch('enable-spatial-navigation')
+
+  mainWindow.on('minimize', () => {
+    const { minimizeToTray, noTrayIcon } = GlobalConfig.get().getSettings()
+    if (minimizeToTray && !noTrayIcon) mainWindow.hide()
+  })
 
   mainWindow.on('close', async (e) => {
     e.preventDefault()
@@ -353,10 +363,7 @@ if (!gotTheLock) {
     // unless this is a game launch: starting a game should never change the
     // main window's current visibility state (open, minimized, or hidden),
     // it should just be left as it is.
-    const mainWindow = getMainWindow()
-    if (!isGameLaunchArgs(argv)) {
-      mainWindow?.show()
-    }
+    if (!isGameLaunchArgs(argv)) openMainWindow()
 
     handleProtocol(argv)
   })
@@ -615,7 +622,7 @@ app.on('window-all-closed', () => {
 })
 
 // The dock icon on macOS brings back a hidden window
-app.on('activate', () => getMainWindow()?.show())
+app.on('activate', openMainWindow)
 
 app.on('open-url', (event, url) => {
   event.preventDefault()
@@ -633,8 +640,7 @@ addListener('openFolder', async (event, folder) => openUrlOrFile(folder))
 addListener('focusMainWindow', async () => {
   const mainWindow = getMainWindow()
   if (!mainWindow) return
-  if (mainWindow.isMinimized()) mainWindow.restore()
-  mainWindow.show()
+  openMainWindow()
   mainWindow.focus()
   if (mainWindow.isFocused()) return
   // Wayland compositors reject plain focus()

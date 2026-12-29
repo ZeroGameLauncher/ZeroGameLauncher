@@ -90,7 +90,7 @@
           "title": "Winetricks 錯誤",
           "message": "Winetricks 執行期間傳回下列錯誤：{{newLine}}{{error}}"
         },
-        "moving": "移動遊戲時發生錯誤 {{error}}",
+        "moving": "移動遊戲時發生錯誤：{{error}}",
         "legendary": {
           "generic": "發生錯誤！嘗試登出並登入您的 Epic 帳號。{{newline}} {{error}}",
           "unreachable": "無法連線至 Epic 伺服器。請檢查網路連線，稍後再試。詳細資訊請見日誌。"
@@ -410,7 +410,7 @@
       },
       "gamemode": "執行遊戲時，Feral GameMode 使用自動和臨時的系統調整。啟用可能會提高效能。",
       "general": "如果您在其他地方安裝了 Epic Games 啟動器，並想匯入遊戲以免重新下載，請與它同步。",
-      "mangohud": "MangoHUD 是一個覆蓋介面，可顯示和監控 FPS、溫度、CPU/GPU 負載和其他系統資源。",
+      "mangohud": "MangoHud 是一個覆蓋介面，可顯示和監控 FPS、溫度、CPU/GPU 負載和其他系統資源。",
       "other": {
         "part4": "使用 ",
         "part5": "遊戲參數",
@@ -457,11 +457,11 @@
         "additionalOptions": "傳遞給 gamescope 的額外命令列旗標。",
         "fpsLimiter": "gamescope 應限制的影格數，例如 60",
         "fpsLimiterNoFocus": "遊戲未取得焦點時，gamescope 每秒應限制的影格率。",
-        "gameHeight": "遊戲使用的高度解析度。gamescope 假設長寬比為 16:9。",
-        "gameWidth": "遊戲使用的寬度解析度。gamescope 假設長寬比為 16:9。",
-        "upscaleHeight": "gamescope 使用的高度解析度。假設長寬比為 16:9。",
+        "gameHeight": "遊戲使用的解析度高度。gamescope 假設長寬比為 16:9。",
+        "gameWidth": "遊戲使用的解析度寬度。gamescope 假設長寬比為 16:9。",
+        "upscaleHeight": "gamescope 使用的解析度高度。假設長寬比為 16:9。",
         "upscaleMethod": "gamescope 應使用的升頻方式。",
-        "upscaleWidth": "gamescope 使用的寬度解析度。假設長寬比為 16:9。"
+        "upscaleWidth": "gamescope 使用的解析度寬度。假設長寬比為 16:9。"
       },
       "hdrMode": "自動會讓遊戲與合成器自行協調 HDR。強制適用於未回報 HDR 餘裕的合成器（例如 KDE Plasma 或 Hyprland）。關閉會為畫面泛白或異常的遊戲停用 HDR。",
       "msync": "Msync 可在 CPU 負載高的遊戲中降低 wineserver 負擔。啟用後可能提升效能。",
@@ -485,12 +485,12 @@
         "library": "顯示所有擁有的遊戲。",
         "login": "登入各個商店。",
         "settingsDefault": "顯示 Zero 的所有設定與遊戲的預設值。",
-        "wineManager": "安裝不同版本的 Wine、Proton、Crossover 等。"
+        "wineManager": "安裝不同版本的 Wine、Proton、CrossOver 等。"
       },
       "custom_themes_wiki": "請查看 Wiki 以了解新增自訂主題的詳細資訊。點擊這裡。",
       "disablePlaytimeSync": "停用與商店伺服器的遊戲時間同步",
       "dxfpslimit": "為 DirectX 遊戲（9 至 12）設定影格率上限",
-      "dxvknvapi": "DXVK-NVAPI 是建構於 DXVK 與 Linux 原生 NVAPI 之上的 NVAPI 實作，可在 Nvidia 顯示卡上使用 DLSS。",
+      "dxvknvapi": "DXVK-NVAPI 是建構於 DXVK 與 Linux 原生 NVAPI 之上的 NVAPI 實作，可在 NVIDIA 顯示卡上使用 DLSS。",
       "steam_path": {
         "info": "此路徑可讓 Zero 判斷 Steam 使用的 Proton 版本，以便將非 Steam 遊戲加入 Steam。"
       }
@@ -499,7 +499,7 @@
       "app": {
         "version": "Zero 版本"
       },
-      "settings": "設定會自動保存",
+      "settings": "設定會自動儲存",
       "version": "Wine 版本",
       "save-sync": {
         "searching": "正在嘗試偵測正確的存檔資料夾（點擊以取消）"
@@ -719,7 +719,7 @@
       "win": "Windows",
       "browser": "瀏覽器"
     },
-    "please-wait": "請等待…",
+    "please-wait": "請稍候…",
     "queue": {
       "label": {
         "clear": "清除列表",
@@ -746,7 +746,7 @@
       "autosync": "自動同步存檔",
       "autovkd3d": "自動在 prefix 中安裝/更新 VKD3D",
       "change-target-exe": "選擇要執行的替代 EXE",
-      "crossover-version": "Crossover/Wine 版本",
+      "crossover-version": "CrossOver/Wine 版本",
       "custom_themes_path": "自訂主題路徑",
       "customWineProton": "自訂 Wine/Proton 路徑",
       "default-install-path": "預設安裝路徑",
@@ -785,7 +785,7 @@
       "hideChangelogsOnStartup": "啟動時不顯示更新日誌",
       "language": "選擇 Zero 語言",
       "library_top_option": {
-        "disabled": "已關閉",
+        "disabled": "已停用",
         "favourites": "我的最愛",
         "recently_played": "最近遊玩",
         "recently_played_installed": "最近遊玩的遊戲（僅已安裝）"
@@ -887,7 +887,7 @@
       "autodxvknvapi": "自動在 prefix 中安裝/更新 DXVK-NVAPI",
       "msync": "啟用 Msync",
       "before-launch-script-path": "選擇遊戲啟動前要執行的指令碼",
-      "disablePlaytimeSync": "停用遊戲時數同步",
+      "disablePlaytimeSync": "停用遊戲時間同步",
       "gamescope": {
         "enableLimiter": "啟用 FPS 限制器",
         "additionalOptionsDocs": "查看 gamescope 文件",
@@ -1052,7 +1052,7 @@
       },
       "launch-delay": {
         "description": "讓 Zero 有更多時間釋放顯示記憶體。若遊戲因過早檢查記憶體而選擇較低的設定，請提高此值。",
-        "general": "與一般設定相同",
+        "general": "與全域設定相同",
         "label": "啟動遊戲前等待（秒）"
       },
       "legendary-api-timeout": "Epic API 逾時（秒）",
@@ -1066,6 +1066,8 @@
       "mangohud-description": "顯示包含影格率、溫度與系統負載的覆蓋介面",
       "maxSaveBackupSize": "備份大小限制",
       "maxworkers-description": "較多工作程序可加快下載，但會使用更多 CPU 與頻寬。最大值會使用所有核心。",
+      "minimize-to-tray": "最小化到系統匣",
+      "minimize-to-tray-description": "最小化時，Zero 會進入系統匣而不是工作列",
       "minimizeOnLaunch": {
         "description": "Zero 會進入系統匣而不是工作列，並在遊戲結束後返回"
       },
@@ -1392,7 +1394,7 @@
     "status": {
       "installing": "正在安裝",
       "logging": "正在登入...",
-      "processing": "檔案處理中，請等待",
+      "processing": "檔案處理中，請稍候",
       "preparing_login": "正在準備登入...",
       "installed": "已安裝",
       "preparing": "正在準備…"
@@ -1709,7 +1711,7 @@
       },
       "column": {
         "size": "大小",
-        "modified": "已修改",
+        "modified": "修改日期",
         "file": "檔案"
       },
       "noFiles": "此遊戲在 Steam Cloud 中沒有檔案。",
@@ -2116,8 +2118,8 @@
       "next": "下一步"
     },
     "cloud_save_unsupported": "不支援",
-    "disabled": "已關閉",
-    "enabled": "已開啟",
+    "disabled": "已停用",
+    "enabled": "已啟用",
     "game": {
       "downloadSize": "下載大小",
       "firstPlayed": "首次遊玩",
@@ -2129,7 +2131,7 @@
       "requirements": "系統需求",
       "totalPlayed": "遊玩時間",
       "branch": {
-        "disabled": "已關閉",
+        "disabled": "已停用",
         "select": "選擇測試版頻道",
         "password": "設定私密頻道密碼",
         "setPrivateBranchPassword": "設定私密頻道密碼"
@@ -2201,7 +2203,7 @@
         "enabled": "已啟用。點擊以停用",
         "notBought": "未擁有"
       },
-      "scoreNotAvailable": "無法使用"
+      "scoreNotAvailable": "無資料"
     },
     "install": {
       "disk-space-left": "可用空間",
@@ -2211,7 +2213,7 @@
       "space-after-install": "安裝後",
       "wineversion": "Wine 版本",
       "anticheat-warning": {
-        "install_anyway": "是（我理解多人遊戲功能不會正常工作）",
+        "install_anyway": "是（我理解多人遊戲功能無法運作）",
         "cancel": "否",
         "ok": "確定",
         "disabled_installation": "此遊戲使用的反作弊軟體與您的作業系統不相容，或遊戲開發商未啟用支援。這表示多人遊戲功能無法運作，您（或 Zero 團隊）對此無能為力。<br /><br />若仍要安裝並嘗試此遊戲，請前往「設定」、「進階」，勾選允許安裝反作弊損壞或遭拒絕之遊戲的選項。<br /><br />請注意，此問題沒有解決方法，且您有遭遊戲封鎖的風險。",
@@ -2449,13 +2451,13 @@
       "hasUpdates": "有新版本可用！",
       "installed": "已安裝",
       "installing": "正在安裝",
-      "moving": "正在移動安裝，請稍等",
+      "moving": "正在移動安裝，請稍候",
       "notinstalled": "未安裝此遊戲",
       "notSupported": "不支援",
       "notSupportedGame": "不支援",
-      "processing": "檔案處理中，請稍等",
+      "processing": "檔案處理中，請稍候",
       "queued": "佇列中",
-      "reparing": "遊戲修復中，請稍等",
+      "reparing": "遊戲修復中，請稍候",
       "totalDownloaded": "總共已下載",
       "uninstalling": "解除安裝中",
       "updating": "遊戲更新中",

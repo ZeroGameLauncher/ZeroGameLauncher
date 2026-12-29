@@ -166,6 +166,7 @@ export interface AppSettings extends GameSettings {
   maxWorkers: number
   downloadUnits: DisplayUnits
   minimizeOnLaunch: boolean
+  minimizeToTray: boolean
   startInConsoleMode: boolean
   rememberConsoleMode: boolean
   enableControllerInConsoleMode: boolean

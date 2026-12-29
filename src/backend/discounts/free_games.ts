@@ -8,7 +8,7 @@ import { GlobalConfig } from 'backend/config'
 import { notify } from 'backend/dialog'
 import { addHandler, sendFrontendMessage } from 'backend/ipc'
 import { logWarning, LogPrefix } from 'backend/logger'
-import { getMainWindow } from 'backend/main_window'
+import { openMainWindow } from 'backend/main_window'
 import {
   FREE_GAME_STORES,
   freeGamePage,
@@ -115,7 +115,7 @@ async function checkFreeGames(isSilent = false) {
         const { id, store, title } = game
         if (seen.includes(id) || !store || !stores.includes(store)) continue
         notify({ title, body: i18next.t('notify.free-game') }, () => {
-          getMainWindow()?.show()
+          openMainWindow()
           sendFrontendMessage('openScreen', freeGamePage(game))
         })
       }

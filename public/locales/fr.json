@@ -772,7 +772,7 @@
         "description": "L'interface d'Epic en jeu, requise par certains jeux Epic pour les amis et les succès"
       },
       "esync": "Activer Esync (ancien)",
-      "exit-to-tray": "Réduire dans la zone de notification",
+      "exit-to-tray": "Fermer dans la zone de notification",
       "FsrSharpnessStrenght": "Niveau de netteté pour FSR",
       "fsync": "Fsync en solution de repli",
       "gamemode": "Utiliser GameMode (Feral GameMode doit être installé)",
@@ -1089,6 +1089,8 @@
       "mangohud-description": "Afficher en jeu les images par seconde, les températures et la charge du système",
       "maxSaveBackupSize": "Limite de taille des copies",
       "maxworkers-description": "Plus de processus téléchargent plus vite, mais utilisent plus de processeur et de bande passante. Le maximum utilise tous les cœurs.",
+      "minimize-to-tray": "Réduire dans la zone de notification",
+      "minimize-to-tray-description": "Une fois réduit, Zero va dans la zone de notification au lieu de la barre des tâches",
       "minimizeOnLaunch": {
         "description": "Zero va dans la zone de notification au lieu de la barre des tâches et revient après le jeu"
       },

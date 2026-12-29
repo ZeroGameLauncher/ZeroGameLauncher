@@ -153,7 +153,7 @@ export const launchEventCallback = async ({
 
   const { title } = gameInfo
 
-  const { minimizeOnLaunch, noTrayIcon, blackScreen } =
+  const { minimizeOnLaunch, minimizeToTray, noTrayIcon, blackScreen } =
     GlobalConfig.get().getSettings()
 
   if (!tsStore.has(appName)) {
@@ -247,7 +247,7 @@ export const launchEventCallback = async ({
   const restoreWindow = gameInfo.browserUrl
     ? undefined
     : await releaseForGame({
-        toTray: minimizeOnLaunch && !noTrayIcon,
+        toTray: (minimizeOnLaunch || minimizeToTray) && !noTrayIcon,
         isBlack: blackScreen && isTracked
       })
 

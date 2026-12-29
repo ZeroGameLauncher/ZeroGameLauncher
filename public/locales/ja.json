@@ -149,7 +149,7 @@
       "select": {
         "button": "選択",
         "exe": "EXEを選択",
-        "script": "スクリプト選択..."
+        "script": "スクリプトを選択..."
       },
       "shortcuts": {
         "message": "デスクトップとスタートメニューにショートカットが作成されました",
@@ -393,13 +393,13 @@
       "hidden": "非表示",
       "non_available": "利用不可",
       "show_bundles_only": "バンドルから",
-      "show_itchio_software_only": "Itch.io のソフトウェアと素材",
+      "show_itchio_software_only": "itch.io のソフトウェアと素材",
       "show_free_only": "無料"
     },
     "help": {
       "amdfsr": "AMDの全画面用FSR 1.0は、X11上のGE-Proton/TKGでのみ動作します。ValveのProtonやオリジナルのWineでは利用できず、Wine-Waylandとは互換性がありません。",
       "custom_themes_wiki": "カスタムテーマの追加の詳細については、ここをクリックしてWikiを確認してください。",
-      "dxvk": "DXVKは、DirectX 9、10、および11ゲーム用のVulkanベースの翻訳レイヤです。有効にすると、互換性が向上する可能性があります。ただし、特に古いDirectXゲームでは問題が発生する可能性があります。",
+      "dxvk": "DXVKは、DirectX 9、10、および11ゲーム用のVulkanベースの翻訳レイヤーです。有効にすると、互換性が向上する可能性があります。ただし、特に古いDirectXゲームでは問題が発生する可能性があります。",
       "esync": "EsyncはProton 10以前のカスタムWineでのみ意味があります。Proton 11で削除され、オリジナルのWineでは無視されます。",
       "game_language": {
         "fallback": "Zeroの言語を使用するには空白のままにします。",
@@ -445,8 +445,8 @@
         "hdr": "gamescope に HDR 出力を要求します。ディスプレイ、コンポジター、ゲームが HDR に対応している必要があります。",
         "windowType": "gamescope でのゲームウィンドウの表示方法。"
       },
-      "dxvknvapi": "DXVK-NVAPIは、DXVKとLinuxネイティブNVAPIの上に構築されたNVAPIの実装で、Nvidia GPU上でDLSSを使用することができます。",
-      "disablePlaytimeSync": "指定したストアのサーバーとのプレイタイムの同期を無効にする",
+      "dxvknvapi": "DXVK-NVAPIは、DXVKとLinuxネイティブNVAPIの上に構築されたNVAPIの実装で、NVIDIA GPU上でDLSSを使用することができます。",
+      "disablePlaytimeSync": "各ストアのサーバーとのプレイタイムの同期を無効にします",
       "title": {
         "login": "ログイン",
         "settings": "設定",
@@ -465,7 +465,7 @@
         "customThemesPath": "Wikiをご覧ください。",
         "defaultInstallPath": "これは、ゲームのインストール時にあらかじめ選択されている既定のパスです。",
         "login": "それぞれのストアにログインします。",
-        "wineManager": "各バージョンのWine、Proton、Crossoverなどをインストールします。"
+        "wineManager": "各バージョンのWine、Proton、CrossOverなどをインストールします。"
       },
       "dxfpslimit": "DirectX (9-12) ゲームのフレームレート上限を設定します",
       "download_proton_steam": "この機能を有効にすると、GE-Protonは既定のZeroパスではなく、Steam互換性ツールのディレクトリに直接ダウンロードされます。この際、上記の「既定のSteamパス」設定で指定されたパスが使用されます。",
@@ -647,7 +647,7 @@
           "space_in_key": "変数名に空白文字を含めることはできません",
           "duplicate_key": "この名前の変数は既に存在します"
         },
-        "example": "“=”記号は含めないでください。例えば、“MY_FLAG=123”のような設定を行う場合、変数名に“MY_FLAG”を、値に“123”を入力します。",
+        "example": "“=”記号は含めないでください。例えば、“MY_FLAG=123”のような設定を行う場合、「名前」に“MY_FLAG”を、「値」に“123”を入力します。",
         "info": "コマンドに追加する環境変数を設定します。",
         "add_new": "新しい変数を追加",
         "bulk_edit": "一括編集",
@@ -777,7 +777,7 @@
       "exit-to-tray": "終了時にシステムトレイに常駐",
       "FsrSharpnessStrenght": "FSRシャープネス強度",
       "fsync": "代替として Fsync を使用",
-      "gamemode": "GameModeを使用（Feral Game Modeがインストールされている必要があります）",
+      "gamemode": "GameModeを使用（Feral GameModeがインストールされている必要があります）",
       "hideChangelogsOnStartup": "起動時に変更履歴を表示しない",
       "language": "アプリの言語を選択",
       "library_top_option": {
@@ -809,7 +809,7 @@
             "manual_upload": "「ログファイルをフォルダに表示」ボタンをクリックし、「launch.log」ファイルを手動で任意のオンラインファイル共有サービスにアップロードしてください。"
           },
           "header": "アップロード済みのログファイル",
-          "no-files": "ログファイルはアップロードされませんでした",
+          "no-files": "アップロードしたログファイルはありません",
           "minutes-ago": "{{minutesAgo, relativetime(minutes)}}にアップロードされました",
           "open": "アップロードしたログファイルを開く",
           "hours-ago": "{{hoursAgo, relativetime(hours)}}にアップロードされました",
@@ -837,7 +837,7 @@
         "jump-to-start": "ログの先頭へ移動",
         "wrap-lines": "長い行を折り返す"
       },
-      "mangohud": "Mangohudを有効にする（Mangohudがインストールされている必要があります）",
+      "mangohud": "MangoHudを有効にする（MangoHudがインストールされている必要があります）",
       "manualsync": {
         "download": "ダウンロード",
         "forcedownload": "強制ダウンロード",
@@ -864,9 +864,9 @@
         "not-found": "セーブデータフォルダが見つかりません。手動で選択してください",
         "placeholder": "正しいセーブデータフォルダを選択してください",
         "warning": "パスが正しいか再度確認してください",
-        "detect-failed": "セーブフォルダを自動検出できませんでした。下で手動で選択するか、Zero のログで詳細を確認してください。",
+        "detect-failed": "セーブデータフォルダを自動検出できませんでした。下で手動で選択するか、Zero のログで詳細を確認してください。",
         "retry": "再検出",
-        "title": "セーブフォルダ"
+        "title": "セーブデータフォルダ"
       },
       "select_theme": "テーマを選択",
       "showfps": "FPSを表示（DX9、10、11）",
@@ -934,7 +934,7 @@
         },
         "wine_selector_warning": "既定では、Valve版Protonは無視されます。全体設定の「詳細設定」で有効にしてください。",
         "label": "Valve Protonビルドを使用してゲームを実行できるようにする",
-        "info_label": "Valve Proton版は対象外"
+        "info_label": "Valve 版 Proton は無視されます"
       },
       "WoW64": "新しい WoW64 モードを強制する",
       "scripts": "スクリプト",
@@ -1069,6 +1069,8 @@
       "mangohud-description": "フレームレート、温度、システム負荷をオーバーレイで表示します",
       "maxSaveBackupSize": "バックアップの容量制限",
       "maxworkers-description": "プロセスを増やすとダウンロードは速くなりますが、CPU と帯域の使用量も増えます。「最大」はすべてのコアを使用します。",
+      "minimize-to-tray": "システムトレイに最小化",
+      "minimize-to-tray-description": "最小化すると、Zero はタスクバーではなくシステムトレイに入ります",
       "minimizeOnLaunch": {
         "description": "Zeroはタスクバーではなくシステムトレイに移動し、ゲーム終了後に戻ります"
       },
@@ -1173,7 +1175,7 @@
         "title": "プログラムのアイコン"
       },
       "game-program": {
-        "info": "フォルダー内のプログラムが一つでも動いている間、Zero はゲームを実行中とみなします。リンクの場合や、Zero が違うプログラムを待つ場合は、タスクマネージャーの「詳細」タブに表示されるゲームの名前を入力してください。",
+        "info": "フォルダ内のプログラムが一つでも動いている間、Zero はゲームを実行中とみなします。リンクの場合や、Zero が違うプログラムを待つ場合は、タスクマネージャーの「詳細」タブに表示されるゲームの名前を入力してください。",
         "label": "ゲームのプログラム"
       },
       "free-games": {
@@ -1226,7 +1228,7 @@
         "gpu": "GPU",
         "osVersion": "バージョン {{versionNumber}}",
         "systemModel": "システムモデル",
-        "memory": "メモリー",
+        "memory": "メモリ",
         "copyToClipboard": "クリップボードにコピー",
         "cpuCores": "{{numOfCores}} コア",
         "memoryPercent": "{{percentUsed}}% 使用中",
@@ -1240,18 +1242,18 @@
       },
       "advanced": {
         "title": {
-          "clearCache": "キャッシュクリア",
+          "clearCache": "キャッシュを消去",
           "clearImagesCache": "画像キャッシュを消去",
           "refreshGames": "すべてのゲームを更新",
           "resetApp": "Zero をリセット"
         },
         "clearCache": {
           "help9": "ゲーム設定",
-          "help1": "このアクションは以下のキャッシュをクリアします:",
+          "help1": "この操作は以下のキャッシュを消去します:",
           "help10": "Zero 設定",
-          "help2": "サードパーティのゲーム情報 (スコア、Steam互換性, howlongtobeat, pcgamingwiki, applegamingwiki)",
+          "help2": "サードパーティのゲーム情報（スコア、Steam互換性、howlongtobeat、pcgamingwiki、applegamingwiki）",
           "help3": "Legendaryライブラリ情報 (ゲームリスト、インストールダイアログ情報、ゲーム情報)",
-          "help4": "GOGライブラリ情報 (ゲームリスト、インストールダイアログ情報、api 情報 - 要件など)",
+          "help4": "GOGライブラリ情報（ゲームリスト、インストールダイアログ情報、要件などのAPI情報）",
           "help5": "Amazonライブラリ情報 (ゲームのリスト、インストールダイアログ情報)",
           "help6": "以下は削除されません:",
           "help7": "ストアのログイン",
@@ -1394,7 +1396,7 @@
       "logging": "ログイン中…",
       "processing": "ファイルを処理中。しばらくお待ちください",
       "preparing_login": "ログインを準備しています...",
-      "installed": "インストールされています",
+      "installed": "インストール済み",
       "preparing": "準備中…"
     },
     "stores": "ストア",
@@ -1407,8 +1409,8 @@
       }
     },
     "tooltip": {
-      "addpath": "新しいパスを追加します",
-      "removepath": "パスを削除します"
+      "addpath": "新しいパスを追加",
+      "removepath": "パスを削除"
     },
     "tray": {
       "about": "情報",
@@ -1458,7 +1460,7 @@
     "dlc": {
       "title": "タイトル",
       "actions": "操作",
-      "installDlcs": "すべてのDLCをインストールします",
+      "installDlcs": "すべてのDLCをインストール",
       "noDlcFound": "DLCが見つかりませんでした",
       "size": "サイズ"
     },
@@ -1486,7 +1488,7 @@
     },
     "wineExplanation": {
       "gpt": "「Game Porting Toolkit」はAppleによって開発されたツールキットで、M1+チップを搭載したApple Silicon搭載Macでの使用が推奨されており、DX12を採用した新しいゲームで最も効果を発揮します。",
-      "wine-crossover": "Wine-Crossoverは、オープンソースのWineプロジェクト「Crossover」をベースにしており、Intel搭載のMacや、DX11以前のゲームでの使用が推奨されています。",
+      "wine-crossover": "Wine-Crossoverは、オープンソースのCrossOver版Wineプロジェクトをベースにしており、Intel搭載のMacや、DX11以前のゲームでの使用が推奨されています。",
       "wine-staging-macos": "Wine-Staging-macOSはメインラインのWineプロジェクトをベースとしており、Intel搭載のMacやDX11以前のゲーム、特にDXMTツールと組み合わせて使用する場合に推奨されます。",
       "proton-cachyos": "Proton-CachyOSは、CachyOSチームによってメンテナンスされているProtonの派生版です。DXVK-SarekやD7VKなどの追加ツールが含まれています。",
       "proton-ge": "GE-Proton は Glorious Eggroll が作成した Proton の派生版です。umu ランチャー（Zero の既定）と併用するためのものです。"
@@ -2045,7 +2047,7 @@
         "title": "オフラインに関する警告"
       },
       "selectLaunchOption": {
-        "title": "起動オプションを選択してください ({{seconds}}s)",
+        "title": "起動オプションを選択してください（{{seconds}}秒）",
         "body": "このゲームの起動オプションを選択してください（後からゲーム設定で変更可能です）："
       },
       "sync": {
@@ -2234,7 +2236,7 @@
       },
       "playing": {
         "start": "今すぐプレイ",
-        "stop": "プレイ中（中止）",
+        "stop": "プレイ中（停止）",
         "start_with_logs": "今すぐプレイ (ログを出力する)",
         "start_with_logs_hint": "詳細なログを記録しながらゲームを起動します。問題を報告するときに役立ちます"
       },
@@ -2243,7 +2245,7 @@
       },
       "launching": "起動中",
       "winetricks": "Winetricksパッケージをインストール中",
-      "redist": "再頒布可能ファイルのインストール",
+      "redist": "再頒布可能ファイルをインストール中",
       "releaseDate": "リリース日",
       "steam-family-share": "Steam ファミリーシェアリング"
     },
@@ -2454,7 +2456,7 @@
       "gog-goodie": "このゲームをインストールできません。https://gog.com/account でダウンロード可能なコンテンツを確認してください。",
       "goodie": "インストール不可",
       "winetricks": "Winetricksの修正を適用中",
-      "redist": "再頒布可能ファイルのインストール ({{redist}})",
+      "redist": "再頒布可能ファイルをインストール中 ({{redist}})",
       "importing": "インポート中",
       "removed": "削除済み",
       "unavailable": "利用不可",
@@ -2491,7 +2493,7 @@
       "nodlcs": "DLCはありません",
       "redMod": {
         "enable": "MODを有効化",
-        "collapsible": "REDmodの統合",
+        "collapsible": "REDmod連携",
         "move": "{{mod}} を移動",
         "help": {
           "detected": "以下は REDmod が検出したすべての MOD です。",
@@ -2522,7 +2524,7 @@
       }
     },
     "wikiLink": "このゲームに関する重要な情報については、こちらをご確認ください:&nbsp;<1>ページを開く</1>",
-    "open-saves-folder": "セーブフォルダを開く",
+    "open-saves-folder": "セーブデータフォルダを開く",
     "edit-game": {
       "reset": "既定設定に戻す",
       "sgdb": {

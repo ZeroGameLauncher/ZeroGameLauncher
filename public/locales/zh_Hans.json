@@ -29,7 +29,7 @@
       "removed": "反作弊组件已被移除",
       "fortnite_linux": {
         "continue_installation": "继续安装",
-        "guide": "阅读 Linux 平台上的 Epic 安装指南",
+        "guide": "阅读 Epic 的 Linux 设置指南",
         "body": "Epic 已在 Fortnite 中启用 Linux 版 Easy Anti-Cheat。在满足 Epic 要求的系统上，Fortnite 可在 Zero 中通过 Proton 运行：Secure Boot（使用发行版的密钥）、TPM 2.0 并启用 IOMMU。",
         "caveat": "Fortnite 尚不支持 Steam Deck 和 SteamOS。",
         "title": "Linux 上的 Fortnite（测试版）",
@@ -94,7 +94,7 @@
           "message": "Winetricks 在执行期间返回以下错误：{{newLine}}{{error}}",
           "title": "Winetricks 错误"
         },
-        "moving": "迁移游戏时出错 {{error}}",
+        "moving": "迁移游戏时出错：{{error}}",
         "legendary": {
           "generic": "遇到了某些错误！请尝试退出并重新登录您的 Epic 账号。 {{newline}} {{error}}",
           "unreachable": "无法连接 Epic 服务器。请检查网络连接，稍后再试。详细信息见日志。"
@@ -104,7 +104,7 @@
           "running": "Steam 正在运行。请退出 Steam 后重试，或者重启一次 Steam，以便 Zero 在 Steam 运行时管理游戏快捷方式。",
           "running-gamemode": "Zero 需要重启一次 Steam 才能管理此设备上的 Steam 快捷方式。请重启 Steam 后重试。",
           "exe-not-found": "当前路径 {{path}} 未找到游戏可执行文件",
-          "no-windows-build": "未找到启动该 Steam 游戏的任何 Windows 条目。",
+          "no-windows-build": "此 Steam 游戏没有可启动的 Windows 条目。",
           "language-change": "无法更改游戏 {{game}} 的语言设置",
           "wine-not-ready": "此游戏的 Wine 配置不正确。",
           "language-change-unknown": "Aurelia 未给出原因。详细信息见 Steam 日志。"
@@ -165,7 +165,7 @@
       },
       "vcruntime": {
         "install": {
-          "message": "Visual C++ Runtimes 下载链接已打开。 请同时安装 x86 和 x64 版本。"
+          "message": "Visual C++ Runtimes 下载链接已打开。请同时安装 x86 和 x64 版本。"
         },
         "notfound": {
           "message": "未安装某些游戏必需的 Microsoft Visual C++ Runtimes",
@@ -195,8 +195,8 @@
         },
         "itchio": {
           "installer": {
-            "message": "Zero 检测到 {{title}} 为安装版游戏（{{exe}}）。\n\nZero 会尝试将游戏静默安装到路径：\n{{path}}\n\n若稍后游戏仍然无法启动，请打开“游戏设置 > 高级 > 备选 EXE 程序”，然后选择正确的游戏可执行文件。\n\n继续启动？",
-            "title": "检测到安装版游戏"
+            "message": "Zero 检测到“{{title}}”的可执行文件是安装程序（{{exe}}）。\n\nZero 会尝试静默运行它，并将游戏安装到：\n{{path}}\n\n如果之后游戏无法启动，请打开“游戏设置 > 高级 > 备选 EXE 程序”，然后选择真正的游戏可执行文件。\n\n继续启动？",
+            "title": "检测到安装程序"
           }
         },
         "steam": {
@@ -328,7 +328,7 @@
       "retry-page": "重试此页面",
       "report-copied": "错误报告已复制。请将其粘贴到您在 GitHub 上反馈的问题中。",
       "reset-app": {
-        "message": "“重置 Zero” 会移除 Zero 的所有设置和游戏配置，然后重启应用。不过已安装的游戏、游戏前缀、下载的文件和商店登录信息都将被保留。"
+        "message": "“重置 Zero”会移除 Zero 的所有设置和游戏配置，然后重启应用。不过已安装的游戏、游戏前缀、下载的文件和商店登录信息都将被保留。"
       },
       "boundary": {
         "subtitle": "Zero 无法加载当前页面。刷新页面通常可以解决问题。",
@@ -364,7 +364,7 @@
         "steamworks": "需要 Steam",
         "steamHint": "检测到 Steam DRM 封装。此游戏需要 Steam 客户端才能运行。",
         "noSteam": "未发现 Steam DRM",
-        "noneHint": "未收到 Steam DRM 或第三方 DRM 通知。但这并不保证游戏可以在没有 Steam 的情况下运行。",
+        "noneHint": "未发现 Steam DRM 或第三方 DRM 说明。但这并不保证游戏可以在没有 Steam 的情况下运行。",
         "steam": "Steam DRM"
       }
     },
@@ -400,7 +400,7 @@
       "show_itchio_software_only": "itch.io 软件与素材"
     },
     "help": {
-      "amdfsr": "AMD FSR 1.0 全屏破解仅适用于 X11 下的 GE-Proton/TKG 版本。该功能不适用于 Valve 版 Proton 或上游 Wine 版本，并且不兼容 Wine-Wayland。",
+      "amdfsr": "AMD FSR 1.0 全屏放大仅适用于 X11 下的 GE-Proton/TKG 版本。该功能不适用于 Valve 版 Proton 或上游 Wine 版本，并且不兼容 Wine-Wayland。",
       "custom_themes_wiki": "单击此处查看 Wiki，了解添加定制主题的更多详情。",
       "dxvk": "DXVK 是一款基于 Vulkan 实现 DirectX 9/10/11 的游戏兼容层。启用此项可能会改善兼容性，但也有概率带来一些问题（特别是基于旧版 DirectX 的游戏）。",
       "esync": "Esync 只支持 Proton 10 及更早的 Wine 补丁版本。它已从 Proton 11 中移除，并被上游 Wine 版本忽略。",
@@ -412,7 +412,7 @@
       },
       "gamemode": "运行游戏时，Feral GameMode 应用自动和临时的系统调整。启用可能会提高性能。",
       "general": "如果您已安装和使用其他 Epic Games 启动器，并且希望导入其中的游戏以避免重复下载，建议与 Epic Games 启动器保持同步。",
-      "mangohud": "MangoHUD 是一款显示和监控帧率、温度、CPU/GPU 负载和其他系统资源的叠加层。",
+      "mangohud": "MangoHud 是一款显示和监控帧率、温度、CPU/GPU 负载和其他系统资源的叠加层。",
       "other": {
         "part4": "使用 ",
         "part5": "游戏参数",
@@ -436,8 +436,8 @@
         "part2": "如果在其它位置，请使用软链接连接到其中一个文件夹"
       },
       "disable_logs": "复选框切换为“开启”，可禁用大多数的日志信息写入（不包括关键信息）。请务必在上报任何问题之前关闭此设置。",
-      "dxvknvapi": "DXVK-NVAPI 是基于 DXVK 和 Linux 原生 NVAPI 构建的 NVAPI 实现，它允许在 Nvidia GPU 上使用 DLSS。",
-      "disablePlaytimeSync": "不再与指定游戏商店服务器同步游戏时长",
+      "dxvknvapi": "DXVK-NVAPI 是基于 DXVK 和 Linux 原生 NVAPI 构建的 NVAPI 实现，它允许在 NVIDIA GPU 上使用 DLSS。",
+      "disablePlaytimeSync": "不再与商店服务器同步游戏时长",
       "gamescope": {
         "fpsLimiterNoFocus": "游戏失去焦点时，Gamescope 的帧率限制。",
         "upscaleMethod": "Gamescope 采用的画面放大方式。",
@@ -456,7 +456,7 @@
         "defaultInstallPath": "这是安装游戏时预先选择的默认路径。",
         "settingsDefault": "显示 Zero 的所有设置及游戏的默认值。",
         "downloadManager": "显示正在下载/已完成的任务。",
-        "wineManager": "安装不同版本的 Wine、Proton、Crossover 等。",
+        "wineManager": "安装不同版本的 Wine、Proton、CrossOver 等。",
         "library": "显示您所拥有的全部游戏。",
         "customThemesPath": "查看 Wiki。",
         "login": "登录到不同商店。"
@@ -482,7 +482,7 @@
         "link": "前往 wiki 获取更多详情"
       },
       "hide-window-on-protocol-launch": "从外部启动游戏时，保持 Zero 窗口隐藏（比如从 Steam 启动被“添加到 Steam”的游戏）。",
-      "dlssUpgrade": "需要 GE-Proton / Proton-CachyOS 版本以及 NVIDIA RTX GPU。Valve 版 Proton 会忽略当前变量。",
+      "dlssUpgrade": "需要 GE-Proton / Proton-CachyOS 版本以及 NVIDIA RTX GPU。Valve 版 Proton 会忽略这些变量。",
       "disableProtonFixes": "当 Proton fix 导致游戏崩溃时，请启用此开关。这项设置仅影响由 UMU 应用的修复程序，不会影响 Proton 本身。",
       "fsr4Upgrade": "需要 GE-Proton / Proton-CachyOS 版本或 umu-protonfixes。Valve 版 Proton 可能已包含更新后的 DLL 文件。",
       "nvapiMode": "Proton 默认启用 NVAPI。若游戏在非 NVIDIA GPU 上崩溃或卡顿，请选择“禁用”；若游戏未自动启用 DLSS，请选择“强制开启”。",
@@ -513,7 +513,7 @@
       },
       "wine-path-invalid": "当前 Wine 路径无效，请重新选择路径。",
       "wine-path-none-found": "未检测到 Wine 版本，请前往 Wine 管理器下载",
-      "steam-wineprefix": "Proton 会将前缀保存在当前文件夹内的 pfx 文件夹中。留空则改用 Steam 库中存放此游戏的文件夹。"
+      "steam-wineprefix": "Proton 会将前缀保存在当前文件夹内的 pfx 文件夹中。留空则使用 Steam 为此游戏所用的文件夹，它位于安装此游戏的 Steam 库中。"
     },
     "install": {
       "anticheat": {
@@ -558,7 +558,7 @@
         "title": "确认退出登录？"
       },
       "title_amazon": "Amazon 游戏",
-      "description_amazon": "领取并畅玩 Amazon Luna (Amazon Prime Gaming) 的游戏。",
+      "description_amazon": "领取并畅玩 Amazon Prime Gaming 的游戏。",
       "description_steam": "购买并畅玩 Steam 游戏。",
       "browse_store": "浏览商店",
       "description_gog": "购买并畅玩无 DRM 的 GOG 游戏。",
@@ -632,9 +632,9 @@
     "offline-message": {
       "hint": "正在测试与下列域名的连通性：{{newline}}github.com{{newline}}gog.com{{newline}}store.epicgames.com{{newline}}cloudflare-dns.com",
       "ignore": "忽略",
-      "offline": "无连接",
-      "offline-retry-in": "无连接。即将在 {{seconds}} 秒后重试。",
-      "retrying": "重试",
+      "offline": "离线",
+      "offline-retry-in": "离线。将在 {{seconds}} 秒后重试。",
+      "retrying": "正在重试",
       "hint-label": "连通性测试详情"
     },
     "options": {
@@ -745,7 +745,7 @@
       "autosync": "自动同步存档",
       "autovkd3d": "自动在前缀中安装并更新 VKD3D",
       "change-target-exe": "选择要执行的备选 EXE 程序",
-      "crossover-version": "Crossover/Wine 版本",
+      "crossover-version": "CrossOver/Wine 版本",
       "custom_themes_path": "自定义主题路径",
       "customWineProton": "自定义 Wine/Proton 路径",
       "default-install-path": "默认安装路径",
@@ -759,16 +759,16 @@
       "eosOverlay": {
         "checkForUpdates": "检查更新",
         "checkingForUpdates": "检查更新中...",
-        "currentVersion": "当前版本： {{version}}",
+        "currentVersion": "当前版本：{{version}}",
         "disable": "禁用",
         "enable": "启用",
         "install": "安装",
-        "installed": "EOS 叠加层 已安装",
+        "installed": "EOS 叠加层已安装",
         "installing": "正在安装 EOS 叠加层……",
         "latestVersion": "最新版：{{version}}",
-        "notInstalled": "EOS 叠加层 未安装",
-        "notInstalledMsg": "EOS 叠加层 未安装。是否立即安装？",
-        "notInstalledTitle": "EOS 叠加层 未安装",
+        "notInstalled": "EOS 叠加层未安装",
+        "notInstalledMsg": "EOS 叠加层未安装。是否立即安装？",
+        "notInstalledTitle": "EOS 叠加层未安装",
         "remove": "卸载",
         "removeConfirm": "确认卸载 EOS 叠加层？",
         "removeConfirmTitle": "确认删除 EOS 叠加层",
@@ -889,7 +889,7 @@
         "cometSupport": "Comet 支持",
         "steamExperimentalSupport": "Steam 集成（实验性）"
       },
-      "disablePlaytimeSync": "停用游戏时长同步",
+      "disablePlaytimeSync": "禁用游戏时长同步",
       "gamescope": {
         "enableLimiter": "启用帧率限制",
         "enableUpscaling": "启用画面放大",
@@ -923,7 +923,7 @@
       "disableUMU": "禁用 umu",
       "verboseLogs": {
         "description": "启用详细记录",
-        "hint": "每次启动时都会记录详细日志，方便报告问题。"
+        "hint": "每次启动时都会记录详细日志，方便报告问题"
       },
       "download-proton-steam": "下载 GE-Proton 到 Steam 目录",
       "dxfpslimit": "限制 DirectX 游戏帧率",
@@ -950,15 +950,17 @@
       },
       "hide-window-on-protocol-launch": "通过快捷方式启动游戏时隐藏 Zero",
       "steamRuntime": {
-        "label": "Steam 运行时库（原生 Linux 游戏）",
+        "label": "Steam 运行时环境（原生 Linux 游戏）",
         "noRuntimeOption": "无（在主机运行）",
-        "defaultLabel": "默认 Steam 运行时库（原生 Linux 游戏）"
+        "defaultLabel": "默认 Steam 运行时环境（原生 Linux 游戏）"
       },
       "tools": {
         "open": "打开",
         "selectExe": "选择 EXE",
         "running": "正在运行……"
       },
+      "minimize-to-tray": "最小化到系统托盘",
+      "minimize-to-tray-description": "最小化时，Zero 会进入系统托盘而不是任务栏",
       "minimizeOnLaunch": {
         "description": "Zero 会进入系统托盘而不是任务栏，并在游戏结束后返回"
       },
@@ -994,7 +996,7 @@
       "disableController": {
         "description": "禁用 Zero 游戏手柄输入支持"
       },
-      "disableDiscounts": "停用“免费游戏与优惠”页面",
+      "disableDiscounts": "禁用“免费游戏与优惠”页面",
       "dxfpslimit-description": "限制 DirectX 游戏帧率，以减少发热量和功耗",
       "gamepad-initial-repeat-delay": "手柄输入初始重复延迟",
       "download-no-https-description": "获取游戏文件时不使用 HTTPS 加密传输。这在通过本地网络传输 CDN 缓存的游戏文件时很有用",
@@ -1020,7 +1022,7 @@
         "none": "无 Steam",
         "automatic": "自动",
         "fallback": "在此之前，“开始游戏”将使用",
-        "title": "希望启动的目标游戏版本",
+        "title": "要启动的游戏版本",
         "host": "主机 Steam",
         "installDone": "Windows Steam 已安装。启动前请先登录。",
         "platformSwitchNoteNow": "平台切换后，关闭设置时会自动开始下载。",
@@ -1053,7 +1055,7 @@
         "description": "禁止使用“Guide/PS”按键进入全屏模式。您仍然可以从游戏库中进入全屏模式。"
       },
       "wineprefix-save-warning": "若更改 Wine 前缀或 Wine/Proton 版本，Zero 可能丢失游戏数据的保存位置。请在启动游戏前检查“云存档”标签页。",
-      "disableNTSync-description": "若游戏在使用 NTSync 时出现卡顿或死机，回退到 fsync/wineserver。",
+      "disableNTSync-description": "若游戏在使用 NTSync 时出现卡顿或死机，回退到 fsync/wineserver",
       "disableProtonFixes": "禁用 UMU 游戏修复",
       "backupSaves": "每次同步时备份存档",
       "enable-controller-in-console-mode": "总是启用全屏模式中的控制器支持",
@@ -1063,7 +1065,7 @@
       "backupSaves-description": "每次同步时都备份已更改的存档文件",
       "disable_guide_button": "禁用全屏模式快捷键",
       "steam_linux_runtime": {
-        "enabled-description": "类 Steam：原生游戏使用 Steam 为其选择的运行时环境，而 Proton 则使用所需的运行时环境。可在各游戏的设置中单独更改。",
+        "enabled-description": "与 Steam 相同：原生游戏使用 Steam 为其选择的运行时环境，而 Proton 则使用所需的运行时环境。可在各游戏的设置中单独更改。",
         "enabled": "基于 Steam Linux 运行时环境运行 Steam 游戏",
         "auto-install-description": "若关闭，缺少运行时环境的游戏将在没有该环境的情况下运行。",
         "auto-install": "启动前自动下载缺失的 Steam Linux 运行时环境"
@@ -1153,7 +1155,7 @@
       },
       "launch-delay": {
         "description": "让 Zero 有更多时间释放显存。如果游戏因过早检测显存而选择了低画质，请调高此值。",
-        "general": "与常规设置相同",
+        "general": "与全局设置相同",
         "label": "启动游戏前等待（秒）"
       },
       "logo": {
@@ -1184,8 +1186,8 @@
     },
     "settings": {
       "battlEyeRuntime": {
-        "installing": "安装 BattlEye 运行时中...",
-        "name": "BattlEye 反作弊运行时库（旧版）",
+        "installing": "正在安装 BattlEye 运行时……",
+        "name": "BattlEye 反作弊运行时（旧版）",
         "hint": "用于受 BattlEye 保护的游戏的旧版运行时"
       },
       "clear-cache": "清理 Zero 缓存",
@@ -1193,8 +1195,8 @@
       "copyToClipboard": "复制所有设置到剪贴板",
       "default_hint": "本小节仅用于更改游戏安装时的默认设置。若您想更改已安装游戏的设置，请前往游戏页面进行设置。",
       "eacRuntime": {
-        "installing": "安装 EAC 运行时中...",
-        "name": "EasyAntiCheat 运行时库（旧版）",
+        "installing": "正在安装 EAC 运行时……",
+        "name": "EasyAntiCheat 运行时（旧版）",
         "hint": "用于受 EasyAntiCheat 保护的游戏的旧版运行时"
       },
       "log": {
@@ -1236,7 +1238,7 @@
         "memoryUsage": "{{usedGib}} / {{totalGib}}"
       },
       "gamescope": {
-        "searchMsg": "正在搜索 Gamescope 可执行文件。"
+        "searchMsg": "正在搜索 gamescope 可执行文件。"
       },
       "offline": {
         "warning": "本游戏未明确允许离线模式，如需开启后果自负。开启后，游戏可能无法正常运行。"
@@ -1313,7 +1315,7 @@
         "gamescopeAdditionalOptions": "额外选项",
         "gamescopeDisplay": "显示",
         "legacyGraphics": "图形",
-        "anticheat": "反作弊运行时库",
+        "anticheat": "反作弊运行时",
         "gamescopeUpscaling": "画面放大",
         "gamescopeLimiter": "帧率限制",
         "legacySync": "同步",
@@ -1441,7 +1443,7 @@
       }
     },
     "wine": {
-      "actions": "动作",
+      "actions": "操作",
       "manager": {
         "link": "Wine 管理器",
         "not-found": "未找到 Wine 版本，请点击刷新图标重试。",
@@ -1489,7 +1491,7 @@
     },
     "wineExplanation": {
       "gpt": "Game Porting Toolkit 由苹果公司开发，推荐用于搭载 M1+ 芯片的 Apple Silicon Mac，且对于使用 DX12 的新游戏效果最佳。",
-      "wine-crossover": "Wine-Crossover 基于 Crossover 开源 Wine 项目，推荐用于 Intel Mac 以及 DX11 或更早版本的游戏。",
+      "wine-crossover": "Wine-Crossover 基于 CrossOver 开源 Wine 项目，推荐用于 Intel Mac 以及 DX11 或更早版本的游戏。",
       "wine-staging-macos": "Wine-Staging-macOS 基于主线 Wine 项目，推荐用于 Intel Mac 以及 DX11 或更早版本的游戏，尤其是与 DXMT 工具配合使用时效果更佳。",
       "proton-cachyos": "Proton-CachyOS 是由 CachyOS 团队维护的 Proton 变体，包含 DXVK-Sarek、D7VK 等额外工具。",
       "proton-ge": "GE-Proton 是由 Glorious Eggroll 制作的 Proton 变体，需配合 umu 启动器使用（Zero 默认使用）。"
@@ -1767,9 +1769,9 @@
         "actions": "同步操作"
       },
       "pull": "拉取云端存档",
-      "keepLocal": "已选择：保留本机存档",
+      "keepLocal": "解决：保留本机存档",
       "sync": "立即同步（双向）",
-      "keepCloud": "已选择：保留 Steam 云存档",
+      "keepCloud": "解决：保留 Steam 云存档",
       "viewFiles": "查看云存档",
       "push": "上传本地存档",
       "lastSync": "上次同步：{{when}}"
@@ -1958,7 +1960,7 @@
         "selectOne": "请至少选择一个游戏文件以继续。",
         "changePlatform": "切换平台",
         "loadError": "无法加载文件。",
-        "noFiles": "本产品无需安装任何文件。",
+        "noFiles": "本产品没有可安装的文件。",
         "retry": "重试",
         "description": "本产品包含多个文件。请选择您要安装的文件。"
       }
@@ -2035,7 +2037,7 @@
         "stopKeepFiles": "停止并保留文件"
       },
       "uninstall": {
-        "checkbox": "移除前缀：{{prefix}}{{newLine}}注：此操作无法撤销，并且会删除没有备份的存档文件。",
+        "checkbox": "移除前缀：{{prefix}}{{newLine}}注意：此操作无法撤销，并且会删除没有备份的存档文件。",
         "message": "您要卸载“{{title}}”吗？",
         "settingcheckbox": "清除设置并删除日志{{newLine}}注意：此操作无法撤销。所有更改过的设置都将丢失，日志也将被删除。",
         "title": "卸载",
@@ -2131,7 +2133,7 @@
       "dlcs": "DLC",
       "branch": {
         "disabled": "已禁用",
-        "select": "选择公测频道",
+        "select": "选择测试版频道",
         "setPrivateBranchPassword": "设置私密频道的密码",
         "password": "设置私密频道的密码"
       },
@@ -2360,7 +2362,7 @@
         "add-again": "再次添加",
         "badge-web": "网页应用",
         "battlenet": {
-          "description": "暴雪的启动器，用于 World of Warcraft、Diablo、Overwatch 等游戏。"
+          "description": "Blizzard 的启动器，用于 World of Warcraft、Diablo、Overwatch 等游戏。"
         },
         "check-again": "再次检查",
         "continue": "仍要继续",
@@ -2416,7 +2418,7 @@
         "subtitle": "从预设开始，或添加您自己的可执行文件或网址。",
         "title": "添加游戏或应用",
         "ubisoft-connect": {
-          "description": "育碧的启动器，用于 Assassin's Creed、Far Cry 等游戏。",
+          "description": "Ubisoft 的启动器，用于 Assassin's Creed、Far Cry 等游戏。",
           "note": "Ubisoft Connect 对 Wine 版本较为挑剔。如果无法启动，请尝试其他版本。"
         },
         "xbox-cloud": {
@@ -2529,7 +2531,7 @@
     "third-party-managed": {
       "header": "此游戏由第三方程序管理",
       "notice2": "单击“安装”后，Zero 将运行该程序以完成安装",
-      "notice1": "此游戏由第三方程序管理：\"{{application_name}}\""
+      "notice1": "此游戏由第三方程序管理：“{{application_name}}”"
     },
     "wikiLink": "关于此游戏的重要信息，请阅读：&nbsp;<1>打开页面</1>",
     "Open": "打开",

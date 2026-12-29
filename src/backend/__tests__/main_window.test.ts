@@ -1,4 +1,8 @@
-import { buildTextContextMenuTemplate, createMainWindow } from '../main_window'
+import {
+  buildTextContextMenuTemplate,
+  createMainWindow,
+  openMainWindow
+} from '../main_window'
 import { sendFrontendMessage } from '../ipc'
 import { BrowserWindow, Display, screen } from 'electron'
 import { overrideProcessPlatform } from './platform'
@@ -54,6 +58,26 @@ describe('sendFrontendMessage', () => {
     BrowserWindow.setAllWindows([{ webContents: { send } }])
     sendFrontendMessage('message', 'param1', 'param2')
     expect(send).toBeCalledWith('message', 'param1', 'param2')
+  })
+})
+
+describe('openMainWindow', () => {
+  afterEach(() => BrowserWindow.setAllWindows([]))
+
+  it.each([
+    [true, ['restore', 'show']],
+    [false, ['show']]
+  ])('restores the window if it was minimized: %s', (isMinimized, steps) => {
+    const done: string[] = []
+    BrowserWindow.setAllWindows([
+      {
+        isMinimized: () => isMinimized,
+        restore: () => done.push('restore'),
+        show: () => done.push('show')
+      }
+    ])
+    openMainWindow()
+    expect(done).toEqual(steps)
   })
 })
 

@@ -18,6 +18,14 @@ export const getMainWindow = () => {
   return BrowserWindow.getAllWindows().at(0)
 }
 
+/** Brings the window back, also from the taskbar or the tray */
+export const openMainWindow = () => {
+  const window = getMainWindow()
+  // Showing alone would lose that it was maximized
+  if (window?.isMinimized()) window.restore()
+  window?.show()
+}
+
 let windowProps: WindowProps | null = null
 
 export const isFrameless = () =>

@@ -2,7 +2,7 @@ import { app, dialog } from 'electron'
 import type { GameInfo, Runner } from 'common/types'
 import { sendFrontendMessage } from '../ipc'
 import { launchEventCallback } from '../launcher'
-import { getMainWindow } from '../main_window'
+import { getMainWindow, openMainWindow } from '../main_window'
 import {
   handleProtocol,
   isGameLaunchArgs,
@@ -28,7 +28,10 @@ jest.mock('../constants/paths', () => ({ windowIcon: 'mock-icon-path' }))
 jest.mock('../config', () => ({
   GlobalConfig: { get: () => ({ getSettings: () => mockState }) }
 }))
-jest.mock('../main_window', () => ({ getMainWindow: jest.fn() }))
+jest.mock('../main_window', () => ({
+  getMainWindow: jest.fn(),
+  openMainWindow: jest.fn()
+}))
 jest.mock('../ipc', () => ({ sendFrontendMessage: jest.fn() }))
 jest.mock('../launcher', () => ({ launchEventCallback: jest.fn() }))
 jest.mock('../logger', () => ({
@@ -55,7 +58,7 @@ jest.mock('../storeManagers', () => ({
 }))
 
 const LINK = 'heroic://launch/test-game'
-const mainWindow = { show: jest.fn(), hide: jest.fn(), isVisible: jest.fn() }
+const mainWindow = { hide: jest.fn(), isVisible: jest.fn() }
 
 const setup = (is_installed: boolean, state: Partial<typeof mockState> = {}) =>
   Object.assign(
@@ -101,7 +104,7 @@ describe('a link to a game which is not installed', () => {
     await handleProtocol([LINK])
 
     expect(app.quit).toHaveBeenCalledTimes(quits)
-    expect(mainWindow.show).not.toHaveBeenCalled()
+    expect(openMainWindow).not.toHaveBeenCalled()
     expect(sendFrontendMessage).not.toHaveBeenCalled()
   })
 
@@ -119,7 +122,7 @@ describe('a link to a game which is not installed', () => {
       'test-game',
       'legendary'
     )
-    expect(mainWindow.show).toHaveBeenCalledTimes(shows)
+    expect(openMainWindow).toHaveBeenCalledTimes(shows)
     expect(app.quit).not.toHaveBeenCalled()
   })
 

@@ -276,6 +276,15 @@ export const ExitToTray = toggle(
   { off: withoutTray }
 )
 
+export const MinimizeToTray = toggle(
+  'minimizeToTray',
+  (t) => ({
+    title: t('setting.minimize-to-tray'),
+    description: t('setting.minimize-to-tray-description')
+  }),
+  { off: withoutTray }
+)
+
 export const StartInTray = toggle(
   'startInTray',
   (t) => ({ title: t('setting.start-in-tray') }),

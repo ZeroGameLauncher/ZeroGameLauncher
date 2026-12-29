@@ -946,6 +946,8 @@
       "mangohud-description": "Kadr tezliyi, temperatur və sistem yükü olan örtüyü göstər",
       "maxSaveBackupSize": "Ehtiyat nüsxə ölçü limiti",
       "maxworkers-description": "Daha çox proses daha sürətli yükləyir, amma daha çox prosessor və internet istifadə edir. Maksimum bütün nüvələri istifadə edir.",
+      "minimize-to-tray": "Sistem panelinə kiçilt",
+      "minimize-to-tray-description": "Kiçildəndə Zero tapşırıq panelinə yox, sistem panelinə keçir",
       "minimizeOnLaunch": {
         "description": "Zero tapşırıq paneli əvəzinə sistem panelinə keçir və oyundan sonra qayıdır"
       },
@@ -2261,7 +2263,7 @@
     "setting": {
       "winecrossoverbottle": "CrossOver butulkası",
       "show-wine-settings": "Wine parametrlərini göstər",
-      "warn-use-shared-wine-config": "Bu seçimdən yalnız nə etdiyinizi bilirsənsə istifadə et.<br />Bir neçə oyun üçün eyni prefiksin paylaşılması, asılılıqları uyğun gəlmirsə, problemlər yarada bilər.",
+      "warn-use-shared-wine-config": "Bu seçimdən yalnız nə etdiyini bilirsənsə istifadə et.<br />Bir neçə oyun üçün eyni prefiksin paylaşılması, asılılıqları uyğun gəlmirsə, problemlər yarada bilər.",
       "use-shared-wine-config": "Ortaq Wine prefiksini istifadə et"
     },
     "sideload": {

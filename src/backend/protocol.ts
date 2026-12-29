@@ -3,7 +3,7 @@ import { logError, logInfo, LogPrefix } from './logger'
 import i18next from 'i18next'
 import { parse } from 'path'
 import { GameInfo, Runner } from 'common/types'
-import { getMainWindow } from './main_window'
+import { getMainWindow, openMainWindow } from './main_window'
 import { sendFrontendMessage } from './ipc'
 import { libraryManagerMap } from './storeManagers'
 import { launchEventCallback } from './launcher'
@@ -178,7 +178,7 @@ async function handleLaunch(url: URL) {
         'Window was hidden but user wants to install, showing GUI',
         LogPrefix.ProtocolHandler
       )
-      mainWindow.show()
+      openMainWindow()
     }
     sendFrontendMessage('installGame', appName, gameInfo.runner)
   } else if (response === 1) {

@@ -111,6 +111,7 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     undefined,
     ['setting.no-tray-icon', 'noTrayIcon'],
     ['setting.exit-to-tray', 'exitToTray'],
+    ['setting.minimize-to-tray', 'minimizeToTray'],
     ['setting.start-in-tray', 'startInTray'],
     ['setting.start-in-console-mode', 'startInConsoleMode'],
     ['setting.remember-console-mode', 'rememberConsoleMode'],

@@ -22,6 +22,7 @@ import {
   BlackScreen,
   DisableGameTracking,
   MinimizeOnGameLaunch,
+  MinimizeToTray,
   NoTrayIcon,
   PlaytimeSync,
   RememberConsoleMode,
@@ -224,6 +225,7 @@ export function GeneralSettings() {
       <SettingsCard glyph={Bell} title={t('settings.section.system')}>
         <NoTrayIcon />
         <ExitToTray />
+        <MinimizeToTray />
         <StartInTray />
         <StartInConsoleMode />
         <RememberConsoleMode />

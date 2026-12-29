@@ -767,7 +767,7 @@
         "updateNow": "Aggiorna"
       },
       "esync": "Abilita Esync (vecchio)",
-      "exit-to-tray": "Riduci ad icona nell'area di notifica",
+      "exit-to-tray": "Chiudi nell'area di notifica",
       "FsrSharpnessStrenght": "Forza della nitidezza dell'FSR",
       "fsync": "Fsync come ripiego",
       "gamemode": "Usa GameMode (Feral Game Mode deve essere installato)",
@@ -1064,6 +1064,8 @@
       "mangohud-description": "Mostra un overlay con fotogrammi, temperature e carico del sistema",
       "maxSaveBackupSize": "Limite di spazio per i backup",
       "maxworkers-description": "Più processi scaricano più velocemente ma usano più CPU e banda. Il massimo usa tutti i core.",
+      "minimize-to-tray": "Riduci nell'area di notifica",
+      "minimize-to-tray-description": "Quando viene ridotto, Zero va nell'area di notifica invece che nella barra delle applicazioni",
       "minimizeOnLaunch": {
         "description": "Zero va nell'area di notifica invece che nella barra delle applicazioni e torna dopo il gioco"
       },

@@ -778,7 +778,7 @@
         "description": "Nakładka w grze od Epica, wymagana przez niektóre tytuły Epica pod kątem znajomych i osiągnięć"
       },
       "esync": "Włącz Esync (przestarzałe)",
-      "exit-to-tray": "Minimalizuj do zasobnika systemowego",
+      "exit-to-tray": "Zamykaj do zasobnika systemowego",
       "FsrSharpnessStrenght": "Siła wyostrzania FSR",
       "fsync": "Fsync (opcja rezerwowa)",
       "gamemode": "Użyj GameMode (wymagany zainstalowany Feral GameMode)",
@@ -980,6 +980,8 @@
       "framelessWindow": {
         "description": "Ukryj natywny pasek tytułu i użyj kontroli okna od Zero"
       },
+      "minimize-to-tray": "Minimalizuj do zasobnika systemowego",
+      "minimize-to-tray-description": "Po zminimalizowaniu Zero trafia do zasobnika systemowego zamiast na pasek zadań",
       "minimizeOnLaunch": {
         "description": "Zero trafia do zasobnika systemowego zamiast na pasek zadań i wraca po grze"
       },

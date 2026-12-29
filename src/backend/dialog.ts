@@ -1,7 +1,7 @@
 import { LogPrefix, logWarning } from 'backend/logger'
 import { dialog, Notification } from 'electron'
 import { ButtonOptions, DialogType } from 'common/types'
-import { getMainWindow } from './main_window'
+import { openMainWindow } from './main_window'
 import { sendFrontendMessage } from './ipc'
 import { isSteamDeckGameMode } from 'backend/constants/environment'
 
@@ -30,10 +30,7 @@ type NotifyType = {
   body: string
 }
 
-export function notify(
-  { body, title }: NotifyType,
-  onClick = () => getMainWindow()?.show()
-) {
+export function notify({ body, title }: NotifyType, onClick = openMainWindow) {
   if (Notification.isSupported() && !isSteamDeckGameMode) {
     const notify = new Notification({
       body,
