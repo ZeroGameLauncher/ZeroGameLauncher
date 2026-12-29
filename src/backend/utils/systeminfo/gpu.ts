@@ -159,6 +159,9 @@ async function getGpuInfo_windows(): Promise<GPUInfo[]> {
   // Windows (returns wrong device & vendor IDs). We instead use WMI to find
   // those values
   const { stdout } = await genericSpawnWrapper('powershell', [
+    '-NoProfile',
+    '-NonInteractive',
+    '-Command',
     'Get-CimInstance',
     '-Class',
     'Win32_VideoController',
