@@ -6,6 +6,7 @@ import { usePlaytime } from 'frontend/hooks/game'
 import { toIntlLocale } from 'common/utils'
 import { useContext } from 'react'
 import { DetailList } from 'frontend/components/UI'
+import { getPlatformLabel } from 'frontend/components/UI/basics'
 import { getReleaseDate } from 'frontend/helpers/games'
 import GameContext from '../../GameContext'
 
@@ -100,7 +101,7 @@ const GameDetails = ({
   if (gameInfo.is_installed && installPlatform) {
     items.push({
       label: t('info.installedPlatform'),
-      value: installPlatform === 'osx' ? 'macOS' : installPlatform
+      value: getPlatformLabel(installPlatform)
     })
   }
 

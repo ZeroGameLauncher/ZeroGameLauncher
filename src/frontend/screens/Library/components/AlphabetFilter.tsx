@@ -16,6 +16,8 @@ const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#'.split('')
 export function getFirstLetter({ overrides, title }: GameInfo) {
   const letter = (overrides?.title || title)
     ?.replace(/^the\s/i, '')
+    // Without the accents, which come after their letter then
+    .normalize('NFD')
     .match(/[a-zA-Z0-9]/)?.[0]
   return letter && /\d/.test(letter) ? '#' : letter?.toUpperCase()
 }

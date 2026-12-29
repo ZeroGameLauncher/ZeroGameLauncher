@@ -52,7 +52,7 @@ initGamepad()
 
 document.addEventListener('keydown', (e) => {
   // Ctrl+F or Cmd+F, focus search bar
-  if ((e.ctrlKey || e.metaKey) && e.key.toLocaleLowerCase() === 'f') {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') {
     document.getElementById('search')?.focus()
   }
 
@@ -68,7 +68,7 @@ document.addEventListener('keydown', (e) => {
 
     // Ctrl+Shift+I or Cmd+Shift+I, open devtools
     if (e.key === 'I') {
-      window.api.processShortcut(`ctrl+shift+${e.key.toLocaleLowerCase()}`)
+      window.api.processShortcut('ctrl+shift+i')
     }
   }
 })

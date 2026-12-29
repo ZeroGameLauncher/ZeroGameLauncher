@@ -1,5 +1,6 @@
 import { HTMLAttributes, InputHTMLAttributes, useEffect, useRef } from 'react'
 import { Search, X } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 interface Props {
   suggestionsListItems?: JSX.Element[]
@@ -21,6 +22,7 @@ export default function SearchBar({
   inputProps,
   suggestionsListProps
 }: Props) {
+  const { t } = useTranslation()
   const input = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -78,7 +80,7 @@ export default function SearchBar({
           <button
             className="clearSearchButton"
             onClick={onClear}
-            aria-label="Clear search"
+            aria-label={t('common.clear_all')}
           >
             <X size={18} strokeWidth={2} aria-hidden />
           </button>

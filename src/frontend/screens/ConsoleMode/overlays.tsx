@@ -487,6 +487,7 @@ function SelectorRow({
   onStep: (delta: number) => void
   disabled?: boolean
 }) {
+  const { t } = useTranslation()
   const arrow = (symbol: string, name: string, delta: number) => (
     <button
       type="button"
@@ -510,9 +511,9 @@ function SelectorRow({
     >
       <span className="consoleInstallLabel">{label}</span>
       <div className="consoleInstallSelectorControl">
-        {arrow('‹', 'Previous', -1)}
+        {arrow('‹', t('button.back'), -1)}
         <span className="consoleInstallValue">{value}</span>
-        {arrow('›', 'Next', 1)}
+        {arrow('›', t('button.next'), 1)}
       </div>
     </div>
   )

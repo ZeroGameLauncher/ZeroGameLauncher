@@ -20,7 +20,8 @@ import {
   defaultStoresFilters,
   normalizeStoresFilters,
   withStoreEnabled,
-  formatReleaseDate
+  formatReleaseDate,
+  getReleaseDate
 } from '../helpers/games'
 import { mibPerSecondFromKbit } from 'common/format'
 import {
@@ -57,6 +58,7 @@ import {
   searchSettings
 } from '../screens/Settings/search'
 import { useDisplayUnits } from '../state/DisplayUnits'
+import { getFirstLetter } from '../screens/Library/components/AlphabetFilter'
 
 const makeLines = (count: number) =>
   Array.from({ length: count }, (_, index) => `line ${index}`).join('\n')
@@ -875,6 +877,35 @@ describe('formatReleaseDate', () => {
   it('returns non-ISO input unchanged', () => {
     expect(formatReleaseDate('March 2024', 'pt_BR')).toBe('March 2024')
     expect(formatReleaseDate('', 'pt_BR')).toBe('')
+  })
+})
+
+describe('getReleaseDate', () => {
+  it.each([
+    '2021-05-04',
+    '2021-05-04T00:00:00Z',
+    '2021-05-04T23:00:00Z',
+    'May 4, 2021'
+  ])('keeps the day of %s in every time zone', (date) => {
+    const native = {
+      linux: false,
+      linuxNative: false,
+      mac: false,
+      macNative: false
+    }
+    expect(getReleaseDate(undefined, date, native, 'en')).toBe('May 4, 2021')
+  })
+})
+
+describe('getFirstLetter', () => {
+  it.each([
+    ['Doom', 'D'],
+    ['The Witcher', 'W'],
+    ['\u00c9lan', 'E'],
+    ['7 Days', '#'],
+    ['\u4ed9\u5251', undefined]
+  ])('lists %s under %s', (title, letter) => {
+    expect(getFirstLetter(game({ title }))).toBe(letter)
   })
 })
 

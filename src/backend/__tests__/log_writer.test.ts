@@ -2,6 +2,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
 import LogWriter from '../logger/log_writer'
+import { formatLogMessage } from '../logger/formatter'
 
 jest.mock('../logger/index', () => ({
   getLogFilePath: () => '',
@@ -31,5 +32,16 @@ describe('LogWriter', () => {
     await writer.logWarning('disabled', { forceLog: true })
     await writer.close()
     expect(error).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('formatLogMessage', () => {
+  it('writes values without JSON too', async () => {
+    const text = await formatLogMessage(
+      ['Got', undefined, { a: 1 }],
+      'INFO',
+      ''
+    )
+    expect(text).toMatch(/Got undefined \{\s+"a": 1\s+\}$/)
   })
 })

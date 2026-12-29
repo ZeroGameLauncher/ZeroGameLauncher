@@ -99,7 +99,8 @@ async function convertUnknownToString(message: unknown): Promise<string> {
   if (message instanceof Promise) return convertUnknownToString(await message)
   if (message instanceof Error) return message.stack ?? message.message
 
-  return JSON.stringify(message, null, 2)
+  // Some values, such as `undefined`, have no JSON
+  return JSON.stringify(message, null, 2) ?? String(message)
 }
 
 export type RunnerOrComet = Runner | 'comet'

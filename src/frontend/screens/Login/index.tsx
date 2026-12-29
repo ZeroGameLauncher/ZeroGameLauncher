@@ -56,7 +56,7 @@ export default function Login() {
       title: t('login.title_itchio'),
       description: t('login.description_itchio'),
       isLoggedIn: !!itchio.username,
-      user: itchio.username || 'Unknown',
+      user: itchio.username,
       logout: itchio.logout,
       alternativeLoginAction: () => setDialog('itchio')
     },
@@ -66,7 +66,7 @@ export default function Login() {
       title: t('login.title_amazon'),
       description: t('login.description_amazon'),
       isLoggedIn: !!amazon.user_id,
-      user: amazon.username || 'Unknown',
+      user: amazon.username,
       logout: amazon.logout
     },
     {

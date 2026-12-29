@@ -9,6 +9,7 @@ import React, {
 import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 import classNames from 'classnames'
+import { useTranslation } from 'react-i18next'
 import { Icon } from 'frontend/components/UI/basics'
 import ContextProvider from 'frontend/state/ContextProvider'
 
@@ -40,6 +41,7 @@ export const Modal: React.FC<ModalProps> = ({
   className,
   disableBackdropClose = false
 }) => {
+  const { t } = useTranslation()
   const [open, setOpen] = useState(true)
   const { disableDialogBackdropClose } = useContext(ContextProvider)
 
@@ -114,7 +116,7 @@ export const Modal: React.FC<ModalProps> = ({
       >
         <button
           type="button"
-          aria-label="close"
+          aria-label={t('button.close')}
           className="Modal__closeButton"
           onClick={close}
           // Used by the gamepad to go back, so it always exists

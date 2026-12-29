@@ -726,7 +726,7 @@ export const initGamepad = () => {
   function closeDialog() {
     currentElement()
       ?.closest('.Modal')
-      ?.querySelector<HTMLButtonElement>('[aria-label="close"]')
+      ?.querySelector<HTMLButtonElement>('.Modal__closeButton')
       ?.click()
   }
 

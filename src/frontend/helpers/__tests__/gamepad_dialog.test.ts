@@ -66,7 +66,7 @@ beforeEach(() => {
       </div></div>
     </main></div>
     <div id="dialog" class="Modal" role="dialog" aria-modal="true" tabindex="-1">
-      <button id="close" class="Modal__closeButton" aria-label="close"></button>
+      <button id="close" class="Modal__closeButton"></button>
       <div class="settingsDialogContent">
         <div class="settingsTabsRow">
           <div><button id="finish">Finish</button></div>

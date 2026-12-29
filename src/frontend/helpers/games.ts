@@ -55,6 +55,8 @@ function convertDate(date: string, locale: string) {
   if (match) {
     date = match[1]
   }
+  // The day as the store has it, whatever the time zone
+  date = date.replace(/^(\d{4}-\d{2}-\d{2}).*/, '$1T00:00')
 
   const dateObj = new Date(date)
 

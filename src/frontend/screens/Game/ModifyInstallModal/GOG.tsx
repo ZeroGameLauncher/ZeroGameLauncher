@@ -199,7 +199,6 @@ export default function GOGModifyInstallModal({
         <Tabs
           value={currentTab}
           onChange={setCurrentTab}
-          aria-label="settings tabs"
           items={[
             {
               value: 'updates',

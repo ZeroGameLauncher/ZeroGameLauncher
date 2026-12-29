@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import { GameInfo } from 'common/types'
 import { DetailList } from 'frontend/components/UI'
+import { getPlatformLabel } from 'frontend/components/UI/basics'
 import type { DetailItem } from 'frontend/components/UI/layout'
 import GameContext from '../../GameContext'
 import { steamCompatdataPrefix } from 'common/steamPrefix'
@@ -37,7 +38,7 @@ const InstalledInfo = ({ gameInfo }: Props) => {
   const platform: DetailItem = {
     glyph: MonitorPlay,
     label: t('info.installedPlatform'),
-    value: install.platform === 'osx' ? 'macOS' : install.platform
+    value: install.platform && getPlatformLabel(install.platform)
   }
   if (install.platform === 'Browser') {
     return (

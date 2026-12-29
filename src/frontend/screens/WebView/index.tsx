@@ -330,7 +330,7 @@ export default function WebView() {
       if (startUrl.includes('gaming.amazon.com')) {
         return amazon.user_id ? null : 'nile'
       }
-      if (/zoom-platform\.com\/$/.test(startUrl)) {
+      if (/zoom-platform\.com\/?$/.test(startUrl)) {
         return zoom.username ? null : 'zoom'
       }
       if (startUrl.startsWith(HUMBLE_STORE)) {
