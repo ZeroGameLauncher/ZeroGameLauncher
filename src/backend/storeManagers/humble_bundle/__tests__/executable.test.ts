@@ -97,6 +97,15 @@ describe('humble executable detection', () => {
     expect(findGameExecutable(root, 'Hades II')).toBe(join(root, 'Hades2.exe'))
   })
 
+  test('findGameExecutable only looks at the names inside the game', () => {
+    const root = makeRoot([
+      'Support/Game/Game.exe',
+      'Support/Game/redist/a.exe'
+    ])
+    const game = join(root, 'Support', 'Game')
+    expect(findGameExecutable(game, 'Game')).toBe(join(game, 'Game.exe'))
+  })
+
   test('findGameExecutable returns undefined for a missing path', () => {
     expect(findGameExecutable('/does/not/exist')).toBeUndefined()
   })

@@ -66,13 +66,8 @@ export function dirNameMatchesTitle(dirName: string, title: string): boolean {
   return tokens.some((token) => a.includes(token))
 }
 
-export function isLikelyGameExe(filePath: string): boolean {
-  const lowerPath = filePath.toLowerCase().replace(/\\/g, '/')
-  if (DIR_BLOCKLIST.some((segment) => lowerPath.includes(`/${segment}/`))) {
-    return false
-  }
-  return !EXE_BLOCKLIST.some((pattern) => pattern.test(basename(filePath)))
-}
+export const isLikelyGameExe = (filePath: string) =>
+  !EXE_BLOCKLIST.some((pattern) => pattern.test(basename(filePath)))
 
 interface Candidate {
   path: string

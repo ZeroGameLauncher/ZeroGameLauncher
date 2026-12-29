@@ -188,7 +188,8 @@ export default class ZoomGame implements Game {
     const selectedFiles = [...selection.game, ...selection.extras]
 
     const installPath = join(path, gameInfo.folder_name)
-    const downloadRoot = join(path, '.zoom-download')
+    // The extras of many games have the same names, like manual.pdf
+    const downloadRoot = join(path, `.zoom-download-${this.id}`)
     const infFilePath = join(downloadRoot, 'zoom_installer.inf')
 
     let totalSize = zoomFilesBytes(selectedFiles)
