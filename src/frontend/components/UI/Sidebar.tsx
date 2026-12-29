@@ -106,7 +106,7 @@ const CurrentDownload = React.memo(function CurrentDownload({
     // Not a game of the library
     if (appName === EOS_OVERLAY) return setGameTitle('EOS Overlay')
     void getGameInfo(appName, runner).then((info) =>
-      setGameTitle(info?.title ?? '')
+      setGameTitle(info?.overrides?.title || info?.title || '')
     )
   }, [appName])
 

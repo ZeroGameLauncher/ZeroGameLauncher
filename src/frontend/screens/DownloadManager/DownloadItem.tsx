@@ -96,7 +96,8 @@ export default function DownloadItem({
   const gameInfo =
     allGames.find((g) => g.app_name === appName && g.runner === runner) ??
     params.gameInfo
-  const title = gameInfo?.title || params.gameInfo?.title
+  const title =
+    gameInfo?.overrides?.title || gameInfo?.title || params.gameInfo?.title
   if (!title) return null
 
   const isCurrent = state !== undefined
@@ -107,7 +108,7 @@ export default function DownloadItem({
   const waitingPaused = !isCurrent && !!element.pausedAt && !status
   const isPreparing =
     isCurrent && !isPaused && !finished && !canceled && !hasStarted
-  const { art_cover, art_square } = gameInfo
+  const { art_cover, art_square } = { ...gameInfo, ...gameInfo.overrides }
   const isDlc = gameInfo.install?.is_dlc
 
   const openGamePage = () =>
