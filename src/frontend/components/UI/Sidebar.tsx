@@ -8,7 +8,6 @@ import React, {
 } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import {
-  CircleArrowUp,
   Download,
   Power,
   Gamepad2,
@@ -23,19 +22,18 @@ import { getGameInfo, handleQuit } from 'frontend/helpers'
 import { pressable } from 'frontend/helpers/pressable'
 import { useNewFreeGames } from 'frontend/state/FreeGames'
 import { useProgress, useInstallProgress } from 'frontend/state/InstallProgress'
-import type {
-  AppUpdate,
-  DownloadManagerState,
-  Runner,
-  DMQueueElement
-} from 'common/types'
+import type { DownloadManagerState, Runner, DMQueueElement } from 'common/types'
 import { commit } from 'common/build'
 import { EOS_OVERLAY, REPO_URL } from 'common/utils'
 import { Icon, Link as ExternalLink } from 'frontend/components/UI/basics'
 import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
 import { ProgressBar } from 'frontend/components/UI/UpdateComponent'
-import Button from 'frontend/components/UI/Button'
-import { RemoteHtml } from 'frontend/components/UI/RemoteHtml'
+import {
+  UpdateDetails,
+  UpdateLabel,
+  useAppUpdate,
+  versionName
+} from 'frontend/components/UI/AppUpdate'
 import {
   TourButton,
   SIDEBAR_TOUR_ID,
@@ -162,30 +160,6 @@ const CurrentDownload = React.memo(function CurrentDownload({
   )
 })
 
-function useAppUpdate() {
-  const [update, setUpdate] = useState<AppUpdate>()
-
-  useEffect(() => {
-    void window.api.getAppUpdate().then(setUpdate)
-    return window.api.onAppUpdate((e, changed) => setUpdate(changed))
-  }, [])
-
-  return update
-}
-
-/** What a click on the update does next, or what it is doing */
-const useUpdateLabel = (status?: AppUpdate['status']) => {
-  const { t } = useTranslation()
-  if (status === 'current') return t('app-update.up-to-date')
-  if (status === 'available') return t('app-update.available')
-  if (status === 'downloading') return t('app-update.downloading')
-  if (status === 'ready') return t('app-update.restart')
-  return ''
-}
-
-const versionName = (version = '', commit = '') =>
-  [version, commit && `(${commit})`].filter(Boolean).join(' ')
-
 export function VersionModal({
   version,
   onClose
@@ -194,8 +168,7 @@ export function VersionModal({
   onClose: () => void
 }) {
   const { t } = useTranslation()
-  const update = useAppUpdate()
-  const label = useUpdateLabel(update?.status)
+  const { update, isNewer } = useAppUpdate()
   // Undefined until the check has ended
   const [isChecked, setIsChecked] = useState<boolean>()
 
@@ -203,7 +176,6 @@ export function VersionModal({
     void window.api.checkForAppUpdate().then(setIsChecked)
   }, [])
 
-  const isNewer = !!update && update.status !== 'current'
   const newVersion = versionName(update?.version, update?.commit)
 
   return (
@@ -220,21 +192,10 @@ export function VersionModal({
                   ? t('app-update.up-to-date')
                   : t('app-update.unknown')}
           </p>
-          {isNewer && (
+          {update && isNewer && (
             <>
               {newVersion && <h3>Zero {newVersion}</h3>}
-              {update.changes && (
-                <div className="changelogModalContent">
-                  <RemoteHtml html={update.changes} />
-                </div>
-              )}
-              <Button
-                disabled={update.status === 'downloading'}
-                onClick={() => window.api.installAppUpdate()}
-              >
-                {label}
-                {update.status === 'downloading' && ` ${update.percent}%`}
-              </Button>
+              <UpdateDetails update={update} />
             </>
           )}
           <ExternalLink href={`${REPO_URL}#update`}>
@@ -255,8 +216,7 @@ const lastVersion = storage.getItem('last_version')?.replaceAll('"', '')
 const AppVersion = React.memo(function AppVersion() {
   const { t } = useTranslation()
   const [appVersion, setAppVersion] = useState('')
-  const update = useAppUpdate()
-  const label = useUpdateLabel(update?.status)
+  const { update, isNewer } = useAppUpdate()
   // Undefined until it was opened or closed by hand
   const [isOpen, setIsOpen] = useState<boolean>()
 
@@ -305,14 +265,15 @@ const AppVersion = React.memo(function AppVersion() {
       {update && (
         <span
           className={classNames('appVersion', 'appVersion__update', {
-            'appVersion__update--new': update.status !== 'current'
+            'appVersion__update--new': isNewer
           })}
           title={t('app-update.check')}
           {...pressable(() => setIsOpen(true))}
         >
-          {label}
-          {update.status === 'downloading' && ` ${update.percent}%`}
-          {update.status !== 'current' && update.version && (
+          <span>
+            <UpdateLabel update={update} />
+          </span>
+          {isNewer && update.version && (
             <span>{versionName(update.version, update.commit)}</span>
           )}
         </span>
@@ -320,31 +281,6 @@ const AppVersion = React.memo(function AppVersion() {
     </div>
   )
 })
-
-/** Shown while there is a newer Zero: a click gets it, another one restarts */
-function UpdateButton() {
-  const update = useAppUpdate()
-  const label = useUpdateLabel(update?.status)
-
-  if (!update || update.status === 'current') return null
-  const { status, percent } = update
-
-  return (
-    <button
-      className="Sidebar__item"
-      disabled={status === 'downloading'}
-      onClick={() => window.api.installAppUpdate()}
-    >
-      <div className="Sidebar__itemIcon">
-        <Icon glyph={CircleArrowUp} />
-      </div>
-      <span>{label}</span>
-      <span className="Sidebar__itemBadge">
-        {status === 'downloading' ? `${percent}%` : '!'}
-      </span>
-    </button>
-  )
-}
 
 function QuitButton() {
   const { t } = useTranslation()
@@ -397,6 +333,9 @@ function SidebarLinks() {
   const activeDownloads = libraryStatus.filter(
     (st) => st.status === 'installing' || st.status === 'queued'
   ).length
+  // A newer Zero waits there as well
+  const { isNewer } = useAppUpdate()
+  const downloads = activeDownloads + Number(isNewer)
 
   const isSettings = location.pathname.includes('settings')
   const isWin = platform === 'win32'
@@ -451,7 +390,7 @@ function SidebarLinks() {
         url="/download-manager"
         icon={<Icon glyph={Download} />}
         label={t('download-manager.link')}
-        badge={activeDownloads > 0 ? activeDownloads : undefined}
+        badge={downloads || undefined}
       />
 
       {!isWin && (
@@ -469,7 +408,6 @@ function SidebarLinks() {
         url="/settings/general"
       />
 
-      <UpdateButton />
       <QuitButton />
     </div>
   )
