@@ -143,8 +143,8 @@
         "message-remove-mac": "Prečaci su uklonjeni iz mape aplikacija"
       },
       "sync": {
-        "error": "Nevažeća putanja",
-        "title": "Odaberi mapu za podatke"
+        "error": "Nevažeća staza",
+        "title": "Odaberi mapu sa spremanjima"
       },
       "warning": {
         "epic": {
@@ -371,19 +371,19 @@
         "fallback": "Ostavi prazno za korištenje jezika Zeroa.",
         "in_game_config": "Ne podržavaju sve igre ovu postavku, neke imaju postavku jezika u igri."
       },
-      "general": "Sinkroniziraj s EGL-om ako negdje drugdje imaš instalaciju EpicGames Launchera koja radi i želiš uvesti igre bez ponovnog preuzimanja.",
+      "general": "Sinkroniziraj s EGL-om ako negdje drugdje imaš instalaciju Epic Games Launchera koja radi i želiš uvesti igre bez ponovnog preuzimanja.",
       "other": {
         "part4": "Koristi ",
-        "part5": "Argumenti igre",
-        "part6": " koji će se dodati poslije naredbe za pokretanje, na primjer: ",
-        "part7": " za preskakanje pokretača u nekim igrama, itd."
+        "part5": "argumente igre",
+        "part6": ", koji se dodaju poslije naredbe za pokretanje, na primjer: ",
+        "part7": ", za preskakanje pokretača u nekim igrama itd."
       },
       "steam_path": {
-        "info": "Ova staza omogućuje Zeru da odredi koju verziju Protona koristi Steam, za dodavanje igara u Steam koje nisu sa Steama."
+        "info": "Ova staza omogućuje Zerou da odredi koju verziju Protona koristi Steam, za dodavanje igara u Steam koje nisu sa Steama."
       },
       "sync": {
         "part1": "Zero pokušava pogoditi točnu mapu spremljenih igara i to će raditi u većini slučajeva. Ako je mapa pogrešna, promijeni je u polju za zamjenu.",
-        "part2": "Ako promijeniš mapu prefiksa za Wine ili Proton, morat ćeš ponovno provjeriti putanju jer Proton koristi drugi prefiks (/pfx) i korisničko ime (steamuser). Obriši trenutnu putanju, izađi iz postavki sinkronizacije i vrati se, a Zero će ponovno potražiti mapu s ispravnim prefiksom.",
+        "part2": "Ako promijeniš mapu prefiksa za Wine ili Proton, morat ćeš ponovno provjeriti stazu jer Proton koristi drugi prefiks (/pfx) i korisničko ime (steamuser). Obriši trenutačnu stazu, izađi iz postavki sinkronizacije i vrati se, a Zero će ponovno potražiti mapu s ispravnim prefiksom.",
         "part3": "Ručna sinkronizacija: odaberi preuzimanje za dohvat spremljenih igara iz oblaka ili prijenos za slanje lokalnih u oblak. Prisilno preuzimanje i prisilni prijenos zanemaruju koja je verzija novija.",
         "part4": "Sinkronizira se automatski svaki put kad pokreneš igru i nakon završetka igranja."
       },
@@ -425,7 +425,7 @@
         "upscaleMethod": "Način povećanja razlučivosti koji gamescope koristi.",
         "upscaleWidth": "Širina razlučivosti koju koristi gamescope. Pretpostavlja se omjer 16:9."
       },
-      "hdrMode": "Automatski dopušta igri i kompozitoru da dogovore HDR. Prisilno je korisno na kompozitorima koji ne prijavljuju HDR raspon (na primjer KDE Plasma ili Hyprland). Isključeno isključuje HDR za igre s ispranom ili neispravnom slikom.",
+      "hdrMode": "\"Automatski\" dopušta igri i kompozitoru da dogovore HDR. \"Prisilno\" je korisno na kompozitorima koji ne prijavljuju HDR raspon (na primjer KDE Plasma ili Hyprland). \"Isključeno\" isključuje HDR za igre s ispranom ili neispravnom slikom.",
       "msync": "Msync smanjuje opterećenje wineservera u igrama koje jako opterećuju procesor. Uključivanje može poboljšati performanse.",
       "nvapiMode": "Proton zadano uključuje NVAPI. Isključi ga ako se igra ruši ili zamrzava na grafičkoj kartici koja nije NVIDIA, ili ga prisili za igre koje same ne uključuju DLSS.",
       "steamruntime": "Pokreni Linux igre unutar spremnika Steam Linux Runtime. Opća postavka vrijedi za igre bez vlastitog odabira. Proton igre pokreću se automatski putem umua.",
@@ -602,7 +602,7 @@
     },
     "options": {
       "gameargs": {
-        "placeholder": "Ovdje upiši argumente launchera",
+        "placeholder": "Ovdje upiši argumente pokretača",
         "title": "Argumenti igre (dodaju se nakon naredbe za pokretanje):",
         "error": {
           "command": "Sintaksa %command% iz Steama nije ispravan argument igre.",
@@ -660,7 +660,7 @@
     },
     "other": {
       "legendary-version": "Legendary verzija: ",
-      "nile-version": "Verzija Nila: ",
+      "nile-version": "Nile verzija: ",
       "aurelia-version": "Verzija Aurelije: ",
       "gogdl-version": "GOGDL verzija: "
     },
@@ -679,19 +679,19 @@
       "linux": "Linux",
       "mac": "Mac",
       "win": "Windows",
-      "browser": "preglednik"
+      "browser": "Preglednik"
     },
     "search": "Traži igre",
     "setting": {
       "alt-gogdl-bin": "Odaberi drugu verziju GOGDL programa",
       "alt-legendary-bin": "Odaberi drugu verziju Legendary programa",
-      "autosync": "Automatsko sinkroniziranje podataka",
+      "autosync": "Automatski sinkroniziraj spremanja",
       "autovkd3d": "Automatski instaliraj/ažuriraj VKD3D u prefiksu",
       "custom_themes_path": "Staza prilagođenih tema",
       "customWineProton": "Staza za prilagođeni Wine/Proton",
       "default-install-path": "Zadana staza instalacije",
       "default-steam-path": "Zadana staza Steama",
-      "egs-sync": "Sinkroniziraj s instaliranim Epic igrama",
+      "egs-sync": "Sinkroniziraj s instaliranim Epic Gamesom",
       "exit-to-tray": "Izađi u sistemsku traku",
       "gamemode": "Koristi GameMode (Feral Game Mode mora biti instaliran)",
       "language": "Odaberi jezik",
@@ -745,18 +745,18 @@
         "show-in-folder": "Prikaži dnevnik u mapi",
         "show-uploads": "Prikaži prenesene dnevnike"
       },
-      "mangohud": "Omogući Mangohud (Mangohud mora biti instaliran)",
+      "mangohud": "Omogući MangoHud (MangoHud mora biti instaliran)",
       "manualsync": {
         "download": "Preuzmi",
         "forcedownload": "Prisilno preuzmi",
         "forceupload": "Prisilno prenesi",
         "sync": "Sinkroniziraj",
         "syncing": "Sinkroniziranje",
-        "title": "Ručna sinkronizacija podataka",
+        "title": "Ručna sinkronizacija spremanja",
         "upload": "Prenesi"
       },
       "maxworkers": "Maksimalan broj procesa za preuzimanje",
-      "offlinemode": "Pokreni igre bez internetske veze",
+      "offlinemode": "Pokreni igru izvan mreže",
       "runexe": {
         "title": "Pokreni EXE u prefiksu",
         "description": "Pokreni bilo koji program u ovom prefiksu, na primjer instalacijski program"
@@ -809,7 +809,7 @@
       "autodxvknvapi-description": "Omogući NVIDIA značajke poput DLSS-a igrama koje rade putem DXVK-a",
       "autoUpdateGames-description": "Preuzmi ažuriranja igara čim izađu",
       "start-steam": "Pokreni Steam za igre kojima je potreban",
-      "start-steam-description": "Prvo pokreće Steam u programskoj traci, da ove igre pronađu spremljene igre i mrežne značajke. Ako je Steam bio zatvoren, nakon igre se ponovno zatvara.",
+      "start-steam-description": "Prvo pokreće Steam u sistemskoj traci, da ove igre pronađu spremljene igre i mrežne značajke. Ako je Steam bio zatvoren, nakon igre se ponovno zatvara.",
       "autovkd3d-description": "Prevedi DirectX 12 pozive u Vulkan",
       "backups": "Sigurnosne kopije spremanja",
       "backups-already-current-body": "Ova kopija je ista kao tvoja trenutačna spremanja",
@@ -1117,7 +1117,7 @@
       },
       "library_top_section": "Gornji dio biblioteke",
       "black-screen": "Crni zaslon prije i poslije igara",
-      "black-screen-description": "Skriva radnu površinu dok se igra pokreće i kada završi. Za zatvaranje pomaknite miš u gornji lijevi kut i kliknite križić ili pritisnite Esc.",
+      "black-screen-description": "Skriva radnu površinu dok se igra pokreće i kada završi. Za zatvaranje pomakni miš u gornji lijevi kut i klikni križić ili pritisni Esc.",
       "disable-tracking": "Ne prati pokrenute igre",
       "disable-tracking-description": "Zero samo pokreće igre. Vrijeme igranja se ne broji, Zero se ne vraća sam nakon igre i nema gumba za zaustavljanje. Pomoćni programi i pokretači trgovina ostaju otvoreni, skripte nakon igre se ne pokreću, a spremljene igre prenose se prije sljedećeg pokretanja.",
       "minimize-on-launch": "Minimiziraj u sistemsku traku tijekom igranja",
@@ -1209,12 +1209,12 @@
         },
         "refreshGames": {
           "allFound": "Sve su igre pronađene.",
-          "confirm": "Zero se ne može koristiti dok ovo ne završi. Vaše igre, spremljene igre i postavke ne mijenjaju se. Nastaviti?",
+          "confirm": "Zero se ne može koristiti dok ovo ne završi. Tvoje igre, spremljene igre i postavke ne mijenjaju se. Nastaviti?",
           "description": "Provjerava jesu li instalirane igre još na svom mjestu i pronalazi premještene Steam i Ubisoft igre.",
           "except": "Sve su igre pronađene, osim:",
           "noDrive": "Disk {{drive}} nije pronađen",
           "notFound": "Nije pronađeno: {{path}}",
-          "running": "Vaše se igre osvježavaju i provjeravaju. Zero možete ponovno koristiti kada završi.",
+          "running": "Tvoje se igre osvježavaju i provjeravaju. Zero možeš ponovno koristiti kada to završi.",
           "unknown": "Zero ne zna gdje se nalaze ove igre:"
         },
         "resetApp": {
@@ -1340,8 +1340,8 @@
       "preparing": "Priprema…"
     },
     "tooltip": {
-      "addpath": "Dodaj novu putanju",
-      "removepath": "Ukloni putanju"
+      "addpath": "Dodaj novu stazu",
+      "removepath": "Ukloni stazu"
     },
     "tray": {
       "quit": "Zatvori program",
@@ -1361,7 +1361,7 @@
     },
     "webview": {
       "controls": {
-        "back": "Nazad",
+        "back": "Natrag",
         "forward": "Naprijed",
         "openInBrowser": "Otvori u pregledniku",
         "reload": "Osvježi stranicu",
@@ -1390,7 +1390,7 @@
     },
     "dlc": {
       "actions": "Radnje",
-      "installDlcs": "Instaliraj sve DLC-eve",
+      "installDlcs": "Instaliraj sve DLC-ove",
       "noDlcFound": "Nije pronađen nijedan DLC",
       "title": "Naslov",
       "size": "Veličina"
@@ -1965,7 +1965,7 @@
       "wine-staging-macos": "Wine-Staging-macOS temelji se na glavnom projektu Wine i preporučuje se za Intel Macove te za igre s DX11 ili starije, osobito uz DXMT."
     },
     "winetricks": {
-      "loading-available": "Učitavanje dostupnih komponenti ...",
+      "loading-available": "Učitavanje dostupnih komponenti...",
       "no-components": "Nema dostupnih komponenti",
       "installed": "Instalirane komponente:",
       "installing": "Instalacija u tijeku: {{component}}",
@@ -2185,12 +2185,12 @@
       "installedPlatform": "Instalirana platforma",
       "path": "Staza instalacije",
       "size": "Veličina",
-      "syncsaves": "Sinkroniziraj podatke",
+      "syncsaves": "Sinkroniziraj spremanja",
       "version": "Verzija",
       "clickToOpen": "Klikni za otvaranje",
       "game-scores": "Ocjene igre",
       "protondb-compatibility-info": "Razina kompatibilnosti s Protonom",
-      "steamdeck-compatibility-info": "Kompatibilnost sa SteamDeckom",
+      "steamdeck-compatibility-info": "Kompatibilnost sa Steam Deckom",
       "developer": "Razvijač",
       "dlc": {
         "disabled": "Onemogućeno. Klikni za omogućavanje",
@@ -2260,7 +2260,7 @@
         "start_with_logs": "Igraj uz dnevnik"
       },
       "saves": {
-        "syncing": "Sinkroniziranje podataka"
+        "syncing": "Sinkroniziranje spremanja"
       },
       "launching": "Pokretanje",
       "steam-family-share": "Steam obiteljsko dijeljenje",
@@ -2444,7 +2444,7 @@
       "totalDownloaded": "Sveukupno preuzeto",
       "updating": "Ažuriranje igre",
       "playing": "Igra se",
-      "syncingSaves": "Sinkroniziranje podataka",
+      "syncingSaves": "Sinkroniziranje spremanja",
       "launching": "Pokretanje",
       "extracting": "Raspakiravanje",
       "gog-goodie": "Čini se da se ova igra ne može instalirati. Provjeri sadržaj za preuzimanje na https://gog.com/account",
@@ -2482,7 +2482,7 @@
       "options": "Opcije"
     },
     "help": {
-      "cloud_save_unsupported": "Ova igra ne podržava spremanje u oblak. Ove informacije pružaju programeri igre. Neke igre implementiraju vlastiti sustav spremanja u oblak",
+      "cloud_save_unsupported": "Ova igra ne podržava spremanje u oblak. Ove informacije pružaju programeri igre. Neke igre implementiraju vlastiti sustav spremanja u oblak.",
       "content": {
         "gamePage": "Prikaži sve pojedinosti i radnje igre. Više opcija je u izborniku s tri točke."
       },
@@ -2515,13 +2515,13 @@
     "steam": {
       "data": {
         "dlc": "DLC",
-        "installInfo": "Veličina preuzimanja",
+        "installInfo": "veličina preuzimanja",
         "achievements": "postignuća",
         "launchOptions": "opcije pokretanja",
         "storeInfo": "podaci trgovine"
       },
       "loggedOut": {
-        "failed": "Dohvaćanje {{data}} nije uspjelo.",
+        "failed": "Nije moguće dohvatiti: {{data}}.",
         "message": "Mrežne značajke možda neće raditi.",
         "title": "Steam račun nije prijavljen u Zerou"
       }

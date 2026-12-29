@@ -47,7 +47,7 @@
       "new-version": "K dispozícii je nová verzia.",
       "restart": "Reštartovať a aktualizovať",
       "unknown": "Novú verziu sa nepodarilo skontrolovať. Skontroluj internetové pripojenie.",
-      "up-to-date": "Zero je aktuálne.",
+      "up-to-date": "Zero je aktuálny.",
       "update-to": "Aktualizovať na v{{version}}"
     },
     "box": {
@@ -340,8 +340,8 @@
       "general": "Synchronizuj s EGL, ak máš inde funkčnú inštaláciu Epic Games Launcher a chceš importovať svoje hry bez opätovného sťahovania.",
       "other": {
         "part4": "Použi ",
-        "part5": "Argumenty hry",
-        "part6": " ktoré sa pridajú za príkaz na spustenie, napríklad: ",
+        "part5": "argumenty hry",
+        "part6": ", ktoré sa pridajú za príkaz na spustenie, napríklad: ",
         "part7": " na preskočenie spúšťača v niektorých hrách atď."
       },
       "sync": {
@@ -374,14 +374,14 @@
       },
       "disablePlaytimeSync": "Vypne synchronizáciu herného času so servermi obchodu",
       "gamescope": {
-        "gameHeight": "Rozlíšenie výšky používané hrou. Gamescope predpokladá pomer strán 16:9.",
+        "gameHeight": "Výška rozlíšenia, ktoré používa hra. Gamescope predpokladá pomer strán 16:9.",
         "fpsLimiterNoFocus": "Limit FPS, ktorý gamescope použije, keď okno hry nie je aktívne.",
-        "upscaleHeight": "Rozlíšenie výšky používané gamescope. Predpokladá sa pomer strán 16:9.",
+        "upscaleHeight": "Výška rozlíšenia, ktoré používa gamescope. Predpokladá sa pomer strán 16:9.",
         "additionalOptions": "Ďalšie parametre príkazového riadku pre gamescope.",
         "fpsLimiter": "Počet snímok, na ktorý má gamescope obmedziť hru, napr. 60",
-        "gameWidth": "Rozlíšenie šírky používané hrou. Gamescope predpokladá pomer strán 16:9.",
+        "gameWidth": "Šírka rozlíšenia, ktoré používa hra. Gamescope predpokladá pomer strán 16:9.",
         "upscaleMethod": "Spôsob zväčšenia, ktorý má gamescope použiť.",
-        "upscaleWidth": "Rozlíšenie šírky používané gamescope. Predpokladá sa pomer strán 16:9.",
+        "upscaleWidth": "Šírka rozlíšenia, ktoré používa gamescope. Predpokladá sa pomer strán 16:9.",
         "adaptiveSync": "Zapne premenlivú obnovovaciu frekvenciu okna hry, ak ju obrazovka podporuje.",
         "hdr": "Požiada gamescope o výstup HDR. HDR musí podporovať obrazovka, kompozitor aj hra.",
         "windowType": "Ako gamescope zobrazuje okno hry.",
@@ -784,7 +784,7 @@
       "autodxvknvapi-description": "Sprístupniť funkcie NVIDIA ako DLSS hrám bežiacim cez DXVK",
       "autoUpdateGames-description": "Sťahovať aktualizácie hier hneď po vydaní",
       "start-steam": "Spúšťať Steam pre hry, ktoré ho potrebujú",
-      "start-steam-description": "Najprv spustí Steam v oznamovacej oblasti, aby tieto hry našli uložené pozície a online funkcie. Ak bol Steam predtým zatvorený, po hre sa znova zatvorí.",
+      "start-steam-description": "Najprv spustí Steam v systémovej lište, aby tieto hry našli uložené pozície a online funkcie. Ak bol Steam predtým zatvorený, po hre sa znova zatvorí.",
       "autovkd3d-description": "Prekladať volania DirectX 12 do Vulkanu",
       "backups": "Zálohy uložených pozícií",
       "backups-already-current-body": "Táto záloha je rovnaká ako tvoje aktuálne pozície",
@@ -1057,9 +1057,9 @@
       },
       "library_top_section": "Horná časť knižnice",
       "black-screen": "Čierna obrazovka pred hrami a po nich",
-      "black-screen-description": "Skryje plochu pri spúšťaní hry a po jej skončení. Zatvoríte ju krížikom, ktorý sa objaví po prejdení myšou do ľavého horného rohu, alebo klávesom Esc.",
+      "black-screen-description": "Skryje plochu pri spúšťaní hry a po jej skončení. Zatvoríš ju krížikom, ktorý sa objaví po prejdení myšou do ľavého horného rohu, alebo klávesom Esc.",
       "disable-tracking": "Nesledovať spustené hry",
-      "disable-tracking-description": "Zero hry iba spustí. Herný čas sa nepočíta, Zero sa po hre samo nevráti a nie je k dispozícii tlačidlo na zastavenie. Pomocné programy a spúšťače obchodov zostanú otvorené, skripty po hre sa nespustia a uložené pozície sa nahrajú pred ďalším spustením.",
+      "disable-tracking-description": "Zero hry iba spustí. Herný čas sa nepočíta, Zero sa po hre sám nevráti a nie je k dispozícii tlačidlo na zastavenie. Pomocné programy a spúšťače obchodov zostanú otvorené, skripty po hre sa nespustia a uložené pozície sa nahrajú pred ďalším spustením.",
       "minimize-on-launch": "Počas hrania minimalizovať do systémovej lišty",
       "prefered_language": "Preferovaný jazyk (kód jazyka)",
       "preferSystemLibs": "Uprednostniť systémové knižnice",
@@ -1119,12 +1119,12 @@
         },
         "refreshGames": {
           "allFound": "Všetky hry sa našli.",
-          "confirm": "Kým sa to neskončí, Zero sa nedá používať. Vaše hry, uložené pozície a nastavenia sa nezmenia. Pokračovať?",
+          "confirm": "Kým sa to neskončí, Zero sa nedá používať. Tvoje hry, uložené pozície a nastavenia sa nezmenia. Pokračovať?",
           "description": "Skontroluje, či sú nainštalované hry stále na svojom mieste, a nájde presunuté hry zo Steamu a Ubisoftu.",
           "except": "Všetky hry sa našli, okrem:",
           "noDrive": "Disk {{drive}} sa nenašiel",
           "notFound": "Nenájdené: {{path}}",
-          "running": "Vaše hry sa obnovujú a kontrolujú. Po dokončení môžete Zero znova používať.",
+          "running": "Tvoje hry sa obnovujú a kontrolujú. Po dokončení môžeš Zero znova používať.",
           "unknown": "Zero nevie, kde sú tieto hry:"
         },
         "resetApp": {
@@ -1524,14 +1524,14 @@
         "navigate": "Pohyb",
         "sort": "Zoradiť"
       },
-      "launching": "Spúšťam",
+      "launching": "Spúšťa sa",
       "filter": {
         "all": "Všetky",
         "sideload": "Ostatné"
       },
       "games": "Nainštalované hry",
       "install": {
-        "wineLoading": "Načítavam…",
+        "wineLoading": "Načítava sa…",
         "path": "Inštalácia",
         "wineMissing": "Nevybrané",
         "platform": "Platforma",
@@ -2565,13 +2565,13 @@
     },
     "steam": {
       "data": {
-        "installInfo": "Veľkosť na stiahnutie",
-        "launchOptions": "Možnosti spustenia",
-        "storeInfo": "Informácie z obchodu",
+        "installInfo": "veľkosť na stiahnutie",
+        "launchOptions": "možnosti spustenia",
+        "storeInfo": "informácie z obchodu",
         "achievements": "úspechy"
       },
       "loggedOut": {
-        "failed": "Načítanie {{data}} zlyhalo.",
+        "failed": "Nepodarilo sa načítať: {{data}}.",
         "message": "Online funkcie nemusia fungovať.",
         "title": "Účet Steam nie je v Zero prihlásený"
       }
