@@ -409,15 +409,11 @@
   flex: none;
   width: 6px;
   height: 6px;
-  margin: -3px 2px 0 auto;
+  margin-block: -3px 0;
+  margin-inline: auto 2px;
   border: solid var(--text-secondary);
   border-width: 0 1.5px 1.5px 0;
   rotate: 45deg;
-}
-
-.selectFieldWrapper.isRTL select::picker-icon,
-.selectFieldWrapper.isRTL .selectButton::after {
-  margin-inline: 2px auto;
 }
 
 .selectFieldWrapper__icon {
@@ -5412,7 +5408,7 @@ body.isRTL .dropdownContainer .dropdown {
   background: transparent;
   color: var(--text-default);
   font: inherit;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
 
   &:hover {
