@@ -7,8 +7,8 @@
       "zoom": "Perbesar",
       "disable_dialog_backdrop_close": "Nonaktifkan penutupan dialog dengan mengeklik bagian luar",
       "titles_always_visible": "Selalu tampilkan judul di pustaka",
-      "actions_font_family_default": "Keluarga Font Aksi (Default: {{fontFamily}})",
-      "content_font_family_default": "Keluarga Font Konten (Default: {{fontFamily}})",
+      "actions_font_family_default": "Keluarga Font Aksi (Bawaan: {{fontFamily}})",
+      "content_font_family_default": "Keluarga Font Konten (Bawaan: {{fontFamily}})",
       "disable_animations": "Nonaktifkan animasi antarmuka",
       "disable_smooth_scrolling": "Nonaktifkan pengguliran halus (memerlukan restart)",
       "section": {
@@ -94,13 +94,13 @@
           "message": "Winetricks menemukan kesalahan saat melakukan eksekusi:{{newLine}}{{error}}",
           "title": "Galat Winetricks"
         },
-        "moving": "Terjadi Kesalahan saat Memindahkan Gim {{error}}",
+        "moving": "Terjadi kesalahan saat memindahkan gim: {{error}}",
         "legendary": {
           "generic": "Sebuah kesalahan telah terjadi! Cobalah Keluar dan Masuk kembali di akun Epic Anda. {{newline}} {{error}}",
           "unreachable": "Server Epic tidak dapat dijangkau. Periksa koneksi internet Anda dan coba lagi nanti. Rinciannya ada di log."
         },
-        "executableNotFound": "File eksekusi tidak ditemukan",
-        "executableNotFoundMessage": "Zero tidak bisa menemukan file eksekusi untuk permainan ini. Tolong ubah secara manual pada pengaturan permainan.",
+        "executableNotFound": "Berkas program tidak ditemukan",
+        "executableNotFoundMessage": "Zero tidak bisa menemukan berkas program untuk gim ini. Atur secara manual di pengaturan gim.",
         "dxmt": {
           "message": "Kesalahan saat mengunduh DXMT! Periksa koneksi Anda!",
           "title": "Kesalahan Unduhan DXMT"
@@ -140,17 +140,17 @@
       },
       "reset-app": {
         "question": {
-          "message": "Anda yakin ingin menyetel ulang Zero? Ini akan menghapus semua pengaturan dan cache, tetapi tidak menghapus gim yang terinstal atau login toko Anda. Zero dimulai ulang setelahnya.",
+          "message": "Anda yakin ingin menyetel ulang Zero? Ini akan menghapus semua pengaturan dan tembolok, tetapi tidak menghapus gim yang terinstal atau login toko Anda. Zero dimulai ulang setelahnya.",
           "title": "Setel Ulang Zero"
         }
       },
       "runexe": {
-        "title": "Pilih file EXE untuk dijalankan"
+        "title": "Pilih berkas EXE untuk dijalankan"
       },
       "select": {
         "button": "Pilih",
         "exe": "Pilih EXE",
-        "script": "Pilih skrip ..."
+        "script": "Pilih skrip..."
       },
       "shortcuts": {
         "message": "Pintasan dibuat di Desktop dan Start Menu",
@@ -161,11 +161,11 @@
       },
       "sync": {
         "error": "Lokasi Tidak Valid",
-        "title": "Pilih direktori penyimpanan"
+        "title": "Pilih folder simpanan"
       },
       "vcruntime": {
         "install": {
-          "message": "Tautan unduhan dari Visual C++ Runtimes sudah dibuka. Silakan instal kedua versi dari x86 dan x64."
+          "message": "Tautan unduhan dari Visual C++ Runtimes sudah dibuka. Silakan instal kedua versinya, x86 dan x64."
         },
         "notfound": {
           "message": "Microsoft Visual C++ Runtimes belum terinstal, padahal dibutuhkan beberapa gim agar dapat berjalan",
@@ -411,22 +411,22 @@
       },
       "gamemode": "Feral GameMode menerapkan penyesuaian otomatis dan penyesuaian sementara ke sistem saat menjalankan gim. Mengaktifkannya dapat meningkatkan kinerja.",
       "general": "Sinkronkan dengan EGL jika Anda memiliki instalasi Epic Games Launcher yang berjalan di tempat lain dan ingin mengimpor gim Anda untuk menghindari pengunduhan ulang.",
-      "mangohud": "MangoHUD adalah hamparan yang menampilkan dan memantau FPS, suhu, beban CPU/GPU, dan sumber daya sistem lainnya.",
+      "mangohud": "MangoHUD adalah overlay yang menampilkan dan memantau FPS, suhu, beban CPU/GPU, dan sumber daya sistem lainnya.",
       "other": {
         "part4": "Gunakan ",
-        "part5": "Argumen Gim",
-        "part6": " dipanggil setelah perintah peluncuran, misalnya: ",
+        "part5": "argumen gim",
+        "part6": " yang ditambahkan setelah perintah peluncuran, misalnya: ",
         "part7": " untuk melewati peluncur di beberapa gim, dll."
       },
       "preferSystemLibs": "Versi Wine khusus (Wine-GE, Wine-Lutris) dikirimkan dengan dependensi pustakanya. Dengan mengaktifkan opsi ini, pustaka yang dikirimkan tersebut akan diabaikan dan Wine akan memuat pustaka sistem sebagai gantinya. Peringatan! Masalah dapat terjadi jika dependensi tidak terpenuhi.",
       "steam_path": {
-        "info": "Jalur ini memungkinkan Zero menentukan versi Proton yang digunakan Steam, untuk menambahkan gim non-Steam ke Steam."
+        "info": "Lokasi ini memungkinkan Zero menentukan versi Proton yang digunakan Steam, untuk menambahkan gim non-Steam ke Steam."
       },
       "sync": {
-        "part1": "Zero mencoba untuk menebak folder penyimpanan yang tepat dan ini biasanya akan berhasil. Jika folder salah, gunakan kotak penimpaan untuk mengubahnya.",
+        "part1": "Zero mencoba untuk menebak folder simpanan yang tepat dan ini biasanya akan berhasil. Jika folder salah, gunakan kotak penimpaan untuk mengubahnya.",
         "part2": "Jika Anda mengubah folder prefiks untuk Wine atau Proton, Anda perlu memeriksa lokasinya lagi karena Proton menggunakan prefiks (/pfx) dan nama pengguna (steamuser) yang berbeda. Anda cukup menghapus lokasi saat ini, keluar dari halaman pengaturan sinkronisasi, lalu kembali lagi agar Zero menebak folder dengan prefiks yang tepat sekali lagi.",
         "part3": "Sinkronisasi manual: pilih Unduh untuk mengunduh simpanan gim dari cloud. Pilih Unggah untuk mengunggah simpanan lokal ke cloud. Unduh Paksa dan Unggah Paksa akan mengabaikan versi lokal atau versi cloud.",
-        "part4": "Sinkronisasi Penyimpanan Secara Otomatis akan menyinkronkan penyimpanan setiap kali Anda Memulai Gim dan setelah Anda selesai bermain."
+        "part4": "\"Sinkronkan simpanan secara otomatis\" menyinkronkan simpanan setiap kali Anda memulai gim dan setelah Anda selesai bermain."
       },
       "vkd3d": "VKD3D adalah lapisan translasi berbasis Vulkan untuk gim DirectX 12. Mengaktifkannya dapat meningkatkan kompatibilitas secara signifikan. Tidak berpengaruh pada gim DirectX yang lebih lama, yang memerlukan DXVK.",
       "wine": {
@@ -449,26 +449,26 @@
       },
       "content": {
         "customThemesPath": "Periksa wiki kami.",
-        "defaultInstallPath": "Ini adalah jalur default yang dipilih sebelumnya saat menginstal gim.",
+        "defaultInstallPath": "Lokasi bawaan yang sudah terpilih saat menginstal gim.",
         "downloadManager": "Menampilkan unduhan saat ini dan sebelumnya.",
         "library": "Menampilkan semua gim yang dimiliki.",
         "login": "Masuk ke berbagai toko.",
-        "settingsDefault": "Menampilkan semua pengaturan Zero dan pengaturan default untuk gim.",
-        "wineManager": "Instal berbagai versi Wine, Proton, Crossover, dan lainnya."
+        "settingsDefault": "Menampilkan semua pengaturan Zero dan pengaturan bawaan untuk gim.",
+        "wineManager": "Instal berbagai versi Wine, Proton, CrossOver, dan lainnya."
       },
       "disablePlaytimeSync": "Menonaktifkan sinkronisasi waktu bermain dengan server toko yang bersangkutan.",
-      "download_proton_steam": "Jika diaktifkan, GE-Proton akan diunduh langsung ke direktori alat kompatibilitas Steam, bukan ke jalur default Zero. Akan menggunakan jalur Steam yang diatur dalam pengaturan 'Lokasi Steam bawaan' di atas.",
-      "dxvknvapi": "DXVK-NVAPI adalah implementasi NVAPI yang dibangun di atas DXVK dan NVAPI native Linux, yang memungkinkan penggunaan DLSS pada GPU Nvidia.",
+      "download_proton_steam": "Jika diaktifkan, GE-Proton akan diunduh langsung ke direktori alat kompatibilitas Steam, bukan ke lokasi bawaan Zero. Akan menggunakan lokasi Steam yang diatur dalam pengaturan 'Lokasi Steam bawaan' di atas.",
+      "dxvknvapi": "DXVK-NVAPI adalah implementasi NVAPI yang dibangun di atas DXVK dan NVAPI native Linux, yang memungkinkan penggunaan DLSS pada GPU NVIDIA.",
       "gamescope": {
         "additionalOptions": "Tambahan flag baris perintah untuk diteruskan ke gamescope.",
         "forceGrabCursor": "Selalu gunakan mode mouse relatif alih-alih bergantung pada visibilitas kursor. (Berguna ketika aplikasi sering kehilangan fokus.)",
         "fpsLimiter": "Jumlah frame yang harus dibatasi oleh gamescope. Misalnya: 60.",
         "fpsLimiterNoFocus": "Batas frame per detik yang diterapkan oleh gamescope jika gim tidak difokuskan.",
-        "gameHeight": "Resolusi tinggi yang digunakan oleh gim. Rasio aspek 16:9 diasumsikan oleh gamescope.",
-        "gameWidth": "Resolusi lebar yang digunakan oleh gim. Rasio aspek 16:9 diasumsikan oleh gamescope.",
-        "upscaleHeight": "Resolusi tinggi yang digunakan oleh gamescope. Rasio aspek 16:9 diasumsikan.",
+        "gameHeight": "Tinggi resolusi yang digunakan oleh gim. Rasio aspek 16:9 diasumsikan oleh gamescope.",
+        "gameWidth": "Lebar resolusi yang digunakan oleh gim. Rasio aspek 16:9 diasumsikan oleh gamescope.",
+        "upscaleHeight": "Tinggi resolusi yang digunakan oleh gamescope. Rasio aspek 16:9 diasumsikan.",
         "upscaleMethod": "Metode peningkatan skala yang harus digunakan oleh gamescope.",
-        "upscaleWidth": "Resolusi lebar yang digunakan oleh gamescope. Rasio aspek 16:9 diasumsikan.",
+        "upscaleWidth": "Lebar resolusi yang digunakan oleh gamescope. Rasio aspek 16:9 diasumsikan.",
         "adaptiveSync": "Aktifkan laju penyegaran variabel untuk jendela gim jika didukung layar.",
         "hdr": "Minta gamescope mengaktifkan keluaran HDR. Layar, compositor, dan gim harus mendukung HDR.",
         "windowType": "Cara gamescope menampilkan jendela gim."
@@ -491,7 +491,7 @@
       "hdrMode": "Otomatis membiarkan gim dan compositor menyepakati HDR. Paksa berguna pada compositor yang tidak melaporkan ruang HDR (misalnya KDE Plasma atau Hyprland). Mati menonaktifkan HDR untuk gim dengan gambar pudar atau rusak.",
       "msync": "Msync bertujuan mengurangi beban wineserver pada gim yang banyak memakai CPU. Mengaktifkannya dapat meningkatkan performa.",
       "nvapiMode": "Proton mengaktifkan NVAPI secara bawaan. Matikan jika gim mogok atau macet pada GPU selain NVIDIA, atau paksa untuk gim yang tidak mengaktifkan DLSS sendiri.",
-      "steamruntime": "Jalankan gim Linux di dalam kontainer Steam Linux Runtime. Pengaturan umum berlaku untuk gim tanpa pilihan sendiri. Gim Proton diluncurkan lewat umu secara otomatis.",
+      "steamruntime": "Jalankan gim Linux di dalam kontainer Steam Linux Runtime. Pengaturan global berlaku untuk gim tanpa pilihan sendiri. Gim Proton diluncurkan lewat umu secara otomatis.",
       "umuGameId": "UMU memakai GAMEID untuk menerapkan perbaikan Proton dan data toko. Isi hanya jika gim tidak ada di basis data UMU atau perbaikan yang diterapkan salah.",
       "useOptiScaler": "Membutuhkan GE-Proton, Proton-CachyOS, atau umu-protonfixes. Berguna pada GPU AMD untuk memakai FSR 4 di gim yang hanya menyediakan DLSS."
     },
@@ -500,7 +500,7 @@
         "version": "Versi Zero"
       },
       "save-sync": {
-        "searching": "Mencoba untuk melacak folder penyimpanan yang sesuai (klik untuk membatalkan)"
+        "searching": "Mencoba untuk melacak folder simpanan yang sesuai (klik untuk membatalkan)"
       },
       "settings": "Pengaturan disimpan secara otomatis",
       "version": "Versi Wine"
@@ -509,7 +509,7 @@
       "help": "Bantuan",
       "wine-path": "Lokasi Wine",
       "wine-repfix": {
-        "message": "Wine membutuhkan WINEPREFIX untuk menjalankan aplikasi Windows. Prefiks ini mengandung berkas konfigurasi Wine dan reproduksi dari struktur berkas yang ada dalam partisi C: (penyimpanan utama dalam OS Windows). Berkas yang disimpan dari hasil reproduksi ini adalah, penyimpanan save gim dan perangkat lunak lainnya yang terinstal melalui winetricks."
+        "message": "Wine memakai WINEPREFIX untuk memisahkan aplikasi Windows. Prefiks ini berisi berkas konfigurasi Wine dan tiruan struktur berkas drive C: (drive utama pada OS Windows). Di drive C: tiruan ini tersimpan simpanan gim dan dependensi yang dipasang melalui winetricks."
       },
       "wine-path-invalid": "Lokasi Wine tidak valid, silakan pilih lokasi yang lain.",
       "wine-path-none-found": "Tidak ada versi Wine yang ditemukan, unduh dari Manajer Wine",
@@ -614,7 +614,7 @@
       "refresh": {
         "error": "Tidak dapat mengambil rilis dari sumber, ini mungkin karena pembatasan API GitHub! Coba lagi nanti."
       },
-      "uninstalled": "Pemasangan dicopot",
+      "uninstalled": "Telah dicopot",
       "update": {
         "canceled": "Pembaruan Dibatalkan",
         "finished": "Pembaruan Selesai",
@@ -703,7 +703,7 @@
     "placeholder": {
       "alt-gogdl-bin": "Menggunakan biner GOGDL bawaan...",
       "alt-legendary-bin": "Menggunakan biner Legendary bawaan...",
-      "custom_themes_path": "Pilih jalur untuk mencari file CSS khusus",
+      "custom_themes_path": "Pilih lokasi untuk mencari berkas CSS khusus",
       "dxvkfpsvalue": "Nilai bilangan bulat positif (contohnya 30, 60, ...)",
       "egs-prefix": "Prefiks di mana EGS diinstal",
       "prefered_language": "Kode 2 karakter atau 4 karakter (mis.: \"fr\" atau \"pt-BR\")",
@@ -736,15 +736,15 @@
     "search": "Cari Gim",
     "setting": {
       "adddesktopshortcuts": "Tambahkan pintasan desktop secara otomatis",
-      "addgamestostartmenu": "Tambahkan gim ke menu mulai secara otomatis",
+      "addgamestostartmenu": "Tambahkan gim ke Start Menu secara otomatis",
       "addgamestosteam": "Tambahkan gim ke Steam secara otomatis",
       "alt-gogdl-bin": "Pilih biner GOGDL alternatif",
       "alt-legendary-bin": "Pilih biner Legendary alternatif",
       "autodxvk": "Instal/Perbarui Otomatis DXVK di Prefiks",
-      "autosync": "Sinkronisasi Penyimpanan Otomatis",
+      "autosync": "Sinkronkan simpanan secara otomatis",
       "autovkd3d": "Pemasangan/Pembaruan VKD3D Otomatis di Prefiks",
       "change-target-exe": "Pilih EXE alternatif untuk dijalankan",
-      "crossover-version": "Versi Crossover/Wine",
+      "crossover-version": "Versi CrossOver/Wine",
       "custom_themes_path": "Lokasi Tema Kustom",
       "customWineProton": "Lokasi Wine/Proton Khusus",
       "default-install-path": "Lokasi Pemasangan Bawaan",
@@ -779,8 +779,8 @@
       "exit-to-tray": "Keluar ke Baki Sistem",
       "FsrSharpnessStrenght": "Kekuatan Ketajaman FSR",
       "fsync": "Fsync sebagai cadangan",
-      "gamemode": "Gunakan GameMode (Feral Game Mode perlu diinstal)",
-      "hideChangelogsOnStartup": "Jangan tampilkan daftar ubahan saat memulai",
+      "gamemode": "Gunakan GameMode (Feral GameMode perlu diinstal)",
+      "hideChangelogsOnStartup": "Jangan tampilkan catatan perubahan saat memulai",
       "language": "Pilih Bahasa",
       "library_top_option": {
         "disabled": "Nonaktif",
@@ -795,29 +795,29 @@
         "show-in-folder": "Tampilkan berkas log di dalam folder",
         "upload": {
           "actions": "Aksi",
-          "button": "Unggah file log",
+          "button": "Unggah berkas log",
           "confirm": {
             "content": "Apakah Anda benar-benar ingin mengunggah \"{{name}}\"?",
-            "title": "Unggah file log?"
+            "title": "Unggah berkas log?"
           },
           "done": {
-            "content": "Telah diunggah ke {{url}} (URL disalin ke clipboard Anda)",
+            "content": "Telah diunggah ke {{url}} (URL disalin ke papan klip Anda)",
             "title": "Unggahan selesai"
           },
           "error": {
-            "content": "Gagal mengunggah file log. Periksa log umum Zero untuk detailnya.",
+            "content": "Gagal mengunggah berkas log. Periksa log umum Zero untuk detailnya.",
             "title": "Unggahan gagal",
-            "manual_upload": "Klik tombol \"TAMPILKAN BERKAS LOG DI DALAM FOLDER\" dan unggah file \"launch.log\" secara manual ke layanan berbagi file online mana pun."
+            "manual_upload": "Klik tombol \"Tampilkan berkas log di dalam folder\" dan unggah berkas \"launch.log\" secara manual ke layanan berbagi berkas online mana pun."
           },
-          "header": "File log yang diunggah",
+          "header": "Berkas log yang diunggah",
           "hours-ago": "Diunggah {{hoursAgo, relativetime(hours)}}",
           "minutes-ago": "Diunggah {{minutesAgo, relativetime(minutes)}}",
-          "no-files": "Tidak ada file log yang diunggah",
-          "open": "Buka unggahan file log",
+          "no-files": "Tidak ada berkas log yang diunggah",
+          "open": "Buka unggahan berkas log",
           "title": "Judul log",
           "upload-date": "Tanggal unggahan",
           "uploading": {
-            "content": "Mengunggah file log...",
+            "content": "Mengunggah berkas log...",
             "title": "Sedang mengunggah"
           }
         },
@@ -832,21 +832,21 @@
           "itchio": "Log itch.io",
           "steam": "Log Steam / Aurelia"
         },
-        "show-uploads": "Tampilkan file log yang diunggah",
-        "error": "Kesalahan internal saat membaca file log",
+        "show-uploads": "Tampilkan berkas log yang diunggah",
+        "error": "Kesalahan internal saat membaca berkas log",
         "instructions": "Buat laporan di GitHub, jelaskan apa yang terjadi dan apa yang Anda harapkan, lalu lampirkan log gim atau peluncur.",
         "jump-to-end": "Lompat ke akhir log",
         "jump-to-start": "Lompat ke awal log",
         "wrap-lines": "Bungkus baris panjang"
       },
-      "mangohud": "Aktifkan Mangohud (Mangohud perlu diinstal)",
+      "mangohud": "Aktifkan MangoHud (MangoHud perlu diinstal)",
       "manualsync": {
         "download": "Unduh",
         "forcedownload": "Unduh Paksa",
         "forceupload": "Unggah Paksa",
         "sync": "Sinkronisasi",
         "syncing": "Menyinkronkan",
-        "title": "Sinkronisasi Penyimpanan Secara Manual",
+        "title": "Sinkronkan simpanan secara manual",
         "upload": "Unggah"
       },
       "maxworkers": "Jumlah proses maksimum saat mengunduh",
@@ -863,7 +863,7 @@
         "description": "Jalankan program apa pun di dalam prefiks ini, misalnya penginstal"
       },
       "savefolder": {
-        "not-found": "Folder penyimpanan tidak ditemukan, silakan pilih secara manual",
+        "not-found": "Folder simpanan tidak ditemukan, silakan pilih secara manual",
         "placeholder": "Pilih folder gim tersimpan yang tepat",
         "warning": "Silakan periksa dua kali apakah lokasinya sudah benar",
         "detect-failed": "Folder simpanan tidak dapat dideteksi otomatis. Pilih di bawah atau periksa log Zero untuk rinciannya.",
@@ -932,7 +932,7 @@
         },
         "info_label": "Versi Valve Proton diabaikan",
         "label": "Izinkan penggunaan build Proton dari Valve untuk menjalankan gim",
-        "wine_selector_warning": "Versi Proton dari Valve diabaikan secara default, aktifkan di pengaturan global lanjutan"
+        "wine_selector_warning": "Versi Proton dari Valve diabaikan secara bawaan, aktifkan di pengaturan global lanjutan"
       },
       "verboseLogs": {
         "description": "Aktifkan log mendetail",
@@ -1058,7 +1058,7 @@
       },
       "launch-delay": {
         "description": "Memberi Zero lebih banyak waktu untuk membebaskan memori video. Naikkan jika gim memilih pengaturan rendah karena memeriksa memori terlalu dini.",
-        "general": "Sama dengan pengaturan umum",
+        "general": "Sama dengan pengaturan global",
         "label": "Tunggu sebelum memulai gim (detik)"
       },
       "legendary-api-timeout": "Batas waktu API Epic (detik)",
@@ -1208,7 +1208,7 @@
         "games_settings_defaults": "Bawaan gim",
         "general": "Umum",
         "other": "Lainnya",
-        "sync": "Sinkronisasi Penyimpanan Cloud",
+        "sync": "Sinkronisasi simpanan cloud",
         "legacy": "Lama",
         "categories": "Kategori",
         "about": "Tentang",
@@ -1222,13 +1222,13 @@
       "open-config-file": "Buka Berkas Pengaturan",
       "saves": {
         "gog_linux_native_warning": "Gim native Linux tidak mendukung fitur Cloud Saves milik GOG. Gunakan versi Windows sebagai gantinya.",
-        "not_supported": "Gim ini tidak mendukung penyimpanan cloud."
+        "not_supported": "Gim ini tidak mendukung simpanan cloud."
       },
       "advanced": {
         "clearCache": {
           "help8": "Gim Terinstal",
           "help9": "Pengaturan gim",
-          "help1": "Tindakan ini akan menghapus cache berikut:",
+          "help1": "Tindakan ini akan menghapus tembolok berikut:",
           "help10": "Konfigurasi Zero",
           "help2": "Info gim pihak ketiga (skor, kompatibilitas Steam, howlongtobeat, pcgamingwiki, applegamingwiki)",
           "help3": "Info pustaka Legendary (daftar gim, info dialog instalasi, info gim)",
@@ -1239,7 +1239,7 @@
           "description": "Menghapus data gim, toko, dan peramban di tembolok agar Zero mengambilnya lagi. Gim, login, dan pengaturan Anda tetap ada."
         },
         "title": {
-          "clearCache": "Hapus Cache",
+          "clearCache": "Hapus Tembolok",
           "clearImagesCache": "Bersihkan tembolok gambar",
           "refreshGames": "Segarkan semua gim",
           "resetApp": "Setel Ulang Zero"
@@ -1255,7 +1255,7 @@
           "unknown": "Zero tidak tahu lokasi gim berikut:"
         },
         "resetApp": {
-          "help": "Ini akan menghapus semua pengaturan dan cache, tetapi tidak menghapus gim yang terinstal atau login toko Anda. Zero dimulai ulang setelahnya.",
+          "help": "Ini akan menghapus semua pengaturan dan tembolok, tetapi tidak menghapus gim yang terinstal atau login toko Anda. Zero dimulai ulang setelahnya.",
           "description": "Mengembalikan Zero ke bawaan. Gim terpasang dan login toko tetap ada."
         },
         "clearImagesCache": {
@@ -1280,10 +1280,10 @@
         "title": "Gaya CSS Kustom"
       },
       "gamescope": {
-        "searchMsg": "Mencari file eksekusi gamescope."
+        "searchMsg": "Mencari berkas program gamescope."
       },
       "offline": {
-        "warning": "Gim ini tidak secara eksplisit mengizinkan mode offline, aktifkan dengan risiko Anda sendiri. Gim mungkin tidak berfungsi."
+        "warning": "Gim ini tidak secara eksplisit mengizinkan mode luring, aktifkan dengan risiko Anda sendiri. Gim mungkin tidak berfungsi."
       },
       "launchOptions": "Opsi Peluncuran",
       "legacy_warning": "Peringatan: pengaturan ini sudah usang atau hanya berlaku untuk versi Proton/Wine lama. Pengaturan ini dipertahankan untuk pemecahan masalah.",
@@ -1297,7 +1297,7 @@
           "description": "Berikan kunci API SteamGridDB Anda sendiri untuk mengaktifkan pencarian sampul gim. Kunci disimpan dalam bentuk terenkripsi jika sistem Anda mendukungnya. Anda bisa mendapatkannya di {{url}}"
         }
       },
-      "open-game-settings-file-hint": "Klik untuk membuka file setelan gim",
+      "open-game-settings-file-hint": "Klik untuk membuka berkas pengaturan gim",
       "section": {
         "downloads": "Unduhan",
         "experimental": "Fitur Eksperimental",
@@ -1330,7 +1330,7 @@
       },
       "gamepad": {
         "button": {
-          "reset": "Atur ulang ke default",
+          "reset": "Atur ulang ke bawaan",
           "back": "Kembali",
           "guide": "Mode Konsol",
           "alt": "Main / pasang gim",
@@ -1475,7 +1475,7 @@
       "loading": "Memuat",
       "installed": "Komponen yang terinstal:",
       "installing": "Proses instalasi sedang berlangsung: {{component}}",
-      "loading-available": "Memuat komponen yang tersedia ...",
+      "loading-available": "Memuat komponen yang tersedia...",
       "no-components": "Tidak ada komponen yang tersedia",
       "nothingYet": "Belum ada yang diinstal oleh Winetricks",
       "openGUI": "Buka GUI Winetricks",
@@ -1548,9 +1548,9 @@
       "title": "Pustaka Anda kosong."
     },
     "wineExplanation": {
-      "proton-ge": "GE-Proton adalah varian Proton yang dibuat oleh Glorious Eggroll. Versi ini dirancang untuk digunakan bersama peluncur umu (default di Zero).",
+      "proton-ge": "GE-Proton adalah varian Proton yang dibuat oleh Glorious Eggroll. Versi ini dirancang untuk digunakan bersama peluncur umu (bawaan di Zero).",
       "gpt": "Game Porting Toolkit dikembangkan oleh Apple dan direkomendasikan untuk Mac Apple Silicon dengan chip M1 ke atas serta paling baik digunakan untuk gim terbaru yang menggunakan DX12.",
-      "wine-crossover": "Wine-Crossover didasarkan pada proyek Wine OpenSource Crossover dan direkomendasikan untuk Mac Intel serta untuk gim DX11 atau yang lebih lama.",
+      "wine-crossover": "Wine-Crossover didasarkan pada proyek sumber terbuka CrossOver Wine dan direkomendasikan untuk Mac Intel serta untuk gim DX11 atau yang lebih lama.",
       "wine-staging-macos": "Wine-Staging-macOS didasarkan pada proyek Wine utama dan direkomendasikan untuk Mac Intel serta untuk gim DX11 atau yang lebih lama, terutama bila dipasangkan dengan alat DXMT.",
       "proton-cachyos": "Proton-CachyOS adalah varian Proton yang dikelola oleh tim CachyOS. Ini mencakup alat tambahan seperti DXVK-Sarek dan D7VK."
     },
@@ -1731,7 +1731,7 @@
         "view": "Lihat"
       },
       "column": {
-        "file": "File",
+        "file": "Berkas",
         "size": "Ukuran",
         "modified": "Diubah"
       },
@@ -2034,7 +2034,7 @@
         "prefix_warning": "Prefiks Wine bawaan digunakan untuk gim ini. Jika Anda benar-benar ingin menghapusnya, Anda harus melakukannya secara manual.",
         "dlc": "Apakah Anda ingin mencopot pemasangan \"{{title}}\" (DLC)?",
         "cannotUninstallEpic": "Gim Epic tidak dapat dicopot saat gim Epic lain sedang dipasang.",
-        "gameIsRunning": "{{title}} sedang berjalan. Tutup gim untuk menghapus instalasi.",
+        "gameIsRunning": "{{title}} sedang berjalan. Tutup gim untuk mencopotnya.",
         "steam_restart": "Steam ditutup saat gim dihapus dan dimulai lagi jika sebelumnya berjalan.",
         "shared_prefix_warning": "Gim ini memakai prefiks peluncur, yang mungkin dipakai bersama gim lain hasil pindaian. Hapus peluncurnya untuk menghapus prefiks itu."
       },
@@ -2053,13 +2053,13 @@
         "body": "Silakan pilih opsi peluncuran untuk gim ini (dapat diubah nanti di pengaturan gim):"
       },
       "sync": {
-        "force_download_warning": "Penyimpanan lokal akan dihapus. Apakah Anda ingin melanjutkan?",
-        "force_upload_warning": "Penyimpanan cloud akan ditimpa. Apakah Anda ingin melanjutkan?"
+        "force_download_warning": "Simpanan lokal akan dihapus. Apakah Anda ingin melanjutkan?",
+        "force_upload_warning": "Simpanan cloud akan ditimpa. Apakah Anda ingin melanjutkan?"
       },
       "offline_warning": {
-        "message": "Gim ini mungkin tidak berfungsi dengan baik saat offline. Apakah Anda tetap ingin bermain?",
+        "message": "Gim ini mungkin tidak berfungsi dengan baik saat luring. Apakah Anda tetap ingin bermain?",
         "playAnyway": "Tetap Mainkan",
-        "title": "Peringatan Offline"
+        "title": "Peringatan Luring"
       },
       "ok": "Oke"
     },
@@ -2086,7 +2086,7 @@
       "update": "Perbarui",
       "details": "Detail",
       "changelog": "Tampilkan Log Perubahan",
-      "browse_files": "Jelajahi File",
+      "browse_files": "Jelajahi Berkas",
       "browse_wine_prefix": "Jelajahi prefiks Wine",
       "play": "Main",
       "favourite": "Tambahkan Ke Favorit",
@@ -2172,12 +2172,12 @@
       "installedPlatform": "Platform yang Terinstal",
       "path": "Lokasi Pemasangan",
       "size": "Ukuran",
-      "syncsaves": "Sinkronkan Penyimpanan",
+      "syncsaves": "Sinkronkan simpanan",
       "version": "Versi",
       "clickToOpen": "Klik untuk membuka",
       "game-scores": "Skor Gim",
       "protondb-compatibility-info": "Tingkat Kompatibilitas Proton",
-      "steamdeck-compatibility-info": "Kompatibilitas SteamDeck",
+      "steamdeck-compatibility-info": "Kompatibilitas Steam Deck",
       "third-party-app": "Manajer Pihak Ketiga",
       "steamdeck": {
         "unsupported": "Tak Didukung",
@@ -2249,7 +2249,7 @@
         "start_with_logs_hint": "Meluncurkan gim sambil merekam log terperinci, berguna saat perlu melaporkan masalah"
       },
       "saves": {
-        "syncing": "Menyinkronkan Penyimpanan"
+        "syncing": "Menyinkronkan simpanan"
       },
       "launching": "Meluncurkan",
       "winetricks": "Menginstal Paket Winetricks",
@@ -2286,7 +2286,7 @@
       "info": {
         "exe": "Pilih berkas program",
         "title": "Judul Gim/Aplikasi",
-        "broser": "URL browser",
+        "broser": "URL peramban",
         "useragent": "User Agent Khusus",
         "fullscreen": "Luncurkan Layar Penuh (F11 untuk keluar)",
         "cover-hint": "Gambar Sampul/Hero (klik pada gambar untuk mencari di SteamGridDB)",
@@ -2309,7 +2309,7 @@
         "image": "Tempel URL gambar atau pilih salah satu dari komputer Anda",
         "title": "Tambahkan judul ke Gim/App Anda",
         "url": "Tempel URL gim di sini",
-        "useragent": "Tulis user agent kustom di sini untuk digunakan pada aplikasi browser/gim ini",
+        "useragent": "Tulis user agent kustom di sini untuk digunakan pada aplikasi peramban/gim ini",
         "store-app": "Pilih aplikasi",
         "target": "C:\\Gim\\gim.exe atau uplay://launch/16232/1"
       },
@@ -2458,7 +2458,7 @@
       "uninstalling": "Mencopot",
       "updating": "Memperbarui Gim",
       "playing": "Bermain",
-      "syncingSaves": "Menyinkronkan Penyimpanan Gim",
+      "syncingSaves": "Menyinkronkan simpanan gim",
       "launching": "Meluncurkan",
       "downloading": "Mengunduh",
       "extracting": "Mengekstrak",
@@ -2490,7 +2490,7 @@
       "options": "Pilihan"
     },
     "help": {
-      "cloud_save_unsupported": "Gim ini tidak mendukung penyimpanan cloud. Informasi ini disediakan oleh pengembang gim. Beberapa gim menerapkan sistem penyimpanan cloud mereka sendiri",
+      "cloud_save_unsupported": "Gim ini tidak mendukung simpanan cloud. Informasi ini disediakan oleh pengembang gim. Beberapa gim memiliki sistem simpanan cloud sendiri.",
       "content": {
         "gamePage": "Tampilkan semua detail dan tindakan gim. Gunakan menu 3 titik untuk opsi lainnya."
       },
@@ -2533,9 +2533,9 @@
       }
     },
     "wikiLink": "Informasi penting tentang gim ini, baca di sini:&nbsp;<1>Buka halaman</1>",
-    "open-saves-folder": "Buka Folder Penyimpanan",
+    "open-saves-folder": "Buka folder simpanan",
     "edit-game": {
-      "reset": "Atur ulang ke default",
+      "reset": "Atur ulang ke bawaan",
       "sgdb": {
         "no-key-link": "Pengaturan → Lanjutan",
         "no-key-prefix": "Untuk mencari gambar sampul di SteamGridDB, tambahkan kunci API di"
@@ -2543,9 +2543,9 @@
     },
     "steam": {
       "data": {
-        "achievements": "Pencapaian",
-        "installInfo": "Ukuran Unduhan",
-        "launchOptions": "Opsi Peluncuran",
+        "achievements": "pencapaian",
+        "installInfo": "ukuran unduhan",
+        "launchOptions": "opsi peluncuran",
         "storeInfo": "informasi toko"
       },
       "loggedOut": {

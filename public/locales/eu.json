@@ -57,16 +57,16 @@
       },
       "choose": "Aukeratu",
       "choose-egs-prefix": "Aukeratu EGS instalatuta dagoen aurrizkia",
-      "choose-gogdl-binary": "Hautatu GOGDL binarioa (berrabiarazi behar da)",
-      "choose-legendary-binary": "Aukeratu Legendary-ren binarioa",
-      "customWine": "Aukeratu Wine edo Proton binarioa",
-      "default-install-path": "Aukeratu lehenetsitako instalazio-ibilbidea",
+      "choose-gogdl-binary": "Hautatu GOGDL exekutagarria (berrabiarazi behar da)",
+      "choose-legendary-binary": "Hautatu Legendary exekutagarria",
+      "customWine": "Hautatu Wine edo Proton exekutagarria",
+      "default-install-path": "Aukeratu instalazio-bide lehenetsia",
       "default-steam-path": "Hautatu Steam karpeta",
       "downloadNow": "Deskargatu orain",
       "error": {
         "add": {
           "steam": {
-            "body": "{{game}} Steam-era gehitzeak huts egin du honekin:{{newLine}} {{error}}",
+            "body": "{{game}} Steamera gehitzeak huts egin du honekin:{{newLine}} {{error}}",
             "title": "Gehitze-errorea"
           }
         },
@@ -101,7 +101,7 @@
         },
         "remove": {
           "steam": {
-            "body": "{{game}} Steam-etik kentzeak huts egin du:{{newLine}} {{error}}",
+            "body": "{{game}} Steametik kentzeak huts egin du:{{newLine}} {{error}}",
             "title": "Errorea jokoa Steametik kentzean"
           }
         },
@@ -150,18 +150,18 @@
       "select": {
         "button": "Hautatu",
         "exe": "Hautatu EXE",
-        "script": "Hautatu scripta ..."
+        "script": "Hautatu scripta..."
       },
       "shortcuts": {
-        "message": "Lasterbideak sortu dira Mahaigainean eta Hasierako Menuan",
+        "message": "Lasterbideak sortu dira mahaigainean eta Hasi menuan",
         "message-mac": "Lasterbideak sortu dira Aplikazioak karpetan",
         "message-remove": "Lasterbideak mahaigainetik eta Hasi menutik kendu dira",
-        "message-remove-mac": "Aplikazioak karpetatik lasterbideak kendu dira.",
+        "message-remove-mac": "Lasterbideak kendu dira Aplikazioak karpetatik",
         "title": "Lasterbideak"
       },
       "sync": {
-        "error": "Ibilbideak ez du balio",
-        "title": "Aukeratu gordetzeko direktorioa"
+        "error": "Bideak ez du balio",
+        "title": "Aukeratu gordetakoen karpeta"
       },
       "vcruntime": {
         "install": {
@@ -175,7 +175,7 @@
       "warning": {
         "epic": {
           "import": "Epic zerbitzariak etenaldi handia izaten ari dira une honetan, jokoa ezin da inportatu!",
-          "install": "Epic zerbitzariak ebaki garrantzitsu bat izaten ari dira une honetan, jokoa ezin da instalatu!",
+          "install": "Epic zerbitzariak etenaldi handia izaten ari dira une honetan, jokoa ezin da instalatu!",
           "update": "Epic zerbitzariak etenaldi handia izaten ari dira une honetan, jokoa ezin da eguneratu!"
         },
         "title": "Oharra",
@@ -206,7 +206,7 @@
       "wineprefix": "Hautatu WinePrefix karpeta",
       "yes": "BAI",
       "dontShowAgain": "Ez erakutsi berriro",
-      "choose-nile-binary": "Hautatu Nile bitarra",
+      "choose-nile-binary": "Hautatu Nile exekutagarria",
       "saveConflict": {
         "detail": "PC honetako gordetakoak erabiltzeak hodeiko kopia betiko ordezkatuko du. Hodeiko gordetakoak ez daude tokiko babeskopietan.",
         "keepCloud": "Erabili hodeiko gordetakoak",
@@ -252,7 +252,7 @@
         "install_game": "Instalatu jokoa",
         "move_cursor": "Mugitu kurtsorea",
         "open_virtual_keyboard": "Ireki teklatu birtuala",
-        "play_game": "Jolastu",
+        "play_game": "Jokatu",
         "scroll": "Korritu",
         "select": "Hautatu",
         "space": "Espazioa",
@@ -304,7 +304,7 @@
     },
     "epic": {
       "offline-notification-body": "Baliteke lineako zerbitzuak guztiz ez funtzionatzea Epic Games zerbitzariak lineaz kanpo daudelako!",
-      "offline-notification-title": "lineaz kanpo"
+      "offline-notification-title": "Konexiorik gabe"
     },
     "error": {
       "context": {
@@ -373,7 +373,7 @@
         "refresh": "Freskatu liburutegia"
       },
       "uninstall": "Desinstalatu",
-      "abort": "Utzi",
+      "abort": "Ezeztatu",
       "install": "Instalatu"
     },
     "globalSettings": "Ezarpen globalak",
@@ -415,14 +415,14 @@
         "part4": "Erabili ",
         "part5": "jokoaren argumentuak",
         "part6": " abiarazte-komandoaren ondoren gehitzeko, adibidez: ",
-        "part7": " jaurtigailua ez erabiltzea joko batzuetan, etab."
+        "part7": " joko batzuetan abiarazlea saltatzeko, etab."
       },
       "preferSystemLibs": "Wine bertsio pertsonalizatuak (Wine-GE, Wine-Lutris) beren liburutegiko mendekotasunekin bidaltzen dira. Aukera hau gaituz gero, bidaltzen diren liburutegi hauek ez ikusi egingo dira eta Wine-k sistemako liburutegiak kargatuko ditu ordez. Kontuz! Arazoak gerta daitezke mendekotasunak betetzen ez badira.",
       "sync": {
         "part1": "Zero gordetakoen karpeta zuzena asmatzen saiatzen da, eta kasu gehienetan asmatzen du. Karpeta okerra bada, aldatu beheko koadroan.",
-        "part2": "Wine edo Protonen Prefix karpeta aldatuz gero, berriro egiaztatu beharko duzu ibilbidea, Proton-ek Prefix (/pfx) bat eta erabiltzaile-izen (steamuser) bat erabiltzen baititu. Beraz, uneko ibilbidea ezaba dezakezu, sinkronizazioko konfigurazio-orritik irten eta itzuli Zerok karpeta berriro ere Prefix zuzenarekin asma dezan.",
+        "part2": "Wine edo Protonen aurrizki-karpeta aldatuz gero, berriro egiaztatu beharko duzu bidea, Protonek beste aurrizki bat (/pfx) eta beste erabiltzaile-izen bat (steamuser) erabiltzen baititu. Ezabatu uneko bidea, irten sinkronizazio-ezarpenen orritik eta itzuli, Zerok karpeta berriro asma dezan aurrizki zuzenarekin.",
         "part3": "Eskuzko sinkronizazioa: Aukeratu «Deskargatu» hodeian gordetako jokoak deskargatzeko. «Igo» lokalak hodeira igotzeko. «Behartu deskarga» eta «Behartu igoera» ez dute kontuan hartuko tokiko bertsioa edo hodeiko bertsioa.",
-        "part4": "Gordetako partidak automatikoki sinkronizatzeak gordetakoak sinkronizatuko ditu joko bat hasten den bakoitzean eta jolasten amaitu ondoren."
+        "part4": "\"Sinkronizatu gordetako partidak automatikoki\" aukerak gordetakoak sinkronizatzen ditu joko bat hasten den bakoitzean eta jolasten amaitu ondoren."
       },
       "vkd3d": "VKD3D DirectX 12 jokoetarako Vulkan-en oinarritutako translazio-geruza bat da. Gaitzeak bateragarritasuna nabarmen hobetu dezake. Ez du eraginik DirectX joko zaharretan.",
       "wine": {
@@ -463,7 +463,7 @@
       "hdrMode": "Automatikoak jokoari eta konposatzaileari HDR negoziatzen uzten die. Behartuak HDR eremua jakinarazten ez duten konposatzaileetan laguntzen du (adibidez KDE Plasma edo Hyprland). Desaktibatuak HDR desgaitzen du irudi margotua edo hondatua duten jokoetan.",
       "msync": "Msync-ek wineserver-en gainkarga murrizten du prozesadore asko erabiltzen duten jokoetan. Gaitzeak errendimendua hobe dezake.",
       "nvapiMode": "Protonek NVAPI lehenespenez gaitzen du. Desgaitu jokoa kraskatzen edo izozten bada NVIDIA ez den txartel batean, edo behartu DLSS berez gaitzen ez duten jokoetan.",
-      "steamruntime": "Exekutatu Linux jokoak Steam Linux Runtime edukiontzian. Ezarpen orokorra aukera propiorik ez duten jokoei aplikatzen zaie. Proton jokoak automatikoki abiarazten dira umu bidez.",
+      "steamruntime": "Exekutatu Linux jokoak Steam Linux Runtime edukiontzian. Ezarpen globala aukera propiorik ez duten jokoei aplikatzen zaie. Proton jokoak automatikoki abiarazten dira umu bidez.",
       "umuGameId": "UMUk GAMEID erabiltzen du Proton konponketak eta dendako datuak aplikatzeko. Ezarri jokoa UMU datu-basean falta denean edo konponketa okerrak aplikatzen direnean soilik.",
       "useOptiScaler": "GE-Proton, Proton-CachyOS edo umu-protonfixes behar du. AMD txarteletan erabilgarria da DLSS soilik eskaintzen duten jokoetan FSR 4 erabiltzeko.",
       "advertiseAvxForRosetta": "AVX aginduen euskarria gaitzen du Windows jokoak Rosetta bidez Apple Silicon Macetan exekutatzean. Joko batzuek behar izan dezakete, Death Stranding adibidez.",
@@ -478,12 +478,12 @@
         "library": "Dituzun joko guztiak erakusten ditu.",
         "login": "Hasi saioa dendetan.",
         "settingsDefault": "Zeroren ezarpen guztiak eta jokoen balio lehenetsiak erakusten ditu.",
-        "wineManager": "Instalatu Wine, Proton, Crossover eta abarren bertsioak."
+        "wineManager": "Instalatu Wine, Proton, CrossOver eta abarren bertsioak."
       },
       "custom_themes_wiki": "Ikusi wikia gai pertsonalizatuak gehitzeko xehetasunetarako. Egin klik hemen.",
       "disablePlaytimeSync": "Joko-denbora dendaren zerbitzariekin sinkronizatzea desgaitzen du",
       "dxfpslimit": "DirectX jokoen (9-12) fotograma-muga ezartzen du",
-      "dxvknvapi": "DXVK-NVAPI NVIDIAren NVAPIren inplementazio bat da, DXVKn eta Linuxeko NVAPI natiboan eraikia; DLSS gaitzen du Nvidia txartel grafikoetan.",
+      "dxvknvapi": "DXVK-NVAPI NVIDIAren NVAPIren inplementazio bat da, DXVKn eta Linuxeko NVAPI natiboan eraikia; DLSS gaitzen du NVIDIA txartel grafikoetan.",
       "steam_path": {
         "info": "Bide honekin Zerok jakiten du Steamek zein Proton bertsio erabiltzen duen, Steametik kanpoko jokoak Steamera gehitzeko."
       },
@@ -500,14 +500,14 @@
         "version": "Zero bertsioa"
       },
       "settings": "Ezarpenak automatikoki gordetzen dira",
-      "version": "Wine Bertsioa",
+      "version": "Wine bertsioa",
       "save-sync": {
         "searching": "Gordetakoen karpeta zuzena detektatzen (egin klik ezeztatzeko)"
       }
     },
     "infobox": {
       "help": "Laguntza",
-      "wine-path": "Wine Bidea",
+      "wine-path": "Wine bidea",
       "wine-repfix": {
         "message": "Wine-k WINEPREFIX deritzona erabiltzen du Windows aplikazioak kapsulatzeko. Aurrizki honek Wine konfigurazio-fitxategiak eta C:-ren fitxategi-hierarkiaren erreprodukzioa ditu (Windows OS bateko disko nagusia). C: diskoaren erreprodukzio honetan, zure jokoa gordetzeko fitxategiak eta winetricks bidez instalatutako mendekotasunak gordetzen dira."
       },
@@ -526,9 +526,9 @@
       }
     },
     "library": {
-      "sortAscending": "Goranzko ordenatu",
+      "sortAscending": "Ordenatu gorantz",
       "sortByStatus": "Ordenatu egoeraren arabera",
-      "sortDescending": "Ordenatu beheranzkoa",
+      "sortDescending": "Ordenatu beherantz",
       "toggleLayout": {
         "grid": "Aldatu sareta-diseinu batera",
         "list": "Aldatu zerrenda-diseinu batera"
@@ -581,18 +581,18 @@
       "finished": {
         "add": {
           "steam": {
-            "corrupt": "Ezin izan da {{game}} gehitu aurkitutako Steam-eko erabiltzaile guztiei. Ikusi erregistroak informazio gehiago lortzeko. Steam berrabiarazi behar da, aldaketak eragina izateko.",
-            "success": "{{game}} behar bezala gehitu da Steam-en. Steam berrabiarazi behar da aldaketak indarrean jartzeko.",
-            "title": "Steam-en gehitu da",
+            "corrupt": "Ezin izan da {{game}} gehitu aurkitutako Steameko erabiltzaile guztiei. Ikusi erregistroak informazio gehiago lortzeko. Steam berrabiarazi behar da, aldaketak eragina izateko.",
+            "success": "{{game}} behar bezala gehitu da Steamera. Steam berrabiarazi behar da aldaketak indarrean jartzeko.",
+            "title": "Steamera gehitu da",
             "already": "{{game}} jada Steamen dago.",
             "success-no-restart": "{{game}} ondo gehitu da Steamera."
           }
         },
         "remove": {
           "steam": {
-            "corrupt": "Ezin izan da {{game}} kendu aurkitutako Steam-eko erabiltzaile guztietatik. Ikusi erregistroak informazio gehiago lortzeko. Steam berrabiarazi behar da aldaketak indarrean jartzeko.",
-            "success": "{{game}} behar bezala kendu da Steam-etik. Steam berrabiarazi behar da aldaketak eragina izateko.",
-            "title": "Steam-etik kendu da",
+            "corrupt": "Ezin izan da {{game}} kendu aurkitutako Steameko erabiltzaile guztietatik. Ikusi erregistroak informazio gehiago lortzeko. Steam berrabiarazi behar da aldaketak indarrean jartzeko.",
+            "success": "{{game}} behar bezala kendu da Steametik. Steam berrabiarazi behar da aldaketak eragina izateko.",
+            "title": "Steametik kendu da",
             "success-no-restart": "{{game}} ondo kendu da Steametik."
           }
         },
@@ -610,7 +610,7 @@
       "moved": "Mugitzen amaitu",
       "moving": "Jokoa mugitzen",
       "refresh": {
-        "error": "Ezin izan dira bertsioak eskuratu, agian Github APIaren murrizketak direla eta! Saiatu berriro geroago."
+        "error": "Ezin izan dira bertsioak eskuratu, agian GitHub APIaren murrizketak direla eta! Saiatu berriro geroago."
       },
       "uninstalled": "Desinstalatua",
       "update": {
@@ -652,7 +652,7 @@
         "info": "Ezarri ingurune-aldagaiak komandoari eransteko.",
         "add_new": "Gehitu aldagai berria",
         "bulk_edit": "Editatu multzoka",
-        "bulk_edit_error": "Aldagai batzuk okerrak dira. Egiaztatu lerro guztiek GAKOA=BALIOA formatua dutela.",
+        "bulk_edit_error": "Aldagai batzuk okerrak dira. Egiaztatu lerro guztiek IZENA=BALIOA formatua dutela.",
         "clear_all_confirm": "Ziur ingurune-aldagai guztiak ezabatu nahi dituzula?"
       },
       "gameargs": {
@@ -698,10 +698,10 @@
       "legendary-version": "Legendary bertsioa: "
     },
     "placeholder": {
-      "alt-gogdl-bin": "GOGDL bitarra integratua erabiltzen...",
+      "alt-gogdl-bin": "GOGDL exekutagarri integratua erabiltzen...",
       "egs-prefix": "EGS instalatuta dagoen aurrizkia",
       "prefered_language": "2 edo 4 karaktereko kodea (adibidez: «fr» edo «pt-BR»)",
-      "alt-nile-bin": "Nile bitarra integratua erabiltzen...",
+      "alt-nile-bin": "Nile exekutagarri integratua erabiltzen...",
       "umuGameId": "Utzi hutsik UMU datu-baseko balioa erabiltzeko",
       "alt-aurelia-bin": "Barneko Aurelia erabiltzen...",
       "alt-legendary-bin": "Barneko Legendary erabiltzen...",
@@ -720,7 +720,7 @@
     "setting": {
       "adddesktopshortcuts": "Gehitu mahaigaineko lasterbideak automatikoki",
       "addgamestostartmenu": "Gehitu jokoak Hasi menuan automatikoki",
-      "alt-gogdl-bin": "Aukeratu GOGDL Binario alternatibo bat erabiltzeko",
+      "alt-gogdl-bin": "Aukeratu ordezko GOGDL bat",
       "autodxvk": "Instalatu/Eguneratu automatikoki DXVK aurrizkian",
       "autosync": "Sinkronizatu gordetako partidak automatikoki",
       "autovkd3d": "Instalatu/Eguneratu automatikoki VKD3D aurrizkian",
@@ -729,7 +729,7 @@
       "customWineProton": "Wine/Proton bide pertsonalizatuak",
       "default-install-path": "Instalazio-bide lehenetsia",
       "default-steam-path": "Steam bide lehenetsia",
-      "defaultWinePrefix": "Ezarri Karpeta Wine aurrizki berrietarako",
+      "defaultWinePrefix": "Ezarri Wine aurrizki berrietarako karpeta",
       "disable_controller": "Desgaitu Zeroren nabigazioa kontrolagailua erabiliz",
       "discordRPC": "Gaitu Discord presentzia aberatsa",
       "download-no-https": "Deskargatu jokoak HTTPS gabe (CDNetarako erabilgarria, adibidez, LanCache)",
@@ -742,14 +742,14 @@
         "disable": "Desgaitu",
         "enable": "Gaitu",
         "install": "Instalatu",
-        "installed": "EOS Overlay instalatuta dago",
-        "installing": "EOS Overlay instalatzen ari da...",
+        "installed": "EOS gainjartzea instalatuta dago",
+        "installing": "EOS gainjartzea instalatzen...",
         "latestVersion": "Azken bertsioa: {{version}}",
-        "notInstalled": "EOS Overlay ez dago instalatuta",
-        "notInstalledMsg": "EOS Overlay ez dago instalatuta. Orain instalatu nahi duzu?",
+        "notInstalled": "EOS gainjartzea ez dago instalatuta",
+        "notInstalledMsg": "EOS gainjartzea ez dago instalatuta. Orain instalatu nahi duzu?",
         "notInstalledTitle": "Gainjartzea ez dago instalatuta",
         "remove": "Desinstalatu",
-        "removeConfirm": "Ziur EOS Overlay desinstalatu nahi duzula?",
+        "removeConfirm": "Ziur EOS gainjartzea desinstalatu nahi duzula?",
         "removeConfirmTitle": "Berretsi gainjartzea kentzea",
         "updateNow": "Eguneratu",
         "updating": "Eguneratzen...",
@@ -759,7 +759,7 @@
       "exit-to-tray": "Irten sistemaren erretilura",
       "FsrSharpnessStrenght": "FSR zorroztasunaren indarra",
       "fsync": "Fsync ordezko gisa",
-      "gamemode": "Erabili GameMode (Feral Game Mode instalatu behar da)",
+      "gamemode": "Erabili GameMode (Feral GameMode instalatu behar da)",
       "language": "Aukeratu aplikazioaren hizkuntza",
       "library_top_option": {
         "disabled": "Desgaituta",
@@ -767,7 +767,7 @@
         "recently_played": "Duela gutxi jokatutako jokoak",
         "recently_played_installed": "Duela gutxi jokatutako jokoak (instalatutakoak bakarrik)"
       },
-      "library_top_section": "Liburutegiaren Goiko Atala",
+      "library_top_section": "Liburutegiaren goiko atala",
       "log": {
         "instructions_title": "Nola salatu arazo bat?",
         "no-file": "Ez da aurkitu erregistro-fitxategirik",
@@ -818,7 +818,7 @@
         "error": "Barne-errorea erregistro-fitxategia irakurtzean",
         "show-uploads": "Erakutsi igotako erregistroak"
       },
-      "mangohud": "Gaitu Mangohud (Mangohud instalatu behar da)",
+      "mangohud": "Gaitu MangoHud (MangoHud instalatuta egon behar da)",
       "manualsync": {
         "download": "Deskargatu",
         "forcedownload": "Behartu deskarga",
@@ -849,18 +849,18 @@
         "not-found": "Ez da gordetakoen karpeta aurkitu, hautatu eskuz",
         "warning": "Egiaztatu berriro bide hau zuzena dela"
       },
-      "select_theme": "Hautatu Gaia",
+      "select_theme": "Hautatu gaia",
       "showfps": "Erakutsi FPS (DX9, 10 eta 11)",
       "start-in-tray": "Hasi minimizatua",
       "winecrossoverbottle": "CrossOver botila",
       "wineprefix": "WinePrefix karpeta",
-      "wineversion": "Wine Bertsioa",
+      "wineversion": "Wine bertsioa",
       "autoUpdateGames": "Eguneratu jokoak automatikoki",
       "ignoreGameUpdates": "Ez ikusi jokoaren eguneraketak",
       "disable_logs": "Desgaitu erregistroak",
       "addgamestoapplications": "Gehitu automatikoki jokoak aplikazioetan",
       "showMetalOverlay": "Erakutsi estatistikak gainjartzea",
-      "alt-nile-bin": "Aukeratu Nile Binary alternatibo bat",
+      "alt-nile-bin": "Aukeratu ordezko Nile bat",
       "tools": {
         "selectExe": "Hautatu EXE",
         "running": "Martxan...",
@@ -981,7 +981,7 @@
       },
       "launch-delay": {
         "description": "Zerori denbora gehiago ematen dio bideo-memoria askatzeko. Handitu jokoak ezarpen baxuak aukeratzen baditu memoria goizegi egiaztatzen duelako.",
-        "general": "Ezarpen orokorraren berdina",
+        "general": "Ezarpen globalaren berdina",
         "label": "Itxaron jokoa abiarazi aurretik (segundoak)"
       },
       "legendary-api-timeout": "Epic APIaren denbora-muga (segundoak)",
@@ -1129,7 +1129,7 @@
         },
         "info_label": "Valve Proton bertsioei ez zaie jaramonik egiten",
         "label": "Baimendu Valve Proton bertsioak jokoak exekutatzeko",
-        "wine_selector_warning": "Valveren Proton bertsioei ez zaie lehenespenez jaramonik egiten, gaitu ezarpen orokor aurreratuetan"
+        "wine_selector_warning": "Valveren Proton bertsioei ez zaie lehenespenez jaramonik egiten, gaitu ezarpen global aurreratuetan"
       },
       "start-in-console-mode": "Hasi kontsola moduan",
       "wineWayland": "Behartu Wine-Wayland (esperimentala)",
@@ -1186,7 +1186,7 @@
         "general": "Orokorra",
         "log": "Erregistroa",
         "other": "Bestelakoak",
-        "sync": "Hodeiko gordetzeen sinkronizazioa",
+        "sync": "Hodeiko gordetakoen sinkronizazioa",
         "gamepad": "Kontrolagailua",
         "importExport": "Inportatu / Esportatu",
         "runners": "Exekutatzaileak",
@@ -1196,7 +1196,7 @@
         "about": "Buruz",
         "categories": "Kategoriak"
       },
-      "open-config-file": "Ireki Konfigurazio fitxategia",
+      "open-config-file": "Ireki konfigurazio-fitxategia",
       "reset-app": "Berrezarri Zero",
       "advanced": {
         "title": {
@@ -1380,7 +1380,7 @@
     },
     "toolbox": {
       "settings": {
-        "wineprefix": "Hautatu Karpeta bat Wine aurrizki berrietarako"
+        "wineprefix": "Hautatu Wine aurrizki berrietarako karpeta"
       }
     },
     "tooltip": {
@@ -1419,7 +1419,7 @@
       "manager": {
         "link": "Wine kudeatzailea",
         "title": "Wine kudeatzailea",
-        "unzipping": "Deskonprimitzea",
+        "unzipping": "Erauzten",
         "subtitle": "Deskargatu eta kudeatu Zerok erabil ditzakeen Wine, Proton eta CrossOver bertsioak",
         "no-results": "Ez dago bilaketarekin bat datorren Wine bertsiorik.",
         "open_folder": "Ireki karpeta",
@@ -1441,7 +1441,7 @@
     },
     "winetricks": {
       "loading": "Kargatzen",
-      "loading-available": "Eskuragarri dauden osagaiak kargatzen ...",
+      "loading-available": "Eskuragarri dauden osagaiak kargatzen...",
       "no-components": "Ez dago osagairik eskuragarri",
       "installed": "Instalatutako osagaiak:",
       "installing": "Instalazioa abian: {{component}}",
@@ -1700,13 +1700,13 @@
         "categories_one": "Inportatu kategoria pertsonalizatuak ({{count}})",
         "categories_other": "Inportatu kategoria pertsonalizatuak ({{count}})",
         "categoriesHint": "Uneko kategoria pertsonalizatuak babeskopiakoekin ordezkatzen ditu.",
-        "none": "Babeskopia honek ez du ezarpen orokorrik.",
-        "overwrite": "Gainidatzi uneko ezarpen orokorrak",
+        "none": "Babeskopia honek ez du ezarpen globalik.",
+        "overwrite": "Gainidatzi uneko ezarpen globalak",
         "overwriteBody": "Lehenespenez desaktibatuta. Aktibatu Zeroren uneko ezarpenak babeskopiakoekin ordezkatzeko.",
         "playtime_one": "Inportatu joko-denbora eta historia (joko {{count}})",
         "playtime_other": "Inportatu joko-denbora eta historia ({{count}} joko)",
         "playtimeHint": "Tokiko joko-historia babeskopiako datuekin eguneratzen du. Beste jokoak ez dira aldatzen.",
-        "toggle": "Inportatu ezarpen orokorrak"
+        "toggle": "Inportatu ezarpen globalak"
       },
       "step6": {
         "prefixPath": "Wine aurrizkia",
@@ -1772,7 +1772,7 @@
       "pick-backup": "Aukeratu Zeroren babeskopia-artxibo bat",
       "platform-limitations": {
         "paths": "Beste sistema eragile bateko instalazio-bideek ez dute normalean balio, beraz inportatutako jokoak berriro instalatu edo haien bidea konpondu beharko da hurrengo urratsetan.",
-        "settings": "Ezarpen orokorrek hemen existitzen ez diren tresna eta karpetak aipa ditzakete. Berrikusi uneko ezarpenak gainidatzi aurretik.",
+        "settings": "Ezarpen globalek hemen existitzen ez diren tresna eta karpetak aipa ditzakete. Berrikusi uneko ezarpenak gainidatzi aurretik.",
         "title": "Plataformen arteko inportazioak mugak ditu",
         "wine": "Wine/Proton bertsioek, aurrizkiek eta lotutako ezarpenek Linux eta macOS sistemetan bakarrik balio dute. Windowsen saltatu egiten dira.",
         "works": "Dendetako saioek, joko-liburutegiak, eskuz gehitutako jokoek eta kategoria pertsonalizatuek plataforma guztietan balio dute."
@@ -1983,8 +1983,8 @@
     "box": {
       "change": {
         "message": "Honek jokoaren instalazioaren kokalekua aldatuko du, ziur zaude?",
-        "path": "Aukeratu instalazio bide-izen berri bat",
-        "title": "Aldatu jokoen instalazio bide-izena"
+        "path": "Aukeratu instalazio-bide berri bat",
+        "title": "Aldatu jokoen instalazio-bidea"
       },
       "choose": "Aukeratu",
       "importpath": "Aukeratu inportatzeko joko karpeta",
@@ -2024,7 +2024,7 @@
         "titleQueued": "Ilaratik kendu?"
       },
       "uninstall": {
-        "checkbox": "Kendu aurrizkia: {{prefix}}{{newLine}}Oharra: Hau ezin da desegin eta babeskopiarik ez duten gordetze fitxategiak kenduko ditu ere.",
+        "checkbox": "Kendu aurrizkia: {{prefix}}{{newLine}}Oharra: Hau ezin da desegin eta babeskopiarik ez duten gordetako fitxategiak kenduko ditu ere.",
         "message": "\"{{title}}\" desinstalatu nahi duzu?",
         "title": "Desinstalatu",
         "prefix_warning": "Joko honen Wine aurrizkia lehenetsitako aurrizkia da. Benetan ezabatu nahi baduzu, eskuz egin behar duzu.",
@@ -2153,7 +2153,7 @@
       "screenshotAlt": "{{title}} jokoaren {{index}}. pantaila-argazkia",
       "showMore": "Erakutsi gehiago",
       "tabs": "Jokoaren informazioa",
-      "extra_info": "Gehigarria",
+      "extra_info": "Informazio gehigarria",
       "getting-download-size": "Deskargaren tamaina lortzen",
       "getting-install-size": "Instalazioaren tamaina lortzen",
       "about": "Buruz"
@@ -2168,14 +2168,14 @@
     "info": {
       "canRunOffline": "Linean egon behar da",
       "installedPlatform": "Instalatutako plataforma",
-      "path": "Instalazio-ibilbidea",
+      "path": "Instalazio-bidea",
       "size": "Tamaina",
       "syncsaves": "Sinkronizatu gordetakoak",
       "version": "Bertsioa",
       "clickToOpen": "Egin klik irekitzeko",
-      "game-scores": "Joko puntuazioak",
+      "game-scores": "Jokoaren puntuazioak",
       "protondb-compatibility-info": "Proton bateragarritasun-maila",
-      "steamdeck-compatibility-info": "SteamDeck bateragarritasuna",
+      "steamdeck-compatibility-info": "Steam Deck bateragarritasuna",
       "developer": "Garatzailea",
       "dlc": {
         "disabled": "Desgaituta. Egin klik gaitzeko",
@@ -2194,7 +2194,7 @@
     "install": {
       "disk-space-left": "Espazio erabilgarria",
       "not-enough-disk-space": "Ez dago nahikoa leku diskoan",
-      "path": "Aukeratu instalazio-ibilbidea",
+      "path": "Aukeratu instalazio-bidea",
       "path-not-writtable": "Abisua: baliteke bide honetan ezin idaztea.",
       "space-after-install": "Instalazioaren ondoren",
       "wineversion": "Wine bertsioa",
@@ -2473,7 +2473,7 @@
       "options": "Aukerak"
     },
     "help": {
-      "cloud_save_unsupported": "Joko honek ez du onartzen hodeian gordetzea. Informazio hau jokoen garatzaileek ematen dute. Zenbait jokok hodeian gordetzeko sistema propioa ezartzen dute",
+      "cloud_save_unsupported": "Joko honek ez du onartzen hodeian gordetzea. Informazio hau jokoen garatzaileek ematen dute. Zenbait jokok hodeian gordetzeko sistema propioa ezartzen dute.",
       "content": {
         "gamePage": "Erakutsi jokoaren xehetasun eta ekintza guztiak. Erabili 3 puntuko menua aukera gehiago ikusteko."
       },
@@ -2666,7 +2666,7 @@
       "paste_and_login": "Itsatsi arbeletik eta hasi saioa"
     },
     "steam": {
-      "accountName": "Kontu-izenaren bidezko saioa",
+      "accountName": "Hasi saioa kontu-izenarekin",
       "error": "Saio-hasierak huts egin du. Egiaztatu datuak eta Steam Guard kodea.",
       "guard": {
         "device": "Idatzi zure Steam Guard kodea",

@@ -666,10 +666,10 @@
           "command": "%command%-syntaksen fra Steam er ikke gyldig som spillargument."
         }
       },
-      "quote-args-with-spaces": "s|bane/med|sti/med",
+      "quote-args-with-spaces": "Advarsel: Sett argumenter med mellomrom i anførselstegn! For eksempel: \"sti/med mellomrom/\"",
       "wrapper": {
         "args": "Argumenter",
-        "arguments_example": "s|filbane/|filsti/",
+        "arguments_example": "Argumenteksempel: --arg; --extra-file=\"filsti/ med/mellomrom\"",
         "exe": "Innpakning",
         "placeHolderKey": "Ny innpakning",
         "placeHolderValue": "Innpakningsargumenter",

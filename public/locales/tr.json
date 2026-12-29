@@ -395,7 +395,7 @@
       "categories_selected_one": "{{count}} kategori seçildi",
       "filters_applied_one": "{{count}} filtre uygulandı",
       "show_bundles_only": "Paketlerden",
-      "show_itchio_software_only": "Itch.io yazılımları ve varlıkları",
+      "show_itchio_software_only": "itch.io yazılımları ve varlıkları",
       "show_free_only": "Ücretsiz"
     },
     "help": {
@@ -435,7 +435,7 @@
         "part2": "Diğer konumlar için bu klasörlerden birine sembolik bağlantı kullanın"
       },
       "disable_logs": "Günlük dosyalarına yazmanın çoğunu kapatmak için işaretleyin (kritik bilgiler her zaman kaydedilir). Bir sorun bildirmeden önce bu ayarı kapatın.",
-      "dxvknvapi": "DXVK-NVAPI, DXVK ve Linux yerel NVAPI üzerine kurulu bir NVAPI uygulamasıdır. Nvidia GPU'larda DLSS kullanımına izin verir.",
+      "dxvknvapi": "DXVK-NVAPI, DXVK ve Linux yerel NVAPI üzerine kurulu bir NVAPI uygulamasıdır. NVIDIA GPU'larda DLSS kullanımına izin verir.",
       "disablePlaytimeSync": "Oynama süresinin ilgili mağazanın sunucularıyla eşitlenmesini devre dışı bırakır",
       "gamescope": {
         "upscaleMethod": "Gamescope'un kullanması gereken görüntü yükseltme yöntemi.",
@@ -448,7 +448,7 @@
         "additionalOptions": "Gamescope'a aktarılacak ek komut satırı bayrakları.",
         "forceGrabCursor": "İmleç görünürlüğüne göre mod değiştirmek yerine her zaman göreli fare modunu kullanır. (Uygulamalar sürekli odağı kaybettiğinde yararlıdır)",
         "hdr": "Gamescope’tan HDR çıkışını etkinleştirmesini iste. Ekran, kompozitör ve oyun HDR’ı desteklemelidir.",
-        "windowType": "Gamescope, oyun penceresini nasıl görüntüler.",
+        "windowType": "Gamescope'un oyun penceresini nasıl görüntüleyeceği.",
         "adaptiveSync": "Ekran tarafından destekleniyorsa, oyun penceresi için değişken yenileme hızını etkinleştir."
       },
       "content": {
@@ -1009,7 +1009,7 @@
       "dxfpslimit-description": "Isıyı ve güç tüketimini azaltmak için DirectX oyunlarının kare hızını sınırla",
       "download-no-https-description": "Oyun dosyalarını alırken HTTPS'i atla; yerel bir CDN önbelleğiyle kullanışlıdır",
       "discordRPC-description": "Oynadığınız oyunu Discord profilinizde göster",
-      "preferSystemLibs-description": "Paketle gelen kütüphaneler yerine sisteminizde kurulu kütüphaneleri kullan",
+      "preferSystemLibs-description": "Paketle gelen kitaplıklar yerine sisteminizde kurulu kitaplıkları kullan",
       "esync-description": "Eski eventfd eşitlemesi, yalnızca eski Proton/Wine sürümleri kullanır",
       "disable-gog-presence": {
         "description": "Hangi GOG oyununu oynadığınızı arkadaşlarınızla paylaşmayı durdur"
@@ -2570,9 +2570,9 @@
     },
     "steam": {
       "data": {
-        "achievements": "Başarımlar",
-        "installInfo": "İndirme Boyutu",
-        "launchOptions": "Başlatma Seçenekleri",
+        "achievements": "başarımlar",
+        "installInfo": "indirme boyutu",
+        "launchOptions": "başlatma seçenekleri",
         "storeInfo": "mağaza bilgileri"
       },
       "loggedOut": {

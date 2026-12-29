@@ -230,7 +230,7 @@
           "title": "Salvări Steam Cloud incomplete"
         }
       },
-      "windowsSteamPrefix": "Selectează dosarul prefix pentru Windows Steam",
+      "windowsSteamPrefix": "Selectează dosarul prefixului pentru Windows Steam",
       "choose-nile-binary": "Selectează executabilul Nile"
     },
     "button": {
@@ -415,11 +415,11 @@
       "mangohud": "MangoHUD este o suprapunere care afișează și monitorizează FPS, temperaturile, încărcarea CPU/GPU și alte resurse de sistem.",
       "other": {
         "part4": "Folosește ",
-        "part5": "Argumente de joc",
+        "part5": "argumente de joc",
         "part6": " care vor fi adăugate după comanda de lansare, de exemplu: ",
-        "part7": " pentru a sări peste lansator în unele jocuri, etc."
+        "part7": " pentru a sări peste lansator în unele jocuri etc."
       },
-      "preferSystemLibs": "Versiunile personalizate de Wine (Wine-GE, Wine-Lutris) sunt livrate cu dependențele lor de bibliotecă. Prin activarea acestei opțiuni, aceste biblioteci livrate vor fi ignorate și Wine va încărca biblioteci de sistem. Avertizare! Pot apărea probleme dacă dependențele nu sunt îndeplinite.",
+      "preferSystemLibs": "Versiunile personalizate de Wine (Wine-GE, Wine-Lutris) sunt livrate cu dependențele lor de bibliotecă. Prin activarea acestei opțiuni, aceste biblioteci livrate vor fi ignorate și Wine va încărca biblioteci de sistem. Atenție! Pot apărea probleme dacă dependențele nu sunt îndeplinite.",
       "sync": {
         "part1": "Zero încearcă să ghicească dosarul corect cu salvări, ceea ce funcționează în majoritatea cazurilor. Dacă dosarul este greșit, schimbă-l în caseta de text.",
         "part2": "Dacă schimbi dosarul prefixului pentru Wine sau Proton, trebuie să verifici din nou calea, deoarece Proton folosește alt prefix (/pfx) și alt nume de utilizator (steamuser). Șterge calea curentă, ieși din pagina cu setări de sincronizare și revino, iar Zero va căuta din nou dosarul cu prefixul corect.",
@@ -451,7 +451,7 @@
         "library": "Arată toate jocurile deținute.",
         "login": "Autentifică-te în diferite magazine.",
         "settingsDefault": "Arată toate setările Zero și cele implicite pentru jocuri.",
-        "wineManager": "Instalează diferite versiuni pentru Wine, Proton, Crossover, etc."
+        "wineManager": "Instalează diferite versiuni de Wine, Proton, CrossOver etc."
       },
       "disablePlaytimeSync": "Dezactivează sincronizarea timpului de joc cu serverele magazinului",
       "download_proton_steam": "Când este activat, GE-Proton se descarcă direct în dosarul cu instrumente de compatibilitate Steam, în locul căii implicite Zero. Se folosește calea setată mai sus la „Calea Steam implicită”.",
@@ -528,7 +528,7 @@
       }
     },
     "library": {
-      "sortAscending": "Sortare ascendentă",
+      "sortAscending": "Sortează crescător",
       "sortByStatus": "Sortează după stare",
       "sortDescending": "Sortează descrescător",
       "toggleLayout": {
@@ -688,9 +688,9 @@
     },
     "other": {
       "gogdl-version": "Versiunea GOGDL: ",
-      "legendary-version": "Versiune Legendary: ",
+      "legendary-version": "Versiunea Legendary: ",
       "nile-version": "Versiunea Nile: ",
-      "aurelia-version": "Versiune Aurelia: "
+      "aurelia-version": "Versiunea Aurelia: "
     },
     "placeholder": {
       "alt-gogdl-bin": "Se folosește executabilul GOGDL încorporat...",
@@ -831,7 +831,7 @@
       "disable-tracking-description": "Zero doar pornește jocurile. Timpul de joc nu se contorizează, Zero nu revine singur după un joc și nu există buton de oprire. Programele auxiliare și lansatoarele magazinelor rămân deschise, scripturile de după joc nu se execută, iar salvările se încarcă înainte de următoarea pornire.",
       "minimize-on-launch": "Minimizează în zona de notificare în timpul jocului",
       "offlinemode": "Rulează jocul offline",
-      "prefered_language": "Limba preferată (Codul de limbă)",
+      "prefered_language": "Limba preferată (codul limbii)",
       "preferSystemLibs": "Preferă bibliotecile de sistem",
       "runexe": {
         "title": "Rulează un EXE în prefix",
@@ -1484,14 +1484,14 @@
     },
     "categories-manager": {
       "add-placeholder": "Adaugă o categorie nouă",
-      "cancel-remove": "Anulează ștergerea lui \"{{name}}\"",
-      "cancel-rename": "Anulează redenumirea lui \"{{name}}\"",
-      "confirm-remove": "Confirmă ștergerea lui \"{{name}}\"",
-      "confirm-rename": "Confirmă redenumirea lui {{oldName}} ca {{newName}}",
+      "cancel-remove": "Anulează ștergerea lui „{{name}}”",
+      "cancel-rename": "Anulează redenumirea lui „{{name}}”",
+      "confirm-remove": "Confirmă ștergerea lui „{{name}}”",
+      "confirm-rename": "Confirmă redenumirea lui „{{oldName}}” în „{{newName}}”",
       "no-categories": "Nicio categorie.",
-      "remove": "Elimină \"{{name}}\"",
+      "remove": "Elimină „{{name}}”",
       "title": "Gestionează categoriile",
-      "rename": "Redenumește \"{{name}}\""
+      "rename": "Redenumește „{{name}}”"
     },
     "launch": {
       "options": "Opțiuni de lansare..."
@@ -2528,14 +2528,14 @@
     },
     "steam": {
       "data": {
-        "achievements": "Realizări",
+        "achievements": "realizări",
         "dlc": "DLC-uri",
-        "installInfo": "Dimensiune descărcare",
+        "installInfo": "dimensiunea descărcării",
         "launchOptions": "opțiuni de lansare",
         "storeInfo": "informații din magazin"
       },
       "loggedOut": {
-        "failed": "Preluarea {{data}} a eșuat.",
+        "failed": "Nu s-a putut prelua: {{data}}.",
         "message": "Funcțiile online s-ar putea să nu funcționeze.",
         "title": "Contul Steam nu este autentificat în Zero"
       }
@@ -2657,7 +2657,7 @@
   "login": {
     "button": {
       "login": "Autentificare",
-      "open": "Deschide link-ul",
+      "open": "Deschide linkul",
       "copy": "Copiază",
       "copied": "Copiat!",
       "error": "Eroare, încearcă alt cod",

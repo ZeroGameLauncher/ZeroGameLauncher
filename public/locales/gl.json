@@ -6,9 +6,9 @@
       "title": "Accesibilidade",
       "actions_font_family_default": "Tipografía das accións (Por defecto: {{fontFamily}})",
       "content_font_family_default": "Tipografía dos contidos (Por defecto: {{fontFamily}})",
-      "titles_always_visible": "Mostrar sempre os títulos na biblioteca",
+      "titles_always_visible": "Amosar sempre os títulos na biblioteca",
       "disable_dialog_backdrop_close": "Desactivar o peche das caixas de diálogo ao premer fóra delas",
-      "disable_smooth_scrolling": "Desactivar o suavizado de scroll (precisa reiniciar)",
+      "disable_smooth_scrolling": "Desactivar o desprazamento suave (precisa reiniciar)",
       "disable_animations": "Desactivar animacións da interfaz de usuario (UI)",
       "section": {
         "library": "Biblioteca",
@@ -140,8 +140,8 @@
       },
       "reset-app": {
         "question": {
-          "message": "Seguro que queres reiniciar Zero? Isto vai eliminar toda a configuración e a caché, pero non os xogos instalados nin os inicios de sesión nas tendas. Despois, Zero reiniciarase.",
-          "title": "Restabelecer Zero"
+          "message": "Seguro que queres restablecer Zero? Isto vai eliminar toda a configuración e a caché, pero non os xogos instalados nin os inicios de sesión nas tendas. Despois, Zero reiniciarase.",
+          "title": "Restablecer Zero"
         }
       },
       "runexe": {
@@ -153,10 +153,10 @@
         "script": "Selecciona unha secuencia de comandos..."
       },
       "shortcuts": {
-        "message": "Creáronse atallos no escritorio e no menú principal",
-        "message-mac": "Creáronse accesos directos no cartafol de Aplicacións",
-        "message-remove": "Elimináronse os accesos directos do Escritorio e do Menú de Inicio",
-        "message-remove-mac": "Elimináronse os accesos directos do cartafol de Aplicacións",
+        "message": "Creáronse atallos no escritorio e no menú de inicio",
+        "message-mac": "Creáronse atallos no cartafol de Aplicacións",
+        "message-remove": "Elimináronse os atallos do escritorio e do menú de inicio",
+        "message-remove-mac": "Elimináronse os atallos do cartafol de Aplicacións",
         "title": "Atallos"
       },
       "sync": {
@@ -378,7 +378,7 @@
       "uninstall": "Desinstalar",
       "abort": "Abortar"
     },
-    "globalSettings": "Preferencias globais",
+    "globalSettings": "Configuración global",
     "header": {
       "show_favourites_only": "Amosar só os favoritos",
       "filters": "Filtros",
@@ -416,7 +416,7 @@
       "mangohud": "MangoHUD é unha capa que mostra e monitoriza os FPS, a temperatura, a carga da CPU/GPU e outros recursos do sistema.",
       "other": {
         "part4": "Usa os ",
-        "part5": "Argumentos do xogo",
+        "part5": "argumentos do xogo",
         "part6": " para ser chamados despois da orde de lanzamento, por exemplo: ",
         "part7": " para omitir o lanzador dalgúns xogos, etc."
       },
@@ -430,10 +430,10 @@
         "part3": "Sincronización manual: escolle Descargar para descargar as partidas gardadas na nube. Escolle Subir para subir as locais á nube. Forzar descarga e Forzar subida ignoran a versión local ou a da nube.",
         "part4": "«Autosincronizar partidas gardadas» sincroniza as partidas cada vez que inicias un xogo e cando remates de xogar."
       },
-      "vkd3d": "VKD3D é unha capa de tradución baseada en Vulkan para xogos de DirectX 12. Habilitalo pode mellorar a compatibilidade significativamente. Non fai efecto en xogos DirectX máis antigos, require DXVK.",
+      "vkd3d": "VKD3D é unha capa de tradución baseada en Vulkan para xogos de DirectX 12. Habilitalo pode mellorar a compatibilidade significativamente. Non fai efecto en xogos DirectX máis antigos, que requiren DXVK.",
       "wine": {
         "part1": "Zero busca versións de Wine, Proton e CrossOver nos seguintes cartafoles:",
-        "part2": "Para outros lugares, usa unha ligazón simbólica a un destos cartafoles"
+        "part2": "Para outros lugares, usa unha ligazón simbólica a un destes cartafoles"
       },
       "disable_logs": "Activa esta opción para desactivar a maioría das escrituras nos ficheiros de rexistros (a información crítica sempre se rexistra). Asegúrate de desactivar esta configuración antes de informar de calquera problema.",
       "title": {
@@ -455,14 +455,14 @@
         "library": "Amosa todos os xogos que tes.",
         "login": "Inicia sesión nas diferentes tendas.",
         "settingsDefault": "Amosa todos os axustes de Zero e os predeterminados para os xogos.",
-        "wineManager": "Instala diferentes versións de Wine, Proton, Crossover, etc."
+        "wineManager": "Instala diferentes versións de Wine, Proton, CrossOver, etc."
       },
       "advertiseAvxForRosetta": "Activa o soporte do set de instrucións AVX cando se executan xogos de Windows a través de Rosetta en Macs de Apple Silicon. Isto pode ser necesario en algúns xogos como Death Stranding que necesitan soporte de AVX.",
       "disablePlaytimeSync": "Desactiva a sincronización do tempo de xogo co servidor da tenda correspondente",
       "download_proton_steam": "Se se activa, GE-Proton descargarase directamente no cartafol das ferramentas de compatibilidade de Steam en lugar do directorio por defecto de Zero. Usará a ruta de Steam da configuración \"Ruta de Steam por defecto\" enriba.",
-      "dxvknvapi": "DXVK-NVAPI é unha implementación de NVAPI construída sobre DXVK e a NVAPI nativa de Linux, permitindo o uso de DLSS en GPUs de Nvidia.",
+      "dxvknvapi": "DXVK-NVAPI é unha implementación de NVAPI construída sobre DXVK e a NVAPI nativa de Linux, permitindo o uso de DLSS en GPUs de NVIDIA.",
       "gamescope": {
-        "additionalOptions": "Variables de liña de comandos adicionais para gamescope.",
+        "additionalOptions": "Opcións adicionais de liña de comandos para gamescope.",
         "forceGrabCursor": "Usa o modo do rato relativo en lugar de cambiar dependendo da visibilidade do cursor. (É útil cando as aplicacións perden o foco)",
         "fpsLimiter": "O número máximo de fotogramas por segundo (fps) de gamescope. Por exemplo, 60",
         "fpsLimiterNoFocus": "O número máximo de fotogramas por segundo (fps) de gamescope cando o xogo non está en primeiro plano.",
@@ -481,7 +481,7 @@
         "details": "Usa a tarxeta gráfica dedicada para renderizar o xogo en sistemas con varias GPU. Só é necesario en portátiles ou equipos de sobremesa que usan unha GPU á parte para renderizar (NVIDIA Optimus, AMD Dynamic Switchable Graphics)",
         "link": "Consulta máis detalles na nosa wiki"
       },
-      "hide-window-on-protocol-launch": "Mantén a xanela de Zero oculta cando se inicia un xogo desde un atallo externo, como a función 'Engadir a Steam'.",
+      "hide-window-on-protocol-launch": "Mantén a xanela de Zero oculta cando se inicia un xogo desde un atallo externo, como a función «Engadir a Steam».",
       "aureliaLinuxRuntime": "Aurelia executa os xogos de Steam no contedor que usaría Steam. Escolle outro contorno, ou «Ningún» para executar o xogo directamente no sistema. Aplícase no próximo inicio.",
       "backupSaves": "As copias de seguridade son incrementais e gárdanse no cartafol Saves_Backup dentro da ruta de instalación predeterminada",
       "custom_themes_path": "Non uses ficheiros CSS de fontes non fiables.",
@@ -511,7 +511,7 @@
       "help": "Axuda",
       "wine-path": "Ruta de Wine",
       "wine-repfix": {
-        "message": "Wine usa o que se coñece como un WINEPREFIX (Prefixo de Wine) para encapsular as aplicacións de Windows. Este prefixo contén os arquivos de configuración de Wine e unha reprodución da xerarquía de arquivos da unidade C: (o disco principal do sistema operativo Windows). Nesta reprodución do disco C: é onde se almacenan os arquivos de gardado dos xogos e as dependencias instaladas vía Winetricks."
+        "message": "Wine usa o que se coñece como un WINEPREFIX (Prefixo de Wine) para encapsular as aplicacións de Windows. Este prefixo contén os ficheiros de configuración de Wine e unha reprodución da xerarquía de ficheiros da unidade C: (o disco principal do sistema operativo Windows). Nesta reprodución do disco C: é onde se almacenan os ficheiros de gardado dos xogos e as dependencias instaladas vía Winetricks."
       },
       "wine-path-invalid": "A ruta de Wine non é válida, selecciona outra.",
       "wine-path-none-found": "Non se atopou ningunha versión de Wine, descarga unha desde o Xestor de Wine",
@@ -662,7 +662,7 @@
       },
       "gameargs": {
         "placeholder": "Escribe aquí os argumentos de lanzamento",
-        "title": "Argumentos do xogo (engadidos aos comandos de inicio):",
+        "title": "Argumentos do xogo (engadidos aos comandos de inicio)",
         "error": {
           "command": "A sintaxe %command% de Steam non é válida como argumento para o xogo.",
           "env": "As variables do contorno deben configurarse na táboa de abaixo."
@@ -706,7 +706,7 @@
     "placeholder": {
       "alt-gogdl-bin": "Utilizando o binario integrado de GOGDL...",
       "alt-legendary-bin": "Usando o binario incorporado de Legendary...",
-      "custom_themes_path": "Selecciona a ruta para buscar arquivos CSS personalizados",
+      "custom_themes_path": "Selecciona a ruta para buscar ficheiros CSS personalizados",
       "dxvkfpsvalue": "Valor enteiro positivo (ex. 30, 60, ...)",
       "egs-prefix": "Prefixo onde está instalado EGS",
       "prefered_language": "Código de 2 ou 4 caracteres (ex.: \"fr\" ou \"pt-BR\")",
@@ -752,7 +752,7 @@
       "customWineProton": "Rutas personalizadas de Wine e Proton",
       "default-install-path": "Ruta de instalación predeterminada",
       "default-steam-path": "Ruta de Steam por defecto",
-      "defaultWinePrefix": "Estabelecer cartafol para os prefixos de Wine",
+      "defaultWinePrefix": "Establecer o cartafol para os prefixos de Wine",
       "disable_controller": "Desactivar a navegación de Zero co mando",
       "discordRPC": "Activar a presenza enriquecida de Discord",
       "download-no-https": "Descargar xogos sen HTTPS (útil para CDNs, ex. LanCache)",
@@ -782,7 +782,7 @@
       "exit-to-tray": "Saír á bandexa do sistema",
       "FsrSharpnessStrenght": "Forza da nitidez de FSR",
       "fsync": "Fsync como alternativa",
-      "gamemode": "Usar GameMode (Feral Game Mode debe estar instalado)",
+      "gamemode": "Usar GameMode (Feral GameMode debe estar instalado)",
       "hideChangelogsOnStartup": "Non amosar os rexistros de cambios ao inicio",
       "language": "Seleccionar o idioma da aplicación",
       "library_top_option": {
@@ -794,33 +794,33 @@
       "library_top_section": "Sección superior da biblioteca",
       "log": {
         "instructions_title": "Como reportar un problema?",
-        "no-file": "Non se atopou ningún arquivo de rexistros",
-        "show-in-folder": "Amosar arquivo de rexistros no cartafol",
+        "no-file": "Non se atopou ningún ficheiro de rexistros",
+        "show-in-folder": "Amosar ficheiro de rexistros no cartafol",
         "upload": {
           "actions": "Accións",
-          "button": "Subir arquivo de rexistros",
+          "button": "Subir ficheiro de rexistros",
           "confirm": {
             "content": "Estás seguro de que queres subir \"{{name}}\"?",
-            "title": "Subir arquivo de rexistros?"
+            "title": "Subir ficheiro de rexistros?"
           },
           "done": {
             "content": "Subido a {{url}} (URL copiada ao portapapeis)",
             "title": "Subida completada"
           },
           "error": {
-            "content": "Fallou a subida do arquivo de rexistros. Comproba o rexistro xeral de Zero para os detalles",
+            "content": "Fallou a subida do ficheiro de rexistros. Comproba o rexistro xeral de Zero para os detalles",
             "title": "Fallou a subida",
-            "manual_upload": "Clicar no botón «AMOSAR ARQUIVO DE REXISTROS NO CARTAFOL» e subir manualmente o ficheiro «launch.log» nun servizo online para compartir ficheiros."
+            "manual_upload": "Clicar no botón «Amosar ficheiro de rexistros no cartafol» e subir manualmente o ficheiro «launch.log» nun servizo online para compartir ficheiros."
           },
-          "header": "Arquivos de rexistros subidos",
+          "header": "Ficheiros de rexistros subidos",
           "hours-ago": "Subido {{hoursAgo, relativetime(hours)}}",
           "minutes-ago": "Subido {{minutesAgo, relativetime(minutes)}}",
-          "no-files": "Non se subiron arquivos de rexistros",
-          "open": "Abrir subida de arquivos de rexistros",
+          "no-files": "Non se subiron ficheiros de rexistros",
+          "open": "Abrir subida de ficheiros de rexistros",
           "title": "Título do rexistro",
           "upload-date": "Data de subida",
           "uploading": {
-            "content": "Subindo arquivo de rexistros...",
+            "content": "Subindo ficheiro de rexistros...",
             "title": "Subindo"
           }
         },
@@ -836,13 +836,13 @@
           "steam": "Rexistro de Steam / Aurelia"
         },
         "show-uploads": "Amosar os rexistros subidos",
-        "error": "Erro interno ao ler o arquivo de rexistro",
-        "instructions": "Abre unha incidencia en GitHub, describe que pasou e que agardabas, e anexa o rexistro do xogo ou do launcher.",
+        "error": "Erro interno ao ler o ficheiro de rexistro",
+        "instructions": "Abre unha incidencia en GitHub, describe que pasou e que agardabas, e anexa o rexistro do xogo ou do lanzador.",
         "jump-to-end": "Ir ao final do rexistro",
         "jump-to-start": "Ir ao principio do rexistro",
         "wrap-lines": "Axustar as liñas longas"
       },
-      "mangohud": "Habilitar Mangohud (precísase instalar Mangohud)",
+      "mangohud": "Activar MangoHud (MangoHud debe estar instalado)",
       "manualsync": {
         "download": "Descargar",
         "forcedownload": "Forzar descarga",
@@ -867,7 +867,7 @@
       },
       "savefolder": {
         "not-found": "Non se atopou o cartafol de gardados. Por favor, selecciónao manualmente",
-        "placeholder": "Seleccionar o cartafol exacto para gardar xogos",
+        "placeholder": "Seleccionar o cartafol exacto das partidas gardadas",
         "warning": "Por favor, verifica se a ruta é correcta",
         "detect-failed": "Non se puido detectar automaticamente o cartafol de partidas. Selecciónao abaixo ou consulta o rexistro de Zero.",
         "retry": "Detectar de novo",
@@ -880,10 +880,10 @@
       "wineprefix": "Cartafol WinePrefix",
       "wineversion": "Versión de Wine",
       "ignoreGameUpdates": "Ignorar as actualizacións do xogo",
-      "autoUpdateGames": "Actualiza os xogos automaticamente",
+      "autoUpdateGames": "Actualizar os xogos automaticamente",
       "disable_logs": "Desactivar rexistros",
       "showMetalOverlay": "Amosar a superposición de estatísticas",
-      "addgamestoapplications": "Engade os xogos a Aplicacións automaticamente",
+      "addgamestoapplications": "Engadir os xogos a Aplicacións automaticamente",
       "alt-nile-bin": "Escolle un binario alternativo de Nile",
       "autodxvknvapi": "Autoinstalar/actualizar DXVK-NVAPI no prefixo",
       "msync": "Activar Msync",
@@ -892,7 +892,7 @@
       "allow_installation_broken_anticheat": {
         "confirmation": {
           "message": "Os xogos con antitrampas roto ou rexeitado poderían funcionar, pero as funcións de multixogador non van funcionar. Non pidas asistencia se os instalas sabendo isto.",
-          "title": "Estás seguro/a?",
+          "title": "Estás seguro?",
           "understand": "Entendo"
         },
         "label": "Permitir a instalación de xogos con antitrampas roto ou rexeitado"
@@ -936,7 +936,7 @@
         "confirmation": {
           "dont_show": "Non amosalos",
           "show": "Entendo, amósaos",
-          "title": "Estás seguro/a?",
+          "title": "Estás seguro?",
           "message": "Recomendamos o uso de Zero con forks de Proton personalizados (GE-Proton, Proton-CachyOS, etc.) dado que as builds de Proton de Valve carecen de winetricks e protonfixes. Aínda así, podes empregalas se o desexas."
         },
         "label": "Permitir usar versións de Proton de Valve para executar xogos",
@@ -1062,7 +1062,7 @@
       },
       "launch-delay": {
         "description": "Dálle a Zero máis tempo para liberar a memoria de vídeo. Auméntao se un xogo escolle unha calidade baixa porque comproba a memoria demasiado cedo.",
-        "general": "Igual que a opción xeral",
+        "general": "Igual que a configuración global",
         "label": "Agardar antes de iniciar un xogo (segundos)"
       },
       "legendary-api-timeout": "Tempo límite da API de Epic (segundos)",
@@ -1222,8 +1222,8 @@
         "runners": "Executores",
         "tabs": "Seccións da configuración"
       },
-      "open-config-file": "Abrir arquivo de configuración",
-      "reset-app": "Restabelecer Zero",
+      "open-config-file": "Abrir ficheiro de configuración",
+      "reset-app": "Restablecer Zero",
       "saves": {
         "gog_linux_native_warning": "Os xogos nativos de Linux non soportan a funcionalidade de gardado na nube de GOG. Usa a versión de Windows no seu lugar.",
         "not_supported": "Este xogo non soporta gardado na nube."
@@ -1234,9 +1234,9 @@
           "help9": "Configuración dos xogos",
           "help1": "Esta acción borrará as seguintes cachés:",
           "help10": "Configuración de Zero",
-          "help2": "Información dos xogos de terceiros (puntuacións, compatibilidade con steam, howlongtobeat, pcgamingwiki, applegamingwiki)",
+          "help2": "Información dos xogos de terceiros (puntuacións, compatibilidade con Steam, howlongtobeat, pcgamingwiki, applegamingwiki)",
           "help3": "Información da biblioteca de Legendary (lista de xogos, información do diálogo de instalación, información do xogo)",
-          "help4": "Información da biblioteca de GOG (lista de xogos, información do diálogo de instalación, información da api -ex.: requisitos-)",
+          "help4": "Información da biblioteca de GOG (lista de xogos, información do diálogo de instalación, información da API, p. ex. os requisitos)",
           "help5": "Información da biblioteca de Amazon (lista de xogos, información do diálogo de instalación)",
           "help6": "Isto NON borrará:",
           "help7": "Inicio de sesión da tenda",
@@ -1287,7 +1287,7 @@
         "title": "Estilo de CSS personalizado"
       },
       "offline": {
-        "warning": "Este xogo non permite explicitamente o modo offline, activa esta opción baixo a túa propia responsabilidade. É posible que o xogo non funcione."
+        "warning": "Este xogo non permite explicitamente o modo sen conexión, activa esta opción baixo a túa propia responsabilidade. É posible que o xogo non funcione."
       },
       "launchOptions": "Opcións de arranque",
       "legacy_warning": "Advertencia: estas opcións están obsoletas ou só se aplican a versións antigas de Proton/Wine. Consérvanse para resolver problemas.",
@@ -1301,7 +1301,7 @@
           "description": "Indica a túa propia clave API de SteamGridDB para activar a busca de portadas. A clave gárdase cifrada se o teu sistema o permite. Podes conseguir unha en {{url}}"
         }
       },
-      "open-game-settings-file-hint": "Clic para abrir o arquivo de configuración do xogo",
+      "open-game-settings-file-hint": "Clic para abrir o ficheiro de configuración do xogo",
       "section": {
         "experimental": "Funcións experimentais",
         "launch": "Opcións de arranque",
@@ -1311,7 +1311,7 @@
         "behaviour": "Comportamento",
         "controller": "Mando",
         "downloads": "Descargas",
-        "environment": "Envoltorio e contorno",
+        "environment": "Envoltura e contorno",
         "eosOverlay": "Capa de EOS",
         "gameplay": "Xogo",
         "gamescopeDisplay": "Pantalla",
@@ -1381,7 +1381,7 @@
         "advanced": "Comportamento, funcións experimentais e mantemento",
         "gamepad": "Navegación co mando, zona morta e asignación de botóns",
         "games_settings_defaults": "Valores predeterminados para os xogos recén instalados",
-        "general": "Configura as preferencias do launcher",
+        "general": "Configura as preferencias do lanzador",
         "importExport": "Garda ou restaura a túa configuración de Zero",
         "log": "Le e comparte os rexistros de Zero",
         "runners": "Integracións coas tendas e opcións dos executores",
@@ -1402,7 +1402,7 @@
     "status": {
       "installing": "Instalando",
       "logging": "Iniciando sesión…",
-      "processing": "Procesando os arquivos, por favor, espera",
+      "processing": "Procesando os ficheiros, por favor, espera",
       "preparing_login": "Preparando o inicio de sesión...",
       "installed": "Instalado",
       "preparing": "Preparando…"
@@ -1424,7 +1424,7 @@
       "about": "Sobre",
       "quit": "Saír",
       "reload": "Recargar",
-      "show": "Mostrar"
+      "show": "Amosar"
     },
     "two_col_table": {
       "save_hint": "Os cambios nesta táboa non se gardan automaticamente. Fai clic no botón +",
@@ -1477,7 +1477,7 @@
       "loading": "Cargando",
       "installed": "Compoñentes instalados:",
       "installing": "Instalación en progreso: {{component}}",
-      "loading-available": "Cargando compoñentes dispoñibles ...",
+      "loading-available": "Cargando compoñentes dispoñibles...",
       "no-components": "Non hai compoñentes dispoñibles",
       "nothingYet": "Winetricks aínda non instalou nada",
       "openGUI": "Abrir GUI de Winetricks",
@@ -1524,7 +1524,7 @@
         "versionTitle": "Versión e axuda"
       },
       "skip": "Saltar",
-      "startTour": "Comezar tour"
+      "startTour": "Comezar a visita"
     },
     "window": {
       "maximize": "Maximizar a xanela",
@@ -1540,7 +1540,7 @@
       "cancel-remove": "Cancelar a eliminación de \"{{name}}\"",
       "cancel-rename": "Cancelar o cambio de nome de \"{{name}}\"",
       "confirm-remove": "Confirmar eliminación de \"{{name}}\"",
-      "confirm-rename": "Confirmar cambio de nome de \"{{oldName}}\" coma \"{{newName}}\""
+      "confirm-rename": "Confirmar cambio de nome de \"{{oldName}}\" como \"{{newName}}\""
     },
     "emptyLibrary": {
       "noResults": "Non se atopou ningún resultado cos filtros actuais.",
@@ -1551,7 +1551,7 @@
     },
     "wineExplanation": {
       "proton-ge": "GE-Proton é unha variante de Proton creada por Glorious Eggroll. Está deseñada para usarse xunto co lanzador umu (predeterminado en Zero).",
-      "gpt": "Game Porting Toolkit é desenvolvido por Apple e recoméndase para Macs con Apple Silicon con chips M1+ . Funciona mellor con xogos máis recentes que usan DX12.",
+      "gpt": "Game Porting Toolkit é desenvolvido por Apple e recoméndase para Macs con Apple Silicon con chips M1+. Funciona mellor con xogos máis recentes que usan DX12.",
       "wine-crossover": "Wine-Crossover está baseado no proxecto de código aberto Crossover Wine e recoméndase para Macs con Intel e para xogos con DX11 ou anteriores.",
       "wine-staging-macos": "Wine-Staging-macOS está baseado no proxecto principal de Wine e recoméndase para Macs con Intel e para xogos con DX11 ou anteriores, especialmente combinado coa ferramenta DXMT.",
       "proton-cachyos": "Proton-CachyOS é unha variante de Proton mantida polo equipo de CachyOS. Inclúe ferramentas adicionais como DXVK-Sarek e D7VK."
@@ -1602,10 +1602,10 @@
         "priceDesc": "Prezo: de maior a menor",
         "trending": "Tendencias",
         "priceAsc": "Prezo: de menor a maior",
-        "releaseDesc": "Data de lanzamento: de novo a antigo",
-        "ratingAsc": "Clasificación: de baixa a alta",
+        "releaseDesc": "Data de lanzamento: nova a antiga",
+        "ratingAsc": "Puntuación: de menor a maior",
         "releaseAsc": "Data de lanzamento: antiga a nova",
-        "ratingDesc": "Clasificación: de alta a baixa",
+        "ratingDesc": "Puntuación: de maior a menor",
         "discount": "Maior desconto"
       },
       "noMatches": "Non hai xogos que coincidan cos filtros actuais.",
@@ -1796,7 +1796,7 @@
       },
       "stage": {
         "credentials": "Inicio de sesión da tenda",
-        "globalSettings": "Preferencias globais",
+        "globalSettings": "Configuración global",
         "perGameSettings": "Configuración do xogo",
         "categories": "Categorías personalizadas",
         "libraryCache": "Xogos instalados e biblioteca",
@@ -1805,7 +1805,7 @@
         "wineMetadata": "Versións de Wine / Proton"
       },
       "step3": {
-        "title": "Preferencias globais",
+        "title": "Configuración global",
         "categories_one": "Importar as categorías personalizadas ({{count}})",
         "categories_other": "Importar as categorías personalizadas ({{count}})",
         "categoriesHint": "Substitúe as túas categorías personalizadas polas da copia de seguridade.",
@@ -1856,7 +1856,7 @@
       "steps": {
         "credentials": "Inicio de sesión da tenda",
         "done": "Feito",
-        "global-settings": "Preferencias globais",
+        "global-settings": "Configuración global",
         "per-game": "Configuración do xogo",
         "library-system": "Biblioteca e sistema",
         "pick-file": "Escolle un ficheiro de copia de seguridade",
@@ -1950,7 +1950,7 @@
     "uncategorized": "Sen categoría",
     "zoom": {
       "collections": {
-        "gameGroup": "Arquivos do xogo",
+        "gameGroup": "Ficheiros do xogo",
         "changePlatform": "Cambiar de plataforma",
         "description": "Este produto inclúe máis dun ficheiro. Escolle o que queres instalar.",
         "loadError": "Non se puideron cargar os ficheiros.",
@@ -2029,7 +2029,7 @@
       },
       "sideload": {
         "exe": "Seleccionar executable",
-        "launcher-exe": "Selecciona o executable do launcher"
+        "launcher-exe": "Selecciona o executable do lanzador"
       },
       "stopInstall": {
         "keepInstalling": "Continuar coa instalación",
@@ -2042,7 +2042,7 @@
         "stopKeepFiles": "Deter e conservar os ficheiros"
       },
       "uninstall": {
-        "checkbox": "Eliminar prefixo: {{prefix}}{{newLine}}Nota: Esta acción non se pode reverter e tamén eliminará os arquivos de gardado sen copia de seguridade.",
+        "checkbox": "Eliminar prefixo: {{prefix}}{{newLine}}Nota: Esta acción non se pode reverter e tamén eliminará os ficheiros de gardado sen copia de seguridade.",
         "message": "Desexas desinstalar \"{{title}}\"?",
         "settingcheckbox": "Borrar configuración e eliminar rexistros{{newLine}}Nota: Esta acción non se pode desfacer. Todos os axustes se esquecerán e os rexistros serán eliminados.",
         "title": "Desinstalar",
@@ -2051,7 +2051,7 @@
         "cannotUninstallEpic": "Os xogos de Epic non poden ser desinstalados mentres outro xogo de Epic está sendo instalado.",
         "gameIsRunning": "{{title}} está en execución. Pecha o xogo para desinstalalo.",
         "steam_restart": "Steam péchase mentres se elimina o xogo e iníciase de novo se estaba en execución.",
-        "shared_prefix_warning": "Este xogo usa o prefixo do launcher, que pode compartir con outros xogos atopados. Para eliminar ese prefixo, elimina o propio launcher."
+        "shared_prefix_warning": "Este xogo usa o prefixo do lanzador, que pode compartir con outros xogos atopados. Para eliminar ese prefixo, elimina o propio lanzador."
       },
       "update": {
         "message": "Este xogo ten unha actualización, desexas actualizar agora?",
@@ -2100,7 +2100,7 @@
       "uninstall": "Desinstalar",
       "update": "Actualizar",
       "details": "Detalles",
-      "browse_files": "Ver Arquivos",
+      "browse_files": "Ver Ficheiros",
       "browse_wine_prefix": "Abrir Prefixo de Wine",
       "changelog": "Amosar rexistro de cambios",
       "play": "Xogar",
@@ -2192,7 +2192,7 @@
       "clickToOpen": "Fai clic para abrir",
       "game-scores": "Puntuacións do xogo",
       "protondb-compatibility-info": "Nivel de compatibilidade de Proton",
-      "steamdeck-compatibility-info": "Compatibilidade con SteamDeck",
+      "steamdeck-compatibility-info": "Compatibilidade con Steam Deck",
       "third-party-app": "Administrador de terceiros",
       "steamdeck": {
         "unsupported": "Non compatible",
@@ -2219,7 +2219,7 @@
       "anticheat-warning": {
         "ok": "De acordo",
         "cancel": "Non",
-        "disabled_installation": "Este xogo utiliza software antitrampas que non é compatible co teu sistema operativo ou o soporte non foi habilitado polos desenvolvedores do xogo. Isto significa que as funcións de multixogador non van funcionar, e que non hai nada que ti (ou o equipo de Zero) poida facer ao respecto.<br /><br />Para instalar este xogo e probalo de todos os modos, vai a Configuración, Avanzado, e selecciona a opción para permitir a instalación de xogos con antitrampas rexeitado ou roto.<br /><br />Ten en conta que non hai ningunha solución para isto e no caso de continuar, córrese un risco de ser baneado do xogo.",
+        "disabled_installation": "Este xogo utiliza software antitrampas que non é compatible co teu sistema operativo ou o soporte non foi habilitado polos desenvolvedores do xogo. Isto significa que as funcións de multixogador non van funcionar, e que non hai nada que ti (ou o equipo de Zero) poida facer ao respecto.<br /><br />Para instalar este xogo e probalo de todos os modos, vai a Configuración, Avanzado, e selecciona a opción para permitir a instalación de xogos con antitrampas rexeitado ou roto.<br /><br />Ten en conta que non hai ningunha solución para isto e no caso de continuar, córrese un risco de ser expulsado do xogo.",
         "install_anyway": "Si (Entendo que as características multixogador non funcionarán)",
         "multiplayer_message": "O soporte de antitrampas está roto ou foi rexeitado. O xogo podería executarse, pero as funcións de multixogador non van funcionar. Queres instalalo de todos os modos?",
         "title": "Antitrampas Roto/Rexeitado"
@@ -2307,11 +2307,11 @@
         "cover-hint": "Carátula/imaxe principal (fai clic na imaxe para buscar en SteamGridDB)",
         "image-hint": "Imaxe cadrada (fai clic na imaxe para buscar en SteamGridDB)",
         "game-executable": "Executable do xogo",
-        "launcher-exe": "Zero identificou os executables deste prefixo, pero esta entrada ten que iniciar o propio launcher ({{title}}). Non escollas aquí o executable dun xogo. Os xogos instalados pódense engadir despois con «Buscar xogos» na páxina do launcher.",
-        "launcher-exe-label": "Executable do launcher",
-        "launcher-exe-placeholder": "Executable do launcher",
-        "launcher-shortcuts-hint": "Zero atopou os executables de abaixo. Deixa seleccionado o launcher ({{title}}). Os xogos engádense despois con «Buscar xogos».",
-        "launcher-shortcuts-title": "Software detectado: escolle o launcher",
+        "launcher-exe": "Zero identificou os executables deste prefixo, pero esta entrada ten que iniciar o propio lanzador ({{title}}). Non escollas aquí o executable dun xogo. Os xogos instalados pódense engadir despois con «Buscar xogos» na páxina do lanzador.",
+        "launcher-exe-label": "Executable do lanzador",
+        "launcher-exe-placeholder": "Executable do lanzador",
+        "launcher-shortcuts-hint": "Zero atopou os executables de abaixo. Deixa seleccionado o lanzador ({{title}}). Os xogos engádense despois con «Buscar xogos».",
+        "launcher-shortcuts-title": "Software detectado: escolle o lanzador",
         "no-proton-shortcuts": {
           "subtitle": "Zero non detectou software instalado. Selecciona o executable manualmente.",
           "title": "Non se atopou ningún atallo"
@@ -2321,7 +2321,7 @@
         "target": "Que iniciar: un programa, un script, un atallo ou unha ligazón"
       },
       "placeholder": {
-        "image": "Insire a URL dunha imaxe ou selecciona unha do teu ordenador",
+        "image": "Insire o URL dunha imaxe ou selecciona unha do teu ordenador",
         "title": "Engade un título ao teu xogo/aplicación",
         "url": "Pega aquí o URL do xogo",
         "useragent": "Escribe aquí un axente de usuario personalizado que se usará nesta aplicación/xogo de navegador",
@@ -2365,7 +2365,7 @@
         "add-again": "Engadir de novo",
         "badge-web": "Aplicación web",
         "battlenet": {
-          "description": "O launcher de Blizzard para World of Warcraft, Diablo, Overwatch e máis."
+          "description": "O lanzador de Blizzard para World of Warcraft, Diablo, Overwatch e máis."
         },
         "check-again": "Comprobar de novo",
         "continue": "Continuar igualmente",
@@ -2381,7 +2381,7 @@
         "downloading": "Descargando o instalador…",
         "downloading-hint": "Zero descarga {{title}} directamente do servidor oficial do provedor. A aplicación non inclúe nada.",
         "ea-app": {
-          "description": "O launcher de Electronic Arts para os xogos de EA.",
+          "description": "O lanzador de Electronic Arts para os xogos de EA.",
           "note": "A aplicación de EA precisa unha versión recente de Wine. Se o instalador falla, proba outra versión de Wine ou Proton no paso de configuración."
         },
         "error": {
@@ -2394,7 +2394,7 @@
           "title": "{{title}} xa está instalado"
         },
         "macos-installer-notice": "macOS: ao final, o instalador inicia {{title}}. Esa xanela pode quedar baleira porque o instalador non usa a configuración gráfica de Zero. Péchaa, remata a configuración e inicia {{title}} desde Zero.",
-        "macos-requires-crossover": "macOS: este launcher precisa a versión comercial de CrossOver. As versións gratuítas de Wine poden instalalo, pero a súa xanela non se abre.",
+        "macos-requires-crossover": "macOS: este lanzador precisa a versión comercial de CrossOver. As versións gratuítas de Wine poden instalalo, pero a súa xanela non se abre.",
         "next-steps": "Abre {{title}}, inicia sesión, instala alí un xogo, volve a esta páxina e usa «Buscar xogos» para engadilo a Zero.",
         "not-found": {
           "description": "O instalador rematou, pero Zero non atopou {{title}} no prefixo de Wine. Téntao de novo ou selecciona o executable manualmente.",
@@ -2422,20 +2422,20 @@
         "subtitle": "Comeza cun modelo ou engade o teu propio executable ou enderezo web.",
         "title": "Engadir un xogo ou unha aplicación",
         "ubisoft-connect": {
-          "description": "O launcher de Ubisoft para Assassin's Creed, Far Cry e máis.",
+          "description": "O lanzador de Ubisoft para Assassin's Creed, Far Cry e máis.",
           "note": "Ubisoft Connect non funciona con todas as versións de Wine. Se non se inicia, proba outra."
         },
         "xbox-cloud": {
           "description": "Xoga a xogos de Xbox desde a nube nunha xanela propia a pantalla completa.",
           "note": "Xbox Cloud Gaming é oficialmente compatible con Edge e Chrome en Windows e macOS. En Linux, Microsoft pode bloquear a transmisión, e a compatibilidade cos mandos depende do teu sistema."
         },
-        "badge-launcher": "Launcher"
+        "badge-launcher": "Lanzador"
       },
       "advanced": {
         "title": "Avanzado",
         "hint": "Opcional. Configura as dependencias de Wine, o GAMEID de UMU e as variables de contorno antes de instalar.",
         "umu-id": "GAMEID de UMU",
-        "umu-info": "UMU usa GAMEID para aplicar correccións de Proton e datos da tenda. Indícao cando o xogo ou o launcher non estea na base de datos de UMU.",
+        "umu-info": "UMU usa GAMEID para aplicar correccións de Proton e datos da tenda. Indícao cando o xogo ou o lanzador non estea na base de datos de UMU.",
         "umu-placeholder": "Déixao baleiro para usar o valor predeterminado",
         "winetricks": "Executar winetricks",
         "winetricks-description": "Instala dependencias de Wine no prefixo seleccionado. Úsaas o instalador e despois a aplicación."
@@ -2463,8 +2463,8 @@
       "installing": "Instalando",
       "moving": "Movendo a instalación, agarda por favor",
       "notinstalled": "Este xogo non está instalado",
-      "notSupported": "Non soportado",
-      "notSupportedGame": "Non soportado",
+      "notSupported": "Non compatible",
+      "notSupportedGame": "Non compatible",
       "processing": "Procesando os ficheiros, agarda por favor",
       "queued": "En cola",
       "reparing": "Reparando xogo, agarda",
@@ -2490,7 +2490,7 @@
       "paused": "En pausa"
     },
     "submenu": {
-      "addShortcut": "Engadir acceso directo",
+      "addShortcut": "Engadir atallo",
       "addToSteam": "Engadir a Steam",
       "change": "Modificar a localización de instalación",
       "disableEosOverlay": "Desactivar superposición de Epic (EOS Overlay)",
@@ -2498,7 +2498,7 @@
       "move": "Mover xogo",
       "protondb": "Verificar compatibilidade",
       "removeFromSteam": "Eliminar de Steam",
-      "removeShortcut": "Eliminar accesos directos",
+      "removeShortcut": "Eliminar atallos",
       "settings": "Configuración",
       "store": "Páxina da tenda",
       "verify": "Verificar e reparar",
@@ -2559,10 +2559,10 @@
     },
     "steam": {
       "data": {
-        "achievements": "Logros",
-        "installInfo": "Tamaño da descarga",
-        "launchOptions": "Opcións de arranque",
-        "storeInfo": "Información da tenda"
+        "achievements": "logros",
+        "installInfo": "tamaño da descarga",
+        "launchOptions": "opcións de arranque",
+        "storeInfo": "información da tenda"
       },
       "loggedOut": {
         "failed": "Non se puido obter: {{data}}.",
@@ -2584,7 +2584,7 @@
       "empty": "Non se atopou ningún xogo instalado. Instala un mediante {{launcher}} e busca de novo.",
       "error": {
         "add": "Non se puideron engadir os xogos seleccionados: {{error}}",
-        "generic": "Non se puido examinar o prefixo do launcher: {{error}}",
+        "generic": "Non se puido examinar o prefixo do lanzador: {{error}}",
         "prefix-not-found": "Non se atopou o prefixo de Wine que usa {{launcher}}.",
         "registry-not-found": "Non se puido ler o rexistro de Wine deste prefixo.",
         "title": "Non se puideron engadir os xogos",

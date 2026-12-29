@@ -52,7 +52,7 @@
     },
     "box": {
       "cache-cleared": {
-        "message": "Zero gyorsítótár törölve.",
+        "message": "A Zero gyorsítótára törölve.",
         "title": "Gyorsítótár törölve"
       },
       "choose": "Kiválasztás",
@@ -74,8 +74,8 @@
           "message": "Lejártak a hitelesítő adatok, jelentkezz ki, majd be újra."
         },
         "cx-bottle-not-found": {
-          "message": "A(z) „{{bottle_name}}” CrossOver palack nem létezik, nem lehet elindítani!",
-          "title": "A CrossOver palack nem található"
+          "message": "A(z) „{{bottle_name}}” CrossOver-palack nem létezik, nem lehet elindítani!",
+          "title": "A CrossOver-palack nem található"
         },
         "dxvk": {
           "message": "Hiba a DXVK/VKD3D telepítésekor. Ellenőrizd az internetkapcsolatot!",
@@ -118,7 +118,7 @@
         "remove": {
           "steam": {
             "body": "A(z) {{game}} eltávolítása a Steamből sikertelen volt:{{newLine}}{{error}}",
-            "title": "Hiba a játék Steamről való eltávolításakor"
+            "title": "Hiba a játék Steamből való eltávolításakor"
           }
         },
         "steam-running": "A Steam fut. Zárd be, majd próbáld újra.",
@@ -139,8 +139,8 @@
       },
       "reset-app": {
         "question": {
-          "message": "Biztos, hogy visszaállítod a Zerót? Ez eltávolítja az összes beállítást és a gyorsítótárat, de a telepített játékokat és az áruházi bejelentkezéseket nem. Ezután a Zero újraindul.",
-          "title": "Zero visszaállítása"
+          "message": "Biztos, hogy alaphelyzetbe állítod a Zerót? Ez eltávolítja az összes beállítást és a gyorsítótárat, de a telepített játékokat és az áruházi bejelentkezéseket nem. Ezután a Zero újraindul.",
+          "title": "Zero alaphelyzetbe állítása"
         }
       },
       "runexe": {
@@ -397,7 +397,7 @@
       "filters_applied_one": "{{count}} szűrő alkalmazva",
       "show_bundles_only": "Csomagokból",
       "show_free_only": "Ingyenes",
-      "show_itchio_software_only": "Itch.io szoftverek és anyagok"
+      "show_itchio_software_only": "Szoftverek és anyagok az itch.io-ról"
     },
     "help": {
       "amdfsr": "Az AMD FSR 1.0 teljes képernyős módosítása csak GE-Proton és TKG verziókkal működik X11 alatt. Nem érhető el a Valve Protonban vagy a hivatalos Wine-ban, és nem kompatibilis a Wine-Waylanddel.",
@@ -406,7 +406,7 @@
       "esync": "Az Esync csak a Proton 10 és a régebbi, módosított Wine-verziók esetében releváns. A Proton 11-ből már eltávolították, a hivatalos Wine pedig figyelmen kívül hagyja.",
       "fsync": "Az Fsync csak tartalékmegoldásként használatos, amikor az NTSync nem érhető el, például a 6.14-esnél régebbi kerneleken, vagy ha a /dev/ntsync nem áll rendelkezésre.",
       "game_language": {
-        "fallback": "Hagyd üresen a Zero nyelvének használatához",
+        "fallback": "Hagyd üresen a Zero nyelvének használatához.",
         "in_game_config": "Nem minden játék támogatja ezt a konfigurációt, néhánynak játékbeli nyelvi beállításai vannak.",
         "valid_codes": "A működő nyelvkódok a játékokon múlnak."
       },
@@ -417,7 +417,7 @@
         "part4": "Használd a(z) ",
         "part5": "Játékargumentumok",
         "part6": " mezőt az indítási parancs után megadandó argumentumokhoz, például: ",
-        "part7": " néhány játék esetén az indító kihagyásához, stb."
+        "part7": ", néhány játék esetén az indító kihagyásához stb."
       },
       "preferSystemLibs": "Az egyéni Wine-verziók (Wine-GE, Wine-Lutris) saját programkönyvtár-függőségekkel vannak szállítva. Ezen beállítás engedélyezésével figyelmen kívül hagyod ezeket a szállított programkönyvtárakat és a Wine a rendszer programkönyvtárait fogja használni. Figyelem! Hibák merülhetnek fel, ha a függőségek nem teljesülnek.",
       "steam_path": {
@@ -430,7 +430,7 @@
         "part3": "Kézi szinkronizálás: válaszd a letöltést, hogy letöltsd a felhőben tárolt játékmentéseket. Válaszd a feltöltést, hogy feltöltsd a helyieket a felhőbe. A kényszerített letöltés és kényszerített feltöltés figyelmen kívül hagyja a helyi vagy a felhőben lévő fájlverziókat.",
         "part4": "A mentések automatikus szinkronizálása minden egyes alkalommal szinkronizálja a mentéseket, amikor elindítod és miután befejezed a játékot."
       },
-      "vkd3d": "A VKD3D egy Vulkan-alapú fordítóréteg DirectX 12-es játékokhoz. Engedélyezése jelentősen javíthatja a kompatibilitást. Nincs hatása régebbi DirectX-es játékokra, használatához DXVK szükséges.",
+      "vkd3d": "A VKD3D egy Vulkan-alapú fordítóréteg DirectX 12-es játékokhoz. Engedélyezése jelentősen javíthatja a kompatibilitást. Nincs hatása régebbi DirectX-es játékokra, azokhoz DXVK szükséges.",
       "wine": {
         "part1": "A Zero a Wine, Proton és CrossOver verzióit a következő mappákban keresi:",
         "part2": "Más hely esetén használj egy szimbolikus linket az egyik mappához"
@@ -447,7 +447,7 @@
         "additionalOptions": "További átadandó parancssori kapcsolók a gamescope-hoz.",
         "forceGrabCursor": "Mindig relatív egérmód használata a mutató láthatóságától függő váltás helyett. (Hasznos, ha az alkalmazások elveszítik a fókuszt)",
         "hdr": "A Gamescope megkérése a HDR-kimenet engedélyezésére. A kijelzőnek, a kompozitornak és a játéknak is támogatnia kell a HDR-t.",
-        "windowType": "Ahogyan a Gamescope megjeleníti a játékablakot.",
+        "windowType": "Hogyan jelenítse meg a gamescope a játékablakot.",
         "adaptiveSync": "Változó képfrissítési gyakoriság engedélyezése a játékablakhoz, ha a kijelző támogatja."
       },
       "dxvknvapi": "DXVK-NVAPI a NVAPI egy megvalósítása, amely a DXVK-ra és a Linux eredeti NVAPI-jára épül, és lehetővé teszi a DLSS használatát az Nvidia videókártyákon.",
@@ -476,7 +476,7 @@
       "advertiseAvxForRosetta": "Engedélyezi az AVX utasításkészlet támogatását, amikor windowsos játékokat futtatsz Rosettán keresztül Apple Silicon chippel szerelt Maceken. Erre szükség lehet egyes játékoknál, például a Death Stranding esetében, amelyek igénylik az AVX támogatását.",
       "download_proton_steam": "Ha engedélyezve van, a GE-Proton közvetlenül a Steam kompatibilitási eszközök könyvtárába lesz letöltve és nem a Zero alapértelmezett elérési útjára. A fenti „A Steam alapértelmezett elérési útja” beállításban megadott Steam elérési utat fogja használni.",
       "wine-wayland": "A Wine-Wayland illesztőprogram lehetővé teszi, hogy a játékok natívan a Wayland megjelenítési protokoll alatt fussanak. Ez még kísérleti funkció, és egyes játékoknál hibákat okozhat. A GE-Proton és a Proton-CachyOS esetében a PROTON_ENABLE_WAYLAND változót használja; a Valve Proton figyelmen kívül hagyhatja.",
-      "WoW64": "Az új WoW64 mód 64 bites Wine-környezetben futtatja a 32 bites windowsos játékokat, a gazdagép 32 bites könyvtárai nélkül. A Wine 11 már teljes mértékben támogatja, a Protonban azonban még külön engedélyezni kell.",
+      "WoW64": "Az új WoW64 mód 64 bites Wine-környezetben futtatja a 32 bites windowsos játékokat, a gazdagép 32 bites programkönyvtárai nélkül. A Wine 11 már teljes mértékben támogatja, a Protonban azonban még külön engedélyezni kell.",
       "nvidiaprime": {
         "details": "Dedikált grafikus kártya használata a játék megjelenítéséhez a több GPU-s rendszereken. Csak olyan játékra szánt laptopokon és asztali számítógépeken van rá szükség, amelyek kimenet nélküli GPU-t használnak a megjelenítéshez (NVIDIA Optimus, AMD Dynamic Switchable Graphics)",
         "link": "További részletekért nézd meg a wikinket"
@@ -509,7 +509,7 @@
       "help": "Súgó",
       "wine-path": "Wine-útvonal",
       "wine-repfix": {
-        "message": "A Wine egy úgynevezett WINEPREFIX-et használ a Windows-alkalmazások elkülönítésére. Ez a prefix tartalmazza a Wine konfigurációs fájljait, valamint a C: meghajtó (a Windows operációs rendszer fő lemezének) fájlstruktúrájának másolatát. A C: meghajtó ezen másolatában tárolódnak a játékmentéseid és a winetricks segítségével telepített függőségek."
+        "message": "A Wine egy úgynevezett WINEPREFIX-et használ a Windows-alkalmazások elkülönítésére. Ez a környezet tartalmazza a Wine konfigurációs fájljait, valamint a C: meghajtó (a Windows operációs rendszer fő lemezének) fájlstruktúrájának másolatát. A C: meghajtó ezen másolatában tárolódnak a játékmentéseid és a winetricks segítségével telepített függőségek."
       },
       "wine-path-invalid": "A Wine-útvonal érvénytelen, válassz másikat.",
       "wine-path-none-found": "Nem található Wine-verzió, tölts le egyet a Wine-kezelőből",
@@ -678,13 +678,13 @@
       "gamescope": {
         "nis": "NVIDIA képskálázás (NIS)",
         "borderless": "Keret nélküli",
-        "fpsLimiter": "FPS korlátozó",
+        "fpsLimiter": "FPS-korlátozó",
         "gameHeight": "Játék magassága",
         "upscaleWidth": "Szélesség felskálázása",
         "fullscreen": "Teljes képernyős",
         "gameWidth": "Játék szélessége",
         "upscaleHeight": "Magasság felskálázása",
-        "fpsLimiterNoFocus": "FPS korlátozó (fókuszon kívül)",
+        "fpsLimiterNoFocus": "FPS-korlátozó (fókuszon kívül)",
         "interger": "Egészértékű felskálázás",
         "stretch": "Kép nyújtása",
         "windowed": "Ablakos mód",
@@ -716,7 +716,7 @@
       "linux": "Linux",
       "mac": "Mac",
       "win": "Windows",
-      "browser": "böngésző"
+      "browser": "Böngésző"
     },
     "please-wait": "Kis türelmet…",
     "progress": "Haladás",
@@ -742,9 +742,9 @@
       "addgamestosteam": "Játékok automatikus hozzáadása a Steamhez",
       "alt-gogdl-bin": "Alternatív GOGDL bináris választása",
       "alt-legendary-bin": "Alternatív Legendary bináris választása",
-      "autodxvk": "A DXVK automatikus telepítése/frissítése a környezeten",
+      "autodxvk": "A DXVK automatikus telepítése/frissítése a környezetben",
       "autosync": "Mentések automatikus szinkronizálása",
-      "autovkd3d": "A VKD3D automatikus telepítése/frissítése a környezeten",
+      "autovkd3d": "A VKD3D automatikus telepítése/frissítése a környezetben",
       "change-target-exe": "Alternatív EXE-fájl választása a futtatáshoz",
       "crossover-version": "Crossover-/Wine-verzió",
       "custom_themes_path": "Egyéni témaútvonalak",
@@ -752,7 +752,7 @@
       "default-install-path": "Alapértelmezett telepítési útvonal",
       "default-steam-path": "A Steam alapértelmezett elérési útja",
       "defaultWinePrefix": "Mappa beállítása az új Wine-környezeteknek",
-      "disable_controller": "Játékvezérlős navigáció letiltása a Zeróban",
+      "disable_controller": "Kontrolleres navigáció letiltása a Zeróban",
       "discordRPC": "Discord Rich Presence engedélyezése",
       "download-no-https": "Játékok letöltése HTTPS nélkül (CDN-ek esetén hasznos, például LanCache esetén)",
       "egs-sync": "Szinkronizálás a telepített Epic Gamesszel",
@@ -764,7 +764,7 @@
         "disable": "Letiltás",
         "enable": "Engedélyezés",
         "install": "Telepítés",
-        "installed": "Az EOS átfedés telepítve van",
+        "installed": "Az EOS-átfedés telepítve van",
         "installing": "Az EOS-átfedés telepítése folyamatban…",
         "latestVersion": "Legfrissebb verzió: {{version}}",
         "notInstalled": "Az EOS-átfedés nincs telepítve",
@@ -826,8 +826,8 @@
         "descriptiveNames": {
           "legendary": "Epic Games / Legendary napló",
           "game-log": "A(z) {{gameTitle}} játéknaplója",
-          "gog": "GOG napló",
-          "app": "Általános Zero napló",
+          "gog": "GOG-napló",
+          "app": "Általános Zero-napló",
           "nile": "Amazon- / Nile-napló",
           "zoom": "Zoom-napló",
           "itchio": "itch.io-napló",
@@ -841,7 +841,7 @@
         "instructions": "Nyiss egy hibajegyet a GitHubon, írd le, mi történt és mit vártál, majd csatold a játék vagy az indító naplóját.",
         "wrap-lines": "Hosszú sorok tördelése"
       },
-      "mangohud": "Mangohud engedélyezése (a Mangohudnak telepítve kell lennie)",
+      "mangohud": "MangoHud engedélyezése (a MangoHudnak telepítve kell lennie)",
       "manualsync": {
         "download": "Letöltés",
         "forcedownload": "Kényszerített letöltés",
@@ -855,13 +855,13 @@
       "black-screen": "Fekete képernyő a játékok előtt és után",
       "black-screen-description": "Elrejti az asztalt a játék indulásakor és befejezésekor. A bezáráshoz vidd az egeret a bal felső sarokba, és kattints a keresztre, vagy nyomd meg az Esc billentyűt.",
       "disable-tracking": "A futó játékok követésének kikapcsolása",
-      "disable-tracking-description": "A Zero csak elindítja a játékokat. A játékidőt nem számolja, a Zero nem tér vissza magától a játék után, és nincs leállítás gomb. Az áruházak segédprogramjai és indítói nyitva maradnak, a játék utáni szkriptek nem futnak le, a mentések pedig a következő indítás előtt töltődnek fel.",
+      "disable-tracking-description": "A Zero csak elindítja a játékokat. A játékidőt nem számolja, a Zero nem tér vissza magától a játék után, és nincs leállítás gomb. Az áruházak segédprogramjai és indítói nyitva maradnak, a játék utáni parancsfájlok nem futnak le, a mentések pedig a következő indítás előtt töltődnek fel.",
       "minimize-on-launch": "Kicsinyítés a rendszertálcára játék közben",
       "offlinemode": "Játék futtatása offline",
       "prefered_language": "Előnyben részesített nyelv (nyelvkód)",
       "preferSystemLibs": "Rendszer programkönyvtárainak előnyben részesítése",
       "runexe": {
-        "title": "EXE-fájl futtatása a környezeten",
+        "title": "EXE-fájl futtatása a környezetben",
         "description": "Bármely futtatható fájl futtatása ebben a környezetben, például egy telepítő"
       },
       "savefolder": {
@@ -884,7 +884,7 @@
       "showMetalOverlay": "Statisztikai átfedés megjelenítése",
       "addgamestoapplications": "Játékok automatikus hozzáadása az Alkalmazásokhoz",
       "alt-nile-bin": "Alternatív Nile bináris választása",
-      "autodxvknvapi": "A DXVK-NVAPI automatikus telepítése/frissítése a környezeten",
+      "autodxvknvapi": "A DXVK-NVAPI automatikus telepítése/frissítése a környezetben",
       "frameless-window": {
         "confirmation": {
           "message": "Ez még mindig egy kísérleti funkció. Jelentsd az esetleges hibákat a GitHubon.",
@@ -895,7 +895,7 @@
       "gamescope": {
         "enableUpscaling": "Felskálázás engedélyezése",
         "missingMsg": "A gamescope nem található a PATH-on. Telepítsd, vagy add hozzá a PATH-hoz.",
-        "enableLimiter": "FPS korlátozó engedélyezése",
+        "enableLimiter": "FPS-korlátozó engedélyezése",
         "enableForceGrabCursor": "Mutató kényszerített megragadásának engedélyezése",
         "additionalOptionsWarning": "A beállítások változtatás nélkül kerülnek átadásra a Gamescope-nak. Az érvénytelen vagy nem támogatott kapcsolók megakadályozhatják a játék elindulását.",
         "additionalOptionsDocs": "Nézd meg a Gamescope dokumentációját",
@@ -907,7 +907,7 @@
       "disablePlaytimeSync": "Játékidő-szinkronizálás letiltása",
       "experimental_features": {
         "enableHelp": "Súgó összetevő",
-        "cometSupport": "Comet támogatás",
+        "cometSupport": "Comet-támogatás",
         "steamExperimentalSupport": "Steam-integráció (kísérleti)"
       },
       "msync": "Az Msync engedélyezése",
@@ -950,8 +950,8 @@
         "description": "PRIME megjelenítés-átadás (NVIDIA Optimus / AMD kapcsolható grafika)"
       },
       "hide-window-on-protocol-launch": "Zero elrejtése, amikor egy parancsikon indít játékot",
-      "gamepad-initial-repeat-delay": "A játékvezérlő-bemenet kezdeti ismétlési késleltetése",
-      "gamepad-repeat-frequency": "A játékvezérlő-bemenet ismétlési gyakorisága",
+      "gamepad-initial-repeat-delay": "A kontrollerbemenet kezdeti ismétlési késleltetése",
+      "gamepad-repeat-frequency": "A kontrollerbemenet ismétlési gyakorisága",
       "steamRuntime": {
         "label": "Steam futtatókörnyezet (natív linuxos játékok)",
         "noRuntimeOption": "Nincs (futtatás a gazdagépen)",
@@ -966,7 +966,7 @@
         "description": "Olyan játékok telepítésének engedélyezése, amelyek csalás elleni védelme ismerten nem működik ezen a rendszeren"
       },
       "disableController": {
-        "description": "A Zero ne reagáljon játékvezérlő-bemenetre"
+        "description": "A Zero ne reagáljon a kontroller bemenetére"
       },
       "disableDiscounts": "Az „Ingyenes játékok és akciók” oldal letiltása",
       "experimental_features_description": {
@@ -987,7 +987,7 @@
         "description": "A Wine konfigurációs paneljének megnyitása ehhez a környezethez"
       },
       "winetricks": {
-        "description": "Windows-könyvtárak és -összetevők telepítése ebbe a környezetbe"
+        "description": "Windows-programkönyvtárak és -összetevők telepítése ebbe a környezetbe"
       },
       "wow64": {
         "description": "32 bites játékok futtatása 64 bites környezetben, külön környezet létrehozása nélkül"
@@ -1000,7 +1000,7 @@
       "msync-description": "Többszálas játékok gyorsítása macOS szinkronizációs primitívek használatával",
       "autoUpdateGames-description": "Játékfrissítések letöltése, amint megjelennek",
       "start-steam": "A Steam indítása azokhoz a játékokhoz, amelyekhez kell",
-      "start-steam-description": "Először elindítja a Steamet a tálcán, hogy ezek a játékok megtalálják a mentéseiket és az online funkcióikat. Ha a Steam előtte be volt zárva, a játék után újra bezárul.",
+      "start-steam-description": "Először elindítja a Steamet a rendszertálcán, hogy ezek a játékok megtalálják a mentéseiket és az online funkcióikat. Ha a Steam előtte be volt zárva, a játék után újra bezárul.",
       "fsync-description": "Fsync használata csak akkor, ha az NTSync nem érhető el",
       "showfps-description": "Képkockasebesség-számláló megjelenítése a játék felett",
       "hideChangelogsOnStartup-description": "A Zero frissítései után megjelenő kiadási megjegyzések kihagyása",
@@ -1013,7 +1013,7 @@
       "dxfpslimit-description": "A DirectX-es játékok képkockasebességének korlátozása a hőtermelés és az energiafogyasztás csökkentése érdekében",
       "download-no-https-description": "HTTPS mellőzése a játékfájlok lekérésekor (helyi CDN-gyorsítótár használatakor hasznos)",
       "discordRPC-description": "Az éppen játszott játék megjelenítése a Discord-profilodon",
-      "preferSystemLibs-description": "A rendszerre telepített könyvtárak használata a csomagoltak helyett",
+      "preferSystemLibs-description": "A rendszerre telepített programkönyvtárak használata a csomagoltak helyett",
       "esync-description": "Régi eventfd-szinkronizáció, csak régebbi Proton-/Wine-verziók használják",
       "enableFSRHack-description": "Régi teljes képernyős felskálázás DirectX-es játékokhoz (csak X11)",
       "offlinemode-description": "Játék elindítása az áruházhoz való csatlakozás nélkül",
@@ -1092,7 +1092,7 @@
       "fsr4Upgrade": "FSR 3.1 frissítése FSR 4-re",
       "backupSaves-description": "A módosított mentési fájlok biztonsági mentése minden szinkronizáláskor",
       "backups-error-location": "A mentési hely megváltozott a biztonsági mentés készítése óta",
-      "disable_guide_button": "Konzolmód-parancsikon letiltása",
+      "disable_guide_button": "A konzol mód gyorsgombjának letiltása",
       "dlssUpgrade": "DLSS / Streamline frissítése",
       "backups-restore-button": "Visszaállítás",
       "backups-restore": "Mentés visszaállítása",
@@ -1129,16 +1129,16 @@
         "unsupported": "Ez az Aurelia-verzió nem támogatja a windowsos Steamet.",
         "openingFailed": "A windowsos Steam nem nyílt meg. Ellenőrizd a naplót, és próbáld újra.",
         "installDone": "A windowsos Steam telepítve van. Jelentkezz be, mielőtt elindítanád.",
-        "blackWindow": "Ha a Steam ablaka fekete marad, állítsd le a Windows Steamet, és próbáld újra.",
+        "blackWindow": "Ha a Steam ablaka fekete marad, állítsd le a windowsos Steamet, és próbáld újra.",
         "prefix": "Környezet: {{path}}",
-        "runnerMissing": "Válassz Wine-verziót a Windows Steamhez.",
+        "runnerMissing": "Válassz Wine-verziót a windowsos Steamhez.",
         "runnerSaved": "Wine-verzió mentve.",
-        "stop": "Windows Steam leállítása",
-        "stopped": "A Windows Steam leállt.",
-        "wineVersion": "Wine-verzió a Windows Steamhez",
+        "stop": "Windowsos Steam leállítása",
+        "stopped": "A windowsos Steam leállt.",
+        "wineVersion": "Wine-verzió a windowsos Steamhez",
         "wineVersionAutomatic": "Automatikus (ajánlott)",
-        "wineVersionDescription": "A Windows Steam kliens telepítéséhez és futtatásához használt Wine-verzió.",
-        "wineVersionInstalled": "Ha a Windows Steam telepítése után módosítod, lehet, hogy újra kell telepíteni."
+        "wineVersionDescription": "A windowsos Steam kliens telepítéséhez és futtatásához használt Wine-verzió.",
+        "wineVersionInstalled": "Ha a windowsos Steam telepítése után módosítod, lehet, hogy újra kell telepíteni."
       },
       "steamPlatformSwitchInstall-description": "A letöltés elindítása a játékbeállítások bezárásakor, miután kiválasztottad egy steames játék linuxos vagy windowsos verzióját, a következő indítás helyett",
       "windowsSteamPrefix": "Windowsos Steam-környezet",
@@ -1157,7 +1157,7 @@
       },
       "launch-delay": {
         "description": "Több időt ad a Zerónak a videomemória felszabadítására. Növeld, ha egy játék alacsony beállításokat választ, mert túl korán ellenőrzi a memóriát.",
-        "general": "Az általános beállítás szerint",
+        "general": "A globális beállítás szerint",
         "label": "Várakozás játékindítás előtt (másodperc)"
       },
       "logo": {
@@ -1190,7 +1190,7 @@
         "name": "BattlEye AntiCheat futtatókörnyezet (régi)",
         "hint": "Régi futtatókörnyezet a BattlEye-védelemmel ellátott játékokhoz"
       },
-      "clear-cache": "Zero gyorsítótár törlése",
+      "clear-cache": "A Zero gyorsítótárának törlése",
       "copiedToClipboard": "Vágólapra másolva.",
       "copyToClipboard": "Összes beállítás másolása a vágólapra",
       "default_hint": "A szakasz változtatásai csak alapértelmezett értékként lesznek használva a játékok telepítésekor. Ha egy már telepített játék beállításait módosítanád, akkor használd a játéklap Beállítások gombját.",
@@ -1213,13 +1213,13 @@
         "categories": "Kategóriák",
         "tabs": "Beállítási kategóriák",
         "runners": "Futtatók",
-        "gamepad": "Játékvezérlő",
+        "gamepad": "Kontroller",
         "importExport": "Importálás / Exportálás",
         "about": "Névjegy",
         "gamescope": "Gamescope"
       },
       "open-config-file": "Beállítófájl megnyitása",
-      "reset-app": "A Zero visszaállítása",
+      "reset-app": "A Zero alaphelyzetbe állítása",
       "saves": {
         "gog_linux_native_warning": "A natív linuxos játékok nem támogatják a GOG felhőmentési funkcióját. Használd inkább a windowsos verziót.",
         "not_supported": "Ez a játék nem támogatja a felhőmentéseket."
@@ -1257,7 +1257,7 @@
         },
         "title": {
           "refreshGames": "Összes játék frissítése",
-          "resetApp": "A Zero visszaállítása",
+          "resetApp": "A Zero alaphelyzetbe állítása",
           "clearCache": "Gyorsítótár törlése",
           "clearImagesCache": "Képek gyorsítótárának törlése"
         },
@@ -1305,7 +1305,7 @@
         "wineTools": "Eszközök",
         "appearance": "Megjelenés",
         "behaviour": "Működés",
-        "controller": "Játékvezérlő",
+        "controller": "Kontroller",
         "environment": "Burkolóprogram és környezet",
         "gameplay": "Játékmenet",
         "graphics": "Grafika és fordítórétegek",
@@ -1378,7 +1378,7 @@
         "results": "Találatok a beállításokban"
       },
       "copySettings": {
-        "description": "A jelenlegi Zero-beállítás mentése JSON formátumban a vágólapra.",
+        "description": "A jelenlegi Zero-beállítások másolása JSON formátumban a vágólapra.",
         "button": "Másolás"
       },
       "about": {
@@ -1440,7 +1440,7 @@
         "reload": "Lap újratöltése",
         "home": "Ugrás az áruház kezdőlapjára",
         "disableGameInput": "Játékbemenet letiltása és visszatérés a Zero kezeléséhez",
-        "enableGameInput": "Billentyűzet- és játékvezérlő-bemenet engedélyezése az oldalon"
+        "enableGameInput": "Billentyűzet- és kontrollerbemenet engedélyezése az oldalon"
       }
     },
     "wine": {
@@ -2075,7 +2075,7 @@
     },
     "button": {
       "add_to_favourites": "Hozzáadás a kedvencekhez",
-      "cancel": "Megszakítás",
+      "cancel": "Mégse",
       "continue": "Letöltés folytatása",
       "finish": "Befejezés",
       "force_update": "Frissítés kényszerítése, ha elérhető",
@@ -2186,7 +2186,7 @@
       "version": "Verzió",
       "clickToOpen": "Kattints a megnyitáshoz",
       "game-scores": "Játékértékelések",
-      "protondb-compatibility-info": "Proton kompatibilitási szint",
+      "protondb-compatibility-info": "Proton-kompatibilitási szint",
       "steamdeck-compatibility-info": "Steam Deck-kompatibilitás",
       "third-party-app": "Külső kezelő",
       "steamdeck": {
@@ -2210,7 +2210,7 @@
       "path-not-writtable": "Figyelmeztetés: az elérési út lehet, hogy nem írható.",
       "space-after-install": "Telepítés után",
       "wineprefix": "Wine-környezet",
-      "wineversion": "Wine verzió",
+      "wineversion": "Wine-verzió",
       "anticheat-warning": {
         "cancel": "Nem",
         "title": "A csalás elleni védelem hibás vagy tiltásra került",
@@ -2239,7 +2239,7 @@
       "steam": {
         "install-steam": "Steam telepítése",
         "open-settings": "Steam-beállítások megnyitása",
-        "open-windows-steam": "Windows Steam megnyitása"
+        "open-windows-steam": "Windowsos Steam megnyitása"
       },
       "steam-windows-library": "Windows Steam",
       "components": {
@@ -2284,7 +2284,7 @@
       "title": "Telepítendő összetevők kiválasztása"
     },
     "setting": {
-      "winecrossoverbottle": "CrossOver palack",
+      "winecrossoverbottle": "CrossOver-palack",
       "show-wine-settings": "Wine-beállítások megjelenítése",
       "warn-use-shared-wine-config": "Csak akkor használd ezt, ha tudod, hogy mit csinálsz.<br />Ha azonos Wine-környezetet használsz több játékhoz, akkor az problémákat okozhat, ha a függőségeik nem kompatibilisek.",
       "use-shared-wine-config": "Megosztott Wine-környezet használata"
@@ -2304,7 +2304,7 @@
         "proton-shortcuts": "Felismert programok",
         "no-proton-shortcuts": {
           "title": "Nem találhatók parancsikonok",
-          "subtitle": "A Zero nem talált telepített programot. Válaszd ki helyette manuálisan a futtatható fájlt."
+          "subtitle": "A Zero nem talált telepített programot. Válaszd ki helyette kézzel a futtatható fájlt."
         },
         "game-executable": "A játék futtatható fájlja",
         "launcher-exe": "A Zero megtalálta a környezet futtatható fájljait, de ennek a bejegyzésnek magát az indítót ({{title}}) kell elindítania. Ne egy játék fájlját válaszd ki. A telepített játékok később a „Játékok keresése” gombbal adhatók hozzá az indító oldalán.",
@@ -2313,7 +2313,7 @@
         "launcher-shortcuts-hint": "A Zero az alábbi futtatható fájlokat találta. Hagyd kijelölve az indítót ({{title}}). A játékok később adhatók hozzá a „Játékok keresése” gombbal.",
         "launcher-shortcuts-title": "Észlelt szoftverek: válaszd ki az indítót",
         "store-app": "Vagy egy telepített Microsoft Store-alkalmazás",
-        "target": "Mit indítson: program, szkript, parancsikon vagy link"
+        "target": "Mit indítson: program, parancsfájl, parancsikon vagy link"
       },
       "placeholder": {
         "image": "Ide illeszd be a kép webcímét, vagy válassz egyet a számítógépedről",
@@ -2364,9 +2364,9 @@
         },
         "custom": {
           "action": "Egyéni",
-          "description": "Bármilyen futtatható fájl, szkript vagy webcím használata.",
+          "description": "Bármilyen futtatható fájl, parancsfájl vagy webcím használata.",
           "store-hint": "Az Epic, a GOG és az Amazon játékait bejelentkezés után a könyvtárból importáld, ne itt add hozzá.",
-          "title": "Egyéni alkalmazás, játék vagy szkript hozzáadása"
+          "title": "Egyéni alkalmazás, játék vagy parancsfájl hozzáadása"
         },
         "error": {
           "title": "Hiba történt",
@@ -2463,7 +2463,7 @@
       "processing": "Fájlok feldolgozása, kis türelmet",
       "queued": "Sorban áll",
       "reparing": "Játék javítása, kis türelmet",
-      "this-game-uses-third-party": "Ez a játék egy külső klienst használ, és jelenleg még nem támogatott",
+      "this-game-uses-third-party": "Ez a játék egy külső indítót használ, és jelenleg még nem támogatott",
       "totalDownloaded": "Összesen letöltve",
       "uninstalling": "Eltávolítás folyamatban",
       "updating": "A játék frissítése folyamatban",
@@ -2578,10 +2578,10 @@
     },
     "steam": {
       "data": {
-        "achievements": "Eredmények",
-        "installInfo": "Letöltési méret",
-        "launchOptions": "Indítási opciók",
-        "storeInfo": "Áruház adatai"
+        "achievements": "eredmények",
+        "installInfo": "letöltési méret",
+        "launchOptions": "indítási opciók",
+        "storeInfo": "áruházi adatok"
       },
       "loggedOut": {
         "failed": "Nem sikerült lekérni: {{data}}.",
@@ -2638,7 +2638,7 @@
       "add_other": "{{count}} játék hozzáadása",
       "added": "Már a könyvtáradban van:",
       "files": "Fájlok kiválasztása",
-      "hint": "Húzz parancsikonokat, programokat vagy szkripteket bárhová a Zeróra, vagy válaszd ki őket itt. A borítókat a Zero keresi meg.",
+      "hint": "Húzz parancsikonokat, programokat vagy parancsfájlokat bárhová a Zeróra, vagy válaszd ki őket itt. A borítókat a Zero keresi meg.",
       "title": "Több játék hozzáadása"
     }
   },

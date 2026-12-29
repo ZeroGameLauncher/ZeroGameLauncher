@@ -33,7 +33,7 @@
           }
         },
         "credentials": {
-          "message": "Jūsų kredencialai yra pasibaigę galioti, prašome atsijungti ir vėl prisijungti."
+          "message": "Jūsų prisijungimo duomenys nebegalioja, atsijunkite ir vėl prisijunkite."
         },
         "folder-not-found": {
           "title": "Atrodo, kad žaidimo aplankas ištrintas. Ar norite pašalinti žaidimą iš įdiegtų sąrašo?"
@@ -57,7 +57,7 @@
           "message": "Klaida atsisiunčiant „DXMT“! Patikrinkite savo ryšį!",
           "title": "„DXMT“ atsisiuntimo klaida"
         },
-        "executableNotFoundMessage": "„Zero“ nepavyko rasti šio žaidimo vykdomojo failo. Nurodykite jį žaidimo nustatymuose.",
+        "executableNotFoundMessage": "Zero nepavyko rasti šio žaidimo vykdomojo failo. Nurodykite jį žaidimo nustatymuose.",
         "remove": {
           "steam": {
             "body": "Nepavyko pašalinti „{{game}}“ iš „Steam“:{{newLine}} {{error}}",
@@ -66,7 +66,7 @@
         },
         "steam": {
           "not-ready": "Steam nepasileido arba neprisijungė, todėl žaidimas nebuvo paleistas. Atidarykite Steam, prisijunkite ir bandykite dar kartą. Taip pat galite nustatymuose išjungti „{{option}}“.",
-          "running": "„Steam“ veikia. Uždarykite „Steam“ ir bandykite dar kartą, arba iš naujo paleiskite „Steam“ vienam kartui, kad „Zero“ galėtų valdyti nuorodas, kol jis veikia.",
+          "running": "„Steam“ veikia. Uždarykite „Steam“ ir bandykite dar kartą, arba iš naujo paleiskite „Steam“ vienam kartui, kad Zero galėtų valdyti nuorodas, kol jis veikia.",
           "exe-not-found": "Žaidimo vykdomasis failas nerastas: {{path}}",
           "language-change": "Nepavyko pakeisti „{{game}}“ kalbos",
           "language-change-unknown": "„Aurelia“ nenurodė priežasties. Daugiau informacijos „Steam“ žurnale.",
@@ -127,11 +127,11 @@
         },
         "rosetta": {
           "title": "„Rosetta“ nerasta",
-          "message": "Kad „Zero“ tinkamai veiktų „macOS“ su „Apple Silicon“ lustais, reikia „Rosetta“. Įdiekite ją „macOS“ terminale šia komanda: „softwareupdate --install-rosetta“ ir paleiskite „Zero“ iš naujo."
+          "message": "Kad Zero tinkamai veiktų „macOS“ su „Apple Silicon“ lustais, reikia „Rosetta“. Įdiekite ją „macOS“ terminale šia komanda: „softwareupdate --install-rosetta“ ir paleiskite Zero iš naujo."
         },
         "itchio": {
           "installer": {
-            "message": "Zero nustatė, kad „{{title}}“ vykdomasis failas yra diegimo programa ({{exe}}).\n\nZero bandys ją paleisti tyliai ir įdiegti žaidimą čia:\n{{path}}\n\nJei po to žaidimas nepasileis, atverkite žaidimo nustatymai > išplėstiniai > alternatyvus EXE ir pasirinkite tikrąjį žaidimo vykdomąjį failą.\n\nTęsti paleidimą?",
+            "message": "Zero nustatė, kad „{{title}}“ vykdomasis failas yra diegimo programa ({{exe}}).\n\nZero bandys ją paleisti tyliai ir įdiegti žaidimą čia:\n{{path}}\n\nJei po to žaidimas nepasileis, atverkite Žaidimo nustatymai > Išplėstiniai > Alternatyvus EXE ir pasirinkite tikrąjį žaidimo vykdomąjį failą.\n\nTęsti paleidimą?",
             "title": "Aptikta diegimo programa"
           }
         },
@@ -157,7 +157,7 @@
         }
       },
       "cache-cleared": {
-        "message": "„Zero“ podėlis išvalytas.",
+        "message": "Zero podėlis išvalytas.",
         "title": "Podėlis išvalytas"
       },
       "choose-egs-prefix": "Pasirinkite prefiksą, kuriame įdiegta EGS",
@@ -167,8 +167,8 @@
       "customWine": "Pasirinkite „Wine“ ar „Proton“ vykdomąjį failą",
       "reset-app": {
         "question": {
-          "title": "Atstatyti „Zero“",
-          "message": "Ar tikrai norite atstatyti „Zero“? Bus pašalinti visi nustatymai ir podėlis, bet ne įdiegti žaidimai ar prisijungimai prie parduotuvių. Po to „Zero“ bus paleista iš naujo."
+          "title": "Atstatyti Zero",
+          "message": "Ar tikrai norite atstatyti Zero? Bus pašalinti visi nustatymai ir podėlis, bet ne įdiegti žaidimai ar prisijungimai prie parduotuvių. Po to Zero bus paleista iš naujo."
         }
       },
       "saveConflict": {
@@ -267,7 +267,7 @@
         "update_game": "Atnaujinti žaidimą",
         "options": "Parinktys",
         "scroll": "Slinkti",
-        "game_details": "Žaidimo išsamumas",
+        "game_details": "Žaidimo informacija",
         "move_cursor": "Judinti pelės žymeklį",
         "open_virtual_keyboard": "Atidaryti virtualią klaviatūrą",
         "space": "Tarpas",
@@ -384,15 +384,15 @@
       },
       "other": {
         "part4": "Naudokite ",
-        "part5": "Žaidimo argumentai",
-        "part7": " , kad praleistų paleidyklę kai kuriuose žaidimuose ir pan.",
-        "part6": " , kad būtų pakviestas po komandos paleidimo, pavyzdžiui: "
+        "part5": "žaidimo argumentus",
+        "part7": ", kad kai kuriuose žaidimuose būtų praleista paleidyklė, ir pan.",
+        "part6": ", kad jie būtų pridėti po paleidimo komandos, pavyzdžiui: "
       },
       "content": {
         "downloadManager": "Rodo dabartinius ir buvusius atsisiuntimus.",
         "login": "Prisijungti prie įvairių parduotuvių.",
-        "settingsDefault": "Rodo visus „Zero“ nustatymus ir numatytąsias parinktis žaidimams.",
-        "wineManager": "Įdiegia skirtingas „Wine“, „Proton“, „Crossover“ ir pan. versijas.",
+        "settingsDefault": "Rodo visus Zero nustatymus ir numatytąsias parinktis žaidimams.",
+        "wineManager": "Įdiegia skirtingas „Wine“, „Proton“, „CrossOver“ ir pan. versijas.",
         "customThemesPath": "Peržiūrėkite mūsų „Wiki“.",
         "defaultInstallPath": "Numatytasis kelias, parenkamas diegiant žaidimus.",
         "library": "Rodo visus turimus žaidimus."
@@ -401,15 +401,15 @@
       "game_language": {
         "in_game_config": "Ne visi žaidimai palaiko šią konfigūraciją, kai kurie turi savo kalbos nustatymą.",
         "valid_codes": "Tinkami kalbos kodai yra priklausomi nuo žaidimo.",
-        "fallback": "Palikti tuščią, norint naudoti „Zero“ kalbą."
+        "fallback": "Palikti tuščią, norint naudoti Zero kalbą."
       },
       "wine": {
-        "part1": "„Zero“ ieško „Wine“, „Proton“ ir „CrossOver“ versijų šiuose aplankuose:",
+        "part1": "Zero ieško „Wine“, „Proton“ ir „CrossOver“ versijų šiuose aplankuose:",
         "part2": "Kitoms vietoms naudokite simbolinę nuorodą į vieną iš šių aplankų"
       },
       "mangohud": "„MangoHUD“ yra perdanga, kuri rodo ir stebi kdr./sek., temperatūrą, „CPU“/„GPU“ apkrovą ir kitus sisteminius išteklius.",
       "steam_path": {
-        "info": "Pagal šį kelią „Zero“ nustato, kurią „Proton“ versiją naudoja „Steam“, kai prie „Steam“ pridedami ne „Steam“ žaidimai."
+        "info": "Pagal šį kelią Zero nustato, kurią „Proton“ versiją naudoja „Steam“, kai prie „Steam“ pridedami ne „Steam“ žaidimai."
       },
       "gamescope": {
         "fpsLimiter": "Kadrų skaičius, iki kurio „gamescope“ riboja žaidimą. Pvz.: 60",
@@ -427,8 +427,8 @@
       },
       "dxvk": "DXVK yra „Vulkan“ pagrindu veikiantis vertimo sluoksnis „DirectX“ 9, 10 ir 11 žaidimams. Įjungus suderinamumas gali pagerėti. Gali sukelti problemų, ypač senesniuose „DirectX“ žaidimuose.",
       "sync": {
-        "part1": "„Zero“ bando atspėti teisingą išsaugojimų aplanką ir dažniausiai pavyksta. Jei aplankas neteisingas, pakeiskite jį pakeitimo lauke.",
-        "part2": "Pakeitus „Wine“ ar „Proton“ prefikso aplanką, šį kelią reikės patikrinti dar kartą, nes „Proton“ naudoja kitokį prefiksą (/pfx) ir naudotojo vardą (steamuser). Galite tiesiog ištrinti dabartinį kelią, išeiti iš sinchronizavimo nustatymų ir grįžti: „Zero“ iš naujo atspės aplanką su teisingu prefiksu.",
+        "part1": "Zero bando atspėti teisingą išsaugojimų aplanką ir dažniausiai pavyksta. Jei aplankas neteisingas, pakeiskite jį pakeitimo lauke.",
+        "part2": "Pakeitus „Wine“ ar „Proton“ prefikso aplanką, šį kelią reikės patikrinti dar kartą, nes „Proton“ naudoja kitokį prefiksą (/pfx) ir naudotojo vardą (steamuser). Galite tiesiog ištrinti dabartinį kelią, išeiti iš sinchronizavimo nustatymų ir grįžti: Zero iš naujo atspės aplanką su teisingu prefiksu.",
         "part3": "Rankinis sinchronizavimas: pasirinkite „Atsisiųsti“, kad atsisiųstumėte debesyje laikomus išsaugojimus. Pasirinkite „Įkelti“, kad įkeltumėte vietinius išsaugojimus į debesį. „Priverstinai atsisiųsti“ ir „Priverstinai įkelti“ nepaiso vietinės arba debesyje esančios versijos.",
         "part4": "Automatinis sinchronizavimas sinchronizuoja išsaugojimus kaskart, kai pradedate ir kai baigiate žaisti."
       },
@@ -442,7 +442,7 @@
       "gamemode": "„Feral GameMode“ automatiškai ir laikinai pritaiko sistemą, kol veikia žaidimai. Įjungus našumas gali pagerėti.",
       "amdfsr": "AMD viso ekrano „FSR 1.0“ veikia tik su „GE-Proton“/TKG X11 aplinkoje. Jo nėra „Valve Proton“ ir originalioje „Wine“, ir jis nesuderinamas su „Wine-Wayland“.",
       "dxfpslimit": "Nustato kadrų dažnio ribą „DirectX“ (9-12) žaidimams",
-      "download_proton_steam": "Kai įjungta, „GE-Proton“ atsisiunčiama tiesiai į „Steam“ suderinamumo įrankių katalogą, o ne į numatytąjį „Zero“ kelią. Naudojamas aukščiau nustatyme „Numatytas Steam kelias“ nurodytas kelias.",
+      "download_proton_steam": "Kai įjungta, „GE-Proton“ atsisiunčiama tiesiai į „Steam“ suderinamumo įrankių katalogą, o ne į numatytąjį Zero kelią. Naudojamas aukščiau nustatyme „Numatytas Steam kelias“ nurodytas kelias.",
       "WoW64": "Naujoji „WoW64“ veiksena vykdo 32 bitų „Windows“ žaidimus 64 bitų „Wine“ prefikse be 32 bitų sistemos bibliotekų. „Wine 11“ ją visiškai palaiko, o „Proton“ ją dar reikia įjungti.",
       "wine-wayland": "„Wine-Wayland“ tvarkyklė leidžia žaidimams veikti tiesiogiai „Wayland“ rodymo protokolu. Ji dar eksperimentinė ir kai kuriuose žaidimuose gali sukelti problemų. „GE-Proton“ ir „Proton-CachyOS“ naudoja PROTON_ENABLE_WAYLAND, o „Valve Proton“ gali jo nepaisyti.",
       "advertiseAvxForRosetta": "Įjungia AVX instrukcijų palaikymą, kai „Windows“ žaidimai per „Rosetta“ paleidžiami „Apple Silicon“ „Mac“ kompiuteriuose. To gali reikėti kai kuriems žaidimams, pavyzdžiui, „Death Stranding“, kuriems būtina AVX.",
@@ -450,7 +450,7 @@
         "details": "Naudoti atskirą vaizdo plokštę žaidimui apdoroti sistemose su keliomis vaizdo plokštėmis. Reikia tik žaidimų nešiojamiesiems arba stacionariems kompiuteriams, kurie vaizdą apdoroja atskira plokšte be išvesties (NVIDIA Optimus, AMD Dynamic Switchable Graphics)",
         "link": "Peržiūrėkite daugiau informacijos mūsų „Wiki“"
       },
-      "hide-window-on-protocol-launch": "„Zero“ langas lieka paslėptas, kai žaidimas paleidžiamas išorine nuoroda, pavyzdžiui, sukurta su „Pridėti prie Steam“.",
+      "hide-window-on-protocol-launch": "Zero langas lieka paslėptas, kai žaidimas paleidžiamas išorine nuoroda, pavyzdžiui, sukurta su „Pridėti prie Steam“.",
       "aureliaLinuxRuntime": "„Aurelia“ paleidžia „Steam“ žaidimus tame konteineryje, kurį naudotų „Steam“. Pasirinkite kitą aplinką arba „Jokios“, kad žaidimas veiktų tiesiogiai sistemoje. Taikoma nuo kito paleidimo.",
       "backupSaves": "Atsarginės kopijos yra prieauginės ir saugomos aplanke Saves_Backup numatytajame įdiegimo kelyje",
       "custom_themes_path": "Nenaudokite CSS failų iš nepatikimų šaltinių.",
@@ -461,15 +461,15 @@
       "fsync": "Fsync naudojamas tik kaip atsarginis variantas, kai NTSync neprieinamas, pavyzdžiui, senesniuose nei 6.14 branduoliuose arba kai nėra /dev/ntsync.",
       "hdrMode": "„Automatiškai“ leidžia žaidimui ir kompozitoriui susitarti dėl HDR. „Priverstinai“ naudinga kompozitoriams, kurie nepraneša HDR atsargos (pvz., KDE Plasma ar Hyprland). „Išjungta“ išjungia HDR žaidimams su išblukusiu ar sugadintu vaizdu.",
       "msync": "Msync skirtas sumažinti wineserver apkrovą procesorių apkraunančiuose žaidimuose. Įjungus našumas gali pagerėti.",
-      "nvapiMode": "„Proton“ pagal numatymą įjungia NVAPI. Išjunkite, jei žaidimas stringa ar užstringa su ne NVIDIA vaizdo plokšte, arba įjunkite priverstinai žaidimams, kurie patys neįjungia DLSS.",
-      "steamruntime": "Vykdyti „Linux“ žaidimus „Steam Linux Runtime“ konteineryje. Bendroji reikšmė taikoma žaidimams be atskiro pasirinkimo. „Proton“ žaidimai automatiškai paleidžiami per umu.",
+      "nvapiMode": "„Proton“ pagal numatymą įjungia NVAPI. Išjunkite, jei žaidimas nulūžta ar užstringa su ne NVIDIA vaizdo plokšte, arba įjunkite priverstinai žaidimams, kurie patys neįjungia DLSS.",
+      "steamruntime": "Vykdyti „Linux“ žaidimus „Steam Linux Runtime“ konteineryje. Visuotinė reikšmė taikoma žaidimams be atskiro pasirinkimo. „Proton“ žaidimai automatiškai paleidžiami per umu.",
       "umuGameId": "UMU naudoja GAMEID „Proton“ pataisoms ir parduotuvės duomenims taikyti. Nurodykite tik tada, kai žaidimo nėra UMU duomenų bazėje arba taikomos netinkamos pataisos.",
       "useOptiScaler": "Reikia GE-Proton, Proton-CachyOS arba umu-protonfixes. Naudinga su AMD vaizdo plokštėmis, norint naudoti FSR 4 žaidimuose, siūlančiuose tik DLSS."
     },
     "info": {
       "version": "„Wine“ versija",
       "app": {
-        "version": "„Zero“ versija"
+        "version": "Zero versija"
       },
       "settings": "Nustatymai išsaugomi automatiškai",
       "save-sync": {
@@ -517,8 +517,8 @@
         "updating": "Atnaujinama...",
         "currentVersion": "Dabartinė versija: {{version}}",
         "latestVersion": "Naujausia versija: {{version}}",
-        "checkForUpdates": "Tikrinti ar yra atnaujinimų",
-        "checkingForUpdates": "Tikrinama ar yra atnaujinimų...",
+        "checkForUpdates": "Tikrinti, ar yra atnaujinimų",
+        "checkingForUpdates": "Tikrinama, ar yra atnaujinimų...",
         "installed": "„EOS“ perdanga yra įdiegta",
         "installing": "„EOS“ perdanga yra įdiegiama...",
         "notInstalledMsg": "„EOS“ perdanga nėra įdiegta. Ar Jūs norite ją įdiegti dabar?",
@@ -526,7 +526,7 @@
         "removeConfirm": "Ar Jūs tikrai norite išdiegti „EOS“ perdangą?",
         "removeConfirmTitle": "Patvirtinti perdangos pašalinimą",
         "notInstalled": "„EOS“ perdanga nėra įdiegta",
-        "description": "„Epic“ žaidimo sluoksnis, kurio kai kuriems „Epic“ žaidimams reikia draugams ir pasiekimams"
+        "description": "„Epic“ perdanga žaidime, kurios kai kuriems „Epic“ žaidimams reikia draugams ir pasiekimams"
       },
       "library_top_option": {
         "disabled": "Išjungta",
@@ -558,7 +558,7 @@
         "cometSupport": "„Comet“ palaikymas",
         "steamExperimentalSupport": "„Steam“ integracija (eksperimentinė)"
       },
-      "crossover-version": "„Crossover“/„Wine“ versija",
+      "crossover-version": "„CrossOver“/„Wine“ versija",
       "default-install-path": "Numatytas įdiegimo kelias",
       "default-steam-path": "Numatytas „Steam“ kelias",
       "download-no-https": "Atsisiųsti žaidimus be HTTPS (naudinga su CDN, pvz., „LanCache“)",
@@ -583,7 +583,7 @@
             "title": "Įkėlimas baigtas"
           },
           "error": {
-            "content": "Nepavyko įkelti žurnalo failo. Išsami informacija bendrajame „Zero“ žurnale",
+            "content": "Nepavyko įkelti žurnalo failo. Išsami informacija bendrajame Zero žurnale",
             "title": "Įkėlimas nepavyko",
             "manual_upload": "Spustelėkite „Rodyti žurnalo failą aplanke“ ir patys įkelkite failą „launch.log“ į bet kurią failų bendrinimo svetainę."
           },
@@ -600,7 +600,7 @@
           "title": "Žurnalo antraštė"
         },
         "descriptiveNames": {
-          "app": "Bendras „Zero“ žurnalas",
+          "app": "Bendras Zero žurnalas",
           "game-log": "„{{gameTitle}}“ žaidimo žurnalas",
           "gog": "„GOG“ žurnalas",
           "legendary": "„Epic Games“ / „Legendary“ žurnalas",
@@ -644,7 +644,7 @@
       "black-screen": "Juodas ekranas prieš žaidimus ir po jų",
       "black-screen-description": "Paslepia darbalaukį, kai žaidimas paleidžiamas ir kai baigiasi. Norėdami uždaryti, perkelkite pelę į viršutinį kairįjį kampą ir spustelėkite kryžiuką arba paspauskite Esc.",
       "disable-tracking": "Nesekti veikiančių žaidimų",
-      "disable-tracking-description": "„Zero“ tik paleidžia žaidimus. Žaidimo laikas neskaičiuojamas, „Zero“ po žaidimo pati negrįžta ir nėra sustabdymo mygtuko. Parduotuvių pagalbinės programos ir paleidyklės lieka atidarytos, scenarijai po žaidimo nevykdomi, o išsaugojimai įkeliami prieš kitą paleidimą.",
+      "disable-tracking-description": "Zero tik paleidžia žaidimus. Žaidimo laikas neskaičiuojamas, Zero po žaidimo pati negrįžta ir nėra sustabdymo mygtuko. Parduotuvių pagalbinės programos ir paleidyklės lieka atidarytos, scenarijai po žaidimo nevykdomi, o išsaugojimai įkeliami prieš kitą paleidimą.",
       "minimize-on-launch": "Žaidžiant nuleisti į sistemos dėklą",
       "gamescope": {
         "missingMsg": "Nepavyko rasti „gamescope“ PATH kintamajame. Įdiekite jį arba pridėkite prie PATH.",
@@ -683,7 +683,7 @@
       "wineprefix": "„Wine“ prefikso aplankas",
       "fsync": "Fsync kaip atsarginis variantas",
       "msync": "Įjungti „Msync“",
-      "disable_controller": "Išjungti „Zero“ valdymą valdikliu",
+      "disable_controller": "Išjungti Zero valdymą valdikliu",
       "enableFSRHack": "Wine FSR 1 (fshack, tik X11)",
       "exit-to-tray": "Išeiti į sistemos dėklą",
       "discordRPC": "Įjungti „Discord Rich Presence“",
@@ -691,14 +691,14 @@
       "mangohud": "Įjungti „MangoHud“ („MangoHud“ turi būti įdiegtas)",
       "start-in-tray": "Pradėti minimizuotai",
       "showMetalOverlay": "Rodyti statistikos perdangą",
-      "gamemode": "Naudoti „GameMode“ („Feral Game Mode“ turi būti įdiegta)",
+      "gamemode": "Naudoti „GameMode“ („Feral GameMode“ turi būti įdiegta)",
       "disableUMU": "Išjungti UMU",
       "show_valve_proton": {
         "confirmation": {
           "title": "Ar tikrai?",
           "show": "Suprantu, rodyti jas",
           "dont_show": "Nerodyti jų",
-          "message": "Mes rekomenduojame naudoti bendruomenės „Proton“ atšakas (tokias kaip: „GE-Proton“, „Proton-CachyOS“ ir t.t.) su „Zero“, nes „Valve Proton“ neturi „winetricks“ ar „protonfixes“ paketų. Vis tiek galite juos naudoti, jeigu norite."
+          "message": "Mes rekomenduojame naudoti bendruomenės „Proton“ atšakas (tokias kaip: „GE-Proton“, „Proton-CachyOS“ ir t.t.) su Zero, nes „Valve Proton“ neturi „winetricks“ ar „protonfixes“ paketų. Vis tiek galite juos naudoti, jeigu norite."
         },
         "wine_selector_warning": "Pagal numatymą „Valve Proton“ versijų nepaisoma. Jas galite įjungti išplėstiniuose visuotiniuose nustatymuose",
         "label": "Leisti naudoti „Valve Proton“ leidinius, kad paleistumėte žaidimus",
@@ -717,7 +717,7 @@
       "advertiseAvxForRosetta": "Pranešti apie AVX per „Rosetta“",
       "start-in-console-mode": "Paleisti konsolės veiksenoje",
       "disable_gog_presence": "Išjungti GOG būsenos atnaujinimus",
-      "hide-window-on-protocol-launch": "Slėpti „Zero“, kai žaidimą paleidžia nuoroda",
+      "hide-window-on-protocol-launch": "Slėpti Zero, kai žaidimą paleidžia nuoroda",
       "nvidiaprime": {
         "description": "PRIME atvaizdavimo perkėlimas (NVIDIA Optimus / AMD perjungiama grafika)"
       },
@@ -856,7 +856,7 @@
       },
       "launch-delay": {
         "description": "Suteikia Zero daugiau laiko atlaisvinti vaizdo atmintį. Padidinkite, jei žaidimas parenka žemus nustatymus, nes atmintį tikrina per anksti.",
-        "general": "Kaip bendrajame nustatyme",
+        "general": "Kaip visuotiniuose nustatymuose",
         "label": "Laukti prieš paleidžiant žaidimą (sekundės)"
       },
       "legendary-api-timeout": "„Epic“ API laukimo laikas (sekundės)",
@@ -867,11 +867,11 @@
         "title": "Logotipas",
         "worn": "Nusidėvėjęs"
       },
-      "mangohud-description": "Rodyti sluoksnį su kadrų dažniu, temperatūromis ir sistemos apkrova",
+      "mangohud-description": "Rodyti perdangą su kadrų dažniu, temperatūromis ir sistemos apkrova",
       "maxSaveBackupSize": "Atsarginių kopijų dydžio riba",
       "maxworkers-description": "Kuo daugiau procesų, tuo greičiau atsisiunčiama, bet labiau apkraunamas procesorius ir tinklas. Didžiausia reikšmė naudoja visus branduolius.",
       "minimizeOnLaunch": {
-        "description": "„Zero“ nuleidžiama į sistemos dėklą, o ne į užduočių juostą, ir grįžta po žaidimo"
+        "description": "Zero nuleidžiama į sistemos dėklą, o ne į užduočių juostą, ir grįžta po žaidimo"
       },
       "msync-description": "Pagreitinti kelių gijų žaidimus naudojant „macOS“ sinchronizavimo priemones",
       "nvapiMode": {
@@ -961,12 +961,12 @@
     "settings": {
       "advanced": {
         "clearCache": {
-          "help10": "„Zero“ konfigūracija",
+          "help10": "Zero konfigūracija",
           "help7": "Prisijungimai prie parduotuvių",
           "help8": "Įdiegti žaidimai",
           "help9": "Žaidimų nustatymai",
           "help3": "„Legendary“ bibliotekos informacija (žaidimų sąrašas, įdiegimo lentelės, pačio žaidimo ir pan. informacija)",
-          "help4": "„GOG“ bibliotekos informacija (žaidimų sąrašas, įdiegimo lentelės, „API“ (t.y. reikalavimai) ir pan. informacija)",
+          "help4": "„GOG“ bibliotekos informacija (žaidimų sąrašas, įdiegimo lentelės, „API“ (pvz., reikalavimai) ir pan. informacija)",
           "help5": "„Amazon“ bibliotekos informacija (žaidimų sąrašas, įdiegimo lentelės ir pan. informacija)",
           "help6": "Tai NEIŠTRINS:",
           "help1": "Šis veiksmas išvalys šiuos podėlius:",
@@ -976,7 +976,7 @@
         "title": {
           "clearCache": "Išvalyti podėlį",
           "refreshGames": "Atnaujinti visus žaidimus",
-          "resetApp": "Atstatyti „Zero“",
+          "resetApp": "Atstatyti Zero",
           "clearImagesCache": "Išvalyti vaizdų podėlį"
         },
         "refreshGames": {
@@ -990,7 +990,7 @@
           "unknown": "Zero nežino, kur yra šie žaidimai:"
         },
         "resetApp": {
-          "help": "Bus pašalinti visi nustatymai ir podėlis, bet ne įdiegti žaidimai ar prisijungimai prie parduotuvių. Po to „Zero“ bus paleista iš naujo.",
+          "help": "Bus pašalinti visi nustatymai ir podėlis, bet ne įdiegti žaidimai ar prisijungimai prie parduotuvių. Po to Zero bus paleista iš naujo.",
           "description": "Grąžina numatytuosius Zero nustatymus. Įdiegti žaidimai ir prisijungimai prie parduotuvių išlieka."
         },
         "clearImagesCache": {
@@ -1037,7 +1037,7 @@
         "hint": "Senoji aplinka žaidimams su „EasyAntiCheat“ apsauga"
       },
       "open-config-file": "Atidaryti konfigūracijos failą",
-      "clear-cache": "Išvalyti „Zero“ podėlį",
+      "clear-cache": "Išvalyti Zero podėlį",
       "gamescope": {
         "searchMsg": "Ieškoma „gamescope“ vykdomojo failo."
       },
@@ -1052,10 +1052,10 @@
       "offline": {
         "warning": "Žaidimas oficialiai neleidžia žaisti neprisijungus, įjungiate savo atsakomybe. Žaidimas gali neveikti."
       },
-      "reset-app": "Atstatyti „Zero“",
+      "reset-app": "Atstatyti Zero",
       "saves": {
         "not_supported": "Šis žaidimas nepalaiko debesies išsaugojimų.",
-        "gog_linux_native_warning": "„Linux“ sistemai sukurti žaidimai nepalaiko „GOG“ debesies išsaugojimų funkcijos. Naudokite „Windows“ versiją tam."
+        "gog_linux_native_warning": "„Linux“ sistemai sukurti žaidimai nepalaiko „GOG“ debesies išsaugojimų funkcijos. Naudokite „Windows“ versiją."
       },
       "launchOptions": "Paleidimo parinktys",
       "legacy_warning": "Įspėjimas: šie nustatymai yra pasenę arba skirti tik senesnėms „Proton“ / „Wine“ versijoms. Jie palikti trikčių šalinimui.",
@@ -1082,7 +1082,7 @@
         "behaviour": "Elgsena",
         "controller": "Valdiklis",
         "environment": "Apvalkalas ir aplinka",
-        "eosOverlay": "EOS sluoksnis",
+        "eosOverlay": "EOS perdanga",
         "gameplay": "Žaidimas",
         "gamescopeDisplay": "Ekranas",
         "gamescopeLimiter": "Kadrų ribotuvas",
@@ -1094,7 +1094,7 @@
         "legacySync": "Sinchronizavimas",
         "locations": "Vietos",
         "maintenance": "Pritaikymas ir priežiūra",
-        "performance": "Našumas ir sluoksniai",
+        "performance": "Našumas ir perdangos",
         "privacy": "Privatumas",
         "runtimes": "Vykdymo aplinkos",
         "system": "Sistema",
@@ -1251,13 +1251,13 @@
       "cancel-remove": "Atšaukti „{{name}}“ pašalinimą",
       "confirm-remove": "Patvirtinti „{{name}}“ pašalinimą",
       "confirm-rename": "Patvirtinti „{{oldName}}“ pervadinimą į „{{newName}}“",
-      "no-categories": "Nėra kategorijų (kol kas).",
+      "no-categories": "Kategorijų dar nėra.",
       "cancel-rename": "Atšaukti „{{name}}“ pervadinimą"
     },
     "category-settings": {
       "new-category": "Nauja kategorija",
       "remove-category": "Pašalinti kategoriją",
-      "delete-question": "Tęsiant, visam laikui pašalins šią kategoriją ir atsies ją iš visų žaidimų. Tęsti?",
+      "delete-question": "Tęsiant ši kategorija bus visam laikui pašalinta ir atsieta nuo visų žaidimų. Tęsti?",
       "add-new-category": "Pridėti naują kategoriją"
     },
     "epic": {
@@ -1508,7 +1508,7 @@
     },
     "message": {
       "sync": "Sinchronizavimas baigtas",
-      "unsync": "Išsinchronizavimas baigtas"
+      "unsync": "Sinchronizavimas atšauktas"
     },
     "toolbox": {
       "settings": {
@@ -1521,7 +1521,7 @@
           "intro": "Sveiki atvykę į Zero! Ši šoninė juosta yra pagrindinis naršymo meniu kiekviename ekrane."
         },
         "version": "Spustelėkite versiją, kad perskaitytumėte pakeitimų žurnalą. Šalia esantis klaustuko mygtukas pakartoja šią apžvalgą.",
-        "welcomeTitle": "Sveiki atvykę į „Zero“!",
+        "welcomeTitle": "Sveiki atvykę į Zero!",
         "generalTitle": "Bendri",
         "general": "Skyriuje „Bendri“ rasite biblioteką, parduotuves (ir prisijungimą), nemokamus žaidimus ir nuolaidas, atsisiuntimus ir Zero nustatymus, o apačioje yra „Išeiti“.",
         "versionTitle": "Versija ir pagalba"
@@ -1583,7 +1583,7 @@
       "sidebar": "Nemokami žaidimai ir nuolaidos",
       "sort": {
         "priceDesc": "Kaina: nuo aukščiausios iki žemiausios",
-        "trending": "Populiarus pagal tendenciją",
+        "trending": "Šiuo metu populiaru",
         "priceAsc": "Kaina: nuo žemiausios iki aukščiausios",
         "releaseDesc": "Išleidimo data: nuo naujausios iki seniausios",
         "ratingAsc": "Įvertinimas: nuo žemiausio iki aukščiausio",
@@ -1613,9 +1613,9 @@
         "label": "Valiuta"
       },
       "storeBadge": {
-        "gmgDrmHint": "„Green Man Gaming“: {{drm}} raktas, atsiimamas už „Zero“ ribų",
-        "gmgHint": "„Green Man Gaming“: raktas išorinei parduotuvei, neįdiegiamas per „Zero“",
-        "humbleHint": "„Humble Bundle“: raktas išorinei parduotuvei, neįdiegiamas per „Zero“"
+        "gmgDrmHint": "„Green Man Gaming“: {{drm}} raktas, atsiimamas už Zero ribų",
+        "gmgHint": "„Green Man Gaming“: raktas išorinei parduotuvei, neįdiegiamas per Zero",
+        "humbleHint": "„Humble Bundle“: raktas išorinei parduotuvei, neįdiegiamas per Zero"
       },
       "affiliate": {
         "message": "Šis sąrašas gautas iš „Heroic“. Nuorodos į „Green Man Gaming“ ir „Humble“ yra „Heroic“ partnerių nuorodos: perkant per jas uždirba „Heroic“, o ne Zero.",
@@ -1676,7 +1676,7 @@
         "title": "Atšaukti įdiegimą?"
       },
       "cancelUpdate": {
-        "message": "Šis žaidimas siunčiamas. Atšaukti tebesitęsiantį naujinimą?",
+        "message": "Šis žaidimas atsisiunčiamas. Atšaukti tebesitęsiantį naujinimą?",
         "title": "Atšaukti naujinimą?"
       },
       "removeFromQueue": {
@@ -1703,7 +1703,7 @@
       "error": {
         "no-games": "Nerasta žaidimų.",
         "no-grids": "Nerasta viršelių šiam žaidimui.",
-        "search": "Nepavyko ieškoti žaidimų, prašome patikrinti savo „SteamGridDB“ „API“ raktą ir pabandykite dar kartą",
+        "search": "Nepavyko ieškoti žaidimų, prašome patikrinti savo „SteamGridDB“ „API“ raktą ir bandykite dar kartą",
         "grids": "Nepavyko gauti viršelių"
       },
       "picker": {
@@ -1819,15 +1819,15 @@
         "categories_many": "Importuoti pasirinktines kategorijas ({{count}})",
         "categories_other": "Importuoti pasirinktines kategorijas ({{count}})",
         "categoriesHint": "Pakeičia dabartines pasirinktines kategorijas atsarginės kopijos kategorijomis.",
-        "none": "Šioje atsarginėje kopijoje bendrųjų nustatymų nėra.",
-        "overwrite": "Perrašyti dabartinius bendruosius nustatymus",
+        "none": "Šioje atsarginėje kopijoje visuotinių nustatymų nėra.",
+        "overwrite": "Perrašyti dabartinius visuotinius nustatymus",
         "overwriteBody": "Pagal numatymą išjungta. Įjunkite, kad dabartiniai Zero nustatymai būtų pakeisti atsarginės kopijos nustatymais.",
         "playtime_one": "Importuoti žaidimo laiką ir istoriją ({{count}} žaidimas)",
         "playtime_few": "Importuoti žaidimo laiką ir istoriją ({{count}} žaidimai)",
         "playtime_many": "Importuoti žaidimo laiką ir istoriją ({{count}} žaidimo)",
         "playtime_other": "Importuoti žaidimo laiką ir istoriją ({{count}} žaidimų)",
         "playtimeHint": "Atnaujina vietinę žaidimų istoriją atsarginės kopijos duomenimis. Kiti žaidimai nesikeičia.",
-        "toggle": "Importuoti bendruosius nustatymus"
+        "toggle": "Importuoti visuotinius nustatymus"
       },
       "step4": {
         "none": "Nėra žaidimų, atitinkančių dabartinius filtrus.",
@@ -1883,7 +1883,7 @@
         "summary": "Suvestinė"
       },
       "summaryValue": "Reikšmė",
-      "version": "„Zero“ versija",
+      "version": "Zero versija",
       "wine-versions": "„Wine“ versijos",
       "apply": "Taikyti atsarginę kopiją",
       "applying": "Taikoma...",
@@ -1916,7 +1916,7 @@
       "pick-backup": "Pasirinkite Zero atsarginės kopijos archyvą",
       "platform-limitations": {
         "paths": "Įdiegimo keliai iš kitos operacinės sistemos paprastai netinka, todėl importuotus žaidimus gali tekti įdiegti iš naujo arba pataisyti jų kelius kituose žingsniuose.",
-        "settings": "Bendrieji nustatymai gali nurodyti įrankius ir aplankus, kurių čia nėra. Peržiūrėkite juos prieš perrašydami dabartinius.",
+        "settings": "Visuotiniai nustatymai gali nurodyti įrankius ir aplankus, kurių čia nėra. Peržiūrėkite juos prieš perrašydami dabartinius.",
         "title": "Importavimas tarp platformų turi apribojimų",
         "wine": "„Wine“ / „Proton“ versijos, prefiksai ir susiję nustatymai taikomi tik „Linux“ ir „macOS“. „Windows“ sistemoje jie praleidžiami.",
         "works": "Prisijungimai prie parduotuvių, žaidimų biblioteka, rankiniu būdu pridėti žaidimai ir pasirinktinės kategorijos veikia visose platformose."
@@ -2219,7 +2219,7 @@
         "cancel": "Ne",
         "install_anyway": "Taip (suprantu, kad kelių žaidėjų funkcijos neveiks)",
         "title": "Apsauga nuo sukčiavimo neveikia/neleidžiama",
-        "disabled_installation": "Šis žaidimas naudoja apsaugos nuo sukčiavimo programą, kuri nesuderinama su Jūsų operacine sistema, arba žaidimo kūrėjai neįjungė jos palaikymo. Tai reiškia, kad kelių žaidėjų funkcijos neveiks ir nei Jūs, nei „Zero“ komanda negali nieko padaryti.<br /><br />Norėdami vis tiek įdiegti ir išbandyti šį žaidimą, eikite į Nustatymai, Išplėstiniai ir pažymėkite parinktį, leidžiančią diegti žaidimus su neveikiančia ar neleidžiama apsauga nuo sukčiavimo.<br /><br />Atkreipkite dėmesį, kad sprendimo nėra ir rizikuojate būti užblokuoti žaidime.",
+        "disabled_installation": "Šis žaidimas naudoja apsaugos nuo sukčiavimo programą, kuri nesuderinama su Jūsų operacine sistema, arba žaidimo kūrėjai neįjungė jos palaikymo. Tai reiškia, kad kelių žaidėjų funkcijos neveiks ir nei Jūs, nei Zero komanda negali nieko padaryti.<br /><br />Norėdami vis tiek įdiegti ir išbandyti šį žaidimą, eikite į Nustatymai, Išplėstiniai ir pažymėkite parinktį, leidžiančią diegti žaidimus su neveikiančia ar neleidžiama apsauga nuo sukčiavimo.<br /><br />Atkreipkite dėmesį, kad sprendimo nėra ir rizikuojate būti užblokuoti žaidime.",
         "multiplayer_message": "Apsaugos nuo sukčiavimo palaikymas neveikia arba neleidžiamas. Žaidimas gali pasileisti, bet kelių žaidėjų funkcijos neveiks. Ar vis tiek norite jį įdiegti?"
       },
       "wineversion": "„Wine“ versija",
@@ -2316,7 +2316,7 @@
     "info": {
       "installedPlatform": "Įdiegta platforma",
       "steamdeck-compatibility-info": "„Steam Deck“ suderinamumas",
-      "syncsaves": "Sinchronizuoti (žaidimo) išsaugojimus",
+      "syncsaves": "Sinchronizuoti išsaugojimus",
       "clickToOpen": "Paspauskite, kad atidarytumėte",
       "size": "Dydis",
       "version": "Versija",
@@ -2339,7 +2339,7 @@
         "notBought": "Neturima"
       }
     },
-    "howLongToBeat": "Laikas užbaigti",
+    "howLongToBeat": "Laikas įveikti",
     "sideload": {
       "info": {
         "broser": "Naršyklės URL",
@@ -2524,7 +2524,7 @@
       "totalDownloaded": "Iš viso atsisiųsta",
       "queued": "Eilėje",
       "winetricks": "Pritaikomi „Winetricks“ pataisymai",
-      "gog-goodie": "Atrodo, kad šio žaidimo negalima įdiegti. Patikrinkite atsisiunčiamą turinį https://gog.com/account",
+      "gog-goodie": "Atrodo, kad šio žaidimo negalima įdiegti. Patikrinkite atsisiunčiamą turinį svetainėje https://gog.com/account",
       "this-game-uses-third-party": "Šis žaidimas naudoja trečiosios šalies paleidyklę ir kol kas nepalaikomas",
       "redist": "Įdiegiami papildomi komponentai ({{redist}})",
       "importing": "Importuojama",
@@ -2538,11 +2538,11 @@
     "not_logged_in": {
       "login": "Prisijungti",
       "title": "Jūs nesate prisijungę",
-      "amazon": "„Zero“ nesate prisijungę prie „Amazon“ paskyros. Nesijunkite parduotuvės puslapyje, spustelėkite šį mygtuką:",
-      "epic": "„Zero“ nesate prisijungę prie „Epic“ paskyros. Nesijunkite parduotuvės puslapyje, spustelėkite šį mygtuką:",
-      "gog": "„Zero“ nesate prisijungę prie GOG paskyros. Nesijunkite parduotuvės puslapyje, spustelėkite šį mygtuką:",
-      "zoom": "„Zero“ nesate prisijungę prie „Zoom“ paskyros. Nesijunkite parduotuvės puslapyje, spustelėkite šį mygtuką:",
-      "humble-bundle": "„Zero“ nesate prisijungę prie „Humble Bundle“ paskyros. Nesijunkite parduotuvės puslapyje, spustelėkite šį mygtuką:"
+      "amazon": "Programoje Zero nesate prisijungę prie „Amazon“ paskyros. Nesijunkite parduotuvės puslapyje, spustelėkite šį mygtuką:",
+      "epic": "Programoje Zero nesate prisijungę prie „Epic“ paskyros. Nesijunkite parduotuvės puslapyje, spustelėkite šį mygtuką:",
+      "gog": "Programoje Zero nesate prisijungę prie GOG paskyros. Nesijunkite parduotuvės puslapyje, spustelėkite šį mygtuką:",
+      "zoom": "Programoje Zero nesate prisijungę prie „Zoom“ paskyros. Nesijunkite parduotuvės puslapyje, spustelėkite šį mygtuką:",
+      "humble-bundle": "Programoje Zero nesate prisijungę prie „Humble Bundle“ paskyros. Nesijunkite parduotuvės puslapyje, spustelėkite šį mygtuką:"
     },
     "setting": {
       "show-wine-settings": "Rodyti „Wine“ nustatymus",
@@ -2575,7 +2575,7 @@
     "enabled": "Įjungta",
     "report_problem": "Pranešti apie šio žaidimo veikimo problemą",
     "third-party-managed": {
-      "notice2": "Paspaudus „Įdiegti“, „Zero“ paleis programą, kad užbaigtų diegimo procesą",
+      "notice2": "Paspaudus „Įdiegti“, Zero paleis programą, kad užbaigtų diegimo procesą",
       "header": "Šį žaidimą tvarko trečiosios šalies programa",
       "notice1": "Šį žaidimą tvarko trečiosios šalies programa: „{{application_name}}“"
     },
@@ -2599,11 +2599,11 @@
     },
     "steam": {
       "data": {
-        "achievements": "Pasiekimai",
+        "achievements": "pasiekimai",
         "dlc": "„DLC“",
-        "installInfo": "Atsisiuntimo dydis",
-        "launchOptions": "Paleidimo parinktys",
-        "storeInfo": "Parduotuvės informacija"
+        "installInfo": "atsisiuntimo dydis",
+        "launchOptions": "paleidimo parinktys",
+        "storeInfo": "parduotuvės informacija"
       },
       "loggedOut": {
         "failed": "Nepavyko gauti: {{data}}.",

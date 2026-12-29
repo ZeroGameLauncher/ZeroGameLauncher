@@ -52,7 +52,7 @@
     },
     "box": {
       "cache-cleared": {
-        "message": "S'ha buidat la memòria cau del Zero.",
+        "message": "S'ha buidat la memòria cau de Zero.",
         "title": "S'ha buidat la memòria cau"
       },
       "choose": "Tria",
@@ -66,8 +66,8 @@
       "error": {
         "add": {
           "steam": {
-            "body": "{{game}} no s'ha pogut afegir al Steam a causa de: {{newLine}} {{error}}",
-            "title": "No s'ha pogut afegir el joc al Steam"
+            "body": "{{game}} no s'ha pogut afegir a Steam a causa de: {{newLine}} {{error}}",
+            "title": "No s'ha pogut afegir el joc a Steam"
           }
         },
         "credentials": {
@@ -100,8 +100,8 @@
         },
         "steam": {
           "not-ready": "Steam no s'ha iniciat o no ha iniciat la sessió, així que el joc no s'ha iniciat. Obre Steam, inicia la sessió i torna-ho a provar. També pots desactivar «{{option}}» a la configuració.",
-          "running": "Steam s'està executant. Tanca'l i torna a provar-ho, o reinicia'l una vegada per a permetre que el Zero gestioni les dreceres mentre Steam s'executa.",
-          "running-gamemode": "Cal un reinici puntual del Steam abans que el Zero pugui gestionar les dreceres de Steam en el dispositiu. Reinicia Steam i torna a provar-ho.",
+          "running": "Steam s'està executant. Tanca'l i torna a provar-ho, o reinicia'l una vegada per a permetre que Zero gestioni les dreceres mentre Steam s'executa.",
+          "running-gamemode": "Cal un reinici puntual de Steam abans que Zero pugui gestionar les dreceres de Steam en el dispositiu. Reinicia Steam i torna a provar-ho.",
           "exe-not-found": "No s'ha trobat l'executable del joc a {{path}}",
           "language-change": "No s'ha pogut canviar l'idioma de {{game}}",
           "language-change-unknown": "Aurelia no ha indicat cap motiu. El registre de Steam conté els detalls.",
@@ -109,14 +109,14 @@
           "wine-not-ready": "Wine no està configurat correctament per a aquest joc."
         },
         "executableNotFound": "No s'ha trobat l'executable",
-        "executableNotFoundMessage": "El Zero no pot trobar l'executable d'aquest joc. Configura'l manualment a la configuració del joc.",
+        "executableNotFoundMessage": "Zero no pot trobar l'executable d'aquest joc. Configura'l manualment a la configuració del joc.",
         "dxmt": {
           "message": "Error en baixar el DXMT! Comprova la connexió!",
           "title": "Error de baixada del DXMT"
         },
         "remove": {
           "steam": {
-            "body": "{{game}} no s'ha pogut treure de l'Steam a causa de:{{newLine}} {{error}}",
+            "body": "{{game}} no s'ha pogut treure de Steam a causa de:{{newLine}} {{error}}",
             "title": "Error en suprimir el joc de Steam"
           }
         },
@@ -139,8 +139,8 @@
       },
       "reset-app": {
         "question": {
-          "message": "Segur que vols restablir el Zero? Se suprimirà tota la configuració i la memòria cau, però no els jocs instal·lats ni els inicis de sessió a les botigues. Després, el Zero es reiniciarà.",
-          "title": "Restableix el Zero"
+          "message": "Segur que vols restablir Zero? Se suprimirà tota la configuració i la memòria cau, però no els jocs instal·lats ni els inicis de sessió a les botigues. Després, Zero es reiniciarà.",
+          "title": "Restableix Zero"
         }
       },
       "runexe": {
@@ -153,7 +153,7 @@
       },
       "shortcuts": {
         "message": "S'han creat dreceres a l'escriptori i al menú d'inici",
-        "message-mac": "S'han creat dreceres d'escriptori a la carpeta d'aplicacions",
+        "message-mac": "S'han creat dreceres a la carpeta d'aplicacions",
         "message-remove": "S'han suprimit les dreceres de l'escriptori i del menú d'inici",
         "message-remove-mac": "S'han suprimit les dreceres de la carpeta d'aplicacions",
         "title": "Dreceres"
@@ -190,7 +190,7 @@
         },
         "rosetta": {
           "title": "La Rosetta no s'ha trobat.",
-          "message": "El Zero necessita la Rosetta per a executar jocs en el macOS amb xips d'Apple Silicon. Instal·la-la des del terminal macOS amb l'ordre: «softwareupdate --install-rosetta» i reinicia el Zero."
+          "message": "Zero necessita la Rosetta per a executar jocs en el macOS amb xips d'Apple Silicon. Instal·la-la des del terminal macOS amb l'ordre: «softwareupdate --install-rosetta» i reinicia Zero."
         },
         "itchio": {
           "installer": {
@@ -303,7 +303,7 @@
     },
     "epic": {
       "offline-notification-body": "Els serveis en línia podrien no funcionar, ja que els servidors d'Epic Games estan desconnectats.",
-      "offline-notification-title": "fora de línia"
+      "offline-notification-title": "Fora de línia"
     },
     "error": {
       "context": {
@@ -404,7 +404,7 @@
       "dxvk": "DXVK és una capa de traducció basada en Vulkan per a jocs que emprin DirectX 9, 10 i 11. Si s'activa, podria millorar la compatibilitat. Pot causar problemes, especialment per als jocs que facin servir versions del DirectX més antigues.",
       "esync": "L'Esync només és útil per al Proton 10 i versions modificades antigues del Wine. Es va eliminar del Proton 11 i el Wine original l'ignora.",
       "game_language": {
-        "fallback": "Deixa-ho en blanc per a utilitzar la llengua del Zero.",
+        "fallback": "Deixa-ho en blanc per a utilitzar la llengua de Zero.",
         "in_game_config": "No tots els jocs són compatibles amb aquesta configuració. En alguns s'ha de configurar la llengua quan s'executa el programa.",
         "valid_codes": "Els codis de llengua vàlids depenen del joc."
       },
@@ -419,21 +419,21 @@
       },
       "preferSystemLibs": "Les versions personalitzades del Wine (Wine-GE, Wine-Lutris) s'envien amb les seves dependències de biblioteques. Quan s'activa aquesta opció, s'ignoraran les biblioteques enviades i Wine carregarà les biblioteques del sistema. Avís! Es poden produir problemes si no es compleixen les dependències.",
       "steam_path": {
-        "info": "La ruta permet que el Zero determini quina versió del Proton fa servir el Steam, per a afegir-hi jocs que no són del Steam."
+        "info": "La ruta permet que Zero determini quina versió del Proton fa servir Steam, per a afegir-hi jocs que no són de Steam."
       },
       "sync": {
-        "part1": "El Zero prova d'endevinar el directori on es desen les partides, i això funcionarà a la majoria de casos. En cas que el directori no sigui el correcte, utilitza la caixa per a canviar-lo.",
-        "part2": "Si canvies el directori del prefix del Wine o del Proton, hauràs de comprovar de nou la ruta perquè el Proton empra un prefix (/pfx) i nom d'usuari (steamuser) diferents. Així doncs, pots suprimir la ruta actual, sortir de la configuració de sincronització i tornar-hi de nou perquè el Zero pugui esbrinar el directori de nou amb el prefix correcte.",
-        "part3": "Sincronització manual: Tria «Baixa» per a baixar les partides desades al núvol. «Puja» per a pujar les dades locals al núvol. «Força la baixada» i «Força la pujada» ignorarà la versió local o del núvol.",
+        "part1": "Zero prova d'endevinar el directori on es desen les partides, i això funcionarà a la majoria de casos. En cas que el directori no sigui el correcte, utilitza la caixa per a canviar-lo.",
+        "part2": "Si canvies el directori del prefix del Wine o del Proton, hauràs de comprovar de nou la ruta perquè el Proton empra un prefix (/pfx) i nom d'usuari (steamuser) diferents. Així doncs, pots suprimir la ruta actual, sortir de la configuració de sincronització i tornar-hi de nou perquè Zero pugui esbrinar el directori de nou amb el prefix correcte.",
+        "part3": "Sincronització manual: tria «Baixa» per a baixar les partides desades al núvol o «Puja» per a pujar-hi les locals. «Força la baixada» i «Força la pujada» ignoren quina versió és més nova.",
         "part4": "«Sincronitza les partides desades automàticament» sincronitzarà les dades cada vegada que iniciïs un joc i quan acabis de jugar."
       },
       "vkd3d": "VKD3D és una capa de traducció basada en Vulkan per a jocs que fan servir DirectX 12. Si s'activa, podria millorar significativament la compatibilitat. No té cap efecte en jocs que emprin versions DirectX més antigues, ja que requereixen DXVK.",
       "wine": {
-        "part1": "El Zero cerca les versions del Wine, Proton i CrossOver als directoris següents:",
+        "part1": "Zero cerca les versions del Wine, Proton i CrossOver als directoris següents:",
         "part2": "Per a altres llocs, utilitza un enllaç simbòlic (symlink) a algun d'aquests directoris"
       },
       "disable_logs": "Activa aquesta opció per a desactivar la majoria de les escriptures als fitxers de registre (la informació crítica sempre es registra). Assegura't de desactivar-la abans d'informar de qualsevol problema.",
-      "dxvknvapi": "DXVK-NVAPI és una implementació de NVAPI construïda sobre DXVK i Linux natiu NVAPI. Permet l'ús de DLSS en les GPU de Nvidia.",
+      "dxvknvapi": "DXVK-NVAPI és una implementació de NVAPI construïda sobre DXVK i la NVAPI nativa de Linux. Permet l'ús de DLSS en les GPU de NVIDIA.",
       "disablePlaytimeSync": "Desactiva la sincronització del temps de joc amb els servidors de la botiga",
       "gamescope": {
         "fpsLimiter": "El nombre de FPS límit del gamescope, com ara 60",
@@ -461,16 +461,16 @@
         "open": "Obre l'ajuda"
       },
       "content": {
-        "settingsDefault": "Mostra tots els paràmetres del Zero i els predefinits dels jocs.",
+        "settingsDefault": "Mostra tots els paràmetres de Zero i els predefinits dels jocs.",
         "customThemesPath": "Consulta la nostra wiki.",
         "defaultInstallPath": "Aquesta és la ruta predeterminada per a instal·lar jocs.",
         "downloadManager": "Mostra les baixades actuals i antigues.",
-        "wineManager": "Instal·la diverses versions del Wine, Proton, Crossover, etc.",
+        "wineManager": "Instal·la diverses versions de Wine, Proton, CrossOver, etc.",
         "library": "Mostra tots els jocs que tens.",
         "login": "Inicia la sessió en diverses botigues."
       },
       "dxfpslimit": "Estableix un límit als FPS per als jocs que utilitzin DirectX (9-12)",
-      "download_proton_steam": "En activar-ho, el GE-Proton es baixarà directament a la carpeta d'eines de compatibilitat del Steam en compte de la ruta predefinida del Zero. S'utilitzarà la ruta del Steam definida al paràmetre «Ruta predefinida del Steam» de dalt.",
+      "download_proton_steam": "En activar-ho, el GE-Proton es baixarà directament a la carpeta d'eines de compatibilitat de Steam en compte de la ruta predefinida de Zero. S'utilitzarà la ruta de Steam definida al paràmetre «Ruta predefinida de Steam» de dalt.",
       "advertiseAvxForRosetta": "Activa la compatibilitat amb el conjunt d'instruccions AVX en executar jocs de Windows mitjançant Rosetta als Mac amb Apple Silicon. Això podria ser un requisit per a alguns jocs, com ara el Death Stranding, que necessita compatibilitat amb AVX.",
       "wine-wayland": "El controlador Wine-Wayland permet executar els jocs de manera nativa amb Wayland. Encara és experimental i pot fer fallar alguns jocs. A GE-Proton i Proton-CachyOS fa servir PROTON_ENABLE_WAYLAND; el Proton de Valve el pot ignorar.",
       "WoW64": "El nou mode WoW64 executa jocs de Windows de 32 bits en un prefix de Wine de 64 bits sense biblioteques de 32 bits del sistema. És totalment compatible amb Wine 11, però a Proton encara és opcional.",
@@ -478,7 +478,7 @@
         "details": "Fa servir la targeta gràfica dedicada per a renderitzar el joc en sistemes amb diverses GPU. Només cal en portàtils o ordinadors que tinguin una GPU independent per al renderitzat (NVIDIA Optimus, AMD Dynamic Switchable Graphics)",
         "link": "Obtén més informació en la nostra wiki"
       },
-      "hide-window-on-protocol-launch": "Manté la finestra del Zero amagada quan s'executa un joc des d'una drecera externa, com ara la funció «Afegeix al Steam».",
+      "hide-window-on-protocol-launch": "Manté la finestra de Zero amagada quan s'executa un joc des d'una drecera externa, com ara la funció «Afegeix a Steam».",
       "aureliaLinuxRuntime": "Aurelia executa els jocs de Steam al contenidor que faria servir Steam. Tria un altre entorn, o «Cap» per a executar el joc directament al sistema. S'aplica al pròxim inici.",
       "backupSaves": "Les còpies de seguretat són incrementals i es desen a la carpeta Saves_Backup dins de la ruta d'instal·lació per defecte",
       "custom_themes_path": "No facis servir fitxers CSS de fonts no fiables.",
@@ -496,7 +496,7 @@
     },
     "info": {
       "app": {
-        "version": "Versió del Zero"
+        "version": "Versió de Zero"
       },
       "save-sync": {
         "searching": "S'està provant de detectar la carpeta correcta de partides desades (fes clic per a cancel·lar)"
@@ -573,18 +573,18 @@
       "finished": {
         "add": {
           "steam": {
-            "corrupt": "{{game}} no s'ha pogut afegir a tots els usuaris del Steam. Consulta els registres per a més informació. Cal reiniciar el Steam perquè els canvis tinguin efecte.",
-            "success": "{{game}} s'ha afegit correctament al Steam. Cal reiniciar el Steam perquè els canvis tinguin efecte.",
-            "title": "S'ha afegit al Steam",
+            "corrupt": "{{game}} no s'ha pogut afegir a tots els usuaris de Steam. Consulta els registres per a més informació. Cal reiniciar Steam perquè els canvis tinguin efecte.",
+            "success": "{{game}} s'ha afegit correctament a Steam. Cal reiniciar Steam perquè els canvis tinguin efecte.",
+            "title": "S'ha afegit a Steam",
             "success-no-restart": "S'ha afegit correctament {{game}} a Steam.",
             "already": "{{game}} ja està afegit a Steam."
           }
         },
         "remove": {
           "steam": {
-            "corrupt": "{{game}} no s'ha pogut suprimir de tots els usuaris del Steam. Consulta els registres per a més informació. Cal reiniciar el Steam perquè els canvis tinguin efecte.",
-            "success": "{{game}} s'ha suprimit correctament del Steam. Cal reiniciar el Steam perquè els canvis tinguin efecte.",
-            "title": "S'ha suprimit del Steam",
+            "corrupt": "{{game}} no s'ha pogut suprimir de tots els usuaris de Steam. Consulta els registres per a més informació. Cal reiniciar Steam perquè els canvis tinguin efecte.",
+            "success": "{{game}} s'ha suprimit correctament de Steam. Cal reiniciar Steam perquè els canvis tinguin efecte.",
+            "title": "S'ha suprimit de Steam",
             "success-no-restart": "S'ha suprimit correctament {{game}} de Steam."
           }
         },
@@ -644,14 +644,14 @@
         "info": "Estableix les variables d'entorn que cal afegir a l'ordre.",
         "add_new": "Afegeix una variable",
         "bulk_edit": "Edició massiva",
-        "bulk_edit_error": "Algunes variables no són correctes. Comprova que totes les línies segueixen el format CLAU=VALOR.",
+        "bulk_edit_error": "Algunes variables no són correctes. Comprova que totes les línies segueixen el format NOM=VALOR.",
         "clear_all_confirm": "Segur que vols esborrar totes les variables d'entorn?"
       },
       "gameargs": {
         "placeholder": "Introdueix aquí els arguments del llançador",
         "title": "Arguments del joc (afegits a l'ordre d'execució del joc)",
         "error": {
-          "command": "La sintaxi %command% del Steam no és vàlida com a argument del joc.",
+          "command": "La sintaxi %command% de Steam no és vàlida com a argument del joc.",
           "env": "Les variables d'entorn s'han de configurar a la taula de sota."
         }
       },
@@ -698,7 +698,7 @@
       "egs-prefix": "Prefix on l'EGS està instal·lat",
       "prefered_language": "Codi de dos o quatre caràcters (p. ex. «fr» o «pt-BR»)",
       "alt-nile-bin": "S'utilitza el binari integrat del Nile...",
-      "alt-aurelia-bin": "S'utilitza el binari integrat de l'Aurelia...",
+      "alt-aurelia-bin": "S'utilitza el binari integrat d'Aurelia...",
       "umuGameId": "Deixa-ho buit per a fer servir el valor de la base de dades d'UMU"
     },
     "platforms": {
@@ -727,7 +727,7 @@
     "setting": {
       "adddesktopshortcuts": "Afegeix les dreceres a l'escriptori automàticament",
       "addgamestostartmenu": "Afegeix els jocs al menú d'inici automàticament",
-      "addgamestosteam": "Afegeix els jocs al Steam automàticament",
+      "addgamestosteam": "Afegeix els jocs a Steam automàticament",
       "alt-gogdl-bin": "Tria un binari alternatiu del GOGDL",
       "alt-legendary-bin": "Tria un binari alternatiu del Legendary",
       "autodxvk": "Instal·la/Actualitza el DXVK al prefix automàticament",
@@ -738,9 +738,9 @@
       "custom_themes_path": "Ruta dels temes personalitzats",
       "customWineProton": "Rutes personalitzades del Wine i del Proton",
       "default-install-path": "Ruta d'instal·lació predefinida",
-      "default-steam-path": "Ruta predefinida del Steam",
+      "default-steam-path": "Ruta predefinida de Steam",
       "defaultWinePrefix": "Directori de prefixos Wine nous",
-      "disable_controller": "Desactiva la navegació del Zero amb el controlador",
+      "disable_controller": "Desactiva la navegació de Zero amb el controlador",
       "discordRPC": "Activa la Discord Rich Presence",
       "download-no-https": "Baixa jocs sense HTTPS (útil per a CDNs com ara LanCache)",
       "egs-sync": "Sincronitza amb l'Epic Games instal·lat",
@@ -755,7 +755,7 @@
         "installed": "La capa de superposició EOS està instal·lada.",
         "installing": "S'està instal·lant la capa de superposició EOS…",
         "latestVersion": "Última versió: {{version}}",
-        "notInstalled": "L'Overlay EOS no està instal·lat.",
+        "notInstalled": "La superposició EOS no està instal·lada.",
         "notInstalledMsg": "La superposició EOS no està instal·lada. Vols instal·lar-la?",
         "notInstalledTitle": "La capa de superposició no està instal·lada.",
         "remove": "Desinstal·la",
@@ -769,7 +769,7 @@
       "exit-to-tray": "Surt a la safata del sistema",
       "FsrSharpnessStrenght": "Força de la nitidesa de l'FSR",
       "fsync": "Fsync com a alternativa",
-      "gamemode": "Utilitza el GameMode (cal que el Feral Game Mode estigui instal·lat)",
+      "gamemode": "Utilitza el GameMode (cal que el Feral GameMode estigui instal·lat)",
       "hideChangelogsOnStartup": "No mostris el registre de canvis a l'inici",
       "language": "Tria la llengua de l'aplicació",
       "library_top_option": {
@@ -795,9 +795,9 @@
             "content": "S'ha pujat a {{url}} (la URL s'ha copiat al porta-retalls)"
           },
           "error": {
-            "content": "No s'ha pogut pujar el fitxer de registre. Comprova el registre general del Zero per a obtenir més detalls.",
+            "content": "No s'ha pogut pujar el fitxer de registre. Comprova el registre general de Zero per a obtenir més detalls.",
             "title": "La pujada ha fallat",
-            "manual_upload": "Fes clic al botó «OBRE LA CARPETA DEL REGISTRE» i puja el fitxer «launch.log» de manera manual a un servei de compartició de fitxers."
+            "manual_upload": "Fes clic al botó «Obre la carpeta del registre» i puja el fitxer «launch.log» de manera manual a un servei de compartició de fitxers."
           },
           "header": "Fitxers de registre pujats",
           "hours-ago": "S'ha pujat {{hoursAgo, relativetime(hours)}}",
@@ -812,7 +812,7 @@
           "title": "Títol del registre"
         },
         "descriptiveNames": {
-          "app": "Registre general del Zero",
+          "app": "Registre general de Zero",
           "game-log": "Registre de joc de {{gameTitle}}",
           "gog": "Registre del GOG",
           "legendary": "Registre de l'Epic Games/Legendary",
@@ -829,7 +829,7 @@
         "jump-to-start": "Ves al principi del registre",
         "wrap-lines": "Ajusta les línies llargues"
       },
-      "mangohud": "Activa el Mangohud (cal que el Mangohud estigui instal·lat)",
+      "mangohud": "Activa el MangoHud (cal que el MangoHud estigui instal·lat)",
       "manualsync": {
         "download": "Baixa",
         "forcedownload": "Força la baixada",
@@ -854,7 +854,7 @@
       },
       "savefolder": {
         "not-found": "No s'ha trobat la carpeta de partides desades. Selecciona-la manualment",
-        "placeholder": "Selecciona el directori exacte on es desen els jocs",
+        "placeholder": "Selecciona el directori exacte on es desen les partides",
         "warning": "Comprova si la ruta és correcta",
         "detect-failed": "No s'ha pogut detectar automàticament la carpeta de partides. Selecciona-la a sota o consulta el registre de Zero.",
         "retry": "Torna a detectar",
@@ -915,7 +915,7 @@
       },
       "disableUMU": "Desactiva l'umu",
       "dxfpslimit": "Limita els FPS dels jocs per DirectX",
-      "download-proton-steam": "Baixa el GE-Proton a la carpeta del Steam",
+      "download-proton-steam": "Baixa el GE-Proton a la carpeta de Steam",
       "advertiseAvxForRosetta": "Anuncia l'AVX per a Rosetta",
       "show_valve_proton": {
         "confirmation": {
@@ -937,7 +937,7 @@
       "nvidiaprime": {
         "description": "Renderitzat PRIME (NVIDIA Optimus / gràfics commutables d'AMD)"
       },
-      "hide-window-on-protocol-launch": "Amaga el Zero quan una drecera inicia un joc",
+      "hide-window-on-protocol-launch": "Amaga Zero quan una drecera inicia un joc",
       "gamepad-initial-repeat-delay": "Retard en la repetició de l'entrada inicial del comandament",
       "gamepad-repeat-frequency": "Freqüència de repetició de l'entrada del comandament",
       "steamRuntime": {
@@ -950,7 +950,7 @@
         "selectExe": "Selecciona l'EXE",
         "running": "En execució..."
       },
-      "alt-aurelia-bin": "Tria un binari alternatiu de l'Aurelia",
+      "alt-aurelia-bin": "Tria un binari alternatiu d'Aurelia",
       "steamLaunchTarget": {
         "downloadBuild": "Baixa",
         "automatic": "Automàtic",
@@ -1073,7 +1073,7 @@
       },
       "launch-delay": {
         "description": "Dona més temps a Zero per a alliberar la memòria de vídeo. Augmenta'l si un joc tria una qualitat baixa perquè comprova la memòria massa aviat.",
-        "general": "Igual que l'opció general",
+        "general": "Igual que la configuració global",
         "label": "Espera abans d'iniciar un joc (segons)"
       },
       "legendary-api-timeout": "Temps límit de l'API d'Epic (segons)",
@@ -1088,7 +1088,7 @@
       "maxSaveBackupSize": "Límit de mida de les còpies de seguretat",
       "maxworkers-description": "Com més processos, més ràpida és la baixada, però es fa servir més CPU i amplada de banda. El màxim usa tots els nuclis.",
       "minimizeOnLaunch": {
-        "description": "El Zero va a la safata del sistema en lloc de la barra de tasques i torna després del joc"
+        "description": "Zero va a la safata del sistema en lloc de la barra de tasques i torna després del joc"
       },
       "msync-description": "Accelera els jocs multifil amb la sincronització de macOS",
       "nvapiMode": {
@@ -1181,7 +1181,7 @@
         "name": "Entorn d'execució BattlEye AntiCheat (antic)",
         "hint": "Entorn antic per a jocs protegits amb BattlEye"
       },
-      "clear-cache": "Esborra la memòria cau del Zero",
+      "clear-cache": "Esborra la memòria cau de Zero",
       "copiedToClipboard": "S'ha copiat al porta-retalls.",
       "copyToClipboard": "Copia tota la configuració al porta-retalls",
       "default_hint": "Els canvis en aquesta secció només s'apliquen als valors predefinits quan s'instal·li un joc. Si vols canviar la configuració d'un joc que ja s'hagi instal·lat, fes servir el botó de configuració de la pàgina del joc.",
@@ -1208,7 +1208,7 @@
         "tabs": "Seccions de la configuració"
       },
       "open-config-file": "Obre el fitxer de configuració",
-      "reset-app": "Restableix el Zero",
+      "reset-app": "Restableix Zero",
       "saves": {
         "gog_linux_native_warning": "Els jocs natius de Linux no són compatibles amb la funció de partides desades al núvol del GOG. Fes servir la versió del Windows.",
         "not_supported": "Aquest joc no és compatible amb les partides desades al núvol."
@@ -1236,7 +1236,7 @@
       "advanced": {
         "title": {
           "refreshGames": "Actualitza tots els jocs",
-          "resetApp": "Restableix el Zero",
+          "resetApp": "Restableix Zero",
           "clearCache": "Buida la memòria cau",
           "clearImagesCache": "Buida la memòria cau d'imatges"
         },
@@ -1247,24 +1247,24 @@
           "help5": "Informació de la biblioteca d'Amazon (llista de jocs i informació dels diàlegs d'instal·lació)",
           "help6": "Això NO suprimirà:",
           "help7": "Inici de sessió a la botiga",
-          "help4": "Informació de la biblioteca GOG (llista de jocs, informació dels diàlegs d'instal·lació i de l'api, com ara requisits)",
-          "help10": "Configuració del Zero",
+          "help4": "Informació de la biblioteca GOG (llista de jocs, informació dels diàlegs d'instal·lació i de l'API, com ara requisits)",
+          "help10": "Configuració de Zero",
           "help9": "Configuració dels jocs",
-          "help2": "Informació del joc de tercers (puntuació, compatibilitat amb el Steam, howlongtobeat, pcgamingwiki, applegamingwiki)",
+          "help2": "Informació del joc de tercers (puntuació, compatibilitat amb Steam, howlongtobeat, pcgamingwiki, applegamingwiki)",
           "description": "Elimina les dades de jocs, botigues i navegador de la memòria cau perquè Zero les torni a obtenir. Es conserven els jocs, les sessions i la configuració."
         },
         "refreshGames": {
           "allFound": "S'han trobat tots els jocs.",
-          "confirm": "No podreu fer servir Zero fins que acabi. Els jocs, les partides i la configuració no canvien. Voleu continuar?",
+          "confirm": "No podràs fer servir Zero fins que acabi. Els jocs, les partides i la configuració no canvien. Vols continuar?",
           "description": "Comprova si els jocs instal·lats encara són al seu lloc i troba els jocs de Steam i Ubisoft que s'han mogut.",
           "except": "S'han trobat tots els jocs, excepte:",
           "noDrive": "No s'ha trobat la unitat {{drive}}",
           "notFound": "No s'ha trobat: {{path}}",
-          "running": "S'estan actualitzant i comprovant els jocs. Podreu tornar a fer servir Zero quan acabi.",
+          "running": "S'estan actualitzant i comprovant els jocs. Podràs tornar a fer servir Zero quan acabi.",
           "unknown": "Zero no sap on són aquests jocs:"
         },
         "resetApp": {
-          "help": "Se suprimirà tota la configuració i la memòria cau, però no els jocs instal·lats ni els inicis de sessió a les botigues. Després, el Zero es reiniciarà.",
+          "help": "Se suprimirà tota la configuració i la memòria cau, però no els jocs instal·lats ni els inicis de sessió a les botigues. Després, Zero es reiniciarà.",
           "description": "Torna Zero als valors per defecte. Es conserven els jocs instal·lats i les sessions de les botigues."
         },
         "clearImagesCache": {
@@ -1417,7 +1417,7 @@
       "remove": "Suprimeix"
     },
     "userselector": {
-      "logging_out": "Es tanca la connexió",
+      "logging_out": "S'està tancant la sessió",
       "logout": "Tanca la sessió",
       "quit": "Surt",
       "quitMessage": "Segur que vols tancar l'aplicació?"
@@ -1481,7 +1481,7 @@
       "add-new-category": "Afegeix una categoria"
     },
     "wineExplanation": {
-      "proton-ge": "GE-Proton és una variant del Proton creada per Glorious Eggroll. S'ha de fer servir amb el llançador umu (predefinit al Zero).",
+      "proton-ge": "GE-Proton és una variant del Proton creada per Glorious Eggroll. S'ha de fer servir amb el llançador umu (predefinit a Zero).",
       "gpt": "El Game Porting Toolkit el desenvolupa Apple i es recomana per a equips Mac Apple Silicon amb els xips M1+, i funciona millor per a jocs més nous que fan servir DX12.",
       "wine-crossover": "El Wine-Crossover es basa en el projecte Crossover OpenSource Wine i es recomana per a equips Mac Intel i per a jocs que fan servir DX11 o més antics.",
       "wine-staging-macos": "El Wine-Staging-macOS es basa en el projecte Wine principal i es recomana per a equips Mac Intel i per a jocs que fan servir DX11 o més antics, especialment quan es combina amb l'eina DXMT.",
@@ -1539,7 +1539,7 @@
         "versionTitle": "Versió i ajuda"
       },
       "skip": "Salta",
-      "startTour": "Inicia la guia"
+      "startTour": "Comença la visita"
     },
     "launch": {
       "options": "Opcions d'execució..."
@@ -1602,9 +1602,9 @@
         "label": "Moneda"
       },
       "storeBadge": {
-        "gmgDrmHint": "Green Man Gaming: clau {{drm}}, bescanviada fora del Zero",
-        "gmgHint": "Green Man Gaming: clau per a una botiga externa, no instal·lable mitjançant el Zero",
-        "humbleHint": "Humble Bundle: clau per a una botiga externa, no instal·lable mitjançant el Zero"
+        "gmgDrmHint": "Green Man Gaming: clau {{drm}}, bescanviada fora de Zero",
+        "gmgHint": "Green Man Gaming: clau per a una botiga externa, no instal·lable mitjançant Zero",
+        "humbleHint": "Humble Bundle: clau per a una botiga externa, no instal·lable mitjançant Zero"
       },
       "affiliate": {
         "message": "Aquesta llista prové de Heroic. Els enllaços a Green Man Gaming i Humble són enllaços d'afiliació de Heroic: les compres que s'hi fan donen diners a Heroic, no a Zero.",
@@ -1651,7 +1651,7 @@
         "hold_quit": "Manté premut per a sortir",
         "toggle_installed": "Mostra/amaga els instal·lats"
       },
-      "launching": "S'està executant",
+      "launching": "S'està iniciant",
       "card": {
         "needsUpdate": "Cal actualitzar"
       },
@@ -1847,7 +1847,7 @@
         "summary": "Resum"
       },
       "summaryValue": "Valor",
-      "version": "Versió del Zero",
+      "version": "Versió de Zero",
       "wine-versions": "Versions del Wine",
       "action": {
         "browse": "Navega",
@@ -2040,7 +2040,7 @@
         "settingcheckbox": "Esborra la configuració i suprimeix el registre{{newLine}}Avís: aquesta acció no es pot desfer. S'oblidarà qualsevol opció modificada i el registre se suprimirà.",
         "title": "Desinstal·la",
         "prefix_warning": "El prefix Wine d'aquest joc és el prefix predefinit. Si realment vols suprimir-lo, has de fer-ho manualment.",
-        "dlc": "Vols desinstal·lar \"{{title}}\" (DLC)?",
+        "dlc": "Vols desinstal·lar «{{title}}» (DLC)?",
         "cannotUninstallEpic": "No es poden desinstal·lar jocs d'Epic Games mentre s'instal·la un altre joc d'Epic Games.",
         "gameIsRunning": "{{title}} s'està executant. Tanca el joc per a desinstal·lar-lo.",
         "steam_restart": "Steam es tanca mentre s'elimina el joc i es torna a iniciar si s'executava.",
@@ -2186,7 +2186,7 @@
       "clickToOpen": "Fes clic per a obrir",
       "game-scores": "Puntuacions del joc",
       "protondb-compatibility-info": "Nivell de compatibilitat amb el Proton",
-      "steamdeck-compatibility-info": "Compatibilitat amb l'SteamDeck",
+      "steamdeck-compatibility-info": "Compatibilitat amb Steam Deck",
       "third-party-app": "Gestor de tercers",
       "steamdeck": {
         "unsupported": "No compatible",
@@ -2214,7 +2214,7 @@
         "multiplayer_message": "El suport antitrampes està trencat o s'ha blocat. El joc pot executar-se, però les característiques multijugador no funcionaran. Vols instal·lar-lo igualment?",
         "install_anyway": "Sí (entenc que les funcions multijugador no funcionaran)",
         "ok": "D'acord",
-        "disabled_installation": "Aquest joc fa servir programari antitrampes que no és compatible amb el teu sistema operatiu, o els desenvolupadors del joc no n'han activat la compatibilitat. Això significa que les funcions multijugador no funcionaran i no hi ha res que puguis fer per a resoldre-ho, ni tan sols l'equip del Zero.<br /><br />Per a instal·lar aquest joc i provar-lo de totes maneres, ves a Configuració → Avançat i selecciona l'opció d'instal·lar jocs amb antitrampes trencat o denegat.<br /><br />Tingues en compte que no hi ha manera de resoldre-ho i t'arrisques a que t'expulsin de les partides."
+        "disabled_installation": "Aquest joc fa servir programari antitrampes que no és compatible amb el teu sistema operatiu, o els desenvolupadors del joc no n'han activat la compatibilitat. Això significa que les funcions multijugador no funcionaran i no hi ha res que puguis fer per a resoldre-ho, ni tan sols l'equip de Zero.<br /><br />Per a instal·lar aquest joc i provar-lo de totes maneres, ves a Configuració → Avançat i selecciona l'opció d'instal·lar jocs amb antitrampes trencat o denegat.<br /><br />Tingues en compte que no hi ha manera de resoldre-ho i t'arrisques que t'expulsin de les partides."
       },
       "tabs": {
         "installation": "Instal·lació",
@@ -2259,7 +2259,7 @@
       "saves": {
         "syncing": "S'estan sincronitzant les partides"
       },
-      "launching": "S'executa",
+      "launching": "S'està iniciant",
       "winetricks": "S'estan instal·lant els paquets del Winetricks",
       "redist": "S'estan instal·lant els redistribuïbles",
       "releaseDate": "Data de llançament",
@@ -2269,13 +2269,13 @@
       "default": "Predefinit"
     },
     "not_logged_in": {
-      "epic": "No has iniciat sessió amb un compte d'Epic al Zero. No facis servir la pàgina de la botiga per a iniciar-la. Fes-ho després de prémer el botó següent:",
-      "gog": "No has iniciat sessió amb un compte de GOG al Zero. No facis servir la pàgina de la botiga per a iniciar-la. Fes-ho després de prémer el botó següent:",
+      "epic": "No has iniciat sessió amb un compte d'Epic a Zero. No facis servir la pàgina de la botiga per a iniciar-la, fes-ho millor amb aquest botó:",
+      "gog": "No has iniciat sessió amb un compte de GOG a Zero. No facis servir la pàgina de la botiga per a iniciar-la, fes-ho millor amb aquest botó:",
       "login": "Inicia la sessió",
       "title": "No has iniciat sessió",
-      "amazon": "No has iniciat sessió amb un compte d'Amazon al Zero. No facis servir la pàgina de la botiga per a iniciar-la, fes-ho millor amb aquest botó:",
-      "zoom": "No has iniciat sessió amb un compte Zoom a Zero. No facis servir la pàgina de la botiga per a iniciar-la, fes-ho millor amb aquest botó:",
-      "humble-bundle": "No has iniciat sessió amb un compte d'Humble Bundle al Zero. No facis servir la pàgina de la botiga per a iniciar-la, fes-ho millor amb aquest botó:"
+      "amazon": "No has iniciat sessió amb un compte d'Amazon a Zero. No facis servir la pàgina de la botiga per a iniciar-la, fes-ho millor amb aquest botó:",
+      "zoom": "No has iniciat sessió amb un compte de Zoom a Zero. No facis servir la pàgina de la botiga per a iniciar-la, fes-ho millor amb aquest botó:",
+      "humble-bundle": "No has iniciat sessió amb un compte de Humble Bundle a Zero. No facis servir la pàgina de la botiga per a iniciar-la, fes-ho millor amb aquest botó:"
     },
     "report_problem": "Informa d'un problema quan s'executa el joc",
     "sdl": {
@@ -2467,7 +2467,7 @@
       "updating": "S'està actualitzant el joc",
       "playing": "S'està jugant",
       "syncingSaves": "S'estan sincronitzant les partides",
-      "launching": "S'està executant",
+      "launching": "S'està iniciant",
       "downloading": "S'està baixant",
       "extracting": "S'està extraient",
       "gog-goodie": "Sembla que aquest joc no es pot instal·lar. Comprova el contingut descarregable a https://gog.com/account",
@@ -2484,13 +2484,13 @@
     },
     "submenu": {
       "addShortcut": "Afegeix una drecera",
-      "addToSteam": "Afegeix a l'Steam",
+      "addToSteam": "Afegeix a Steam",
       "change": "Canvia la ruta d'instal·lació",
       "disableEosOverlay": "Desactiva la superposició EOS",
       "enableEosOverlay": "Activa la superposició EOS",
       "move": "Mou el joc",
       "protondb": "Comprova la compatibilitat",
-      "removeFromSteam": "Suprimeix de l'Steam",
+      "removeFromSteam": "Suprimeix de Steam",
       "removeShortcut": "Suprimeix les dreceres",
       "settings": "Configuració",
       "store": "Pàgina de la botiga",
@@ -2530,7 +2530,7 @@
     "third-party-managed": {
       "header": "Aquest joc el gestiona una aplicació de tercers",
       "notice1": "Aquest joc el gestiona una aplicació de tercers: «{{application_name}}»",
-      "notice2": "Després de fer clic a «Instal·la», el Zero executarà l'aplicació per tal de completar el procés d'instal·lació."
+      "notice2": "Després de fer clic a «Instal·la», Zero executarà l'aplicació per tal de completar el procés d'instal·lació."
     },
     "wikiLink": "Informació important d'aquest joc. Llegeix:&nbsp;<1>Obre la pàgina</1>",
     "Open": "Obre",
@@ -2546,16 +2546,16 @@
     "edit-game": {
       "reset": "Restableix al predefinit",
       "sgdb": {
-        "no-key-link": "Configuració → Avançada",
+        "no-key-link": "Configuració → Avançat",
         "no-key-prefix": "Per a cercar caràtules al SteamGridDB, afegeix una clau de l'API a"
       }
     },
     "steam": {
       "data": {
-        "achievements": "Assoliments",
-        "installInfo": "Mida de la baixada",
-        "launchOptions": "Opcions d'execució",
-        "storeInfo": "Informació de la botiga"
+        "achievements": "assoliments",
+        "installInfo": "mida de la baixada",
+        "launchOptions": "opcions d'execució",
+        "storeInfo": "informació de la botiga"
       },
       "loggedOut": {
         "failed": "No s'ha pogut obtenir: {{data}}.",

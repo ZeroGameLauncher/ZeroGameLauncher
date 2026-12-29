@@ -52,8 +52,8 @@
     },
     "box": {
       "cache-cleared": {
-        "message": "Đã xoá bộ nhớ đệm của Zero.",
-        "title": "Đã xoá bộ nhớ đệm"
+        "message": "Đã xóa bộ nhớ đệm của Zero.",
+        "title": "Đã xóa bộ nhớ đệm"
       },
       "choose": "Chọn",
       "choose-egs-prefix": "Chọn prefix nơi EGS được cài đặt",
@@ -82,7 +82,7 @@
           "title": "Lỗi DXVK/VKD3D"
         },
         "folder-not-found": {
-          "title": "Thư mục game dường như bị xóa, bạn có muốn xóa game khỏi danh sách đã cài đặt không?"
+          "title": "Thư mục trò chơi dường như bị xóa, bạn có muốn xóa trò chơi khỏi danh sách đã cài đặt không?"
         },
         "launchAborted": "Việc khởi chạy bị hủy bỏ",
         "title": "Lỗi",
@@ -139,7 +139,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Bạn có chắc chắn muốn thiết lập lại Zero không? Thao tác này sẽ xóa tất cả cài đặt và bộ nhớ đệm nhưng không xóa trò chơi đã cài đặt hoặc đăng nhập cửa hàng. Sau đó Zero sẽ khởi động lại.",
+          "message": "Bạn có chắc chắn muốn đặt lại Zero không? Thao tác này sẽ xóa tất cả cài đặt và bộ nhớ đệm nhưng không xóa trò chơi đã cài đặt hoặc đăng nhập cửa hàng. Sau đó Zero sẽ khởi động lại.",
           "title": "Đặt Lại Zero"
         }
       },
@@ -407,13 +407,13 @@
         "in_game_config": "Không phải trò chơi nào cũng hỗ trợ cấu hình này, một số có cài đặt ngôn ngữ trong trò chơi.",
         "valid_codes": "Mã ngôn ngữ hợp lệ phụ thuộc vào trò chơi."
       },
-      "gamemode": "Feral GameMode áp dụng các tinh chỉnh tự động và tạm thời cho hệ thống khi chạy game. Việc kích hoạt có thể cải thiện hiệu suất.",
+      "gamemode": "Feral GameMode áp dụng các tinh chỉnh tự động và tạm thời cho hệ thống khi chạy trò chơi. Việc kích hoạt có thể cải thiện hiệu suất.",
       "general": "Đồng bộ hóa với EGL nếu bạn có bản cài đặt Epic Games Launcher đang hoạt động ở nơi khác và muốn nhập trò chơi của mình để tránh tải xuống lại.",
       "mangohud": "MangoHUD là overlay hiển thị và giám sát FPS, nhiệt độ, tải CPU/GPU và các tài nguyên hệ thống khác.",
       "other": {
         "part4": "Sử dụng ",
-        "part5": "Đối Số Trò Chơi",
-        "part6": " được gọi sau lệnh khởi chạy, ví dụ: ",
+        "part5": "đối số trò chơi",
+        "part6": " được thêm sau lệnh khởi chạy, ví dụ: ",
         "part7": " để bỏ qua trình khởi chạy trong một số trò chơi, v.v."
       },
       "preferSystemLibs": "Các phiên bản Wine tùy chỉnh (Wine-GE, Wine-Lutris) đi kèm các thư viện phụ thuộc của chúng. Khi bật tùy chọn này, các thư viện đi kèm sẽ bị bỏ qua và Wine sẽ tải thư viện hệ thống. Cảnh báo! Có thể xảy ra sự cố nếu thiếu phần phụ thuộc.",
@@ -447,26 +447,26 @@
       },
       "content": {
         "customThemesPath": "Kiểm tra wiki của chúng tôi.",
-        "defaultInstallPath": "Đây là đường dẫn mặc định được chọn sẵn khi cài đặt game.",
+        "defaultInstallPath": "Đây là đường dẫn mặc định được chọn sẵn khi cài đặt trò chơi.",
         "downloadManager": "Hiển thị các lượt tải xuống hiện tại và trước đây.",
         "library": "Hiển thị tất cả các trò chơi thuộc sở hữu.",
         "login": "Đăng nhập vào các cửa hàng khác nhau.",
         "settingsDefault": "Hiển thị tất cả các cài đặt của Zero và mặc định cho trò chơi.",
-        "wineManager": "Cài đặt các phiên bản khác nhau của Wine, Proton, Crossover, v.v."
+        "wineManager": "Cài đặt các phiên bản khác nhau của Wine, Proton, CrossOver, v.v."
       },
-      "disablePlaytimeSync": "Tắt đồng bộ hóa thời gian chơi với máy chủ của cửa hàng nhất định",
+      "disablePlaytimeSync": "Tắt đồng bộ hóa thời gian chơi với máy chủ của cửa hàng tương ứng",
       "download_proton_steam": "Khi được bật, GE-Proton sẽ được tải trực tiếp vào thư mục công cụ tương thích Steam thay vì đường dẫn Zero mặc định. Nó sẽ sử dụng đường dẫn Steam được đặt trong cài đặt \"Đường dẫn Steam mặc định\" ở trên.",
-      "dxvknvapi": "DXVK-NVAPI là một triển khai NVAPI được xây dựng dựa trên DXVK và NVAPI gốc linux, nó cho phép sử dụng DLSS trên GPU Nvidia.",
+      "dxvknvapi": "DXVK-NVAPI là một triển khai NVAPI được xây dựng dựa trên DXVK và NVAPI gốc của Linux, cho phép sử dụng DLSS trên GPU NVIDIA.",
       "gamescope": {
         "additionalOptions": "Cờ dòng lệnh bổ sung để chuyển vào gamescope.",
         "forceGrabCursor": "Luôn dùng chế độ chuột tương đối thay vì chuyển đổi theo việc con trỏ có hiển thị hay không. (Hữu ích khi ứng dụng liên tục mất tiêu điểm)",
         "fpsLimiter": "Số khung hình mà gamescope sẽ giới hạn. Ví dụ: 60",
         "fpsLimiterNoFocus": "Giới hạn số khung hình mỗi giây mà gamescope áp dụng khi trò chơi không ở tiền cảnh.",
-        "gameHeight": "Độ phân giải chiều cao được trò chơi sử dụng. Tỷ lệ khung hình 16:9 được giả định bởi gamescope.",
-        "gameWidth": "Độ phân giải chiều rộng được trò chơi sử dụng. Tỷ lệ khung hình 16:9 được giả định bởi gamescope.",
-        "upscaleHeight": "Độ phân giải chiều cao được sử dụng bởi gamescope. Tỷ lệ khung hình 16:9 được giả định.",
-        "upscaleMethod": "Phương pháp nâng cấp gamescope nên sử dụng.",
-        "upscaleWidth": "Độ phân giải chiều rộng được sử dụng bởi gamescope. Tỷ lệ khung hình 16:9 được giả định.",
+        "gameHeight": "Chiều cao độ phân giải được trò chơi sử dụng. Tỷ lệ khung hình 16:9 được giả định bởi gamescope.",
+        "gameWidth": "Chiều rộng độ phân giải được trò chơi sử dụng. Tỷ lệ khung hình 16:9 được giả định bởi gamescope.",
+        "upscaleHeight": "Chiều cao độ phân giải được sử dụng bởi gamescope. Tỷ lệ khung hình 16:9 được giả định.",
+        "upscaleMethod": "Phương pháp phóng to mà gamescope sẽ dùng.",
+        "upscaleWidth": "Chiều rộng độ phân giải được sử dụng bởi gamescope. Tỷ lệ khung hình 16:9 được giả định.",
         "adaptiveSync": "Bật tần số quét biến thiên cho cửa sổ trò chơi khi màn hình hỗ trợ.",
         "hdr": "Yêu cầu gamescope bật đầu ra HDR. Màn hình, trình tổng hợp và trò chơi đều phải hỗ trợ HDR.",
         "windowType": "Cách gamescope hiển thị cửa sổ trò chơi."
@@ -667,7 +667,7 @@
       "quote-args-with-spaces": "Cảnh báo: Hãy đặt các đối số có dấu cách trong dấu ngoặc kép! Ví dụ: \"đường dẫn/có dấu cách/\"",
       "wrapper": {
         "args": "Đối Số",
-        "arguments_example": "Ví dụ về đối số: --arg; --extra-file=\"đường dẫn tập tin/với/dấu cách\"",
+        "arguments_example": "Ví dụ về đối số: --arg; --extra-file=\"đường dẫn tệp/với/dấu cách\"",
         "placeHolderKey": "Trình bao bọc mới",
         "placeHolderValue": "Đối số của trình bao bọc",
         "title": "Lệnh của trình bao bọc:",
@@ -688,7 +688,7 @@
         "upscaleWidth": "Chiều Rộng Phóng To",
         "windowed": "Có Cửa Sổ",
         "monitorResolution": "Màn hình",
-        "upscaleMethod": "Phương pháp nâng cấp hình ảnh",
+        "upscaleMethod": "Phương pháp phóng to",
         "windowType": "Kiểu cửa sổ"
       }
     },
@@ -702,7 +702,7 @@
     "placeholder": {
       "alt-gogdl-bin": "Đang dùng tệp thực thi GOGDL tích hợp sẵn...",
       "alt-legendary-bin": "Đang dùng tệp thực thi Legendary tích hợp sẵn...",
-      "custom_themes_path": "Chọn đường dẫn tìm file CSS tùy chỉnh",
+      "custom_themes_path": "Chọn đường dẫn tìm tệp CSS tùy chỉnh",
       "dxvkfpsvalue": "Giá trị nguyên dương (ví dụ: 30, 60, ...)",
       "egs-prefix": "Prefix nơi EGS được cài đặt",
       "prefered_language": "Mã 2 hoặc 4 ký tự (ví dụ: \"fr\" hoặc \"pt-BR\")",
@@ -735,16 +735,16 @@
     "Recent": "Đã Chơi Gần Đây",
     "search": "Tìm Kiếm Trò Chơi",
     "setting": {
-      "adddesktopshortcuts": "Tự động thêm lối tắt trên màn hình",
-      "addgamestostartmenu": "Thêm trò chơi vào start menu tự động",
-      "addgamestosteam": "Thêm trò chơi vào Steam tự động",
+      "adddesktopshortcuts": "Tự động thêm lối tắt trên màn hình nền",
+      "addgamestostartmenu": "Tự động thêm trò chơi vào Start Menu",
+      "addgamestosteam": "Tự động thêm trò chơi vào Steam",
       "alt-gogdl-bin": "Chọn tệp thực thi GOGDL khác để sử dụng",
       "alt-legendary-bin": "Chọn tệp thực thi Legendary khác để sử dụng",
       "autodxvk": "Tự Động Cài Đặt/Cập Nhật DXVK trên Prefix",
       "autosync": "Tự Động Đồng Bộ Tệp Lưu",
       "autovkd3d": "Tự Động Cài Đặt/Cập Nhật VKD3D trên Prefix",
       "change-target-exe": "Chọn một EXE thay thế để chạy",
-      "crossover-version": "Phiên Bản Crossover/Wine",
+      "crossover-version": "Phiên Bản CrossOver/Wine",
       "custom_themes_path": "Đường Dẫn Chủ Đề Tùy Chỉnh",
       "customWineProton": "Đường Dẫn Wine/Proton Tùy Chọn",
       "default-install-path": "Đường Dẫn Cài Đặt Mặc Định",
@@ -913,7 +913,7 @@
       "gamescope": {
         "enableForceGrabCursor": "Buộc giữ con trỏ",
         "enableLimiter": "Bật Giới Hạn FPS",
-        "enableUpscaling": "Cho Phép Nâng Cấp Hình Ảnh",
+        "enableUpscaling": "Bật phóng to hình ảnh",
         "missingMsg": "Chúng tôi không thể tìm thấy gamescope trên PATH. Cài đặt nó hoặc thêm nó vào PATH.",
         "enableHDR": "Bật HDR",
         "additionalOptionsDocs": "Xem tài liệu của gamescope",
@@ -931,7 +931,7 @@
           "title": "Bạn có chắc không?"
         },
         "info_label": "Phiên bản Valve Proton bị bỏ qua",
-        "label": "Cho phép sử dụng các bản build Valve Proton để chạy game",
+        "label": "Cho phép sử dụng các bản build Valve Proton để chạy trò chơi",
         "wine_selector_warning": "Các phiên bản Valve của Proton bị bỏ qua theo mặc định, hãy bật chúng trong cài đặt chung Nâng Cao"
       },
       "verboseLogs": {
@@ -942,13 +942,13 @@
       "WoW64": "Buộc dùng chế độ WoW64 mới",
       "scripts": "Tập lệnh",
       "steamRuntime": {
-        "label": "Steam runtime (trò chơi Linux)",
+        "label": "Runtime Steam (trò chơi Linux)",
         "defaultLabel": "Runtime Steam mặc định (trò chơi Linux)",
         "noRuntimeOption": "Không (chạy trực tiếp trên hệ thống)"
       },
       "tools": {
         "open": "Mở",
-        "selectExe": "Chọn file EXE",
+        "selectExe": "Chọn EXE",
         "running": "Đang chạy..."
       },
       "alt-aurelia-bin": "Chọn tệp thực thi Aurelia khác để sử dụng",
@@ -1017,7 +1017,7 @@
       "download-no-https-description": "Tải tệp trò chơi không qua HTTPS, hữu ích với bộ nhớ đệm CDN cục bộ",
       "dxfpslimit-description": "Giới hạn tốc độ khung hình của trò chơi DirectX để giảm nhiệt và điện năng",
       "enable-controller-in-console-mode": "Luôn bật tay cầm trong chế độ console",
-      "enableFSRHack-description": "Nâng cấp hình ảnh toàn màn hình kiểu cũ cho trò chơi DirectX (chỉ X11)",
+      "enableFSRHack-description": "Phóng to toàn màn hình kiểu cũ cho trò chơi DirectX (chỉ X11)",
       "esync-description": "Đồng bộ eventfd kiểu cũ, chỉ dùng cho các bản Proton/Wine cũ",
       "exit-to-tray-description": "Giữ Zero chạy ở khay hệ thống thay vì thoát",
       "experimental_features_description": {
@@ -1293,7 +1293,7 @@
         "eosOverlay": "Lớp phủ EOS",
         "gameplay": "Chơi trò chơi",
         "gamescopeLimiter": "Giới hạn khung hình",
-        "gamescopeUpscaling": "Nâng cấp hình ảnh",
+        "gamescopeUpscaling": "Phóng to hình ảnh",
         "graphics": "Đồ họa và chuyển đổi",
         "integrations": "Tích hợp",
         "language": "Ngôn ngữ và khu vực",
@@ -1396,7 +1396,7 @@
     },
     "stores": "Cửa Hàng",
     "title": {
-      "allGames": "Tất Cả game"
+      "allGames": "Tất Cả trò chơi"
     },
     "toolbox": {
       "settings": {
@@ -1531,7 +1531,7 @@
     },
     "emptyLibrary": {
       "noResults": "Các bộ lọc hiện tại không cho ra kết quả nào.",
-      "noResultsTitle": "Không tìm thấy game nào",
+      "noResultsTitle": "Không tìm thấy trò chơi nào",
       "backupHint": "Bạn có bản sao lưu Zero? <2>Khôi phục để tiếp tục từ chỗ đã dừng</2>.",
       "description": "<0>Đăng nhập</0> bằng tài khoản Epic, GOG.com, Amazon, itch.io hoặc Zoom và trò chơi của bạn sẽ hiện ở đây. Bạn cũng có thể tự thêm trò chơi từ nguồn khác.",
       "title": "Thư viện của bạn đang trống."
@@ -1623,13 +1623,13 @@
     },
     "steamgriddb": {
       "error": {
-        "no-games": "Không tìm thấy game nào",
+        "no-games": "Không tìm thấy trò chơi nào",
         "grids": "Lấy ảnh thất bại",
         "search": "Tìm trò chơi thất bại, hãy kiểm tra khóa API SteamGridDB và thử lại",
         "no-grids": "Không tìm thấy ảnh bìa cho trò chơi này."
       },
       "picker": {
-        "search": "Tìm kiếm game",
+        "search": "Tìm kiếm trò chơi",
         "title": "Ảnh bìa SteamGridDB",
         "select-game": "Chọn trò chơi:"
       }
@@ -1644,7 +1644,7 @@
         "all": "Tất cả",
         "sideload": "Khác"
       },
-      "games": "Game đã cài",
+      "games": "Trò chơi đã cài",
       "install": {
         "wineLoading": "Đang tải…",
         "path": "Cài đặt",
@@ -1770,7 +1770,7 @@
         "defaultPrefix": "Dùng prefix mặc định",
         "ignore": "Giữ"
       },
-      "installed-games": "Game đã cài",
+      "installed-games": "Trò chơi đã cài",
       "stage": {
         "credentials": "Đăng nhập cửa hàng",
         "globalSettings": "Cài đặt chung",
@@ -1996,7 +1996,7 @@
       "no": "KHÔNG",
       "repair": {
         "message": "Bạn có muốn thử sửa chữa trò chơi này không? Điều này có thể mất một thời gian dài.",
-        "title": "Xác Minh và Sửa Chữa"
+        "title": "Kiểm Tra và Sửa Chữa"
       },
       "runexe": {
         "title": "Chọn EXE để Chạy"
@@ -2066,7 +2066,7 @@
       "hide_game": "Ẩn Trò Chơi",
       "import": "Nhập Trò Chơi",
       "install": "Cài Đặt",
-      "no-path-selected": "Chưa chọn thư mục",
+      "no-path-selected": "Chưa chọn đường dẫn",
       "queue": {
         "remove": "Xóa khỏi hàng đợi"
       },
@@ -2113,7 +2113,7 @@
       "platform": "Chọn Phiên Bản Nền Tảng Để Cài Đặt",
       "requirements": "Yêu Cầu Hệ Thống",
       "totalPlayed": "Thời Gian Chơi",
-      "dlcs": "Bản mở rộng",
+      "dlcs": "DLC",
       "branch": {
         "disabled": "Tắt",
         "password": "Đặt mật khẩu kênh riêng",
@@ -2202,7 +2202,7 @@
         "ok": "OK"
       },
       "tabs": {
-        "dlcs": "Bản mở rộng",
+        "dlcs": "DLC",
         "installation": "Cài đặt",
         "ariaLabel": "Các mục cài đặt",
         "components": "Thành phần"
@@ -2260,7 +2260,7 @@
       "amazon": "Bạn chưa đăng nhập tài khoản Amazon trong Zero. Đừng đăng nhập ở trang cửa hàng, hãy nhấp nút sau:",
       "login": "Đăng nhập"
     },
-    "report_problem": "Báo cáo sự cố khi chạy game này",
+    "report_problem": "Báo cáo sự cố khi chạy trò chơi này",
     "sdl": {
       "title": "Chọn các thành phần cần Cài Đặt"
     },
@@ -2409,7 +2409,7 @@
           "note": "Ubisoft Connect không chạy với mọi phiên bản Wine. Nếu không khởi động được, hãy thử phiên bản khác."
         },
         "xbox-cloud": {
-          "description": "Phát trò chơi Xbox từ đám mây trong cửa sổ toàn màn hình riêng.",
+          "description": "Chơi trò chơi Xbox từ đám mây trong cửa sổ toàn màn hình riêng.",
           "note": "Xbox Cloud Gaming được hỗ trợ chính thức trên Edge và Chrome trong Windows và macOS. Trên Linux, Microsoft có thể chặn phát trực tuyến, và hỗ trợ tay cầm tùy thuộc vào hệ thống."
         },
         "badge-launcher": "Trình khởi chạy",
@@ -2533,10 +2533,10 @@
     },
     "steam": {
       "data": {
-        "installInfo": "Kích thước tải",
-        "launchOptions": "Tùy chọn khởi chạy",
-        "achievements": "Thành tích",
-        "storeInfo": "Thông tin cửa hàng"
+        "installInfo": "kích thước tải",
+        "launchOptions": "tùy chọn khởi chạy",
+        "achievements": "thành tích",
+        "storeInfo": "thông tin cửa hàng"
       },
       "loggedOut": {
         "failed": "Lấy {{data}} thất bại.",
@@ -2551,8 +2551,8 @@
       "title": "Chú ý"
     },
     "scan-games": {
-      "button": "Quét game đã cài",
-      "title": "Quét game đã cài",
+      "button": "Quét trò chơi đã cài",
+      "title": "Quét trò chơi đã cài",
       "add-selected": "Thêm mục đã chọn",
       "adding": "Đang thêm…",
       "empty": "Không tìm thấy trò chơi đã cài. Hãy cài một trò chơi qua {{launcher}} rồi quét lại.",
