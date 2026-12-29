@@ -89,6 +89,8 @@ export type SaveFolderVariable =
 // Data returned from https://users.gog.com/users/${user_id}
 export interface UserData {
   username: string
+  /** Added by Zero, for sessions which end offline */
+  user_id?: string
 }
 
 // Data returned by https://gamesdb.gog.com/platforms/$PLATFORM/external_releases/$APP_ID

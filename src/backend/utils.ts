@@ -553,7 +553,8 @@ export async function detectVCRedist(mainWindow: BrowserWindow) {
       const { response } = await dialog.showMessageBox(mainWindow, {
         title: t('box.vcruntime.notfound.title'),
         message: t('box.vcruntime.notfound.message'),
-        buttons: [t('box.downloadNow'), t('box.ok'), t('box.dontShowAgain')]
+        buttons: [t('box.downloadNow'), t('box.ok'), t('box.dontShowAgain')],
+        cancelId: 1
       })
 
       if (response === 2) {
@@ -696,7 +697,8 @@ async function askToUseOtherWine(
       selectedWine,
       foundWine
     }),
-    buttons: [i18next.t('box.yes'), i18next.t('box.no')]
+    buttons: [i18next.t('box.yes'), i18next.t('box.no')],
+    cancelId: 1
   })
   if (response !== 0) logInfo('User canceled the launch', LogPrefix.Backend)
   return response === 0

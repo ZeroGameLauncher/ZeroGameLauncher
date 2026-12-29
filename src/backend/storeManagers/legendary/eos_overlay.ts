@@ -145,7 +145,8 @@ export async function remove(): Promise<boolean> {
   const { response } = await dialog.showMessageBox({
     title: t('setting.eosOverlay.removeConfirmTitle'),
     message: t('setting.eosOverlay.removeConfirm'),
-    buttons: [t('box.yes'), t('box.no')]
+    buttons: [t('box.yes'), t('box.no')],
+    cancelId: 1
   })
   if (response === 1) {
     return false
@@ -162,7 +163,8 @@ export async function enable(
     const { response } = await dialog.showMessageBox({
       title: t('setting.eosOverlay.notInstalledTitle'),
       message: t('setting.eosOverlay.notInstalledMsg'),
-      buttons: [t('box.yes'), t('box.no')]
+      buttons: [t('box.yes'), t('box.no')],
+      cancelId: 1
     })
     // Installing the overlay requires some frontend work, so we can't just do it in the backend alone
     return { wasEnabled: false, installNow: response === 0 }

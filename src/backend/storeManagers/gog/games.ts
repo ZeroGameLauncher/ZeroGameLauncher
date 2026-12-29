@@ -948,35 +948,23 @@ export default class GOGGame implements Game {
     }
 
     const session = { session_date: sessionDate, time, appName: this.id }
-    const queueSession = (userId: string) =>
-      playtimeSyncQueue.set(userId, [
-        ...playtimeSyncQueue.get(userId, []),
-        session
-      ])
-    const credentials = await GOGUser.getCredentials()
-
-    if (!credentials) {
-      logWarning(['Unable to post session, credentials not present'], {
-        prefix: LogPrefix.Gog
-      })
+    const online = isOnline()
+    if (online && (await this.library.postPlaytimeSession(session))) {
+      logInfo('Posted session to gameplay.gog.com', LogPrefix.Gog)
       return
     }
 
-    if (!isOnline()) {
-      logWarning(['App offline, unable to post new session at this time'], {
-        prefix: LogPrefix.Gog
-      })
-      queueSession(credentials.user_id)
-      runOnceWhenOnline(() => this.library.syncQueuedPlaytime())
+    // The credentials are only available online
+    const userId = configStore.get_nodefault('userData')?.user_id
+    if (!userId) {
+      logWarning('Unable to keep session, the user is unknown', LogPrefix.Gog)
       return
     }
-
-    if (!(await this.library.postPlaytimeSession(session))) {
-      queueSession(credentials.user_id)
-      return
-    }
-
-    logInfo('Posted session to gameplay.gog.com', { prefix: LogPrefix.Gog })
+    playtimeSyncQueue.set(userId, [
+      ...playtimeSyncQueue.get(userId, []),
+      session
+    ])
+    if (!online) runOnceWhenOnline(() => this.library.syncQueuedPlaytime())
   }
 
   async getGOGPlaytime(): Promise<number | undefined> {

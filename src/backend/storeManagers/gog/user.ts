@@ -83,7 +83,7 @@ export class GOGUser {
       return
     }
 
-    const data: UserData = response.data
+    const data: UserData = { ...response.data, user_id: user.user_id }
 
     configStore.set('userData', data)
     logInfo('Saved username to config file', LogPrefix.Gog)
