@@ -115,6 +115,57 @@ export function focusFirstSettingsControl(): boolean {
   return scope ? focusFirstControlIn(scope) : false
 }
 
+const getDialog = () =>
+  Array.from(document.querySelectorAll<HTMLElement>('[aria-modal="true"]')).at(
+    -1
+  )
+
+/** Whether a dialog covers the page, also while nothing in it has the focus */
+export const isDialogOpen = () => !!getDialog()
+
+let lastInDialog: { dialog: HTMLElement; control: HTMLElement; index: number }
+
+/** Called for everything that gets the focus */
+export function rememberDialogFocus(target: HTMLElement) {
+  const dialog = target.closest<HTMLElement>('[aria-modal="true"]')
+  if (!dialog) return
+  const index = getFocusableControls(dialog).indexOf(target)
+  if (index !== -1) lastInDialog = { dialog, control: target, index }
+}
+
+/**
+ * A control that disappears or gets disabled when it is used loses the focus,
+ * and the page behind the dialog would get it. Goes back to that control, or
+ * to the one in its place.
+ * @returns Whether the focus was lost
+ */
+export function returnToDialog(): boolean {
+  const dialog = getDialog()
+  const active = document.activeElement
+  if (!dialog) return false
+  const isLost = dialog.contains(active)
+    ? active === dialog
+    : !active?.closest('.Menu, .simple-keyboard-wrapper')
+  if (!isLost) return false
+
+  const controls = getFocusableControls(dialog)
+  if (lastInDialog?.dialog === dialog) {
+    const { control, index } = lastInDialog
+    const next = controls.includes(control)
+      ? control
+      : controls[Math.min(index, controls.length - 1)]
+    if (next) focusControl(next)
+  } else if (
+    !dialog.querySelector('.settingsDialogContent') ||
+    !focusFirstSettingsControl()
+  ) {
+    const first =
+      controls.find((one) => !one.matches('.Modal__closeButton')) ?? controls[0]
+    if (first) focusControl(first)
+  }
+  return true
+}
+
 export function moveSettingsFocus(direction: 1 | -1): boolean {
   const scope = getActiveSettingsScope()
   if (!scope) return false

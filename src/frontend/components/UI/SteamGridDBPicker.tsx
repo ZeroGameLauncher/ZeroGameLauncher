@@ -1,5 +1,5 @@
 import { pressable } from 'frontend/helpers/pressable'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, LoaderCircle, Search, X } from 'lucide-react'
 import { Icon } from 'frontend/components/UI/basics'
@@ -7,6 +7,8 @@ import CachedImage from 'frontend/components/UI/CachedImage'
 import { TextInputWithIconField } from 'frontend/components/UI/fields'
 import { SGDBGame, SGDBGrid } from 'common/types'
 import { Button } from 'frontend/components/UI'
+import { isUsingGamepad } from 'frontend/helpers/gamepad'
+import { focusFirstControlIn } from 'frontend/helpers/settingsFocus'
 
 interface Props {
   initialTitle: string
@@ -31,6 +33,12 @@ export default function SteamGridDBPicker({
   const [loading, setLoading] = useState(false)
   const [selectedGameId, setSelectedGameId] = useState<number | null>(null)
   const [error, setError] = useState<string | null>(null)
+
+  // It takes the place of the button which opened it
+  const root = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (isUsingGamepad()) focusFirstControlIn(root.current!)
+  }, [])
 
   const handleSelectGame = useCallback(
     async (gameId: number) => {
@@ -100,7 +108,7 @@ export default function SteamGridDBPicker({
   }, [initialTitle, searchGames])
 
   return (
-    <div className={`SteamGridDBPicker SteamGridDBPicker--${mode}`}>
+    <div ref={root} className={`SteamGridDBPicker SteamGridDBPicker--${mode}`}>
       <div className="SteamGridDBPicker__header">
         <div className="SteamGridDBPicker__title-group">
           {selectedGameId && (

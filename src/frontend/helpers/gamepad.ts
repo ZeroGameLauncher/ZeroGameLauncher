@@ -15,11 +15,14 @@ import {
   clearGamepadRowFocus,
   GAMEPAD_TAB_EVENT,
   getActiveSettingsScope,
+  isDialogOpen,
   isTabSwitchingBlocked,
   moveFocusSequentially,
   moveSettingsFocus,
   moveSettingsFocusHorizontal,
-  MODAL_SELECTOR
+  MODAL_SELECTOR,
+  rememberDialogFocus,
+  returnToDialog
 } from './settingsFocus'
 
 const SCROLL_REPEAT_DELAY = 50
@@ -207,6 +210,7 @@ function scrollFocusedIntoView() {
 /** Whether the library is shown, without a dialog on top */
 const isInLibrary = () =>
   !!document.querySelector('.libraryFilters') &&
+  !isDialogOpen() &&
   !document.activeElement?.closest(MODAL_SELECTOR)
 
 /** The game that gets the focus as soon as it is loaded */
@@ -425,7 +429,6 @@ export const initGamepad = () => {
       // necessarily match `:focus-visible`.
       document.body.classList.add('gamepad-active')
       lastGamepadActionAt = now
-      const el = currentElement()
 
       // Guide / PS button toggles Console Mode. Many OSes (Steam, Game Bar)
       // intercept it, so the sidebar entry is the reliable fallback.
@@ -479,14 +482,25 @@ export const initGamepad = () => {
         return
       }
 
+      const usesFocus =
+        isNavigation ||
+        ['mainAction', 'altAction', 'rightClick'].includes(action)
+      if (
+        (usesFocus || action === 'back') &&
+        !window.location.hash.startsWith('#/console') &&
+        returnToDialog()
+      ) {
+        scrollFocusedIntoView()
+        // Closing the dialog needs no second press
+        if (action !== 'back') return
+      }
+      const el = currentElement()
+
       // The keys these send elsewhere would scroll away from the selected game
       if (isInLibrary()) {
         if (action === 'prevPage') return goToFirstGame()
         if (action === 'nextPage') return toggleFilters()
-        const needsGame =
-          isNavigation ||
-          ['mainAction', 'altAction', 'rightClick'].includes(action)
-        if (!el && needsGame && returnToGame()) return
+        if (!el && usesFocus && returnToGame()) return
       }
 
       // check special cases for the different actions, more details on the wiki
@@ -850,11 +864,11 @@ export const initGamepad = () => {
   }
 
   const onModalFocus = (event: FocusEvent) => {
-    const target = event.target as HTMLElement | null
-    if (
-      target?.closest(MODAL_SELECTOR) &&
-      !target.closest('.settingsDialogContent')
-    ) {
+    const target = event.target as HTMLElement
+    rememberDialogFocus(target)
+    const dialog = target.closest(MODAL_SELECTOR)
+    // The settings select their first control when they open with a controller
+    if (dialog && !dialog.querySelector('.settingsDialogContent')) {
       clearGamepadActive()
     }
   }

@@ -1,0 +1,120 @@
+/**
+ * @jest-environment jsdom
+ */
+import { initGamepad } from '../gamepad'
+
+const buttons = Array.from({ length: 17 }, () => ({ pressed: false, value: 0 }))
+const pad = {
+  id: 'Xbox 360 Controller (STANDARD GAMEPAD Vendor: 045e Product: 028e)',
+  index: 0,
+  timestamp: 0,
+  axes: [0, 0, 0, 0],
+  buttons
+}
+const frames: FrameRequestCallback[] = []
+const nextFrame = () => frames.splice(0).forEach((frame) => frame(0))
+
+const A = 0
+const B = 1
+const DOWN = 13
+function press(button: number) {
+  buttons[button] = { pressed: true, value: 1 }
+  nextFrame()
+  buttons[button] = { pressed: false, value: 0 }
+  nextFrame()
+}
+
+const gamepadAction = jest.fn()
+const get = (id: string) => document.getElementById(id)!
+const focusedId = () => document.activeElement?.id
+
+beforeAll(async () => {
+  Object.assign(window, {
+    api: {
+      gamepadAction,
+      requestAppSettings: async () => ({
+        gamepadRepeatDelay: 200,
+        gamepadInitialRepeatDelay: 500
+      })
+    }
+  })
+  Object.assign(navigator, { getGamepads: () => [pad] })
+  document.hasFocus = () => true
+  window.requestAnimationFrame = (frame) => frames.push(frame)
+  HTMLElement.prototype.scrollIntoView = jest.fn()
+  initGamepad()
+  await Promise.resolve()
+  await Promise.resolve()
+  nextFrame()
+  nextFrame()
+})
+
+beforeEach(() => {
+  gamepadAction.mockReset().mockResolvedValue(undefined)
+  jest
+    .spyOn(HTMLElement.prototype, 'getClientRects')
+    .mockReturnValue([{}] as unknown as DOMRectList)
+  jest.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(100)
+  document.body.innerHTML = `
+    <div id="app" tabindex="-1"><main>
+      <div class="libraryFilters"></div>
+      <div class="gameCardWrapper"><div class="gameCard" data-app-name="a">
+        <a href="#a" id="card">Game</a>
+      </div></div>
+    </main></div>
+    <div id="dialog" class="Modal" role="dialog" aria-modal="true" tabindex="-1">
+      <button id="close" class="Modal__closeButton" aria-label="close"></button>
+      <div class="settingsDialogContent">
+        <div role="tabpanel">
+          <button id="one">1</button>
+          <button id="two">2</button>
+          <button id="three">3</button>
+        </div>
+      </div>
+    </div>`
+})
+
+it('starts in the dialog, not in the library behind it', () => {
+  get('dialog').focus()
+  press(DOWN)
+  expect(focusedId()).toBe('one')
+  press(DOWN)
+  expect(focusedId()).toBe('two')
+  expect(gamepadAction).not.toHaveBeenCalled()
+})
+
+it('takes the focus back from the library', () => {
+  get('card').focus()
+  press(DOWN)
+  expect(get('dialog').contains(document.activeElement)).toBe(true)
+})
+
+it('stays in place when the used control disappears', () => {
+  get('two').onclick = () => get('two').remove()
+  get('two').focus()
+  press(A)
+  expect(document.activeElement).toBe(document.body)
+  press(DOWN)
+  expect(focusedId()).toBe('three')
+})
+
+it('stays in place when the page took the focus of the used control', () => {
+  get('three').focus()
+  get('three').blur()
+  press(DOWN)
+  expect(focusedId()).toBe('three')
+})
+
+it('closes the dialog with one press when nothing has the focus', () => {
+  const close = jest.fn()
+  get('close').onclick = close
+  press(B)
+  expect(close).toHaveBeenCalledTimes(1)
+  expect(gamepadAction).not.toHaveBeenCalled()
+})
+
+it('still selects a game when there is no dialog', () => {
+  get('dialog').remove()
+  press(DOWN)
+  expect(focusedId()).toBe('card')
+})

@@ -70,6 +70,18 @@ export default function ImagesStep({
   const [imageLoading, setImageLoading] = useState(false)
   const [sgdbTarget, setSgdbTarget] = useState<'cover' | 'square' | null>(null)
 
+  // Back to the image which was changed, it was gone while the picker was open
+  const previews = useRef<HTMLDivElement>(null)
+  const changed = useRef(sgdbTarget)
+  useEffect(() => {
+    const last = changed.current
+    changed.current = sgdbTarget
+    if (sgdbTarget || !last) return
+    const index = last === 'square' ? 0 : 1
+    const preview = previews.current?.children[index] as HTMLElement | undefined
+    preview?.focus()
+  }, [sgdbTarget])
+
   const currentImage = useRef(imageUrl)
   currentImage.current = imageUrl
   const foundImage = useRef('')
@@ -205,7 +217,7 @@ export default function ImagesStep({
         <span className="sideloadImagesPreview__caption">
           {t('sideload.images.preview')}
         </span>
-        <div className="sideloadImages">
+        <div className="sideloadImages" ref={previews}>
           {preview(
             'square',
             <CachedImage
