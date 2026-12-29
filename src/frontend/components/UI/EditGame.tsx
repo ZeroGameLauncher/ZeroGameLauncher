@@ -2,6 +2,7 @@ import type { GameInfo } from 'common/types'
 import { Button, TextInputField } from 'frontend/components/UI'
 import { ModalFooter } from 'frontend/components/UI/Modal'
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import SideloadDialog from 'frontend/screens/Library/components/InstallModal/SideloadDialog'
 import ImagesStep from 'frontend/screens/Library/components/InstallModal/SideloadDialog/steps/ImagesStep'
@@ -9,10 +10,12 @@ import ImagesStep from 'frontend/screens/Library/components/InstallModal/Sideloa
 type Props = {
   gameInfo: GameInfo
   onClose: () => void
+  /** Next to the tabs, where the button to save is on every tab */
+  finishSlot: HTMLElement | null
 }
 
 /** Zero keeps these for games from stores, next to what the store says */
-function StoreGame({ gameInfo, onClose }: Props) {
+function StoreGame({ gameInfo, onClose, finishSlot }: Props) {
   const { t } = useTranslation('gamepage')
   const { overrides } = gameInfo
   const [title, setTitle] = useState(overrides?.title || gameInfo.title)
@@ -64,23 +67,30 @@ function StoreGame({ gameInfo, onClose }: Props) {
         setHeroUrl={setCover}
         hasSgdbKey={hasSgdbKey}
       />
-      <ModalFooter>
-        <Button onClick={handleSave}>{t('button.finish')}</Button>
-        {overrides && (
+      {overrides && (
+        <ModalFooter>
           <Button variant="secondary" onClick={handleReset}>
             {t('edit-game.reset')}
           </Button>
+        </ModalFooter>
+      )}
+      {finishSlot &&
+        createPortal(
+          <Button size="sm" onClick={handleSave}>
+            {t('button.finish')}
+          </Button>,
+          finishSlot
         )}
-      </ModalFooter>
     </>
   )
 }
 
 /** Name and covers, and the program of games that are not from a store */
-export default function EditGame({ gameInfo, onClose }: Props) {
+export default function EditGame(props: Props) {
+  const { gameInfo, onClose, finishSlot } = props
   const [title, setTitle] = useState('')
   if (gameInfo.runner !== 'sideload') {
-    return <StoreGame gameInfo={gameInfo} onClose={onClose} />
+    return <StoreGame {...props} />
   }
 
   const platform = gameInfo.install.platform ?? 'Windows'
@@ -99,6 +109,7 @@ export default function EditGame({ gameInfo, onClose }: Props) {
       wineVersion={undefined}
       wineSelectionValid
       backdropClick={onClose}
+      finishSlot={finishSlot}
     />
   )
 }

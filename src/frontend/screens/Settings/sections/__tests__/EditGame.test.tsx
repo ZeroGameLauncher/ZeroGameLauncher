@@ -33,7 +33,11 @@ function edit(info: Partial<GameInfo>) {
     <ContextProvider.Provider
       value={{ platform: 'linux' } as unknown as ContextType}
     >
-      <EditGame gameInfo={gameInfo} onClose={onClose} />
+      <EditGame
+        gameInfo={gameInfo}
+        onClose={onClose}
+        finishSlot={document.body}
+      />
     </ContextProvider.Provider>
   )
 }

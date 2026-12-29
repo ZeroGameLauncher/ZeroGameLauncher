@@ -921,13 +921,23 @@ details {
   display: flex;
   flex-direction: column;
 
-  > .Alert,
-  > .settingsTabs {
+  > .settingsTabsRow {
+    display: flex;
     flex: 0 0 auto;
+    gap: var(--space-md);
+    margin-block-end: var(--space-md);
+    border-bottom: 1px solid var(--panel-divider);
   }
 
   .settingsTabs {
-    margin-block-end: var(--space-md);
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    border-bottom: none;
+  }
+
+  .settingsTabsRow__finish {
+    align-self: center;
   }
 
   section:not(:nth-of-type(0)) {

@@ -2,6 +2,7 @@
  * @jest-environment jsdom
  */
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { createPortal } from 'react-dom'
 import type { GameInfo } from 'common/types'
 import type { ContextType, SettingsContextType } from 'frontend/types'
 import ContextProvider from 'frontend/state/ContextProvider'
@@ -35,8 +36,13 @@ jest.mock('frontend/state/GlobalStateV2', () => ({
 jest.mock(
   'frontend/components/UI/EditGame',
   () =>
-    function EditGame() {
-      return <input aria-label="name" />
+    function EditGame({ finishSlot }: { finishSlot: HTMLElement | null }) {
+      return (
+        <>
+          <input aria-label="name" />
+          {finishSlot && createPortal(<button>Finish</button>, finishSlot)}
+        </>
+      )
     }
 )
 jest.mock('../', () => ({ FooterInfo: () => null }))
@@ -105,6 +111,15 @@ describe('GamesSettings', () => {
     cleanup()
     open({ is_installed: true, runner: 'gog' })
     expect(selected()).toBe('settings-games-details')
+  })
+
+  it('has the button to save next to the tabs, on every tab', () => {
+    const tabs = open({ is_installed: true, runner: 'gog' })
+    for (const tab of tabs) {
+      fireEvent.click(document.getElementById(`settings-games-${tab}`)!)
+      const button = screen.getByRole('button', { name: 'Finish' })
+      expect(button.closest('.settingsTabsRow')).toBeTruthy()
+    }
   })
 
   it('opens on the log when asked to', () => {

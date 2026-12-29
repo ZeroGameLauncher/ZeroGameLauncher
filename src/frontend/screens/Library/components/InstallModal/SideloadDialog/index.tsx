@@ -23,6 +23,7 @@ import { PlatformGlyph } from 'frontend/components/UI/basics'
 import { getGameInfo, getGameSettings, writeConfig } from 'frontend/helpers'
 import { isLink } from 'common/utils'
 import React, { useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { AvailablePlatforms } from '..'
@@ -55,6 +56,8 @@ type Props = {
   preset?: SideloadPreset
   onBackToPresets?: () => void
   onPresetBusyChange?: (busy: boolean) => void
+  /** Where an edit has its button to save */
+  finishSlot?: HTMLElement | null
 }
 
 type SupportedSteps = 'meta' | 'images' | 'compat' | 'install' | 'finish'
@@ -104,7 +107,8 @@ export default function SideloadDialog({
   setTitle,
   preset,
   onBackToPresets,
-  onPresetBusyChange
+  onPresetBusyChange,
+  finishSlot
 }: Props) {
   const { t } = useTranslation('gamepage')
   const navigate = useNavigate()
@@ -727,6 +731,21 @@ export default function SideloadDialog({
     preset && onBackToPresets && activeStep === 0
   )
 
+  const nextButton = showNextButton && (
+    <Button
+      size={editMode ? 'sm' : 'md'}
+      onClick={handleNextStepClick}
+      disabled={
+        (lastStep && (noAppEntryPoint || !wineReady || !title.trim())) ||
+        addingApp ||
+        runningSetup ||
+        presetBusy
+      }
+    >
+      {lastStep ? t('button.finish') : t('button.next')}
+    </Button>
+  )
+
   return (
     <>
       <ModalContent className="sideloadDialog">
@@ -743,13 +762,15 @@ export default function SideloadDialog({
           {renderDialogContent(flowSteps[activeStep])}
         </div>
       </ModalContent>
-      <ModalFooter className="sideload">
-        <div className="sideloadFooterMetadata">
-          {title}
-          {platformIcon()}
-        </div>
-        <div className="sideloadFooterButtons">
-          {!editMode && (
+      {editMode ? (
+        finishSlot && createPortal(nextButton, finishSlot)
+      ) : (
+        <ModalFooter className="sideload">
+          <div className="sideloadFooterMetadata">
+            {title}
+            {platformIcon()}
+          </div>
+          <div className="sideloadFooterButtons">
             <Button
               variant="ghost"
               onClick={() => {
@@ -771,24 +792,10 @@ export default function SideloadDialog({
             >
               {t('button.back')}
             </Button>
-          )}
-          {showNextButton && (
-            <Button
-              variant="primary"
-              onClick={handleNextStepClick}
-              disabled={
-                (lastStep &&
-                  (noAppEntryPoint || !wineReady || !title.trim())) ||
-                addingApp ||
-                runningSetup ||
-                presetBusy
-              }
-            >
-              {lastStep ? t('button.finish') : t('button.next')}
-            </Button>
-          )}
-        </div>
-      </ModalFooter>
+            {nextButton}
+          </div>
+        </ModalFooter>
+      )}
       {winetricksOpen && (
         <Winetricks
           appName={app_name}

@@ -96,6 +96,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
   const [wineVersion] = useSetting('wineVersion', defaultWineVersion)
   const [disableUMU] = useSetting('disableUMU', false)
   const [nativeFromApi, setIsNative] = useState(false)
+  const [finishSlot, setFinishSlot] = useState<HTMLElement | null>(null)
 
   useEffect(() => {
     if (!document.body.classList.contains('gamepad-active')) return
@@ -219,21 +220,31 @@ export default function GamesSettings({ initialTab }: Props = {}) {
     ? value
     : settingsTabs[0].value
 
+  const tabs = (
+    <Tabs
+      items={settingsTabs}
+      value={activeTab}
+      onChange={handleChange}
+      aria-label={t('settings.navbar.tabs')}
+      className="settingsTabs"
+      idPrefix="settings-games"
+      activation="manual"
+      gamepadNavigation
+    />
+  )
+
   return (
     <>
-      <Tabs
-        items={settingsTabs}
-        value={activeTab}
-        onChange={handleChange}
-        aria-label={t('settings.navbar.tabs')}
-        className="settingsTabs"
-        idPrefix="settings-games"
-        activation="manual"
-        gamepadNavigation
-      />
-
-      {isDefault && (
-        <Alert variant="warning">{t('settings.default_hint')}</Alert>
+      {isDefault ? (
+        <>
+          {tabs}
+          <Alert variant="warning">{t('settings.default_hint')}</Alert>
+        </>
+      ) : (
+        <div className="settingsTabsRow">
+          {tabs}
+          <div ref={setFinishSlot} className="settingsTabsRow__finish" />
+        </div>
       )}
 
       {!isDefault && gameInfo && (
@@ -245,7 +256,11 @@ export default function GamesSettings({ initialTab }: Props = {}) {
             index="details"
             keepMounted
           >
-            <EditGame gameInfo={gameInfo} onClose={closeSettingsModal} />
+            <EditGame
+              gameInfo={gameInfo}
+              onClose={closeSettingsModal}
+              finishSlot={finishSlot}
+            />
           </TabPanel>
           <TabPanel
             value={activeTab}

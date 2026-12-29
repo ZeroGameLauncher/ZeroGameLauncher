@@ -251,6 +251,7 @@ describe('SideloadDialog Finish', () => {
   it('allows finishing in edit mode without a valid wine selection', async () => {
     const { backdropClick } = renderDialog({
       appName: 'existing-app',
+      finishSlot: document.body,
       wineSelectionValid: false,
       platformToInstall: 'Windows'
     })
@@ -272,7 +273,8 @@ describe('SideloadDialog Finish', () => {
 
   it('closes without navigating in edit mode', async () => {
     const { backdropClick, refreshLibrary } = renderDialog({
-      appName: 'existing-app'
+      appName: 'existing-app',
+      finishSlot: document.body
     })
 
     click('Select executable')
