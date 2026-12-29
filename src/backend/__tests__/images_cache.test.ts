@@ -2,6 +2,7 @@ import { createHash } from 'crypto'
 import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
+import { PassThrough } from 'stream'
 import axios from 'axios'
 
 jest.mock('../constants/paths', () => ({
@@ -63,4 +64,18 @@ describe('images cache', () => {
       request.mockRestore()
     }
   )
+
+  it('gives up on an image that stops in the middle', async () => {
+    const { getImageFromCache } = await import('../images_cache')
+    const data = new PassThrough()
+    data.write('half')
+    jest.spyOn(axios, 'request').mockResolvedValue({ data })
+    const timeout = jest
+      .spyOn(AbortSignal, 'timeout')
+      .mockReturnValue(AbortSignal.abort())
+    const url = `imagecache://${encodeURIComponent('https://example.com/slow')}`
+    expect((await getImageFromCache(url)).status).toBe(404)
+    expect(timeout).toHaveBeenCalled()
+    expect(data.destroyed).toBe(true)
+  })
 })

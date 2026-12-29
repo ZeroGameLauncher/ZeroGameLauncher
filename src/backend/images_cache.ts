@@ -135,7 +135,10 @@ async function downloadImage(
     })
     // Only complete images get their final name
     const partPath = `${cachePath}.part`
-    await pipeline(response.data, createWriteStream(partPath))
+    // The timeout above ends with the headers, a stalled image keeps its slot
+    await pipeline(response.data, createWriteStream(partPath), {
+      signal: AbortSignal.timeout(60_000)
+    })
     await rename(partPath, cachePath)
     rmSync(failedMarker(cachePath), { force: true })
     return true
