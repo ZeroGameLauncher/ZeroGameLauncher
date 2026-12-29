@@ -347,7 +347,7 @@ export async function detectPresetExecutable(
       )
       return found
     }
-    if (attempt < 12 - 1) {
+    if (attempt < 11) {
       await wait(500)
     }
   }
