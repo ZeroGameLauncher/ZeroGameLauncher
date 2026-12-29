@@ -74,8 +74,8 @@
           "message": "Vaše přihlašovací údaje vypršely, odhlaste se a přihlaste se znovu prosím."
         },
         "cx-bottle-not-found": {
-          "message": "CrossOver bottle \"{{bottle_name}}\" neexistuje, nelze spustit!",
-          "title": "CrossOver bottle nenalezen"
+          "message": "Láhev CrossOver „{{bottle_name}}“ neexistuje, nelze spustit!",
+          "title": "Láhev CrossOver nenalezena"
         },
         "dxvk": {
           "message": "Chyba při instalaci DXVK/VKD3D! Zkontrolujte své připojení!",
@@ -180,7 +180,7 @@
         "title": "Varování",
         "wine-change": {
           "title": "Wine nenalezen!",
-          "message": "Nemohli jsme najít vybranou verzi wine pro spuštění tohoto titulu ({{selectedWine}}). {{newline}} Našli jsme jinou, chcete pokračovat ve spouštění pomocí {{foundWine}}?"
+          "message": "Nemohli jsme najít vybranou verzi Wine pro spuštění tohoto titulu ({{selectedWine}}). {{newline}} Našli jsme jinou, chcete pokračovat ve spouštění pomocí {{foundWine}}?"
         },
         "sideload": {
           "confirmExit": {
@@ -202,7 +202,7 @@
           "dlcChangeFailed": "Steamu se po {{attempts}} pokusech nepodařilo provést změnu DLC pro {{ids}}. Přepněte DLC znovu a zkuste to ještě jednou."
         }
       },
-      "wineprefix": "Vyberte složku WinePrefix",
+      "wineprefix": "Vyberte složku prefixu Wine",
       "yes": "ANO",
       "dontShowAgain": "Znovu nezobrazovat",
       "choose-nile-binary": "Vyberte binární soubor Nile",
@@ -223,7 +223,7 @@
         "keepCloud": "Použít uložené hry z cloudu",
         "message": "Údaje uložené v cloudu a lokálně pro hru {{game}} se liší. Vyberte, kterou kopii chcete zachovat.",
         "title": "Konflikt uložených her",
-        "keepLocal": "Použít uložené pozice z tohoto počítače",
+        "keepLocal": "Použít uložené hry z tohoto počítače",
         "detail": "Použitím uložených her z tohoto počítače dojde k trvalému nahrazení kopie v cloudu. Uložené hry v cloudu nejsou součástí lokálních záloh."
       },
       "windowsSteamPrefix": "Vyberte složku prefixu pro Windows Steam",
@@ -296,7 +296,7 @@
       "pageSubtitle": "Co se právě instaluje, co bude následovat a co je již hotovo",
       "limit": {
         "label": "Limit stahování",
-        "unlimited": "Neomezená",
+        "unlimited": "Neomezeno",
         "tooltip": "Limit stahování: {{limit}} (≈ {{speed}})",
         "short": "Limit {{value}}"
       }
@@ -387,7 +387,7 @@
       "categories": "Kategorie",
       "show_updates_only": "Dostupné aktualizace",
       "platforms": "Platformy",
-      "display": "Zobrazované",
+      "display": "Zobrazení",
       "hidden": "Skryté",
       "non_available": "Nedostupné",
       "show_free_only": "Zdarma",
@@ -418,8 +418,8 @@
       "mangohud": "MangoHUD je překryvný program, který zobrazuje a monitoruje FPS, teploty, zatížení CPU/GPU a další systémové prostředky.",
       "other": {
         "part4": "Použijte ",
-        "part5": "Herní argumenty",
-        "part6": " které budou použity při spuštění hry, například: ",
+        "part5": "herní argumenty",
+        "part6": ", které budou použity při spuštění hry, například: ",
         "part7": " pro přeskočení spouštěče u některých her, apod."
       },
       "preferSystemLibs": "Vlastní verze Wine (Wine-GE, Wine-Lutris) jsou dodávány se svými knihovnami. Povolením této možnosti budou tyto dodávané knihovny ignorovány a Wine místo nich načte systémové knihovny. Pozor! Při nedodržení závislostí může dojít k problémům.",
@@ -442,7 +442,7 @@
       "dxvknvapi": "DXVK-NVAPI je implementace NVAPI postavená na DXVK a nativním NVAPI Linuxu, umožňuje použití DLSS na grafických kartách Nvidia.",
       "disablePlaytimeSync": "Zakáže synchronizaci doby hraní se servery obchodu",
       "gamescope": {
-        "fpsLimiterNoFocus": "Počet snímků, na které by měl být omezen gamescope když není hra na popředí (zaměřená).",
+        "fpsLimiterNoFocus": "Počet snímků, na které by měl být omezen gamescope, když není hra na popředí (zaměřená).",
         "upscaleMethod": "Způsob upscalingu, který by měl gamescope využít.",
         "gameWidth": "Rozlišení šířky používané hrou. Gamescope předpokládá poměr stran 16:9.",
         "upscaleWidth": "Šířka rozlišení používaná gamescope. Předpokládá se poměr stran 16:9.",
@@ -458,7 +458,7 @@
       "title": {
         "login": "Přihlásit se",
         "settings": "Nastavení",
-        "downloadManager": "Správce Stahování",
+        "downloadManager": "Správce stahování",
         "wineManager": "Správce Wine",
         "library": "Knihovna"
       },
@@ -484,14 +484,14 @@
         "details": "K vykreslování hry na systémech s více grafickými procesory používejte dedikovanou grafickou kartu. Potřebné pouze u herních notebooků nebo stolních počítačů, které pro vykreslování používají headless GPU (NVIDIA Optimus, AMD Dynamic Switchable Graphics)",
         "link": "Další podrobnosti najdete na naší wiki"
       },
-      "hide-window-on-protocol-launch": "Ponechává okno Zero schované když je hra spuštěna z externí zkratky, jako třeba přes \"Přidat na Steam\".",
+      "hide-window-on-protocol-launch": "Ponechává okno Zero skryté, když je hra spuštěna z externího zástupce, například přes „Přidat do Steamu“.",
       "dlssUpgrade": "Vyžaduje GE-Proton nebo Proton-CachyOS a grafickou kartu NVIDIA RTX. Valve Proton tyto proměnné ignoruje.",
       "disableProtonFixes": "Tuto možnost použijte, pokud nějaká oprava Protonu způsobí selhání hry. Týká se to pouze oprav aplikovaných nástrojem umu, nikoli samotného Protonu.",
       "fsr4Upgrade": "Vyžaduje GE-Proton, Proton-CachyOS nebo umu-protonfixes. Valve Proton možná již dodává aktualizovanou knihovnu DLL.",
       "nvapiMode": "Proton má NVAPI ve výchozím nastavení zapnuté. Vypněte jej, pokud hra na grafické kartě jiné než NVIDIA havaruje nebo zamrzne, nebo jej vynuťte u her, které DLSS nezapínají automaticky.",
       "backupSaves": "Zálohy jsou přírůstkové a ukládají se do složky „Saves_Backup“ ve výchozí instalační cestě",
       "useOptiScaler": "Vyžaduje GE-Proton, Proton-CachyOS nebo umu-protonfixes. Hodí se na grafických kartách AMD pro spuštění FSR 4 ve hrách, které podporují pouze DLSS.",
-      "umuGameId": "UMU používá GAMEID k aplikaci oprav Protonu a ukládání metadat. Tuto hodnotu nastavte pouze v případě, že hra chybí v databázi UMU nebo jsou aplikovány nesprávné opravy.",
+      "umuGameId": "UMU používá GAMEID k aplikaci oprav Protonu a dat obchodu. Tuto hodnotu nastavte pouze v případě, že hra chybí v databázi UMU nebo jsou aplikovány nesprávné opravy.",
       "disableNTSync": "Funkce NTSync se u jader verze 6.14 a novějších zapíná automaticky. Její vypnutí má smysl pouze při řešení regresí v konkrétních hrách.",
       "hdrMode": "Nastavení „Auto“ umožňuje hře a kompozitoru vzájemně se dohodnout na HDR. Nastavení „Vynutit“ je užitečné u kompozitorů, které nehlásí rezervu pro HDR (například KDE Plasma nebo Hyprland). Nastavení „Vypnout“ zakáže HDR u her, u nichž dochází k vybledlému nebo poškozenému výstupu.",
       "aureliaLinuxRuntime": "Aurelia spouští hry ze Steamu v kontejneru, který by použil samotný Steam. Vyberte jiné běhové prostředí nebo „Žádné“, chcete-li hru spustit přímo na hostitelském počítači. Nastavení se projeví při příštím spuštění.",
@@ -562,14 +562,14 @@
         "message": "Opravdu se chcete odhlásit z {{store}}?",
         "title": "Odhlásit se?"
       },
-      "title_amazon": "Hry Amazon",
+      "title_amazon": "Amazon Games",
       "description_amazon": "Získejte hry a hrajte je s Amazon Prime Gaming.",
       "description_steam": "Nakupujte a hrajte hry ze služby Steam.",
       "browse_store": "Prohlédnout si obchod",
       "description_gog": "Nakupujte a hrajte hry bez DRM na GOG.com.",
       "description_zoom": "Nakupujte a hrajte hry bez DRM na platformě Zoom.",
       "description_itchio": "Objevujte a hrajte nezávislé hry z itch.io.",
-      "title_zoom": "Platforma Zoom",
+      "title_zoom": "Zoom Platform",
       "description_epic": "Nakupujte a hrajte hry z obchodu Epic Games Store.",
       "status": {
         "connected": "Přihlášen",
@@ -620,7 +620,7 @@
       "moved": "Přesun dokončen",
       "moving": "Přesouvám hru",
       "refresh": {
-        "error": "Nepodařilo se načíst vydání z upstreamu, možná kvůli omezením Github API! Zkuste to později."
+        "error": "Nepodařilo se načíst vydání z upstreamu, možná kvůli omezením GitHub API! Zkuste to později."
       },
       "uninstalled": "Odinstalováno",
       "update": {
@@ -661,7 +661,7 @@
         "info": "Nastavte proměnné prostředí k připojení k příkazu.",
         "add_new": "Přidat novou proměnnou",
         "bulk_edit": "Hromadné úpravy",
-        "bulk_edit_error": "Některé proměnné jsou nesprávné. Zkontrolujte prosím, zda všechny řádky mají formát KLÍČ=HODNOTA.",
+        "bulk_edit_error": "Některé proměnné jsou nesprávné. Zkontrolujte prosím, zda všechny řádky mají formát NÁZEV=HODNOTA.",
         "clear_all_confirm": "Opravdu chcete vymazat všechny proměnné prostředí?"
       },
       "gameargs": {
@@ -676,10 +676,10 @@
       "wrapper": {
         "args": "Argumenty",
         "arguments_example": "Příklad argumentů: --arg; --extra-file=\"cesta/s mezerami\"",
-        "placeHolderKey": "Nový Wrapper",
-        "placeHolderValue": "Argumenty Wrapperu",
-        "title": "Příkaz Wrapper:",
-        "exe": "Obálka"
+        "placeHolderKey": "Nový wrapper",
+        "placeHolderValue": "Argumenty wrapperu",
+        "title": "Příkaz wrapperu:",
+        "exe": "Wrapper"
       },
       "gamescope": {
         "fpsLimiter": "Omezení FPS",
@@ -711,15 +711,15 @@
       "alt-legendary-bin": "Používá se vestavěný binární soubor Legendary...",
       "custom_themes_path": "Vyberte cestu k vyhledávání vlastních souborů CSS",
       "dxvkfpsvalue": "Kladná celočíselná hodnota (např. 30, 60, ...)",
-      "egs-prefix": "Prefix kde je nainstalován EGS",
+      "egs-prefix": "Prefix, kde je nainstalován EGS",
       "prefered_language": "2místný nebo 4místný kód (např. „fr“ nebo „pt-BR“)",
-      "alt-nile-bin": "Používání vestavěného binárního souboru Nile...",
-      "alt-aurelia-bin": "Používání vestavěného binárního souboru Aurelia...",
+      "alt-nile-bin": "Používá se vestavěný binární soubor Nile...",
+      "alt-aurelia-bin": "Používá se vestavěný binární soubor Aurelia...",
       "umuGameId": "Nechte pole prázdné, chcete-li použít hodnotu z databáze UMU"
     },
     "platforms": {
       "linux": "Linux",
-      "browser": "prohlížeč",
+      "browser": "Prohlížeč",
       "win": "windows"
     },
     "please-wait": "Čekejte prosím...",
@@ -754,12 +754,12 @@
       "customWineProton": "Vlastní cesty pro Wine/Proton",
       "default-install-path": "Výchozí cesta pro instalaci",
       "default-steam-path": "Výchozí cesta služby Steam",
-      "defaultWinePrefix": "Nastavit složku pro nové Prefixy Wine",
+      "defaultWinePrefix": "Nastavit složku pro nové prefixy Wine",
       "disable_controller": "Zakázat navigaci v Zero pomocí ovladače",
       "discordRPC": "Povolit Discord Rich Presence",
       "download-no-https": "Stahovat hry bez HTTPS (užitečné pro CDN, např. LanCache)",
       "egs-sync": "Synchronizovat s nainstalovanými Epic Games",
-      "enableFSRHack": "Wine FSR 1 (fshack, X11 pouze)",
+      "enableFSRHack": "Wine FSR 1 (fshack, pouze X11)",
       "eosOverlay": {
         "checkForUpdates": "Zkontrolovat aktualizace",
         "checkingForUpdates": "Kontrola aktualizací...",
@@ -778,10 +778,10 @@
         "removeConfirmTitle": "Potvrdit odebrání překrytí",
         "updateNow": "Aktualizovat",
         "updating": "Aktualizuji...",
-        "description": "Herní overlay Epic, který je u některých her této společnosti nutný pro správu přátel a odemykání úspěchů"
+        "description": "Překrytí Epic ve hře, které některé hry Epic vyžadují pro přátele a úspěchy"
       },
       "esync": "Zapnout Esync (starší verze)",
-      "exit-to-tray": "Ukončit do systémové oblasti",
+      "exit-to-tray": "Ukončit do oznamovací oblasti",
       "FsrSharpnessStrenght": "Síla ostrosti FSR",
       "fsync": "Fsync (záložní řešení)",
       "gamemode": "Použít GameMode (Feral GameMode musí být nainstalován)",
@@ -858,8 +858,8 @@
       "black-screen": "Černá obrazovka před hrami a po nich",
       "black-screen-description": "Skryje plochu při spouštění hry a po jejím skončení. Zavřete ji křížkem, který se objeví po najetí myší do levého horního rohu, nebo klávesou Esc.",
       "disable-tracking": "Nesledovat spuštěné hry",
-      "disable-tracking-description": "Zero hry pouze spustí. Herní čas se nepočítá, Zero se po hře samo nevrátí a není k dispozici tlačítko pro zastavení. Pomocné programy a spouštěče obchodů zůstanou otevřené, skripty po hře se nespustí a uložené pozice se nahrají před dalším spuštěním.",
-      "minimize-on-launch": "Během hraní minimalizovat do systémové oblasti",
+      "disable-tracking-description": "Zero hry pouze spustí. Herní čas se nepočítá, Zero se po hře sám nevrátí a není k dispozici tlačítko pro zastavení. Pomocné programy a spouštěče obchodů zůstanou otevřené, skripty po hře se nespustí a uložené pozice se nahrají před dalším spuštěním.",
+      "minimize-on-launch": "Během hraní minimalizovat do oznamovací oblasti",
       "offlinemode": "Spustit hru offline",
       "prefered_language": "Preferovaný jazyk (kód jazyka)",
       "preferSystemLibs": "Preferovat systémové knihovny",
@@ -878,7 +878,7 @@
       "select_theme": "Vybrat motiv",
       "showfps": "Zobrazit FPS (DX9, 10 a 11)",
       "start-in-tray": "Spustit minimalizované",
-      "wineprefix": "Složka WinePrefix",
+      "wineprefix": "Složka prefixu Wine",
       "wineversion": "Verze Wine",
       "autoUpdateGames": "Automaticky aktualizovat hry",
       "ignoreGameUpdates": "Ignorovat aktualizace hry",
@@ -932,7 +932,7 @@
       "advertiseAvxForRosetta": "Oznamovat AVX pro Rosettu",
       "dxfpslimit": "Omezit FPS ve hrách DirectX",
       "wineWayland": "Vynutit Wine-Wayland (experimentální)",
-      "no-tray-icon": "Skrýt ikonu v systémové liště (vyžaduje restart)",
+      "no-tray-icon": "Skrýt ikonu v oznamovací oblasti (vyžaduje restart)",
       "show_valve_proton": {
         "confirmation": {
           "dont_show": "Nezobrazovat je",
@@ -965,7 +965,7 @@
         "running": "Běží..."
       },
       "allow-broken-anticheat": {
-        "description": "Nainstalovat tituly i v případě, že je známo, že jejich systém proti cheatování na tomto systému nefunguje"
+        "description": "Instalovat hry i v případě, že je známo, že jejich anticheat na tomto systému nefunguje"
       },
       "disable-gog-presence": {
         "description": "Přestaňte sdílet se svými přáteli, kterou hru z GOG právě hrajete"
@@ -974,7 +974,7 @@
         "description": "Zabránit Zero v reakci na vstup z gamepadu"
       },
       "experimental_features_description": {
-        "cometSupport": "Aktivujte funkce GOG Galaxy, jako jsou achievementy a multiplayer",
+        "cometSupport": "Aktivujte funkce GOG Galaxy, jako jsou úspěchy a hra více hráčů",
         "enableHelp": "Zobrazit panel nápovědy v aplikaci s vysvětlením nastavení, nad kterým se právě nachází kurzor",
         "steamExperimentalSupport": "Zapne integraci se Steamem na macOS. Je zatím nestabilní a nemusí fungovat správně."
       },
@@ -982,7 +982,7 @@
         "description": "Skrýt nativní lištu s názvem okna a použít vlastní ovládací prvky okna Zero"
       },
       "minimizeOnLaunch": {
-        "description": "Zero se skryje do systémové oblasti místo na hlavní panel a po hře se vrátí"
+        "description": "Zero se skryje do oznamovací oblasti místo na hlavní panel a po hře se vrátí"
       },
       "nvidiaPrime": {
         "description": "Spusťte hru na vyhrazené grafické kartě NVIDIA namísto integrované"
@@ -1011,7 +1011,7 @@
       "ignoreGameUpdates-description": "Tuto hru nikdy neaktualizovat, ani když je k dispozici nová verze",
       "autodxvknvapi-description": "Zpřístupnit funkce NVIDIA, jako je například DLSS, pro hry spouštěné přes DXVK",
       "disableDiscounts": "Zakázat stránku „Hry zdarma a slevy“",
-      "exit-to-tray-description": "Udržovat Zero spuštěný v systémové liště, místo aby se ukončil",
+      "exit-to-tray-description": "Udržovat Zero spuštěný v oznamovací oblasti, místo aby se ukončil",
       "dxfpslimit-description": "Omezit snímkovou frekvenci her využívajících DirectX, aby se snížilo zahřívání a spotřeba energie",
       "download-no-https-description": "Při stahování herních souborů přeskočit HTTPS. Užitečné při použití lokální mezipaměti CDN",
       "discordRPC-description": "Zobrazit na vašem profilu Discord hru, kterou právě hrajete",
@@ -1047,7 +1047,7 @@
       },
       "addgamestoapplications-description": "Při každé instalaci hry vytvořte zástupce.",
       "addgamestosteam-real-description": "Každou nainstalovanou hru přidejte do své knihovny Steam jako zástupce.",
-      "maxworkers-description": "Čím více workerů, tím rychlejší stahování, ale také vyšší zatížení procesoru a větší spotřeba šířky pásma. Max využívá všechna jádra.",
+      "maxworkers-description": "Více vláken stahuje rychleji, ale více zatěžuje procesor a síť. Maximum využívá všechna jádra.",
       "backups-restore-confirm": "Obnovit uložené soubory z {{date}}?",
       "backups": "Zálohy uložených pozic",
       "wineWayland-description": "Spusťte hru pomocí experimentálního ovladače Wine-Wayland",
@@ -1083,7 +1083,7 @@
       "backupSaves": "Zálohovat uložené hry při každé synchronizaci",
       "backups-already-current-title": "Uložené pozice jsou již aktuální",
       "enable-controller-in-console-mode": "Vždy zapnout ovladač v režimu konzole",
-      "backups-already-current-body": "Tato záloha odpovídá vašim aktuálním uloženým stavům",
+      "backups-already-current-body": "Tato záloha odpovídá vašim aktuálním uloženým pozicím",
       "backups-restored-body": "Soubory s uloženými daty byly obnoveny z vybrané zálohy",
       "gamepad-deadzone": "Mrtvá zóna páčky",
       "fsr4Upgrade-description": "Pokud je to podporováno, nahraďte herní knihovnu FSR 3.1 DLL knihovnou FSR 4",
@@ -1114,7 +1114,7 @@
         "opening": "Spouštím Windows Steam…",
         "signIn": "Přihlásit se do Windows Steam",
         "ready": "Windows Steam je připraven.",
-        "unsupported": "Tato verze Aurelie nepodporuje Steam pro Windows.",
+        "unsupported": "Tato verze Aurelie nepodporuje Windows Steam.",
         "openingFailed": "Windows Steam se neotevřel. Zkontrolujte protokol a zkuste to znovu.",
         "installDone": "Je nainstalován Windows Steam. Před spuštěním se do něj přihlaste.",
         "blackWindow": "Pokud okno Steamu zůstane černé, zastavte Windows Steam a zkuste to znovu.",
@@ -1145,19 +1145,19 @@
       "units-info": "1 {{mib}} = 1 048 576 bajtů; 1 {{mb}} = 1 000 000 bajtů, takže stejná velikost nebo rychlost se v {{mb}} jeví o přibližně 5 % vyšší.",
       "steamPlatformSwitchInstall": "Při přepnutí stahovat verze her ze služby Steam",
       "adddesktopshortcuts-description": "Vytvořit zástupce na ploše při každé instalaci hry.",
-      "check-for-app-updates": "Kontrolovat nové verze Zera",
+      "check-for-app-updates": "Kontrolovat nové verze Zero",
       "check-for-app-updates-description": "Při spuštění se dotáže GitHubu. Nic se nestáhne, dokud v postranním panelu nekliknete na „Aktualizovat Zero“.",
       "custom_css": {
         "warning": "Varování: toto se vztahuje na celé rozhraní. Špatný styl může Zero učinit nepoužitelným. V případě potřeby lze nastavení změnit ručně v `config.json`. NEKOPÍRUJTE styly ze zdrojů, kterým nevěříte."
       },
       "itchio-collections": {
         "default": "Automaticky: „zero“, „heroic“ a „lutris“",
-        "description": "Jejich hry se zobrazují vedle her, které vlastníte. Hry zdarma přidané v Zeru se ukládají do první z nich.",
+        "description": "Jejich hry se zobrazují vedle her, které vlastníte. Hry zdarma přidané v Zero se ukládají do první z nich.",
         "empty": "Přihlaste se k itch.io a obnovte knihovnu, abyste viděli své kolekce",
         "label": "Zobrazené kolekce itch.io"
       },
       "launch-delay": {
-        "description": "Dá Zeru více času na uvolnění grafické paměti. Zvyšte, pokud si hra volí nízké nastavení, protože paměť kontroluje příliš brzy.",
+        "description": "Dá Zero více času na uvolnění grafické paměti. Zvyšte, pokud si hra volí nízké nastavení, protože paměť kontroluje příliš brzy.",
         "general": "Stejné jako obecné nastavení",
         "label": "Čekat před spuštěním hry (sekundy)"
       },
@@ -1168,14 +1168,14 @@
         "worn": "Opotřebené"
       },
       "remember-console-mode": "Pamatovat si režim konzole",
-      "remember-console-mode-description": "Spustit v režimu konzole, pokud byl při ukončení Zera otevřený",
+      "remember-console-mode-description": "Spustit v režimu konzole, pokud byl při ukončení Zero otevřený",
       "winecrossoverbottle": "Láhev CrossOver",
       "program-icon": {
-        "description": "Pro okno, hlavní panel, ikonu vedle hodin a Zero.exe. Pokud je Zero už na hlavním panelu připnuté, odepněte ho a připněte znovu.",
+        "description": "Pro okno, hlavní panel, ikonu vedle hodin a Zero.exe. Pokud je Zero už na hlavním panelu připnutý, odepněte ho a připněte znovu.",
         "description-linux": "Pro okno, hlavní panel a ikonu vedle hodin.",
         "light": "Světlé pozadí ikony programu",
         "reset": "Zpět na červenou",
-        "restart": "Restartujte Zero, aby Zero.exe dostalo novou ikonu. Okno a hlavní panel ji už mají.",
+        "restart": "Restartujte Zero, aby Zero.exe dostal novou ikonu. Okno a hlavní panel ji už mají.",
         "title": "Ikona programu"
       },
       "game-program": {
@@ -1254,10 +1254,10 @@
           "clearImagesCache": "Vymazat mezipaměť obrázků"
         },
         "clearCache": {
-          "help8": "Nainstalované Hry",
+          "help8": "Nainstalované hry",
           "help1": "Tato akce vymaže následující mezipaměti:",
           "help2": "Informace o hrách od třetí strany (skóre, kompatibilita se službou Steam, howlongtobeat, pcgamingwiki, applegamingwiki)",
-          "help4": "Informace o knihovně GOG (seznam her, informace v instalačním dialogu, informace o api -např.: požadavky-)",
+          "help4": "Informace o knihovně GOG (seznam her, informace v instalačním dialogu, informace z API, například požadavky)",
           "help5": "Informace o knihovně Amazon (seznam her, informace v instalačním dialogu)",
           "help9": "Nastavení her",
           "help10": "Nastavení programu Zero",
@@ -1291,7 +1291,7 @@
       "legacy_warning": "Upozornění: tato nastavení jsou zastaralá nebo se vztahují pouze na starší verze Protonu/Wine. Jsou zde ponechána pro účely řešení problémů.",
       "steamgriddb": {
         "apikey": {
-          "title": "SteamGridDB API Klíč",
+          "title": "SteamGridDB API klíč",
           "placeholder": "Zde vložte SteamGridDB API klíč",
           "placeholder_saved": "Klíč uložen. Pište pro jeho změnu, vymažte pro odstranění"
         },
@@ -1308,23 +1308,23 @@
         "appearance": "Vzhled",
         "behaviour": "Chování",
         "controller": "Ovladač",
-        "environment": "Obal a prostředí",
+        "environment": "Wrapper a prostředí",
         "gameplay": "Hratelnost",
         "graphics": "Grafika a překladové vrstvy",
         "integrations": "Integrace",
         "language": "Jazyk a region",
         "locations": "Umístění",
         "maintenance": "Přizpůsobení a údržba",
-        "performance": "Výkon a překryvy",
+        "performance": "Výkon a překrytí",
         "privacy": "Soukromí",
         "runtimes": "Běhové prostředí",
         "system": "Systém",
         "winePerformance": "Výkon",
-        "eosOverlay": "Překryv EOS",
+        "eosOverlay": "Překrytí EOS",
         "gamescopeAdditionalOptions": "Další možnosti",
         "gamescopeDisplay": "Zobrazení",
         "legacyGraphics": "Grafika",
-        "anticheat": "Runtime moduly proti podvádění",
+        "anticheat": "Běhová prostředí anticheatu",
         "gamescopeUpscaling": "Zvětšení rozlišení",
         "gamescopeLimiter": "Omezovač snímků",
         "legacySync": "Synchronizace"
@@ -1337,7 +1337,7 @@
         "importExport": "Zálohujte nebo obnovte nastavení Zero",
         "runners": "Integrace obchodů a možnosti specifické pro spouštěcí nástroje",
         "gamepad": "Ovládání, mrtvá zóna a přiřazení tlačítek",
-        "systeminfo": "Toto sestavení Zera, nástroje, které používá, a váš hardware"
+        "systeminfo": "Toto sestavení Zero, nástroje, které používá, a váš hardware"
       },
       "clear-images-cache": "Vymazat mezipaměť obrázků",
       "copySettings": {
@@ -1411,7 +1411,7 @@
     },
     "toolbox": {
       "settings": {
-        "wineprefix": "Výběr složky pro nové Prefixy Wine"
+        "wineprefix": "Výběr složky pro nové prefixy Wine"
       }
     },
     "tooltip": {
@@ -1464,7 +1464,7 @@
       "actions": "Akce"
     },
     "dlc": {
-      "noDlcFound": "Nebyly nalezeny žádné DLC",
+      "noDlcFound": "Nebyla nalezena žádná DLC",
       "size": "Velikost",
       "installDlcs": "Instalovat všechna DLC",
       "title": "Název",
@@ -1497,7 +1497,7 @@
       "wine-crossover": "Wine-Crossover je založen na projektu Crossover OpenSource Wine a je doporučen pro Intel Macky a pro DX11 a starší hry.",
       "wine-staging-macos": "Wine-Staging-macOS je založen na projektu Wine a je doporučen pro Intel Macky a pro DX11 a starší hry, speciálně když je spárovaný s nástrojem DXMT.",
       "proton-cachyos": "Proton-CachyOS je varianta Protonu spravovaná týmem CachyOS. Obsahuje další nástroje jako DXVK-Sarek a D7VK.",
-      "proton-ge": "GE-Proton je varianta Protonu, kterou vytvořil Glorious Eggroll. Je určena k použití se spouštěčem umu (v Zeru výchozí)."
+      "proton-ge": "GE-Proton je varianta Protonu, kterou vytvořil Glorious Eggroll. Je určena k použití se spouštěčem umu (v Zero výchozí)."
     },
     "emptyLibrary": {
       "noResults": "Aktuálním filtrům nic neodpovídá.",
@@ -1532,12 +1532,12 @@
         "welcomeTitle": "Vaše knihovna",
         "gameCardTitle": "Vaše herní karta",
         "endTitle": "Bavte se!",
-        "sectionActions": "Režim konzole otevře celoobrazovkové rozhraní pro ovladač a volba „Přidat hru“ otevře průvodce pro instalaci aplikace, spustitelného souboru, skriptu nebo webové adresy.",
+        "sectionActions": "Režim konzole otevře celoobrazovkové rozhraní pro ovladač a volba „Přidat hru“ otevře průvodce pro přidání aplikace, spustitelného souboru, skriptu nebo webové adresy.",
         "filterControlsTitle": "Kategorie a filtry",
         "actions": "Tento panel přepíná mezi zobrazením v mřížce a seznamu, seřadí položky od A do Z, seskupí nainstalované hry na začátek, přepne lištu s abecedou, aktualizuje vaši knihovnu a znovu spustí tuto prohlídku.",
-        "empty": "Vaše knihovna je momentálně prázdná. Pomocí „Obchody“ v postranním panelu se přihlaste, pomocí „Přidat hru“ si nainstalujte libovolnou hru z externího zdroje nebo v nastavení obnovte zálohu z Zero.",
+        "empty": "Vaše knihovna je momentálně prázdná. Pomocí „Obchody“ v postranním panelu se přihlaste, pomocí „Přidat hru“ přidejte, co chcete, nebo v nastavení obnovte zálohu z Zero.",
         "actionsTitle": "Akce v knihovně",
-        "emptyTitle": "Pojďme to doplnit",
+        "emptyTitle": "Pojďme ji naplnit",
         "searchTitle": "Hledat"
       },
       "sidebar": {
@@ -1560,7 +1560,7 @@
     "discounts": {
       "region": {
         "auto": "Automaticky ({{code}})",
-        "label": "Obchodní region"
+        "label": "Region obchodu"
       },
       "filters": {
         "ageRating": "Vhodné pro věk",
@@ -1576,7 +1576,7 @@
         "ageRatingAll": "Vše",
         "pageSize": "Na stránku",
         "releaseYear": "Rok vydání",
-        "hideOwned": "Schovat Vlastněné",
+        "hideOwned": "Schovat vlastněné",
         "wishlistOnly": "Pouze seznam přání",
         "platform": "Platforma",
         "platformAny": "Jakákoli platforma",
@@ -1598,7 +1598,7 @@
         "pagination": "Stránkování",
         "rating": "Hodnoceno {{rating}} z 10"
       },
-      "error": "Nemohu načíst slevu. Zkuste to později.",
+      "error": "Slevy se nepodařilo načíst. Zkuste to později.",
       "empty": "Žádné zlevněné hry momentálně nejsou dostupné.",
       "loading": "Načítám zlevněné hry...",
       "pagination": {
@@ -1620,7 +1620,7 @@
         "humbleHint": "Humble Bundle: klíč pro externí obchod, nelze nainstalovat prostřednictvím Zero"
       },
       "affiliate": {
-        "message": "Tento seznam pochází z Heroicu. Odkazy na Green Man Gaming a Humble jsou partnerské odkazy Heroicu: nákupy přes ně vydělávají Heroicu, ne Zeru.",
+        "message": "Tento seznam pochází z Heroicu. Odkazy na Green Man Gaming a Humble jsou partnerské odkazy Heroicu: nákupy přes ně vydělávají Heroicu, ne Zero.",
         "title": "Partnerské odkazy"
       },
       "free": {
@@ -1674,7 +1674,7 @@
       },
       "empty": "Žádné nainstalované hry k zobrazení. Nejprve nějakou nainstalujte.",
       "games": "Instalované hry",
-      "quitApp": "Zavřít Aplikaci",
+      "quitApp": "Zavřít aplikaci",
       "loading": "Načítám vaši knihovnu…",
       "cancelInstall": {
         "title": "Zrušit instalaci?",
@@ -1796,7 +1796,7 @@
         "defaultPrefix": "Použít výchozí prefix",
         "ignore": "Uchovat"
       },
-      "installed-games": "Nainstalované Hry",
+      "installed-games": "Nainstalované hry",
       "per-game": "Nastavení hry",
       "rollback": {
         "saved": "Uloženo",
@@ -1815,7 +1815,7 @@
         "categories": "Vlastní kategorie",
         "libraryCache": "Nainstalované hry a knihovna",
         "playtime": "Doba hraní a historie hraní",
-        "sideloadLibrary": "Hry nainstalované z jiných zdrojů",
+        "sideloadLibrary": "Ručně přidané hry",
         "wineMetadata": "Verze Wine / Proton"
       },
       "step3": {
@@ -1825,7 +1825,7 @@
         "overwrite": "Přepsat aktuální globální nastavení",
         "overwriteBody": "Ve výchozím nastavení je tato funkce vypnutá. Zapněte ji, chcete-li nahradit aktuální nastavení Zero nastavením ze zálohy.",
         "playtimeHint": "Aktualizuje místní historii hraní na základě údajů ze zálohy; ostatní hry zůstávají beze změny.",
-        "toggle": "Načíst globální nastavení",
+        "toggle": "Importovat globální nastavení",
         "categories_one": "Importovat vlastní kategorie ({{count}})",
         "categories_few": "Importovat vlastní kategorie ({{count}})",
         "categories_many": "Importovat vlastní kategorie ({{count}})",
@@ -1919,13 +1919,13 @@
         "title": "Importovat zálohu Zero"
       },
       "invalid-backup": "Tento soubor není platnou zálohou Zero.",
-      "pick-backup": "Vyberte archív zálohy Zero",
+      "pick-backup": "Vyberte archiv zálohy Zero",
       "platform-limitations": {
         "paths": "Cesty k instalaci z jiného operačního systému jsou obvykle neplatné, takže může být nutné importované hry v následujících krocích přeinstalovat nebo opravit jejich cesty.",
         "settings": "Globální nastavení může odkazovat na nástroje a složky, které zde neexistují. Před přepsáním aktuálního nastavení je zkontrolujte.",
         "title": "Import mezi platformami má svá omezení",
         "wine": "Verze Wine/Proton, prefixy a související nastavení platí pouze v systémech Linux a macOS. Ve Windows jsou vynechány.",
-        "works": "Přihlašovací údaje k obchodu, knihovna her, položky nainstalované z jiných zdrojů a vlastní kategorie fungují na jakékoli platformě."
+        "works": "Přihlašovací údaje k obchodu, knihovna her, ručně přidané hry a vlastní kategorie fungují na jakékoli platformě."
       },
       "step1": {
         "found": "V {{folder}} byly nalezeny zálohy",
@@ -1954,7 +1954,7 @@
       },
       "summaryProperty": "Vlastnost",
       "validating": "Ověřování...",
-      "wizard-title": "Načíst zálohu Zero",
+      "wizard-title": "Importovat zálohu Zero",
       "platform": "Platforma",
       "heroic": {
         "title": "Import z Heroicu",
@@ -1997,7 +1997,7 @@
     "carousel": {
       "slide": "snímek",
       "show": "Zobrazit obrázek {{index}}",
-      "roleDescription": "kolotoč",
+      "roleDescription": "karusel",
       "pause": "Pozastavit prezentaci",
       "position": "{{index}} z {{total}}",
       "play": "Přehrát prezentaci",
@@ -2008,7 +2008,7 @@
       "loading": "Načítání obrázku"
     },
     "humble": {
-      "no_executable": "Zero nenašlo spustitelný soubor této hry z Humble. Nastavte ho v nastavení hry.",
+      "no_executable": "Zero nenašel spustitelný soubor této hry z Humble. Nastavte ho v nastavení hry.",
       "thirty_two_bit": "Tato hra je 32bitová verze pro Intel a na této verzi macOS nefunguje. V okně instalace můžete zkusit verzi pro Windows přes Wine."
     },
     "Other": "Ostatní",
@@ -2050,7 +2050,7 @@
       },
       "select": {
         "button": "Vybrat",
-        "image": "Vybrat Obrázek"
+        "image": "Vybrat obrázek"
       },
       "sideload": {
         "exe": "Vybrat spustitelný soubor",
@@ -2082,7 +2082,7 @@
         "message": "Tato hra má aktualizaci, přejete si ji aktualizovat nyní?",
         "title": "Hra vyžaduje aktualizaci"
       },
-      "wineprefix": "Vyberte složku WinePrefix",
+      "wineprefix": "Vyberte složku prefixu Wine",
       "yes": "ANO",
       "close": "Zavřít",
       "selectLaunchOption": {
@@ -2191,7 +2191,7 @@
       "appLogoAlt": "Logo Zero Game Launcher",
       "hiddenAchievement": "Skrytý úspěch",
       "info": "Informace",
-      "extra_info": "Navíc"
+      "extra_info": "Další informace"
     },
     "gamecard": {
       "moving": "Přesouvám",
@@ -2217,7 +2217,7 @@
       "clickToOpen": "Kliknutím otevřete",
       "game-scores": "Hodnocení hry",
       "protondb-compatibility-info": "Úroveň kompatibility s Protonem",
-      "steamdeck-compatibility-info": "Kompatibilita se SteamDeck",
+      "steamdeck-compatibility-info": "Kompatibilita se Steam Deckem",
       "third-party-app": "Správce třetí strany",
       "steamdeck": {
         "unsupported": "Nepodporováno",
@@ -2265,8 +2265,8 @@
       "humble-windows-warning": {
         "continue": "Pokračovat",
         "continue-no-again": "Pokračovat a příště nezobrazovat",
-        "intro": "Instalátory Humble Bundle mohou zobrazit vlastního průvodce nebo ignorovat cestu instalace zvolenou v Zeru.",
-        "pick_folder": "Pokud se instalátor zeptá na složku, zvolte přesně tuto cestu, aby Zero hru potom našlo:",
+        "intro": "Instalátory Humble Bundle mohou zobrazit vlastního průvodce nebo ignorovat cestu instalace zvolenou v Zero.",
+        "pick_folder": "Pokud se instalátor zeptá na složku, zvolte přesně tuto cestu, aby Zero hru potom našel:",
         "title": "Instalace hry z Humble Bundle"
       },
       "steam": {
@@ -2305,8 +2305,8 @@
       "gog": "V Zero nejste přihlášeni pomocí účtu GOG. K přihlášení nepoužívejte stránku obchodu, ale klikněte na následující tlačítko:",
       "title": "Nejste přihlášeni",
       "amazon": "V Zero nejste přihlášeni pomocí účtu Amazon. K přihlášení nepoužívejte stránku obchodu, ale klikněte na následující tlačítko:",
-      "zoom": "Nejste přihlášeni k účtu Zoom v Zero. Nepoužívejte stránku obchodu k přihlášení, místo toho klikněte na následující tlačítko:",
-      "humble-bundle": "V Zeru nejste přihlášeni k účtu Humble Bundle. Nepřihlašujte se na stránce obchodu, místo toho klikněte na toto tlačítko:",
+      "zoom": "V Zero nejste přihlášeni pomocí účtu Zoom. K přihlášení nepoužívejte stránku obchodu, ale klikněte na následující tlačítko:",
+      "humble-bundle": "V Zero nejste přihlášeni pomocí účtu Humble Bundle. K přihlášení nepoužívejte stránku obchodu, ale klikněte na následující tlačítko:",
       "login": "Přihlásit se"
     },
     "report_problem": "Nahlásit problém se spouštěním této hry",
@@ -2405,7 +2405,7 @@
           "description": "Spouštěč společnosti Electronic Arts pro hry EA.",
           "note": "Aplikace EA vyžaduje novější verzi Wine. Pokud instalace selže, zkuste v příslušném kroku instalace použít jinou verzi Wine nebo Protonu."
         },
-        "scan-platform-note": "Skenování nainstalovaných her je v současné době k dispozici pouze v systémech Linux a macOS. Ve Windows prozatím přidávejte hry pomocí vlastního postupu.",
+        "scan-platform-note": "Prohledávání nainstalovaných her je zatím k dispozici pouze v systémech Linux a macOS. Ve Windows prozatím přidávejte hry ručně.",
         "disclaimer-short": "Předvolby stahují oficiální instalační program přímo od výrobce. Není k nim přibalen žádný software třetích stran.",
         "retry-interactive": "Spustit instalační program v interaktivním režimu",
         "battlenet": {
@@ -2455,7 +2455,7 @@
         "next-steps": "Otevřete {{title}}, přihlaste se, nainstalujte si tam hru, poté se vraťte na tuto stránku a pomocí funkce „Prohledat hry“ ji přidejte do Zero.",
         "not-found": {
           "title": "Nainstalovanou aplikaci se nám nepodařilo najít",
-          "description": "Instalace byla dokončena, ale Zero nedokázal najít soubor {{title}} v prefixu Wine. Můžete to zkusit znovu nebo spustitelný soubor vybrat ručně."
+          "description": "Instalace byla dokončena, ale Zero nedokázal najít {{title}} v prefixu Wine. Můžete to zkusit znovu nebo spustitelný soubor vybrat ručně."
         },
         "warning": {
           "continue": "Pokračovat i tak"
@@ -2468,7 +2468,7 @@
       "advanced": {
         "hint": "Volitelné. Před instalací nastavte závislosti Wine, UMU GAMEID a proměnné prostředí.",
         "umu-placeholder": "Chcete-li použít výchozí nastavení, ponechte pole prázdné",
-        "umu-info": "UMU používá GAMEID k použití oprav Protonu a ukládání metadat. Nastavte jej, pokud hra nebo spouštěč chybí v databázi UMU.",
+        "umu-info": "UMU používá GAMEID k použití oprav Protonu a dat obchodu. Nastavte jej, pokud hra nebo spouštěč chybí v databázi UMU.",
         "winetricks": "Spustit winetricks",
         "winetricks-description": "Nainstalujte závislosti Wine do zvoleného prefixu. Využívá je instalační program i samotná aplikace po jejím přidání.",
         "title": "Pokročilé",
@@ -2493,7 +2493,7 @@
       "processing": "Zpracovávám soubory, čekejte prosím",
       "queued": "Ve frontě",
       "reparing": "Opravuji hru, čekejte prosím",
-      "this-game-uses-third-party": "Tato hra používá launcher třetí strany a zatím není podporována",
+      "this-game-uses-third-party": "Tato hra používá spouštěč třetí strany a zatím není podporována",
       "totalDownloaded": "Celkově staženo",
       "uninstalling": "Odinstalace",
       "updating": "Aktualizuji hru",
@@ -2608,10 +2608,10 @@
     },
     "steam": {
       "data": {
-        "achievements": "Úspěchy",
-        "installInfo": "Velikost ke stažení",
-        "launchOptions": "Možnosti spuštění",
-        "storeInfo": "Informace z obchodu"
+        "achievements": "úspěchy",
+        "installInfo": "velikost ke stažení",
+        "launchOptions": "možnosti spuštění",
+        "storeInfo": "informace z obchodu"
       },
       "loggedOut": {
         "failed": "Nepodařilo se načíst: {{data}}.",
@@ -2672,7 +2672,7 @@
       "add_other": "Přidat {{count}} her",
       "added": "Už ve vaší knihovně:",
       "files": "Vybrat soubory",
-      "hint": "Přetáhněte zástupce, programy nebo skripty kamkoli na Zero, nebo je vyberte zde. Obaly Zero vyhledá samo.",
+      "hint": "Přetáhněte zástupce, programy nebo skripty kamkoli na Zero, nebo je vyberte zde. Zero vyhledá obaly.",
       "title": "Přidat více her"
     }
   },

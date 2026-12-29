@@ -212,8 +212,8 @@
       "downloadNow": "Nu downloaden",
       "reset-app": {
         "question": {
-          "message": "Weet je zeker dat je Zero wilt herstellen? Dit verwijdert alle instellingen en de cache, maar niet je geïnstalleerde games of winkelaanmeldingen. Daarna start Zero opnieuw.",
-          "title": "Zero herstellen"
+          "message": "Weet je zeker dat je Zero wilt resetten? Dit verwijdert alle instellingen en de cache, maar niet je geïnstalleerde games of winkelaanmeldingen. Daarna start Zero opnieuw.",
+          "title": "Zero resetten"
         }
       },
       "shortcuts": {
@@ -301,7 +301,7 @@
         "title": "Deze pagina kon niet worden geladen"
       },
       "preparing-report": "Voorbereiden…",
-      "recovery": "De bibliotheek vernieuwen helpt meestal. Zo niet, wis dan de cache of herstel Zero.",
+      "recovery": "De bibliotheek vernieuwen helpt meestal. Zo niet, wis dan de cache of reset Zero.",
       "reload": "Zero opnieuw laden",
       "report-copied": "Foutrapport gekopieerd. Plak het in je melding op GitHub.",
       "report-copied-no-log": "Foutrapport gekopieerd, zonder het Zero-logboek (niet gevonden).",
@@ -309,7 +309,7 @@
       "report-downloaded": "Foutrapport gedownload. Voeg het toe aan je melding op GitHub.",
       "report-issue": "Melden op GitHub",
       "reset-app": {
-        "message": "Zero herstellen verwijdert de instellingen van Zero en van elke game en start de app opnieuw. Geïnstalleerde games, prefixes, gedownloade bestanden en winkelaanmeldingen blijven behouden."
+        "message": "Zero resetten verwijdert de instellingen van Zero en van elke game en start de app opnieuw. Geïnstalleerde games, prefixes, gedownloade bestanden en winkelaanmeldingen blijven behouden."
       },
       "retry-page": "Deze pagina opnieuw proberen",
       "show-full-message": "Volledig bericht tonen",
@@ -360,7 +360,7 @@
       "hidden": "Verborgen",
       "show_bundles_only": "Uit bundels",
       "show_itchio_software_only": "Software en assets van itch.io",
-      "reset": "Herstellen",
+      "reset": "Resetten",
       "show_free_only": "Gratis",
       "show_favourites_only": "Alleen favorieten tonen"
     },
@@ -653,10 +653,10 @@
       "nile-version": "Nile-versie: "
     },
     "placeholder": {
-      "alt-legendary-bin": "Ingebouwde Legendary-binary wordt gebruikt...",
+      "alt-legendary-bin": "Meegeleverde Legendary wordt gebruikt...",
       "egs-prefix": "Prefix waar EGS is geïnstalleerd",
       "prefered_language": "Code van 2 of 4 tekens (bijv. \"fr\" of \"pt-BR\")",
-      "alt-aurelia-bin": "Ingebouwde Aurelia-binary wordt gebruikt...",
+      "alt-aurelia-bin": "Meegeleverde Aurelia wordt gebruikt...",
       "umuGameId": "Laat leeg om de waarde uit de UMU-database te gebruiken",
       "alt-gogdl-bin": "Meegeleverde GOGDL wordt gebruikt...",
       "alt-nile-bin": "Meegeleverde Nile wordt gebruikt...",
@@ -911,7 +911,7 @@
       "autodxvknvapi-description": "Bied NVIDIA-functies zoals DLSS aan games die via DXVK draaien",
       "autoUpdateGames-description": "Download game-updates zodra ze uitkomen",
       "start-steam": "Steam starten voor games die het nodig hebben",
-      "start-steam-description": "Start eerst Steam in het systeemvak, zodat deze games hun opgeslagen games en onlinefuncties vinden. Was Steam eerst gesloten, dan sluit het weer na de game.",
+      "start-steam-description": "Start eerst Steam in het systeemvak, zodat deze games hun saves en onlinefuncties vinden. Was Steam eerst gesloten, dan sluit het weer na de game.",
       "autovkd3d-description": "Zet aanroepen van DirectX 12 om naar Vulkan",
       "backups": "Back-ups van saves",
       "backups-already-current-body": "Deze back-up is gelijk aan je huidige saves",
@@ -1188,7 +1188,7 @@
         },
         "title": {
           "refreshGames": "Alle games vernieuwen",
-          "resetApp": "Zero herstellen",
+          "resetApp": "Zero resetten",
           "clearCache": "Cache wissen",
           "clearImagesCache": "Afbeeldingencache wissen"
         },
@@ -1335,7 +1335,7 @@
         }
       },
       "clear-images-cache": "Afbeeldingencache wissen",
-      "reset-app": "Zero herstellen"
+      "reset-app": "Zero resetten"
     },
     "Settings": "Instellingen",
     "status": {
@@ -1949,7 +1949,7 @@
       },
       "title": "Downloads",
       "install-type": {
-        "install": "Installeer",
+        "install": "Installeren",
         "update": "Updaten"
       }
     },
@@ -2005,7 +2005,7 @@
         "steam-confirm": "Verplaatsen",
         "steam-destination": "Bestemming",
         "steam-close": "Sluit Steam als het actief is. Het start alleen opnieuw op als het actief was.",
-        "steam-no-destination": "Er is geen andere Steambibliotheek om deze game naar te verplaatsen. Voeg eerst een schijf in Steam toe."
+        "steam-no-destination": "Er is geen andere Steam-bibliotheek om deze game naar te verplaatsen. Voeg eerst een schijf in Steam toe."
       },
       "no": "NEE",
       "repair": {
@@ -2490,7 +2490,7 @@
       "options": "Opties"
     },
     "help": {
-      "cloud_save_unsupported": "Deze game ondersteunt geen opslag in de cloud. Deze informatie wordt verstrekt door de game-ontwikkelaars. Sommige games implementeren hun eigen cloudopslagsysteem.",
+      "cloud_save_unsupported": "Deze game ondersteunt geen cloudsaves. Deze informatie komt van de makers van de game. Sommige games hebben een eigen systeem voor cloudsaves.",
       "content": {
         "gamePage": "Toon alle gamedetails en acties. Gebruik het menu met de 3 puntjes voor meer opties."
       },
@@ -2567,10 +2567,10 @@
     },
     "steam": {
       "data": {
-        "installInfo": "Downloadgrootte",
-        "launchOptions": "Startopties",
-        "storeInfo": "Winkelinformatie",
-        "achievements": "Prestaties"
+        "installInfo": "downloadgrootte",
+        "launchOptions": "startopties",
+        "storeInfo": "winkelinformatie",
+        "achievements": "prestaties"
       },
       "loggedOut": {
         "failed": "Ophalen van {{data}} mislukt.",

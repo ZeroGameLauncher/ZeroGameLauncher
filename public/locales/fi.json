@@ -4,7 +4,7 @@
       "all_tiles_in_color": "Näytä kaikki pelilaatat väritettynä",
       "fonts": "Kirjasimet",
       "title": "Käytettävyys",
-      "zoom": "Lähennä",
+      "zoom": "Zoomaus",
       "disable_dialog_backdrop_close": "Kytke pois ilmoitteiden sulkeminen ulkopuolella napsauttamisen kautta",
       "titles_always_visible": "Näytä nimet kirjastossa aina",
       "actions_font_family_default": "Toimintojen kirjasinperhe (vakio: {{fontFamily}})",
@@ -79,7 +79,7 @@
         },
         "dxvk": {
           "message": "Virhe DXVK/VKD3D:n asennuksessa! Tarkista internet-yhteytesi!",
-          "title": "DXVK/VKD3D -virhe"
+          "title": "DXVK/VKD3D-virhe"
         },
         "folder-not-found": {
           "title": "Pelikansio vaikuttaa olevan poistettu, haluatko poistaa tämän pelin asennettujen luettelosta?"
@@ -87,7 +87,7 @@
         "launchAborted": "Käynnistys keskeytettiin",
         "title": "Virhe",
         "uncaught-exception": {
-          "message": "Poikkeusta ei saatu haltuun:{{newLine}}{{error}}{{newLine}}{{newLine}} raportoithan tästä poikkeusvirheestä Github-varastoomme.",
+          "message": "Poikkeusta ei saatu haltuun:{{newLine}}{{error}}{{newLine}}{{newLine}} Ilmoita virheestä GitHub-sivullamme.",
           "title": "Poikkeusvirhe!"
         },
         "winetricks": {
@@ -145,7 +145,7 @@
         }
       },
       "runexe": {
-        "title": "Valitse ajettava EXE -tiedosto"
+        "title": "Valitse ajettava EXE-tiedosto"
       },
       "select": {
         "button": "Valitse",
@@ -154,13 +154,13 @@
       },
       "shortcuts": {
         "message": "Pikakuvakkeet luotiin työpöydälle ja Käynnistä-valikkoon",
-        "message-mac": "Oikopolut luotiin Ohjelmistot-kansioon",
-        "message-remove": "Oikopolut poistettiin työpöydältä ja käynnistysvalikosta",
-        "message-remove-mac": "Oikopolut poistettiin Ohjelmistot-kansiosta",
-        "title": "Oikopolut"
+        "message-mac": "Pikakuvakkeet luotiin Ohjelmat-kansioon",
+        "message-remove": "Pikakuvakkeet poistettiin työpöydältä ja Käynnistä-valikosta",
+        "message-remove-mac": "Pikakuvakkeet poistettiin Ohjelmat-kansiosta",
+        "title": "Pikakuvakkeet"
       },
       "sync": {
-        "error": "Virheellinen Polku",
+        "error": "Virheellinen polku",
         "title": "Valitse kansio tallennuksille"
       },
       "vcruntime": {
@@ -236,7 +236,7 @@
     "button": {
       "back": "Takaisin",
       "backToLibrary": "Takaisin kirjastoon",
-      "cancel": "Keskeytä",
+      "cancel": "Peruuta",
       "close": "Sulje",
       "continue": "Jatka",
       "next": "Seuraava"
@@ -279,7 +279,7 @@
       },
       "link": "Lataukset",
       "queue": {
-        "end-time": "Viimeistelty",
+        "end-time": "Valmistui",
         "queue-time": "Lisätty",
         "type": "Laji",
         "status": "Tila",
@@ -355,7 +355,7 @@
     "game": {
       "store": "Kauppa",
       "title": "Pelinimike",
-      "modify": "Muokkaa Asennusta",
+      "modify": "Muokkaa asennusta",
       "settings": "Peliasetukset",
       "drm": {
         "none": "DRM-suojausta ei löytynyt",
@@ -374,7 +374,7 @@
       "library": {
         "refresh": "Virkistä kirjasto"
       },
-      "abort": "Keskeytä",
+      "abort": "Peruuta",
       "install": "Asenna",
       "uninstall": "Poista asennus"
     },
@@ -412,13 +412,13 @@
         "valid_codes": "Kelvolliset kielikoodit riippuvat aina pelistä."
       },
       "gamemode": "Feral GameMode asettaa käyttöön automaattisia ja tilapäisiä säätöjä pelejä ajettaessa. Päällekytkentä voi parantaa suorituskykyä.",
-      "general": "Synkronisoi EGL:n kanssa mikäli sinulla on toimiva Epic Games Launcherin asennus toisaalla ja haluat tuoda pelisi välttääksesi niiden uudelleenlatauksen.",
+      "general": "Synkronoi EGL:n kanssa mikäli sinulla on toimiva Epic Games Launcherin asennus toisaalla ja haluat tuoda pelisi välttääksesi niiden uudelleenlatauksen.",
       "mangohud": "MangoHUD on peittokuva, joka näyttää ruudunpäivityksen, lämpötilat, suorittimen/näytönohjaimen kuormituksen ja muita resursseja.",
       "other": {
         "part4": "Käytä ",
-        "part5": "Pelin lisävivut",
-        "part6": " jotka lisätään käynnistyskomennon perään, esimerkiksi: ",
-        "part7": " ohittaa käynnistys joissakin peleissä jne."
+        "part5": "pelin argumentteja",
+        "part6": ", jotka lisätään käynnistyskomennon perään, esimerkiksi: ",
+        "part7": " ohittaa käynnistimen joissakin peleissä."
       },
       "preferSystemLibs": "Räätälöidyt Wine-versiot (Wine-GE, Wine-Lutris) toimitetaan niiden kirjastoriippuvaisuuksien kera. Kun kytket tämän toiminnon päälle, nämä toimitetut kirjastot ohitetaan ja Wine lataa niiden sijasta järjestelmäkirjastot. Varoitus! Ilmenee ongelmia mikäli riippuvaisuudet eivät täyty.",
       "steam_path": {
@@ -427,7 +427,7 @@
       "sync": {
         "part1": "Zero yrittää arvata oikean kansion tallenteita varten. Tämä toimii useimmissa tapauksissa. Jos kansio on väärä, vaihda se ohitusruudun avulla.",
         "part2": "Jos aiot vaihtaa Winen tai Protonin prefix-kansiota, polku tulee tarkistaa uudelleen, koska Proton käyttää toista prefixiä (/pfx) ja käyttäjänimeä (steamuser). Voit poistaa nykyisen polun synkronointiasetuksista ja antaa Zeron arvata kansio vielä kerran oikealla prefixillä.",
-        "part3": "Manuaalinen synkronointi: valitse \"Lataa\" ladataksesi pelien tallennukset pilvipalvelusta. Valitse \"Lähetä\" lähettääksesi paikalliset tallennukset pilvipalveluun. \"Pakota Lataus\" ja \"Pakota Lähetys\" jättävät huomiotta version, jota säilytetään joko paikallisesti tai pilvipalvelussa.",
+        "part3": "Manuaalinen synkronointi: valitse \"Lataa\" ladataksesi pelien tallennukset pilvipalvelusta. Valitse \"Lähetä\" lähettääksesi paikalliset tallennukset pilvipalveluun. \"Pakota lataus\" ja \"Pakota lähetys\" eivät välitä siitä, kumpi versio on uudempi.",
         "part4": "\"Synkronoi tallennukset automaattisesti\" synkronoi tallennukset joka kerta kun käynnistät pelin ja suljet sen."
       },
       "vkd3d": "VKD3D on Vulkan-pohjainen tulkki DirectX 12 -peleille. Päällekytkeminen saattaa parantaa merkittävästi yhteensopivuutta. Vaikutusta ei tule olemaan vanhempien DirectX-pelien kohdalla; ne vaativat DXVK:n.",
@@ -437,7 +437,7 @@
       },
       "disable_logs": "Ota tämä valintaruutu PÄÄLLE, jos haluat poistaa suurimman osan kirjoituksista lokitiedostoihin (kriittiset tiedot kirjataan aina). Muista poistaa tämä asetus käytöstä ennen kuin ilmoitat ongelmasta.",
       "dxvknvapi": "DXVK-NVAPI on NVAPI:n toteutus, joka on rakennettu DXVK:n ja kotoperäisen Linux-NVAPI:n päälle, ja se mahdollistaa DLSS:n käytön Nvidian näytönohjaimilla.",
-      "disablePlaytimeSync": "Kytkee pois päältä peliaikojen synkronisoinnin kauppojen palvelimien kanssa",
+      "disablePlaytimeSync": "Kytkee pois päältä peliaikojen synkronoinnin kauppojen palvelimien kanssa",
       "title": {
         "login": "Kirjaudu",
         "settings": "Asetukset",
@@ -654,7 +654,7 @@
           "space_in_key": "Muuttujien nimet eivät voi sisältää välilyöntejä",
           "duplicate_key": "Tämänniminen muuttuja on jo olemassa"
         },
-        "example": "ÄLÄ sisällytä \"=\" -merkkiä, esim.: asetukselle kuten \"MINUN_LIPPUNI=123\", aseta MINUN_LIPPUNI NIMEEN ja 123 ARVOON.",
+        "example": "ÄLÄ sisällytä \"=\"-merkkiä, esim.: asetukselle kuten \"MINUN_LIPPUNI=123\", aseta MINUN_LIPPUNI NIMEEN ja 123 ARVOON.",
         "info": "Aseta komentoon lisättävät ympäristömuuttujat.",
         "add_new": "Lisää uusi muuttuja",
         "bulk_edit": "Muokkaa kerralla",
@@ -665,7 +665,7 @@
         "placeholder": "Kirjoita tähän käynnistimen argumentit",
         "title": "Pelin argumentit (lisätään pelin käynnistyskomentoon)",
         "error": {
-          "command": "Steamin %command% syntaksi ei ole kelpo pelin argumentti.",
+          "command": "Steamin %command%-syntaksi ei ole kelpo pelin argumentti.",
           "env": "Ympäristömuuttujat täytyy asettaa alla olevaan taulukkoon."
         }
       },
@@ -690,7 +690,7 @@
         "gameWidth": "Pelin leveys",
         "interger": "Kokonaisluvullinen ylösskaalaus",
         "upscaleHeight": "Korkeuden ylösskaalaus",
-        "fpsLimiterNoFocus": "FPS-rajoitin (Ei aktiivisena)",
+        "fpsLimiterNoFocus": "FPS-rajoitin (ei aktiivisena)",
         "stretch": "Venytä kuva",
         "monitorResolution": "Näyttö",
         "upscaleMethod": "Skaalaustapa",
@@ -741,7 +741,7 @@
     "search": "Etsi pelejä",
     "setting": {
       "adddesktopshortcuts": "Lisää työpöydän pikakuvakkeet automaattisesti",
-      "addgamestostartmenu": "Lisää pelit aloitusvalikkoon automaattisesti",
+      "addgamestostartmenu": "Lisää pelit Käynnistä-valikkoon automaattisesti",
       "addgamestosteam": "Lisää pelit Steamiin automaattisesti",
       "autodxvk": "Asenna automaattisesti/päivitä DXVK prefixissä",
       "autosync": "Synkronoi tallennukset automaattisesti",
@@ -803,7 +803,7 @@
           "upload-date": "Lähetyspäivämäärä",
           "error": {
             "title": "Lähetys epäonnistui",
-            "manual_upload": "Klikkaa \"NÄYTÄ LOKITIEDOSTO KANSIOSSA\" -painiketta ja lähetä \"launch.log\" -tiedosto manuaalisesti mihin tahansa tiedostojen jakamispalveluun.",
+            "manual_upload": "Napsauta \"Näytä lokitiedosto kansiossa\" -painiketta ja lähetä \"launch.log\" -tiedosto manuaalisesti mihin tahansa tiedostojen jakamispalveluun.",
             "content": "Lokitiedoston lähettäminen epäonnistui. Tarkista Zeron yleisestä lokista tarkemmat tiedot"
           },
           "uploading": {
@@ -903,9 +903,9 @@
         "confirmation": {
           "understand": "Ymmärrän",
           "title": "Oletko varma?",
-          "message": "Pelit joissa on rikkinäinen tai ongelmallinen huijauksenesto voivat toimia, mutta moninpeliominaisuudet eivät toimi. Älä pyydä tukea, jos asennat sellaisen tietoisesti."
+          "message": "Pelit joissa on rikkinäinen tai evätty huijauksenesto voivat toimia, mutta moninpeliominaisuudet eivät toimi. Älä pyydä tukea, jos asennat sellaisen tietoisesti."
         },
-        "label": "Salli pelien asennus, joissa on rikkinäinen tai ongelmallinen huijauksenesto"
+        "label": "Salli pelien asennus, joissa on rikkinäinen tai evätty huijauksenesto"
       },
       "show_valve_proton": {
         "confirmation": {
@@ -915,7 +915,7 @@
           "dont_show": "Älä näytä"
         },
         "wine_selector_warning": "Valven Proton-versiot sivuutetaan oletuksena, voit sallia ne yleisten asetusten Edistyneet-osiosta",
-        "label": "Salli pelien suoritus Valven Proton-buildeillä",
+        "label": "Salli pelien suoritus Valven Proton-versioilla",
         "info_label": "Valven Proton-versiot sivuutetaan"
       },
       "WoW64": "Pakota uusi WoW64-tila",
@@ -1428,7 +1428,7 @@
       "show": "Näytä"
     },
     "two_col_table": {
-      "save_hint": "Tämän osion muutokset eivät tallennu automaattisesti. Napsauta + painiketta",
+      "save_hint": "Tämän osion muutokset eivät tallennu automaattisesti. Napsauta +-painiketta",
       "remove": "Poista"
     },
     "userselector": {
@@ -1454,7 +1454,7 @@
         "link": "Wine-hallinta",
         "not-found": "Wine-versioita ei löytynyt. Napsauta päivityskuvaketta ja yritä uudelleen.",
         "title": "Wine-hallinta",
-        "unzipping": "Purkaminen",
+        "unzipping": "Puretaan",
         "search": "Etsi versioita...",
         "open_folder": "Avaa kansio",
         "update": "Päivitä",
@@ -1478,7 +1478,7 @@
       "loading": "Ladataan",
       "openGUI": "Avaa Winetricksin käyttöliittymä",
       "installing": "Asennus meneillään: {{component}}",
-      "search": "Etsi fontteja tai komponentteja",
+      "search": "Etsi kirjasimia tai komponentteja",
       "installed": "Asennetut komponentit:",
       "loading-available": "Ladataan saatavilla olevia komponentteja...",
       "no-components": "Ei saatavilla olevia komponentteja",
@@ -1685,7 +1685,7 @@
       },
       "install": {
         "title": "Asenna peli",
-        "wineLoading": "Ladataan",
+        "wineLoading": "Ladataan…",
         "path": "Asenna sijaintiin",
         "wineMissing": "Ei valittu",
         "platform": "Alusta"
@@ -2043,11 +2043,11 @@
       },
       "uninstall": {
         "checkbox": "Poista prefix: {{prefix}}{{newLine}}Huom: Tätä ei voi perua ja tämä poistaa myös tallennustiedostot, joita ei ole varmuuskopioitu.",
-        "message": "Haluatko poistaa \"{{title}}\" asennuksen?",
+        "message": "Haluatko poistaa pelin \"{{title}}\" asennuksen?",
         "settingcheckbox": "Tyhjennä asetukset ja poista lokitiedosto{{newLine}}Huom: Tätä ei voi peruuttaa. Kaikki muutokset asetuksiin unohdetaan ja lokitiedosto poistetaan.",
         "title": "Poista asennus",
         "prefix_warning": "Tämän pelin Wine-prefix on oletusprefix. Jos todella haluat poistaa sen, sinun on tehtävä se manuaalisesti.",
-        "dlc": "Haluatko poistaa \"{{title}}\" (DLC) asennuksen?",
+        "dlc": "Haluatko poistaa pelin \"{{title}}\" (DLC) asennuksen?",
         "cannotUninstallEpic": "Epic-peliä ei voi poistaa samaan aikaan, kun toista Epic-peliä asennetaan.",
         "gameIsRunning": "{{title}} on käynnissä. Sulje peli, jotta voit poistaa sen asennuksen.",
         "steam_restart": "Steam suljetaan pelin poiston ajaksi ja käynnistetään uudelleen, jos se oli käynnissä.",
@@ -2144,7 +2144,7 @@
         "buildsSelector": "Valitse pelin versio",
         "toggle": "Pidä peli tietyssä versiossa"
       },
-      "modify": "Muokkaa Asennusta",
+      "modify": "Muokkaa asennusta",
       "changelogFor": "Pelin {{gameTitle}} muutosloki",
       "extra_info": "Lisätiedot",
       "achievements": "Saavutukset",
@@ -2192,7 +2192,7 @@
       "clickToOpen": "Avaa napsauttamalla",
       "game-scores": "Pelin arvostelut",
       "protondb-compatibility-info": "Proton-yhteensopivuustaso",
-      "steamdeck-compatibility-info": "SteamDeck-yhteensopivuus",
+      "steamdeck-compatibility-info": "Steam Deck-yhteensopivuus",
       "third-party-app": "Kolmannen osapuolen hallintaohjelma",
       "steamdeck": {
         "unsupported": "Ei tuettu",
@@ -2276,13 +2276,13 @@
       "default": "Oletus"
     },
     "not_logged_in": {
-      "epic": "Et ole kirjautunut Zeroon Epic-tilillä. Älä kirjaudu sisään kauppasivulla, vaan paina seuraavaa painiketta:",
-      "gog": "Et ole kirjautunut Zeroon GOG-tilillä. Älä kirjaudu sisään kauppasivulla, vaan paina seuraavaa painiketta:",
+      "epic": "Et ole kirjautunut Zeroon Epic-tilillä. Älä kirjaudu kaupan sivulla, vaan napsauta tätä painiketta:",
+      "gog": "Et ole kirjautunut Zeroon GOG-tilillä. Älä kirjaudu kaupan sivulla, vaan napsauta tätä painiketta:",
       "title": "ET ole kirjautunut sisään",
-      "humble-bundle": "Et ole kirjautunut Humble Bundle -tilillä Zerossa. Älä kirjaudu kaupan sivulla, vaan napsauta tätä painiketta:",
-      "amazon": "Et ole kirjautunut Amazon-tilillä Zerossa. Älä kirjaudu kaupan sivulla, vaan napsauta tätä painiketta:",
+      "humble-bundle": "Et ole kirjautunut Zeroon Humble Bundle -tilillä. Älä kirjaudu kaupan sivulla, vaan napsauta tätä painiketta:",
+      "amazon": "Et ole kirjautunut Zeroon Amazon-tilillä. Älä kirjaudu kaupan sivulla, vaan napsauta tätä painiketta:",
       "login": "Kirjaudu sisään",
-      "zoom": "Et ole kirjautunut Zoom-tilillä Zerossa. Älä kirjaudu kaupan sivulla, vaan napsauta tätä painiketta:"
+      "zoom": "Et ole kirjautunut Zeroon Zoom-tilillä. Älä kirjaudu kaupan sivulla, vaan napsauta tätä painiketta:"
     },
     "report_problem": "Ilmoita ongelmasta tässä pelissä",
     "sdl": {
@@ -2559,9 +2559,9 @@
     },
     "steam": {
       "data": {
-        "achievements": "Saavutukset",
-        "installInfo": "Latauksen koko",
-        "storeInfo": "Kaupan tiedot",
+        "achievements": "saavutukset",
+        "installInfo": "latauksen koko",
+        "storeInfo": "kaupan tiedot",
         "launchOptions": "käynnistysvalinnat"
       },
       "loggedOut": {

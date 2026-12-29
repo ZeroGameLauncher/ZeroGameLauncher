@@ -41,7 +41,7 @@
       "checking": "Ricerca di una nuova versione...",
       "downloading": "Aggiornamento di Zero",
       "failed": "Impossibile aggiornare Zero",
-      "failed-message": "Controlla la connessione a Internet e fai di nuovo clic su «Aggiorna Zero». Zero continua a funzionare come prima. I dettagli sono nel log.",
+      "failed-message": "Controlla la connessione a Internet e fai di nuovo clic su \"Aggiorna Zero\". Zero continua a funzionare come prima. I dettagli sono nel log.",
       "manual": "Come aggiornare manualmente",
       "new-version": "È disponibile una nuova versione.",
       "restart": "Riavvia per aggiornare",
@@ -138,8 +138,8 @@
       },
       "reset-app": {
         "question": {
-          "message": "Sei sicuro di voler resettare Zero? Saranno rimosse tutte le impostazioni e la cache, ma non i giochi installati né gli accessi ai negozi. In seguito Zero si riavvia.",
-          "title": "Ripristina Zero"
+          "message": "Sei sicuro di voler reimpostare Zero? Saranno rimosse tutte le impostazioni e la cache, ma non i giochi installati né gli accessi ai negozi. In seguito Zero si riavvia.",
+          "title": "Reimposta Zero"
         }
       },
       "runexe": {
@@ -163,7 +163,7 @@
       },
       "vcruntime": {
         "install": {
-          "message": "I link per il download dei Visual C++ Runtimes sono stati aperti. Installa sia le versioni x86 e x64."
+          "message": "I link per il download dei Visual C++ Runtimes sono stati aperti. Installa sia la versione x86 sia quella x64."
         },
         "notfound": {
           "message": "Non sono installati i Microsoft Visual C++ Runtimes, richiesti da alcuni giochi",
@@ -409,8 +409,8 @@
       "other": {
         "part4": "Usa le ",
         "part5": "Opzioni di gioco",
-        "part6": " in modo da essere chiamati subito dopo il comando di avvio, per esempio: ",
-        "part7": " per saltare il launcher in qualche gioco, etc."
+        "part6": " da aggiungere dopo il comando di avvio, per esempio: ",
+        "part7": " per saltare il launcher in qualche gioco, ecc."
       },
       "preferSystemLibs": "Le versioni personalizzate di Wine (Wine-GE, Wine-Lutris) vengono fornite con le loro dipendenze. Abilitando questa opzione, queste librerie saranno ignorate e Wine caricherà invece le librerie di sistema. Attenzione! Potrebbero verificarsi problemi se le dipendenze non sono soddisfatte.",
       "steam_path": {
@@ -451,7 +451,7 @@
         "defaultInstallPath": "Questo è il percorso predefinito preselezionato durante l'installazione dei giochi."
       },
       "gamescope": {
-        "fpsLimiter": "La quantità di fotogrammi a cui gamescope dovrebbe limitarsi. Per esempio. 60",
+        "fpsLimiter": "La quantità di fotogrammi a cui gamescope dovrebbe limitarsi. Per esempio 60",
         "gameHeight": "L'altezza della risoluzione usata dal gioco. L'aspetto 16:9 è predefinito da Gamescope.",
         "gameWidth": "La larghezza della risoluzione usata dal gioco. L'aspetto 16:9 è predefinito da Gamescope.",
         "additionalOptions": "Opzioni aggiuntive da riga di comando da passare a gamescope.",
@@ -625,8 +625,8 @@
     "offline-message": {
       "hint": "Stiamo controllando la connessione per:{{newline}}github.com,{{newline}}gog.com,{{newline}}store.epicgames.com e{{newline}}cloudflare-dns.com",
       "ignore": "Ignora",
-      "offline-retry-in": "Offline. Riprova tra {{seconds}} secondi.",
-      "retrying": "Riprova",
+      "offline-retry-in": "Offline. Nuovo tentativo tra {{seconds}} secondi.",
+      "retrying": "Nuovo tentativo",
       "hint-label": "Dettagli del controllo della connessione"
     },
     "options": {
@@ -919,7 +919,7 @@
       "dxfpslimit": "Limita gli FPS dei giochi DirectX",
       "download-proton-steam": "Scarica GE-Proton nella directory di Steam",
       "wineWayland": "Forza Wine-Wayland (sperimentale)",
-      "no-tray-icon": "Nascondi icona barra di sistema (riavvio richiesto)",
+      "no-tray-icon": "Nascondi l'icona nell'area di notifica (richiede il riavvio)",
       "show_valve_proton": {
         "confirmation": {
           "dont_show": "Non mostrarli",
@@ -1502,7 +1502,7 @@
     },
     "emptyLibrary": {
       "noResults": "I filtri attuali non hanno prodotto risultati.",
-      "noResultsTitle": "Nessun gioco trovato.",
+      "noResultsTitle": "Nessun gioco trovato",
       "backupHint": "Hai un backup di Zero? <2>Ripristinalo per riprendere da dove avevi lasciato</2>.",
       "description": "<0>Accedi</0> con i tuoi account Epic, GOG.com, Amazon, itch.io o Zoom e i tuoi giochi appariranno qui. Puoi anche aggiungere a mano giochi da altre fonti.",
       "title": "La tua libreria è vuota."
@@ -2544,10 +2544,10 @@
     },
     "steam": {
       "data": {
-        "achievements": "Obiettivi",
-        "installInfo": "Dimensione del download",
-        "launchOptions": "Opzioni di avvio",
-        "storeInfo": "Informazioni del negozio"
+        "achievements": "obiettivi",
+        "installInfo": "dimensione del download",
+        "launchOptions": "opzioni di avvio",
+        "storeInfo": "informazioni del negozio"
       },
       "loggedOut": {
         "failed": "Impossibile recuperare: {{data}}.",

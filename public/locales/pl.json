@@ -46,7 +46,7 @@
       "new-version": "Dostępna jest nowa wersja.",
       "restart": "Uruchom ponownie, aby zaktualizować",
       "unknown": "Nie udało się sprawdzić, czy jest nowa wersja. Sprawdź połączenie z internetem.",
-      "up-to-date": "Zero jest aktualne.",
+      "up-to-date": "Zero jest aktualny.",
       "update-to": "Zaktualizuj do v{{version}}"
     },
     "box": {
@@ -90,7 +90,7 @@
           "title": "Wystąpił nieoczekiwany błąd!"
         },
         "winetricks": {
-          "message": "Podczas uruchamiania, Winetricks zwrócił błąd:{{newLine}}{{error}}",
+          "message": "Podczas uruchamiania Winetricks zwrócił błąd:{{newLine}}{{error}}",
           "title": "Błąd Winetricks"
         },
         "moving": "Błąd przenoszenia gry {{error}}",
@@ -151,9 +151,9 @@
         "script": "Wybierz skrypt ..."
       },
       "shortcuts": {
-        "message": "Skróty zostały stworzone na Pulpicie i w Menu Startowym",
+        "message": "Skróty zostały stworzone na pulpicie i w menu Start",
         "message-mac": "Skróty utworzono w folderze Applications",
-        "message-remove": "Usunięto skróty z Pulpitu i Menu Startowego",
+        "message-remove": "Usunięto skróty z pulpitu i menu Start",
         "message-remove-mac": "Skróty zostały usunięte z folderu Applications",
         "title": "Skróty"
       },
@@ -415,9 +415,9 @@
       "mangohud": "MangoHUD to nakładka pozwalająca na monitorowanie ilości FPS, temperatur, obciążenia CPU/GPU czy innych zasobów systemu.",
       "other": {
         "part4": "Użyj ",
-        "part5": "Argumenty gry",
-        "part6": " , które będą dodane do wywołania gry, na przykład: ",
-        "part7": " , żeby pominąć program uruchamiający w niektórych grach, itp."
+        "part5": "argumentów gry",
+        "part6": ", które będą dodane do wywołania gry, na przykład: ",
+        "part7": ", żeby pominąć program uruchamiający w niektórych grach itp."
       },
       "preferSystemLibs": "Niestandardowe wersje Wine (Wine-GE, Wine-Lutris) są pobierane wraz z wymaganymi bibliotekami. Włączając tę opcję, biblioteki zostaną zignorowane, a zamiast nich zostaną wykorzystane biblioteki systemowe Wine. Uwaga! Może powodować problemy z kompatybilnością zależności.",
       "steam_path": {
@@ -707,7 +707,7 @@
       "custom_themes_path": "Wybierz ścieżkę do niestandardowych plików CSS",
       "dxvkfpsvalue": "Dodatnia liczba całkowita (np. 30, 60, ...)",
       "egs-prefix": "Prefiks, w którym zainstalowany jest EGS",
-      "prefered_language": "dwu- lub czteroznakowy kod (np. : \"pl\" lub \"pt-BR\")",
+      "prefered_language": "Dwu- lub czteroznakowy kod (np. \"pl\" lub \"pt-BR\")",
       "alt-nile-bin": "Używanie domyślnego pliku wykonywalnego Nile...",
       "alt-aurelia-bin": "Używanie domyślnego pliku wykonywalnego Aurelia...",
       "umuGameId": "Pozostaw puste, aby użyć wartości z bazy danych UMU"
@@ -716,7 +716,7 @@
       "linux": "Linux",
       "mac": "Mac",
       "win": "Windows",
-      "browser": "przeglądarka"
+      "browser": "Przeglądarka"
     },
     "please-wait": "Proszę czekać...",
     "progress": "Postęp",
@@ -849,13 +849,13 @@
         "sync": "Synchronizuj",
         "syncing": "Synchronizowanie",
         "title": "Synchronizuj zapisy ręcznie",
-        "upload": "Wyślij"
+        "upload": "Prześlij"
       },
       "maxworkers": "Maksymalna liczba procesów przy pobieraniu",
       "black-screen": "Czarny ekran przed grami i po nich",
       "black-screen-description": "Ukrywa pulpit podczas uruchamiania gry i po jej zakończeniu. Aby go zamknąć, przesuń mysz w lewy górny róg i kliknij krzyżyk lub naciśnij Esc.",
       "disable-tracking": "Nie śledź uruchomionych gier",
-      "disable-tracking-description": "Zero tylko uruchamia gry. Czas gry nie jest liczony, Zero nie wraca samo po grze i nie ma przycisku zatrzymania. Programy pomocnicze i launchery sklepów pozostają otwarte, skrypty po grze nie są uruchamiane, a zapisy są wysyłane przed następnym uruchomieniem.",
+      "disable-tracking-description": "Zero tylko uruchamia gry. Czas gry nie jest liczony, Zero nie wraca sam po grze i nie ma przycisku zatrzymania. Programy pomocnicze i launchery sklepów pozostają otwarte, skrypty po grze nie są uruchamiane, a zapisy są wysyłane przed następnym uruchomieniem.",
       "minimize-on-launch": "Minimalizuj do zasobnika systemowego podczas gry",
       "offlinemode": "Uruchom grę w trybie bez dostępu do Internetu",
       "prefered_language": "Preferowany język (kod języka)",
@@ -1168,7 +1168,7 @@
       "remember-console-mode": "Zapamiętaj tryb konsolowy",
       "remember-console-mode-description": "Uruchamiaj w trybie konsolowym, jeśli był otwarty przy zamykaniu Zero",
       "program-icon": {
-        "description": "Dla okna, paska zadań, ikony obok zegara i Zero.exe. Jeśli Zero jest już przypięte do paska zadań, odepnij je i przypnij ponownie.",
+        "description": "Dla okna, paska zadań, ikony obok zegara i Zero.exe. Jeśli Zero jest już przypięty do paska zadań, odepnij go i przypnij ponownie.",
         "description-linux": "Dla okna, paska zadań i ikony obok zegara.",
         "light": "Jasne tło ikony programu",
         "reset": "Wróć do czerwonego",
@@ -1248,7 +1248,7 @@
           "help10": "Konfiguracja Zero",
           "help7": "Dane logowania sklepu",
           "help9": "Ustawienia gier",
-          "help2": "Informacje zewnętrzne o grach (oceny, kompatybilność steam, howlongtobeat, pcgamingwiki, applegamingwiki)",
+          "help2": "Informacje zewnętrzne o grach (oceny, kompatybilność ze Steam, howlongtobeat, pcgamingwiki, applegamingwiki)",
           "help3": "Informacje biblioteki Legendary (lista gier, informacje dialogu instalacji, informacje o grach)",
           "help4": "Informacje biblioteki GOG (lista gier, informacje dialogu instalacji, metadane np. wymagania)",
           "help5": "Informacje biblioteki Amazon (lista gier, informacje dialogu instalacji)",
@@ -1488,8 +1488,8 @@
     "wineExplanation": {
       "proton-ge": "GE-Proton to wersja Proton stworzona przez Glorious Eggroll. Jest przeznaczona do użycia razem z launcherem umu (domyślnym dla Zero).",
       "gpt": "Game Porting Toolkit jest rozwijany przez Apple i rekomendowany dla Maców Apple Silicon z procesorem M1+. Działa najlepiej dla nowszych gier, które używają DX12.",
-      "wine-crossover": "Wine-Crossover bazowany jest na projekcie Crossover OpenSource Wine. Rekomendowany jest dla Maców z procesorem Intel i gier używających DX11 lub starszych.",
-      "wine-staging-macos": "Wine-Staging-macOS bazowany jest na głównym projekcie Wine. Rekomendowany jest dla Maców z procesorem Intel i gier używających DX11 lub starszych, w szczególności gdy używane jest też narzędzie DXMT.",
+      "wine-crossover": "Wine-Crossover jest oparty na projekcie Crossover OpenSource Wine. Jest rekomendowany dla Maców z procesorem Intel i gier używających DX11 lub starszych.",
+      "wine-staging-macos": "Wine-Staging-macOS jest oparty na głównym projekcie Wine. Jest rekomendowany dla Maców z procesorem Intel i gier używających DX11 lub starszych, w szczególności gdy używane jest też narzędzie DXMT.",
       "proton-cachyos": "Proton-CachyOS to wariant Protona, którym zajmuje się zespół CachyOS. Zawiera on dodatkowe narzędzia, np. DXVK-Sarek i D7VK."
     },
     "emptyLibrary": {
@@ -1519,7 +1519,7 @@
         "end": {
           "intro": "To wszystko! Twoja biblioteka jest gotowa. Miłej zabawy!"
         },
-        "search": "Wyszukiwarka filtruje bibliotekę podczas wprowadzania liter i sugeruje gry po ich nazwie. Aby przejść do jej obszaru, naciśnij w dowolnym miejscu biblioteki klawisz /, zaś aby z niej wyjść - klawisz Esc.",
+        "search": "Wyszukiwarka filtruje bibliotekę podczas wprowadzania liter i sugeruje gry po ich nazwie. Naciśnij w dowolnym miejscu biblioteki klawisz /, aby przejść do pola wyszukiwania, i klawisz Esc, aby z niego wyjść.",
         "sectionActionsTitle": "Tryb konsolowy i Dodaj grę",
         "filterControls": "Tu znajdują się Kategorie i Filtry. Kategorie mają pola wyboru i pokazują, ile z nich jest wybranych, zaś Filtry uwzględniają sklepy, platformy i opcje wyświetlania i pokazują, ile z nich jest aktywnych.",
         "welcomeTitle": "Twoja biblioteka",
@@ -1696,7 +1696,7 @@
         "title": "Wejść w tryb konsolowy?",
         "remember": "Zapamiętaj mój wybór"
       },
-      "quitting": "Wychodzenie z konsoli",
+      "quitting": "Wychodzenie z trybu konsolowego",
       "close": {
         "hintSuffix": "przez 3 s, aby zamknąć grę"
       },
@@ -2001,7 +2001,7 @@
       }
     },
     "humble": {
-      "no_executable": "Zero nie znalazło pliku wykonywalnego tej gry z Humble. Wskaż go w ustawieniach gry.",
+      "no_executable": "Zero nie znalazł pliku wykonywalnego tej gry z Humble. Wskaż go w ustawieniach gry.",
       "thirty_two_bit": "Ta gra jest 32-bitową wersją dla procesorów Intel i nie działa na tej wersji macOS. W oknie instalacji możesz wypróbować wersję dla Windows z Wine."
     }
   },
@@ -2235,7 +2235,7 @@
         "cancel": "Nie",
         "title": "Antycheat zepsuty/zablokowany",
         "install_anyway": "Tak (rozumiem, że funkcje wieloosobowe nie będą działać)",
-        "disabled_installation": "Ta gra używa systemu antycheat, który jest niekompatybilny z Twoim systemem operacyjnym, lub twórcy nie włączyli dla niego wsparcia. Oznacza to, że funkcje wieloosobowe nie będą działać i nikt (ani ty, ani zespół Zero) nie jest w stanie nic z tym zrobić.<br /><br />Aby mimo tego zainstalować tę grę, przejdź do Ustawienia, Zaawansowane i zaznacz opcję zezwalania na instalowanie gier z uszkodzonym lub niedostępnym antycheatem.<br /><br />Uwaga: nie ma na to żadnego rozwiązania i będziesz ryzykować otrzymaniem bana w grze.",
+        "disabled_installation": "Ta gra używa systemu antycheat, który jest niekompatybilny z Twoim systemem operacyjnym, lub twórcy nie włączyli dla niego wsparcia. Oznacza to, że funkcje wieloosobowe nie będą działać i nikt (ani Ty, ani zespół Zero) nie jest w stanie nic z tym zrobić.<br /><br />Aby mimo tego zainstalować tę grę, przejdź do Ustawienia, Zaawansowane i zaznacz opcję zezwalania na instalowanie gier z uszkodzonym lub niedostępnym antycheatem.<br /><br />Uwaga: nie ma na to żadnego rozwiązania i ryzykujesz otrzymanie bana w grze.",
         "multiplayer_message": "Obsługa antycheata nie działa lub jest zablokowana. Gra może się uruchomić, ale funkcje wieloosobowe nie będą działać. Czy mimo to chcesz ją zainstalować?"
       },
       "free": "wolne",
@@ -2262,7 +2262,7 @@
         "continue": "Kontynuuj",
         "continue-no-again": "Kontynuuj i nie pokazuj ponownie",
         "intro": "Instalatory Humble Bundle mogą wyświetlać własny kreator lub ignorować ścieżkę instalacji wybraną w Zero.",
-        "pick_folder": "Jeśli instalator zapyta o folder, wybierz dokładnie tę ścieżkę, aby Zero mogło potem znaleźć grę:",
+        "pick_folder": "Jeśli instalator zapyta o folder, wybierz dokładnie tę ścieżkę, aby Zero mógł potem znaleźć grę:",
         "title": "Instalacja gry z Humble Bundle"
       }
     },
@@ -2290,8 +2290,8 @@
       "default": "Domyślne"
     },
     "not_logged_in": {
-      "epic": "Nie jesteś zalogowany kontem Epic w Zero. Nie używaj strony sklepu do zalogowania, zamiast tego kliknij ten przycisk:",
-      "gog": "Nie jesteś zalogowany kontem GOG w Zero. Nie używaj strony sklepu do logowania, zamiast tego kliknij ten przycisk:",
+      "epic": "Nie jesteś zalogowany za pomocą konta Epic w Zero. Nie używaj strony sklepu do zalogowania się, zamiast tego użyj przycisku poniżej:",
+      "gog": "Nie jesteś zalogowany za pomocą konta GOG w Zero. Nie używaj strony sklepu do zalogowania się, zamiast tego użyj przycisku poniżej:",
       "login": "Zaloguj się",
       "title": "NIE jesteś zalogowany",
       "amazon": "Nie jesteś zalogowany za pomocą konta Amazon w Zero. Nie używaj strony sklepu do zalogowania się, zamiast tego użyj przycisku poniżej:",
@@ -2393,7 +2393,7 @@
         "retry": "Spróbuj ponownie",
         "running": {
           "waiting-log": "Oczekiwanie na wyjście instalatora…",
-          "description": "Dokończ działanie instalatora w otwartym właśnie oknie. Jeśli instalator uruchomi na końcu {{title}}, zamknij ją, aby Zero mógł kontynuować pracę. Możesz również przejść dalej teraz i wybrać plik wykonywalny ręcznie.",
+          "description": "Dokończ działanie instalatora w otwartym właśnie oknie. Jeśli instalator uruchomi na końcu {{title}}, zamknij ten program, aby Zero mógł kontynuować pracę. Możesz również przejść dalej teraz i wybrać plik wykonywalny ręcznie.",
           "title": "Dokończ instalację {{title}}"
         },
         "step": {
@@ -2442,7 +2442,7 @@
         },
         "preparing": "Przygotowywanie instalatora…",
         "retry-interactive": "Uruchom instalator interaktywnie",
-        "scan-platform-note": "Skanowanie zainstalowanych gier jest obecnie dostępne tylko na Linuksie i macOS. W przypadku Windowsa na tę chwilę dodaj gry niestandardową metodą.",
+        "scan-platform-note": "Skanowanie zainstalowanych gier jest obecnie dostępne tylko na Linuksie i macOS. W Windowsie na razie dodawaj gry ręcznie.",
         "select-manually": "Wybierz plik wykonywalny ręcznie",
         "silent-install": {
           "description": "Uruchom instalator bez pokazywania jego okna. Wyłącz tę opcję, jeśli dyskretna instalacja się nie powiedzie.",
@@ -2513,7 +2513,7 @@
       "removeShortcut": "Usuń skróty",
       "settings": "Ustawienia",
       "store": "Strona w sklepie",
-      "verify": "Sprawdź i napraw",
+      "verify": "Zweryfikuj i napraw",
       "options": "Opcje"
     },
     "help": {

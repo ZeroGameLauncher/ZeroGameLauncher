@@ -42,7 +42,7 @@
       "checking": "A procurar uma nova versão...",
       "downloading": "A atualizar o Zero",
       "failed": "Não foi possível atualizar o Zero",
-      "failed-message": "Verifique a ligação à Internet e clique novamente em «Atualizar o Zero». O Zero continua a funcionar como antes. Os detalhes estão no registo.",
+      "failed-message": "Verifique a ligação à Internet e clique novamente em \"Atualizar o Zero\". O Zero continua a funcionar como antes. Os detalhes estão no registo.",
       "manual": "Como atualizar manualmente",
       "new-version": "Está disponível uma nova versão.",
       "restart": "Reiniciar para atualizar",
@@ -139,7 +139,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Tem a certeza de que pretende restaurar o Zero? Isto vai remover todas as definições e o cache, mas não os jogos instalados nem as sessões iniciadas nas lojas. Depois, o Zero reinicia.",
+          "message": "Tem a certeza de que pretende repor o Zero? Isto vai remover todas as definições e a cache, mas não os jogos instalados nem as sessões iniciadas nas lojas. Depois, o Zero reinicia.",
           "title": "Repor o Zero"
         }
       },
@@ -415,9 +415,9 @@
       "general": "Sincronize com a EGL se tiver o Epic Games Launcher a funcionar noutro local e quiser importar os seus jogos sem os transferir novamente.",
       "mangohud": "O MangoHUD é uma janela de sobreposição que mostra e monitoriza FPS, temperaturas, utilização da CPU/GPU e outros recursos do sistema.",
       "other": {
-        "part4": "Use o ",
+        "part4": "Use os ",
         "part5": "Argumentos do Jogo",
-        "part6": " para que seja invocado após o comando de arranque, por exemplo: ",
+        "part6": " a acrescentar após o comando de arranque, por exemplo: ",
         "part7": " para não passar pelo iniciador em alguns jogos, etc."
       },
       "preferSystemLibs": "As versões personalizadas do Wine (Wine-GE, Wine-Lutris) são distribuídas com as suas próprias bibliotecas de dependências. Ao ativar esta opção, estas bibliotecas vão ser ignoradas e o Wine vai carregar as bibliotecas do sistema. Aviso! Podem ocorrer problemas se as dependências não estiverem satisfeitas.",
@@ -478,7 +478,7 @@
       "wine-wayland": "O controlador Wine-Wayland permite que os jogos funcionem diretamente no protocolo gráfico Wayland. Ainda é experimental e alguns jogos podem não funcionar. No GE-Proton e no Proton-CachyOS usa PROTON_ENABLE_WAYLAND; o Proton da Valve pode ignorá-lo.",
       "WoW64": "O novo modo WoW64 executa jogos Windows de 32 bits num prefixo Wine de 64 bits, sem bibliotecas de 32 bits do sistema. É totalmente suportado no Wine 11, mas no Proton ainda tem de ser ativado.",
       "nvidiaprime": {
-        "details": "Usar a placa gráfica dedicada para renderizar o jogo em sistemas multi-GPU. Necessário apenas em portáteis ou desktops que usam um GPU separada para renderização (NVIDIA Optimus, AMD Dynamic Switchable Graphics)",
+        "details": "Usar a placa gráfica dedicada para renderizar o jogo em sistemas multi-GPU. Necessário apenas em portáteis ou desktops que usam uma GPU separada para renderização (NVIDIA Optimus, AMD Dynamic Switchable Graphics)",
         "link": "Consulte mais detalhes na nossa wiki"
       },
       "hide-window-on-protocol-launch": "Mantém a janela do Zero oculta quando um jogo é iniciado por um atalho externo, como a funcionalidade \"Adicionar à Steam\".",
@@ -858,7 +858,7 @@
       "black-screen": "Ecrã preto antes e depois dos jogos",
       "black-screen-description": "Oculta o ambiente de trabalho enquanto um jogo inicia e quando termina. Para o fechar, mova o rato para o canto superior esquerdo e clique na cruz, ou prima Esc.",
       "disable-tracking": "Não seguir os jogos em execução",
-      "disable-tracking-description": "O Zero apenas inicia os jogos. O tempo de jogo não é contado, o Zero não volta sozinho depois de um jogo e não há botão para o parar. Os programas auxiliares e os launchers das lojas ficam abertos, os scripts para depois do jogo não são executados e os jogos guardados são enviados antes do próximo início.",
+      "disable-tracking-description": "O Zero apenas inicia os jogos. O tempo de jogo não é contado, o Zero não volta sozinho depois de um jogo e não há botão para o parar. Os programas auxiliares e os iniciadores das lojas ficam abertos, os scripts para depois do jogo não são executados e os jogos gravados são enviados antes do próximo início.",
       "minimize-on-launch": "Minimizar para a área de notificação ao jogar",
       "offlinemode": "Executar o Jogo em Modo Offline",
       "prefered_language": "Idioma Preferido (Código de Idioma)",
@@ -1000,7 +1000,7 @@
       "autodxvknvapi-description": "Disponibilizar funções da NVIDIA, como o DLSS, aos jogos executados através do DXVK",
       "autoUpdateGames-description": "Transferir as atualizações dos jogos logo que são lançadas",
       "start-steam": "Iniciar a Steam para os jogos que precisam dela",
-      "start-steam-description": "Inicia primeiro a Steam na área de notificação, para que estes jogos encontrem os jogos guardados e as funcionalidades online. Se a Steam estava fechada, volta a fechar depois do jogo.",
+      "start-steam-description": "Inicia primeiro a Steam na área de notificação, para que estes jogos encontrem os jogos gravados e as funcionalidades online. Se a Steam estava fechada, volta a fechar depois do jogo.",
       "autovkd3d-description": "Traduzir as chamadas do DirectX 12 para Vulkan",
       "backups": "Cópias de jogos gravados",
       "backups-already-current-body": "Esta cópia corresponde aos seus jogos gravados atuais",
@@ -1278,7 +1278,7 @@
           "unknown": "O Zero não sabe onde estão estes:"
         },
         "resetApp": {
-          "help": "Isto vai remover todas as definições e o cache, mas não os jogos instalados nem as sessões iniciadas nas lojas. Depois, o Zero reinicia.",
+          "help": "Isto vai remover todas as definições e a cache, mas não os jogos instalados nem as sessões iniciadas nas lojas. Depois, o Zero reinicia.",
           "description": "Repõe as predefinições do Zero. Os jogos instalados e as sessões nas lojas são mantidos."
         },
         "clearImagesCache": {
@@ -1549,7 +1549,7 @@
         "welcome": {
           "intro": "Bem-vindo ao Zero! Esta barra lateral é a sua navegação principal em todos os ecrãs."
         },
-        "welcomeTitle": "Boas vindas ao Zero!",
+        "welcomeTitle": "Boas-vindas ao Zero",
         "generalTitle": "Geral",
         "general": "Em \"Geral\" encontra a biblioteca, as lojas (incluindo o início de sessão), os jogos grátis e promoções, as transferências e as definições do Zero, com \"Sair\" no fundo.",
         "versionTitle": "Versão e ajuda"
@@ -2069,8 +2069,8 @@
         "title": "Selecione opção de execução ({{seconds}}s)"
       },
       "sync": {
-        "force_download_warning": "Os jogos guardados localmente serão eliminados. Pretende continuar?",
-        "force_upload_warning": "Os jogos guardados na nuvem serão substituídos. Pretende continuar?"
+        "force_download_warning": "Os jogos gravados localmente serão eliminados. Pretende continuar?",
+        "force_upload_warning": "Os jogos gravados na nuvem serão substituídos. Pretende continuar?"
       },
       "offline_warning": {
         "message": "Este jogo pode não funcionar corretamente offline. Pretende jogar mesmo assim?",
@@ -2188,7 +2188,7 @@
       "installedPlatform": "Plataforma Instalada",
       "path": "Caminho da Instalação",
       "size": "Tamanho",
-      "syncsaves": "Sincronizar Jogos Guardados",
+      "syncsaves": "Sincronizar jogos gravados",
       "version": "Versão",
       "clickToOpen": "Clique para abrir",
       "game-scores": "Avaliações do jogo",
@@ -2222,7 +2222,7 @@
         "title": "Anti-batota danificado/recusado",
         "install_anyway": "Sim (eu entendo que as funcionalidades de multijogador não vão funcionar)",
         "multiplayer_message": "O suporte anti-batota está danificado ou recusado. O jogo poderá abrir mas as funcionalidades de multijogador não vão funcionar. Mesmo assim, pretende instalar?",
-        "disabled_installation": "Este jogo utiliza anti-batota que não é compatível com o seu sistema operativo ou cujo suporte não foi ativado pelos programadores do jogo. Isto significa que as funcionalidades multijogador não vão funcionar, e não há nada que o utilizador (ou a equipa do Zero) possa fazer quanto a isso.<br /><br />Para instalar este jogo e tentar mesmo assim, aceda a Definições, Avançadas,, e selecione a opção que permite a instalação de jogos com anti-batota danificado ou recusado.<br /><br />Tenha em atenção que não existe solução para isto e que corre o risco de ser banido do jogo.",
+        "disabled_installation": "Este jogo utiliza anti-batota que não é compatível com o seu sistema operativo ou cujo suporte não foi ativado pelos programadores do jogo. Isto significa que as funcionalidades multijogador não vão funcionar, e não há nada que o utilizador (ou a equipa do Zero) possa fazer quanto a isso.<br /><br />Para instalar este jogo e tentar mesmo assim, aceda a Definições, Avançado, e selecione a opção que permite a instalação de jogos com anti-batota danificado ou recusado.<br /><br />Tenha em atenção que não existe solução para isto e que corre o risco de ser banido do jogo.",
         "ok": "OK"
       },
       "free": "livres",
@@ -2265,7 +2265,7 @@
         "start_with_logs_hint": "Inicia o jogo e grava um registo detalhado, útil quando precisa de comunicar um problema"
       },
       "saves": {
-        "syncing": "A sincronizar jogos guardados"
+        "syncing": "A sincronizar jogos gravados"
       },
       "launching": "A iniciar",
       "winetricks": "A Instalar os Pacotes do Winetricks",
@@ -2274,7 +2274,7 @@
       "steam-family-share": "Partilha em Família da Steam"
     },
     "launch": {
-      "default": "Padrão"
+      "default": "Predefinição"
     },
     "not_logged_in": {
       "epic": "Não tem a sessão iniciada com uma conta da Epic no Zero. Não use a página da loja para iniciar a sessão, em vez disso clique no botão seguinte:",
@@ -2474,7 +2474,7 @@
       "uninstalling": "A Desinstalar",
       "updating": "A Atualizar Jogo",
       "playing": "A Jogar",
-      "syncingSaves": "A sincronizar jogos guardados",
+      "syncingSaves": "A sincronizar jogos gravados",
       "launching": "A Iniciar",
       "downloading": "A Transferir",
       "extracting": "A Extrair",
@@ -2506,7 +2506,7 @@
       "options": "Opções"
     },
     "help": {
-      "cloud_save_unsupported": "Este jogo não suporta o guardar na nuvem. Esta informação é fornecida pelos programadores do jogo. Alguns jogos implementam o seu próprio sistema de guardar na nuvem.",
+      "cloud_save_unsupported": "Este jogo não suporta jogos gravados na nuvem. Esta informação é fornecida pelos programadores do jogo. Alguns jogos têm o seu próprio sistema de gravação na nuvem.",
       "title": {
         "gamePage": "Página do jogo"
       },
@@ -2550,11 +2550,11 @@
       }
     },
     "wikiLink": "Informação importante sobre este jogo, leia isto:&nbsp;<1>Abrir página</1>",
-    "open-saves-folder": "Abrir pasta de jogos guardados",
+    "open-saves-folder": "Abrir pasta de jogos gravados",
     "edit-game": {
       "reset": "Restaurar predefinições",
       "sgdb": {
-        "no-key-link": "Definições → Avançadas",
+        "no-key-link": "Definições → Avançado",
         "no-key-prefix": "Para procurar capas no SteamGridDB, adicione uma chave da API em"
       }
     },
@@ -2585,11 +2585,11 @@
     },
     "steam": {
       "data": {
-        "achievements": "Conquistas",
+        "achievements": "conquistas",
         "dlc": "DLC",
-        "installInfo": "Tamanho da transferência",
-        "launchOptions": "Opções de execução",
-        "storeInfo": "Informações da loja"
+        "installInfo": "tamanho da transferência",
+        "launchOptions": "opções de execução",
+        "storeInfo": "informações da loja"
       },
       "loggedOut": {
         "failed": "Não foi possível obter: {{data}}.",

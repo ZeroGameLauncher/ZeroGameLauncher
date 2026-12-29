@@ -269,8 +269,8 @@
     "download-manager": {
       "link": "Descargas",
       "queue": {
-        "end-time": "Terminado en",
-        "queue-time": "Añadido en",
+        "end-time": "Terminado",
+        "queue-time": "Añadido",
         "status": "Estado",
         "move-down": "Bajar",
         "move-up": "Subir",
@@ -849,7 +849,7 @@
       },
       "maxworkers": "Número máximo de procesos al descargar",
       "black-screen": "Pantalla negra antes y después de los juegos",
-      "black-screen-description": "Oculta el escritorio mientras se inicia un juego y cuando termina. Para cerrarla, mueve el ratón a la esquina superior izquierda y haz clic en la cruz, o pulsa Esc.",
+      "black-screen-description": "Oculta el escritorio mientras se inicia un juego y cuando termina. Para cerrarla, mueva el ratón a la esquina superior izquierda y haga clic en la cruz, o pulse Esc.",
       "disable-tracking": "No seguir los juegos en ejecución",
       "disable-tracking-description": "Zero solo inicia los juegos. El tiempo de juego no se cuenta, Zero no vuelve solo después de un juego y no hay botón para detenerlo. Los programas auxiliares y los lanzadores de las tiendas quedan abiertos, los scripts posteriores al juego no se ejecutan y las partidas se suben antes del siguiente inicio.",
       "minimize-on-launch": "Minimizar a la bandeja del sistema al jugar",
@@ -1264,12 +1264,12 @@
         },
         "refreshGames": {
           "allFound": "Se han encontrado todos los juegos.",
-          "confirm": "No podrás usar Zero hasta que termine. Tus juegos, partidas y ajustes no cambian. ¿Continuar?",
-          "description": "Comprueba si tus juegos instalados siguen en su sitio y encuentra los juegos de Steam y Ubisoft que se han movido.",
+          "confirm": "No podrá usar Zero hasta que termine. Sus juegos, partidas y ajustes no cambian. ¿Continuar?",
+          "description": "Comprueba si sus juegos instalados siguen en su sitio y encuentra los juegos de Steam y Ubisoft que se han movido.",
           "except": "Se han encontrado todos los juegos, excepto:",
           "noDrive": "No se encuentra la unidad {{drive}}",
           "notFound": "No encontrado: {{path}}",
-          "running": "Se están actualizando y comprobando tus juegos. Podrás volver a usar Zero cuando termine.",
+          "running": "Se están actualizando y comprobando sus juegos. Podrá volver a usar Zero cuando termine.",
           "unknown": "Zero no sabe dónde están estos:"
         },
         "resetApp": {
@@ -1563,7 +1563,7 @@
         "hideDlcs": "Ocultar DLC",
         "ageRatingOption": "Juegos clasificados por PEGI {{age}} o inferior",
         "genres": "Géneros",
-        "rating": "Clasificación",
+        "rating": "Calificación",
         "sort": "Ordenar por",
         "genresPlaceholder": "Cualquier género",
         "features": "Características",
@@ -1581,7 +1581,7 @@
       "sort": {
         "priceDesc": "Precio: de mayor a menor",
         "trending": "Tendencias",
-        "priceAsc": "Precio: de bajo a alto",
+        "priceAsc": "Precio: de menor a mayor",
         "releaseDesc": "Fecha de lanzamiento: de nuevo a antiguo",
         "ratingAsc": "Calificación: de baja a alta",
         "releaseAsc": "Fecha de lanzamiento: de antiguo a nuevo",
@@ -2548,7 +2548,7 @@
     "steam": {
       "data": {
         "achievements": "logros",
-        "installInfo": "Tamaño de descarga",
+        "installInfo": "tamaño de descarga",
         "launchOptions": "opciones de inicio",
         "storeInfo": "información de la tienda"
       },

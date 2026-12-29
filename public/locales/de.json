@@ -139,7 +139,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Möchtest du Zero wirklich zurücksetzen? Dadurch werden alle Einstellungen und der Cache gelöscht, deine installierten Spiele und Shop-Anmeldungen bleiben aber erhalten. Zero startet danach neu.",
+          "message": "Möchtest du Zero wirklich zurücksetzen? Dadurch werden alle Einstellungen und der Cache gelöscht, deine installierten Spiele und Store-Anmeldungen bleiben aber erhalten. Zero startet danach neu.",
           "title": "Zero zurücksetzen"
         }
       },
@@ -428,7 +428,7 @@
       "dxvknvapi": "DXVK-NVAPI ist eine Implementierung von NVAPI, welche auf DXVK und der Linux-nativen NVAPI basiert, sie ermöglicht die Verwendung von DLSS auf Nvidia-Grafikkarten.",
       "disablePlaytimeSync": "Deaktiviert die Synchronisierung der Spielzeit mit den Servern des Stores",
       "gamescope": {
-        "fpsLimiterNoFocus": "Die Bildrate auf welche gamescope limitieren soll, wenn das Spiel den Fokus verliert.",
+        "fpsLimiterNoFocus": "Die Bildrate, auf die gamescope begrenzen soll, wenn das Spiel nicht im Fokus ist.",
         "upscaleMethod": "Die Upscaling-Methode, die gamescope verwenden soll.",
         "gameWidth": "Die vom Spiel verwendete Auflösung in der Breite. Ein Seitenverhältnis von 16:9 wird von gamescope angenommen.",
         "upscaleWidth": "Die von gamescope verwendete Auflösung in der Breite. Es wird ein Seitenverhältnis von 16:9 angenommen.",
@@ -805,8 +805,8 @@
           "app": "Allgemeine Zero-Logdatei",
           "game-log": "Logdatei von {{gameTitle}}",
           "gog": "GOG-Log",
-          "legendary": "Epic Games / Legendary Log",
-          "nile": "Amazon / Nile Log",
+          "legendary": "Epic-Games-/Legendary-Log",
+          "nile": "Amazon-/Nile-Log",
           "zoom": "Zoom-Log",
           "humble": "Humble-Bundle-Log",
           "itchio": "itch.io-Log",
@@ -1215,9 +1215,9 @@
       "advanced": {
         "clearCache": {
           "help8": "Installierte Spiele",
-          "help7": "Shop-Anmeldungen",
+          "help7": "Store-Anmeldungen",
           "help3": "Legendary-Bibliotheksinformationen (Spieleliste, Installationsdialoginfos, Spielinfos)",
-          "help4": "GOG-Bibliotheksinformationen (Spieleliste, Installationsdialoginfos, API-Informationen -d.h: Mindestvoraussetzungen-)",
+          "help4": "GOG-Bibliotheksinformationen (Spieleliste, Installationsdialoginfos, API-Informationen wie Systemanforderungen)",
           "help10": "Zero-Konfiguration",
           "help5": "Amazon-Bibliotheksinformationen (Spieleliste, Installationsdialoginfos)",
           "help6": "Das Folgende wird NICHT gelöscht:",
@@ -1243,7 +1243,7 @@
           "unknown": "Bei diesen kennt Zero den Speicherort nicht:"
         },
         "resetApp": {
-          "help": "Dadurch werden alle Einstellungen und der Cache gelöscht, deine installierten Spiele und Shop-Anmeldungen bleiben aber erhalten. Zero startet danach neu.",
+          "help": "Dadurch werden alle Einstellungen und der Cache gelöscht, deine installierten Spiele und Store-Anmeldungen bleiben aber erhalten. Zero startet danach neu.",
           "description": "Setzt Zero auf die Standardwerte zurück. Installierte Spiele und Store-Anmeldungen bleiben erhalten."
         },
         "clearImagesCache": {
@@ -1367,7 +1367,7 @@
       "installed": "Installiert",
       "preparing": "Wird vorbereitet…"
     },
-    "stores": "Shops",
+    "stores": "Stores",
     "title": {
       "allGames": "Alle Spiele"
     },
@@ -1492,7 +1492,7 @@
         "searchTitle": "Suche",
         "actions": "Diese Leiste wechselt zwischen Raster und Liste, sortiert von A bis Z, zeigt installierte Spiele zuerst, blendet die Buchstabenleiste ein oder aus, aktualisiert deine Bibliothek und startet diese Tour erneut.",
         "actionsTitle": "Aktionen der Bibliothek",
-        "empty": "Deine Bibliothek ist noch leer. Melde dich in der Seitenleiste unter „Shops“ an, füge mit „Spiel hinzufügen“ hinzu, was du möchtest, oder stelle in den Einstellungen ein Zero-Backup wieder her.",
+        "empty": "Deine Bibliothek ist noch leer. Melde dich in der Seitenleiste unter „Stores“ an, füge mit „Spiel hinzufügen“ hinzu, was du möchtest, oder stelle in den Einstellungen ein Zero-Backup wieder her.",
         "emptyTitle": "Füllen wir sie",
         "endTitle": "Viel Spaß!",
         "filterControls": "Hier findest du Kategorien und Filter. Kategorien haben Kontrollkästchen und zeigen, wie viele ausgewählt sind. Filter gibt es für Stores, Plattformen und die Anzeige, sie zeigen, wie viele aktiv sind.",
@@ -1762,7 +1762,7 @@
         "running": "Wird rückgängig gemacht..."
       },
       "stage": {
-        "credentials": "Shop-Anmeldungen",
+        "credentials": "Store-Anmeldungen",
         "globalSettings": "Globale Einstellungen",
         "perGameSettings": "Spiel-Einstellungen",
         "categories": "Benutzerdefinierte Kategorien",
@@ -1794,7 +1794,7 @@
         "title": "Zu importierende Spieleinstellungen"
       },
       "step5": {
-        "title": "Shop-Anmeldungen",
+        "title": "Store-Anmeldungen",
         "found": "Im Backup gefunden",
         "hint": "Zugangsdaten werden unverändert importiert. Ist eine Anmeldung abgelaufen, musst du dich beim nächsten Öffnen des Stores erneut anmelden.",
         "include": "Übernehmen",
@@ -1821,7 +1821,7 @@
         "wineSummary_other": "Fehlende Wine-/Proton-Versionen ({{count}})"
       },
       "steps": {
-        "credentials": "Shop-Anmeldungen",
+        "credentials": "Store-Anmeldungen",
         "done": "Fertig",
         "global-settings": "Globale Einstellungen",
         "per-game": "Spiel-Einstellungen",

@@ -61,7 +61,7 @@
       "customWine": "Selecione o binário do Wine ou Proton",
       "default-install-path": "Escolha o local de instalação padrão",
       "default-steam-path": "Selecione a pasta da Steam",
-      "downloadNow": "Baixe agora",
+      "downloadNow": "Baixar agora",
       "error": {
         "add": {
           "steam": {
@@ -138,7 +138,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Tem certeza que deseja reconfigurar o Zero? Isso removerá todas as configurações e o cache, mas não os jogos instalados nem os logins das lojas. Depois, o Zero reinicia.",
+          "message": "Tem certeza que deseja redefinir o Zero? Isso removerá todas as configurações e o cache, mas não os jogos instalados nem os logins das lojas. Depois, o Zero reinicia.",
           "title": "Redefinir o Zero"
         }
       },
@@ -1638,11 +1638,11 @@
     "console": {
       "sort": {
         "label": "Ordenar",
-        "last_played": "Jogado pela última vez em"
+        "last_played": "Jogado pela última vez"
       },
       "cancel": {
         "hintSuffix": "por 3 s para cancelar",
-        "hintPrefix": "Pressione"
+        "hintPrefix": "Segure"
       },
       "quit": "Sair do modo console",
       "hints": {
@@ -2112,12 +2112,12 @@
     "enabled": "Ativado",
     "game": {
       "downloadSize": "Tamanho do download",
-      "firstPlayed": "Jogado pela primeira vez em",
+      "firstPlayed": "Jogado pela primeira vez",
       "getting-download-size": "Obtendo tamanho do download",
       "getting-install-size": "Obtendo tamanho da instalação",
       "installSize": "Tamanho instalado",
       "language": "Idioma",
-      "lastPlayed": "Jogado pela última vez em",
+      "lastPlayed": "Jogado pela última vez",
       "neverPlayed": "Nunca",
       "platform": "Selecione a versão da plataforma para instalar",
       "requirements": "Requisitos do sistema",
@@ -2570,10 +2570,10 @@
     },
     "steam": {
       "data": {
-        "achievements": "Conquistas",
-        "installInfo": "Tamanho do download",
-        "launchOptions": "Opções de inicialização",
-        "storeInfo": "Informações da loja"
+        "achievements": "conquistas",
+        "installInfo": "tamanho do download",
+        "launchOptions": "opções de inicialização",
+        "storeInfo": "informações da loja"
       },
       "loggedOut": {
         "failed": "Falha ao obter: {{data}}.",

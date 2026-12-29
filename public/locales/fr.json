@@ -73,7 +73,7 @@
           "message": "Vos informations d'identification ont expiré, veuillez vous reconnecter."
         },
         "cx-bottle-not-found": {
-          "message": "La bouteille CrossOver \"{{bottle_name}}\" n'existe pas, impossible de lancer !",
+          "message": "La bouteille CrossOver « {{bottle_name}} » n'existe pas, impossible de lancer !",
           "title": "Bouteille CrossOver non trouvée"
         },
         "dxvk": {
@@ -407,7 +407,7 @@
         "valid_codes": "Les codes de langue valides dépendent du jeu."
       },
       "gamemode": "Le procédé « Feral GameMode » applique des modifications automatiques et temporaires au système pendant l'exécution des jeux. L'activer pourrait améliorer les performances.",
-      "general": "Synchroniser avec le lanceur EG si vous avez une installation fonctionnelle de l'Epic Games Launcher ailleurs et que vous voulez importer vos jeux afin d'éviter de les télécharger à nouveau.",
+      "general": "Synchroniser avec l'EGL si vous avez une installation fonctionnelle de l'Epic Games Launcher ailleurs et que vous voulez importer vos jeux afin d'éviter de les télécharger à nouveau.",
       "mangohud": "MangoHUD est une interface permettant d'afficher et de surveiller en cours de jeu le nombre d'images par seconde, la température des composants, la charge du CPU/GPU et l'utilisation d'autres ressources du système.",
       "other": {
         "part4": "Utilisez les ",
@@ -468,7 +468,7 @@
         "open": "Afficher l'aide",
         "close": "Fermer la fenêtre d'aide"
       },
-      "download_proton_steam": "Lorsque ce paramètre est activé, GE-Proton est téléchargé directement dans le dossier des outils de compatibilité de Steam et non dans le répertoire par défaut de Zero. Celui-ci utilisera le répertoire Steam défini dans le champ 'Répertoire Steam par défaut' ci-dessus.",
+      "download_proton_steam": "Lorsque ce paramètre est activé, GE-Proton est téléchargé directement dans le dossier des outils de compatibilité de Steam et non dans le répertoire par défaut de Zero. Celui-ci utilisera le répertoire Steam défini dans le champ « Répertoire de Steam par défaut » ci-dessus.",
       "dxfpslimit": "Définit un plafond de fréquence d'images pour les jeux DirectX (9-12)",
       "advertiseAvxForRosetta": "Active la compatibilité avec l'ensemble d'instructions AVX lors de l'exécution de jeux Windows via Rosetta sur les Macs Apple Silicon. Cela peut être nécessaire pour certains jeux comme Death Stranding, qui requièrent une compatibilité avec AVX.",
       "wine-wayland": "Le pilote Wine-Wayland permet aux jeux de s'exécuter nativement sous le protocole d'affichage Wayland. Il est encore expérimental et peut casser certains jeux. Sur GE-Proton et Proton-CachyOS cela utilise PROTON_ENABLE_WAYLAND ; le Proton de Valve pourrait l'ignorer.",
@@ -477,7 +477,7 @@
         "details": "Utiliser la carte graphique dédiée pour le rendu sur les systèmes à multiples processeurs graphiques. Utile seulement sur les ordinateurs ayant un processeur graphique intégré et une carte graphique dédiée (NVIDIA Optimus, AMD Dynamic Switchable Graphics)",
         "link": "Voir plus de détails dans notre wiki"
       },
-      "hide-window-on-protocol-launch": "Garder la fenêtre Zero cachée lorsqu'un jeu est lancé à partir d'un raccourci externe, comme la fonction 'Ajouter à Steam'.",
+      "hide-window-on-protocol-launch": "Garder la fenêtre Zero cachée lorsqu'un jeu est lancé à partir d'un raccourci externe, comme la fonction « Ajouter à Steam ».",
       "aureliaLinuxRuntime": "Aurelia exécute les jeux Steam dans le conteneur que Steam utiliserait. Choisissez un autre environnement, ou « Aucun » pour exécuter le jeu directement sur le système. S'applique au prochain lancement.",
       "backupSaves": "Les copies sont incrémentielles et enregistrées dans le dossier Saves_Backup de votre répertoire d'installation par défaut",
       "custom_themes_path": "N'utilisez pas de fichiers CSS provenant de sources non fiables.",
@@ -700,11 +700,11 @@
       "alt-gogdl-bin": "Utilisation de l'exécutable GOGDL intégré...",
       "alt-legendary-bin": "Utilisation de l'exécutable Legendary intégré...",
       "custom_themes_path": "Sélectionner un répertoire dans lequel rechercher des fichiers CSS personnalisés",
-      "dxvkfpsvalue": "Entier positif (i.e. 30, 60, ...)",
+      "dxvkfpsvalue": "Entier positif (par ex. 30, 60, ...)",
       "egs-prefix": "Préfixe où l'EGS est installé",
       "prefered_language": "Code comportant 2 ou 4 caractères (par exemple : « fr » ou « pt-BR »)",
       "alt-nile-bin": "Utilisation de l'exécutable Nile intégré...",
-      "alt-aurelia-bin": "Utilisation du binaire Aurelia intégré...",
+      "alt-aurelia-bin": "Utilisation de l'exécutable Aurelia intégré...",
       "umuGameId": "Laisser vide pour utiliser la valeur de la base de données UMU"
     },
     "platforms": {
@@ -860,7 +860,7 @@
       "savefolder": {
         "not-found": "Dossier de sauvegarde introuvable, veuillez le sélectionner manuellement",
         "placeholder": "Sélectionnez le dossier de sauvegarde exact des jeux",
-        "warning": "Veuillez par deux fois vous assurer de l'exactitude du chemin choisi",
+        "warning": "Veuillez bien vérifier que le chemin est correct",
         "detect-failed": "Impossible de détecter automatiquement le dossier des sauvegardes. Sélectionnez-le ci-dessous ou consultez le rapport de Zero.",
         "retry": "Détecter à nouveau",
         "title": "Dossier des sauvegardes"
@@ -876,7 +876,7 @@
       "disable_logs": "Désactiver la génération de rapports d'événements",
       "showMetalOverlay": "Afficher l'interface des statistiques",
       "addgamestoapplications": "Ajouter automatiquement des jeux aux Applications",
-      "alt-nile-bin": "Choisissez un exécutable alternatif pour Nile",
+      "alt-nile-bin": "Choisir un exécutable Nile alternatif à utiliser",
       "autodxvknvapi": "Installer/Mettre à jour DXVK-NVAPI automatiquement dans le préfixe",
       "disablePlaytimeSync": "Désactiver la synchronisation du temps de jeu",
       "experimental_features": {
@@ -953,7 +953,7 @@
         "selectExe": "Choisir le fichier EXE",
         "running": "En cours..."
       },
-      "alt-aurelia-bin": "Choisissez un binaire alternatif pour Aurelia",
+      "alt-aurelia-bin": "Choisir un exécutable Aurelia alternatif à utiliser",
       "steamLaunchTarget": {
         "downloadBuild": "Télécharger",
         "automatic": "Automatique",
@@ -1243,7 +1243,7 @@
           "help3": "Données de la bibliothèque Legendary (liste des jeux, données des fenêtres d'installation, données de jeu)",
           "help4": "Données de la bibliothèque GOG (liste des jeux, données des fenêtres d'installation, données de l'API comme la configuration requise)",
           "help5": "Données de la bibliothèque Amazon (liste des jeux, données des fenêtres d'installation)",
-          "help7": "Connexion à la boutique",
+          "help7": "Connexions aux boutiques",
           "description": "Supprime les données de jeux, de boutiques et de navigateur en cache pour que Zero les récupère à nouveau. Vos jeux, connexions et paramètres sont conservés."
         },
         "title": {
@@ -1505,7 +1505,7 @@
         "end": {
           "intro": "Voilà ! Votre bibliothèque est prête, profitez de vos jeux !"
         },
-        "search": "La recherche filtre votre bibliothèque selon votre saisie et propose des jeux en fonction de leur nom. Appuyez sur / n'importe où dans la bibliothèque pour focaliser sur le champ de texte et Esc pour le quitter.",
+        "search": "La recherche filtre votre bibliothèque selon votre saisie et propose des jeux en fonction de leur nom. Appuyez sur / n'importe où dans la bibliothèque pour aller dans le champ et sur Échap pour le quitter.",
         "welcome": {
           "intro": "Votre bibliothèque rassemble toutes les boutiques connectées. Voici les contrôles que vous utiliserez le plus."
         },
@@ -1629,7 +1629,7 @@
     "console": {
       "sort": {
         "label": "Trier",
-        "last_played": "Dernière session le"
+        "last_played": "Dernière session"
       },
       "cancel": {
         "hintSuffix": "pendant 3 s pour annuler",
@@ -1669,7 +1669,7 @@
         "platform": "Système",
         "title": "Installer le jeu",
         "wineLoading": "Chargement…",
-        "path": "Installer sur",
+        "path": "Installer dans",
         "wineMissing": "Non sélectionné"
       },
       "removeFromQueue": {
@@ -1783,7 +1783,7 @@
         "running": "Annulation en cours..."
       },
       "stage": {
-        "credentials": "Connexion à la boutique",
+        "credentials": "Connexions aux boutiques",
         "globalSettings": "Paramètres généraux",
         "perGameSettings": "Paramètres par jeu",
         "categories": "Catégories personnalisées",
@@ -1815,7 +1815,7 @@
         "title": "Paramètres par jeu à importer"
       },
       "step5": {
-        "title": "Connexion à la boutique",
+        "title": "Connexions aux boutiques",
         "found": "Présent dans la sauvegarde",
         "hint": "Les identifiants sont importés tels quels. Si une connexion a expiré, vous devrez vous reconnecter à la prochaine ouverture de la boutique.",
         "include": "Inclure",
@@ -1842,7 +1842,7 @@
         "wineSummary_other": "Versions de Wine / Proton manquantes ({{count}})"
       },
       "steps": {
-        "credentials": "Connexion à la boutique",
+        "credentials": "Connexions aux boutiques",
         "done": "Terminé",
         "global-settings": "Paramètres généraux",
         "per-game": "Paramètres par jeu",
@@ -2198,7 +2198,7 @@
         "ok": "Entendu",
         "disabled_installation": "Ce jeu utilise un logiciel anti-triche qui n’est pas compatible avec votre système d’exploitation ou n’a pas été activé par ses développeurs. Cela signifie que les éléments multijoueurs ne fonctionneront pas et qu’il n'y a rien que vous puissiez faire pour y remédier (les membres de l’équipe de Zero non plus). <br /><br />Pour installer ce jeu et l’essayer quand même, rendez-vous sur la page des paramètres avancés puis cochez l’option permettant d’autoriser l’installation de jeux comportant un dispositif anti-triche incompatible ou délaissé par ses développeurs. <br /><br />Veuillez noter qu’il n'existe pas de solution à ce problème et que vous risquez d’être banni du jeu."
       },
-      "steam-no-libraries": "Aucun dossier de bibliothèque Steam trouvé. Ajoutez d'abord un lecteur dans Steam.",
+      "steam-no-libraries": "Aucun dossier de bibliothèque Steam trouvé. Ajoutez d'abord un disque dans Steam.",
       "steam-path": "Répertoire d'installation (bibliothèque Steam)",
       "linux-arm-native-warning": "Les jeux Linux natifs sont compilés pour l'architecture x86_64 et nécessitent un émulateur tel que FEX pour fonctionner sur ARM. Installer la version Windows est recommandé.",
       "tabs": {
@@ -2552,11 +2552,11 @@
     },
     "steam": {
       "data": {
-        "achievements": "Succès",
+        "achievements": "succès",
         "dlc": "DLC",
-        "installInfo": "Taille du téléchargement",
-        "launchOptions": "Options de lancement",
-        "storeInfo": "Informations de la boutique"
+        "installInfo": "taille du téléchargement",
+        "launchOptions": "options de lancement",
+        "storeInfo": "informations de la boutique"
       },
       "loggedOut": {
         "failed": "Impossible de récupérer : {{data}}.",
