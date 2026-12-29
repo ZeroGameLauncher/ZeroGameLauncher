@@ -61,23 +61,19 @@ export default class LogWriter {
 
   /**
    * Writes a string to the log file, waiting for any previous messages in the
-   * queue to be written first
+   * queue to be written first. Never fails, since a full disk or a locked file
+   * must not stop a game from starting or ending
    */
   async writeString(
     message: string | Promise<string>,
     forceLog: boolean = false
   ): Promise<void> {
-    if (this.#isClosed)
-      throw new Error(
-        `Attempted to write to log file "${this.logFilePath}" after it was closed`
-      )
-
-    if (this.#logsDisabled && !forceLog) return
+    if (this.#isClosed || (this.#logsDisabled && !forceLog)) return
 
     // It may fail before its turn, which is handled below
     if (message instanceof Promise) message.catch(() => undefined)
 
-    const write = this.#queue.then(async () => {
+    const write = async () => {
       const text = await message
       if (!text.trim().length) return
 
@@ -85,10 +81,11 @@ export default class LogWriter {
       // Messages may bring their own line breaks
       const line = text.endsWith('\n') ? text : `${text}\n`
       await appendFile(this.logFilePath, line, 'utf-8')
-    })
-    // A message that fails must not block the next ones
-    this.#queue = write.catch(() => undefined)
-    return write
+    }
+    this.#queue = this.#queue
+      .then(write)
+      .catch((error) => console.error('Could not write a log:', error))
+    await this.#queue
   }
 
   /**
@@ -141,7 +138,7 @@ export default class LogWriter {
 
   /**
    * Writes a final message to the log file before closing it. Any future calls
-   * of {@link writeString} will throw an Error
+   * of {@link writeString} do nothing
    */
   public async close() {
     await this.writeString('============= End of log =============')
