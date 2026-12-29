@@ -63,37 +63,35 @@ export function clearGamepadRowFocus() {
   }
 }
 
-function focusMarked(element: HTMLElement, attribute: string) {
+/** Also a tab, which has a ring of its own */
+export function focusControl(element: HTMLElement) {
+  const attribute = element.matches('[role="tab"]')
+    ? 'data-gamepad-tab-focused'
+    : 'data-gamepad-focused'
+  const row = element.closest<HTMLElement>('.SettingRow')
   clearGamepadRowFocus()
   element.focus()
   element.setAttribute(attribute, 'true')
-  element.addEventListener(
-    'focusout',
-    () => element.removeAttribute(attribute),
-    { once: true }
-  )
-}
-
-function focusControl(element: HTMLElement) {
-  focusMarked(element, 'data-gamepad-focused')
-
-  const row = element.closest<HTMLElement>('.SettingRow')
   row?.classList.add('gamepad-focus')
   element.addEventListener(
     'focusout',
-    () => row?.classList.remove('gamepad-focus'),
+    () => {
+      element.removeAttribute(attribute)
+      row?.classList.remove('gamepad-focus')
+    },
     { once: true }
   )
-}
-
-export function focusTabControl(tab: HTMLElement) {
-  focusMarked(tab, 'data-gamepad-tab-focused')
 }
 
 /** Focuses the control before or after the current one, if there is one */
 function focusNeighbour(scope: HTMLElement, direction: 1 | -1): boolean {
   const controls = getFocusableControls(scope)
-  const current = controls.indexOf(document.activeElement as HTMLElement)
+  const active = document.activeElement as HTMLElement
+  // Only the open tab counts, while another one can have the focus
+  const tab = active
+    .closest('[role="tablist"]')
+    ?.querySelector<HTMLElement>('[aria-selected="true"]')
+  const current = controls.indexOf(tab ?? active)
   const next = current === -1 ? undefined : controls[current + direction]
   if (next) focusControl(next)
   return !!next
@@ -115,58 +113,45 @@ export function focusFirstSettingsControl(): boolean {
   return scope ? focusFirstControlIn(scope) : false
 }
 
-const getDialog = () =>
-  Array.from(document.querySelectorAll<HTMLElement>('[aria-modal="true"]')).at(
-    -1
-  )
-
-/** Whether a dialog covers the page, also while nothing in it has the focus */
-export const isDialogOpen = () => !!getDialog()
-
-let lastInDialog: { dialog: HTMLElement; control: HTMLElement; index: number }
-
-/** Called for everything that gets the focus */
-export function rememberDialogFocus(target: HTMLElement) {
-  const dialog = target.closest<HTMLElement>('[aria-modal="true"]')
-  if (!dialog) return
-  const index = getFocusableControls(dialog).indexOf(target)
-  if (index !== -1) lastInDialog = { dialog, control: target, index }
-}
+/** The dialog on top, also while nothing in it has the focus */
+export const getDialog = () =>
+  Array.from(document.querySelectorAll<HTMLElement>(MODAL_SELECTOR)).at(-1)
 
 /**
  * A control that disappears or gets disabled when it is used loses the focus,
- * and the page behind the dialog would get it. Goes back to that control, or
- * to the one in its place.
+ * and the page behind the dialog would get it. Called for every press, to go
+ * to the control in its place.
  * @returns Whether the focus was lost
  */
-export function returnToDialog(): boolean {
+export function keepFocusInDialog(): boolean {
   const dialog = getDialog()
-  const active = document.activeElement
-  if (!dialog) return false
-  const isLost = dialog.contains(active)
-    ? active === dialog
-    : !active?.closest('.Menu, .simple-keyboard-wrapper')
-  if (!isLost) return false
-
-  const controls = getFocusableControls(dialog)
-  if (lastInDialog?.dialog === dialog) {
-    const { control, index } = lastInDialog
-    const next = controls.includes(control)
-      ? control
-      : controls[Math.min(index, controls.length - 1)]
-    if (next) focusControl(next)
-  } else if (
-    !dialog.querySelector('.settingsDialogContent') ||
-    !focusFirstSettingsControl()
-  ) {
-    const first =
-      controls.find((one) => !one.matches('.Modal__closeButton')) ?? controls[0]
-    if (first) focusControl(first)
+  const active = document.activeElement as HTMLElement | null
+  if (!dialog || active?.closest('.Menu, .simple-keyboard-wrapper')) {
+    return false
   }
+  const controls = getFocusableControls(dialog).filter(
+    (control) => !control.matches('.Modal__closeButton')
+  )
+  if (active !== dialog && dialog.contains(active)) {
+    dialog.dataset.position = `${controls.indexOf(active!)}`
+    return false
+  }
+  const last = Math.max(0, Number(dialog.dataset.position ?? 0))
+  const next = controls[last] ?? controls.at(-1)
+  if (next) focusControl(next)
   return true
 }
 
 export function moveSettingsFocus(direction: 1 | -1): boolean {
+  const popup = document.activeElement?.closest<HTMLElement>(
+    '.settingsDialogContent'
+  )
+  if (popup) {
+    // With its tabs and buttons. The page behind it never gets the focus.
+    focusNeighbour(popup, direction)
+    return true
+  }
+
   const scope = getActiveSettingsScope()
   if (!scope) return false
 
@@ -224,34 +209,16 @@ export function moveSettingsFocusHorizontal(direction: 1 | -1): boolean {
   return focusNeighbour(row, direction)
 }
 
-const TABS_ROW = '.settingsTabsRow'
-
 /** Moves between the tabs of a game's settings and the button next to them */
 export function moveInTabsRow(direction: 1 | -1): boolean {
-  const active = document.activeElement as HTMLElement | null
-  const row = active?.closest(TABS_ROW)
+  const active = document.activeElement as HTMLElement
+  const row = active.closest('.settingsTabsRow')
   if (!row) return false
-
   const buttons = Array.from(
     row.querySelectorAll<HTMLElement>('button:not(:disabled)')
   )
-  const next = buttons[buttons.indexOf(active!) + direction]
-  if (next?.matches('[role="tab"]')) focusTabControl(next)
-  else if (next) focusControl(next)
-  return true
-}
-
-/** Between that row and the settings below it, without leaving the dialog */
-export function moveAcrossTabsRow(direction: 1 | -1): boolean {
-  const row = document.querySelector<HTMLElement>(TABS_ROW)
-  if (!row) return false
-  if (row.contains(document.activeElement)) {
-    return direction === 1 && focusFirstSettingsControl()
-  }
-  const tab = row.querySelector<HTMLElement>('[aria-selected="true"]')
-  // There can be a button below the settings
-  if (direction === 1) focusNeighbour(row.parentElement!, 1)
-  else if (tab) focusTabControl(tab)
+  const next = (buttons.indexOf(active) + direction) % buttons.length
+  focusControl(buttons.at(next)!)
   return true
 }
 

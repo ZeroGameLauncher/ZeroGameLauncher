@@ -69,11 +69,11 @@ beforeEach(() => {
       <button id="close" class="Modal__closeButton" aria-label="close"></button>
       <div class="settingsDialogContent">
         <div class="settingsTabsRow">
+          <div><button id="finish">Finish</button></div>
           <div role="tablist">
             <button id="tab1" role="tab" aria-selected="true"></button>
             <button id="tab2" role="tab" tabindex="-1"></button>
           </div>
-          <div><button id="finish">Finish</button></div>
         </div>
         <div role="tabpanel">
           <button id="one">1</button>
@@ -87,9 +87,11 @@ beforeEach(() => {
 it('starts in the dialog, not in the library behind it', () => {
   get('dialog').focus()
   press(DOWN)
-  expect(focusedId()).toBe('one')
+  expect(focusedId()).toBe('finish')
   press(DOWN)
-  expect(focusedId()).toBe('two')
+  expect(focusedId()).toBe('tab1')
+  press(DOWN)
+  expect(focusedId()).toBe('one')
   expect(gamepadAction).not.toHaveBeenCalled()
 })
 
@@ -109,7 +111,9 @@ it('stays in place when the used control disappears', () => {
 })
 
 it('stays in place when the page took the focus of the used control', () => {
-  get('three').focus()
+  get('two').focus()
+  press(DOWN)
+  press(A)
   get('three').blur()
   press(DOWN)
   expect(focusedId()).toBe('three')
@@ -117,18 +121,22 @@ it('stays in place when the page took the focus of the used control', () => {
 
 it('reaches the button next to the tabs, and comes back', () => {
   get('one').focus()
-  const path = [UP, RIGHT, RIGHT, RIGHT, LEFT, RIGHT, DOWN].map((button) => {
-    press(button)
-    return focusedId()
-  })
+  const path = [UP, RIGHT, RIGHT, LEFT, DOWN, UP, UP, UP, DOWN].map(
+    (button) => {
+      press(button)
+      return focusedId()
+    }
+  )
   expect(path).toEqual([
     'tab1',
     'tab2',
     'finish',
-    'finish',
     'tab2',
+    'one',
+    'tab1',
     'finish',
-    'one'
+    'finish',
+    'tab1'
   ])
   expect(gamepadAction).not.toHaveBeenCalled()
 })

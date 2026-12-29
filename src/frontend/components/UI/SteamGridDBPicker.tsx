@@ -37,7 +37,9 @@ export default function SteamGridDBPicker({
   // It takes the place of the button which opened it
   const root = useRef<HTMLDivElement>(null)
   useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null
     if (isUsingGamepad()) focusFirstControlIn(root.current!)
+    return () => opener?.focus()
   }, [])
 
   const handleSelectGame = useCallback(

@@ -522,6 +522,10 @@ a {
   }
 }
 
+.settingsTabsRow {
+  display: contents;
+}
+
 .settingsTabs {
   margin-bottom: var(--space-md);
 }
@@ -937,6 +941,7 @@ details {
   }
 
   .settingsTabsRow__finish {
+    order: 1;
     align-self: center;
   }
 

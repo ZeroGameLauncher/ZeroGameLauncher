@@ -70,18 +70,6 @@ export default function ImagesStep({
   const [imageLoading, setImageLoading] = useState(false)
   const [sgdbTarget, setSgdbTarget] = useState<'cover' | 'square' | null>(null)
 
-  // Back to the image which was changed, it was gone while the picker was open
-  const previews = useRef<HTMLDivElement>(null)
-  const changed = useRef(sgdbTarget)
-  useEffect(() => {
-    const last = changed.current
-    changed.current = sgdbTarget
-    if (sgdbTarget || !last) return
-    const index = last === 'square' ? 0 : 1
-    const preview = previews.current?.children[index] as HTMLElement | undefined
-    preview?.focus()
-  }, [sgdbTarget])
-
   const currentImage = useRef(imageUrl)
   currentImage.current = imageUrl
   const foundImage = useRef('')
@@ -138,24 +126,22 @@ export default function ImagesStep({
     else setImageUrl(fileUrl)
   }
 
-  if (sgdbTarget) {
-    return (
-      <SteamGridDBPicker
-        initialTitle={title}
-        mode={sgdbTarget === 'cover' ? 'heroes' : 'grids'}
-        onClose={() => setSgdbTarget(null)}
-        onSelect={(url: string) => {
-          if (sgdbTarget === 'cover') {
-            setHeroUrl(url)
-          } else if (url !== imageUrl) {
-            setImageLoading(true)
-            setImageUrl(url)
-          }
-          setSgdbTarget(null)
-        }}
-      />
-    )
-  }
+  const picker = sgdbTarget && (
+    <SteamGridDBPicker
+      initialTitle={title}
+      mode={sgdbTarget === 'cover' ? 'heroes' : 'grids'}
+      onClose={() => setSgdbTarget(null)}
+      onSelect={(url: string) => {
+        if (sgdbTarget === 'cover') {
+          setHeroUrl(url)
+        } else if (url !== imageUrl) {
+          setImageLoading(true)
+          setImageUrl(url)
+        }
+        setSgdbTarget(null)
+      }}
+    />
+  )
 
   const preview = (
     target: 'cover' | 'square',
@@ -185,61 +171,66 @@ export default function ImagesStep({
   )
 
   return (
-    <div className="sideloadImagesStep">
-      <div className="sideloadImagesMain">
-        <SectionHeader
-          title={t('sideload.images.heading')}
-          subtitle={t('sideload.images.subheading')}
-        />
-        {!hasSgdbKey && <SgdbKeyHint onLeave={backdropClick} />}
-        <div className="sideloadImagesForm">
-          <TextInputWithIconField
-            label={t('sideload.info.image-hint')}
-            placeholder={t('sideload.placeholder.image')}
-            onChange={setImageUrl}
-            htmlId="sideload-image"
-            value={imageUrl}
-            icon={<Icon glyph={Folder} size="md" />}
-            onIconClick={() => handleSelectLocalImage('square')}
-          />
-          <TextInputWithIconField
-            label={t('sideload.info.cover-hint')}
-            placeholder={t('sideload.placeholder.image')}
-            onChange={setHeroUrl}
-            htmlId="sideload-cover"
-            value={heroUrl}
-            icon={<Icon glyph={Folder} size="md" />}
-            onIconClick={() => handleSelectLocalImage('cover')}
-          />
-        </div>
-      </div>
-      <div className="sideloadImagesPreview">
-        <span className="sideloadImagesPreview__caption">
-          {t('sideload.images.preview')}
-        </span>
-        <div className="sideloadImages" ref={previews}>
-          {preview(
-            'square',
-            <CachedImage
-              className={classNames('appImage', {
-                blackWhiteImage: searching
-              })}
-              src={imageUrl || fallbackImage}
-              fallback={heroUrl || fallbackImage}
-              onLoad={() => setImageLoading(false)}
-              onError={() => setImageLoading(false)}
-            />,
-            searching || imageLoading
-          )}
-          {preview(
-            'cover',
-            <CachedImage
-              className="appImage heroImage"
-              src={heroUrl || imageUrl || fallbackImage}
+    <>
+      {picker}
+      <div hidden={!!picker}>
+        <div className="sideloadImagesStep">
+          <div className="sideloadImagesMain">
+            <SectionHeader
+              title={t('sideload.images.heading')}
+              subtitle={t('sideload.images.subheading')}
             />
-          )}
+            {!hasSgdbKey && <SgdbKeyHint onLeave={backdropClick} />}
+            <div className="sideloadImagesForm">
+              <TextInputWithIconField
+                label={t('sideload.info.image-hint')}
+                placeholder={t('sideload.placeholder.image')}
+                onChange={setImageUrl}
+                htmlId="sideload-image"
+                value={imageUrl}
+                icon={<Icon glyph={Folder} size="md" />}
+                onIconClick={() => handleSelectLocalImage('square')}
+              />
+              <TextInputWithIconField
+                label={t('sideload.info.cover-hint')}
+                placeholder={t('sideload.placeholder.image')}
+                onChange={setHeroUrl}
+                htmlId="sideload-cover"
+                value={heroUrl}
+                icon={<Icon glyph={Folder} size="md" />}
+                onIconClick={() => handleSelectLocalImage('cover')}
+              />
+            </div>
+          </div>
+          <div className="sideloadImagesPreview">
+            <span className="sideloadImagesPreview__caption">
+              {t('sideload.images.preview')}
+            </span>
+            <div className="sideloadImages">
+              {preview(
+                'square',
+                <CachedImage
+                  className={classNames('appImage', {
+                    blackWhiteImage: searching
+                  })}
+                  src={imageUrl || fallbackImage}
+                  fallback={heroUrl || fallbackImage}
+                  onLoad={() => setImageLoading(false)}
+                  onError={() => setImageLoading(false)}
+                />,
+                searching || imageLoading
+              )}
+              {preview(
+                'cover',
+                <CachedImage
+                  className="appImage heroImage"
+                  src={heroUrl || imageUrl || fallbackImage}
+                />
+              )}
+            </div>
+          </div>
         </div>
       </div>
-    </div>
+    </>
   )
 }

@@ -15,16 +15,14 @@ import {
   clearGamepadRowFocus,
   GAMEPAD_TAB_EVENT,
   getActiveSettingsScope,
-  isDialogOpen,
+  getDialog,
   isTabSwitchingBlocked,
-  moveAcrossTabsRow,
+  keepFocusInDialog,
   moveFocusSequentially,
   moveInTabsRow,
   moveSettingsFocus,
   moveSettingsFocusHorizontal,
-  MODAL_SELECTOR,
-  rememberDialogFocus,
-  returnToDialog
+  MODAL_SELECTOR
 } from './settingsFocus'
 
 const SCROLL_REPEAT_DELAY = 50
@@ -211,9 +209,7 @@ function scrollFocusedIntoView() {
 
 /** Whether the library is shown, without a dialog on top */
 const isInLibrary = () =>
-  !!document.querySelector('.libraryFilters') &&
-  !isDialogOpen() &&
-  !document.activeElement?.closest(MODAL_SELECTOR)
+  !!document.querySelector('.libraryFilters') && !getDialog()
 
 /** The game that gets the focus as soon as it is loaded */
 let nextCard: HTMLElement | null = null
@@ -490,7 +486,7 @@ export const initGamepad = () => {
       if (
         (usesFocus || action === 'back') &&
         !window.location.hash.startsWith('#/console') &&
-        returnToDialog()
+        keepFocusInDialog()
       ) {
         scrollFocusedIntoView()
         // Closing the dialog needs no second press
@@ -674,7 +670,13 @@ export const initGamepad = () => {
   function isSettingsRow() {
     const el = currentElement()
     if (!el || isOption()) return false
-    if (!el.closest('.Settings, .settingsDialogContent')) return false
+    // Multi-line fields and sliders keep the arrow keys. Single-line text
+    // fields navigate vertically: up/down only moves the caret there, which
+    // left fields like the Legendary binary path as dead ends.
+    if (el.tagName === 'TEXTAREA' || isSlider()) return false
+    // In the dialog of a game, everything is walked through
+    if (el.closest('.settingsDialogContent')) return true
+    if (!el.closest('.Settings')) return false
 
     // An empty search field must not become a dead end: Down enters the
     // active panel, Up leaves it to the spatial navigation. With a query the
@@ -693,12 +695,7 @@ export const initGamepad = () => {
     }
 
     const scope = getActiveSettingsScope()
-    if (!scope || !scope.contains(el)) return false
-
-    // Multi-line fields and sliders keep the arrow keys. Single-line text
-    // fields navigate vertically: up/down only moves the caret there, which
-    // left fields like the Legendary binary path as dead ends.
-    return el.tagName !== 'TEXTAREA' && !isSlider()
+    return !!scope?.contains(el)
   }
 
   /**
@@ -710,17 +707,10 @@ export const initGamepad = () => {
     if (currentElement()?.closest('.gameCard, .gameListItem')) {
       return moveThroughGames(direction)
     }
-    if (currentElement()?.closest('.settingsTabsRow')) {
-      return moveAcrossTabsRow(direction)
-    }
     const onSlider = isSlider()
     if (!onSlider && !isSettingsRow()) return false
 
     if (moveSettingsFocus(direction)) {
-      scrollFocusedIntoView()
-      return true
-    }
-    if (isSettingsRow() && moveAcrossTabsRow(direction)) {
       scrollFocusedIntoView()
       return true
     }
@@ -875,9 +865,7 @@ export const initGamepad = () => {
   }
 
   const onModalFocus = (event: FocusEvent) => {
-    const target = event.target as HTMLElement
-    rememberDialogFocus(target)
-    const dialog = target.closest(MODAL_SELECTOR)
+    const dialog = (event.target as HTMLElement).closest(MODAL_SELECTOR)
     // The settings select their first control when they open with a controller
     if (dialog && !dialog.querySelector('.settingsDialogContent')) {
       clearGamepadActive()

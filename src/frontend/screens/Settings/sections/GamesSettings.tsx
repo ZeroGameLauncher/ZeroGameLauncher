@@ -220,31 +220,27 @@ export default function GamesSettings({ initialTab }: Props = {}) {
     ? value
     : settingsTabs[0].value
 
-  const tabs = (
-    <Tabs
-      items={settingsTabs}
-      value={activeTab}
-      onChange={handleChange}
-      aria-label={t('settings.navbar.tabs')}
-      className="settingsTabs"
-      idPrefix="settings-games"
-      activation="manual"
-      gamepadNavigation
-    />
-  )
-
   return (
     <>
-      {isDefault ? (
-        <>
-          {tabs}
-          <Alert variant="warning">{t('settings.default_hint')}</Alert>
-        </>
-      ) : (
-        <div className="settingsTabsRow">
-          {tabs}
+      {/* The button is first, so that Down leads from the tabs to the settings */}
+      <div className="settingsTabsRow">
+        {!isDefault && (
           <div ref={setFinishSlot} className="settingsTabsRow__finish" />
-        </div>
+        )}
+        <Tabs
+          items={settingsTabs}
+          value={activeTab}
+          onChange={handleChange}
+          aria-label={t('settings.navbar.tabs')}
+          className="settingsTabs"
+          idPrefix="settings-games"
+          activation="manual"
+          gamepadNavigation
+        />
+      </div>
+
+      {isDefault && (
+        <Alert variant="warning">{t('settings.default_hint')}</Alert>
       )}
 
       {!isDefault && gameInfo && (
