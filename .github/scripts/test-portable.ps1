@@ -168,12 +168,15 @@ if ($Part -eq 'play') {
   # 4. Play button: both processes end before the game starts, and return after it
   Set-Content "$game\long" ''
   $beforeGame = "$((Graphics).ProcessId)"
+  $clicked = Get-Date
   Invoke-Interface "window.api.launch({ appName: 'ci-bat', runner: 'sideload' })"
   if (-not (WaitFor 60 { (Starts) -eq 1 })) { Fail 'the play button did not start the game' }
+  # Zero gives up on ending the graphics process after 8 seconds
+  $waited = [math]::Round(((Get-Date) - $clicked).TotalSeconds, 1)
   $state = @(Get-Content "$game\marker.txt")[0].Trim() -split ' '
   if ($state[0] -ne '0') { Fail "interface processes at game start: $($state[0])" }
-  if ($state[3] -and $state[3] -eq $beforeGame) { Fail 'the graphics process was not ended before the game' }
-  Note 'notice' "ok  interface and graphics process ended before the game starts. New graphics processes at that moment: $($state[1]), $($state[2]) MB"
+  if ($state[3] -and $state[3] -eq $beforeGame) { Fail "the graphics process was not ended before the game, which started after $waited s" }
+  Note 'notice' "ok  interface and graphics process ended before the game starts, after $waited s. New graphics processes at that moment: $($state[1]), $($state[2]) MB"
   if (-not (WaitFor 90 { (Renderers) -ge 1 })) { Fail 'the interface did not come back after the game' }
   WaitForInterface 'after the game' 12
   Note 'notice' 'ok  interface comes back after the game'
