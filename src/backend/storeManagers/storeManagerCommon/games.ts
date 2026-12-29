@@ -420,7 +420,7 @@ const openNewBrowserGameWindow = async ({
     browserGame.webContents.on('will-prevent-unload', (event) => {
       const choice = dialog.showMessageBoxSync(browserGame, {
         type: 'question',
-        buttons: ['Yes', 'No'],
+        buttons: [i18next.t('box.yes'), i18next.t('box.no')],
         title: i18next.t('box.warning.sideload.confirmExit.title'),
         message: i18next.t('box.warning.sideload.confirmExit.message'),
         defaultId: 0,

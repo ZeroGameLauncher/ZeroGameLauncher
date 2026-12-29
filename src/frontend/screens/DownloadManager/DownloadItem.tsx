@@ -181,7 +181,7 @@ export default function DownloadItem({
   )
 
   const { fullDate, hour, date } = convertToTime(
-    finished ? endTime : isCurrent ? startTime : addToQueueTime,
+    finished || canceled ? endTime : isCurrent ? startTime : addToQueueTime,
     i18n.language
   )
   const platform = platformToInstall === 'osx' ? 'Mac' : platformToInstall

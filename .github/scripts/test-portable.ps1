@@ -167,6 +167,8 @@ if ($Part -eq 'start') {
 if ($Part -eq 'play') {
   # 4. Play button: both processes end before the game starts, and return after it
   Set-Content "$game\long" ''
+  # The first PowerShell of a new machine can need longer than Zero waits for it
+  powershell.exe -NoProfile -Command "Get-CimInstance Win32_Process -Filter 'ProcessId=0' | Out-Null"
   $beforeGame = "$((Graphics).ProcessId)"
   $clicked = Get-Date
   Invoke-Interface "window.api.launch({ appName: 'ci-bat', runner: 'sideload' })"
