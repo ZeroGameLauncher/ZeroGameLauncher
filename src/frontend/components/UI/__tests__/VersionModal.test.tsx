@@ -39,6 +39,8 @@ it('shows and installs a newer version', async () => {
   })
   expect(screen.getByText('Zero 0.7.1 (abc1234)')).toBeTruthy()
   expect(screen.getByText('Faster')).toBeTruthy()
+  // The space between the button and the links depends on this class
+  expect(document.querySelector('.versionModal .Link')).toBeTruthy()
   fireEvent.click(screen.getByRole('button', { name: 'available' }))
   expect(api.installAppUpdate).toHaveBeenCalled()
 })

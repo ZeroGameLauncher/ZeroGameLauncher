@@ -179,34 +179,32 @@ export function VersionModal({
   const newVersion = versionName(update?.version, update?.commit)
 
   return (
-    <div className="versionModal">
-      <Modal onClose={onClose} showCloseButton={true}>
-        <ModalHeader>Zero {versionName(version, commit)}</ModalHeader>
-        <ModalContent>
-          <p role="status">
-            {isNewer
-              ? t('app-update.new-version')
-              : isChecked === undefined
-                ? t('app-update.checking')
-                : isChecked
-                  ? t('app-update.up-to-date')
-                  : t('app-update.unknown')}
-          </p>
-          {update && isNewer && (
-            <>
-              {newVersion && <h3>Zero {newVersion}</h3>}
-              <UpdateDetails update={update} />
-            </>
-          )}
-          <ExternalLink href={`${REPO_URL}#update`}>
-            {t('app-update.manual')}
-          </ExternalLink>
-          <ExternalLink href={`${REPO_URL}/releases/tag/v${version}`}>
-            {t('changelog.view_full')}
-          </ExternalLink>
-        </ModalContent>
-      </Modal>
-    </div>
+    <Modal className="versionModal" onClose={onClose} showCloseButton>
+      <ModalHeader>Zero {versionName(version, commit)}</ModalHeader>
+      <ModalContent>
+        <p role="status">
+          {isNewer
+            ? t('app-update.new-version')
+            : isChecked === undefined
+              ? t('app-update.checking')
+              : isChecked
+                ? t('app-update.up-to-date')
+                : t('app-update.unknown')}
+        </p>
+        {update && isNewer && (
+          <>
+            {newVersion && <h3>Zero {newVersion}</h3>}
+            <UpdateDetails update={update} />
+          </>
+        )}
+        <ExternalLink href={`${REPO_URL}#update`}>
+          {t('app-update.manual')}
+        </ExternalLink>
+        <ExternalLink href={`${REPO_URL}/releases/tag/v${version}`}>
+          {t('changelog.view_full')}
+        </ExternalLink>
+      </ModalContent>
+    </Modal>
   )
 }
 
