@@ -110,3 +110,5 @@ export class Tray {
 }
 
 export const ipcMain = new EventEmitter()
+
+export const powerSaveBlocker = { start: () => 1, stop: () => true }
