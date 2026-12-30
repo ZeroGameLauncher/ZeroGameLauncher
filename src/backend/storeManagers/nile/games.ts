@@ -39,7 +39,6 @@ import {
   isInstalledOnDisk,
   missingGameInfo,
   noCloudSaves,
-  overrideExeArgs,
   prepareStoreLaunch,
   wrapperArgs
 } from '../storeManagerCommon/games'
@@ -173,10 +172,11 @@ export default class NileGameManager implements Game {
 
     const commandParts = [
       'launch',
-      this.id,
-      ...overrideExeArgs(launchArguments, gameSettings),
       ...(await wrapperArgs(prepared)),
       ...(isNative ? [] : ['--wine-prefix', gameSettings.winePrefix]),
+      // Nothing after it is read as an option of nile
+      '--',
+      this.id,
       ...splitArguments(launchParameters(launchArguments), isNative),
       ...splitArguments(gameSettings.launcherArgs, isNative),
       ...args

@@ -82,9 +82,9 @@ function Memory { '{0:N0} MB' -f ((Get-Process Zero | Measure-Object PrivateMemo
 
 if ($Part -eq 'move') {
   # Folders stay whole, and nothing of the text runs as a command
-  '$args[0..5] -join "|" | Set-Content "$PSScriptRoot\args.txt"' | Set-Content "$game\args.ps1"
+  '$args[0..6] -join "|" | Set-Content "$PSScriptRoot\args.txt"' | Set-Content "$game\args.ps1"
   New-Item -ItemType Directory -Force "$data\heroic\settings\GamesConfig" | Out-Null
-  $line = '-dir C:\Games\x "C:\my games\" it''s 100% "x\" & echo y >injected.txt & \"z"'
+  $line = '-dir C:\Games\x "C:\my games\" "" it''s 100% "x\" & echo y >injected.txt & \"z"'
   @{ 'ci-bat' = @{ launcherArgs = $line }; version = 'v0'; explicit = $true } |
     ConvertTo-Json | Set-Content "$data\heroic\settings\GamesConfig\ci-bat.json"
 
@@ -94,7 +94,7 @@ if ($Part -eq 'move') {
   if (-not $p.WaitForExit(180000)) { Fail 'the app did not exit after the game' }
   Note 'notice' 'ok  bat file starts after the folder moved'
   $passed = Get-Content "$game\args.txt" -ErrorAction Ignore
-  if (-not "$passed".StartsWith('-dir|C:\Games\x|C:\my games\|it''s|100%|x"')) { Fail "wrong arguments: $passed" }
+  if (-not "$passed".StartsWith('-dir|C:\Games\x|C:\my games\||it''s|100%|x"')) { Fail "wrong arguments: $passed" }
   if (Get-ChildItem $root -Recurse -Filter injected.txt) { Fail 'an argument ran as a command' }
   Note 'notice' "ok  arguments arrive as they were typed: $passed"
 }

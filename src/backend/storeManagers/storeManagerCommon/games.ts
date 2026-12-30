@@ -158,7 +158,7 @@ export const launchParameters = (option?: LaunchOption) =>
     ? option.parameters
     : ''
 
-/** The program to start for legendary, gogdl and nile */
+/** The program to start for legendary and gogdl, nile can't change it */
 export const overrideExeArgs = (
   option: LaunchOption | undefined,
   { targetExe }: GameSettings

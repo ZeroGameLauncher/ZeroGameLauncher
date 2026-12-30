@@ -22,6 +22,16 @@ describe('callRunner', () => {
     expect((await callRunner(['-c', 'exit 0'], runner, {})).exitCode).toBe(0)
   })
 
+  unixIt('keeps the empty arguments of games only', async () => {
+    const runner = { name: 'gog' as const, logPrefix: LogPrefix.Gog, bin: 'sh' }
+    const command = ['-c', 'printf "[%s]" "$@"', 'sh', '-name', '', '-x']
+
+    const game = await callRunner(command, runner, { programs: undefined })
+    expect(game.stdout).toBe('[-name][][-x]')
+    const other = await callRunner(command, runner, {})
+    expect(other.stdout).toBe('[-name][-x]')
+  })
+
   unixIt('ends downloads but no games when Zero quits', async () => {
     const runner = { name: 'gog' as const, logPrefix: LogPrefix.Gog, bin: 'sh' }
     const download = callRunner(['-c', 'exec sleep 20'], runner, {})

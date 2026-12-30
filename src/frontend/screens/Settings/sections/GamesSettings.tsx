@@ -353,7 +353,10 @@ export default function GamesSettings({ initialTab }: Props = {}) {
           )}
           {!isDefault && !isBrowserGame && <LaunchDelay />}
           <VerboseLogs />
-          {!isManagedElsewhere && <AlternativeExe />}
+          {/* Amazon's tool always starts the program of the game */}
+          {!isManagedElsewhere && gameInfo?.runner !== 'nile' && (
+            <AlternativeExe />
+          )}
           <GameProgram />
           <LaunchOptionSelector />
           {!isManagedElsewhere && <LauncherArgs />}

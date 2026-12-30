@@ -1602,7 +1602,7 @@ function appNameFromCommandParts(commandParts: string[], runner: Runner) {
     case 'nile':
       // The last part is the app name, except when the game gets arguments
       return (
-        after(['launch']) ??
+        after(['--']) ??
         (after(['install', 'update', 'verify']) ? commandParts.at(-1)! : '')
       )
     default:
@@ -1630,8 +1630,9 @@ export async function callRunner(
   options.logWriters.push(getRunnerLogWriter(runner.name))
 
   // Necessary to get rid of possible undefined or null entries, else
-  // TypeError is triggered
-  commandParts = commandParts.filter(Boolean)
+  // TypeError is triggered. A game can need an empty argument (-name "")
+  const isGame = 'programs' in options
+  commandParts = commandParts.filter((part) => part || (isGame && part === ''))
 
   const isLaunch = commandParts.includes('launch')
 
@@ -1659,7 +1660,6 @@ export async function callRunner(
   if (isWindows) bin = fullRunnerPath
 
   // Windows can't start scripts, links and all other files as a program
-  const isGame = 'programs' in options
   const isScript =
     isWindows &&
     (isLink(fullRunnerPath) ||

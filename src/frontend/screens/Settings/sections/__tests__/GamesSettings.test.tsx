@@ -13,7 +13,12 @@ import GamesSettings from '../GamesSettings'
 function mockSettings() {
   return new Proxy(
     {},
-    { get: (_, name) => (name === 'then' ? undefined : () => null) }
+    {
+      get: (_, name) =>
+        name === 'then'
+          ? undefined
+          : () => (name === 'AlternativeExe' ? 'other program' : null)
+    }
   )
 }
 jest.mock('../../components/wine', () => mockSettings())
@@ -120,6 +125,14 @@ describe('GamesSettings', () => {
       const button = screen.getByRole('button', { name: 'Finish' })
       expect(button.closest('.settingsTabsRow')).toBeTruthy()
     }
+  })
+
+  it('offers another program, except for Amazon games', () => {
+    open({ is_installed: true, runner: 'gog' }, 'advanced')
+    expect(screen.queryByText('other program')).toBeTruthy()
+    cleanup()
+    open({ is_installed: true, runner: 'nile' }, 'advanced')
+    expect(screen.queryByText('other program')).toBeNull()
   })
 
   it('opens on the log when asked to', () => {
