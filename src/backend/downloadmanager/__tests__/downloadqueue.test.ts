@@ -1,6 +1,10 @@
 import Store from 'electron-store'
 import type { DMQueueElement, DMStatus } from 'common/types'
 
+let mockNeedsRedist = true
+let mockRedistPath = '/nonexistent'
+let mockInfo = {}
+
 jest.mock('../utils', () => ({
   installQueueElement: jest.fn(),
   updateQueueElement: jest.fn()
@@ -16,10 +20,12 @@ jest.mock('backend/utils/aborthandler', () => ({
 }))
 jest.mock('backend/storeManagers/gog/redist', () => ({
   createRedistDMQueueElement: jest.fn(),
-  isRedistNeeded: () => true
+  isRedistNeeded: () => mockNeedsRedist
 }))
 jest.mock('backend/storeManagers/gog/constants', () => ({
-  gogRedistPath: '/nonexistent'
+  get gogRedistPath() {
+    return mockRedistPath
+  }
 }))
 jest.mock('backend/storeManagers/steam/backlog', () => ({
   forgetSteamInstall: jest.fn(async () => Promise.resolve()),
@@ -38,7 +44,7 @@ jest.mock('backend/storeManagers', () => {
     stop: jest.fn()
   }
   const manager = {
-    getGameInfo: () => ({}),
+    getGameInfo: () => mockInfo,
     getInstallInfo: jest.fn(async () => Promise.resolve(undefined)),
     getGame: () => game
   }
@@ -475,3 +481,93 @@ describe('the download size of a queued game', () => {
     expect(params.sizeBytes).toBe(sizeBytes)
   })
 })
+
+describe('what others are told', () => {
+  const messages = async () =>
+    jest
+      .mocked((await import('../../utils')).sendGameStatusUpdate)
+      .mock.calls.map(([{ appName, status }]) => `${appName} ${status}`)
+  const notes = async () =>
+    jest.mocked((await import('../../dialog')).notify).mock.calls.length
+
+  it.each<[DMStatus, number]>([
+    ['done', 1],
+    ['error', 1],
+    ['abort', 1]
+  ])('about a download which ends with %s', async (status, count) => {
+    await dm.addToQueue(element('a'))
+    await flush()
+    expect(await messages()).toEqual(['a queued'])
+    pending.get('a')!(status)
+    await flush()
+
+    expect(await messages()).toEqual(['a queued', 'a done'])
+    expect(await notes()).toBe(count)
+    const { elements, finished, state } = dm.getQueueInformation()
+    expect({ elements, state }).toEqual({ elements: [], state: 'idle' })
+    expect(finished).toEqual([expect.objectContaining({ status })])
+    expect(finished[0].endTime).toBeGreaterThan(0)
+  })
+
+  it('shows the last result of a game only', async () => {
+    for (const status of ['error', 'done'] as const) {
+      await dm.addToQueue(element('a'))
+      await flush()
+      pending.get('a')!(status)
+      await flush()
+    }
+    expect(dm.getQueueInformation().finished).toEqual([
+      expect.objectContaining({ status: 'done' })
+    ])
+  })
+})
+
+it('takes the new choices for a game which waits already', async () => {
+  await dm.addToQueue(element('first'))
+  await dm.addToQueue(element('second'))
+  const again = element('second')
+  again.params.path = '/other'
+  await dm.addToQueue(again)
+  expect(queued()).toEqual(['first', 'second'])
+  expect(dm.getQueueInformation().elements[1].params.path).toBe('/other')
+})
+
+describe('GOG redistributables which are there', () => {
+  afterEach(() => {
+    mockNeedsRedist = true
+    mockRedistPath = '/nonexistent'
+  })
+
+  it.each([
+    [false, __dirname, false],
+    [true, __dirname, true],
+    // The first game needs the program for the setups
+    [false, '/nonexistent', true]
+  ])('needed %s, folder %s: queued %s', async (needs, path, isQueued) => {
+    mockNeedsRedist = needs
+    mockRedistPath = path
+    await dm.addToQueue(element('game', 'install', 'gog', 'windows'))
+    expect(queued()).toEqual(isQueued ? ['gog-redist', 'game'] : ['game'])
+    if (isQueued) {
+      expect(dm.getQueueInformation().elements[0].params.dependencies).toEqual(
+        needs ? ['ISI'] : []
+      )
+    }
+  })
+})
+
+it.each(['isEAManaged', 'isUbisoftManaged'])(
+  'asks for no size of a game with %s',
+  async (key) => {
+    mockInfo = { [key]: true }
+    const { libraryManagerMap } = await import('backend/storeManagers')
+    const added = element('game')
+    added.params.sizeBytes = 5
+    await dm.addToQueue(added)
+    mockInfo = {}
+    expect(libraryManagerMap.steam.getInstallInfo).not.toHaveBeenCalled()
+    expect(
+      dm.getQueueInformation().elements[0].params.sizeBytes
+    ).toBeUndefined()
+  }
+)

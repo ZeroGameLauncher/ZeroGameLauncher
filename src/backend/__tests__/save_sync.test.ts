@@ -1,10 +1,11 @@
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'fs'
 import { homedir, tmpdir } from 'os'
-import { join } from 'path'
+import { dirname, join } from 'path'
 import type { GameSettings } from 'common/types'
 import type { GOGCloudSavesLocation } from 'common/types/gog'
 import { getSavePathFingerprint } from 'common/utils'
 import { getWinePath } from '../launcher'
+import { legendaryInstalled } from '../storeManagers/legendary/constants'
 import { setGameSetting } from '../game_config'
 import {
   cancelSavePathsDetection,
@@ -14,6 +15,9 @@ import {
 } from '../save_sync'
 
 jest.mock('../logger')
+jest.mock('../storeManagers/legendary/constants', () => ({
+  legendaryInstalled: `${process.env.TMPDIR ?? '/tmp'}/zero-saves-${process.pid}/installed.json`
+}))
 jest.mock('../launcher', () => ({
   getWinePath: jest.fn(),
   setupWineEnvVars: () => ({}),
@@ -121,6 +125,32 @@ describe('gog', () => {
     )
   })
 
+  it.each([
+    ['INSTALL', 'GAME'],
+    ['SAVED_GAMES', '%USERPROFILE%/Saved Games'],
+    ['APPLICATION_DATA_LOCAL', '%LOCALAPPDATA%'],
+    ['APPLICATION_DATA_LOCAL_LOW', '%APPDATA%\\..\\LocalLow'],
+    ['APPLICATION_DATA_ROAMING', '%APPDATA%'],
+    ['DOCUMENTS', '%USERPROFILE%\\Documents']
+  ])('knows the folder %s', async (variable, path) => {
+    offer(['a', `<?${variable}?>/x`])
+    await detect()
+    expect(getWinePath).toHaveBeenCalledWith({
+      path: `${path.replace('GAME', join(folder, 'game'))}/x`,
+      gameSettings: settings
+    })
+  })
+
+  it('looks into the prefix itself if Wine does not answer', async () => {
+    jest.mocked(getWinePath).mockResolvedValue('')
+    const user = join(folder, 'prefix', 'drive_c', 'users', 'steamuser')
+    mkdirSync(join(user, 'Saved Games'), { recursive: true })
+    offer(['a', '<?SAVED_GAMES?>/Game'])
+    expect((await detect()).paths).toEqual([
+      { name: 'a', location: join(user, 'Saved Games', 'Game') }
+    ])
+  })
+
   it('needs no Wine for a native game', async () => {
     mockIsNative = true
     mockInfo['install'] = { install_path: folder, platform: 'linux' }
@@ -223,6 +253,21 @@ describe('legendary', () => {
     expect(commands).toEqual([
       'sync-saves game --skip-upload --skip-download --accept-path'
     ])
+  })
+
+  it('forgets the folder legendary remembers, for a new answer', async () => {
+    mkdirSync(dirname(legendaryInstalled), { recursive: true })
+    writeFileSync(
+      legendaryInstalled,
+      JSON.stringify({ game: { save_path: '/old', title: 'Game' } })
+    )
+    mockInfo['save_path'] = '/old'
+    mockLegendaryOutput = '[cli] INFO: Computed save path: "/new"'
+    expect((await detect()).paths).toBe('/new')
+    expect(JSON.parse(readFileSync(legendaryInstalled, 'utf-8'))).toEqual({
+      game: { save_path: null, title: 'Game' }
+    })
+    rmSync(dirname(legendaryInstalled), { recursive: true })
   })
 
   it.each([

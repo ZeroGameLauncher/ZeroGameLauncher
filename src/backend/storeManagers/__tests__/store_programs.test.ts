@@ -42,6 +42,7 @@ import { GlobalConfig } from 'backend/config'
 import { getGameSettings } from 'backend/game_config'
 import { appFolder } from 'backend/constants/paths'
 import { getRunnerLogWriter, createGameLogWriter } from 'backend/logger'
+import * as utils from 'backend/utils'
 import { getFileSize } from 'backend/utils'
 import { callAbortController } from 'backend/utils/aborthandler'
 import { sendFrontendMessage } from 'backend/ipc'
@@ -49,7 +50,12 @@ import * as common from '../storeManagerCommon/games'
 import { addShortcuts, removeShortcuts } from 'backend/shortcuts/shortcuts'
 import { libraryManagerMap } from '..'
 import { installStore } from '../legendary/electronStores'
-import { legendaryInstalled, legendaryMetadata } from '../legendary/constants'
+import {
+  epicRedistPath,
+  legendaryInstalled,
+  legendaryMetadata,
+  thirdPartyInstalled
+} from '../legendary/constants'
 import { nileInstalled, nileLibrary } from '../nile/constants'
 import {
   installedGamesStore,
@@ -1041,5 +1047,63 @@ echo '[SAVES] INFO: Downloading files' >&2`
       await sync('--skip-download')
       expect(backups()).toEqual(['cloud'])
     })
+  })
+})
+
+describe('games of Epic which need another launcher', () => {
+  const manager = libraryManagerMap.legendary
+  const list = () => JSON.parse(readFileSync(thirdPartyInstalled, 'utf-8'))
+  let download: jest.SpyInstance
+
+  beforeEach(() => {
+    prepare('legendary', false)
+    fakeProgram('legendary', '')
+    rmSync(thirdPartyInstalled, { force: true })
+    rmSync(epicRedistPath, { recursive: true, force: true })
+    download = jest
+      .spyOn(utils, 'downloadFile')
+      .mockImplementation(async ({ dest }) =>
+        Promise.resolve(writeFileSync(dest, ''))
+      )
+  })
+  const need = (app: string, isKnown = true) =>
+    jest.spyOn(manager, 'getGameInfo').mockReturnValue({
+      ...manager.getGameInfo('game')!,
+      thirdPartyManagedApp: app,
+      isEAManaged: isKnown && app === 'Origin',
+      isUbisoftManaged: isKnown && app === 'Uplay'
+    })
+
+  test.each([
+    ['Origin', 'EAappInstaller.exe'],
+    ['Uplay', 'UbisoftConnectInstaller.exe']
+  ])('%s: downloads its installer once', async (app, file) => {
+    need(app)
+    expect(await run('legendary', 'install')).toEqual({ status: 'done' })
+    expect(await run('legendary', 'install')).toEqual({ status: 'done' })
+    expect(download).toHaveBeenCalledTimes(1)
+    expect(existsSync(join(epicRedistPath, file))).toBe(true)
+    expect(list()).toEqual([['game', 'Windows']])
+    expect(calls()).toEqual([])
+
+    await gameOf('legendary').uninstall({} as never)
+    expect(list()).toEqual([])
+    expect(calls()).toEqual([])
+  })
+
+  test('a failed download is reported', async () => {
+    need('Origin')
+    download.mockRejectedValue(new Error('offline'))
+    expect(await run('legendary', 'install')).toEqual({
+      status: 'error',
+      error: 'Error: offline'
+    })
+    expect(existsSync(thirdPartyInstalled)).toBe(false)
+  })
+
+  test('an unknown launcher is reported', async () => {
+    need('Other')
+    expect(await run('legendary', 'install')).toEqual({ status: 'error' })
+    expect(download).not.toHaveBeenCalled()
   })
 })
