@@ -32,10 +32,12 @@ jest.mock('frontend/state/InstallGameModal', () => ({
   }
 }))
 let mockEdited: Partial<GameInfo> | null
+let mockSettings: object | undefined
+const mockWrite = jest.fn()
 jest.mock('frontend/helpers', () => ({
   getGameInfo: async () => Promise.resolve(mockEdited),
-  getGameSettings: async () => Promise.resolve({}),
-  writeConfig: jest.fn(),
+  getGameSettings: async () => Promise.resolve(mockSettings),
+  writeConfig: async (config: object) => Promise.resolve(mockWrite(config)),
   size: String
 }))
 jest.mock('frontend/helpers/electronStores', () => ({
@@ -55,7 +57,7 @@ jest.mock('../SideloadDialog/steps/ImagesStep', () => ({
 }))
 jest.mock('frontend/components/UI/Winetricks', () => ({
   __esModule: true,
-  default: () => null
+  default: () => 'winetricks window'
 }))
 jest.mock('frontend/screens/Settings/components/EnvVariablesTable', () => ({
   __esModule: true,
@@ -67,13 +69,17 @@ const installer = jest.fn()
 const download = jest.fn()
 const detect = jest.fn()
 const scan = jest.fn()
+const run = jest.fn()
+const saveConfig = jest.fn()
+let progress: (event: null, state: object) => void
+let platform: NodeJS.Platform
 let dialogs: DialogModalOptions[]
 const settle = async () =>
   act(async () => new Promise((resolve) => setTimeout(resolve, 0)))
 
 async function show(content: JSX.Element) {
   const context = {
-    platform: 'win32',
+    platform,
     showDialogModal: (options: DialogModalOptions) => dialogs.push(options)
   } as unknown as ContextType
   const { unmount } = render(
@@ -94,15 +100,22 @@ const press = async (name: string) =>
   click(screen.getByRole('button', { name }))
 const type = async (id: string, value: string) => {
   fireEvent.change(document.getElementById(id)!, { target: { value } })
+  // Some take what was typed once they are left
+  fireEvent.blur(document.getElementById(id)!)
   await settle()
 }
 const finish = () =>
   screen.getByRole<HTMLButtonElement>('button', { name: 'button.finish' })
 const added = () => addNewApp.mock.lastCall![0] as GameInfo
 
+const proton = { name: 'GE', type: 'proton', bin: '/ge/proton' }
+
 beforeEach(() => {
   dialogs = []
+  platform = 'win32'
   mockEdited = null
+  mockSettings = {}
+  saveConfig.mockResolvedValue(undefined)
   detect.mockResolvedValue('C:\\launcher.exe')
   download.mockResolvedValue(undefined)
   installer.mockResolvedValue({ status: 'done' })
@@ -115,13 +128,24 @@ beforeEach(() => {
       getStoreApps: async () =>
         Promise.resolve([{ id: 'shell:AppsFolder\\X!App', name: 'Store X' }]),
       openDialog: async () => Promise.resolve('C:\\Games\\My game.exe'),
-      writeConfig: async () => Promise.resolve(),
+      writeConfig: saveConfig,
+      runWineCommand: run,
+      getAlternativeWine: async () => Promise.resolve([proton]),
+      requestAppSettings: async () =>
+        Promise.resolve({
+          defaultWinePrefixDir: '/prefixes',
+          wineVersion: proton
+        }),
+      getProtonShortcuts: async () => Promise.resolve([]),
       getGameInfo: async () => Promise.resolve(null),
       getLogContent: async () => Promise.resolve(''),
       getSideloadPresetArtwork: async () =>
         Promise.resolve({ square: 'square', hero: 'hero' }),
       getSideloadPresetStatuses: async () => Promise.resolve({}),
-      onPresetDownloadProgress: () => () => undefined,
+      onPresetDownloadProgress: (listener: typeof progress) => {
+        progress = listener
+        return () => undefined
+      },
       downloadSideloadPresetInstaller: download,
       runSideloadPresetInstaller: installer,
       detectSideloadPresetExecutable: detect,
@@ -209,6 +233,7 @@ describe('a game of its own', () => {
 })
 
 describe('an edit', () => {
+  const setTitle = jest.fn()
   const edit = async (game: Partial<GameInfo>) => {
     mockEdited = { runner: 'sideload', app_name: 'x', title: 'X', ...game }
     await show(
@@ -223,10 +248,11 @@ describe('an edit', () => {
         backdropClick={mockClose}
         appName="x"
         title="X"
-        setTitle={jest.fn()}
+        setTitle={setTitle}
         finishSlot={document.body}
       />
     )
+    expect(setTitle).toHaveBeenCalledWith('X')
     await click(finish())
     return added()
   }
@@ -321,12 +347,95 @@ describe('a launcher', () => {
     expect(screen.queryByText('button.finish')).toBeNull()
   })
 
-  it('goes on without waiting for its installer', async () => {
+  it('shows its own progress, and starts over after a cancel', async () => {
+    let end: () => void = () => undefined
+    download.mockReturnValue(new Promise<void>((resolve) => (end = resolve)))
+    await start(silent)
+    await press('button.next')
+    act(() => progress(null, { presetId: silent.id, progress: 42 }))
+    act(() => progress(null, { presetId: 'other', progress: 77 }))
+    expect(document.body.textContent).toContain('42')
+    expect(document.body.textContent).not.toContain('77')
+    await press('button.back')
+    expect(dialogs).toHaveLength(1)
+    act(() => dialogs[0].buttons![0].onClick!())
+    await settle()
+    end()
+    await settle()
+    expect(installer).not.toHaveBeenCalled()
+
+    await press('button.next')
+    expect(document.body.textContent).not.toContain('42')
+    expect(download).toHaveBeenCalledTimes(2)
+  })
+
+  it('goes back to the list from its first step', async () => {
+    await start(silent)
+    await press('button.back')
+    expect(screen.getByTestId('preset-custom')).toBeTruthy()
+
+    // This one has nothing to choose before its download
+    installer.mockResolvedValue({ status: 'error', error: 'code 5' })
+    await click(screen.getByTestId(`preset-${preset.id}`))
+    expect(installer).toHaveBeenLastCalledWith(preset.id, true)
+    await press('button.cancel')
+    expect(dialogs).toHaveLength(0)
+    expect(screen.getByTestId('preset-custom')).toBeTruthy()
+  })
+
+  it('asks before the window is closed while it installs', async () => {
     installer.mockReturnValue(new Promise(() => undefined))
+    await start(silent)
+    await press('button.next')
+    await press('button.close')
+    expect(dialogs).toHaveLength(1)
+    expect(mockClose).not.toHaveBeenCalled()
+  })
+
+  it('does nothing more once its window is gone', async () => {
+    let end: () => void = () => undefined
+    download.mockReturnValue(new Promise<void>((resolve) => (end = resolve)))
+    const unmount = await start(silent)
+    await press('button.next')
+    unmount()
+    end()
+    await settle()
+    expect(installer).not.toHaveBeenCalled()
+  })
+
+  it('goes on without waiting for its installer, once', async () => {
+    let end: (result: object) => void = () => undefined
+    installer.mockReturnValue(new Promise((resolve) => (end = resolve)))
     await start(silent)
     await press('button.next')
     await press('sideload.presets.continue')
     expect(finish().disabled).toBe(false)
+    end({ status: 'error', error: 'late' })
+    await settle()
+    expect(detect).toHaveBeenCalledTimes(1)
+    await press('button.back')
+    expect(document.body.textContent).not.toContain('late')
+    expect(document.body.textContent).toContain('sideload.presets.done')
+  })
+
+  it('needs its settings saved before it is installed on Linux', async () => {
+    platform = 'linux'
+    Object.assign(window, { platform })
+    mockSettings = undefined
+    await start(silent)
+    await press('button.next')
+    expect(installer).not.toHaveBeenCalled()
+    mockSettings = { wineVersion: proton, umuGameId: 'global' }
+    await press('sideload.presets.retry')
+    expect(installer).toHaveBeenCalledTimes(1)
+    // Neither the global value nor an empty one is kept for the launcher
+    const { appName, config } = mockWrite.mock.lastCall[0]
+    expect(appName).toBe(`preset-${silent.id}`)
+    expect(config).toEqual({
+      winePrefix: expect.stringContaining('/prefixes/'),
+      wineVersion: proton,
+      wineCrossoverBottle: ''
+    })
   })
 })
 
@@ -338,5 +447,94 @@ it('adds a page of the list', async () => {
   expect(added()).toMatchObject({
     browserUrl: web.web!.url,
     install: { platform: 'Browser' }
+  })
+})
+
+describe('a Windows game on Linux', () => {
+  beforeEach(async () => {
+    platform = 'linux'
+    Object.assign(window, { platform })
+    mockSettings = {
+      nvidiaPrime: true,
+      wineVersion: proton,
+      enviromentOptions: [{ key: 'GLOBAL', value: '1' }],
+      umuGameId: 'global'
+    }
+    await show(<InstallGameWrapper />)
+    await click(screen.getByTestId('preset-custom'))
+    await type('sideload-title', 'My game')
+    await press('button.next')
+    await press('button.next')
+    expect(document.getElementById('setinstallpath')).not.toBeNull()
+  })
+  const setup = 'button.run-installer.title'
+  const pick = async (text: string) =>
+    click(screen.getByText(text).closest('[role=button], button'))
+
+  it('is set up, installed and added with its own settings only', async () => {
+    await type('sideload-umu-game-id', 'umu-1')
+    await press('button.next')
+    await pick(setup)
+    const own = {
+      winePrefix: '/prefixes/My game',
+      wineVersion: proton,
+      umuGameId: 'umu-1'
+    }
+    // The installer runs with everything, but global values are not kept
+    expect(run).toHaveBeenCalledWith(
+      expect.objectContaining({
+        commandParts: ['C:\\Games\\My game.exe'],
+        wait: true,
+        gameSettings: expect.objectContaining({
+          ...own,
+          enviromentOptions: [{ key: 'GLOBAL', value: '1' }]
+        })
+      })
+    )
+    expect(mockWrite.mock.lastCall[0].config).toEqual({
+      nvidiaPrime: true,
+      wineCrossoverBottle: '',
+      ...own
+    })
+    await type('sideload-exe', '/prefixes/My game/game.exe')
+    await click(finish())
+    expect(added().install).toMatchObject({
+      executable: '/prefixes/My game/game.exe',
+      platform: 'Windows'
+    })
+    expect(saveConfig).toHaveBeenCalledWith({
+      appName: added().app_name,
+      config: { wineCrossoverBottle: '', ...own }
+    })
+  })
+
+  it('goes on once when its installer ends after it was skipped', async () => {
+    let end: (result?: object) => void = () => undefined
+    run.mockReturnValue(new Promise((resolve) => (end = resolve)))
+    await press('button.next')
+    await pick(setup)
+    await press('button.skip-waiting')
+    await type('sideload-exe', '/game.exe')
+    end()
+    await settle()
+    expect(finish().disabled).toBe(false)
+    expect(addNewApp).not.toHaveBeenCalled()
+  })
+
+  it('stays on its step without settings, and goes back', async () => {
+    mockSettings = undefined
+    await press('button.next')
+    await pick(setup)
+    expect(run).not.toHaveBeenCalled()
+    await pick('button.skip-installer.title')
+    expect(finish().disabled).toBe(true)
+    await press('button.back')
+    expect(screen.getByText(setup)).toBeTruthy()
+  })
+
+  it('opens Winetricks for its prefix', async () => {
+    await press('sideload.advanced.winetricks')
+    expect(mockWrite).toHaveBeenCalledTimes(1)
+    expect(document.body.textContent).toContain('winetricks window')
   })
 })
