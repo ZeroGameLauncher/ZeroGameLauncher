@@ -1,11 +1,5 @@
 import { wait } from 'backend/utils/with_timeout'
 import {
-  writeBuffer,
-  parseBuffer,
-  ShortcutEntry,
-  ShortcutObject
-} from 'steam-shortcut-editor'
-import {
   existsSync,
   mkdirSync,
   readdirSync,
@@ -32,6 +26,12 @@ import { tsStore } from 'backend/constants/key_value_stores'
 import { portableRoot, zeroExe } from 'backend/constants/portable'
 import { isSteamDeckGameMode } from 'backend/constants/environment'
 import { isSteamRunning } from './steamProcess'
+import {
+  parseShortcuts,
+  writeShortcuts,
+  type ShortcutEntry,
+  type ShortcutObject
+} from './shortcutsFile'
 import {
   addNonSteamGameViaUrlHandler,
   removeSteamShortcutWrapper,
@@ -149,25 +149,10 @@ function checkSteamUserDataDir(steamUserdataDir: string): {
   return { folders }
 }
 
-/**
- * Reads the content of shortcuts.vdf and parse it into @see ShortcutObject via
- * steam-shortcut-editor
- * @param file Path to shortcuts.vdf
- * @returns @see Partial<ShortcutObject>
- */
-function readShortcutFile(file: string): Partial<ShortcutObject> {
-  const content = readFileSync(file)
-
-  return parseBuffer(content, {
-    autoConvertArrays: true,
-    autoConvertBooleans: true,
-    dateProperties: ['LastPlayTime']
-  })
-}
+const readShortcutFile = (file: string) => parseShortcuts(readFileSync(file))
 
 /**
  * Writes given object (@see ShortcutObject) into given shortcuts.vdf.
- * steam-shortcut-editor is used to parse the Object to steam binary layout.
  * @param file Path to shortcuts.vdf
  * @param object @see Partial<ShortcutObject>
  * @returns none
@@ -176,7 +161,7 @@ function writeShortcutFile(
   file: string,
   object: Partial<ShortcutObject>
 ): string | undefined {
-  const buffer = writeBuffer(object)
+  const buffer = writeShortcuts(object)
   const tmpFile = `${file}.tmp`
   try {
     writeFileSync(tmpFile, buffer)

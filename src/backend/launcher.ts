@@ -24,7 +24,6 @@ import {
 import { join, dirname, isAbsolute } from 'path'
 
 import {
-  constructAndUpdateRPC,
   isEpicServiceOffline,
   quoteIfNecessary,
   errorHandler,
@@ -54,6 +53,7 @@ import { spawn, spawnSync } from 'child_process'
 import { splitArguments } from 'backend/utils/arguments'
 import { isOnline } from './online_monitor'
 import { showDialogBoxModalAuto } from './dialog'
+import { showOnDiscord } from './discord'
 import { legendarySetup } from './storeManagers/legendary/setup'
 import { libraryManagerMap } from 'backend/storeManagers'
 import { setTimeout as sleep } from 'timers/promises'
@@ -515,7 +515,7 @@ export async function prepareLaunch(
   // Update Discord RPC if enabled
   let rpcClient = undefined
   if (globalSettings.discordRPC) {
-    rpcClient = constructAndUpdateRPC(gameInfo)
+    rpcClient = showOnDiscord(gameInfo)
   }
 
   await logWriter.logInfo([

@@ -713,24 +713,32 @@ class GlobalState extends PureComponent<Props> {
     this.updateLibraries(overrides)
   }
 
-  /** Reads the games of all stores from their files again */
+  /** Reads the games of these stores from their files again */
   private updateLibraries = (
     overrides?: Record<string, GameOverride>,
-    changes: object = {}
-  ) =>
+    changes: object = {},
+    runners: (Runner | 'all')[] = ['all']
+  ) => {
+    const isRead = (runner: Runner) =>
+      runners.includes('all') || runners.includes(runner)
     this.setState((prev) => ({
       ...Object.fromEntries(
-        storeKeys.map((store) => [
-          store,
-          {
-            ...(prev as StateProps)[store],
-            library: loadLibrary(store, overrides)
-          }
-        ])
+        storeKeys
+          .filter((store) => isRead(stores[store].runner))
+          .map((store) => [
+            store,
+            {
+              ...(prev as StateProps)[store],
+              library: loadLibrary(store, overrides)
+            }
+          ])
       ),
-      sideloadedLibrary: loadSideloaded(overrides),
+      ...(isRead('sideload') && {
+        sideloadedLibrary: loadSideloaded(overrides)
+      }),
       ...changes
     }))
+  }
 
   private hasAccount(store: StoreKey) {
     const { epic, gog, amazon, zoom, itchio, steam, humbleBundle } = this.state
@@ -833,8 +841,8 @@ class GlobalState extends PureComponent<Props> {
     window.api.logInfo(`Refreshing ${library} Library`)
     const finished = { refreshing: false, refreshingInTheBackground: true }
     let gameUpdates: string[] | undefined
+    const runners: (Runner | 'all')[] = [library]
     try {
-      const runners: (Runner | 'all')[] = [library]
       if (library !== 'all') {
         // Stores with an account but without games did not load yet
         for (const store of storeKeys) {
@@ -851,10 +859,11 @@ class GlobalState extends PureComponent<Props> {
       return
     }
 
-    this.updateLibraries(undefined, {
-      ...finished,
-      ...(gameUpdates && { gameUpdates })
-    })
+    this.updateLibraries(
+      undefined,
+      { ...finished, ...(gameUpdates && { gameUpdates }) },
+      runners
+    )
   }
 
   // A library refresh sends its games one by one. Applying them together saves

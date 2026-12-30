@@ -16,6 +16,19 @@ const buildInfo = {
   'process.env.BUILT': JSON.stringify(process.env.BUILT ?? '0')
 }
 
+// What electron-store and axios load but Zero never uses: checking and migrating
+// settings, and the old kind of forms
+const unusedLibraries = {
+  name: 'unused-libraries',
+  enforce: 'pre' as const,
+  load: (id: string) =>
+    /^[^\0?]+\/node_modules\/(ajv\/dist\/ajv|ajv-formats\/dist\/index|semver\/index|form-data\/lib\/form_data)\.js$/.test(
+      id
+    )
+      ? 'export default undefined'
+      : null
+}
+
 export default defineConfig(({ mode }) => ({
   main: {
     // Keeps names readable in logged errors
@@ -45,7 +58,7 @@ export default defineConfig(({ mode }) => ({
       sourcemap: mode === 'development' ? 'inline' : false
     },
     resolve: { alias: srcAliases },
-    plugins: [externalizeDepsPlugin()]
+    plugins: [externalizeDepsPlugin(), unusedLibraries]
   },
   preload: {
     build: {
@@ -64,7 +77,7 @@ export default defineConfig(({ mode }) => ({
       sourcemap: mode === 'development' ? 'inline' : false
     },
     resolve: { alias: srcAliases },
-    plugins: [externalizeDepsPlugin()]
+    plugins: [externalizeDepsPlugin(), unusedLibraries]
   },
   renderer: {
     esbuild: { minifyIdentifiers: !process.env.READABLE_NAMES },

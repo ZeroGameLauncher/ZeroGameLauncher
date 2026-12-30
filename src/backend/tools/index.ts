@@ -41,7 +41,7 @@ import {
   get_nvngx_path,
   get_vulkan_instance_version
 } from '../utils/vulkan'
-import { lt as semverLt } from 'semver'
+import semverLt from 'semver/functions/lt'
 import { createAbortController } from '../utils/aborthandler'
 import { libraryManagerMap } from '../storeManagers'
 import { sendFrontendMessage } from '../ipc'

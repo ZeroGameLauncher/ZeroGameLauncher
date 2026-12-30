@@ -6,7 +6,6 @@ import { GameSettings, WineInstallation } from 'common/types'
 import { existsSync, mkdirSync, readFileSync, readdirSync } from 'graceful-fs'
 import { homedir } from 'os'
 import { dirname, join } from 'path'
-import { PlistObject, parse as plistParse } from 'plist'
 import { searchForExecutableOnPath } from './path'
 import {
   configPath,
@@ -144,8 +143,19 @@ const macWine = (
   ...getWineExecs(bin)
 })
 
-const readPlist = (path: string) =>
-  plistParse(readFileSync(path, 'utf-8')) as PlistObject
+/** Reads texts and numbers of a property list, by their names */
+function readPlist(path: string, ...keys: string[]) {
+  const content = readFileSync(path, 'utf-8')
+  return keys.map((key) => {
+    const value = RegExp(
+      `<key>${key}</key>\\s*<(string|integer|real)>([^<]*)</\\1>`
+    ).exec(content)
+    return (value?.[2] ?? '')
+      .replaceAll('&lt;', '<')
+      .replaceAll('&gt;', '>')
+      .replaceAll('&amp;', '&')
+  })
+}
 
 const readWineVersion = async (bin: string) =>
   firstLine((await execAsync(`'${bin}' --version`)).stdout)
@@ -172,9 +182,11 @@ async function getWineOnMac(): Promise<WineInstallation[]> {
       .find((path) => existsSync(path))
     if (!bin || !existsSync(infoFile)) return []
 
-    const info = readPlist(infoFile)
-    const version = info['CFBundleShortVersionString'] || ''
-    const name = info['CFBundleName'] || ''
+    const [version, name] = readPlist(
+      infoFile,
+      'CFBundleShortVersionString',
+      'CFBundleName'
+    )
     return [
       macWine(bin, `${name} - ${version}`, 'wine', join(wineFolder, 'lib'))
     ]
@@ -205,7 +217,7 @@ async function getCrossover(): Promise<WineInstallation[]> {
   return [...apps].flatMap((app) => {
     const infoFile = join(app, 'Contents/Info.plist')
     if (!existsSync(infoFile)) return []
-    const version = readPlist(infoFile)['CFBundleShortVersionString'] || ''
+    const [version] = readPlist(infoFile, 'CFBundleShortVersionString')
     const bin = join(app, 'Contents/SharedSupport/CrossOver/bin/wine')
     return [macWine(bin, `CrossOver - ${version}`, 'crossover')]
   })
@@ -245,10 +257,13 @@ async function getWhisky(): Promise<WineInstallation[]> {
   const bin = join(folder, 'Wine/bin/wine64')
   if (!existsSync(versionFile) || !existsSync(bin)) return []
 
-  // FIXME: Verify this type at runtime
-  const { major, minor, patch, build } = readPlist(versionFile)[
-    'version'
-  ] as unknown as Record<'major' | 'minor' | 'patch' | 'build', string>
+  const [major, minor, patch, build] = readPlist(
+    versionFile,
+    'major',
+    'minor',
+    'patch',
+    'build'
+  )
   const name = `Whisky - ${major}.${minor}.${patch}-${build}`
   return [macWine(bin, name, 'toolkit', join(folder, 'Wine/lib'))]
 }

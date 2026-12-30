@@ -7,7 +7,6 @@ import {
   rm,
   writeFileSync
 } from 'graceful-fs'
-import { IconIcns } from '@shockpkg/icon-encoder'
 import { dirname, isAbsolute, join } from 'path'
 import { logError, logInfo, LogPrefix, logWarning } from 'backend/logger'
 import { GlobalConfig } from '../config'
@@ -242,9 +241,11 @@ async function convertPngToICNS(
       .crop({ x: 0, y: 0, width: 512, height: 512 })
       .toPNG()
 
-    const icns = new IconIcns()
-    icns.addFromPng(png, ['ic11'], true)
-    writeFileSync(`${dest}/shortcut.icns`, icns.encode())
+    // The file and the picture in it both start with a name and their size
+    const head = Buffer.from('icns....ic11....')
+    head.writeUInt32BE(png.length + 16, 4)
+    head.writeUInt32BE(png.length + 8, 12)
+    writeFileSync(`${dest}/shortcut.icns`, Buffer.concat([head, png]))
   } catch (error) {
     logWarning(['Error converting icon to icns:', error], LogPrefix.Backend)
   }

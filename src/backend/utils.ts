@@ -1,7 +1,6 @@
 import {
   Runner,
   WineInstallation,
-  RpcClient,
   GameInfo,
   GameSettings,
   GameStatus,
@@ -66,7 +65,6 @@ import {
   extraInfoStore as steamExtraInfoStore
 } from './storeManagers/steam/electronStores'
 import { formatSize } from 'common/format'
-import { Client as discordClient } from '@xhayper/discord-rpc'
 import { showDialogBoxModalAuto } from './dialog'
 import { getMainWindow } from './main_window'
 import { sendFrontendMessage } from './ipc'
@@ -448,47 +446,6 @@ export async function getSteamLibraries(): Promise<string[]> {
   }
 
   return [...libraries].filter((path) => existsSync(path))
-}
-
-export function constructAndUpdateRPC(gameInfo: GameInfo): RpcClient {
-  const client = new discordClient({
-    clientId: '852942976564723722'
-  })
-
-  const versionText = `Zero ${app.getVersion()}`
-
-  const image = gameInfo.art_icon || gameInfo.art_square
-  const title = gameInfo.title
-
-  const overrides = image.startsWith('http')
-    ? {
-        largeImageKey: image,
-        smallImageKey: 'icon_new',
-        largeImageText: title,
-        smallImageText: versionText
-      }
-    : {
-        largeImageKey: 'icon_new',
-        largeImageText: versionText
-      }
-
-  const os = isWindows ? 'Windows' : isMac ? 'macOS' : 'Linux'
-  client.on('ready', async () => {
-    await client.user?.setActivity({
-      name: title,
-      type: 0,
-      startTimestamp: Date.now(),
-      state: `via Zero on ${os}`,
-      statusDisplayType: 0, // Use game title for name plate
-      ...overrides
-    })
-  })
-
-  client.login().then(
-    () => logInfo('Started Discord Rich Presence', LogPrefix.Backend),
-    (error) => logWarning(['Discord did not answer:', error], LogPrefix.Backend)
-  )
-  return client
 }
 
 const specialCharactersRegex =

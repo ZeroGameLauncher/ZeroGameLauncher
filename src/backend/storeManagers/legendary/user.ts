@@ -6,6 +6,7 @@ import { logError, logWarning, LogPrefix } from 'backend/logger'
 import { userInfo as user } from 'os'
 import { libraryManagerMap } from '..'
 import { configStore } from 'backend/constants/key_value_stores'
+import { redactJson } from 'backend/utils/text'
 import { legendaryUserInfo } from './constants'
 
 export class LegendaryUser {
@@ -103,7 +104,8 @@ export class LegendaryUser {
           ['get-token', '--bearer', '--json'],
           {
             abortId: 'legendary-get-token',
-            logMessagePrefix: 'Refreshing login token'
+            logMessagePrefix: 'Refreshing login token',
+            logSanitizer: redactJson('access_token', 'account_id')
           }
         )
 
