@@ -19,7 +19,7 @@ import {
 import { LogPrefix, logError, logInfo } from 'backend/logger'
 import { removeRecentGame } from './recent_games'
 import { getWikiGameInfo } from './wiki_game_info/wiki_game_info'
-import { getGame, sendGameStatusUpdate, showItemInFolder } from 'backend/utils'
+import { getGame, showItemInFolder } from 'backend/utils'
 import { existsSync } from 'graceful-fs'
 import {
   addNonSteamGame,
@@ -206,8 +206,6 @@ addHandler('callTool', async (event, { tool, exe, appName, runner }) => {
     if (maybeNewGameInfo)
       sendFrontendMessage('pushGameToLibrary', maybeNewGameInfo)
   }
-
-  sendGameStatusUpdate({ appName, runner, status: 'done' })
 })
 
 addListener('winetricksInstall', async (event, runner, appName, component) =>
