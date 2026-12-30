@@ -75,8 +75,13 @@ export default class CacheStore<ValueType, KeyType extends string = string> {
   }
 
   public set(key: KeyType, value: ValueType) {
-    this.current_store.set(key, value)
-    this.current_store.set(`__timestamp.${key}`, Date() as ValueType)
+    const entry = { [key]: value, [`__timestamp.${key}`]: Date() }
+    if (this.current_store instanceof Map) {
+      for (const [name, content] of Object.entries(entry))
+        this.current_store.set(name, content as ValueType)
+    }
+    // Writes the whole file, so both at once
+    else this.current_store.set(entry)
   }
 
   public delete(key: KeyType) {

@@ -1,5 +1,6 @@
 import Store from 'electron-store'
 import CacheStore from '../cache'
+import CachedStore from 'common/cached_store'
 
 jest.mock('electron-store')
 
@@ -24,6 +25,13 @@ describe('backend/cache.ts', () => {
   test('Timestamp is written', () => {
     testStore.set('foo', 'bar')
     expect(internalStore.get('__timestamp.foo')).toBe(now.toString())
+  })
+
+  test('Value and timestamp are written at once', () => {
+    const write = jest.spyOn(CachedStore.prototype, 'set')
+    testStore.set('foo', 'bar')
+    expect(write).toHaveBeenCalledTimes(1)
+    write.mockRestore()
   })
 
   test('Valid value is returned', () => {
