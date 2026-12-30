@@ -16,7 +16,10 @@ import { ControllerHints, Help, OfflineMessage } from './components/UI'
 import DialogHandler from './components/UI/DialogHandler'
 import { GameCheckWindow } from './components/UI/GameCheck'
 import HeroicImport from './components/UI/HeroicImport'
-import WindowControls from './components/UI/WindowControls'
+import WindowControls, {
+  MoveHandle,
+  useMaximized
+} from './components/UI/WindowControls'
 import classNames from 'classnames'
 import LogFileUploadDialog from './components/UI/LogFileUploadDialog'
 import UploadedLogFilesList from './screens/Settings/sections/LogSettings/UploadedLogFilesList'
@@ -77,6 +80,8 @@ function Root() {
 
   const hasNativeOverlayControls = navigator['windowControlsOverlay']?.visible
   const showOverlayControls = isFrameless && !hasNativeOverlayControls
+  const maximized = useMaximized()
+  const canMove = isFrameless && !isFullscreen && maximized === false
 
   const isConsoleMode = useLocation().pathname.startsWith('/console')
   // Also when the interface starts again after a game, the window stayed then
@@ -102,6 +107,7 @@ function Root() {
         isRTL,
         frameless: isFrameless,
         fullscreen: isFullscreen,
+        canMove,
         consoleMode: isConsoleMode
       })}
       // disable dragging for all elements by default
@@ -132,7 +138,10 @@ function Root() {
           <div className="simple-keyboard"></div>
         </dialog>
       </div>
-      {!isConsoleMode && showOverlayControls && <WindowControls />}
+      {!isConsoleMode && canMove && <MoveHandle />}
+      {!isConsoleMode && showOverlayControls && (
+        <WindowControls maximized={maximized} />
+      )}
       {!isConsoleMode && experimentalFeatures.enableHelp && (
         <Help items={help.items} />
       )}

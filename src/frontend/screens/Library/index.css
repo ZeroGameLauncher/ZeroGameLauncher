@@ -95,7 +95,8 @@ body:has(.libraryStickyTop) {
 
 .frameless:not(.fullscreen) :is(.libraryHeader, .librarySectionHeader) {
   padding-right: calc(
-    var(--overlay-controls-width) - env(titlebar-area-x, 0px) + 10px
+    var(--overlay-controls-width) - env(titlebar-area-x, 0px) +
+      var(--move-handle-width, 0px) + 10px
   );
 }
 

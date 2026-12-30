@@ -4016,6 +4016,28 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
   color: var(--status-danger);
 }
 
+.canMove {
+  --move-handle-width: var(--overlay-controls-height);
+}
+
+.moveHandle {
+  position: fixed;
+  top: 0;
+  left: calc(
+    env(titlebar-area-x, 0px) +
+      env(titlebar-area-width, calc(100vw - 130px)) - var(--move-handle-width)
+  );
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: var(--move-handle-width);
+  height: var(--overlay-controls-height);
+  background: var(--titlebar-color);
+  color: var(--titlebar-symbol-color);
+  -webkit-app-region: drag;
+}
+
 .windowControls {
   grid-area: content;
   justify-self: right;
@@ -5100,7 +5122,8 @@ body.isRTL .dropdownContainer .dropdown {
 
 .frameless:not(.fullscreen) .WebviewControls {
   padding-right: calc(
-    var(--overlay-controls-width) - env(titlebar-area-x, 0px)
+    var(--overlay-controls-width) - env(titlebar-area-x, 0px) +
+      var(--move-handle-width, 0px)
   );
 }
 

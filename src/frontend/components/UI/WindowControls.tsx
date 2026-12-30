@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { SvgButton, Icon } from './basics'
-import { Minus, Square, X } from 'lucide-react'
+import { Minus, Move, Square, X } from 'lucide-react'
 
 function RestoreWindow() {
   return (
@@ -21,9 +21,9 @@ function RestoreWindow() {
   )
 }
 
-export default function WindowControls() {
+/** Whether the window is maximized, `undefined` until that is known */
+export function useMaximized() {
   const [maximized, setMaximized] = useState<boolean>()
-  const { t } = useTranslation()
 
   useEffect(() => {
     // get initial window state since app might start maximized
@@ -33,6 +33,21 @@ export default function WindowControls() {
   // since double clicking on draggable areas will also maximize/unmaximize the window
   useEffect(() => window.api.handleMaximized(() => setMaximized(true)), [])
   useEffect(() => window.api.handleUnmaximized(() => setMaximized(false)), [])
+
+  return maximized
+}
+
+/** Next to the window buttons, the window can be dragged by it on every page */
+export function MoveHandle() {
+  return (
+    <div className="moveHandle" aria-hidden>
+      <Icon glyph={Move} size="md" />
+    </div>
+  )
+}
+
+export default function WindowControls({ maximized }: { maximized?: boolean }) {
+  const { t } = useTranslation()
 
   const handleMinimize = () => window.api.minimizeWindow()
 
