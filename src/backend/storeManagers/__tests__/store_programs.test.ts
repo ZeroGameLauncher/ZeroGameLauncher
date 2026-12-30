@@ -33,6 +33,7 @@ import {
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  readdirSync,
   rmSync,
   writeFileSync
 } from 'fs'
@@ -52,9 +53,11 @@ import { legendaryInstalled, legendaryMetadata } from '../legendary/constants'
 import { nileInstalled, nileLibrary } from '../nile/constants'
 import {
   installedGamesStore,
-  privateBranchesStore
+  privateBranchesStore,
+  syncStore
 } from '../gog/electronStores'
 import { GOGUser } from '../gog/user'
+import { dialog } from 'electron'
 import type { AppSettings, InstallArgs } from 'common/types'
 import type { InstallResult } from 'common/types/game_manager'
 
@@ -827,6 +830,216 @@ describe('gog', () => {
       await libraryManagerMap.gog.getGame('game').update({ dlcs: [] })
       expect(calls()[0]).toContain('--skip-dlcs')
       expect(saved().installedDLCs).toEqual([])
+    })
+  })
+})
+
+describe('cloud saves', () => {
+  const saves = () => join(folder, 'saves')
+  const backups = () =>
+    existsSync(join(folder, 'Saves_Backup'))
+      ? (
+          readdirSync(join(folder, 'Saves_Backup'), {
+            recursive: true
+          }) as string[]
+        )
+          .filter((file) => /files.+\.sav$/.test(file))
+          .map((file) =>
+            readFileSync(join(folder, 'Saves_Backup', file), 'utf-8')
+          )
+      : []
+  const locations = (...names: string[]) =>
+    names.map((name) => ({ name, location: saves() }))
+
+  beforeEach(() => {
+    setConfigValue('defaultInstallPath', folder)
+    setConfigValue('backupSaves', false)
+    mkdirSync(saves())
+    writeFileSync(join(saves(), 'one.sav'), 'mine')
+    syncStore.clear()
+  })
+
+  /** What gogdl prints, and its time at the end */
+  const gogdl = (text: string, end = 'printf 123.5') =>
+    fakeProgram(
+      'gog',
+      `echo '[SAVES] INFO: Local files: 1' >&2
+echo '[SAVES] INFO: Files in cloud: 2' >&2
+echo '[SAVES] ${text}' >&2
+${end}`
+    )
+  const syncGog = async (arg = '--skip-download', ...names: string[]) =>
+    gameOf('gog').syncSaves(
+      arg,
+      '',
+      locations(...(names.length ? names : ['saves']))
+    )
+
+  test('gog: remembers when each folder was synced', async () => {
+    prepare('gog', true)
+    gogdl('INFO: Uploading files')
+    expect(await syncGog('--skip-download', 'a', 'b')).toMatchObject({
+      state: 'ok',
+      counts: { local: 2, cloud: 4, deletedLocal: 0, deletedCloud: 0 }
+    })
+    await syncGog('--skip-upload', 'a')
+    expect(
+      calls().map((call) =>
+        call.replace(/^--auth-config-path \S+ /, '').replace(saves(), '$')
+      )
+    ).toEqual([
+      'save-sync $ game --os windows --ts 0 --name a --skip-download',
+      'save-sync $ game --os windows --ts 0 --name b --skip-download',
+      'save-sync $ game --os windows --ts 123.5 --name a --skip-upload'
+    ])
+  })
+
+  test.each<[string, string, string]>([
+    [
+      'an error of the server',
+      'ERROR: There was an error uploading a file',
+      ''
+    ],
+    ['an error code', 'INFO: Uploading files', 'exit 1'],
+    ['a crash', 'INFO: Downloading files', 'kill -9 $$'],
+    ['a time before the end', 'INFO: Uploading files', 'printf 123.5; exit 3']
+  ])('gog: %s is a failure', async (_name, text, end) => {
+    prepare('gog', true)
+    gogdl(text, end)
+    expect(await syncGog()).toMatchObject({
+      state: 'failed',
+      reason: 'provider-error'
+    })
+    expect(syncStore.get('game.saves', '0')).toBe('0')
+  })
+
+  test('gog: a stop ends all of it', async () => {
+    prepare('gog', true)
+    fakeProgram('gog', `touch '${folder}/started'; exec sleep 20`)
+    const result = syncGog('--skip-download', 'a', 'b')
+    await started()
+    callAbortController('game')
+    expect(await result).toMatchObject({ state: 'failed' })
+    expect(calls()).toHaveLength(1)
+  })
+
+  test.each([
+    [0, '--force-download'],
+    [1, '--force-upload'],
+    [2, undefined]
+  ])('gog: asks about a conflict, answer %s', async (response, forced) => {
+    prepare('gog', true)
+    jest
+      .mocked(dialog.showMessageBox)
+      .mockResolvedValue({ response, checkboxChecked: false })
+    gogdl(
+      'WARNING: Files in conflict force downloading or uploading of files',
+      `case "$*" in *--force*) echo '[SAVES] INFO: Uploading files' > /dev/null;; esac; printf 123.5`
+    )
+    const result = await syncGog()
+    // Still the same answer of the fake, but it is asked only once
+    expect(result).toMatchObject({ state: 'conflicts', reason: 'conflict' })
+    expect(dialog.showMessageBox).toHaveBeenCalledTimes(1)
+    expect(calls().map((call) => call.split(' ').at(-1))).toEqual(
+      ['--skip-download', forced].filter(Boolean)
+    )
+    expect(syncStore.get('game.saves', '0')).toBe('0')
+  })
+
+  test('gog: needs a folder and an account', async () => {
+    prepare('gog', true)
+    fakeProgram('gog', '')
+    const game = gameOf('gog')
+    expect(await game.syncSaves('', '', [])).toMatchObject({
+      state: 'failed',
+      reason: 'no-path'
+    })
+    expect(
+      await game.syncSaves('', '', [{ name: 'a', location: 'relative' }])
+    ).toMatchObject({ state: 'failed', reason: 'no-path' })
+    jest.spyOn(GOGUser, 'getCredentials').mockResolvedValue(undefined)
+    expect((await syncGog()).state).toBe('failed')
+    expect(calls()).toEqual([])
+  })
+
+  const epic = (text: string, end = '') =>
+    fakeProgram('legendary', `echo '[cli] ${text}' >&2\n${end}`)
+  const syncEpic = async (arg = '--skip-download') =>
+    gameOf('legendary').syncSaves(arg, saves())
+
+  test('legendary: syncs', async () => {
+    prepare('legendary', true)
+    epic('INFO: Uploading local savegame...')
+    expect(await syncEpic()).toMatchObject({ state: 'ok', action: 'upload' })
+    expect(calls().map((call) => call.replace(saves(), '$'))).toEqual([
+      'sync-saves game --skip-download --save-path $ -y'
+    ])
+  })
+
+  test.each([
+    ['an error code', 'exit 1'],
+    ['a crash', 'kill -9 $$']
+  ])('legendary: %s is a failure', async (_name, end) => {
+    prepare('legendary', true)
+    epic('INFO: Downloading remote savegame...', end)
+    expect(await syncEpic()).toMatchObject({
+      state: 'failed',
+      reason: 'provider-error'
+    })
+  })
+
+  test('legendary: needs a folder', async () => {
+    prepare('legendary', true)
+    epic('')
+    expect(await gameOf('legendary').syncSaves('', '')).toMatchObject({
+      state: 'failed',
+      reason: 'no-path'
+    })
+    expect(calls()).toEqual([])
+  })
+
+  describe.each(['gog', 'legendary'] as const)('%s', (store) => {
+    const sync = async (arg: string) =>
+      store === 'gog' ? syncGog(arg) : syncEpic(arg)
+    // The program replaces the save, as a download does
+    const download = () => {
+      prepare(store, true)
+      fakeProgram(
+        store,
+        `printf cloud > '${saves()}/one.sav'
+echo '[cli] INFO: Downloading remote savegame...' >&2
+echo '[SAVES] INFO: Downloading files' >&2`
+      )
+    }
+
+    test.each(['--skip-upload', '--force-download'])(
+      'keeps a copy before %s',
+      async (arg) => {
+        download()
+        expect((await sync(arg)).state).toBe('ok')
+        expect(readFileSync(join(saves(), 'one.sav'), 'utf-8')).toBe('cloud')
+        expect(backups()).toEqual(['mine'])
+      }
+    )
+
+    test('downloads nothing without that copy', async () => {
+      download()
+      writeFileSync(join(folder, 'Saves_Backup'), '')
+      expect(await sync('--skip-upload')).toMatchObject({
+        state: 'failed',
+        reason: 'provider-error'
+      })
+      expect(calls()).toEqual([])
+      expect(readFileSync(join(saves(), 'one.sav'), 'utf-8')).toBe('mine')
+    })
+
+    test('keeps a copy after a sync only if asked', async () => {
+      download()
+      await sync('--skip-download')
+      expect(backups()).toEqual([])
+      setConfigValue('backupSaves', true)
+      await sync('--skip-download')
+      expect(backups()).toEqual(['cloud'])
     })
   })
 })

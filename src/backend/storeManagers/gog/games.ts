@@ -48,7 +48,7 @@ import {
 } from 'backend/logger'
 import { GOGUser } from './user'
 import { toIntlLocale } from 'common/utils'
-import { parseGogdlOutput } from 'backend/cloud_saves/parse'
+import { parseGogdlOutput, readSyncResult } from 'backend/cloud_saves/parse'
 import { backupSaves } from 'backend/cloud_saves/backup'
 import { getWinePath, launchCleanup, runWineCommand } from '../../launcher'
 import { addShortcuts, removeShortcuts } from '../../shortcuts/shortcuts'
@@ -710,7 +710,7 @@ export default class GOGGame implements Game {
         )
       }
 
-      const parsed = parseGogdlOutput(res.stdout, res.stderr)
+      const parsed = readSyncResult(parseGogdlOutput, res)
 
       if (parsed.timestamp) {
         syncStore.set(`${this.id}.${location.name}`, parsed.timestamp)
@@ -732,6 +732,7 @@ export default class GOGGame implements Game {
       ) {
         state = 'incomplete'
       }
+      if (res.abort) break
     }
 
     if (state === 'conflicts' && promptOnConflict) {

@@ -42,7 +42,7 @@ import { isOnline, runOnceWhenOnline } from '../../online_monitor'
 import { Catalog, Product, EpicPlaytimeSession } from 'common/types/legendary'
 import { sendFrontendMessage } from '../../ipc'
 import { Game, InstallResult } from 'common/types/game_manager'
-import { parseLegendaryOutput } from 'backend/cloud_saves/parse'
+import { parseLegendaryOutput, readSyncResult } from 'backend/cloud_saves/parse'
 import { backupSaves } from 'backend/cloud_saves/backup'
 import { removeOldManifests } from './manifests'
 import { isPosted, isRetryableStatus } from './playtime'
@@ -631,11 +631,7 @@ export default class LegendaryGame implements Game {
       )
     }
 
-    const parsed = parseLegendaryOutput(res.stdout, res.stderr)
-    if (res.error || res.abort) {
-      parsed.state = 'failed'
-      parsed.reason = 'provider-error'
-    }
+    const parsed = readSyncResult(parseLegendaryOutput, res)
 
     if (parsed.state !== 'failed') backUp()
 

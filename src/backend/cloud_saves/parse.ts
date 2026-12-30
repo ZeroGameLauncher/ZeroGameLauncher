@@ -1,7 +1,8 @@
 import type {
   CloudSyncCounts,
   CloudSyncReason,
-  CloudSyncState
+  CloudSyncState,
+  ExecResult
 } from 'common/types'
 
 interface ParsedSyncOutput {
@@ -125,4 +126,22 @@ export const parseLegendaryOutput = (
   if (localDate && localDate !== 'N/A') parsed.localDate = localDate
 
   return parsed
+}
+
+/**
+ * Reads the result of a sync. The output of a program which ended too early
+ * can look like success, it tells what it does before it is done.
+ */
+export function readSyncResult(
+  parse: typeof parseGogdlOutput,
+  { stdout, stderr, error, abort, exitCode }: ExecResult
+): ParsedSyncOutput {
+  const parsed = parse(stdout, stderr)
+  if (!error && !abort && !exitCode) return parsed
+  return {
+    ...parsed,
+    state: 'failed',
+    reason: parsed.reason ?? 'provider-error',
+    timestamp: undefined
+  }
 }
