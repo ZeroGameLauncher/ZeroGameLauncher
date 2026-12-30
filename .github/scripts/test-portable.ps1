@@ -1,6 +1,6 @@
 # Runs the packaged app the way a user would, from a copy that was "moved".
 # The parts don't depend on each other and run on different machines:
-# move, start, play, launch and update.
+# move, start, play, launch, stores and update.
 param([Parameter(Mandatory)][string]$App, [Parameter(Mandatory)][string]$Part)
 $ErrorActionPreference = 'Stop'
 
@@ -129,6 +129,71 @@ function WaitForInterface($what, $staysFor = 0) {
   $script:modes += "$what [$(GraphicsMode)]"
 }
 $modes = @()
+
+if ($Part -eq 'stores') {
+  # A stand-in for the program of Amazon Games: a download waits with 40 % until
+  # mode.txt says how it ends, and has another process like the real one
+  $fake = New-Item -ItemType Directory "$root\Games\fake"
+  $csc = "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe"
+  Set-Content "$fake\nile.cs" @'
+using System; using System.Diagnostics; using System.IO; using System.Linq; using System.Threading;
+class P {
+  static string here = AppDomain.CurrentDomain.BaseDirectory;
+  static string Mode() {
+    for (;;) try { return File.ReadAllText(here + "mode.txt").Trim(); } catch (IOException) { Thread.Sleep(50); }
+  }
+  static int Main(string[] args) {
+    if (args[0] == "worker") { Thread.Sleep(180000); return 0; }
+    string list = Environment.GetEnvironmentVariable("NILE_CONFIG_PATH") + @"\nile\installed.json";
+    string id = "amzn1.ci", games = here + @"..\amazon", folder = games + @"\CI Amazon";
+    if (args[0] == "list-updates") { Console.WriteLine("[]"); return 0; }
+    if (args.Contains("--info")) { Console.WriteLine("{\"download_size\": 209715200}"); return 0; }
+    if (!args.Contains(id)) return 0;
+    File.AppendAllText(here + "calls.txt", string.Join(" ", args) + "\r\n");
+    if (args[0] == "launch") { Process.Start(Path.GetFullPath(folder + @"\amazon game.exe")).WaitForExit(); return 0; }
+    if (args[0] == "uninstall") { Directory.Delete(folder, true); File.WriteAllText(list, "[]"); return 0; }
+
+    Directory.CreateDirectory(folder);
+    File.WriteAllText(folder + @"\part.txt", "");
+    Process worker = Process.Start(new ProcessStartInfo(here + "nile.exe", "worker") { UseShellExecute = false });
+    string mode;
+    while ((mode = Mode()) == "wait") {
+      Console.Error.WriteLine("INFO [PROGRESS]:\t = Progress: 40.00 80/200, Running for: 00:00:10, ETA: 00:00:20");
+      Console.Error.WriteLine("INFO [PROGRESS]:\t = Downloaded: 80.00 MiB, Written: 80.00 MiB");
+      Console.Error.WriteLine("INFO [PROGRESS]:\t  + Download\t- 12.50 MiB/s");
+      Console.Error.WriteLine("INFO [PROGRESS]:\t  + Disk\t- 30.25 MiB/s");
+      Thread.Sleep(500);
+    }
+    worker.Kill();
+    if (mode == "refused") { Console.Error.WriteLine("ERROR [CLI]:\t Not enough space"); return 0; }
+    if (mode == "network") { Console.Error.WriteLine("requests.exceptions.ConnectionError: Failed to resolve"); return 1; }
+    if (mode == "killed") Process.GetCurrentProcess().Kill();
+    File.Copy(here + "amazon game.exe", folder + @"\amazon game.exe", true);
+    Directory.CreateDirectory(folder + @"\Redist");
+    File.Copy(here + "setup.exe", folder + @"\Redist\setup.exe", true);
+    File.WriteAllText(folder + @"\fuel.json", @"{""PostInstall"": [{""Command"": ""Redist\\setup.exe"", ""Args"": [""/quiet"", ""a b""]}]}");
+    File.WriteAllText(list, "[{\"id\": \"" + id + "\", \"version\": \"" + args[0] + "\", \"size\": 5, \"path\": \"" + Path.GetFullPath(folder).Replace(@"\", @"\\") + "\"}]");
+    return 0;
+  }
+}
+'@
+  Set-Content "$fake\setup.cs" 'class P { static void Main(string[] args) { System.IO.File.AppendAllText(System.AppDomain.CurrentDomain.BaseDirectory + "ran.txt", string.Join("|", args) + ";"); } }'
+  Set-Content "$fake\game.cs" 'class P { static void Main() { System.Windows.Forms.Application.Run(new System.Windows.Forms.Form()); } }'
+  & $csc /nologo "/out:$fake\nile.exe" "$fake\nile.cs"
+  & $csc /nologo /target:winexe "/out:$fake\setup.exe" "$fake\setup.cs"
+  & $csc /nologo /target:winexe /reference:System.Windows.Forms.dll "/out:$fake\amazon game.exe" "$fake\game.cs"
+  foreach ($name in 'nile', 'setup', 'amazon game') { if (-not (Test-Path "$fake\$name.exe")) { Fail "$name.exe was not built" } }
+  $games = New-Item -ItemType Directory "$root\Games\amazon"
+  $folder = "$games\CI Amazon"
+  $config = "$data\heroic\nile_config\nile"
+  New-Item -ItemType Directory -Force $config, "$data\heroic\nile_store" | Out-Null
+  '[{"product":{"id":"amzn1.ci","title":"CI Amazon","productDetail":{"details":{}}}}]' | Set-Content "$config\library.json"
+  '[]' | Set-Content "$config\installed.json"
+  '{"user_id":"ci","name":"CI"}' | Set-Content "$config\current_user.json"
+  '{"userData":{"user_id":"ci","name":"CI"}}' | Set-Content "$data\heroic\nile_store\config.json"
+  @{ version = 'v0'; defaultSettings = @{ altNileBin = "$fake\nile.exe" } } | ConvertTo-Json | Set-Content "$data\config.json"
+  $config = "$data\stores\nile_config\nile"
+}
 
 if ($Part -notin 'move', 'update') {
   Start-Process $exe '--remote-debugging-port=9333'
@@ -577,6 +642,125 @@ class P {
   if ($crashes -ne '0') { Fail "Chromium counted $crashes graphics crashes`n$history" }
   if (@($accel | Sort-Object -Unique).Count -ne 1) { Fail "hardware acceleration changed while running`n$history" }
   Note 'notice' "ok  no graphics crashes counted after 7 launches`n$history"
+}
+
+if ($Part -eq 'stores') {
+  # What a call of the interface answers
+  function Ask($call) {
+    Invoke-Interface "window.ci = undefined; $call.then((value) => { window.ci = JSON.stringify(value ?? null) }); 0" | Out-Null
+    if (-not (WaitFor 30 { Invoke-Interface 'window.ci' })) { Fail "no answer: $call" }
+    Invoke-Interface 'window.ci' | ConvertFrom-Json
+  }
+  function Amazon { Ask "window.api.getGameInfo('amzn1.ci', 'nile')" }
+  function Queue { Ask 'window.api.getDMQueueInformation().then(({ elements, finished, state }) => ({ waiting: elements.length, state, last: finished.at(-1)?.status }))' }
+  function Mode($mode) { [IO.File]::WriteAllText("$fake\mode.txt", $mode) }
+  function Fakes { @(Get-Process nile -ErrorAction Ignore).Count }
+  # One for each download that runs
+  function Downloads { @(Get-CimInstance Win32_Process -Filter "Name='nile.exe'" | Where-Object CommandLine -Like '*worker').Count }
+  function StartInstall($what) {
+    Mode 'wait'
+    $path = "$games".Replace('\', '\\')
+    Invoke-Interface "window.api.getGameInfo('amzn1.ci', 'nile').then((gameInfo) => window.api.install({ appName: 'amzn1.ci', runner: 'nile', path: '$path', platformToInstall: 'Windows', gameInfo })); 0" | Out-Null
+    if (-not (WaitFor 60 { (Downloads) -eq 1 })) { Fail "the download did not start: $what" }
+  }
+  function CheckNotInstalled($what, $status) {
+    if (-not (WaitFor 30 { (Queue).waiting -eq 0 })) { Fail "the download stays in the list: $what" }
+    $last = (Queue).last
+    if ($status -and $last -ne $status) { Fail "the download ended with '$last': $what" }
+    if ((Amazon).is_installed) { Fail "the game counts as installed: $what" }
+    if (-not (WaitFor 10 { (Fakes) -eq 0 })) { Fail "the download still runs: $what" }
+    Note 'notice' "ok  not installed: $what"
+  }
+
+  if ((Amazon).title -ne 'CI Amazon' -or (Amazon).is_installed) { Fail 'the game of Amazon was not found' }
+
+  # Downloads that fail
+  foreach ($mode in 'refused', 'network', 'killed') {
+    StartInstall $mode
+    Mode $mode
+    CheckNotInstalled $mode 'error'
+  }
+
+  # Cancel ends all processes and removes what was downloaded
+  StartInstall 'canceled'
+  Invoke-Interface 'window.api.cancelDownload(true); 0' | Out-Null
+  CheckNotInstalled 'canceled'
+  if (-not (WaitFor 20 { -not (Test-Path $folder) })) { Fail 'the files of a canceled download were not removed' }
+
+  # Pause ends them too, and the download goes on later
+  Invoke-Interface 'window.api.onProgressUpdate((_, { progress }) => { window.percent = progress.percent }); 0' | Out-Null
+  StartInstall 'paused'
+  if (-not (WaitFor 10 { (Invoke-Interface 'window.percent') -eq 40 })) { Fail 'the progress of a download was not shown' }
+  Invoke-Interface 'window.api.pauseCurrentDownload(); 0' | Out-Null
+  if (-not (WaitFor 20 { (Fakes) -eq 0 })) { Fail 'a paused download still runs' }
+  $queue = Queue
+  if ($queue.state -ne 'paused' -or $queue.waiting -ne 1) { Fail "wrong state after a pause: $queue" }
+  Invoke-Interface 'window.api.resumeCurrentDownload(); 0' | Out-Null
+  if (-not (WaitFor 30 { (Downloads) -eq 1 })) { Fail 'a paused download did not go on' }
+  Note 'notice' 'ok  a download can be paused'
+
+  # Zero ends in the middle of it, like after a power cut. Next time it goes on.
+  Stop-Zero
+  Get-Process nile -ErrorAction Ignore | Stop-Process -Force
+  Start-Process $exe '--remote-debugging-port=9333'
+  WaitForInterface 'after the end in a download'
+  if (-not (WaitFor 30 { (Downloads) -eq 1 })) { Fail 'the download did not go on after a restart' }
+  Note 'notice' 'ok  a download goes on after a restart'
+
+  # It also ends well without the interface
+  Invoke-Interface 'window.api.minimizeWindow(); 0' | Out-Null
+  if (-not (WaitFor 25 { (Renderers) -eq 0 })) { Fail 'the minimized interface kept running during a download' }
+  Start-Sleep 3
+  Note 'notice' "ok  memory while minimized with a download: $(Memory)"
+  if ((Downloads) -ne 1) { Fail 'the download ended with the interface' }
+  Mode 'ok'
+  # The setup of the game has to run once, with its arguments
+  if (-not (WaitFor 60 { Test-Path "$folder\Redist\ran.txt" })) { Fail 'the setup of the game did not run' }
+  Start-Process $exe
+  WaitForInterface 'after a download without it'
+  # It was not there when the download ended, and has to show it anyway
+  if (-not (WaitFor 30 { (Amazon).is_installed })) { Fail 'a game installed without the interface is shown as not installed' }
+  if (-not (WaitFor 30 { (Queue).waiting -eq 0 })) { Fail 'the finished download stays in the list' }
+  if ((Queue).last -ne 'done') { Fail "the download ended with '$((Queue).last)'" }
+  $info = Amazon
+  if (-not $info.is_installed -or $info.install.version -ne 'install' -or $info.install.install_path -ne (Get-Item $folder).FullName) { Fail "wrong after the install: $($info.install | ConvertTo-Json -Compress)" }
+  $ran = Get-Content -Raw "$folder\Redist\ran.txt"
+  if ($ran.Trim() -ne '/quiet|a b;') { Fail "the setup of the game ran with: $ran" }
+  Note 'notice' 'ok  installed, with the setup of the game'
+
+  # An update that fails keeps the game, the next one works
+  foreach ($mode in 'network', 'ok') {
+    Mode $mode
+    Invoke-Interface "window.api.getGameInfo('amzn1.ci', 'nile').then((gameInfo) => window.api.updateGame({ appName: 'amzn1.ci', runner: 'nile', gameInfo })); 0" | Out-Null
+    $expected = if ($mode -eq 'ok') { 'done' } else { 'error' }
+    if (-not (WaitFor 40 { $now = Queue; $now.waiting -eq 0 -and $now.last -eq $expected })) { Fail "the update did not end with '$expected': $(Queue)" }
+    if (-not (Amazon).is_installed) { Fail "the game is gone after an update: $mode" }
+  }
+  if ((Get-Content -Raw "$config\installed.json") -notmatch '"version": "update"') { Fail 'the update did not run' }
+  Note 'notice' 'ok  updated'
+
+  # Play, once until the game ends and once until Stop
+  foreach ($end in 'closed', 'stopped') {
+    Invoke-Interface "window.api.launch({ appName: 'amzn1.ci', runner: 'nile' }); 0" | Out-Null
+    if (-not (WaitFor 60 { Get-Process 'amazon game' -ErrorAction Ignore })) { Fail "the game of Amazon did not start: $end" }
+    if (-not (WaitFor 25 { (Renderers) -eq 0 })) { Fail 'the interface runs next to the game of Amazon' }
+    if ($end -eq 'closed') { Get-Process 'amazon game' | Stop-Process }
+    else {
+      Start-Process $exe
+      WaitForInterface 'while the game of Amazon runs'
+      Invoke-Interface "window.api.kill('amzn1.ci', 'nile'); 0" | Out-Null
+      if (-not (WaitFor 20 { -not (Get-Process 'amazon game', nile -ErrorAction Ignore) })) { Fail 'the game of Amazon was not stopped' }
+    }
+    WaitForInterface "after the game of Amazon was $end" 3
+  }
+  Note 'notice' 'ok  the game of Amazon starts and can be stopped'
+
+  Invoke-Interface "window.api.uninstall('amzn1.ci', 'nile', false, false); 0" | Out-Null
+  if (-not (WaitFor 30 { -not (Test-Path $folder) -and -not (Amazon).is_installed })) { Fail 'the game of Amazon was not uninstalled' }
+  $commands = (Get-Content "$fake\calls.txt" | ForEach-Object { ($_ -split ' ')[0] }) -join ' '
+  $expected = 'install ' * 7 + 'update update launch launch uninstall'
+  if ($commands -ne $expected) { Fail "the program of the store was asked for: $commands" }
+  Note 'notice' 'ok  uninstalled'
 }
 
 Stop-Zero

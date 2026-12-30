@@ -190,7 +190,7 @@ jobs:
         windows:
           - { machine: windows-2025, system: Windows-x64 }
           - { machine: windows-11-arm, system: Windows-ARM64 }
-        part: [move, start, play, launch, update]
+        part: [move, start, play, launch, stores, update]
     steps:
       - uses: actions/checkout@v6
       - uses: actions/download-artifact@v7
