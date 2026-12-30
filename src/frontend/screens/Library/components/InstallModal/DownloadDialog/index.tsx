@@ -165,6 +165,9 @@ export default function DownloadDialog({
     SteamInstallLibrary[] | null
   >(null)
 
+  // Of the stopped download or chosen here. The libraries load more than once.
+  const wantedLibrary = useRef(previousProgress.folder)
+
   const [zoomFiles, setZoomFiles] = useState(NO_ZOOM_FILES)
   const [selectedZoomFiles, setSelectedZoomFiles] = useState<string[]>([])
   const [zoomFilesError, setZoomFilesError] = useState<string | null>(null)
@@ -463,6 +466,7 @@ export default function DownloadDialog({
       if (!libraries.length) return
       const configuredPath = installInfo?.game.path ?? ''
       const preselected =
+        libraries.find((lib) => lib.path === wantedLibrary.current)?.path ??
         libraries.find((lib) => configuredPath.startsWith(lib.path))?.path ??
         libraries.find((lib) => lib.source === 'windows')?.path ??
         libraries[0].path
@@ -741,7 +745,10 @@ export default function DownloadDialog({
           <SteamLibrarySelector
             libraries={steamLibraries}
             selectedPath={installPath}
-            onChange={setInstallPath}
+            onChange={(path) => {
+              wantedLibrary.current = path
+              setInstallPath(path)
+            }}
             emptyActions={steamEmptyActions}
           />
         )
