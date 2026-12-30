@@ -653,7 +653,11 @@ if ($Part -eq 'stores') {
   }
   function Amazon { Ask "window.api.getGameInfo('amzn1.ci', 'nile')" }
   function Queue { Ask 'window.api.getDMQueueInformation().then(({ elements, finished, state }) => ({ waiting: elements.length, state, last: finished.at(-1)?.status }))' }
-  function Mode($mode) { [IO.File]::WriteAllText("$fake\mode.txt", $mode) }
+  # The stand-in may be reading it at that moment
+  function Mode($mode) {
+    $isWritten = WaitFor 10 { try { [IO.File]::WriteAllText("$fake\mode.txt", $mode); $true } catch [IO.IOException] { $false } }
+    if (-not $isWritten) { Fail 'the stand-in of the store could not be told what to do' }
+  }
   function Fakes { @(Get-Process nile -ErrorAction Ignore).Count }
   # One for each download that runs
   function Downloads { @(Get-CimInstance Win32_Process -Filter "Name='nile.exe'" | Where-Object CommandLine -Like '*worker').Count }
