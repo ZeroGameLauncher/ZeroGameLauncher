@@ -1442,7 +1442,10 @@ export async function runWineCommand({
 }: WineCommandArgs): Promise<{
   stderr: string
   stdout: string
-  code?: number
+  /** `null` when it crashed */
+  code?: number | null
+  /** Only when it could not start, a failed program just has another `code` */
+  error?: string
 }> {
   const settings = gameSettings ?? GlobalConfig.get().getSettings()
   const { wineVersion, winePrefix } = settings
@@ -1480,7 +1483,7 @@ export async function runWineCommand({
   }
 
   if (!(await validWine(wineVersion))) {
-    return { stdout: '', stderr: 'Invalid wine' }
+    return { stdout: '', stderr: 'Invalid wine', error: 'Invalid wine' }
   }
 
   const env_vars: Record<string, string> = {
@@ -1511,7 +1514,7 @@ export async function runWineCommand({
 
   logDebug(['Running Wine command:', commandParts.join(' ')], LogPrefix.Backend)
 
-  return new Promise<{ stderr: string; stdout: string }>((res) => {
+  return new Promise((res) => {
     const wrappers = options?.wrappers || []
     let bin = runnerBin
 
@@ -1571,7 +1574,7 @@ export async function runWineCommand({
     child.on('error', (error) => {
       logError(['Could not start', bin, error], LogPrefix.Backend)
       // It may never close, and nobody should wait for that
-      res({ stdout: '', stderr: `${error}` })
+      res({ stdout: '', stderr: `${error}`, error: `${error}` })
     })
   })
 }

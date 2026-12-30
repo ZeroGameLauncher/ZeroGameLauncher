@@ -389,7 +389,8 @@ async function runMsiInstaller(ctx: InstallContext) {
     wait: true,
     protonVerb: 'run'
   })
-  if (result.code && result.code !== 0) {
+  if (result.error) throw new Error(result.error)
+  if (result.code !== 0) {
     throw new Error(`Wine msiexec exited with code ${result.code}`)
   }
 }
@@ -422,7 +423,8 @@ async function runWindowsInstaller(ctx: InstallContext) {
     wait: true,
     protonVerb: 'run'
   })
-  if (result.code && result.code !== 0) {
+  if (result.error) throw new Error(result.error)
+  if (result.code !== 0) {
     throw new Error(`Wine installer exited with code ${result.code}`)
   }
 

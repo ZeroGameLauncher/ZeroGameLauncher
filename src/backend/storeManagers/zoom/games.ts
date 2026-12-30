@@ -98,6 +98,16 @@ async function findFiles(folder: string, ending: string): Promise<string[]> {
   }
 }
 
+/** The code is `null` when the program crashed */
+const exitError = (code?: number | null) =>
+  code === 0 ? undefined : `exit code ${code}`
+
+/** Runs a program and tells its exit code as an error */
+async function runInstaller(...args: Parameters<typeof spawnAsync>) {
+  const { code, stdout, stderr } = await spawnAsync(...args)
+  return { stdout, stderr, error: exitError(code) }
+}
+
 const onlyLetters = (text: string) =>
   text.toLowerCase().replace(/[^a-z0-9]/g, '')
 
@@ -271,7 +281,7 @@ export default class ZoomGame implements Game {
     deleteAbortController(this.id)
 
     // Execute the selected game files in the order the API lists them
-    let installResult: ExecResult = { stdout: '', stderr: '' }
+    let installError: string | undefined
     let confFilesBefore: string[] = []
     let executable: string = ''
 
@@ -285,11 +295,11 @@ export default class ZoomGame implements Game {
 
           if (downloadPath.endsWith('.tar.xz')) {
             logInfo(`Extracting ${downloadPath}...`, LogPrefix.Zoom)
-            return spawnAsync('tar', ['-xf', downloadPath, '-C', installPath])
+            return runInstaller('tar', ['-xf', downloadPath, '-C', installPath])
           }
 
           await chmod(downloadPath, '755')
-          return spawnAsync(downloadPath, [], { cwd: installPath })
+          return runInstaller(downloadPath, [], { cwd: installPath })
         },
         (message) => logInfo(message, LogPrefix.Zoom)
       )
@@ -334,25 +344,18 @@ export default class ZoomGame implements Game {
 
         const installerArgs = ['/NORESTART', '/NOICONS', '/SP-']
         if (isWindows) {
-          const { code, stdout, stderr } = await startWindowsProcess(
-            installerPath,
-            [
-              ...installerArgs,
-              `/DIR=${installPath}`,
-              `/LOADINF=${infFilePath}`,
-              `/LOG=${join(downloadRoot, 'zoom_installer.log')}`
-            ]
-          )
-          installResult = {
-            stdout,
-            stderr,
-            error: code ? stderr || `exit code ${code}` : undefined
-          }
-          if (installResult.error) break
+          const { code, stderr } = await startWindowsProcess(installerPath, [
+            ...installerArgs,
+            `/DIR=${installPath}`,
+            `/LOADINF=${infFilePath}`,
+            `/LOG=${join(downloadRoot, 'zoom_installer.log')}`
+          ])
+          installError = code ? stderr || `exit code ${code}` : undefined
+          if (installError) break
           continue
         }
 
-        installResult = await runWineCommand({
+        const { code, error } = await runWineCommand({
           commandParts: [
             installerPath,
             ...installerArgs,
@@ -370,21 +373,15 @@ export default class ZoomGame implements Game {
           }
         })
 
-        if (installResult.error) {
-          break
-        }
+        installError = error ?? exitError(code)
+        if (installError) break
       }
     }
 
-    if (installResult.error) {
-      logError(
-        ['Installer execution failed:', installResult.error],
-        LogPrefix.Zoom
-      )
-      return {
-        status: 'error',
-        error: `Installer execution failed: ${installResult.error}`
-      }
+    if (installError) {
+      const error = `Installer execution failed: ${installError}`
+      logError(error, LogPrefix.Zoom)
+      return { status: 'error', error }
     }
 
     // After successful installation, we need to determine the actual executable path
