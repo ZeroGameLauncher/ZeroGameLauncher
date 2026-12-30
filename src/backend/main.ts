@@ -7,7 +7,6 @@ import { fetchLatestReleases } from './community_data'
 import { getControllerBatteries } from './utils/controller_battery'
 import {
   DiskSpaceData,
-  GameStatus,
   MoveGameOutcome,
   Runner,
   ToolArgs,
@@ -107,6 +106,7 @@ import {
 import { gameInfoStore } from 'backend/storeManagers/legendary/electronStores'
 import { launchEventCallback, runWineCommand, validWine } from './launcher'
 import { initQueue } from './downloadmanager/downloadqueue'
+import { sendGameStatuses } from './active_games'
 import {
   initOnlineMonitor,
   isOnline,
@@ -515,26 +515,13 @@ if (!gotTheLock) {
 
 addListener('notify', (event, args) => notify(args))
 
-// The interface starts again whenever a suspended window is shown, and has to
-// learn which games are running or being worked on
-const activeGames = new Map<string, GameStatus>()
-backendEvents.on('gameStatusUpdate', (status) => {
-  if (status.status === 'done' || status.status === 'error') {
-    activeGames.delete(status.appName)
-  } else {
-    activeGames.set(status.appName, status)
-  }
-})
-
 addListener('frontendReady', () => {
   onInterfaceReady()
   logInfo(
     ['Hardware acceleration:', app.getGPUFeatureStatus().gpu_compositing],
     LogPrefix.Backend
   )
-  for (const status of activeGames.values()) {
-    sendFrontendMessage('gameStatusUpdate', status)
-  }
+  sendGameStatuses()
 })
 
 addOneTimeListener('frontendReady', () => {

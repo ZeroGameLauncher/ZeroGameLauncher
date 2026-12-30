@@ -1,8 +1,15 @@
 import type { BrowserWindow } from 'electron'
 import { showBlackScreen } from '../black_screen'
-import { initWindowSuspend, releaseForGame } from '../window_suspend'
+import {
+  holdMessage,
+  initWindowSuspend,
+  isInterfaceEnded,
+  onInterfaceReady,
+  releaseForGame
+} from '../window_suspend'
 
 jest.mock('../black_screen', () => ({ showBlackScreen: jest.fn() }))
+jest.mock('../video_memory')
 jest.mock('../constants/environment', () => ({ isWindows: false }))
 
 function createWindow() {
@@ -63,4 +70,33 @@ it('minimizes and comes back behind a black screen', async () => {
   comeBack()
   await new Promise((resolve) => setTimeout(resolve))
   expect(steps).toEqual(['black, open', 'in front, taskbar', 'gone, open'])
+})
+
+it('keeps what the interface has to learn when it starts again', async () => {
+  const { window } = createWindow()
+  const send = jest.fn()
+  Object.assign(window.webContents, {
+    getURL: () => 'file:///index.html#/',
+    forcefullyCrashRenderer: jest.fn(),
+    once: (_event: string, handler: () => void) => handler(),
+    send
+  })
+  expect(holdMessage('refreshLibrary', ['nile'])).toBe(false)
+  const comeBack = await releaseForGame({})
+  expect(isInterfaceEnded()).toBe(true)
+
+  for (const runner of ['nile', 'nile', 'gog']) {
+    expect(holdMessage('refreshLibrary', [runner])).toBe(true)
+  }
+  expect(holdMessage('progressUpdate', [{}])).toBe(true)
+  Object.assign(window.webContents, { reload: jest.fn() })
+  comeBack()
+  expect(send).not.toHaveBeenCalled()
+
+  onInterfaceReady()
+  expect(isInterfaceEnded()).toBe(false)
+  expect(send.mock.calls).toEqual([
+    ['refreshLibrary', 'nile'],
+    ['refreshLibrary', 'gog']
+  ])
 })

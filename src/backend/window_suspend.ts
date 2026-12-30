@@ -16,7 +16,12 @@ import { limitTileMemory } from './video_memory'
 const SUSPEND_DELAY_MS = 10_000
 
 // Everything else is requested again by the interface when it starts
-const keptChannels = new Set(['showDialog', 'installGame', 'openScreen'])
+const keptChannels = new Set([
+  'showDialog',
+  'installGame',
+  'openScreen',
+  'refreshLibrary'
+])
 
 let window: BrowserWindow | null = null
 let timer: NodeJS.Timeout | undefined
@@ -29,6 +34,9 @@ const isHidden = () =>
   !!window &&
   !window.isDestroyed() &&
   (!window.isVisible() || window.isMinimized())
+
+/** It learns nothing until it starts again */
+export const isInterfaceEnded = () => suspended
 
 function schedule() {
   clearTimeout(timer)
@@ -168,7 +176,12 @@ export function initWindowSuspend(mainWindow: BrowserWindow) {
  */
 export function holdMessage(channel: string, args: unknown[]): boolean {
   if (!suspended) return false
-  if (keptChannels.has(channel)) keptMessages.push({ channel, args })
+  const isKept =
+    channel === 'refreshLibrary' &&
+    keptMessages.some(
+      (kept) => kept.channel === channel && kept.args[0] === args[0]
+    )
+  if (keptChannels.has(channel) && !isKept) keptMessages.push({ channel, args })
   return true
 }
 
