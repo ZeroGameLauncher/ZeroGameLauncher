@@ -1705,6 +1705,9 @@ export async function callRunner(
     bin = windowsHelper
   }
   let promise = new Promise<ExecResult>((res, rej) => {
+    // Stopped before it began
+    abortController.signal.throwIfAborted()
+
     // Ending only the process itself would leave the game or download it
     // started running. Registered before `spawn` adds its own listener, as the
     // children can't be found anymore once it is gone. Steam's commands may

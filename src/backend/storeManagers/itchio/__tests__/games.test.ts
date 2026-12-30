@@ -2,7 +2,16 @@ import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
 import { dirname, join } from 'path'
 
+import { addShortcuts } from 'backend/shortcuts/shortcuts'
+import { sendProgressUpdate } from 'backend/utils'
+import {
+  callAbortController,
+  endJob,
+  startJob
+} from 'backend/utils/aborthandler'
 import ItchioGame from '../games'
+import { getStrictInstallInfo } from '../library'
+import type { InstallArgs } from 'common/types'
 
 type Cave = { id: string; folder: string }
 type Params = { caveId?: string; path?: string }
@@ -10,6 +19,7 @@ type Params = { caveId?: string; path?: string }
 const appName = 'itchio-7'
 const mockGame: Record<string, unknown> & { install?: object } = {}
 const mockCalls: string[] = []
+let mockOnProgress: ((progress: object) => void) | undefined
 let mockCaves: Cave[] = []
 let mockLocations: string[] = []
 let mockScanWorks = true
@@ -55,13 +65,17 @@ jest.mock('../butlerd', () => ({
       mockCalls.push(`${method} ${params.caveId ?? ''}`.trim())
       return mockButler[method](params)
     },
-    on: () => () => undefined
+    on: (method: string, handler: (progress: object) => void) => {
+      if (method === 'Progress') mockOnProgress = handler
+      return () => (mockOnProgress = undefined)
+    }
   })
 }))
 jest.mock('../library', () => ({
   butlerdPlatformKey: () => 'windows',
   gameIdFromAppName: () => 7,
   getGameInfo: () => mockGame,
+  getStrictInstallInfo: jest.fn(),
   installState: (_: string, installed: boolean) => {
     mockGame['is_installed'] = installed
   }
@@ -69,15 +83,16 @@ jest.mock('../library', () => ({
 jest.mock('../screenshots', () => ({}))
 jest.mock('backend/ipc', () => ({ sendFrontendMessage: () => true }))
 jest.mock('backend/main_window', () => ({}))
-jest.mock('backend/utils', () => ({ sendProgressUpdate: () => undefined }))
+jest.mock('backend/utils', () => ({ sendProgressUpdate: jest.fn() }))
 jest.mock('backend/shortcuts/shortcuts', () => ({
-  addShortcuts: async () => undefined,
+  addShortcuts: jest.fn(),
   removeShortcuts: async () => undefined
 }))
 jest.mock('backend/shortcuts/nonesteamgame/nonesteamgame', () => ({
   removeNonSteamGame: async () => true
 }))
 jest.mock('backend/storeManagers/storeManagerCommon/games', () => ({
+  missingGameInfo: () => ({}),
   execFailure: (error: string) => ({ stdout: '', stderr: error, error }),
   isNativePlatform: () => true
 }))
@@ -163,5 +178,156 @@ describe('itch.io games after a move', () => {
 
     expect(mockCalls).toContain('Install.Queue old')
     expect(mockLocations).toEqual([])
+  })
+})
+
+describe('itch.io downloads', () => {
+  let root: string
+  const wrapper = () => join(root, 'Game')
+  const folder = () => join(wrapper(), 'game-7')
+  const before = { ...mockButler }
+  const args = () =>
+    ({ path: root, platformToInstall: 'Windows' }) as InstallArgs
+  const game = new ItchioGame(appName)
+
+  /** butler has the files ready and knows the cave */
+  const perform = () => {
+    mkdirSync(folder(), { recursive: true })
+    writeFileSync(join(folder(), 'game.exe'), '')
+    mockCaves = [{ id: 'cave', folder: folder() }]
+    return {}
+  }
+
+  beforeEach(() => {
+    root = mkdtempSync(join(tmpdir(), 'zero-itchio-'))
+    mockCalls.length = 0
+    mockCaves = []
+    mockLocations = []
+    for (const key of Object.keys(mockGame)) delete mockGame[key]
+    Object.assign(mockGame, {
+      app_name: appName,
+      title: 'Game',
+      is_installed: false,
+      install: {}
+    })
+    jest.mocked(getStrictInstallInfo).mockResolvedValue({
+      game: { id: 7 },
+      upload: { id: 1, size: 5, platforms: { windows: '386' } },
+      manifest: { disk_size: 5, download_size: 5 }
+    } as never)
+    Object.assign(mockButler, {
+      'Install.Queue': () => ({
+        id: 'queued',
+        caveId: 'cave',
+        installFolder: folder(),
+        stagingFolder: join(root, 'staging')
+      }),
+      'Install.Perform': perform,
+      'Install.Cancel': () => ({ didCancel: true })
+    })
+  })
+  afterEach(() => {
+    Object.assign(mockButler, before)
+    rmSync(root, { recursive: true, force: true })
+  })
+
+  it('installs into a folder with the name of the game', async () => {
+    mockButler['Install.Perform'] = () => {
+      mockOnProgress!({ progress: 0.5, eta: 61, bps: 3 * 1024 ** 2 })
+      return perform()
+    }
+
+    expect(await game.install(args())).toEqual({ status: 'done' })
+
+    expect(mockLocations).toEqual([wrapper()])
+    expect(mockGame).toMatchObject({
+      is_installed: true,
+      caveId: 'cave',
+      install: {
+        install_path: folder(),
+        platform: 'windows',
+        executable: join(folder(), 'game.exe')
+      }
+    })
+    expect(addShortcuts).toHaveBeenCalledTimes(1)
+    expect(sendProgressUpdate).toHaveBeenCalledWith({
+      appName,
+      runner: 'itchio',
+      status: 'installing',
+      progress: {
+        percent: 50,
+        bytes: undefined,
+        eta: '00:01:01',
+        downSpeed: 3
+      }
+    })
+    expect(mockOnProgress).toBeUndefined()
+  })
+
+  it.each(['Install.Queue', 'Install.Perform'])(
+    'reports an error of %s and leaves nothing behind',
+    async (method) => {
+      mockButler[method] = () => {
+        throw new Error('no space left on device')
+      }
+      expect(await game.install(args())).toEqual({
+        status: 'error',
+        error: 'no space left on device'
+      })
+      expect(mockGame['is_installed']).toBe(false)
+      expect(existsSync(wrapper())).toBe(false)
+      expect(addShortcuts).not.toHaveBeenCalled()
+    }
+  )
+
+  it('needs an upload for the system', async () => {
+    jest.mocked(getStrictInstallInfo).mockResolvedValue(undefined)
+    expect((await game.install(args())).error).toMatch(/no Windows upload/)
+    expect(mockCalls).toEqual([])
+  })
+
+  it('cancels a running download', async () => {
+    let end: (error: Error) => void
+    mockButler['Install.Perform'] = async () =>
+      new Promise((_, reject) => {
+        end = reject
+        callAbortController(appName)
+      })
+    mockButler['Install.Cancel'] = () => {
+      end(new Error('butlerd error 499: operation cancelled'))
+      return {}
+    }
+    expect(await game.install(args())).toEqual({ status: 'abort' })
+    expect(mockCalls).toContain('Install.Cancel')
+    expect(mockGame['is_installed']).toBe(false)
+    expect(existsSync(wrapper())).toBe(false)
+  })
+
+  it('downloads nothing when it was canceled before', async () => {
+    startJob(appName)
+    mockButler['Install.Locations.List'] = () => {
+      callAbortController(appName)
+      return { installLocations: [] }
+    }
+    const result = await game.install(args())
+    endJob(appName)
+
+    expect(result).toEqual({ status: 'abort' })
+    expect(mockCalls).not.toContain('Install.Queue')
+    expect(existsSync(wrapper())).toBe(false)
+  })
+
+  it.each([
+    ['update', async () => game.update()],
+    ['repair', async () => game.repair()]
+  ])('a failed %s keeps the game', async (_name, run) => {
+    perform()
+    const install = { install_path: folder(), platform: 'windows' }
+    Object.assign(mockGame, { is_installed: true, caveId: 'cave', install })
+    mockButler['Install.Perform'] = () => {
+      throw new Error('offline')
+    }
+    expect((await run()).error).toBe('offline')
+    expect(mockGame).toMatchObject({ is_installed: true, install })
   })
 })

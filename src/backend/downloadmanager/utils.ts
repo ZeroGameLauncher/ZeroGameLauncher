@@ -5,6 +5,7 @@ import { DMStatus, InstallParams } from 'common/types'
 import i18next from 'i18next'
 import { notify, showDialogBoxModalAuto } from '../dialog'
 import { isOnline } from '../online_monitor'
+import { endJob, startJob } from '../utils/aborthandler'
 import { join } from 'path'
 import { rmSync } from 'graceful-fs'
 import { gogdlConfigPath } from 'backend/storeManagers/gog/constants'
@@ -66,6 +67,7 @@ async function runQueueElement(
     )
 
   let aborted = false
+  const stop = startJob(appName)
   try {
     // With an old manifest the installation ends as soon as it's started
     if (isInstall && runner === 'gog') {
@@ -93,14 +95,19 @@ async function runQueueElement(
           dependencies: params.dependencies
         })
 
-    aborted = result.status === 'abort'
+    aborted =
+      result.status === 'abort' || (stop.aborted && result.status !== 'done')
+    if (aborted) return { status: 'abort' }
     if (result.status === 'error') logFailure(result.error ?? '')
 
     return { status: result.status }
   } catch (error) {
+    aborted = stop.aborted
+    if (aborted) return { status: 'abort' }
     logFailure(`${error}`)
     return { status: 'error' }
   } finally {
+    endJob(appName)
     // An abort is not a finish: pause keeps the element in the queue and
     // cancel reports through removeFromQueue.
     if (!aborted) sendGameStatusUpdate({ appName, runner, status: 'done' })

@@ -819,6 +819,7 @@ export default class ItchioGame implements Game {
     )
     const { signal } = createAbortController(this.appName)
     try {
+      signal.throwIfAborted()
       const queued = await client.call<InstallQueueResult>(
         'Install.Queue',
         params

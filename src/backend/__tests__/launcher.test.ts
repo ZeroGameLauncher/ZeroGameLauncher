@@ -4,6 +4,10 @@ import {
   getRunnerCallWithoutCredentials
 } from '../launcher'
 import { LogPrefix } from '../logger'
+import { existsSync, rmSync } from 'fs'
+import { tmpdir } from 'os'
+import { join } from 'path'
+import { callAbortController, endJob, startJob } from '../utils/aborthandler'
 
 jest.mock('../logger', () => ({
   ...jest.requireActual<typeof import('../logger')>('../logger'),
@@ -30,6 +34,23 @@ describe('callRunner', () => {
     expect(game.stdout).toBe('[-name][][-x]')
     const other = await callRunner(command, runner, {})
     expect(other.stdout).toBe('[-name][-x]')
+  })
+
+  unixIt('starts nothing for a job which was stopped', async () => {
+    const runner = { name: 'gog' as const, logPrefix: LogPrefix.Gog, bin: 'sh' }
+    const file = join(tmpdir(), `zero-stopped-${process.pid}`)
+    const run = async () =>
+      callRunner(['-c', `touch '${file}'`], runner, { abortId: 'game' })
+    startJob('game')
+    callAbortController('game')
+
+    expect(await run()).toMatchObject({ abort: true })
+    expect(existsSync(file)).toBe(false)
+
+    endJob('game')
+    expect((await run()).exitCode).toBe(0)
+    expect(existsSync(file)).toBe(true)
+    rmSync(file)
   })
 
   unixIt('ends downloads but no games when Zero quits', async () => {

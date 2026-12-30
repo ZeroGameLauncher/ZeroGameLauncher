@@ -24,9 +24,6 @@ jest.mock('../../dialog', () => ({
   notify: jest.fn(),
   showDialogBoxModalAuto: jest.fn()
 }))
-jest.mock('backend/utils/aborthandler', () => ({
-  callAbortController: jest.fn()
-}))
 jest.mock('backend/storeManagers/gog/redist', () => ({
   createRedistDMQueueElement: jest.fn(),
   isRedistNeeded: () => true
