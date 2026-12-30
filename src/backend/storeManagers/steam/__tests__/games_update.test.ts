@@ -1,6 +1,8 @@
 import SteamGame from '../games'
 import { libraryManagerMap } from '../..'
 import { getSteamBacklogEntry } from '../backlog'
+import { removeShortcuts } from 'backend/shortcuts/shortcuts'
+import { runAureliaCommand } from '../aurelia'
 import type { ExecResult, InstallArgs } from 'common/types'
 
 const denied =
@@ -9,6 +11,10 @@ const denied =
 jest.mock('backend/logger')
 jest.mock('backend/shortcuts/shortcuts')
 jest.mock('../backlog')
+jest.mock('../aurelia', () => {
+  const actual = jest.requireActual<typeof import('../aurelia')>('../aurelia')
+  return { ...actual, runAureliaCommand: jest.fn() }
+})
 jest.mock('backend/config', () => ({
   GlobalConfig: { get: () => ({ getSettings: () => ({}) }) }
 }))
@@ -122,5 +128,70 @@ describe('Steam downloads', () => {
     expect((await game.importGame('/x')).error).toBe('corrupt')
     answer({ abort: true })
     expect(await game.repair()).toMatchObject({ abort: true })
+  })
+
+  it.each([
+    [undefined, 'move 10 /new --json'],
+    [{ restartSteam: true }, 'move 10 /new --restart-steam --json'],
+    [{ unify: 'source' as never }, 'move 10 /new --unify=source --json']
+  ])('moves with %j', async (options, command) => {
+    answer({ stdout: '{"status":"moved"}' })
+    expect(await game.moveInstall('/new', options)).toEqual({ status: 'done' })
+    expect(commands.map((parts) => parts.join(' '))).toEqual([command])
+    expect(steam.refresh).toHaveBeenCalledTimes(1)
+  })
+
+  it('passes on the warnings of a move', async () => {
+    answer({ stdout: '{"status":"moved","warnings":["prefix stays"]}' })
+    expect(await game.moveInstall('/new')).toEqual({
+      status: 'done',
+      warnings: ['prefix stays']
+    })
+  })
+
+  it('tells when a move failed or has no library', async () => {
+    answer({ stdout: '{"error":"disk full"}' })
+    expect(await game.moveInstall('/new')).toEqual({
+      status: 'error',
+      error: 'disk full'
+    })
+    expect((await game.moveInstall('')).status).toBe('error')
+    expect(commands).toHaveLength(1)
+    expect(steam.refresh).not.toHaveBeenCalled()
+  })
+
+  describe('uninstall', () => {
+    const uninstall = async (result: Partial<ExecResult>, prefix = false) => {
+      jest
+        .mocked(runAureliaCommand)
+        .mockResolvedValue({ stdout: '', stderr: '', ...result })
+      return game.uninstall({ shouldRemovePrefix: prefix })
+    }
+    let markUninstalled: jest.SpyInstance
+    beforeEach(() => {
+      markUninstalled = jest.spyOn(steam, 'markUninstalled').mockReturnValue()
+    })
+
+    it.each([
+      [false, 'uninstall 10 --restart-steam --json'],
+      [true, 'uninstall 10 --delete-prefix --restart-steam --json']
+    ])('removes the game, its prefix: %s', async (prefix, command) => {
+      await uninstall({ stdout: '{"status":"uninstalled"}' }, prefix)
+      expect(
+        jest.mocked(runAureliaCommand).mock.calls.map(([p]) => p.join(' '))
+      ).toEqual([command])
+      expect(markUninstalled).toHaveBeenCalledWith('10')
+      expect(removeShortcuts).toHaveBeenCalledTimes(1)
+    })
+
+    it.each<[string, Partial<ExecResult>]>([
+      ['an error', { stdout: '{"error":"in use"}' }],
+      ['no answer', { exitCode: 1 }],
+      ['a stop', { abort: true }]
+    ])('keeps the game after %s', async (_name, result) => {
+      await expect(uninstall(result)).rejects.toThrow()
+      expect(markUninstalled).not.toHaveBeenCalled()
+      expect(removeShortcuts).not.toHaveBeenCalled()
+    })
   })
 })
