@@ -78,7 +78,16 @@ describe('EditGame', () => {
           title: 'My game',
           art_square: 'new',
           art_cover: 'https://example.com/wide.png',
-          install: { executable: '/games/game', platform }
+          // Only what the platform uses
+          ...(platform === 'Browser'
+            ? {
+                browserUrl: 'https://example.com',
+                install: { executable: '', platform }
+              }
+            : {
+                browserUrl: undefined,
+                install: { executable: '/games/game', platform }
+              })
         })
       )
     }

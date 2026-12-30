@@ -148,6 +148,7 @@ export default function SideloadDialog({
   const { platform, showDialogModal } = useContext(ContextProvider)
 
   const appPlatform = gameInfo.install?.platform || platformToInstall
+  const isPage = appPlatform === 'Browser'
   const activePresetId = preset?.id
   const presetText = preset ? getSideloadPresetText(t, preset) : undefined
 
@@ -273,8 +274,9 @@ export default function SideloadDialog({
 
     installSubmitted.current = true
     setAddingApp(true)
-    // Paths copied in Windows have quotes around them
-    const target = selectedExe.trim().replace(/^"(.*)"$/, '$1')
+    // What was entered for another platform is left out, a page would open
+    // instead of the program. Paths copied in Windows have quotes around them.
+    const target = isPage ? '' : selectedExe.trim().replace(/^"(.*)"$/, '$1')
     window.api.addNewApp({
       runner: 'sideload',
       app_name,
@@ -288,7 +290,7 @@ export default function SideloadDialog({
       is_installed: true,
       art_square: imageUrl || heroUrl || fallbackImage,
       canRunOffline: true,
-      browserUrl: gameUrl,
+      browserUrl: isPage ? gameUrl : undefined,
       customUserAgent,
       launchFullScreen,
       presetId: preset?.id
@@ -685,7 +687,7 @@ export default function SideloadDialog({
     flowSteps[activeStep] !== 'install' ||
     (preset?.kind === 'launcher' && presetPhase === 'done')
 
-  const noAppEntryPoint = appPlatform === 'Browser' ? !gameUrl : !selectedExe
+  const noAppEntryPoint = isPage ? !gameUrl : !selectedExe
 
   const lastStep = lastStepIndex === activeStep
 
