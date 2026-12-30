@@ -12,6 +12,14 @@ jest.mock('../black_screen', () => ({ showBlackScreen: jest.fn() }))
 jest.mock('../video_memory')
 jest.mock('../constants/environment', () => ({ isWindows: false }))
 
+// What waits for the interface to end would go on after the last test
+beforeEach(() => {
+  jest.useFakeTimers()
+})
+afterEach(() => {
+  jest.useRealTimers()
+})
+
 function createWindow() {
   let state = 'open'
   const change = (to: string) => () => {
@@ -68,7 +76,7 @@ it('minimizes and comes back behind a black screen', async () => {
   const comeBack = await releaseForGame({ isBlack: true })
   expect(state()).toBe('taskbar')
   comeBack()
-  await new Promise((resolve) => setTimeout(resolve))
+  await jest.advanceTimersByTimeAsync(0)
   expect(steps).toEqual(['black, open', 'in front, taskbar', 'gone, open'])
 })
 

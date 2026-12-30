@@ -33,9 +33,8 @@ export default function GOGModifyInstallModal({
   const isLinux = gameInfo.install.platform === 'linux'
   const [gameInstallInfo, setGameInstallInfo] = useState<InstallInfo | null>()
 
-  const [installLanguage, setInstallLanguage] = useState<string>(
-    gameInfo.install.language ?? 'en-US'
-  )
+  const installedLanguage = gameInfo.install.language ?? 'en-US'
+  const [installLanguage, setInstallLanguage] = useState(installedLanguage)
 
   const [branch, setBranch] = useState<string | undefined>(
     gameInfo.install.branch
@@ -47,7 +46,9 @@ export default function GOGModifyInstallModal({
     gameInfo.install.pinnedVersion ? gameInfo.install.buildId : undefined
   )
 
-  const [installedDlcs, setInstalledDlcs] = useState<string[]>([])
+  const [installedDlcs, setInstalledDlcs] = useState<string[]>(
+    gameInfo.install.installedDLCs || []
+  )
 
   const [detectedMods, setDetectedMods] = useState<string[]>([])
   const [draggedMod, setDraggedMod] = useState<string>()
@@ -72,7 +73,7 @@ export default function GOGModifyInstallModal({
     const gameBuild = selectedBuild || builds[0]?.build_id
     const versionPinned = !!selectedBuild
     const buildModified = !!gameBuild && gameBuild !== gameInfo.install.buildId
-    const languageModified = installLanguage !== gameInfo.install.language
+    const languageModified = installLanguage !== installedLanguage
     const branchModified = branch !== gameInfo.install.branch
 
     const dlcModified =
@@ -142,7 +143,6 @@ export default function GOGModifyInstallModal({
       }
       const { languages } = info.manifest
       setGameInstallInfo(info)
-      setInstalledDlcs(gameInfo.install.installedDLCs || [])
       if (languages && !languages.includes(installLanguage)) {
         setInstallLanguage(
           getPreferredInstallLanguage(languages, i18n.languages)
