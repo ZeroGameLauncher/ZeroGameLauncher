@@ -54,7 +54,7 @@ export default class CacheStore<ValueType, KeyType extends string = string> {
         age > this.lifespan * 60_000 &&
         this.invalidateCheck(this.store.get(key) as ValueType)
       ) {
-        this.delete(key)
+        // It stays in the file, which would be written once more otherwise
         return fallback
       }
     }
@@ -72,7 +72,7 @@ export default class CacheStore<ValueType, KeyType extends string = string> {
 
   public delete(key: KeyType) {
     this.store.delete(key)
-    this.store.delete(`__timestamp.${key}`)
+    if (this.lifespan) this.store.delete(`__timestamp.${key}`)
   }
 
   public clear = () => this.store.clear()

@@ -59,8 +59,12 @@ export function parseGiveaway(giveaway: Giveaway): FreeGame[] {
   ]
 }
 
+const storeLinks = new Map<string, string>()
+
 /** The links lead to the store through the site of the list */
 async function withStoreLink(game: FreeGame): Promise<FreeGame> {
+  const known = storeLinks.get(game.url)
+  if (known) return { ...game, url: known }
   try {
     const { headers } = await axios.head(game.url, {
       ...requestOptions(),
@@ -68,7 +72,9 @@ async function withStoreLink(game: FreeGame): Promise<FreeGame> {
       validateStatus: () => true
     })
     const url = `${headers.location}`
-    return url.startsWith('https://') ? { ...game, url } : game
+    if (!url.startsWith('https://')) return game
+    storeLinks.set(game.url, url)
+    return { ...game, url }
   } catch {
     return game
   }

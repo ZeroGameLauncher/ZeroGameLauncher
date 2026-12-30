@@ -74,6 +74,24 @@ describe('parseGiveaway', () => {
   })
 })
 
+it('asks for the link to the store until it is known', async () => {
+  const time = jest.spyOn(Date, 'now')
+  jest.spyOn(axios, 'get').mockResolvedValue({ data: [giveaway] })
+  const head = jest.spyOn(axios, 'head').mockRejectedValueOnce(new Error('x'))
+  const link = async (now: number) => {
+    time.mockReturnValue(now)
+    return (await getFreeGames('game', true)).games[0].url
+  }
+  const start = Date.UTC(2026, 11, 30, 12)
+  const day = 24 * 60 * 60_000
+  expect(await link(start)).toBe(giveaway.open_giveaway_url)
+  const location = 'https://store.epicgames.com/p/courier'
+  head.mockResolvedValue({ headers: { location } })
+  expect(await link(start + day)).toBe(location)
+  expect(await link(start + 2 * day)).toBe(location)
+  expect(head).toHaveBeenCalledTimes(2)
+})
+
 describe('getFreeGames', () => {
   const MINUTE = 60_000
   let now = Date.UTC(2026, 11, 30, 12)

@@ -39,12 +39,23 @@ describe('backend/cache.ts', () => {
     expect(testStore.get('foo')).toBe('bar')
   })
 
-  test('Invalid value is cleared', () => {
+  test('Invalid value is not used, and only written over', () => {
     const eight_hours_ago = new Date(now).setHours(now.getHours() - 8)
     jest.setSystemTime(eight_hours_ago)
     testStore.set('foo', 'bar')
     jest.setSystemTime(now)
+    const remove = jest.spyOn(CachedStore.prototype, 'delete')
     expect(testStore.get('foo')).toBe(undefined)
+    expect(testStore.get('foo', 'fallback')).toBe('fallback')
+    expect(remove).not.toHaveBeenCalled()
+    remove.mockRestore()
+    testStore.set('foo', 'new')
+    expect(testStore.get('foo')).toBe('new')
+  })
+
+  test('Value and timestamp are deleted', () => {
+    testStore.set('foo', 'bar')
+    testStore.delete('foo')
     expect(internalStore.has('foo')).toBe(false)
     expect(internalStore.has('__timestamp.foo')).toBe(false)
   })
