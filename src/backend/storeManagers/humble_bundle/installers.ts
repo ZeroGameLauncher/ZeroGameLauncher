@@ -373,26 +373,13 @@ async function runMsiInstaller(ctx: InstallContext) {
     return runOnWindows('msiexec', args)
   }
 
-  if (!ctx.gameSettings) {
-    throw new Error('Wine settings missing for .msi install')
-  }
-
-  const result = await runWineCommand({
-    gameSettings: ctx.gameSettings,
-    commandParts: [
-      'msiexec',
-      '/i',
-      toWineZPath(ctx.archivePath),
-      '/passive',
-      '/norestart'
-    ],
-    wait: true,
-    protonVerb: 'run'
-  })
-  if (result.error) throw new Error(result.error)
-  if (result.code !== 0) {
-    throw new Error(`Wine msiexec exited with code ${result.code}`)
-  }
+  return runWithWine(ctx, [
+    'msiexec',
+    '/i',
+    toWineZPath(ctx.archivePath),
+    '/passive',
+    '/norestart'
+  ])
 }
 
 async function runWindowsInstaller(ctx: InstallContext) {
@@ -403,9 +390,17 @@ async function runWindowsInstaller(ctx: InstallContext) {
     ])
   }
 
-  if (!ctx.gameSettings) {
-    throw new Error('Wine settings missing for .exe install')
-  }
+  return runWithWine(ctx, [
+    ctx.archivePath,
+    '/SILENT',
+    `/DIR=${toWineZPath(ctx.installPath)}`,
+    '/NOICONS'
+  ])
+}
+
+/** Runs an installer, and moves the game if it went into another folder */
+async function runWithWine(ctx: InstallContext, commandParts: string[]) {
+  if (!ctx.gameSettings) throw new Error('Wine settings missing')
 
   const driveCPath = wineDriveCPath(ctx.gameSettings)
   const beforeSnapshot = driveCPath
@@ -414,12 +409,7 @@ async function runWindowsInstaller(ctx: InstallContext) {
 
   const result = await runWineCommand({
     gameSettings: ctx.gameSettings,
-    commandParts: [
-      ctx.archivePath,
-      '/SILENT',
-      `/DIR=${toWineZPath(ctx.installPath)}`,
-      '/NOICONS'
-    ],
+    commandParts,
     wait: true,
     protonVerb: 'run'
   })
@@ -446,14 +436,14 @@ async function runWindowsInstaller(ctx: InstallContext) {
   )
   if (!candidate) {
     throw new Error(
-      `Installer for ${ctx.appName} ignored /DIR= and Zero could not identify ` +
-        `the game folder automatically.`
+      `Installer for ${ctx.appName} used another folder and Zero could not ` +
+        `identify it automatically.`
     )
   }
 
   logWarning(
     [
-      `Installer ignored /DIR= for ${ctx.appName}; game landed at ${candidate},`,
+      `Installer used another folder for ${ctx.appName}: ${candidate},`,
       `moving to ${ctx.installPath}`
     ],
     LogPrefix.HumbleBundle

@@ -83,7 +83,10 @@ jest.mock('../library', () => ({
 jest.mock('../screenshots', () => ({}))
 jest.mock('backend/ipc', () => ({ sendFrontendMessage: () => true }))
 jest.mock('backend/main_window', () => ({}))
-jest.mock('backend/utils', () => ({ sendProgressUpdate: jest.fn() }))
+jest.mock('backend/utils', () => ({
+  sendProgressUpdate: jest.fn(),
+  getPathDiskSize: async () => 5
+}))
 jest.mock('backend/shortcuts/shortcuts', () => ({
   addShortcuts: jest.fn(),
   removeShortcuts: async () => undefined
@@ -203,6 +206,7 @@ describe('itch.io downloads', () => {
     mockCalls.length = 0
     mockCaves = []
     mockLocations = []
+    mockScanWorks = true
     for (const key of Object.keys(mockGame)) delete mockGame[key]
     Object.assign(mockGame, {
       app_name: appName,
@@ -329,5 +333,75 @@ describe('itch.io downloads', () => {
     }
     expect((await run()).error).toBe('offline')
     expect(mockGame).toMatchObject({ is_installed: true, install })
+  })
+
+  it('takes the files butler has already', async () => {
+    perform()
+    expect(await game.install(args())).toEqual({ status: 'done' })
+    expect(mockCalls).not.toContain('Install.Queue')
+    expect(mockGame).toMatchObject({
+      is_installed: true,
+      install: { install_path: folder() }
+    })
+  })
+
+  it('downloads again if the files of butler are gone', async () => {
+    mockCaves = [{ id: 'stale', folder: join(root, 'gone') }]
+    expect(await game.install(args())).toEqual({ status: 'done' })
+    expect(mockCalls).toContain('Uninstall.Perform stale')
+    expect(mockCalls).toContain('Install.Queue')
+  })
+
+  it('takes another folder if there is one with the name', async () => {
+    mkdirSync(wrapper())
+    writeFileSync(join(wrapper(), 'save'), '')
+    await game.install(args())
+    expect(mockLocations).toEqual([`${wrapper()} (2)`])
+  })
+
+  describe('import', () => {
+    const imported = () => join(root, 'mine', 'game-7')
+    const run = async () => game.importGame(imported(), 'Windows')
+    const addGame = () => {
+      mkdirSync(join(imported(), '.itch'), { recursive: true })
+      writeFileSync(join(imported(), 'game.exe'), '')
+    }
+
+    it('needs the folder', async () => {
+      expect((await run()).error).toMatch(/Path does not exist/)
+      expect(mockGame['is_installed']).toBe(false)
+    })
+
+    it('works without butler and connection', async () => {
+      addGame()
+      jest.mocked(getStrictInstallInfo).mockRejectedValue(new Error('offline'))
+      expect((await run()).error).toBeUndefined()
+      expect(mockCalls).toEqual([])
+      expect(mockGame).toMatchObject({
+        is_installed: true,
+        install: {
+          install_path: imported(),
+          executable: join(imported(), 'game.exe')
+        }
+      })
+      expect(mockGame['caveId']).toBeUndefined()
+      expect(addShortcuts).toHaveBeenCalledTimes(1)
+    })
+
+    it.each([
+      ['found', 'new'],
+      ['not found', undefined]
+    ])('of a folder of the itch app which is %s', async (_name, caveId) => {
+      addGame()
+      writeFileSync(join(imported(), '.itch', 'receipt.json.gz'), '')
+      mockScanWorks = !!caveId
+      expect((await run()).error).toBeUndefined()
+      expect(mockLocations).toEqual([join(root, 'mine')])
+      expect(mockGame).toMatchObject({
+        is_installed: true,
+        install: { install_path: imported() }
+      })
+      expect(mockGame['caveId']).toBe(caveId)
+    })
   })
 })

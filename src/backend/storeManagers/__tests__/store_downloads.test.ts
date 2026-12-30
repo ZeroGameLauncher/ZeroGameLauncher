@@ -28,6 +28,7 @@ import {
   readFileSync,
   readdirSync,
   rmSync,
+  statSync,
   writeFileSync
 } from 'fs'
 import { createServer, type RequestListener, type Server } from 'http'
@@ -58,14 +59,21 @@ let requests: string[]
 const url = (path: string) =>
   `http://127.0.0.1:${(server.address() as AddressInfo).port}/${path}`
 
-/** An archive with these files */
-function archive(files: Record<string, string | Buffer>): Buffer {
+/** An archive with these files, `args` packs the folder `.` into the target */
+function archive(
+  files: Record<string, string | Buffer>,
+  ending = 'tar.xz',
+  [program, ...args] = ['tar', '-cJf']
+): Buffer {
   const source = mkdtempSync(join(folder, 'source-'))
   for (const [name, content] of Object.entries(files)) {
     writeFileSync(join(source, name), content, { mode: 0o755 })
   }
-  const target = `${source}.tar.xz`
-  execFileSync('tar', ['-cJf', target, '-C', source, '.'])
+  const target = `${source}.${ending}`
+  execFileSync(program, [...args, target, '.'], {
+    cwd: source,
+    stdio: 'ignore'
+  })
   return readFileSync(target)
 }
 
@@ -318,6 +326,22 @@ describe('zoom', () => {
     expect(installed()).toBeUndefined()
   })
 
+  test('stops after the first installer that fails', async () => {
+    const game = prepare('one.exe', 'two.exe')
+    answer = send('installer')
+    fakeWine(
+      `echo run >> '${folder}/runs'; touch '${folder}/My Game/mygame.exe'; exit 5`
+    )
+    expect((await game.install(args('windows'))).status).toBe('error')
+    expect(readFileSync(join(folder, 'runs'), 'utf-8')).toBe('run\n')
+
+    fakeWine(
+      `echo run >> '${folder}/runs'; touch '${folder}/My Game/mygame.exe'`
+    )
+    expect((await game.install(args('windows'))).status).toBe('done')
+    expect(readFileSync(join(folder, 'runs'), 'utf-8')).toBe('run\n'.repeat(3))
+  })
+
   test('keeps nothing of a broken download, the next one starts over', async () => {
     const game = prepare('game.tar.xz')
     answer = breakOff
@@ -506,6 +530,102 @@ describe('humble', () => {
       status: 'installing',
       progress: { bytes: 2, percent: 100, folder: path() }
     })
+  })
+
+  test.each<[string, () => Buffer | string]>([
+    ['game.tar', () => archive({ mygame: ELF }, 'tar', ['tar', '-cf'])],
+    ['game.tar.gz', () => archive({ mygame: ELF }, 'gz', ['tar', '-czf'])],
+    ['game.tar.bz2', () => archive({ mygame: ELF }, 'bz2', ['tar', '-cjf'])],
+    ['game.zip', () => archive({ mygame: ELF }, 'zip', ['zip', '-qr'])],
+    // Known by its content
+    ['game', () => archive({ mygame: ELF }, 'zip', ['zip', '-qr'])],
+    ['mygame.AppImage', () => ELF],
+    ['mygame.bin', () => ELF],
+    [
+      'game.sh',
+      () => `#!/bin/sh
+[ "$1 $2 $3" = '--noprompt --i-agree-to-all-licenses --destination' ] || exit 1
+printf '\\177ELF1234' > "$4/mygame"; chmod +x "$4/mygame"`
+    ]
+  ])('installs %s', async (file, content) => {
+    await offer(file, content())
+    await refreshLibrary()
+    expect(await game().install(args('linux'))).toEqual({ status: 'done' })
+    const { executable } = getInstalled('game')!
+    expect(executable).toMatch(/\/game\/mygame/)
+    expect(readFileSync(executable!).subarray(0, 4)).toEqual(ELF.subarray(0, 4))
+    expect(statSync(executable!).mode & 0o111).toBe(0o111)
+  })
+
+  test('installs the files of a Debian package', async () => {
+    const source = join(folder, 'package')
+    mkdirSync(join(source, 'DEBIAN'), { recursive: true })
+    mkdirSync(join(source, 'opt'))
+    writeFileSync(
+      join(source, 'DEBIAN', 'control'),
+      'Package: mygame\nVersion: 1\nArchitecture: all\nMaintainer: a <a@a>\nDescription: a\n'
+    )
+    writeFileSync(join(source, 'opt', 'mygame'), ELF, { mode: 0o755 })
+    execFileSync('dpkg-deb', ['-b', source, `${source}.deb`])
+    await offer('game.deb', readFileSync(`${source}.deb`))
+    await refreshLibrary()
+    expect(await game().install(args('linux'))).toEqual({ status: 'done' })
+    expect(getInstalled('game')!.executable).toBe(join(path(), 'opt', 'mygame'))
+  })
+
+  test.each([
+    ['game.rpm', /RPM packages are not supported/],
+    ['game.xyz', /Unsupported Humble download type: .xyz/],
+    ['game.zip', /./],
+    ['game.sh', /exited with code 4/]
+  ])('reports that %s can not be installed', async (file, error) => {
+    await offer(file, file.endsWith('.sh') ? '#!/bin/sh\nexit 4' : 'broken')
+    await refreshLibrary()
+    expect(await game().install(args('linux'))).toEqual({
+      status: 'error',
+      error: expect.stringMatching(error) as string
+    })
+    expect(getInstalled('game')).toBeUndefined()
+  })
+
+  test.each([
+    [
+      'game.exe',
+      'Program Files',
+      /game\.exe \/SILENT \/DIR=Z:\\\S+ \/NOICONS$/
+    ],
+    ['game.msi', 'Program Files (x86)', /^msiexec \/i Z:\\\S+\.msi \/passive/]
+  ])(
+    'moves the game if %s puts it into another folder',
+    async (file, programs, command) => {
+      await offer(file, 'installer')
+      const target = `${folder}/prefix/drive_c/${programs}/My Game`
+      fakeWine(
+        `printf '%s' "$*" > '${folder}/arguments'; mkdir -p '${target}'; touch '${target}/mygame.exe'`
+      )
+      mkdirSync(join(target, '..', 'Older'), { recursive: true })
+      jest.mocked(humbleApi.fetchItemDownloads).mockResolvedValue(
+        (await humbleApi.fetchItemDownloads('id')).map((item) => ({
+          ...item,
+          platform: 'windows' as const
+        }))
+      )
+      await refreshLibrary()
+
+      expect(await game().install(args('Windows'))).toEqual({ status: 'done' })
+
+      expect(readFileSync(join(folder, 'arguments'), 'utf-8')).toMatch(command)
+      expect(getInstalled('game')!.executable).toBe(join(path(), 'mygame.exe'))
+      expect(existsSync(target)).toBe(false)
+      expect(existsSync(join(target, '..', 'Older'))).toBe(true)
+    }
+  )
+
+  test('an installer that installs nothing has failed', async () => {
+    await offer('game.exe', 'installer')
+    fakeWine('')
+    expect((await game().install(args('Windows'))).status).toBe('error')
+    expect(getInstalled('game')).toBeUndefined()
   })
 
   test('a failed update keeps the old game', async () => {
