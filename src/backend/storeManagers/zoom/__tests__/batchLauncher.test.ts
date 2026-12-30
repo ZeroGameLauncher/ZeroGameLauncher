@@ -113,6 +113,14 @@ describe('parseBatchLauncher', () => {
     })
   })
 
+  it('keeps quoted parts of an argument together', () => {
+    const line = 'start DOSBox\\dosbox.exe -conf="..\\my game\\a.conf" -exit'
+    expect(parseBatchLauncher(line)).toEqual({
+      executable: 'DOSBox/dosbox.exe',
+      args: ['-conf=..\\my game\\a.conf', '-exit']
+    })
+  })
+
   it('returns undefined when there is no executable', () => {
     expect(parseBatchLauncher('echo hello')).toBeUndefined()
   })

@@ -463,8 +463,8 @@ export default class GOGGame implements Game {
     const commandParts = [
       'launch',
       install_path,
-      ...overrideExeArgs(launchArguments, gameSettings),
       cyberpunk?.modsEnabled ? REDMOD_ID : this.id,
+      ...overrideExeArgs(launchArguments, gameSettings),
       ...(await wrapperArgs(prepared)),
       '--platform',
       platform.toLowerCase(),

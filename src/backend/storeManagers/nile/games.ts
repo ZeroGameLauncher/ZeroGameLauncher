@@ -173,12 +173,12 @@ export default class NileGameManager implements Game {
 
     const commandParts = [
       'launch',
+      this.id,
       ...overrideExeArgs(launchArguments, gameSettings),
       ...(await wrapperArgs(prepared)),
       ...(isNative ? [] : ['--wine-prefix', gameSettings.winePrefix]),
       ...splitArguments(launchParameters(launchArguments), isNative),
       ...splitArguments(gameSettings.launcherArgs, isNative),
-      this.id,
       ...args
     ]
 

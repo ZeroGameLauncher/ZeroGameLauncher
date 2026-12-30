@@ -1600,10 +1600,11 @@ function appNameFromCommandParts(commandParts: string[], runner: Runner) {
     case 'legendary':
       return after(['launch', 'install', 'repair', 'update']) ?? ''
     case 'nile':
-      // The last part is the app name
-      return after(['launch', 'install', 'update', 'verify'])
-        ? commandParts.at(-1)!
-        : ''
+      // The last part is the app name, except when the game gets arguments
+      return (
+        after(['launch']) ??
+        (after(['install', 'update', 'verify']) ? commandParts.at(-1)! : '')
+      )
     default:
       return ''
   }

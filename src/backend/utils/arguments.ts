@@ -1,8 +1,8 @@
 import { isWindows } from 'backend/constants/environment'
 
-/** Whether a word holds a Windows path, in which a backslash is only that */
-const isWindowsPath = (word: string) =>
-  /^[^"]*(?<![a-z])[a-z]:\\[^"]*$|^\\\\[^"]*$/i.test(word)
+/** Whether the next backslash of a word belongs to a Windows path */
+const isInPath = (word: string) =>
+  !word.includes('"') && /\\|(^|[^a-z])[a-z]:$/i.test(word)
 
 /**
  * Splits a line of arguments the way the system of its program does. Text which
@@ -42,7 +42,7 @@ export function splitArguments(line = '', isNative = true): string[] {
     } else if (char === '\\') {
       const slashes = /^\\+/.exec(line.slice(i))![0]
       const next = line.charAt(i + slashes.length)
-      const isPath = isWindowsPath(word + char)
+      const isPath = isInPath(word)
 
       if (!forWindows) {
         const escaped = line.charAt(i + 1)

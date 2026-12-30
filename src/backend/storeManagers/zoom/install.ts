@@ -1,3 +1,4 @@
+import { splitArguments } from 'backend/utils/arguments'
 import { existsSync, readdirSync, statSync } from 'graceful-fs'
 import { join } from 'node:path'
 
@@ -84,12 +85,6 @@ interface BatchLauncher {
 const SCRIPT_CONTROL =
   /^\s*@?(rem\b|::|echo\b|set\b|if\b|goto\b|call\b|cd\b|pushd\b|popd\b|title\b|pause\b|exit\b|copy\b|del\b|ren\b|move\b|mkdir\b|md\b)/i
 
-function tokensOf(line: string): string[] {
-  return [...line.matchAll(/"([^"]*)"|(\S+)/g)].map(
-    (match) => match[1] ?? match[2]
-  )
-}
-
 // Parses the simple launchers Zoom ships for DOS/ScummVM games, e.g.
 //   start .\\ScummVM\\scummvm.exe --zoom-splash=black -c "game.ini" gameid
 // Control-flow lines and unresolved %VARIABLES% are refused so the caller can
@@ -108,7 +103,7 @@ export function parseBatchLauncher(content: string): BatchLauncher | undefined {
       .replace(/^\s*""\s+/, '')
       .replace(/^\s*"[^"]*"\s+(?=")/, '')
 
-    const tokens = tokensOf(spawned).filter(Boolean)
+    const tokens = splitArguments(spawned, false).filter(Boolean)
     if (!tokens.length) continue
 
     const executable = tokens[0]
