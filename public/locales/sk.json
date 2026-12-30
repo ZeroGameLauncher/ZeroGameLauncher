@@ -1466,6 +1466,9 @@
         "label": "Obchod"
       },
       "free": {
+        "refresh": "Obnoviť zoznam",
+        "updated": "Aktualizované o {{time}}",
+        "wait": "Znova obnoviť môžeš o {{time}}",
         "emptyLoot": "Momentálne nie je žiadna korisť zadarmo.",
         "empty": "Momentálne nie sú žiadne hry zadarmo.",
         "error": "Hry zadarmo sa nepodarilo načítať. Skús to neskôr.",

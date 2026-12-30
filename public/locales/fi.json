@@ -1629,6 +1629,9 @@
         "title": "Kumppanilinkit"
       },
       "free": {
+        "refresh": "Virkistä luettelo",
+        "updated": "Päivitetty klo {{time}}",
+        "wait": "Voit virkistää uudelleen klo {{time}}",
         "emptyLoot": "Juuri nyt ei ole ilmaista saalista.",
         "empty": "Juuri nyt ei ole ilmaispelejä.",
         "error": "Ilmaispelejä ei voitu ladata. Yritä myöhemmin uudelleen.",

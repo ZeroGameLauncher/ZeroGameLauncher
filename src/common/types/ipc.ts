@@ -60,7 +60,7 @@ import type {
 import type {
   CatalogLocaleSettings,
   CatalogProduct,
-  FreeGame,
+  FreeGameList,
   FreeGameKind,
   GogDealsRegion
 } from './discounts'
@@ -450,7 +450,10 @@ export interface AsyncIPCFunctions {
     hideOwned?: boolean
   ) => Promise<CatalogProduct[]>
   getGogWishlist: () => Promise<string[]>
-  getFreeGames: (kind: FreeGameKind) => Promise<FreeGame[]>
+  getFreeGames: (
+    kind: FreeGameKind,
+    isRefresh?: boolean
+  ) => Promise<FreeGameList>
   getGmgDiscounts: (currencyCode?: string) => Promise<CatalogProduct[]>
   getHumbleDiscounts: (currencyCode?: string) => Promise<CatalogProduct[]>
   'steamgriddb.hasApiKey': () => Promise<boolean>

@@ -50,6 +50,15 @@ export interface FreeGame {
   until: string
 }
 
+export interface FreeGameList {
+  games: FreeGame[]
+  /** When it was asked for */
+  at: number
+}
+
+/** A list is not asked for again before this time, to spare the site */
+export const FREE_GAMES_REFRESH_MS = 5 * 60_000
+
 /** The store page inside Zero, with the login of that store */
 export const freeGamePage = ({ url, store }: FreeGame) =>
   `/store-page?store-url=${encodeURIComponent(url)}&store=${store}`

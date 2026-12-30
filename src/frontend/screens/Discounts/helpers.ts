@@ -143,6 +143,7 @@ export const STORE_LABELS: Record<DiscountStore, string> = {
   gmg: 'GMG',
   humble: 'Humble'
 }
+export const DISCOUNT_STORES = Object.keys(STORE_LABELS) as DiscountStore[]
 type StoreTab = 'all' | DiscountStore
 
 // PEGI is the most granular of the rating systems GOG returns and covers most
@@ -264,9 +265,7 @@ function getNames(products: CatalogProduct[], kind: 'genres' | 'features') {
 /** The products of a tab, with what they can be filtered by */
 export function getTab(products: CatalogProduct[], storeTab: StoreTab) {
   const present = new Set(products.map(getStore))
-  const stores = (Object.keys(STORE_LABELS) as DiscountStore[]).filter(
-    (store) => present.has(store)
-  )
+  const stores = DISCOUNT_STORES.filter((store) => present.has(store))
   const hasOtherStores = stores.some((store) => store !== 'gog')
   const shown =
     storeTab === 'all'

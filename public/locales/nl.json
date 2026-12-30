@@ -1542,6 +1542,9 @@
         "label": "Winkelregio"
       },
       "free": {
+        "refresh": "Lijst vernieuwen",
+        "updated": "Bijgewerkt om {{time}}",
+        "wait": "Opnieuw vernieuwen kan om {{time}}",
         "emptyLoot": "Er is nu geen gratis buit.",
         "empty": "Er zijn nu geen gratis games.",
         "error": "De gratis games konden niet worden geladen. Probeer het later opnieuw.",

@@ -29,7 +29,7 @@ export function useNewFreeGames(isEnabled: boolean) {
     const load = () =>
       void window.api
         .getFreeGames('game')
-        .then((found) => useFreeGames.setState({ games: found }))
+        .then(({ games }) => useFreeGames.setState({ games }))
         .catch((error) => window.api.logError(`${error}`))
     load()
     const timer = setInterval(load, CHECK_MS)

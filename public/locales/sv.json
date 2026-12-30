@@ -1623,6 +1623,9 @@
         "title": "Affiliatelänkar"
       },
       "free": {
+        "refresh": "Uppdatera listan",
+        "updated": "Uppdaterad kl. {{time}}",
+        "wait": "Du kan uppdatera igen kl. {{time}}",
         "emptyLoot": "Inget gratis byte just nu.",
         "empty": "Inga gratisspel just nu.",
         "error": "Det gick inte att läsa in gratisspelen. Försök igen senare.",

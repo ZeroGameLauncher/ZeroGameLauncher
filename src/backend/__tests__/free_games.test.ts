@@ -1,4 +1,5 @@
-import { parseGiveaway } from '../discounts/free_games'
+import axios from 'axios'
+import { getFreeGames, parseGiveaway } from '../discounts/free_games'
 
 jest.mock('backend/ipc', () => ({
   addHandler: jest.fn(),
@@ -70,5 +71,41 @@ describe('parseGiveaway', () => {
     const title = 'Everwind AW-51 Pack Steam Key Giveaway'
     const [pack] = parseGiveaway({ ...giveaway, title, platforms: 'PC, Steam' })
     expect(pack).toMatchObject({ store: 'steam', title: 'Everwind AW-51 Pack' })
+  })
+})
+
+describe('getFreeGames', () => {
+  const MINUTE = 60_000
+  let now = Date.UTC(2026, 11, 30, 12)
+  const get = jest.spyOn(axios, 'get')
+  const answer = (id: number) =>
+    get.mockResolvedValue({ data: [{ ...giveaway, id }] })
+  const ids = async (isRefresh?: boolean) => {
+    const { games, at } = await getFreeGames('loot', isRefresh)
+    return [games.map(({ id }) => id).join(), at]
+  }
+
+  it('asks once an hour, or after 5 minutes if it is told to', async () => {
+    jest.spyOn(Date, 'now').mockImplementation(() => now)
+    const start = now
+    answer(1)
+    expect(await ids()).toEqual(['1', start])
+    answer(2)
+    now = start + 5 * MINUTE - 1
+    expect(await ids(true)).toEqual(['1', start])
+    now = start + 5 * MINUTE
+    expect(await ids()).toEqual(['1', start])
+    expect(await ids(true)).toEqual(['2', now])
+
+    // What was there stays if there is no new one
+    const second = now
+    now += 10 * MINUTE
+    get.mockRejectedValue(new Error('offline'))
+    await expect(ids(true)).rejects.toThrow('offline')
+    expect(await ids()).toEqual(['2', second])
+
+    answer(3)
+    now = second + 60 * MINUTE
+    expect(await ids()).toEqual(['3', now])
   })
 })

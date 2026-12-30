@@ -109,6 +109,11 @@
   gap: var(--space-xs);
 }
 
+.discountsScreen__refresh {
+  align-self: flex-end;
+  flex-shrink: 0;
+}
+
 .discountsScreen__source {
   align-self: center;
   color: var(--text-secondary);

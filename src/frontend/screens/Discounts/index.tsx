@@ -19,6 +19,7 @@ import DiscountFilters from './Filters'
 import FreeGames from './FreeGames'
 import {
   DEFAULT_FILTERS,
+  DISCOUNT_STORES,
   filterProducts,
   getLocaleSettings,
   getSavedChoice,
@@ -128,6 +129,9 @@ export default function Discounts() {
   const navigate = useNavigate()
   const { state } = useLocation()
   const freeTab = state === 'deals' ? null : state === 'loot' ? 'loot' : 'free'
+  // The deals are loaded once they are looked at, and then kept
+  const [isDealsUsed, setIsDealsUsed] = useState(!freeTab)
+  if (!freeTab && !isDealsUsed) setIsDealsUsed(true)
 
   const updateFilters = (changed: Partial<Filters & View>) => {
     setFilters((previous) => ({ ...previous, ...changed }))
@@ -138,11 +142,12 @@ export default function Discounts() {
   useEffect(() => saveFilters(filters), [filters])
 
   useEffect(() => {
+    if (!isDealsUsed) return
     void window.api
       .getGogDealsRegion()
       .catch(() => null)
       .then(setGogRegion)
-  }, [])
+  }, [isDealsUsed])
 
   // The toggles for the wishlist and the owned games are hidden while logged
   // out of GOG, but can still be on from an earlier session
@@ -193,18 +198,20 @@ export default function Discounts() {
   // the filter bar, leaving the user with no way to untoggle. See issue #5588.
   useEffect(() => {
     setWishlist(new Set())
-    if (!isGogLoggedIn) return
+    if (!isGogLoggedIn || !isDealsUsed) return
     window.api
       .getGogWishlist()
       .then((ids) => setWishlist(new Set(ids)))
       .catch((error: unknown) => window.api.logError(String(error)))
-  }, [isGogLoggedIn])
+  }, [isGogLoggedIn, isDealsUsed])
 
   const tab = useMemo(
     () => getTab(products, filters.storeTab),
     [products, filters.storeTab]
   )
   const { storeTab, pageSize } = filters
+  // Which of them have deals is known once they are loaded
+  const stores = products.length ? tab.stores : DISCOUNT_STORES
 
   // A persisted tab whose store has no items would strand the grid on an
   // empty selection with the tab bar hidden
@@ -358,15 +365,13 @@ export default function Discounts() {
               releaseYearRange: null
             })
           }}
-          items={(['free', 'loot', 'all', ...tab.stores] as const).map(
-            (value) => ({
-              value,
-              label:
-                value === 'all' || value === 'free' || value === 'loot'
-                  ? t(`discounts.tabs.${value}`)
-                  : STORE_LABELS[value]
-            })
-          )}
+          items={(['free', 'loot', 'all', ...stores] as const).map((value) => ({
+            value,
+            label:
+              value === 'all' || value === 'free' || value === 'loot'
+                ? t(`discounts.tabs.${value}`)
+                : STORE_LABELS[value]
+          }))}
         />
       </div>
 

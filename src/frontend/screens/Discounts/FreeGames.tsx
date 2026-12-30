@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
+import classNames from 'classnames'
+import { RefreshCw } from 'lucide-react'
 
 import {
   FREE_GAME_STORE_NAMES,
   FREE_GAME_STORES,
+  FREE_GAMES_REFRESH_MS,
   freeGamePage,
   type FreeGame,
   type FreeGameKind
@@ -15,7 +18,13 @@ import GOGLogo from 'frontend/assets/gog-logo.svg?react'
 import HumbleLogo from 'frontend/assets/humble-logo.svg?react'
 import ItchioLogo from 'frontend/assets/itchio-logo.svg?react'
 import SteamLogo from 'frontend/assets/steam-logo.svg?react'
-import { CachedImage, Chip, UpdateComponent } from 'frontend/components/UI'
+import {
+  CachedImage,
+  Chip,
+  Icon,
+  UpdateComponent
+} from 'frontend/components/UI'
+import Button from 'frontend/components/UI/Button'
 import { markFreeGamesSeen } from 'frontend/state/FreeGames'
 
 const SOURCE = 'https://www.gamerpower.com'
@@ -98,25 +107,49 @@ function useStores() {
 }
 
 export default function FreeGames({ kind }: { kind: FreeGameKind }) {
-  const { t } = useTranslation()
-  const [games, setGames] = useState<FreeGame[]>()
-  const [failed, setFailed] = useState(false)
+  const { t, i18n } = useTranslation()
+  const [{ games, at }, setList] = useState<{
+    games?: FreeGame[]
+    at: number
+  }>({ at: 0 })
+  const [state, setState] = useState<'loading' | 'failed' | 'early' | 'done'>()
   const [stores, toggleStore] = useStores()
 
-  useEffect(() => {
+  const load = (isRefresh: boolean) => {
+    setState('loading')
     window.api
-      .getFreeGames(kind)
-      .then((found) => {
-        setGames(found)
-        if (kind === 'game') markFreeGamesSeen(found)
+      .getFreeGames(kind, isRefresh)
+      .then((list) => {
+        setList(list)
+        setState('done')
+        if (kind === 'game') markFreeGamesSeen(list.games)
       })
       .catch((error) => {
         window.api.logError(`${error}`)
-        setFailed(true)
+        setState('failed')
       })
-  }, [kind])
+  }
+  useEffect(() => load(false), [kind])
 
-  if (!games && !failed) {
+  const nextRefresh = at + FREE_GAMES_REFRESH_MS
+  const refresh = () => {
+    if (state === 'loading') return
+    if (Date.now() < nextRefresh) setState('early')
+    else load(true)
+  }
+  const timeOf = (time: number) =>
+    new Date(time).toLocaleTimeString(i18n.language.replace('_', '-'), {
+      timeStyle: 'short'
+    })
+  const getRefreshText = () => {
+    if (!games) return t('discounts.free.refresh')
+    if (state === 'failed') return t('discounts.free.error')
+    return state === 'early'
+      ? t('discounts.free.wait', { time: timeOf(nextRefresh) })
+      : t('discounts.free.updated', { time: timeOf(at) })
+  }
+
+  if (!games && state !== 'failed') {
     return (
       <UpdateComponent
         message={kind === 'game' ? t('discounts.free.loading') : undefined}
@@ -135,6 +168,22 @@ export default function FreeGames({ kind }: { kind: FreeGameKind }) {
   return (
     <div className="discountsScreen__body discountsScreen__body--free">
       <div className="discountsScreen__main">
+        <Button
+          className="discountsScreen__refresh"
+          variant="ghost"
+          size="sm"
+          title={t('discounts.free.refresh')}
+          onClick={refresh}
+          icon={
+            <Icon
+              glyph={RefreshCw}
+              size="sm"
+              className={classNames({ 'lucide-spin': state === 'loading' })}
+            />
+          }
+        >
+          {getRefreshText()}
+        </Button>
         {!!games?.length && (
           <div
             className="discountsScreen__stores"
@@ -165,9 +214,9 @@ export default function FreeGames({ kind }: { kind: FreeGameKind }) {
           </div>
         ) : (
           <p className="discountsScreen__message">
-            {failed
+            {!games
               ? t('discounts.free.error')
-              : games?.length
+              : games.length
                 ? t('discounts.noMatches')
                 : kind === 'game'
                   ? t('discounts.free.empty')

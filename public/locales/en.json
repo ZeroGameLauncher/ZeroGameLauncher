@@ -503,6 +503,9 @@
       },
       "titleMulti": "Free Games & Deals",
       "free": {
+        "refresh": "Refresh the list",
+        "updated": "Updated at {{time}}",
+        "wait": "You can refresh again at {{time}}",
         "emptyLoot": "No free loot right now.",
         "empty": "No free games right now.",
         "error": "Could not load the free games. Please try again later.",

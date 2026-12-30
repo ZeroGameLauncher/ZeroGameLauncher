@@ -1508,6 +1508,9 @@
         "label": "Trgovina"
       },
       "free": {
+        "refresh": "Osvježi popis",
+        "updated": "Ažurirano u {{time}}",
+        "wait": "Ponovno možeš osvježiti u {{time}}",
         "emptyLoot": "Trenutačno nema besplatnog plijena.",
         "empty": "Trenutačno nema besplatnih igara.",
         "error": "Nije moguće učitati besplatne igre. Pokušaj ponovno kasnije.",

@@ -1625,6 +1625,9 @@
         "title": "Affiliatelenker"
       },
       "free": {
+        "refresh": "Oppdater listen",
+        "updated": "Oppdatert kl. {{time}}",
+        "wait": "Du kan oppdatere igjen kl. {{time}}",
         "emptyLoot": "Ikke noe gratis bytte akkurat nå.",
         "empty": "Ingen gratisspill akkurat nå.",
         "error": "Kunne ikke laste inn gratisspillene. Prøv igjen senere.",

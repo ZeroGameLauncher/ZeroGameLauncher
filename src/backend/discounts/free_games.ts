@@ -11,8 +11,10 @@ import { logWarning, LogPrefix } from 'backend/logger'
 import { openMainWindow } from 'backend/main_window'
 import {
   FREE_GAME_STORES,
+  FREE_GAMES_REFRESH_MS,
   freeGamePage,
   type FreeGame,
+  type FreeGameList,
   type FreeGameKind
 } from 'common/types/discounts'
 
@@ -88,15 +90,24 @@ async function fetchGames(kind: FreeGameKind) {
   return kind === 'loot' ? games : Promise.all(games.map(withStoreLink))
 }
 
-async function getFreeGames(kind: FreeGameKind): Promise<FreeGame[]> {
-  let list = cached[kind]
-  if (!list || Date.now() - list.at > CACHE_MS) {
+export async function getFreeGames(
+  kind: FreeGameKind,
+  isRefresh = false
+): Promise<FreeGameList> {
+  const previous = cached[kind]
+  let list = previous
+  const maxAge = isRefresh ? FREE_GAMES_REFRESH_MS : CACHE_MS
+  if (!list || Date.now() - list.at >= maxAge) {
     list = { at: Date.now(), games: fetchGames(kind) }
     cached[kind] = list
-    list.games.catch(() => delete cached[kind])
+    list.games.catch(() => (cached[kind] = previous))
   }
   const today = new Date().toISOString().slice(0, 10)
-  return (await list.games).filter(({ until }) => !until || until >= today)
+  const games = await list.games
+  return {
+    games: games.filter(({ until }) => !until || until >= today),
+    at: list.at
+  }
 }
 
 const seenStore = new CacheStore<string[]>('free_giveaways', null, {
@@ -108,7 +119,7 @@ async function checkFreeGames(isSilent = false) {
   const stores = GlobalConfig.get().getSettings().freeGameNotifications
   if (!stores?.length) return
   try {
-    const games = await getFreeGames('game')
+    const { games } = await getFreeGames('game')
     const seen = seenStore.get('ids')
     if (seen && !isSilent) {
       for (const game of games) {
@@ -136,4 +147,6 @@ export function initFreeGames() {
   })
 }
 
-addHandler('getFreeGames', async (event, kind) => getFreeGames(kind))
+addHandler('getFreeGames', async (event, kind, isRefresh) =>
+  getFreeGames(kind, isRefresh)
+)

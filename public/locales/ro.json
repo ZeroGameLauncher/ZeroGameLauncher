@@ -1547,6 +1547,9 @@
         "label": "Magazin"
       },
       "free": {
+        "refresh": "Actualizează lista",
+        "updated": "Actualizat la {{time}}",
+        "wait": "Poți actualiza din nou la {{time}}",
         "emptyLoot": "Nu există pradă gratuită în acest moment.",
         "empty": "Nu există jocuri gratuite în acest moment.",
         "error": "Jocurile gratuite nu au putut fi încărcate. Încearcă din nou mai târziu.",
