@@ -1,6 +1,6 @@
 import AdmZip from 'adm-zip'
 import { existsSync } from 'graceful-fs'
-import { z } from 'zod'
+import { hasTypes } from 'backend/utils/has_types'
 
 import { logWarning, LogPrefix } from 'backend/logger'
 import type { Runner, WineVersionInfo } from 'common/types'
@@ -24,28 +24,36 @@ import {
 
 const PER_GAME_DIR = BACKUP_PATHS.perGameSettings.dir
 
-const BackupManifestSchema = z.object({
-  formatVersion: z.number(),
-  createdAt: z.string(),
-  heroicVersion: z.string(),
-  platform: z.enum(['linux', 'darwin', 'win32']),
-  stages: z.array(z.string()),
-  counts: z.object({
-    perGameSettings: z.number(),
-    installedGames: z.record(z.string(), z.number()),
-    credentials: z.record(z.string(), z.boolean()),
-    fixesIncluded: z.boolean(),
-    themesIncluded: z.boolean(),
-    wineVersions: z.number(),
-    sideloadGames: z.number(),
-    categories: z.number().optional(),
-    playtimeGames: z.number().optional()
-  })
-})
+const allAre = (values: unknown, type: string) =>
+  typeof values === 'object' &&
+  values !== null &&
+  Object.values(values).every((value) => typeof value === type)
 
-export function isBackupManifest(v: unknown): v is BackupManifest {
-  return BackupManifestSchema.safeParse(v).success
-}
+export const isBackupManifest = (v: unknown): v is BackupManifest =>
+  hasTypes<BackupManifest>(v, {
+    formatVersion: 'number',
+    createdAt: 'string',
+    heroicVersion: 'string',
+    platform: 'string',
+    stages: 'object',
+    counts: 'object'
+  }) &&
+  ['linux', 'darwin', 'win32'].includes(v.platform) &&
+  Array.isArray(v.stages) &&
+  allAre(v.stages, 'string') &&
+  hasTypes<BackupManifest['counts']>(v.counts, {
+    perGameSettings: 'number',
+    installedGames: 'object',
+    credentials: 'object',
+    fixesIncluded: 'boolean',
+    themesIncluded: 'boolean',
+    wineVersions: 'number',
+    sideloadGames: 'number',
+    categories: 'number?',
+    playtimeGames: 'number?'
+  }) &&
+  allAre(v.counts.installedGames, 'number') &&
+  allAre(v.counts.credentials, 'boolean')
 
 interface ZipGameInfo {
   app_name: string

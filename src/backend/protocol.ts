@@ -7,14 +7,13 @@ import { getMainWindow, openMainWindow } from './main_window'
 import { sendFrontendMessage } from './ipc'
 import { libraryManagerMap } from './storeManagers'
 import { launchEventCallback } from './launcher'
-import { z } from 'zod'
 import { windowIcon } from './constants/paths'
 import { isCLINoGui } from './constants/environment'
 import { GlobalConfig } from './config'
 
 // In the order they are searched when a link has no runner. Steam only comes
 // from the recent games of the tray, its shortcuts are made by Steam itself.
-const RUNNERS = z.enum([
+const RUNNERS: Runner[] = [
   'legendary',
   'gog',
   'sideload',
@@ -25,7 +24,7 @@ const RUNNERS = z.enum([
   'ea',
   'ubisoft',
   'steam'
-])
+]
 
 function parseLaunchUrl(args: string[]): URL | undefined {
   const urlStr = args.find((arg) => arg.startsWith('heroic://'))
@@ -123,7 +122,8 @@ async function handleLaunch(url: URL) {
     return
   }
 
-  const gameInfo = findGame(appName, RUNNERS.safeParse(runnerStr).data)
+  const runner = RUNNERS.find((name) => name === runnerStr)
+  const gameInfo = findGame(appName, runner)
   if (!gameInfo) {
     return logError(
       `Could not receive game data for ${appName}!`,
@@ -192,7 +192,7 @@ async function handleLaunch(url: URL) {
 
 /** Searches all runners if none is given */
 function findGame(appName: string, runner?: Runner): GameInfo | undefined {
-  return (runner ? [runner] : RUNNERS.options)
+  return (runner ? [runner] : RUNNERS)
     .map((name) => libraryManagerMap[name].getGame(appName).getGameInfo())
     .find((info) => info.app_name)
 }

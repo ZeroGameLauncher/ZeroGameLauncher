@@ -1,5 +1,4 @@
 import { app } from 'electron'
-import { z } from 'zod'
 
 import { TypeCheckedStoreBackend } from '../electron_store'
 import { getLogFilePath, logError, logInfo, LogPrefix } from '../logger'
@@ -46,8 +45,7 @@ export async function uploadLogFile(
     return false
   }
 
-  const maybeUrl = z.string().url().safeParse(responseText)
-  if (!response.ok || !maybeUrl.success) {
+  if (!response.ok || !URL.canParse(responseText)) {
     logError(
       [
         `Failed to upload log file, response error code ${response.status} ${response.statusText}, text:`,
@@ -58,7 +56,7 @@ export async function uploadLogFile(
     return false
   }
 
-  const url = maybeUrl.data
+  const url = responseText
   const uploadData: UploadedLogData = { name, uploadedAt: Date.now() }
   uploadedLogFileStore.set(url, uploadData)
   sendFrontendMessage('logFileUploaded', url, uploadData)

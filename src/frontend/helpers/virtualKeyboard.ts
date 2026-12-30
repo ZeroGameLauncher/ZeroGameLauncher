@@ -1,4 +1,4 @@
-import Keyboard from 'simple-keyboard'
+import type Keyboard from 'simple-keyboard'
 import 'simple-keyboard/build/css/index.css'
 
 let virtualKeyboard: Keyboard | null = null
@@ -90,12 +90,14 @@ function closeKeyboardTopLayer() {
 }
 
 export const VirtualKeyboardController = {
-  initOrFocus: () => {
+  initOrFocus: async () => {
     const el = currentElement<HTMLInputElement>()
     if (!el) return
 
     targetInput = el
 
+    // Only loaded once someone writes with a controller
+    const { default: Keyboard } = await import('simple-keyboard')
     if (!virtualKeyboard) {
       virtualKeyboard = new Keyboard({
         onKeyPress: (button: string) => typeInInput(button),

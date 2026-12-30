@@ -858,7 +858,7 @@ body.christmas {
     z-index: -1;
     opacity: 0.35;
     background: url('./assets/snowflakes.svg') repeat;
-    animation: christmas-snow 30s linear infinite;
+    animation: christmas-snow 240s linear infinite;
   }
 
   /* Frosted toolbar over scrolling cards */
@@ -872,7 +872,8 @@ body.christmas {
   from {
     background-position: 0 0;
   }
+  /* Whole pictures of 320px in both directions, or it would jump */
   to {
-    background-position: 40px 320px;
+    background-position: 320px 2560px;
   }
 }

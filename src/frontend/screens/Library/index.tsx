@@ -284,8 +284,9 @@ export default React.memo(function Library(): JSX.Element {
   const stores = (chosenStores.length ? chosenStores : usedStores).join()
 
   const gamesForAlphabetFilter = useMemo(() => {
+    const shownStores = stores.split(',')
     const conditions: ((game: GameInfo) => boolean | undefined)[] = [
-      (game) => stores.split(',').includes(game.runner)
+      (game) => shownStores.includes(game.runner)
     ]
 
     if (switches.showFavourites) {

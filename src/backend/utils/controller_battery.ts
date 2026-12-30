@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, readdirSync } from 'graceful-fs'
 import { join } from 'path'
-import { z } from 'zod'
+import { hasTypes } from './has_types'
 
 import type { ControllerBattery } from 'common/types'
 import { genericSpawnWrapper } from './processes'
@@ -80,26 +80,30 @@ if (!$found.Count) {
 ConvertTo-Json -Compress -InputObject $found
 `
 
-const WindowsBatteries = z.array(
-  z.object({
-    name: z.string(),
-    percent: z.number().min(0).max(100).optional(),
-    level: z.number().min(0).max(3).optional()
+interface WindowsBattery {
+  name: string
+  percent?: number
+  level?: number
+}
+
+const isBattery = (found: unknown): found is WindowsBattery =>
+  hasTypes<WindowsBattery>(found, {
+    name: 'string',
+    percent: 'number?',
+    level: 'number?'
   })
-)
 
 // Empty, low, medium and full
 const LEVEL_CAPACITY = [5, 20, 60, 100]
 
 export function parseWindowsBatteries(output: string): ControllerBattery[] {
-  let json: unknown
+  let found: unknown[]
   try {
-    json = JSON.parse(output)
+    found = [JSON.parse(output)].flat()
   } catch {
     return []
   }
-  const { data = [] } = WindowsBatteries.safeParse(json)
-  return data.map(({ name, percent, level = 0 }) => ({
+  return found.filter(isBattery).map(({ name, percent, level = 0 }) => ({
     name,
     capacity: percent ?? LEVEL_CAPACITY[level],
     status: 'Discharging',

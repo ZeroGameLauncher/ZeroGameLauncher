@@ -3,7 +3,7 @@ import { resolveTxt } from 'dns'
 import { promisify } from 'util'
 import type { GPUInfo } from '.'
 import { app } from 'electron'
-import { z } from 'zod'
+import { hasTypes } from '../has_types'
 import { hasExecutable } from '../path'
 import { genericSpawnWrapper } from '../processes'
 
@@ -59,18 +59,13 @@ async function populateDeviceAndVendorName(
 }
 
 /**
- * Schema describing the return type of {@link app.getGPUInfo}
+ * What {@link app.getGPUInfo} returns
  * NOTE: The actual returned value contains a lot more properties that were
  * omitted for clarity here
  */
-const GPUInfoSchema = z.object({
-  gpuDevice: z.array(
-    z.object({
-      deviceId: z.number(),
-      vendorId: z.number()
-    })
-  )
-})
+interface ElectronGpuInfo {
+  gpuDevice: { deviceId: number; vendorId: number }[]
+}
 
 /**
  * Strategy here: Use Electron's {@link app.getGPUInfo} to get the device and
@@ -80,11 +75,10 @@ const GPUInfoSchema = z.object({
 async function getGpuInfo_linux(): Promise<PartialGpuInfo[]> {
   const gpus: PartialGpuInfo[] = []
 
-  const gpuInfo = await app.getGPUInfo('basic')
-  const verifiedInfo = GPUInfoSchema.parse(gpuInfo)
+  const { gpuDevice } = (await app.getGPUInfo('basic')) as ElectronGpuInfo
   const hasLspci = await hasExecutable('lspci')
 
-  for (const gpu of verifiedInfo.gpuDevice) {
+  for (const gpu of gpuDevice) {
     gpus.push({
       // Electron gives us these IDs as numbers, most other use cases need
       // them as hexadecimal strings
@@ -146,13 +140,20 @@ Module: amdgpu
   }
 }
 
-const Win32_VideoController = z.object({
-  Name: z.string(),
-  AdapterCompatibility: z.string(),
-  DriverVersion: z.string(),
-  PnPDeviceID: z.string()
-})
-type VideoController = z.infer<typeof Win32_VideoController>
+interface VideoController {
+  Name: string
+  AdapterCompatibility: string
+  DriverVersion: string
+  PnPDeviceID: string
+}
+
+const isVideoController = (found: unknown): found is VideoController =>
+  hasTypes<VideoController>(found, {
+    Name: 'string',
+    AdapterCompatibility: 'string',
+    DriverVersion: 'string',
+    PnPDeviceID: 'string'
+  })
 
 async function getGpuInfo_windows(): Promise<GPUInfo[]> {
   // Unlike on Linux, Electron's `app.getGPUInfo` seems entirely useless on
@@ -178,9 +179,7 @@ async function getGpuInfo_windows(): Promise<GPUInfo[]> {
   try {
     // This is a single object if the user is using one GPU, or an array if they
     // have multiple
-    videoControllers = Win32_VideoController.array().parse(
-      [JSON.parse(stdout)].flat()
-    )
+    videoControllers = [JSON.parse(stdout)].flat().filter(isVideoController)
   } catch {
     return []
   }
@@ -234,10 +233,6 @@ type PartialGpuInfo = Omit<GPUInfo, 'deviceString' | 'vendorString'> & {
   vendorId: string
 }
 
-const SPDisplays = z.object({
-  SPDisplaysDataType: z.array(z.object({ sppci_model: z.string() }))
-})
-
 /** macOS knows the names, and Apple's own have no PCI IDs */
 async function getGpuInfo_macos(): Promise<GPUInfo[]> {
   const { stdout } = await genericSpawnWrapper('system_profiler', [
@@ -245,9 +240,12 @@ async function getGpuInfo_macos(): Promise<GPUInfo[]> {
     '-json'
   ])
   try {
-    return SPDisplays.parse(JSON.parse(stdout)).SPDisplaysDataType.map(
-      ({ sppci_model }) => ({ deviceString: sppci_model })
-    )
+    const { SPDisplaysDataType } = JSON.parse(stdout) as {
+      SPDisplaysDataType: { sppci_model: string }[]
+    }
+    return SPDisplaysDataType.map(({ sppci_model }) => ({
+      deviceString: sppci_model
+    }))
   } catch {
     return []
   }

@@ -9,6 +9,8 @@ files:
   - build/**/*
   - '!build/bin/.release_tags'
   - '!build/program.ico'
+  # The browser takes the woff2 of each
+  - '!build/assets/*.woff'
 
 asarUnpack:
   - build/icon.png

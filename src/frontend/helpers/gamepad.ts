@@ -520,7 +520,7 @@ export const initGamepad = () => {
             action = 'keyboardClick'
           } else if (isTextInput()) {
             // open virtual keyboard if focusing a text input
-            VirtualKeyboardController.initOrFocus()
+            void VirtualKeyboardController.initOrFocus()
             return
           }
           break
