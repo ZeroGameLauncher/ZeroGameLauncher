@@ -57,6 +57,7 @@ import { fakeEpicExePath } from 'backend/constants/paths'
 
 import {
   DownloadProgress,
+  downloadError,
   getAppSettings,
   launchParameters,
   isInstalledOnDisk,
@@ -365,6 +366,13 @@ export default class LegendaryGame implements Game {
     if (res.stderr.includes('MemoryError:')) {
       res = await run('--max-shared-memory', '5000')
     }
+    // Without space, without access to the folder, while it already runs, or
+    // after an error of the download
+    res.error = downloadError('legendary', res, [
+      /! Failure: (.+)/,
+      /CRITICAL: (.+)/,
+      /waiting for the downloader to finish: (.+?)\. Try restarting/
+    ])
     if (res.error && !res.abort) {
       logError(
         [`Failed to ${subcommand} ${this.appName}:`, res.error],
@@ -549,14 +557,13 @@ export default class LegendaryGame implements Game {
       ],
       { abortId: this.appName, logWriters: [logWriter] }
     )
-    const errorMatch = res.stderr.match(/^.*ERROR:.*$/gm)?.join('') ?? ''
-    res.error = (res.error ?? '') + errorMatch
+    res.error = downloadError('legendary', res, [/(?:ERROR|CRITICAL): (.+)/])
     if (res.error) {
       logError(
         ['Failed to import', `${this.appName}:`, res.error],
         LogPrefix.Legendary
       )
-    } else {
+    } else if (!res.abort) {
       addShortcuts(this)
     }
     return res

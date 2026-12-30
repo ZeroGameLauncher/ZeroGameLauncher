@@ -1,5 +1,9 @@
 import { availablePlatforms } from 'common/utils'
-import { findGameInfo, logGamesList } from '../storeManagerCommon/games'
+import {
+  downloadError,
+  findGameInfo,
+  logGamesList
+} from '../storeManagerCommon/games'
 import { mapLimit, wait } from 'backend/utils/with_timeout'
 import { sendFrontendMessage } from '../../ipc'
 import type { AxiosError, AxiosResponse } from 'axios'
@@ -745,7 +749,8 @@ export default class GOGLibraryManager implements LibraryManager {
   async importGame(data: GOGImportData, executablePath: string) {
     const info = await this.getInstallInfo(data.appName)
     const gameData = library.get(data.appName)
-    if (!info || !gameData) return
+    if (!info || !gameData)
+      throw new Error(`${data.title} is not in the library`)
     const { disk_size } = info.manifest
 
     const installInfo: InstalledInfo = {
@@ -1128,15 +1133,7 @@ export default class GOGLibraryManager implements LibraryManager {
     const isDownload = ['download', 'update', 'repair', 'redist'].includes(
       commandParts[0]
     )
-    if (
-      isDownload &&
-      typeof res.exitCode === 'number' &&
-      res.exitCode !== 0 &&
-      !res.error &&
-      !res.abort
-    ) {
-      res.error = `gogdl exited with code ${res.exitCode}`
-    }
+    if (isDownload) res.error = downloadError('gogdl', res)
     return res
   }
 

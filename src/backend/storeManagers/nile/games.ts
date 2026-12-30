@@ -33,6 +33,7 @@ import { isWindows } from 'backend/constants/environment'
 
 import {
   DownloadProgress,
+  downloadError,
   execFailure,
   getAppSettings,
   launchParameters,
@@ -43,6 +44,9 @@ import {
   wrapperArgs
 } from '../storeManagerCommon/games'
 import type LogWriter from 'backend/logger/log_writer'
+
+const nileError = (res: ExecResult) =>
+  downloadError('nile', res, [/ERROR \[(?:CLI|DOWNLOAD|IMPORT)]:(.+)/])
 
 export default class NileGameManager implements Game {
   private readonly id: string
@@ -98,7 +102,7 @@ export default class NileGameManager implements Game {
 
     if (res.abort) return res
 
-    res.error ??= res.stderr.match(/ERROR \[IMPORT]:\t(.*)/)?.[1]
+    res.error = nileError(res)
     if (res.error) {
       logError(['Failed to import', `${this.id}:`, res.error], LogPrefix.Nile)
       return res
@@ -138,9 +142,10 @@ export default class NileGameManager implements Game {
       }
     )
     if (res.abort) return { status: 'abort' }
-    if (res.error) {
-      logError([`Failed to ${action} ${this.id}:`, res.error], LogPrefix.Nile)
-      return { status: 'error', error: res.error }
+    const error = nileError(res)
+    if (error) {
+      logError([`Failed to ${action} ${this.id}:`, error], LogPrefix.Nile)
+      return { status: 'error', error }
     }
     return { status: 'done' }
   }
@@ -228,6 +233,7 @@ export default class NileGameManager implements Game {
       }
     )
 
+    res.error = nileError(res)
     if (res.error) {
       logError(['Failed to repair', `${this.id}:`, res.error], LogPrefix.Nile)
     }

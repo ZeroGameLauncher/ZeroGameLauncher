@@ -225,6 +225,7 @@ export default class GOGGame implements Game {
       }
     } catch (error) {
       logError([`Failed to import ${this.id}:`, error], LogPrefix.Gog)
+      res.error = String(error)
     }
 
     return res

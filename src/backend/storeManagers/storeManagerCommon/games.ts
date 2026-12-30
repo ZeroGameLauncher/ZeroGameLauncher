@@ -132,6 +132,25 @@ export function logGamesList(
   )
 }
 
+/**
+ * The error of a download. The store programs end normally after most failures,
+ * so these are only in the exit code or in one of the `messages`.
+ */
+export function downloadError(
+  program: string,
+  { error, abort, exitCode, stdout, stderr }: ExecResult,
+  messages: RegExp[] = []
+): string | undefined {
+  if (error || abort) return error
+  const output = `${stdout}\n${stderr}`
+  return (
+    messages
+      .map((message) => output.match(message)?.[1].trim())
+      .find(Boolean) ??
+    (exitCode ? `${program} exited with code ${exitCode}` : undefined)
+  )
+}
+
 /** For stores which don't keep saves */
 export const noCloudSaves = (
   appName: string,
