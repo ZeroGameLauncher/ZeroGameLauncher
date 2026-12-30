@@ -28,7 +28,7 @@ A new version comes out only when there is something to fix or improve.
 | Files | 1,652 | **639** | **61% fewer** |
 | Lines of code | 163,634 | **119,418** | **27% fewer** |
 | Source size | 26.6 MB | **8.1 MB** | **69% smaller** |
-| Dependencies | 111 | **66** | **41% fewer** |
+| Dependencies | 111 | **56** | **50% fewer** |
 
 Lines of code include styles and tests. Dependencies include the ones only used to
 build it. The website in `docs` is not counted.
@@ -392,6 +392,15 @@ seamless move. Press Esc to close the black screen.
 	sidebar.
 - The Epic, itch.io and Steam login windows can be used with a controller.
 - Store pages open logged in.
+- Folders in the arguments of a game keep their backslashes, and Amazon games get all
+	of their arguments.
+- A failed Epic or Amazon download, a failed GOG import and a Zoom or Humble installer
+	that crashed are reported as failed. So is a cloud sync that ended too early.
+- GOG playtime counts when a game ends without internet.
+- Changing the branch of a GOG game no longer resets the DLCs you chose.
+- After signing in with another Epic or Amazon account, the games of the earlier one are
+	gone.
+- Changes in the global settings reach every game right away, without a restart.
 - Several settings described something else than what they do. All of their texts can be
 	translated now.
 
@@ -411,6 +420,8 @@ seamless move. Press Esc to close the black screen.
 - Store commands, disk checks and launchers run directly on Windows, without starting
 	PowerShell each time.
 - Lists are drawn and refreshed only where something changed.
+- The Steam and itch.io helpers only run while they are needed.
+- Files that did not change are not written again.
 
 </dd></dl>
 
