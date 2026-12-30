@@ -942,7 +942,8 @@ class GlobalState extends PureComponent<Props> {
     void this.refreshLibrary({
       checkForUpdates: wasUpdating,
       runInBackground: true,
-      library: runner
+      // The queue does not name the store when it drops a game
+      library: runner ?? current.runner
     })
   }
 
