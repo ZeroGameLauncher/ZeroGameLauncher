@@ -1107,3 +1107,81 @@ describe('games of Epic which need another launcher', () => {
     expect(download).not.toHaveBeenCalled()
   })
 })
+
+describe('games of GOG for Linux', () => {
+  const game = () => libraryManagerMap.gog.getGame('game')
+  const setup = () => join(folder, 'Game', 'support')
+  /** Downloads the game with the script which sets it up */
+  const download = (script = 'touch "$(dirname "$0")/ran"') =>
+    fakeProgram(
+      'gog',
+      `mkdir -p '${setup()}'
+cat > '${setup()}/postinst.sh' <<'END'
+#!/bin/sh
+${script}
+END
+chmod +x '${setup()}/postinst.sh'`
+    )
+  const offer = (version?: string) =>
+    jest
+      .spyOn(libraryManagerMap.gog, 'getLinuxInstallerInfo')
+      .mockResolvedValue(version ? { version } : undefined)
+  const installedNow = () => installedGamesStore.get('installed', [])[0]
+  const install = async () =>
+    game().install({
+      path: folder,
+      platformToInstall: 'linux',
+      installDlcs: [],
+      installLanguage: 'de-DE'
+    } as unknown as InstallArgs)
+
+  beforeEach(() => {
+    prepare('gog', false)
+    offer('5')
+  })
+
+  test('are set up with their script', async () => {
+    download()
+    expect(await install()).toEqual({ status: 'done' })
+    expect(calls()[0]).toContain('download game --platform linux')
+    expect(existsSync(join(setup(), 'ran'))).toBe(true)
+    // They have versions, but no builds
+    expect(installedNow()).toMatchObject({
+      platform: 'linux',
+      version: '5',
+      buildId: '',
+      versionEtag: '',
+      language: 'de-DE'
+    })
+  })
+
+  test('are installed although their script fails', async () => {
+    download('exit 1')
+    expect(await install()).toEqual({ status: 'done' })
+    expect(isInstalled('gog')).toBe(true)
+  })
+
+  test('are updated in their language, or in a new one', async () => {
+    download()
+    await install()
+    rmSync(join(setup(), 'ran'))
+    offer('6')
+    expect(await game().update()).toEqual({ status: 'done' })
+    expect(calls().at(-1)).toMatch(/^.*update game --platform linux.*de-DE/)
+    expect(existsSync(join(setup(), 'ran'))).toBe(true)
+    expect(installedNow().version).toBe('6')
+
+    await game().update({ language: 'fr-FR' })
+    await game().update()
+    expect(calls().at(-1)).toContain('fr-FR')
+    expect(installedNow().language).toBe('fr-FR')
+  })
+
+  test('keep their version if the new one is not known', async () => {
+    download()
+    await install()
+    offer(undefined)
+    expect((await game().update()).status).toBe('error')
+    expect(installedNow().version).toBe('5')
+  })
+})

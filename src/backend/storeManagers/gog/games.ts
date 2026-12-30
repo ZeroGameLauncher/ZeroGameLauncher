@@ -873,9 +873,9 @@ export default class GOGGame implements Game {
       installed.buildId = installInfo.game.buildId
       installed.version = installInfo.game.version
       installed.branch = branch
-      installed.language = language
       installed.versionEtag = etag
     }
+    installed.language = language
     installed.installedDLCs = dlcs
     installed.install_size_bytes = await getPathDiskSize(install_path)
     installed.install_size = getFileSize(installed.install_size_bytes)

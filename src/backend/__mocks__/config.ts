@@ -11,7 +11,8 @@ export const GlobalConfig = (() => {
     setConfigValue,
     get: () => {
       return {
-        getSettings: () => config
+        getSettings: () => config,
+        hasSetting: (key: keyof AppSettings) => key in config
       }
     }
   }
