@@ -29,6 +29,9 @@ const installedGames = new Map<string, HumbleInstalledInfo>()
 const libraryItems = new Map<string, HumbleLibraryItem>()
 const artworkAttempts = new Set<string>()
 
+/** How long the downloads of a game that is not installed are reused */
+const DOWNLOADS_LIFESPAN_MS = 6 * 60 * 60_000
+
 const PLATFORMS: Record<string, HumbleInstallPlatform | undefined> = {
   windows: 'windows',
   mac: 'osx',
@@ -229,23 +232,60 @@ export function loadState() {
   )
 }
 
+async function loadDownloads(item: HumbleLibraryItem) {
+  const downloads = await fetchItemDownloads(item.id)
+  return { ...item, downloads, loadedAt: Date.now() }
+}
+
+/** Reads the downloads of one game again, as its files may have changed */
+export async function refreshItem(item: HumbleLibraryItem): Promise<void> {
+  try {
+    const fresh = await loadDownloads(item)
+    if (!isInstallable(fresh)) return
+    libraryItems.set(item.contentId, fresh)
+    const cached = itemsCache.get('items') ?? []
+    itemsCache.set(
+      'items',
+      cached.map((other) =>
+        other.contentId === item.contentId ? fresh : other
+      )
+    )
+  } catch (error) {
+    logWarning(
+      [`Could not load Humble downloads for ${item.title}:`, error],
+      LogPrefix.HumbleBundle
+    )
+  }
+}
+
 export async function refreshLibrary(): Promise<void> {
   const items = await fetchLibraryItems()
+  const known = new Map(
+    itemsCache.get('items')?.map((item) => [item.contentId, item])
+  )
   logInfo(
     ['Found', `${items.length}`, 'Humble DRM-free items'],
     LogPrefix.HumbleBundle
   )
 
   const loaded = await mapLimit(items, 4, async (item) => {
+    const old = known.get(item.contentId)
+    if (
+      old?.loadedAt &&
+      Date.now() - old.loadedAt < DOWNLOADS_LIFESPAN_MS &&
+      !installedGames.has(item.contentId)
+    ) {
+      return { ...item, downloads: old.downloads, loadedAt: old.loadedAt }
+    }
     try {
-      const downloads = await fetchItemDownloads(item.id)
-      return downloads.length ? { ...item, downloads } : undefined
+      const fresh = await loadDownloads(item)
+      return fresh.downloads.length ? fresh : undefined
     } catch (error) {
       logWarning(
         [`Could not load Humble downloads for ${item.title}:`, error],
         LogPrefix.HumbleBundle
       )
-      return libraryItems.get(item.contentId)
+      return old
     }
   })
   const detailed = loaded.filter((item) => item !== undefined)

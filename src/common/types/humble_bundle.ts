@@ -34,6 +34,8 @@ export interface HumbleLibraryItem {
   type: string
   deliveryMethods: string[]
   downloads: HumbleDownloadVariant[]
+  // When the downloads were read from the page of the item
+  loadedAt?: number
 }
 
 export interface HumbleInstalledInfo {

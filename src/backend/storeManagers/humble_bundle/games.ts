@@ -62,6 +62,7 @@ import {
   getLibraryItem,
   logMissingItem,
   persistInstalled,
+  refreshItem,
   removeInstalled,
   toHumblePlatform,
   updateLibraryEntry
@@ -133,19 +134,17 @@ async function runDownloadAndInstall(
     return { status: 'error', error: 'Humble item not found in library' }
   }
 
-  const download = getDownloadForApp(appName, platform)
-  if (!download) {
-    return {
-      status: 'error',
-      error: `Could not resolve a Humble download for ${platform}`
-    }
-  }
-
   const abort = createAbortController(appName)
   const gameSettings = await getAppSettings(appName)
 
   try {
     sendStatus(appName, action, installPath)
+
+    await refreshItem(item)
+    const download = getDownloadForApp(appName, platform)
+    if (!download) {
+      throw new Error(`Could not resolve a Humble download for ${platform}`)
+    }
 
     const signedUrl = await resolveSignedUrl(
       item.id,
