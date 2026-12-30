@@ -1,4 +1,4 @@
-import { statSync } from 'fs'
+import { readFileSync, statSync } from 'fs'
 import Store from 'electron-store'
 
 type Content = Record<string, unknown>
@@ -52,7 +52,17 @@ export default class CachedStore extends Store<Content> {
 
   set store(value: Content) {
     this.parsed = undefined
-    super.store = value
+    if (!this.isWritten(value)) super.store = value
+  }
+
+  /** A write replaces the whole file and waits for the disk, reading does not */
+  private isWritten(value: Content): boolean {
+    try {
+      const text = JSON.stringify(value, undefined, '\t')
+      return text === readFileSync(this.path, 'utf-8')
+    } catch {
+      return false
+    }
   }
 
   /** Like `get`, but without a copy. The result must not be changed. */

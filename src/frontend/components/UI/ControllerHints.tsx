@@ -40,8 +40,13 @@ interface Hints {
 /** What it does, and the buttons for it */
 type Hint = [label: string | undefined, ...buttons: (number | null)[]]
 
+/** Follows the focus only while a controller is in use */
 export default function ControllerHints() {
   const { activeController } = useContext(ContextProvider)
+  return activeController ? <HintBar controller={activeController} /> : null
+}
+
+function HintBar({ controller }: { controller: string }) {
   const [hints, setHints] = useState<Hints>({})
   const [canGoBack, setCanGoBack] = useState(false)
   const [hasTablist, setHasTablist] = useState(false)
@@ -161,9 +166,7 @@ export default function ControllerHints() {
     return () => window.removeEventListener('focus', onFocus, true)
   }, [location, inWebview])
 
-  if (!activeController) return null
-
-  const layoutName = detectGamepadLayout(activeController)
+  const layoutName = detectGamepadLayout(controller)
   const showTabHint =
     !inWebview &&
     ['standard', 'nintendo'].includes(layoutName) &&
@@ -207,9 +210,7 @@ export default function ControllerHints() {
     .filter((stack) => stack.length)
 
   return (
-    <div
-      className={`controller-hints ${detectControllerLayout(activeController)}`}
-    >
+    <div className={`controller-hints ${detectControllerLayout(controller)}`}>
       {shownHints.map((stack, place) => (
         <div className="hintStack" key={place}>
           {stack.map(([label, ...buttons]) => (

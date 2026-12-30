@@ -15,7 +15,7 @@ export async function getInfoFromGamesDB(
     return { steamID: '' }
   }
   const data = await libraryManagerMap['gog']
-    .getGamesdbData(storeName, appName, true)
+    .getGamesdbData(storeName, appName)
     .catch(() => undefined)
   const steamID =
     data?.game.releases.find((entry) => entry.platform_id === 'steam')

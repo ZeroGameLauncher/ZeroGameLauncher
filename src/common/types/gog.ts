@@ -1,4 +1,4 @@
-import type { InstallInfo, PerLanguageSize } from 'common/types'
+import type { GameInfo, InstallInfo, PerLanguageSize } from 'common/types'
 
 export type GogInstallPlatform = 'windows' | 'osx' | 'linux'
 
@@ -109,6 +109,9 @@ export interface GamesDBData extends GamesDBDataBase {
   supported_operating_systems: SingleLanguageDataObjectWithoutId[]
   game: GamesDBDataInner
 }
+
+/** What was found about each owned game and when, nothing if it is no game */
+export type KnownGogGames = Record<string, { at: number; info?: GameInfo }>
 
 interface GamesDBDataInner extends GamesDBDataBase {
   releases: Release[]

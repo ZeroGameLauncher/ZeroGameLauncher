@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from 'fs'
+import { readFileSync, statSync, writeFileSync } from 'fs'
 import CachedStore from 'common/cached_store'
 
 jest.mock('electron-store')
@@ -52,6 +52,19 @@ describe('CachedStore', () => {
     circular.self = circular
     expect(() => store.set('value', circular)).toThrow()
     expect(store.get('value')).toBe(1)
+  })
+
+  test('only writes what changed', () => {
+    const [store] = makeStore()
+    const games = [{ title: 'one', note: undefined }]
+    store.set('games', games)
+    const { ino } = statSync(store.path)
+    store.set('games', games)
+    store.delete('unknown')
+    expect(statSync(store.path).ino).toBe(ino)
+    store.set('games', [])
+    expect(statSync(store.path).ino).not.toBe(ino)
+    expect(store.get('games')).toEqual([])
   })
 
   test('parses the file once for repeated reads', () => {

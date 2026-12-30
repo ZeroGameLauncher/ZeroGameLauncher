@@ -20,6 +20,7 @@ import {
   GOGGameDotIdFile,
   GOGClientsResponse,
   GamesDBData,
+  KnownGogGames,
   Library,
   BuildItem,
   GalaxyLibraryEntry,
@@ -71,6 +72,9 @@ import { statSync } from 'fs'
 
 const library: Map<string, GameInfo> = new Map()
 const installedGames: Map<string, InstalledInfo> = new Map()
+
+/** How long the info of a game is kept before it is asked for again */
+const INFO_LIFESPAN_MS = 6 * 60 * 60_000
 
 const manifestPathOf = (appName: string) =>
   join(gogdlConfigPath, 'manifests', appName)
@@ -433,11 +437,14 @@ export default class GOGLibraryManager implements LibraryManager {
       return result
     }
 
-    apiInfoCache.use_in_memory() // Prevent blocking operations
+    // Older versions kept complete answers in this file
+    if (!apiInfoCache.has('games')) apiInfoCache.clear()
+    const known = apiInfoCache.get('games', {})
     const loadGame = async (game: GalaxyLibraryEntry) => {
       const appName = String(game.external_id)
-      const unifiedObject = await this.loadMetadata(game, credentials)
-      if (!unifiedObject) return
+      const info = await this.loadMetadata(game, credentials, known)
+      if (!info) return
+      const unifiedObject = { ...info }
 
       const oldData = library.get(unifiedObject.app_name)
       if (oldData) unifiedObject.folder_name = oldData.folder_name
@@ -476,7 +483,7 @@ export default class GOGLibraryManager implements LibraryManager {
       )
     ).filter((game) => game !== undefined)
 
-    apiInfoCache.commit() // Sync cache to drive
+    apiInfoCache.set('games', known)
     libraryStore.set('games', [redistGameInfo, ...games])
     logGamesList('gog', games)
     logInfo('Saved games data', LogPrefix.Gog)
@@ -486,20 +493,25 @@ export default class GOGLibraryManager implements LibraryManager {
 
   private async loadMetadata(
     { external_id, certificate }: GalaxyLibraryEntry,
-    { access_token }: GOGCredentials
+    { access_token }: GOGCredentials,
+    known: KnownGogGames
   ): Promise<GameInfo | undefined> {
     const appName = String(external_id)
+    const saved = known[appName]
+    if (saved && Date.now() - saved.at < INFO_LIFESPAN_MS) return saved.info
+
     for (let retries = 4; retries >= 0; retries--) {
       try {
         const data = await this.getGamesdbData(
           'gog',
           appName,
-          false,
           certificate,
           access_token
         )
-        if (data) return this.gogToUnifiedInfo(data)
-        break
+        if (!data) break
+        const info = this.gogToUnifiedInfo(data)
+        known[appName] = { at: Date.now(), info }
+        return info
       } catch {
         logError(
           `Error getting gamesdb data for ${appName} retries: ${retries}/5`,
@@ -1015,7 +1027,6 @@ export default class GOGLibraryManager implements LibraryManager {
    * This endpoint doesn't require user to be authenticated.
    * @param store Indicates a store we have game_id from, like: epic, itch, humble, gog, uplay
    * @param game_id ID of a game
-   * @param forceUpdate (optional) force data update check
    * @param certificate (optional) Galaxy library certificate
    * @param accessToken (optional) GOG Galaxy access token
    * @returns undefined if GOG does not know the game
@@ -1023,17 +1034,12 @@ export default class GOGLibraryManager implements LibraryManager {
   async getGamesdbData(
     store: string,
     game_id: string,
-    forceUpdate?: boolean,
     certificate?: string,
     accessToken?: string
   ): Promise<GamesDBData | undefined> {
     if (store == 'humble-bundle') {
       store = 'humble'
     }
-    const pieceId = `${store}_${game_id}`
-    const cachedData = !forceUpdate ? apiInfoCache.get(pieceId) : null
-    if (cachedData?.id) return cachedData
-
     const url = `https://gamesdb.gog.com/platforms/${store}/external_releases/${game_id}`
     const headers = {
       ...(certificate ? { 'X-GOG-Library-Cert': certificate } : {}),
@@ -1056,7 +1062,6 @@ export default class GOGLibraryManager implements LibraryManager {
         throw new Error('connection error', { cause: error })
       })
 
-    if (response) apiInfoCache.set(pieceId, response.data)
     return response?.data
   }
 

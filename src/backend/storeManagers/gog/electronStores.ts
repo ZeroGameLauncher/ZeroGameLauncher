@@ -3,7 +3,7 @@ import CacheStore from '../../cache'
 import { GameInfo, GameAchievement } from 'common/types'
 import {
   GOGSessionSyncQueueItem,
-  GamesDBData,
+  KnownGogGames,
   GogInstallInfo
 } from 'common/types/gog'
 
@@ -13,7 +13,10 @@ export const installedGamesStore = new TypeCheckedStoreBackend(
 
 export const configStore = new TypeCheckedStoreBackend('gogConfigStore')
 
-export const apiInfoCache = new CacheStore<GamesDBData>('gog_api_info')
+export const apiInfoCache = new CacheStore<KnownGogGames, 'games'>(
+  'gog_api_info',
+  null
+)
 export const libraryStore = new CacheStore<GameInfo[], 'games'>(
   'gog_library',
   null

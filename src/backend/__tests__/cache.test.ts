@@ -65,5 +65,9 @@ describe('backend/cache.ts', () => {
     testStore2.set('foo', 'bar')
     jest.setSystemTime(now)
     expect(testStore2.get('foo')).toBe('bar')
+    // Without a date the same value is not written again
+    const other = new Store({ cwd: 'store_cache', name: 'test_store_3' })
+    new CacheStore<string>('test_store_3', null).set('foo', 'bar')
+    expect(other.store).toEqual({ foo: 'bar' })
   })
 })

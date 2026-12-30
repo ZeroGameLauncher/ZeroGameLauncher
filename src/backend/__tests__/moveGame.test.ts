@@ -4,6 +4,7 @@ import { EventEmitter } from 'events'
 import { lstat, rename } from 'fs/promises'
 import { PassThrough } from 'stream'
 import { moveGame } from '../utils'
+import { sendFrontendMessage } from '../ipc'
 
 jest.mock('child_process', () => ({ spawn: jest.fn(), exec: jest.fn() }))
 jest.mock('backend/logger', () => ({
@@ -12,6 +13,11 @@ jest.mock('backend/logger', () => ({
   logWarning: jest.fn(),
   logError: jest.fn(),
   logDebug: jest.fn()
+}))
+jest.mock('../ipc', () => ({
+  addHandler: jest.fn(),
+  addListener: jest.fn(),
+  sendFrontendMessage: jest.fn()
 }))
 jest.mock('backend/constants/environment', () => ({ isLinux: true }))
 jest.mock('fs/promises', () => ({
@@ -27,12 +33,15 @@ jest.mock('graceful-fs', () => ({
 
 type FakeChild = EventEmitter & { stdout: PassThrough; stderr: PassThrough }
 
-function mockRun(exitCode: number) {
+function mockRun(exitCode: number, output: string[] = []) {
   ;(spawn as unknown as jest.Mock).mockImplementation(() => {
     const child = new EventEmitter() as FakeChild
     child.stdout = new PassThrough()
     child.stderr = new PassThrough()
-    setImmediate(() => child.emit('close', exitCode))
+    setImmediate(() => {
+      output.forEach((data) => child.stdout.emit('data', data))
+      child.emit('close', exitCode)
+    })
     return child
   })
 }
@@ -121,5 +130,22 @@ describe('moveGame', () => {
 
     expect(result.status).toBe('done')
     expect(spawnCalls().some(([command]) => command === 'rm')).toBe(true)
+  })
+
+  it('does not show every small file', async () => {
+    const names = Array.from({ length: 500 }, (_, i) => `file${i}\n`)
+    mockRun(0, names)
+
+    await moveGame('/new-place', gameInfo)
+
+    const shown = jest
+      .mocked(sendFrontendMessage)
+      .mock.calls.filter(([name]) => name === 'progressUpdate')
+    expect(shown.length).toBeGreaterThan(0)
+    expect(shown.length).toBeLessThan(10)
+    expect(shown[0][1]).toMatchObject({
+      status: 'moving',
+      progress: { file: 'file0' }
+    })
   })
 })

@@ -794,6 +794,7 @@ export async function moveGame(
   logInfo(`Moving ${gameInfo.title} to ${newInstallPath}`, LogPrefix.Backend)
 
   const destination = join(newInstallPath, basename(install_path))
+  let lastShown = 0
   const problem =
     findMoveProblem(install_path, destination) ??
     ((await renameFolder(install_path, destination))
@@ -801,13 +802,17 @@ export async function moveGame(
       : await (isWindows ? moveOnWindows : moveOnUnix)(
           install_path,
           destination,
-          (progress) =>
+          (progress) => {
+            // Small files are reported by the hundreds each second
+            if (Date.now() - lastShown < 250) return
+            lastShown = Date.now()
             sendFrontendMessage('progressUpdate', {
               appName: gameInfo.app_name,
               runner: gameInfo.runner,
               status: 'moving',
               progress
             })
+          }
         ))
   if (problem) {
     logError([`Error moving ${gameInfo.title}:`, problem], LogPrefix.Backend)
