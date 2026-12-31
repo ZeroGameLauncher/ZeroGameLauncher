@@ -5,7 +5,7 @@ import {
   SettingRow,
   TextInputField
 } from 'frontend/components/UI'
-import { hasLogo } from 'frontend/helpers/games'
+import { getLogo } from 'frontend/helpers/games'
 import { ModalFooter } from 'frontend/components/UI/Modal'
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -32,6 +32,8 @@ function StoreGame({ gameInfo, onClose, finishSlot }: Props) {
   // Unset until the user decides, see `showsLogo`
   const [logo, setLogo] = useState(overrides?.show_logo)
   const isStoreCover = !square || square === gameInfo.art_square
+  const logoUrl = getLogo(gameInfo)
+  const hasLogo = logo ?? isStoreCover
   const [hasSgdbKey, setHasSgdbKey] = useState(false)
 
   useEffect(() => {
@@ -77,12 +79,14 @@ function StoreGame({ gameInfo, onClose, finishSlot }: Props) {
         heroUrl={cover}
         setHeroUrl={setCover}
         hasSgdbKey={hasSgdbKey}
+        original={{ image: gameInfo.art_square, hero: gameInfo.art_cover }}
+        logoUrl={hasLogo ? logoUrl : undefined}
       >
-        {hasLogo(gameInfo) && (
+        {logoUrl && (
           <SettingRow label={t('edit-game.show-logo')} htmlFor="edit-game-logo">
             <Checkbox
               id="edit-game-logo"
-              checked={logo ?? isStoreCover}
+              checked={hasLogo}
               onChange={({ target }) => setLogo(target.checked)}
             />
           </SettingRow>

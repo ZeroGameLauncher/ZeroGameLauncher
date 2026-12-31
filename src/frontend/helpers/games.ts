@@ -189,12 +189,12 @@ export function formatReleaseDate(date: string, locale: string) {
 }
 
 /** Epic and GOG have the name of some games as a picture of its own */
-export const hasLogo = ({ art_logo, runner }: GameInfo) =>
-  !!art_logo && runner !== 'nile'
+export const getLogo = ({ art_logo, runner }: GameInfo) =>
+  art_logo && runner !== 'nile' ? `${art_logo}?h=400&resize=1&w=300` : undefined
 
 /** Covers of the user have the name on them already */
 export const showsLogo = (game: GameInfo) =>
-  hasLogo(game) && (game.overrides?.show_logo ?? !game.overrides?.art_square)
+  !!getLogo(game) && (game.overrides?.show_logo ?? !game.overrides?.art_square)
 
 export function getImageFormatting(cover: string, runner: Runner) {
   if (!cover || cover === 'fallback') return fallbackImage

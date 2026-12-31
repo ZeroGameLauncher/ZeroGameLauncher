@@ -149,6 +149,31 @@ describe('EditGame', () => {
     expect(saved()).toBeUndefined()
   })
 
+  it('shows the logo on the preview of the cover while it is ticked', () => {
+    edit({ runner: 'legendary', install: {}, art_logo: 'logo.png' })
+    const shown = () => !!document.querySelector('.appImageLogo')
+    expect(shown()).toBe(true)
+    fireEvent.click(logoBox())
+    expect(shown()).toBe(false)
+    fireEvent.click(logoBox())
+    expect(shown()).toBe(true)
+  })
+
+  it.each([
+    ['sideload-image', 0, 'https://example.com/cover.png'],
+    ['sideload-cover', 1, 'https://example.com/wide.png']
+  ])('takes back only %s with its own button', (id, index, original) => {
+    const own = { art_square: 'own', art_cover: 'own-wide' }
+    edit({ runner: 'gog', install: {}, overrides: own })
+    const button =
+      document.querySelectorAll<HTMLButtonElement>('.imageResetButton')[index]
+    fireEvent.click(button)
+    expect(field(id).value).toBe(original)
+    expect(button.disabled).toBe(true)
+    const other = index ? 'sideload-image' : 'sideload-cover'
+    expect(field(other).value).toMatch(/^own/)
+  })
+
   it('has no choice for games without a logo', () => {
     edit({ runner: 'gog', install: {} })
     expect(logoBox()).toBeNull()

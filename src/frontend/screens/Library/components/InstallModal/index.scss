@@ -499,6 +499,16 @@
   gap: var(--space-md);
 }
 
+// Next to the path, which gets shorter
+.sideloadImagesForm .textInputFieldWrapper:has(> .imageResetButton) {
+  grid-template: 'label label' 'input reset' / minmax(0, 1fr) auto;
+  column-gap: var(--space-xs-fixed);
+}
+
+.imageResetButton {
+  grid-area: reset;
+}
+
 .sideloadImagesPreview {
   flex: 0 0 auto;
   width: 240px;
@@ -558,14 +568,25 @@
 
   .appImage {
     aspect-ratio: 3 / 4;
-    object-fit: cover;
+    object-fit: contain;
+    background: var(--gradient-gamecard);
     display: block;
     width: 100%;
     transition: 200ms;
 
     &.heroImage {
       aspect-ratio: 1600 / 650;
+      object-fit: cover;
     }
+  }
+
+  // Where the library has it
+  .appImageLogo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 50%;
   }
 
   .imageLoadingOverlay,

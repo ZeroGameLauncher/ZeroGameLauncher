@@ -3,12 +3,13 @@ import { type ReactNode, useEffect, useRef, useState } from 'react'
 import classNames from 'classnames'
 import {
   Alert,
+  Button,
   CachedImage,
   SteamGridDBPicker,
   Icon,
   SectionHeader
 } from 'frontend/components/UI'
-import { Folder, LoaderCircle, Search } from 'lucide-react'
+import { Folder, LoaderCircle, RotateCcw, Search } from 'lucide-react'
 import fallbackImage from 'frontend/assets/fallback_card.png'
 import { useTranslation } from 'react-i18next'
 import { TextInputWithIconField } from 'frontend/components/UI/fields'
@@ -23,6 +24,10 @@ type Props = {
   heroUrl: string
   setImageUrl: (val: string) => void
   setHeroUrl: (val: string) => void
+  /** Images of the store, to go back to */
+  original?: { image: string; hero: string }
+  /** Shown on the cover */
+  logoUrl?: string
   /** Below the fields of the covers */
   children?: ReactNode
 }
@@ -65,6 +70,8 @@ export default function ImagesStep({
   heroUrl,
   setHeroUrl,
   hasSgdbKey,
+  original,
+  logoUrl,
   children
 }: Props) {
   const { t } = useTranslation('gamepage')
@@ -136,6 +143,23 @@ export default function ImagesStep({
     />
   )
 
+  const resetButton = (
+    url: string,
+    originalUrl: string | undefined,
+    setUrl: (url: string) => void
+  ) =>
+    originalUrl !== undefined && (
+      <Button
+        variant="secondary"
+        className="imageResetButton"
+        icon={<Icon glyph={RotateCcw} size="md" />}
+        title={t('edit-game.reset')}
+        aria-label={t('edit-game.reset')}
+        disabled={url === originalUrl}
+        onClick={() => setUrl(originalUrl)}
+      />
+    )
+
   const preview = (
     target: 'cover' | 'square',
     image: JSX.Element,
@@ -183,6 +207,7 @@ export default function ImagesStep({
                 value={imageUrl}
                 icon={<Icon glyph={Folder} size="md" />}
                 onIconClick={() => handleSelectLocalImage('square')}
+                afterInput={resetButton(imageUrl, original?.image, setImageUrl)}
               />
               <TextInputWithIconField
                 label={t('sideload.info.cover-hint')}
@@ -192,6 +217,7 @@ export default function ImagesStep({
                 value={heroUrl}
                 icon={<Icon glyph={Folder} size="md" />}
                 onIconClick={() => handleSelectLocalImage('cover')}
+                afterInput={resetButton(heroUrl, original?.hero, setHeroUrl)}
               />
               {children}
             </div>
@@ -203,15 +229,24 @@ export default function ImagesStep({
             <div className="sideloadImages">
               {preview(
                 'square',
-                <CachedImage
-                  className={classNames('appImage', {
-                    blackWhiteImage: searching
-                  })}
-                  src={imageUrl || fallbackImage}
-                  fallback={heroUrl || fallbackImage}
-                  onLoad={() => setImageLoading(false)}
-                  onError={() => setImageLoading(false)}
-                />,
+                <>
+                  <CachedImage
+                    className={classNames('appImage', {
+                      blackWhiteImage: searching
+                    })}
+                    src={imageUrl || fallbackImage}
+                    fallback={heroUrl || fallbackImage}
+                    onLoad={() => setImageLoading(false)}
+                    onError={() => setImageLoading(false)}
+                  />
+                  {logoUrl && (
+                    <CachedImage
+                      className="appImageLogo"
+                      src={logoUrl}
+                      alt=""
+                    />
+                  )}
+                </>,
                 searching || imageLoading
               )}
               {preview(

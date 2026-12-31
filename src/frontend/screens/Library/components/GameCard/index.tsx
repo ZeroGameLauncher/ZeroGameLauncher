@@ -30,6 +30,7 @@ import { getProgress, getStoreName, sendKill } from 'frontend/helpers'
 import { install, launch, updateGame } from 'frontend/helpers/library'
 import {
   getImageFormatting,
+  getLogo,
   isGameHidden,
   isHiddenByDefault,
   showsLogo
@@ -137,7 +138,6 @@ const FullGameCard = ({
   const { openGameSettingsModal } = useGlobalState.keys('openGameSettingsModal')
 
   const {
-    art_logo: logo,
     app_name: appName,
     runner,
     is_installed: isInstalled,
@@ -491,7 +491,7 @@ const FullGameCard = ({
             {grid && showsLogo(gameInfo) && (
               <CachedImage
                 alt=""
-                src={`${logo}?h=400&resize=1&w=300`}
+                src={getLogo(gameInfo)!}
                 className="gameLogo"
               />
             )}
