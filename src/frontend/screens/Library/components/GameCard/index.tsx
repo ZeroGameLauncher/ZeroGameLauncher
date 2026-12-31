@@ -444,7 +444,11 @@ const FullGameCard = ({
             </Badge>
           ) : (
             gameInfo.storeStatus && (
-              <Badge variant="warning" onOverlay className="gameCardStatus">
+              <Badge
+                variant="warning"
+                onOverlay
+                className="gameCardStatus gameCardStatus--store"
+              >
                 {gameInfo.storeStatus === 'removed'
                   ? t('status.removed')
                   : t('status.delisted')}

@@ -108,7 +108,9 @@ export default function DownloadItem({
   const waitingPaused = !isCurrent && !!element.pausedAt && !status
   const isPreparing =
     isCurrent && !isPaused && !finished && !canceled && !hasStarted
-  const { art_cover, art_square } = { ...gameInfo, ...gameInfo.overrides }
+  // Empty for what the user did not change
+  const art_cover = gameInfo.overrides?.art_cover || gameInfo.art_cover
+  const art_square = gameInfo.overrides?.art_square || gameInfo.art_square
   const isDlc = gameInfo.install?.is_dlc
 
   const openGamePage = () =>

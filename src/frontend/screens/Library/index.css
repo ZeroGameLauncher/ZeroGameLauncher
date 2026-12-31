@@ -89,7 +89,7 @@ body:has(.libraryStickyTop) {
   margin-block: var(--space-2xl-fixed) var(--space-md-fixed);
 }
 
-.librarySectionHeader:first-of-type {
+.libraryStickyTop + .librarySectionHeader {
   margin-block-start: var(--space-md-fixed);
 }
 
@@ -221,7 +221,9 @@ body:has(.libraryStickyTop) {
   max-width: calc(100% - 64px);
   overflow: hidden;
   text-overflow: ellipsis;
-  transition: transform 180ms ease;
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
 }
 
 .gameCardStatus--pending::after {
@@ -462,10 +464,15 @@ body:has(.libraryStickyTop) {
 @media (hover: hover) {
   .gameCardWrapper:not(:hover) .gameCard:not(:focus-within) {
     .StoreBadge,
+    .family-share-icon,
     > .icons > .settingsIcon {
       opacity: 0;
       transform: translateY(-4px);
       pointer-events: none;
+    }
+
+    > .gameCardStatus--store {
+      opacity: 0;
     }
   }
 
@@ -504,7 +511,8 @@ body:has(.libraryStickyTop) {
 }
 
 .gameCard > .gameCardCaption,
-.gameCard .StoreBadge {
+.gameCard .StoreBadge,
+.gameCard .family-share-icon {
   transition:
     opacity 180ms ease,
     transform 180ms ease;

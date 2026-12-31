@@ -262,7 +262,8 @@ export default function ConsoleMode() {
           ? {
               ...g,
               title: g.overrides.title || g.title,
-              art_square: g.overrides.art_square || g.art_square
+              art_square: g.overrides.art_square || g.art_square,
+              art_cover: g.overrides.art_cover || g.art_cover
             }
           : g
       )
