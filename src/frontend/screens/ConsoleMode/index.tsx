@@ -4,6 +4,7 @@ import {
   memo,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -329,7 +330,9 @@ export default function ConsoleMode() {
     }
   }, [visibleGames.length, focusedIndex])
 
-  useEffect(() => {
+  // Before the page is drawn, or the first games flash up when it opens further
+  // down
+  useLayoutEffect(() => {
     // also runs when `idle` flips back to true so focus returns to the grid
     // after an overlay/dialog closes
     const card = cardRefs.current[focusedIndex]

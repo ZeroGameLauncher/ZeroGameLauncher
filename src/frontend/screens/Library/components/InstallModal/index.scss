@@ -568,15 +568,13 @@
 
   .appImage {
     aspect-ratio: 3 / 4;
-    object-fit: contain;
-    background: var(--gradient-gamecard);
+    object-fit: cover;
     display: block;
     width: 100%;
     transition: 200ms;
 
     &.heroImage {
       aspect-ratio: 1600 / 650;
-      object-fit: cover;
     }
   }
 

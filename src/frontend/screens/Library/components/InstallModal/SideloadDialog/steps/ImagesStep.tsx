@@ -156,7 +156,11 @@ export default function ImagesStep({
         title={t('edit-game.reset')}
         aria-label={t('edit-game.reset')}
         disabled={url === originalUrl}
-        onClick={() => setUrl(originalUrl)}
+        onClick={({ currentTarget }) => {
+          setUrl(originalUrl)
+          // It gets disabled, and a controller needs something selected
+          currentTarget.parentElement?.querySelector('button')?.focus()
+        }}
       />
     )
 

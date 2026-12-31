@@ -170,6 +170,9 @@ describe('EditGame', () => {
     fireEvent.click(button)
     expect(field(id).value).toBe(original)
     expect(button.disabled).toBe(true)
+    expect(document.activeElement).toBe(
+      button.parentElement!.querySelector('.inputIcon')
+    )
     const other = index ? 'sideload-image' : 'sideload-cover'
     expect(field(other).value).toMatch(/^own/)
   })

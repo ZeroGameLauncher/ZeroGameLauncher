@@ -185,7 +185,6 @@ body:has(.libraryStickyTop) {
 
 .gameCard .gameImg {
   aspect-ratio: var(--card-ratio);
-  object-fit: contain;
 }
 
 .gameImg:not(.installed) {
