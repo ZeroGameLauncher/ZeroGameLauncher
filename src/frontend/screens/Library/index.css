@@ -26,7 +26,7 @@
 /* When the library header is sticky, scroll-into-view must leave room for it,
    otherwise a focused card ends up hidden behind the toolbar. */
 body:has(.libraryStickyTop) {
-  scroll-padding-top: 220px;
+  scroll-padding-top: 164px;
 }
 
 .libraryStickyTop {
@@ -38,7 +38,7 @@ body:has(.libraryStickyTop) {
 
 .libraryHeader {
   text-align: start;
-  padding: var(--space-md) var(--space-md-fixed);
+  padding: var(--space-xs-fixed) var(--space-md-fixed);
   margin: 0;
   font-size: var(--text-xl);
   font-weight: var(--semibold);
@@ -147,7 +147,7 @@ body:has(.libraryStickyTop) {
 /* room for the sticky library header when a card is scrolled into view */
 .gameCard,
 .gameListItem {
-  scroll-margin-block-start: 220px;
+  scroll-margin-block-start: 164px;
 }
 
 .gameCard > a {
@@ -683,7 +683,6 @@ body:has(.libraryStickyTop) {
   display: flex;
   align-items: center;
   gap: var(--space-sm);
-  margin-top: var(--space-md);
 }
 
 .ActionIcons {
