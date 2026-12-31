@@ -1,7 +1,7 @@
 /**
  * @jest-environment jsdom
  */
-import { initGamepad } from '../gamepad'
+import { getLastGame, initGamepad } from '../gamepad'
 
 const buttons = Array.from({ length: 17 }, () => ({ pressed: false, value: 0 }))
 const pad = {
@@ -168,4 +168,11 @@ it('still selects a game when there is no dialog', () => {
   get('dialog').remove()
   press(DOWN)
   expect(focusedId()).toBe('card')
+})
+
+it('knows the game that was last selected in the library', () => {
+  get('card').focus()
+  expect(getLastGame()).toBe('a')
+  get('one').focus()
+  expect(getLastGame()).toBe('a')
 })

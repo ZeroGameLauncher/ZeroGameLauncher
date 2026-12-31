@@ -128,7 +128,8 @@
 .gamePage__cover {
   width: 200px;
   aspect-ratio: 3 / 4;
-  object-fit: cover;
+  object-fit: contain;
+  background: var(--gradient-gamecard);
   border-radius: var(--radius-sm);
 }
 

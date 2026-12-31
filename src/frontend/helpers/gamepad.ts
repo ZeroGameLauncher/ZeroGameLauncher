@@ -252,6 +252,9 @@ const cardKey = (card: HTMLElement) =>
 
 let lastGame = localStorage.getItem(LAST_GAME)
 
+/** The game that was last selected or clicked in the library */
+export const getLastGame = () => lastGame?.slice(lastGame.indexOf(',') + 1)
+
 /** Written to the disk only when a game is opened or started */
 function rememberGame({ target, type }: Event) {
   const card = (target as HTMLElement | null)?.closest<HTMLElement>(

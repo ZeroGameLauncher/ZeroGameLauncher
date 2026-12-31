@@ -24,6 +24,7 @@ import ZeroIcon from 'frontend/components/UI/ZeroIcon'
 import { ButtonGlyph, CachedImage, Icon } from 'frontend/components/UI'
 import { getProgress, sendKill, shortStoreNames } from 'frontend/helpers'
 import { timestampStore } from 'frontend/helpers/electronStores'
+import { getLastGame } from 'frontend/helpers/gamepad'
 import { getImageFormatting, isGameHidden } from 'frontend/helpers/games'
 import { updateGame } from 'frontend/helpers/library'
 import { useProgress } from 'frontend/state/InstallProgress'
@@ -232,7 +233,6 @@ export default function ConsoleMode() {
   const [sortMode, setSortMode] =
     useState<(typeof SORT_MODES)[number]>('last_played')
   const [onlyInstalled, setOnlyInstalled] = useState(true)
-  const [focusedIndex, setFocusedIndex] = useState(0)
   const [dialog, setDialog] = useState<Dialog | null>(null)
   const idle = !dialog
   const isLaunching = dialog?.kind === 'launch'
@@ -240,8 +240,9 @@ export default function ConsoleMode() {
   const { connected, layout } = useGamepadInfo()
   const cardRefs = useRef<Array<HTMLButtonElement | null>>([])
   const topBarRef = useRef<HTMLDivElement | null>(null)
-  // A smooth scroll would fall behind while pages are turned
-  const isTurningPage = useRef(false)
+  // A smooth scroll would fall behind while pages are turned, and is a long way
+  // to the first game
+  const isTurningPage = useRef(true)
 
   useEffect(() => {
     if (!refreshing && allGames.every(({ runner }) => runner === 'sideload')) {
@@ -289,6 +290,15 @@ export default function ConsoleMode() {
         (a.title || '').localeCompare(b.title || '') * direction
     )
   }, [shownGames, onlyInstalled, activeStore, sortMode])
+
+  // Starts at the game the user was at in the library
+  const [focusedIndex, setFocusedIndex] = useState(() => {
+    const lastGame = getLastGame()
+    return Math.max(
+      0,
+      visibleGames.findIndex(({ app_name }) => app_name === lastGame)
+    )
+  })
 
   const stores = useMemo(() => {
     if (!shownGames.length) return []
