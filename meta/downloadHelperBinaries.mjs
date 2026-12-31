@@ -112,7 +112,7 @@ async function download(url, attempts = 4) {
   } catch (error) {
     if (attempts === 1) throw new Error(`Could not download ${url}: ${error}`)
     console.warn(`Trying again: ${url}, ${error}`)
-    await new Promise((resolve) => setTimeout(resolve, 5000))
+    await new Promise((resolve) => setTimeout(resolve, 60_000 / attempts))
     return download(url, attempts - 1)
   }
 }
