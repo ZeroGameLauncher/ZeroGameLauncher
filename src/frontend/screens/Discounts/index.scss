@@ -116,9 +116,12 @@
 
 .discountsScreen__source {
   align-self: center;
+  padding: 0;
+  border: 0;
   color: var(--text-secondary);
   background: none;
   text-decoration: underline;
+  cursor: pointer;
 }
 
 .discountsScreen__main {
