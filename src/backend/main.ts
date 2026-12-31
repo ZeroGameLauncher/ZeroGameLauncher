@@ -1303,8 +1303,8 @@ addHandler('addScannedSideloadGames', async (e, presetId, gameIds) =>
 )
 
 addListener('setGameMetadataOverride', (e, args) => {
-  const { appName, title, art_cover, art_square } = args
-  setGameOverrides(appName, { title, art_cover, art_square })
+  const { appName, ...override } = args
+  setGameOverrides(appName, override)
   sendFrontendMessage('metadataChanged', getAllGameOverrides())
 })
 

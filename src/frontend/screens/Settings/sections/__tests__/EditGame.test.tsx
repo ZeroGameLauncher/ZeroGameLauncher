@@ -125,6 +125,35 @@ describe('EditGame', () => {
     })
   })
 
+  const logoBox = () => field('edit-game-logo')
+  const saved = () => setGameMetadataOverride.mock.calls[0][0].show_logo
+
+  it('takes the logo off covers of the user, unless they want it', () => {
+    edit({ runner: 'legendary', install: {}, art_logo: 'logo.png' })
+    expect(logoBox().checked).toBe(true)
+    fireEvent.change(field('sideload-image'), { target: { value: 'new' } })
+    expect(logoBox().checked).toBe(false)
+    fireEvent.click(logoBox())
+    fireEvent.click(finish())
+    expect(saved()).toBe(true)
+  })
+
+  it('only saves the logo when it is not the usual', () => {
+    edit({ runner: 'legendary', install: {}, art_logo: 'logo.png' })
+    fireEvent.click(logoBox())
+    fireEvent.click(finish())
+    expect(saved()).toBe(false)
+    setGameMetadataOverride.mockClear()
+    fireEvent.click(logoBox())
+    fireEvent.click(finish())
+    expect(saved()).toBeUndefined()
+  })
+
+  it('has no choice for games without a logo', () => {
+    edit({ runner: 'gog', install: {} })
+    expect(logoBox()).toBeNull()
+  })
+
   it('goes back to what the store says', () => {
     edit({
       runner: 'gog',

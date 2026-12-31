@@ -31,7 +31,7 @@ export function setGameOverrides(
   try {
     const currentOverrides = getAllGameOverrides()
 
-    if (override.title || override.art_cover || override.art_square) {
+    if (Object.values(override).some((v) => v || v === false)) {
       currentOverrides[appName] = override
     } else {
       delete currentOverrides[appName]

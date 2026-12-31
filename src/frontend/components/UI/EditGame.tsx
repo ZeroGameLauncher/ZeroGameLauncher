@@ -1,5 +1,11 @@
 import type { GameInfo } from 'common/types'
-import { Button, TextInputField } from 'frontend/components/UI'
+import {
+  Button,
+  Checkbox,
+  SettingRow,
+  TextInputField
+} from 'frontend/components/UI'
+import { hasLogo } from 'frontend/helpers/games'
 import { ModalFooter } from 'frontend/components/UI/Modal'
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -23,6 +29,9 @@ function StoreGame({ gameInfo, onClose, finishSlot }: Props) {
   const [square, setSquare] = useState(
     overrides?.art_square || gameInfo.art_square
   )
+  // Unset until the user decides, see `showsLogo`
+  const [logo, setLogo] = useState(overrides?.show_logo)
+  const isStoreCover = !square || square === gameInfo.art_square
   const [hasSgdbKey, setHasSgdbKey] = useState(false)
 
   useEffect(() => {
@@ -36,7 +45,8 @@ function StoreGame({ gameInfo, onClose, finishSlot }: Props) {
       appName: gameInfo.app_name,
       title: name === gameInfo.title ? '' : name,
       art_cover: cover === gameInfo.art_cover ? '' : cover,
-      art_square: square === gameInfo.art_square ? '' : square
+      art_square: isStoreCover ? '' : square,
+      show_logo: logo === isStoreCover ? undefined : logo
     })
     onClose()
   }
@@ -45,6 +55,7 @@ function StoreGame({ gameInfo, onClose, finishSlot }: Props) {
     setTitle(gameInfo.title)
     setCover(gameInfo.art_cover)
     setSquare(gameInfo.art_square)
+    setLogo(undefined)
   }
 
   return (
@@ -66,7 +77,17 @@ function StoreGame({ gameInfo, onClose, finishSlot }: Props) {
         heroUrl={cover}
         setHeroUrl={setCover}
         hasSgdbKey={hasSgdbKey}
-      />
+      >
+        {hasLogo(gameInfo) && (
+          <SettingRow label={t('edit-game.show-logo')} htmlFor="edit-game-logo">
+            <Checkbox
+              id="edit-game-logo"
+              checked={logo ?? isStoreCover}
+              onChange={({ target }) => setLogo(target.checked)}
+            />
+          </SettingRow>
+        )}
+      </ImagesStep>
       {overrides && (
         <ModalFooter>
           <Button variant="secondary" onClick={handleReset}>

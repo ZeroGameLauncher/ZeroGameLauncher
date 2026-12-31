@@ -303,6 +303,8 @@ export interface GameMetadataOverride {
   title?: string
   art_cover?: string
   art_square?: string
+  /** Unset: only on the cover of the store */
+  show_logo?: boolean
 }
 
 export type HDRMode = 'auto' | 'force' | 'off'

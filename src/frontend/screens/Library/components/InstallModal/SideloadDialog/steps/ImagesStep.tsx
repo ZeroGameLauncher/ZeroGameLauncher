@@ -1,5 +1,5 @@
 import '../../index.scss'
-import { useEffect, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 import classNames from 'classnames'
 import {
   Alert,
@@ -23,6 +23,8 @@ type Props = {
   heroUrl: string
   setImageUrl: (val: string) => void
   setHeroUrl: (val: string) => void
+  /** Below the fields of the covers */
+  children?: ReactNode
 }
 
 function toFileUrl(path: string): string {
@@ -62,7 +64,8 @@ export default function ImagesStep({
   setImageUrl,
   heroUrl,
   setHeroUrl,
-  hasSgdbKey
+  hasSgdbKey,
+  children
 }: Props) {
   const { t } = useTranslation('gamepage')
 
@@ -190,6 +193,7 @@ export default function ImagesStep({
                 icon={<Icon glyph={Folder} size="md" />}
                 onIconClick={() => handleSelectLocalImage('cover')}
               />
+              {children}
             </div>
           </div>
           <div className="sideloadImagesPreview">

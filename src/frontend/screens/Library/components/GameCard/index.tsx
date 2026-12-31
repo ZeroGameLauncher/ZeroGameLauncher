@@ -31,7 +31,8 @@ import { install, launch, updateGame } from 'frontend/helpers/library'
 import {
   getImageFormatting,
   isGameHidden,
-  isHiddenByDefault
+  isHiddenByDefault,
+  showsLogo
 } from 'frontend/helpers/games'
 import { useTranslation } from 'react-i18next'
 import ContextProvider from 'frontend/state/ContextProvider'
@@ -136,7 +137,7 @@ const FullGameCard = ({
   const { openGameSettingsModal } = useGlobalState.keys('openGameSettingsModal')
 
   const {
-    art_logo: logo = undefined,
+    art_logo: logo,
     app_name: appName,
     runner,
     is_installed: isInstalled,
@@ -487,7 +488,7 @@ const FullGameCard = ({
               onError={grid ? steamCover.onError : undefined}
               onFinalError={grid ? steamCover.onFinalError : undefined}
             />
-            {grid && logo && runner !== 'nile' && (
+            {grid && showsLogo(gameInfo) && (
               <CachedImage
                 alt=""
                 src={`${logo}?h=400&resize=1&w=300`}

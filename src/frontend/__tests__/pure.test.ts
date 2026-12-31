@@ -17,6 +17,7 @@ import {
 } from '../helpers/gamepadLayouts'
 import {
   isGameHidden,
+  showsLogo,
   defaultStoresFilters,
   normalizeStoresFilters,
   withStoreEnabled,
@@ -225,6 +226,29 @@ const game = (extra: Partial<GameInfo> = {}) =>
   ({ app_name: '570', title: 'Dota 2', ...extra }) as GameInfo
 const entry = { appName: '570', title: 'Dota 2' }
 const none = { list: [], shown: [] }
+
+describe('showsLogo', () => {
+  const art_logo = 'logo.png'
+  it.each([
+    ['cover of the store', { art_logo }, true],
+    ['own cover', { art_logo, overrides: { art_square: 'own' } }, false],
+    ['own wide cover', { art_logo, overrides: { art_cover: 'own' } }, true],
+    [
+      'own cover, logo wanted',
+      { art_logo, overrides: { art_square: 'own', show_logo: true } },
+      true
+    ],
+    [
+      'logo not wanted',
+      { art_logo, overrides: { art_square: '', show_logo: false } },
+      false
+    ],
+    ['no logo', { overrides: { show_logo: true } }, false],
+    ['Amazon', { art_logo, runner: 'nile' as const }, false]
+  ])('%s', (_name, extra: Partial<GameInfo>, shown) => {
+    expect(showsLogo(game({ runner: 'legendary', ...extra }))).toBe(shown)
+  })
+})
 
 describe('isGameHidden', () => {
   it('shows a plain game', () => {
