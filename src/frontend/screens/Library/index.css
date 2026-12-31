@@ -38,7 +38,7 @@ body:has(.libraryStickyTop) {
 
 .libraryHeader {
   text-align: start;
-  padding: var(--space-xs-fixed) var(--space-md-fixed);
+  padding: var(--space-md-fixed) var(--space-md-fixed) var(--space-xs-fixed);
   margin: 0;
   font-size: var(--text-xl);
   font-weight: var(--semibold);
