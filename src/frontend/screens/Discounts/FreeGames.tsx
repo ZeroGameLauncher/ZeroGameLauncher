@@ -168,44 +168,46 @@ export default function FreeGames({ kind }: { kind: FreeGameKind }) {
   return (
     <div className="discountsScreen__body discountsScreen__body--free">
       <div className="discountsScreen__main">
-        <Button
-          className="discountsScreen__refresh"
-          variant="ghost"
-          size="sm"
-          title={t('discounts.free.refresh')}
-          onClick={refresh}
-          icon={
-            <Icon
-              glyph={RefreshCw}
-              size="sm"
-              className={classNames({ 'lucide-spin': state === 'loading' })}
-            />
-          }
-        >
-          {getRefreshText()}
-        </Button>
-        {!!games?.length && (
-          <div
-            className="discountsScreen__stores"
-            role="group"
-            aria-label={t('discounts.tabs.label')}
+        <div className="discountsScreen__bar">
+          {!!games?.length && (
+            <div
+              className="discountsScreen__stores"
+              role="group"
+              aria-label={t('discounts.tabs.label')}
+            >
+              {counts
+                .filter(({ store, count }) => count || stores.includes(store))
+                .map(({ store, count }) => (
+                  <Chip
+                    key={store}
+                    active={stores.includes(store)}
+                    onClick={() => toggleStore(store)}
+                  >
+                    {store === 'other'
+                      ? t('Other')
+                      : FREE_GAME_STORE_NAMES[store]}{' '}
+                    {count}
+                  </Chip>
+                ))}
+            </div>
+          )}
+          <Button
+            className="discountsScreen__refresh"
+            variant="ghost"
+            size="sm"
+            title={t('discounts.free.refresh')}
+            onClick={refresh}
+            icon={
+              <Icon
+                glyph={RefreshCw}
+                size="sm"
+                className={classNames({ 'lucide-spin': state === 'loading' })}
+              />
+            }
           >
-            {counts
-              .filter(({ store, count }) => count || stores.includes(store))
-              .map(({ store, count }) => (
-                <Chip
-                  key={store}
-                  active={stores.includes(store)}
-                  onClick={() => toggleStore(store)}
-                >
-                  {store === 'other'
-                    ? t('Other')
-                    : FREE_GAME_STORE_NAMES[store]}{' '}
-                  {count}
-                </Chip>
-              ))}
-          </div>
-        )}
+            {getRefreshText()}
+          </Button>
+        </div>
         {shown?.length ? (
           <div className="discountsScreen__grid">
             {shown.map((game) => (

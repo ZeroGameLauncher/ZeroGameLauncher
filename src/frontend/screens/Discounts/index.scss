@@ -109,9 +109,15 @@
   gap: var(--space-xs);
 }
 
+.discountsScreen__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
 .discountsScreen__refresh {
-  align-self: flex-end;
   flex-shrink: 0;
+  margin-inline-start: auto;
 }
 
 .discountsScreen__source {
