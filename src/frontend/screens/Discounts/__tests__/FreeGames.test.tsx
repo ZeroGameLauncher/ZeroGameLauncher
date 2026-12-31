@@ -17,6 +17,7 @@ jest.mock('frontend/components/UI', () => ({
   CachedImage: () => null,
   Icon: () => null,
   UpdateComponent: () => 'loading page',
+  WebLink: jest.requireActual('frontend/components/UI/basics').WebLink,
   Chip: ({ children, active, onClick }: Record<string, never>) => (
     <button data-chip={active ? 'on' : 'off'} onClick={onClick}>
       {children}
@@ -52,6 +53,8 @@ async function open(kind: 'game' | 'loot' = 'loot') {
           .find(({ textContent }) => textContent?.startsWith(name))!
           .click()
       ),
+    source: () =>
+      page.querySelector<HTMLAnchorElement>('.discountsScreen__source')!,
     line: () =>
       page.querySelector('.discountsScreen__refresh')?.textContent ??
       page.textContent,
@@ -162,4 +165,18 @@ describe('the button to refresh', () => {
     await page.refresh()
     expect(page.titles()).toEqual(['new'])
   })
+})
+
+it('opens the source in the browser, its link can be copied', async () => {
+  Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
+  const openExternalUrl = jest.fn()
+  const getFreeGames = async () => Promise.resolve({ games: [], at: 0 })
+  Object.assign(window, { api: { getFreeGames, openExternalUrl } })
+  const source = (await open()).source()
+  expect(source.getAttribute('href')).toBe('https://www.gamerpower.com')
+  const click = new MouseEvent('click', { bubbles: true, cancelable: true })
+  document.body.append(source.getRootNode())
+  source.dispatchEvent(click)
+  expect(click.defaultPrevented).toBe(true)
+  expect(openExternalUrl).toHaveBeenCalledWith('https://www.gamerpower.com')
 })

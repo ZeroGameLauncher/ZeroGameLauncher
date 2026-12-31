@@ -64,6 +64,8 @@ export const Menu = {
   }
 }
 
+export const clipboard = { writeText: (text: string) => text }
+
 export const nativeImage = {
   createFromPath: (path: string) => ({
     resize: (size: { width: number; height: number }) =>

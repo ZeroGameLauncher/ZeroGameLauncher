@@ -7,7 +7,7 @@ import {
   RefreshCw
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { Button, Icon } from 'frontend/components/UI'
+import { Button, Icon, WebLink } from 'frontend/components/UI'
 import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
 import ContextProvider from 'frontend/state/ContextProvider'
 
@@ -153,10 +153,8 @@ function KeyLogin({
 }
 
 const EPIC_LOGIN_URL = 'https://legendary.gl/epiclogin'
-const openSidInfo = () =>
-  window.api.openExternalUrl(
-    'https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki/How-To:-Epic-Alternative-Login'
-  )
+const SID_INFO_URL =
+  'https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki/How-To:-Epic-Alternative-Login'
 
 export function EpicKeyLogin({ onClose }: { onClose: () => void }) {
   const { epic } = useContext(ContextProvider)
@@ -182,24 +180,21 @@ export function EpicKeyLogin({ onClose }: { onClose: () => void }) {
           <ol>
             <li>
               {`${t('message.part2')} `}
-              <span
-                onClick={() => window.api.openExternalUrl(EPIC_LOGIN_URL)}
-                className="epicLink"
-              >
+              <WebLink href={EPIC_LOGIN_URL} className="epicLink">
                 {t('message.part3')}
-              </span>
+              </WebLink>
               {`${t('message.part4')} `}
-              <span onClick={openSidInfo} className="sid">
+              <WebLink href={SID_INFO_URL} className="sid">
                 {t('message.part5')}
                 <Info style={{ marginLeft: '4px' }} />
-              </span>
+              </WebLink>
               {link}
             </li>
             <li>
               {`${t('message.part6')} `}
-              <span onClick={openSidInfo} className="sid">
+              <WebLink href={SID_INFO_URL} className="sid">
                 {t('message.part7')}
-              </span>
+              </WebLink>
               {` ${t('message.part8')}`}
             </li>
           </ol>

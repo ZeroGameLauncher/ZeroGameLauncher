@@ -22,7 +22,8 @@ import {
   CachedImage,
   Chip,
   Icon,
-  UpdateComponent
+  UpdateComponent,
+  WebLink
 } from 'frontend/components/UI'
 import Button from 'frontend/components/UI/Button'
 import { markFreeGamesSeen } from 'frontend/state/FreeGames'
@@ -225,13 +226,9 @@ export default function FreeGames({ kind }: { kind: FreeGameKind }) {
                   : t('discounts.free.emptyLoot')}
           </p>
         )}
-        <button
-          type="button"
-          className="discountsScreen__source"
-          onClick={() => window.api.openExternalUrl(SOURCE)}
-        >
+        <WebLink className="discountsScreen__source underlined" href={SOURCE}>
           {kind === 'game' ? t('discounts.free.source') : 'GamerPower.com'}
-        </button>
+        </WebLink>
       </div>
     </div>
   )

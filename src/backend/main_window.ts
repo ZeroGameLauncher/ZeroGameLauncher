@@ -1,11 +1,14 @@
 import { AppSettings, WindowProps } from 'common/types'
 import {
   BrowserWindow,
+  clipboard,
   Menu,
   screen,
   type ContextMenuParams,
-  type MenuItemConstructorOptions
+  type MenuItemConstructorOptions,
+  type WebContents
 } from 'electron'
+import { t } from 'i18next'
 import { mainPreloadPath } from './constants/paths'
 import { storeCachePath } from './constants/portable'
 import { configStore } from './constants/key_value_stores'
@@ -31,10 +34,24 @@ let windowProps: WindowProps | null = null
 export const isFrameless = () =>
   windowProps?.frame === false || windowProps?.titleBarStyle === 'hidden'
 
-export const buildTextContextMenuTemplate = (
-  params: Pick<ContextMenuParams, 'isEditable' | 'selectionText'>
-): MenuItemConstructorOptions[] => {
-  if (params.isEditable) {
+/** For the pages of Zero and for the store pages in them */
+export function addContextMenu(contents: WebContents) {
+  contents.on('context-menu', (_event, params) => {
+    const template = buildContextMenuTemplate(contents, params)
+    if (!template.length) return
+    Menu.buildFromTemplate(template).popup({ window: mainWindow ?? undefined })
+  })
+}
+
+export function buildContextMenuTemplate(
+  contents: WebContents,
+  {
+    isEditable,
+    selectionText,
+    linkURL
+  }: Pick<ContextMenuParams, 'isEditable' | 'selectionText' | 'linkURL'>
+): MenuItemConstructorOptions[] {
+  if (isEditable && contents.getType() !== 'webview') {
     return [
       { role: 'cut' },
       { role: 'copy' },
@@ -44,11 +61,21 @@ export const buildTextContextMenuTemplate = (
     ]
   }
 
-  if (params.selectionText.trim().length > 0) {
-    return [{ role: 'copy' }, { role: 'selectAll' }]
+  const template: MenuItemConstructorOptions[] = []
+  if (selectionText.trim()) {
+    template.push({
+      label: t('contextMenu.copyText'),
+      click: () => contents.copy()
+    })
   }
-
-  return []
+  // The links of Zero to its own pages mean nothing elsewhere
+  if (/^https?:/i.test(linkURL)) {
+    template.push({
+      label: t('contextMenu.copyLink'),
+      click: () => clipboard.writeText(linkURL)
+    })
+  }
+  return template
 }
 
 /** Whether the title bar can be reached. The screen it was on may be gone */
@@ -120,11 +147,7 @@ export const createMainWindow = () => {
     }
   })
 
-  mainWindow.webContents.on('context-menu', (_event, params) => {
-    const template = buildTextContextMenuTemplate(params)
-    if (template.length === 0) return
-    Menu.buildFromTemplate(template).popup({ window: mainWindow ?? undefined })
-  })
+  addContextMenu(mainWindow.webContents)
 
   return mainWindow
 }

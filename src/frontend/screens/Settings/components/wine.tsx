@@ -14,7 +14,7 @@ import {
 import SettingsContext, { defaultWineVersion } from '../SettingsContext'
 import { steamCompatdataPrefix } from 'common/steamPrefix'
 import { type SteamRuntimeName } from 'common/types'
-import { Tooltip } from 'frontend/components/UI/basics'
+import { Tooltip, WebLink } from 'frontend/components/UI/basics'
 import {
   type SteamLinuxRuntimeChoice,
   type SteamLinuxRuntimeGame
@@ -82,16 +82,12 @@ export const WinePrefix = () => {
         info={
           <>
             {t('infobox.wine-repfix.message')}{' '}
-            <span
+            <WebLink
               className="link"
-              onClick={() =>
-                window.api.openExternalUrl(
-                  'https://wiki.winehq.org/FAQ#Wineprefixes'
-                )
-              }
+              href="https://wiki.winehq.org/FAQ#Wineprefixes"
             >
               WinePrefix FAQ
-            </span>
+            </WebLink>
           </>
         }
       />

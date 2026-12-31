@@ -11,7 +11,7 @@ import React, {
 import { useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
-import ContextMenu from '../Library/components/ContextMenu'
+import ContextMenu, { keepCopyMenu } from '../Library/components/ContextMenu'
 import SettingsContext from './SettingsContext'
 import SettingsSearch from './components/SettingsSearch'
 import type { ResolvedSettingsSearchEntry } from './search'
@@ -331,7 +331,7 @@ function Settings() {
       ]}
     >
       <SettingsContext.Provider value={contextValues}>
-        <div className={`Settings ${type}`}>
+        <div className={`Settings ${type}`} onContextMenu={keepCopyMenu}>
           <div role="list" className="settingsWrapper" ref={settingsWrapperRef}>
             <PageHeader
               backTo="/"

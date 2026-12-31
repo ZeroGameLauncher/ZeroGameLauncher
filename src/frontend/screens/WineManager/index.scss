@@ -34,15 +34,10 @@
 }
 
 .WineManager__version {
-  padding: 0;
-  border: none;
-  background: transparent;
   font-family: var(--primary-font-family);
   font-size: var(--body-md);
   font-weight: var(--medium);
-  text-align: start;
   color: var(--on-panel);
-  cursor: pointer;
   transition: color 150ms ease;
 }
 

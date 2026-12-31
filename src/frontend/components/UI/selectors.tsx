@@ -3,7 +3,7 @@ import { configStore } from 'frontend/helpers/electronStores'
 import { useContext, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import ContextProvider from 'frontend/state/ContextProvider'
-import { SelectField, PathSelectionBox } from '.'
+import { SelectField, PathSelectionBox, WebLink } from '.'
 import { DEFAULT_THEME, defaultThemes } from 'frontend/helpers/themes'
 import { useHelp, useSetting } from 'frontend/hooks'
 
@@ -76,16 +76,12 @@ export const ThemeSelector = () => {
         info={
           <>
             {t('help.custom_themes_path')}{' '}
-            <a
+            <WebLink
               className="link"
-              onClick={() =>
-                window.api.openExternalUrl(
-                  'https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki/Custom-Themes'
-                )
-              }
+              href="https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki/Custom-Themes"
             >
               {t('help.custom_themes_wiki')}
-            </a>
+            </WebLink>
           </>
         }
       />

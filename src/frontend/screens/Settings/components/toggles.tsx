@@ -13,7 +13,8 @@ import { formatSize } from 'common/format'
 import {
   SelectField,
   TextInputField,
-  ToggleSwitch
+  ToggleSwitch,
+  WebLink
 } from 'frontend/components/UI'
 import { getGameInfo } from 'frontend/helpers'
 import {
@@ -843,16 +844,9 @@ const PrimeToggle = toggle('nvidiaPrime', (t) => ({
       {t('help.nvidiaprime.details')}
       <br />
       <br />
-      <a
-        className="underlined"
-        href=""
-        onClick={(event) => {
-          event.preventDefault()
-          window.api.openExternalUrl(PRIME_WIKI)
-        }}
-      >
+      <WebLink className="underlined" href={PRIME_WIKI}>
         {t('help.nvidiaprime.link')}
-      </a>
+      </WebLink>
     </>
   )
 }))

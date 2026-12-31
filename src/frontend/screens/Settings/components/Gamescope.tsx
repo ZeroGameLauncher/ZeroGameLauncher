@@ -7,7 +7,8 @@ import {
   SettingsCard,
   TextInputField,
   ToggleSwitch,
-  UpdateComponent
+  UpdateComponent,
+  WebLink
 } from 'frontend/components/UI'
 import { useSetting } from 'frontend/hooks'
 import type { GameScopeSettings } from 'common/types'
@@ -318,16 +319,9 @@ const Gamescope = () => {
         />
         <Alert variant="warning">
           {t('setting.gamescope.additionalOptionsWarning')}{' '}
-          <a
-            className="underlined"
-            href=""
-            onClick={(event) => {
-              event.preventDefault()
-              void window.api.openExternalUrl(GAMESCOPE_DOCS_URL)
-            }}
-          >
+          <WebLink className="underlined" href={GAMESCOPE_DOCS_URL}>
             {t('setting.gamescope.additionalOptionsDocs')}
-          </a>
+          </WebLink>
         </Alert>
       </SettingsCard>
     </div>

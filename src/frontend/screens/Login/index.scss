@@ -171,7 +171,9 @@
 
 .loginInstructions .epicLink {
   color: var(--on-panel);
-  cursor: pointer;
+}
+.loginInstructions .sid {
+  color: inherit;
 }
 .loginInstructions .epicLink:hover {
   color: var(--on-panel-link);

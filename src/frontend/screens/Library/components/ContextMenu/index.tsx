@@ -17,6 +17,18 @@ interface Props {
   className?: string
 }
 
+/** Leaves links, selected text and text fields to the menu for copying them */
+export function keepCopyMenu(event: React.MouseEvent) {
+  const element = event.target as Element
+  const selection = getSelection()
+  if (
+    element.closest('a[href^="http"], :read-write') ||
+    (selection?.toString() && selection.getRangeAt(0).intersectsNode(element))
+  ) {
+    event.stopPropagation()
+  }
+}
+
 function ContextMenu({ children, items, className }: Props) {
   const [position, setPosition] = React.useState<{
     top: number

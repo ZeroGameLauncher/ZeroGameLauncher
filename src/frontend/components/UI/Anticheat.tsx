@@ -113,7 +113,7 @@ export default function Anticheat({
   const link = (url: string, text: string) => (
     <a
       className="link"
-      href="#"
+      href={url}
       onClick={(event) => {
         event.preventDefault()
         createNewWindow(url)

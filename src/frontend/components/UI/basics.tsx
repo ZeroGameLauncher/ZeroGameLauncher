@@ -211,6 +211,30 @@ export function SvgButton({
   )
 }
 
+/** Opens in the web browser */
+export function WebLink({
+  href,
+  className,
+  children
+}: {
+  href: string
+  className?: string
+  children: ReactNode
+}) {
+  return (
+    <a
+      className={className}
+      href={href}
+      onClick={(event) => {
+        event.preventDefault()
+        window.api.openExternalUrl(href)
+      }}
+    >
+      {children}
+    </a>
+  )
+}
+
 /** Opens in a window of its own */
 export function Link({
   href,

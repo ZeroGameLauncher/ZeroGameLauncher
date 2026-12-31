@@ -10,6 +10,7 @@ import {
   Table,
   Tabs,
   Tooltip,
+  WebLink,
   type TableColumn
 } from 'frontend/components/UI'
 import { VersionActions, VersionSize } from './versions'
@@ -105,15 +106,12 @@ export default function WineManager() {
         width: '40%',
         render: (wineVersion) => (
           <Tooltip content={t('wine.notes')} asChild>
-            <button
-              type="button"
+            <WebLink
               className="WineManager__version"
-              onClick={() =>
-                window.api.openExternalUrl(wineVersion.release_notes_link)
-              }
+              href={wineVersion.release_notes_link}
             >
               {wineVersion.version}
-            </button>
+            </WebLink>
           </Tooltip>
         )
       },

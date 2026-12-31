@@ -2,7 +2,7 @@
  * @jest-environment jsdom
  */
 import { fireEvent, render, screen } from '@testing-library/react'
-import ContextMenu, { type Item } from '../index'
+import ContextMenu, { keepCopyMenu, type Item } from '../index'
 
 const makeItem = (overrides: Partial<Item> = {}): Item => ({
   icon: <span />,
@@ -38,5 +38,40 @@ describe('ContextMenu', () => {
     )
     fireEvent.click(screen.getByText('Copy'))
     expect(onclick).toHaveBeenCalledTimes(1)
+  })
+
+  it('opens for a cover while text is selected', () => {
+    render(
+      <ContextMenu items={[makeItem()]}>
+        <p>chosen</p>
+      </ContextMenu>
+    )
+    getSelection()?.selectAllChildren(screen.getByText('chosen'))
+    expect(fireEvent.contextMenu(screen.getByText('chosen'))).toBe(false)
+    getSelection()?.removeAllRanges()
+  })
+
+  it('leaves links, selected text and fields to the menu for copying', () => {
+    render(
+      <ContextMenu items={[makeItem()]}>
+        <div onContextMenu={keepCopyMenu}>
+          <a href="https://www.gog.com">website</a>
+          <a href="#/settings">settings</a>
+          <p>chosen</p>
+          <p>other</p>
+          <input aria-label="path" />
+          <input aria-label="option" type="checkbox" />
+        </div>
+      </ContextMenu>
+    )
+    getSelection()?.selectAllChildren(screen.getByText('chosen'))
+    const isLeft = (element: Element) => fireEvent.contextMenu(element)
+    expect(isLeft(screen.getByText('website'))).toBe(true)
+    expect(isLeft(screen.getByText('chosen'))).toBe(true)
+    expect(isLeft(screen.getByLabelText('path'))).toBe(true)
+    expect(isLeft(screen.getByText('settings'))).toBe(false)
+    expect(isLeft(screen.getByText('other'))).toBe(false)
+    expect(isLeft(screen.getByLabelText('option'))).toBe(false)
+    getSelection()?.removeAllRanges()
   })
 })

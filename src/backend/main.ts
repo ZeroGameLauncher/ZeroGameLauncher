@@ -128,6 +128,7 @@ import {
 import { initTrayIcon } from './tray_icon'
 import { initProgramIcon } from './program_icon'
 import {
+  addContextMenu,
   createMainWindow,
   getMainWindow,
   isFrameless,
@@ -370,6 +371,7 @@ if (!gotTheLock) {
 
   app.on('web-contents-created', (_event, contents) => {
     if (contents.getType() !== 'webview') return
+    addContextMenu(contents)
 
     const interceptItchioOAuth = (event: Electron.Event, url: string) => {
       if (!url.startsWith(ITCHIO_OAUTH_REDIRECT_URI)) return
