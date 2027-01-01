@@ -17,8 +17,8 @@ body {
   text-align: center;
   display: grid;
   grid-template-columns: min-content 1fr;
-  grid-template-areas: 'offline offline' 'sidebar content' 'sidebar controller';
-  grid-template-rows: min-content 1fr min-content;
+  grid-template-areas: 'sidebar content' 'sidebar controller';
+  grid-template-rows: 1fr min-content;
   min-height: 100vh;
 }
 
@@ -40,10 +40,6 @@ body {
   background: var(--background);
   /* Above the dialogs */
   z-index: 1400;
-}
-
-.App .offline-message {
-  grid-area: offline;
 }
 
 /* Not with :has(), which restyles the whole window for every new element */

@@ -1547,19 +1547,23 @@ body.gamepad-active
   transform: translateX(-50%);
 }
 
+/* Over the page, which keeps its place */
 .offline-message {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 250;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs-fixed);
+  padding-inline: var(--space-sm-fixed);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
   background: color-mix(in oklab, var(--role-warning) 34%, var(--panel-base));
-  padding: var(--space-xs-fixed) var(--space-sm-fixed);
   color: var(--on-panel);
   font-size: var(--body-sm);
-  display: grid;
-  position: relative;
-
-  span,
-  button {
-    grid-row: 1;
-    grid-column: 1;
-  }
+  white-space: nowrap;
+  -webkit-app-region: no-drag;
 
   button {
     background: transparent;
@@ -1568,13 +1572,12 @@ body.gamepad-active
     cursor: pointer;
     font-size: inherit;
     &.hint-hover {
-      justify-self: flex-end;
-      align-self: center;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 32px;
-      height: 32px;
+      width: 24px;
+      height: 24px;
+      padding: 0;
       border-radius: var(--radius-sm);
       line-height: 1;
 
@@ -1593,7 +1596,7 @@ body.gamepad-active
     top: 100%;
     right: 0px;
     width: 400px;
-    z-index: 100;
+    white-space: normal;
     background: color-mix(in oklab, var(--role-warning) 34%, var(--panel-base));
     color: var(--on-panel);
     padding: var(--space-md-fixed);
