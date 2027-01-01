@@ -169,3 +169,44 @@ it('still selects a game when there is no dialog', () => {
   press(DOWN)
   expect(focusedId()).toBe('card')
 })
+
+describe('L3 and R3', () => {
+  const L3 = 10
+  const R3 = 11
+  const onLibrary = jest.fn()
+  const listen = (event: Event) =>
+    onLibrary((event as CustomEvent<string>).detail)
+  const library = `
+    <div class="libraryFilters"></div>
+    <div class="firstLane"><div class="gameCardWrapper"><a href="#" id="recent"></a></div></div>
+    <div class="gameCardWrapper"><a href="#" id="first"></a></div>
+    <div class="gameCardWrapper"><a href="#" id="second"></a></div>`
+
+  beforeEach(() => {
+    onLibrary.mockReset()
+    document.body.scrollTo = jest.fn()
+    window.addEventListener('gamepad-library', listen)
+  })
+  afterEach(() => window.removeEventListener('gamepad-library', listen))
+
+  it('change the library and select its first game', () => {
+    document.body.innerHTML = library
+    get('second').focus()
+    press(R3)
+    expect(focusedId()).toBe('first')
+    get('second').focus()
+    press(L3)
+    expect(focusedId()).toBe('first')
+    expect(onLibrary.mock.calls).toEqual([['sort'], ['enter']])
+    expect(gamepadAction).not.toHaveBeenCalled()
+  })
+
+  it('leave it alone behind a dialog, where L3 is Enter', () => {
+    document.body.innerHTML = `${library}<div role="dialog"><button id="ok"></button></div>`
+    get('ok').focus()
+    press(R3)
+    press(L3)
+    expect(onLibrary).not.toHaveBeenCalled()
+    expect(gamepadAction.mock.calls).toEqual([[{ action: 'enter' }]])
+  })
+})

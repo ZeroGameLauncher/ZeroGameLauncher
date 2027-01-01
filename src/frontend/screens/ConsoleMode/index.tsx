@@ -21,7 +21,12 @@ import {
 
 import type { GameInfo, Runner, Status } from 'common/types'
 import ZeroIcon from 'frontend/components/UI/ZeroIcon'
-import { ButtonGlyph, CachedImage, Icon } from 'frontend/components/UI'
+import {
+  ButtonGlyph,
+  CachedImage,
+  HintList,
+  Icon
+} from 'frontend/components/UI'
 import { getProgress, sendKill, shortStoreNames } from 'frontend/helpers'
 import { nextSortMode, readSortMode, sortGames } from 'frontend/helpers/sorting'
 import {
@@ -174,18 +179,7 @@ function ControllerHints({ layout }: { layout: ControllerLayout }) {
     [t('console.hints.hide_bar'), BTN_Y]
   ]
 
-  return (
-    <div className={`consoleButtonGlyphs consoleControllerHints ${layout}`}>
-      {hints.map(([label, ...buttons]) => (
-        <div className="hint" key={label}>
-          {buttons.map((button) => (
-            <ButtonGlyph key={button} button={button} />
-          ))}
-          {label}
-        </div>
-      ))}
-    </div>
-  )
+  return <HintList hints={hints} layout={layout} />
 }
 
 function Battery({ connected }: { connected: boolean }) {
@@ -514,9 +508,7 @@ export default function ConsoleMode() {
           >
             {t('console.quit')}
             {connected && (
-              <span
-                className={`consoleButtonGlyphs consoleQuitCombo ${layout}`}
-              >
+              <span className={`buttonGlyphs consoleQuitCombo ${layout}`}>
                 <ButtonGlyph button={8} />
                 <ButtonGlyph button={7} />
               </span>

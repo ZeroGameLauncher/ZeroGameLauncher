@@ -38,17 +38,23 @@ interface Layout {
   padAxis?: number
 }
 
-const padButtons = { padUp: 12, padDown: 13, padLeft: 14, padRight: 15 }
+const fixedButtons = {
+  sort: 11,
+  padUp: 12,
+  padDown: 13,
+  padLeft: 14,
+  padRight: 15
+}
 
 const layouts = {
   standard: {
-    buttons: { ...padButtons, ...DEFAULT_GAMEPAD_BUTTONS },
+    buttons: { ...fixedButtons, ...DEFAULT_GAMEPAD_BUTTONS },
     mapped: true,
     rightStick: [2, 3]
   },
   nintendo: {
     buttons: {
-      ...padButtons,
+      ...fixedButtons,
       back: 0,
       mainAction: 1,
       altAction: 2,

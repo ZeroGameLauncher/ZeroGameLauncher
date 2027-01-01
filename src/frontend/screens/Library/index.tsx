@@ -10,6 +10,7 @@ import React, {
 } from 'react'
 
 import { SectionHeader, Tooltip, UpdateComponent } from 'frontend/components/UI'
+import { flushSync } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import Fuse from 'fuse.js'
 
@@ -20,6 +21,7 @@ import type { GameInfo } from 'common/types'
 import LibraryHeader from './components/LibraryHeader'
 import { normalizeTitle, countGames } from 'frontend/helpers/library'
 import { isGameHidden, normalizeStoresFilters } from 'frontend/helpers/games'
+import { GAMEPAD_LIBRARY_EVENT } from 'frontend/helpers/gamepad'
 import { nextSortMode, readSortMode, sortGames } from 'frontend/helpers/sorting'
 import RecentlyPlayed from './components/RecentlyPlayed'
 import LibraryContext, { SWITCHES, type Switches } from './LibraryContext'
@@ -179,6 +181,17 @@ export default React.memo(function Library(): JSX.Element {
 
   const [sortMode, setSortMode] = useState(readSortMode)
   const cycleSort = () => setSortMode(nextSortMode(sortMode))
+  useEffect(() => {
+    // At once, since the first game gets the focus after it
+    const onButton = (event: Event) =>
+      flushSync(() => {
+        if ((event as CustomEvent<string>).detail === 'sort') cycleSort()
+        else setSwitches({ showInstalledOnly: !switches.showInstalledOnly })
+      })
+    window.addEventListener(GAMEPAD_LIBRARY_EVENT, onButton)
+    return () => window.removeEventListener(GAMEPAD_LIBRARY_EVENT, onButton)
+  }, [sortMode, switches])
+
   // Counts the finished games, for the last played order
   const [played, setPlayed] = useState(0)
   useEffect(

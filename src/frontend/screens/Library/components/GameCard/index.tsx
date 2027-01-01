@@ -361,6 +361,18 @@ const FullGameCard = ({
       icon: <Icon glyph={Settings} size="md" />
     },
     {
+      label: t('button.add_to_favourites'),
+      onclick: () => favouriteGames.add(appName, title),
+      show: !isFavouriteGame,
+      icon: <Icon glyph={Heart} size="md" />
+    },
+    {
+      label: t('button.remove_from_favourites'),
+      onclick: () => favouriteGames.remove(appName),
+      show: isFavouriteGame,
+      icon: <Icon glyph={HeartOff} size="md" />
+    },
+    {
       // hide
       label: t('button.hide_game'),
       onclick: () => hiddenGames.add(appName, title),
@@ -377,18 +389,6 @@ const FullGameCard = ({
         ),
       show: isHiddenGame,
       icon: <Icon glyph={Eye} size="md" />
-    },
-    {
-      label: t('button.add_to_favourites'),
-      onclick: () => favouriteGames.add(appName, title),
-      show: !isFavouriteGame,
-      icon: <Icon glyph={Heart} size="md" />
-    },
-    {
-      label: t('button.remove_from_favourites'),
-      onclick: () => favouriteGames.remove(appName),
-      show: isFavouriteGame,
-      icon: <Icon glyph={HeartOff} size="md" />
     },
     {
       label: t('button.remove_from_recent'),

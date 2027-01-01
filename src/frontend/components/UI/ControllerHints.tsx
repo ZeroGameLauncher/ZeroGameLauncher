@@ -2,32 +2,40 @@ import { useContext, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 import { ButtonGlyph } from './basics'
+import type { RemappableGamepadAction } from 'common/types'
 import ContextProvider from 'frontend/state/ContextProvider'
 import {
   GAMEPAD_MAPPING_CHANGED_EVENT,
   getMappedButton
 } from 'frontend/helpers/gamepad'
 import { detectGamepadLayout } from 'frontend/helpers/gamepadLayouts'
-import { detectControllerLayout } from 'frontend/screens/ConsoleMode/controller'
+import {
+  BTN_R3,
+  detectControllerLayout,
+  type ControllerLayout
+} from 'frontend/screens/ConsoleMode/controller'
 import {
   GAMEPAD_TABLIST_EVENT,
   hasSwitchableTablist
 } from 'frontend/helpers/settingsFocus'
 
-const readBoundButtons = () => ({
-  main: getMappedButton('mainAction'),
-  back: getMappedButton('back'),
-  context: getMappedButton('rightClick'),
-  alt: getMappedButton('altAction'),
-  prev: getMappedButton('prevPage'),
-  next: getMappedButton('nextPage'),
-  prevTab: getMappedButton('prevTab'),
-  nextTab: getMappedButton('nextTab')
-})
-
 // There are images for buttons 0 to 11 only
-const Bound = ({ button }: { button: number | null }) =>
-  button === null || button > 11 ? null : <ButtonGlyph button={button} />
+const getButton = (action: RemappableGamepadAction) => {
+  const button = getMappedButton(action)
+  return button === null || button > 11 ? null : button
+}
+
+const readBoundButtons = () => ({
+  main: getButton('mainAction'),
+  back: getButton('back'),
+  context: getButton('rightClick'),
+  alt: getButton('altAction'),
+  prev: getButton('prevPage'),
+  next: getButton('nextPage'),
+  prevTab: getButton('prevTab'),
+  nextTab: getButton('nextTab'),
+  enter: getButton('enter')
+})
 
 // What the buttons do at the moment, empty when they do nothing
 interface Hints {
@@ -35,10 +43,37 @@ interface Hints {
   back?: string // B / Circle
   context?: string // X / Square
   alt?: string // Y / Triangle
+  isTyping?: boolean
 }
 
-/** What it does, and the buttons for it */
+/** What it does, and the images for it: buttons 0 to 11, d-pad and sticks */
 type Hint = [label: string | undefined, ...buttons: (number | null)[]]
+
+/** Also the one of Console Mode */
+export function HintList({
+  hints,
+  layout
+}: {
+  hints: Hint[]
+  layout: ControllerLayout
+}) {
+  return (
+    <div className={`buttonGlyphs controllerHints ${layout}`}>
+      {hints.map(([label, ...buttons]) => {
+        const shown = buttons.filter((button) => button !== null)
+        if (!label || !shown.length) return null
+        return (
+          <div className="hint" key={label}>
+            {shown.map((button) => (
+              <ButtonGlyph button={button} key={button} />
+            ))}
+            {label}
+          </div>
+        )
+      })}
+    </div>
+  )
+}
 
 /** Follows the focus only while a controller is in use */
 export default function ControllerHints() {
@@ -112,7 +147,8 @@ function HintBar({ controller }: { controller: string }) {
         main: select,
         back: t('controller.hints.close_keyboard'),
         context: t('controller.hints.backspace'),
-        alt: t('controller.hints.space')
+        alt: t('controller.hints.space'),
+        isTyping: true
       }
     }
     if (target.closest('.InstallModal__dialog')) {
@@ -166,82 +202,57 @@ function HintBar({ controller }: { controller: string }) {
     return () => window.removeEventListener('focus', onFocus, true)
   }, [location, inWebview])
 
-  const layoutName = detectGamepadLayout(controller)
-  const showTabHint =
-    !inWebview &&
-    ['standard', 'nintendo'].includes(layoutName) &&
-    hasTablist &&
-    (boundButtons.prevTab !== null || boundButtons.nextTab !== null)
+  const hasAllButtons = ['standard', 'nintendo'].includes(
+    detectGamepadLayout(controller)
+  )
+  const { main, back, context, alt, prev, next, prevTab, nextTab, enter } =
+    boundButtons
 
-  // Each entry is one place in the bar, two hints in it are above each other
-  const buttonHints: Hint[][] = [
-    [[hints.main, boundButtons.main]],
-    [[hints.back || (canGoBack ? t('button.back') : ''), boundButtons.back]],
-    [[hints.context, boundButtons.context]],
-    [[hints.alt, boundButtons.alt]]
+  const shownHints: Hint[] = [
+    [hints.main, main],
+    [hints.back || (canGoBack ? t('button.back') : ''), back],
+    [hints.context, context],
+    [hints.alt, alt]
   ]
   if (inWebview) {
-    buttonHints.push([
-      [t('controller.hints.previous_page'), boundButtons.prev],
-      [t('controller.hints.next_page'), boundButtons.next]
-    ])
-  } else if (location.pathname === '/' && !hasTablist) {
-    buttonHints.push(
-      [
-        [t('library.backToTop'), boundButtons.prev],
-        [t('header.filters'), boundButtons.next]
-      ],
-      [
-        [
-          t('console.hints.change_page'),
-          boundButtons.prevTab,
-          boundButtons.nextTab
-        ]
-      ]
+    shownHints.push(
+      [t('controller.hints.previous_page'), prev],
+      [t('controller.hints.next_page'), next]
     )
-  }
-  const shownHints = buttonHints
-    .map((stack) =>
-      stack.filter(
-        ([label, ...buttons]) =>
-          label && buttons.some((button) => button !== null)
+  } else if (location.pathname === '/' && !hasTablist && !hints.isTyping) {
+    shownHints.push(
+      [t('library.backToTop'), prev],
+      [t('header.filters'), next],
+      [t('console.hints.change_page'), prevTab, nextTab]
+    )
+    if (hasAllButtons) {
+      shownHints.push(
+        [t('console.hints.toggle_installed'), enter],
+        [t('console.hints.sort'), BTN_R3]
       )
-    )
-    .filter((stack) => stack.length)
+    }
+  }
+  if (
+    !inWebview &&
+    hasAllButtons &&
+    hasTablist &&
+    (prevTab ?? nextTab) !== null
+  )
+    shownHints.push([t('controller.hints.switch_tab'), prevTab, nextTab])
+  else {
+    const label = inWebview
+      ? t('controller.hints.move_focus')
+      : t('controller.hints.move_cursor')
+    shownHints.push([label, 12, 13])
+  }
+  shownHints.push([t('controller.hints.scroll'), 14])
 
   return (
-    <div className={`controller-hints ${detectControllerLayout(controller)}`}>
-      {shownHints.map((stack, place) => (
-        <div className="hintStack" key={place}>
-          {stack.map(([label, ...buttons]) => (
-            <div className="hint" key={label}>
-              {buttons.map((button, index) => (
-                <Bound button={button} key={index} />
-              ))}
-              {label}
-            </div>
-          ))}
-        </div>
-      ))}
-      {showTabHint ? (
-        <div className="hint">
-          <Bound button={boundButtons.prevTab} />
-          <Bound button={boundButtons.nextTab} />
-          {t('controller.hints.switch_tab')}
-        </div>
-      ) : (
-        <div className="hint">
-          <ButtonGlyph button={12} />
-          <ButtonGlyph button={13} />
-          {inWebview
-            ? t('controller.hints.move_focus')
-            : t('controller.hints.move_cursor')}
-        </div>
-      )}
-      <div className="hint">
-        <ButtonGlyph button={14} />
-        {t('controller.hints.scroll')}
-      </div>
+    <div className="controllerBar">
+      <HintList
+        hints={shownHints}
+        layout={detectControllerLayout(controller)}
+      />
     </div>
   )
 }

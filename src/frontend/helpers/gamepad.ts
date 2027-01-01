@@ -181,6 +181,8 @@ let buttonMapping: ButtonMapping = {}
 let guideButtonDisabled = false
 
 export const GAMEPAD_MAPPING_CHANGED_EVENT = 'gamepad-mapping-changed'
+/** The library changes its order, or what it shows */
+export const GAMEPAD_LIBRARY_EVENT = 'gamepad-library'
 
 // physical button currently bound to an action (user mapping over defaults)
 export const getMappedButton = (action: RemappableGamepadAction) =>
@@ -295,8 +297,10 @@ function toggleFilters() {
   if (isOpen) returnToGame()
 }
 
-function goToFirstGame() {
-  const [first] = getCards()
+function goToFirstGame(skipTopRow = false) {
+  const first = getCards().find(
+    (card) => !skipTopRow || !card.closest('.firstLane')
+  )
   leaveCard()
   document.body.scrollTo(0, 0)
   if (first) focusCard(first)
@@ -499,7 +503,21 @@ export const initGamepad = () => {
         if (action === 'prevPage') return goToFirstGame()
         if (action === 'nextPage') return toggleFilters()
         if (!el && usesFocus && returnToGame()) return
+        // L3 and R3, the same as in Console Mode
+        if (
+          ['sort', 'enter'].includes(action) &&
+          !el?.closest('.Menu') &&
+          !VirtualKeyboardController.isActive()
+        ) {
+          const isOnGame = !el || !!el.closest('.gameCardWrapper')
+          window.dispatchEvent(
+            new CustomEvent(GAMEPAD_LIBRARY_EVENT, { detail: action })
+          )
+          if (isOnGame) goToFirstGame(true)
+          return
+        }
       }
+      if (action === 'sort') return
 
       // check special cases for the different actions, more details on the wiki
       switch (action) {

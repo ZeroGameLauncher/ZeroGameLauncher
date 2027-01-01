@@ -1055,42 +1055,34 @@ body.gamepad-active
   color: var(--text-default);
 }
 
-.controller-hints {
+.controllerBar {
   background: var(--controller-hints-background);
-  display: flex;
   box-shadow: 0 0 36px 10px rgb(0 0 0 / 70%);
-  z-index: 1;
-  min-height: var(--space-3xl-fixed);
-  padding: var(--space-2xs-fixed) var(--space-md-fixed);
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-md-fixed);
-  overflow: hidden;
+  padding: 4px 16px 8px;
 }
 
-.controller-hints .hint {
+.controllerHints {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
-  gap: var(--space-xs-fixed);
-  text-align: start;
-  min-width: 0;
-}
+  gap: 6px 22px;
+  padding-top: 4px;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  opacity: 0.85;
 
-/* Two hints above each other: 34px, a single one has 35px */
-.controller-hints .hintStack:has(.hint + .hint) {
-  font-size: 12px;
-  line-height: 17px;
-  white-space: nowrap;
-
-  .buttonImage {
-    --size: 17px;
+  .hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
   }
 }
 
 /* Each controller has one strip of square images: buttons 0 to 11 in the order
    of the standard gamepad mapping, then d-pad, left stick and right stick */
 .buttonImage {
-  --size: 35px;
+  --size: 26px;
   display: inline-block;
   flex-shrink: 0;
   width: var(--size);
@@ -1099,8 +1091,7 @@ body.gamepad-active
     auto 100%;
 }
 
-.controller-hints,
-.consoleButtonGlyphs {
+.buttonGlyphs {
   --button-images: url(/src/frontend/assets/controllers/xbox.png);
 
   &.ps4 {
@@ -1111,28 +1102,6 @@ body.gamepad-active
   }
   &.steam-deck {
     --button-images: url(/src/frontend/assets/controllers/steam-deck.png);
-  }
-}
-
-/* Narrow bar: let the hints shrink and wrap instead of overflowing. The
-   d-pad block is already hidden when the tab hint is shown. */
-@media (max-width: 700px) {
-  .controller-hints {
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: var(--space-2xs-fixed) var(--space-xs-fixed);
-    overflow: visible;
-  }
-
-  .controller-hints .hint {
-    flex-basis: auto;
-    flex-shrink: 1;
-    min-width: 0;
-    white-space: normal;
-  }
-
-  .controller-hints .buttonImage {
-    --size: 28px;
   }
 }
 

@@ -350,29 +350,7 @@
   }
 }
 
-.consoleControllerHints {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 6px 22px;
-  padding-top: 4px;
-  color: var(--text-secondary);
-  font-size: 0.95rem;
-  opacity: 0.85;
-
-  .hint {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-}
-
-.consoleButtonGlyphs .buttonImage {
-  --size: 26px;
-}
-
-.consoleButtonGlyphs.consoleQuitCombo {
+.consoleQuitCombo {
   display: inline-flex;
   align-items: center;
   gap: 4px;

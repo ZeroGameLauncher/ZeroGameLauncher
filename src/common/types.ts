@@ -774,6 +774,7 @@ interface GamepadActionArgsWithoutMetadata {
     | 'shiftTab'
     | 'keyboardClick'
     | 'enter'
+    | 'sort'
     | 'guide'
   metadata?: undefined
 }
