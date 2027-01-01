@@ -1,15 +1,13 @@
 /**
  * @jest-environment jsdom
  */
-import { render } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import type { GameInfo } from 'common/types'
 import type { ContextType } from 'frontend/types'
 import ContextProvider from 'frontend/state/ContextProvider'
-import { getLastGame } from 'frontend/helpers/gamepad'
 import ConsoleMode from '..'
 
 jest.mock('react-router-dom', () => ({ useNavigate: () => jest.fn() }))
-jest.mock('frontend/helpers/gamepad', () => ({ getLastGame: jest.fn() }))
 jest.mock('frontend/helpers', () => ({ shortStoreNames: { gog: 'GOG' } }))
 jest.mock('frontend/helpers/library', () => ({}))
 jest.mock('frontend/helpers/electronStores', () => ({
@@ -29,26 +27,24 @@ jest.mock('../hooks', () => ({
   useGamepadButtonRepeat: jest.fn()
 }))
 
-const scrollIntoView = jest.fn()
-const allGames = ['a', 'b', 'c', 'd'].map(
+const allGames = ['a', 'b', 'c'].map(
   (name) =>
     ({
       app_name: name,
       title: `Game ${name}`,
       runner: 'gog',
       art_square: `${name}.jpg`,
-      is_installed: name !== 'd'
+      is_installed: true
     }) as GameInfo
 )
 
-function openAt(lastGame?: string) {
-  jest.mocked(getLastGame).mockReturnValue(lastGame)
-  HTMLElement.prototype.scrollIntoView = scrollIntoView
-  render(
+function open(games = allGames) {
+  HTMLElement.prototype.scrollIntoView = jest.fn()
+  return render(
     <ContextProvider.Provider
       value={
         {
-          allGames,
+          allGames: games,
           libraryStatus: [],
           gameUpdates: [],
           hiddenGames: { list: [], shown: [] }
@@ -58,18 +54,32 @@ function openAt(lastGame?: string) {
       <ConsoleMode />
     </ContextProvider.Provider>
   )
-  return document.activeElement?.querySelector('img')?.alt
 }
+const titles = () =>
+  screen.getAllByRole('img').map((img) => (img as HTMLImageElement).alt)
+const sortButton = () => screen.getByRole('button', { name: 'Sort' })
 
-describe('ConsoleMode', () => {
-  it.each([
-    ['the last game', 'c', 'Game c'],
-    ['the first game without a last one', undefined, 'Game a'],
-    ['the first game when the last one is not installed', 'd', 'Game a']
-  ])('opens at %s', (_name, lastGame, title) => {
-    expect(openAt(lastGame)).toBe(title)
-    expect(scrollIntoView).toHaveBeenLastCalledWith(
-      expect.objectContaining({ behavior: 'auto' })
-    )
-  })
+it('keeps the sorting for the next time', () => {
+  const first = open()
+  expect(titles()).toEqual(['Game a', 'Game b', 'Game c'])
+  fireEvent.click(sortButton())
+  fireEvent.click(sortButton())
+  expect(titles()).toEqual(['Game c', 'Game b', 'Game a'])
+  first.unmount()
+  open()
+  expect(titles()).toEqual(['Game c', 'Game b', 'Game a'])
+})
+
+it('shows the logo of a game like the library does', () => {
+  const [a, b] = allGames.map((game) => ({ ...game, art_logo: 'logo.png' }))
+  open([a, { ...b, overrides: { art_square: 'own.jpg' } }])
+  const logos = document.querySelectorAll('.consoleCardLogo')
+  expect(logos).toHaveLength(1)
+  expect(logos[0].parentElement?.querySelector('img')?.alt).toBe('Game a')
+})
+
+it('starts with the last played ones after an unknown sorting', () => {
+  localStorage.setItem('consoleSort', 'other')
+  open()
+  expect(localStorage.getItem('consoleSort')).toBe('last_played')
 })

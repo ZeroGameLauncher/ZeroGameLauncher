@@ -4,7 +4,6 @@ import {
   memo,
   useContext,
   useEffect,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -25,8 +24,12 @@ import ZeroIcon from 'frontend/components/UI/ZeroIcon'
 import { ButtonGlyph, CachedImage, Icon } from 'frontend/components/UI'
 import { getProgress, sendKill, shortStoreNames } from 'frontend/helpers'
 import { timestampStore } from 'frontend/helpers/electronStores'
-import { getLastGame } from 'frontend/helpers/gamepad'
-import { getImageFormatting, isGameHidden } from 'frontend/helpers/games'
+import {
+  getImageFormatting,
+  getLogo,
+  isGameHidden,
+  showsLogo
+} from 'frontend/helpers/games'
 import { updateGame } from 'frontend/helpers/library'
 import { useProgress } from 'frontend/state/InstallProgress'
 import { useGameStatus } from 'frontend/hooks/game'
@@ -61,6 +64,7 @@ import {
 } from './overlays'
 
 const SORT_MODES = ['last_played', 'alpha_asc', 'alpha_desc'] as const
+const SORT_KEY = 'consoleSort'
 
 // Statuses that we surface as an overlay on the card. Anything outside this set
 // (e.g. `installed`, `notInstalled`, `done`) is treated as idle.
@@ -130,6 +134,9 @@ const ConsoleCard = memo(function ConsoleCard({
         className="consoleCardArt"
         loading="lazy"
       />
+      {showsLogo(game) && (
+        <CachedImage src={getLogo(game)!} alt="" className="consoleCardLogo" />
+      )}
       {needsUpdate && !showStatus && (
         <span className="consoleCardBadge">
           {t('console.card.needsUpdate')}
@@ -231,9 +238,14 @@ export default function ConsoleMode() {
   } = useContext(ContextProvider)
 
   const [activeStore, setActiveStore] = useState<Runner | 'all'>('all')
-  const [sortMode, setSortMode] =
-    useState<(typeof SORT_MODES)[number]>('last_played')
+  const [sortMode, setSortMode] = useState(
+    () =>
+      SORT_MODES.find((mode) => mode === localStorage.getItem(SORT_KEY)) ??
+      'last_played'
+  )
+  useEffect(() => localStorage.setItem(SORT_KEY, sortMode), [sortMode])
   const [onlyInstalled, setOnlyInstalled] = useState(true)
+  const [focusedIndex, setFocusedIndex] = useState(0)
   const [dialog, setDialog] = useState<Dialog | null>(null)
   const idle = !dialog
   const isLaunching = dialog?.kind === 'launch'
@@ -241,9 +253,8 @@ export default function ConsoleMode() {
   const { connected, layout } = useGamepadInfo()
   const cardRefs = useRef<Array<HTMLButtonElement | null>>([])
   const topBarRef = useRef<HTMLDivElement | null>(null)
-  // A smooth scroll would fall behind while pages are turned, and is a long way
-  // to the first game
-  const isTurningPage = useRef(true)
+  // A smooth scroll would fall behind while pages are turned
+  const isTurningPage = useRef(false)
 
   useEffect(() => {
     if (!refreshing && allGames.every(({ runner }) => runner === 'sideload')) {
@@ -292,15 +303,6 @@ export default function ConsoleMode() {
     )
   }, [shownGames, onlyInstalled, activeStore, sortMode])
 
-  // Starts at the game the user was at in the library
-  const [focusedIndex, setFocusedIndex] = useState(() => {
-    const lastGame = getLastGame()
-    return Math.max(
-      0,
-      visibleGames.findIndex(({ app_name }) => app_name === lastGame)
-    )
-  })
-
   const stores = useMemo(() => {
     if (!shownGames.length) return []
     const present = new Set(shownGames.map((game) => game.runner))
@@ -330,9 +332,7 @@ export default function ConsoleMode() {
     }
   }, [visibleGames.length, focusedIndex])
 
-  // Before the page is drawn, or the first games flash up when it opens further
-  // down
-  useLayoutEffect(() => {
+  useEffect(() => {
     // also runs when `idle` flips back to true so focus returns to the grid
     // after an overlay/dialog closes
     const card = cardRefs.current[focusedIndex]
