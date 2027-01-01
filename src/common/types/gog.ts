@@ -249,3 +249,10 @@ export interface GOGCredentials {
   access_token: string
   user_id: string
 }
+
+export interface StoredCredentials extends GOGCredentials {
+  refresh_token: string
+  /** In seconds, like `expires_in` */
+  loginTime: number
+  expires_in: number
+}

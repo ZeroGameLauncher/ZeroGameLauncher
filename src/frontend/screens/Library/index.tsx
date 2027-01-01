@@ -20,6 +20,7 @@ import type { GameInfo } from 'common/types'
 import LibraryHeader from './components/LibraryHeader'
 import { normalizeTitle, countGames } from 'frontend/helpers/library'
 import { isGameHidden, normalizeStoresFilters } from 'frontend/helpers/games'
+import { nextSortMode, readSortMode, sortGames } from 'frontend/helpers/sorting'
 import RecentlyPlayed from './components/RecentlyPlayed'
 import LibraryContext, { SWITCHES, type Switches } from './LibraryContext'
 import { matchesItchioFilters } from './itchioFilters'
@@ -37,23 +38,6 @@ import AlphabetFilter, { getFirstLetter } from './components/AlphabetFilter'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
 
 const storage = window.localStorage
-
-// Cached games can lack a title
-function sortTitle(game: GameInfo): string {
-  const title = game.overrides?.title || game.title || game.app_name || ''
-  return title.toUpperCase().replace(/^THE /, '')
-}
-
-const collator = new Intl.Collator()
-const compare = (a: string, b: string) => collator.compare(a, b)
-
-function sortByTitle(games: GameInfo[], descending = false): GameInfo[] {
-  const direction = descending ? -1 : 1
-  return games
-    .map((game) => ({ game, title: sortTitle(game) }))
-    .sort((a, b) => direction * compare(a.title, b.title))
-    .map(({ game }) => game)
-}
 
 const backToTop = () =>
   document
@@ -191,8 +175,16 @@ export default React.memo(function Library(): JSX.Element {
     // A letter that can't be seen must not filter
     if (changes.showAlphabetFilter === false) setAlphabetFilterLetter(null)
   }
-  const { showHidden, showAlphabetFilter, sortDescending, sortInstalled } =
-    switches
+  const { showHidden, showAlphabetFilter, sortInstalled } = switches
+
+  const [sortMode, setSortMode] = useState(readSortMode)
+  const cycleSort = () => setSortMode(nextSortMode(sortMode))
+  // Counts the finished games, for the last played order
+  const [played, setPlayed] = useState(0)
+  useEffect(
+    () => window.api.handleRecentGamesChanged(() => setPlayed((n) => n + 1)),
+    []
+  )
 
   const [filterText, setFilterText] = useState('')
   const [showCategories, setShowCategories] = useState(false)
@@ -261,7 +253,10 @@ export default React.memo(function Library(): JSX.Element {
         .map(({ appName }) => appName)
         .filter((appName) => !hidden.has(appName))
     )
-    return sortByTitle(allGames.filter((game) => names.has(game.app_name)))
+    return sortGames(
+      allGames.filter((game) => names.has(game.app_name)),
+      'alpha_asc'
+    )
   }, [favouriteGames, showHidden, hiddenGames, allGames])
 
   const showRecentGames = libraryTopSection.startsWith('recently_played')
@@ -358,13 +353,13 @@ export default React.memo(function Library(): JSX.Element {
   ])
 
   const libraryToShow = useMemo(() => {
-    const games = sortByTitle(
+    const games = sortGames(
       alphabetFilterLetter
         ? gamesForAlphabetFilter.filter(
             (game) => getFirstLetter(game) === alphabetFilterLetter
           )
         : gamesForAlphabetFilter,
-      sortDescending
+      sortMode
     )
     if (!sortInstalled) return games
 
@@ -378,9 +373,10 @@ export default React.memo(function Library(): JSX.Element {
   }, [
     gamesForAlphabetFilter,
     alphabetFilterLetter,
-    sortDescending,
+    sortMode,
     sortInstalled,
-    installing
+    installing,
+    played
   ])
 
   const isLoading = refreshing && !refreshingInTheBackground
@@ -401,6 +397,8 @@ export default React.memo(function Library(): JSX.Element {
     handleSearch: setFilterText,
     switches,
     setSwitches,
+    sortMode,
+    cycleSort,
     handleAddGameButtonClick: addGame,
     setShowCategories,
     gamesForAlphabetFilter,

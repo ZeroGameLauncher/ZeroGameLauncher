@@ -13,7 +13,6 @@ export const SWITCHES = {
   showHidden: ['show_hidden', false],
   showNonAvailable: ['show_non_available', true],
   showAlphabetFilter: ['showAlphabetFilter', true],
-  sortDescending: ['sortDescending', false],
   sortInstalled: ['sortInstalled', true]
 } as const
 

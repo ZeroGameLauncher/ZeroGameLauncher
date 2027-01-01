@@ -1,4 +1,5 @@
 import type { Switches } from './screens/Library/LibraryContext'
+import type { SortMode } from './helpers/sorting'
 import {
   AppSettings,
   GameInfo,
@@ -220,6 +221,8 @@ export interface LibraryContextType {
   platformsFilters: PlatformsFilters
   switches: Switches
   setSwitches: (changes: Partial<Switches>) => void
+  sortMode: SortMode
+  cycleSort: () => void
   filterText: string
   setStoresFilters: (filters: StoresFilters) => void
   setPlatformsFilters: (filters: PlatformsFilters) => void

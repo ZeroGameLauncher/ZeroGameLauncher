@@ -534,7 +534,9 @@ export default class GOGGame implements Game {
     }
 
     sendGameStatusUpdate({ appName: this.id, runner: 'gog', status: 'playing' })
-    const comet = this.startComet()
+    const comet = await this.startComet().catch((error) => {
+      logError(['Unable to start Comet:', error], LogPrefix.Gog)
+    })
     const programs = await getGamePrograms(this)
 
     const { error, abort } = await this.library.runRunnerCommand(commandParts, {
@@ -566,16 +568,25 @@ export default class GOGGame implements Game {
   }
 
   /** Stands in for GOG Galaxy: achievements and multiplayer */
-  private startComet() {
+  private async startComet() {
     const username = configStore.get_nodefault('userData')?.username
     const { experimentalFeatures } = GlobalConfig.get().getSettings()
     if (!username || experimentalFeatures?.cometSupport === false) return
 
+    const { access_token, refresh_token, user_id } =
+      await GOGUser.getStoredCredentials()
     logInfo(`Launching Comet!`, LogPrefix.Gog)
     const { dir, bin } = getHelperBin('comet')
     const comet = spawn(
       join(dir, bin),
-      ['--from-heroic', '--username', username, '--quit'],
+      // `--from-heroic` only looks into the folder of Heroic
+      [
+        ...['--access-token', access_token],
+        ...['--refresh-token', refresh_token],
+        ...['--user-id', user_id],
+        ...['--username', username],
+        '--quit'
+      ],
       { windowsHide: true }
     )
     // The game runs without it, only achievements are missing then

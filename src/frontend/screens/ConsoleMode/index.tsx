@@ -23,7 +23,7 @@ import type { GameInfo, Runner, Status } from 'common/types'
 import ZeroIcon from 'frontend/components/UI/ZeroIcon'
 import { ButtonGlyph, CachedImage, Icon } from 'frontend/components/UI'
 import { getProgress, sendKill, shortStoreNames } from 'frontend/helpers'
-import { timestampStore } from 'frontend/helpers/electronStores'
+import { nextSortMode, readSortMode, sortGames } from 'frontend/helpers/sorting'
 import {
   getImageFormatting,
   getLogo,
@@ -64,8 +64,6 @@ import {
   LaunchOverlay
 } from './overlays'
 
-const SORT_MODES = ['last_played', 'alpha_asc', 'alpha_desc'] as const
-const SORT_KEY = 'consoleSort'
 const HIDE_BAR_KEY = 'consoleBarHidden'
 
 // Statuses that we surface as an overlay on the card. Anything outside this set
@@ -241,12 +239,7 @@ export default function ConsoleMode() {
   } = useContext(ContextProvider)
 
   const [activeStore, setActiveStore] = useState<Runner | 'all'>('all')
-  const [sortMode, setSortMode] = useState(
-    () =>
-      SORT_MODES.find((mode) => mode === localStorage.getItem(SORT_KEY)) ??
-      'last_played'
-  )
-  useEffect(() => localStorage.setItem(SORT_KEY, sortMode), [sortMode])
+  const [sortMode, setSortMode] = useState(readSortMode)
   const [isBarHidden, setIsBarHidden] = useState(
     () => localStorage.getItem(HIDE_BAR_KEY) === 'true'
   )
@@ -298,19 +291,7 @@ export default function ConsoleMode() {
         (g.is_installed || !onlyInstalled) &&
         (activeStore === 'all' || g.runner === activeStore)
     )
-    const lastPlayed = new Map<GameInfo, string>()
-    if (sortMode === 'last_played') {
-      for (const g of games) {
-        const played = timestampStore.get_nodefault(g.app_name)?.lastPlayed
-        lastPlayed.set(g, played ?? '')
-      }
-    }
-    const direction = sortMode === 'alpha_desc' ? -1 : 1
-    return games.sort(
-      (a, b) =>
-        (lastPlayed.get(b) ?? '').localeCompare(lastPlayed.get(a) ?? '') ||
-        (a.title || '').localeCompare(b.title || '') * direction
-    )
+    return sortGames(games, sortMode)
   }, [shownGames, onlyInstalled, activeStore, sortMode])
 
   const stores = useMemo(() => {
@@ -361,10 +342,7 @@ export default function ConsoleMode() {
     if (next) setActiveStore(next[0])
   }
 
-  const cycleSort = () =>
-    setSortMode(
-      (mode) => SORT_MODES[(SORT_MODES.indexOf(mode) + 1) % SORT_MODES.length]
-    )
+  const cycleSort = () => setSortMode(nextSortMode(sortMode))
 
   const turnPage = (direction: 1 | -1) => {
     // It is negative in the top bar

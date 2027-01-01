@@ -17,6 +17,7 @@ import {
   SlidersHorizontal,
   ArrowDownAZ,
   ArrowDownZA,
+  Clock,
   HardDrive,
   List,
   ListFilter,
@@ -594,9 +595,14 @@ const ActionIcons = React.memo(function ActionIcons() {
     )
   }
 
-  const { handleLayout, layout, switches, setSwitches } =
+  const { handleLayout, layout, switches, setSwitches, sortMode, cycleSort } =
     useContext(LibraryContext)
-  const { sortDescending, sortInstalled, showAlphabetFilter } = switches
+  const { sortInstalled, showAlphabetFilter } = switches
+  const sorting = {
+    last_played: { label: t('console.sort.last_played'), glyph: Clock },
+    alpha_asc: { label: t('library.sortAscending'), glyph: ArrowDownAZ },
+    alpha_desc: { label: t('library.sortDescending'), glyph: ArrowDownZA }
+  }[sortMode]
 
   const isBusy = refreshing || spinning
   const otherLayout = layout === 'grid' ? 'list' : 'grid'
@@ -611,12 +617,9 @@ const ActionIcons = React.memo(function ActionIcons() {
       onClick: () => handleLayout(otherLayout)
     },
     {
-      key: 'sort-az',
-      label: sortDescending
-        ? t('library.sortDescending')
-        : t('library.sortAscending'),
-      glyph: sortDescending ? ArrowDownZA : ArrowDownAZ,
-      onClick: () => setSwitches({ sortDescending: !sortDescending })
+      key: 'sort',
+      ...sorting,
+      onClick: cycleSort
     },
     {
       key: 'sort-installed',

@@ -1,13 +1,15 @@
-import { rmSync } from 'graceful-fs'
+import { readFileSync, rmSync } from 'graceful-fs'
 import { logError, logInfo, LogPrefix, logWarning } from 'backend/logger'
 import { GOGLoginData } from 'common/types'
 import { configStore } from './electronStores'
 import { isOnline } from '../../online_monitor'
-import { GOGCredentials, UserData } from 'common/types/gog'
+import { GOGCredentials, StoredCredentials, UserData } from 'common/types/gog'
 import { libraryManagerMap } from '../index'
 import { axiosClient, clearCache, clearStoreSession } from 'backend/utils'
 import { redactJson } from 'backend/utils/text'
 import { gogdlAuthConfig } from './constants'
+
+const GALAXY_CLIENT_ID = '46899977096215655'
 
 const authLogSanitizer = redactJson(
   'access_token',
@@ -120,6 +122,20 @@ export class GOGUser {
       request.then(forgetFailure, () => forgetFailure())
     }
     return this.credentials
+  }
+
+  /** What gogdl wrote, for Comet. Works offline too, with an old token */
+  public static async getStoredCredentials(): Promise<StoredCredentials> {
+    const read = () =>
+      (
+        JSON.parse(readFileSync(gogdlAuthConfig, 'utf-8')) as Record<
+          string,
+          StoredCredentials
+        >
+      )[GALAXY_CLIENT_ID]
+    const { loginTime, expires_in } = read()
+    if (Date.now() / 1000 >= loginTime + expires_in) await this.getCredentials()
+    return read()
   }
 
   private static async requestCredentials() {

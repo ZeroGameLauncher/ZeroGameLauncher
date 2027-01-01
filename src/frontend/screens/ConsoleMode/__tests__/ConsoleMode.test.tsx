@@ -66,7 +66,6 @@ it('keeps the sorting for the next time', () => {
   const first = open()
   expect(titles()).toEqual(['Game a', 'Game b', 'Game c'])
   fireEvent.click(sortButton())
-  fireEvent.click(sortButton())
   expect(titles()).toEqual(['Game c', 'Game b', 'Game a'])
   first.unmount()
   open()
@@ -95,8 +94,8 @@ it('shows the logo of a game like the library does', () => {
   expect(logos[0].parentElement?.querySelector('img')?.alt).toBe('Game a')
 })
 
-it('starts with the last played ones after an unknown sorting', () => {
-  localStorage.setItem('consoleSort', 'other')
-  open()
-  expect(localStorage.getItem('consoleSort')).toBe('last_played')
+it('sorts by title after an unknown sorting', () => {
+  localStorage.setItem('gamesSort', 'other')
+  open([...allGames].reverse())
+  expect(titles()).toEqual(['Game a', 'Game b', 'Game c'])
 })
