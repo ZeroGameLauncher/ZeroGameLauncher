@@ -23,21 +23,22 @@ A new version comes out only when there is something to fix or improve.
 
 <dl><dd>
 
-| | Heroic, where we started | Zero, now | |
+| Project | Heroic, where we started | Zero, now | |
 |---|---|---|---|
 | Files | 1,652 | **639** | $`\color{mediumseagreen}\mathsf{61\%\ fewer}`$ |
 | Lines of code | 163,634 | **119,418** | $`\color{mediumseagreen}\mathsf{27\%\ fewer}`$ |
 | Source size | 26.6 MB | **8.1 MB** | $`\color{mediumseagreen}\mathsf{69\%\ smaller}`$ |
 | Dependencies | 111 | **56** | $`\color{mediumseagreen}\mathsf{50\%\ fewer}`$ |
+
+| Memory | Heroic, where we started | Zero, now | |
+|---|---|---|---|
 | Memory, library open | 1 GB | **630 MB** | $`\color{mediumseagreen}\mathsf{37\%\ less}`$ |
 | Memory, minimized | 740 MB | **112 MB** | $`\color{mediumseagreen}\mathsf{85\%\ less}`$ |
 | Memory, in the tray | 360 MB | **105 MB** | $`\color{mediumseagreen}\mathsf{71\%\ less}`$ |
 | Video memory, minimized | 256 MB | **40 MB** | $`\color{mediumseagreen}\mathsf{84\%\ less}`$ |
 | Video memory, in the tray | 221 MB | **9 MB** | $`\color{mediumseagreen}\mathsf{96\%\ less}`$ |
 
-Lines of code include styles and tests. Dependencies include the ones only used to
-build it. The website in `docs` is not counted. Memory was measured on a library
-with 1500+ games.
+Memory was measured on a library with 1500+ games.
 
 </dd></dl>
 
