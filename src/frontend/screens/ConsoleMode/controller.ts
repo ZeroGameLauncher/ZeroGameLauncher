@@ -8,6 +8,7 @@ export type ControllerLayout =
 // Standard gamepad button indices (Chromium "standard" mapping).
 const BTN_ACTION = 0
 const BTN_BACK = 1
+export const BTN_Y = 3
 export const BTN_L1 = 4
 export const BTN_R1 = 5
 export const BTN_L2 = 6

@@ -44,6 +44,7 @@ import {
   BTN_R2,
   BTN_R3,
   BTN_SELECT,
+  BTN_Y,
   type ControllerLayout
 } from './controller'
 import {
@@ -65,6 +66,7 @@ import {
 
 const SORT_MODES = ['last_played', 'alpha_asc', 'alpha_desc'] as const
 const SORT_KEY = 'consoleSort'
+const HIDE_BAR_KEY = 'consoleBarHidden'
 
 // Statuses that we surface as an overlay on the card. Anything outside this set
 // (e.g. `installed`, `notInstalled`, `done`) is treated as idle.
@@ -170,7 +172,8 @@ function ControllerHints({ layout }: { layout: ControllerLayout }) {
     [t('console.hints.change_page'), 6, 7],
     [t('console.hints.toggle_installed'), 10],
     [t('console.hints.sort'), 11],
-    [t('console.hints.navigate'), 12, 13]
+    [t('console.hints.navigate'), 12, 13],
+    [t('console.hints.hide_bar'), BTN_Y]
   ]
 
   return (
@@ -244,6 +247,13 @@ export default function ConsoleMode() {
       'last_played'
   )
   useEffect(() => localStorage.setItem(SORT_KEY, sortMode), [sortMode])
+  const [isBarHidden, setIsBarHidden] = useState(
+    () => localStorage.getItem(HIDE_BAR_KEY) === 'true'
+  )
+  const toggleBar = () => {
+    localStorage.setItem(HIDE_BAR_KEY, `${!isBarHidden}`)
+    setIsBarHidden(!isBarHidden)
+  }
   const [onlyInstalled, setOnlyInstalled] = useState(true)
   const [focusedIndex, setFocusedIndex] = useState(0)
   const [dialog, setDialog] = useState<Dialog | null>(null)
@@ -343,7 +353,7 @@ export default function ConsoleMode() {
       behavior: disableAnimations || isTurningPage.current ? 'auto' : 'smooth'
     })
     isTurningPage.current = false
-  }, [focusedIndex, visibleGames.length, idle, disableAnimations])
+  }, [focusedIndex, visibleGames.length, idle, disableAnimations, isBarHidden])
 
   const cycleStore = (delta: 1 | -1) => {
     const index = stores.findIndex(([key]) => key === activeStore)
@@ -463,6 +473,7 @@ export default function ConsoleMode() {
   useGamepadButtonPress(BTN_R1, () => cycleStore(1), idle)
   useGamepadButtonPress(BTN_L3, toggleInstalled, idle)
   useGamepadButtonPress(BTN_R3, cycleSort, idle)
+  useGamepadButtonPress(BTN_Y, toggleBar, idle)
   useGamepadButtonRepeat(BTN_L2, () => turnPage(-1), idle)
   // Not during the quit combo
   useGamepadButtonRepeat(
@@ -581,9 +592,11 @@ export default function ConsoleMode() {
         )}
       </div>
 
-      <div className="consoleFooter">
-        {connected && !isLaunching && <ControllerHints layout={layout} />}
-      </div>
+      {connected && !isBarHidden && (
+        <div className="consoleFooter">
+          <ControllerHints layout={layout} />
+        </div>
+      )}
 
       {isQuitting && (
         <div className="consoleLaunchOverlay" role="status" aria-live="polite">

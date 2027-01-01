@@ -1,7 +1,7 @@
 /**
  * @jest-environment jsdom
  */
-import { fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import type { GameInfo } from 'common/types'
 import type { ContextType } from 'frontend/types'
 import ContextProvider from 'frontend/state/ContextProvider'
@@ -16,14 +16,17 @@ jest.mock('frontend/helpers/electronStores', () => ({
 jest.mock('frontend/hooks', () => ({ useControllerBattery: () => [undefined] }))
 jest.mock('frontend/hooks/game', () => ({ useGameStatus: () => ({}) }))
 jest.mock('frontend/state/InstallProgress', () => ({ useProgress: jest.fn() }))
+const mockButtons: Record<number, () => void> = {}
 jest.mock('../overlays', () => ({}))
 jest.mock('../hooks', () => ({
   useColumnCount: () => 2,
-  useGamepadInfo: () => ({ connected: false, layout: 'xbox' }),
+  useGamepadInfo: () => ({ connected: true, layout: 'xbox' }),
   useHold: () => [false, jest.fn()],
   useEscapeHold: jest.fn(),
   useQuitCombo: jest.fn(),
-  useGamepadButtonPress: jest.fn(),
+  useGamepadButtonPress: (button: number, onPress: () => void) => {
+    mockButtons[button] = onPress
+  },
   useGamepadButtonRepeat: jest.fn()
 }))
 
@@ -68,6 +71,20 @@ it('keeps the sorting for the next time', () => {
   first.unmount()
   open()
   expect(titles()).toEqual(['Game c', 'Game b', 'Game a'])
+})
+
+it('hides the bar with Y, also the next time, and shows it again', () => {
+  const Y = 3
+  const bar = () => document.querySelector('.consoleFooter')
+  const first = open()
+  expect(bar()).not.toBeNull()
+  act(() => mockButtons[Y]())
+  expect(bar()).toBeNull()
+  first.unmount()
+  open()
+  expect(bar()).toBeNull()
+  act(() => mockButtons[Y]())
+  expect(bar()).not.toBeNull()
 })
 
 it('shows the logo of a game like the library does', () => {
