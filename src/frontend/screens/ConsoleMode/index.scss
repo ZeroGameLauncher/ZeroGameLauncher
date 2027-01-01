@@ -15,7 +15,9 @@
     var(--body-background);
   color: var(--text-default);
   overflow: hidden;
-  animation: consoleEnter 380ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  // Without scaling: covers flashed then, as the page needed more than the video
+  // memory limit, probably for the covers of all games
+  animation: overlayFade 380ms cubic-bezier(0.2, 0.8, 0.2, 1);
   font-family: var(--primary-font-family);
 
   // dim everything while a game is launching, the overlay's own backdrop
@@ -35,19 +37,6 @@
       opacity: 0.2;
       pointer-events: none;
     }
-  }
-}
-
-@keyframes consoleEnter {
-  0% {
-    opacity: 0;
-    transform: scale(0.985);
-    filter: blur(6px);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-    filter: blur(0);
   }
 }
 
