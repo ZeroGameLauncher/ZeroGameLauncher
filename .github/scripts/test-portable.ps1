@@ -55,6 +55,8 @@ Set-Content "$game\start game.bat" "@echo off`r`npowershell -NoProfile -Executio
   art_cover = ''; art_square = ''; is_installed = $true; canRunOffline = $true
 }) } | ConvertTo-Json -Depth 5 | Set-Content "$data\heroic\sideload_apps\library.json"
 '{"skipVcRuntime": true}' | Set-Content "$data\heroic\store\config.json"
+# What happens at a launch is read from the log, which is off by default
+if ($Part -eq 'launch') { '{"version":"v0","defaultSettings":{"disableLogs":false}}' | Set-Content "$data\config.json" }
 
 function Fail($text) {
   $running = @(Get-CimInstance Win32_Process -Filter "Name='Zero.exe'").CommandLine -join "`n"
@@ -191,7 +193,7 @@ class P {
   '[]' | Set-Content "$config\installed.json"
   '{"user_id":"ci","name":"CI"}' | Set-Content "$config\current_user.json"
   '{"userData":{"user_id":"ci","name":"CI"}}' | Set-Content "$data\heroic\nile_store\config.json"
-  @{ version = 'v0'; defaultSettings = @{ altNileBin = "$fake\nile.exe" } } | ConvertTo-Json | Set-Content "$data\config.json"
+  @{ version = 'v0'; defaultSettings = @{ altNileBin = "$fake\nile.exe"; disableLogs = $false } } | ConvertTo-Json | Set-Content "$data\config.json"
   $config = "$data\stores\nile_config\nile"
 }
 

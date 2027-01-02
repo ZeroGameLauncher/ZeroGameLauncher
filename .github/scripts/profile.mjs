@@ -37,6 +37,11 @@ writeFileSync(
   JSON.stringify({ games })
 )
 writeFileSync(join(data, 'settings', 'config.json'), '{"skipVcRuntime": true}')
+// The timeline comes from the log, which is off by default
+writeFileSync(
+  join(data, 'config.json'),
+  '{"version":"v0","defaultSettings":{"disableLogs":false}}'
+)
 
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms))
 const start = Date.now()
