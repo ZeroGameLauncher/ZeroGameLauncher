@@ -55,7 +55,8 @@ type Props = {
   setTitle: (title: string) => void
   preset?: SideloadPreset
   onBackToPresets?: () => void
-  onPresetBusyChange?: (busy: boolean) => void
+  /** While an installer runs */
+  onBusyChange?: (busy: boolean) => void
   /** Where an edit has its button to save */
   finishSlot?: HTMLElement | null
 }
@@ -107,7 +108,7 @@ export default function SideloadDialog({
   setTitle,
   preset,
   onBackToPresets,
-  onPresetBusyChange,
+  onBusyChange,
   finishSlot
 }: Props) {
   const { t } = useTranslation('gamepage')
@@ -698,8 +699,8 @@ export default function SideloadDialog({
       presetPhase === 'detecting')
 
   useEffect(() => {
-    onPresetBusyChange?.(presetBusy)
-  }, [presetBusy, onPresetBusyChange])
+    onBusyChange?.(presetBusy || runningSetup)
+  }, [presetBusy, runningSetup, onBusyChange])
 
   const cancelPresetRun = () => {
     presetRunId.current++

@@ -521,6 +521,27 @@ describe('a Windows game on Linux', () => {
     expect(addNewApp).not.toHaveBeenCalled()
   })
 
+  it('asks before it closes while its installer runs', async () => {
+    let end: (result?: object) => void = () => undefined
+    run.mockReturnValue(new Promise((resolve) => (end = resolve)))
+    await press('button.next')
+    await pick(setup)
+    const backdrop = document.querySelector('.Modal__backdrop')!
+    const clickOutside = async () => {
+      fireEvent.mouseDown(backdrop)
+      await click(backdrop)
+    }
+    await clickOutside()
+    expect(mockClose).not.toHaveBeenCalled()
+    expect(dialogs).toHaveLength(1)
+
+    end()
+    await settle()
+    await clickOutside()
+    expect(mockClose).toHaveBeenCalledTimes(1)
+    expect(dialogs).toHaveLength(1)
+  })
+
   it('stays on its step without settings, and goes back', async () => {
     mockSettings = undefined
     await press('button.next')

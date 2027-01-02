@@ -21,6 +21,7 @@ import { logError, logInfo, LogPrefix, logWarning } from 'backend/logger'
 import i18next from 'i18next'
 import { notify, showDialogBoxModalAuto } from '../../dialog'
 import { GlobalConfig } from '../../config'
+import { attachOverrides } from '../../game_overrides'
 import { getWikiGameInfo } from 'backend/wiki_game_info/wiki_game_info'
 import { tsStore } from 'backend/constants/key_value_stores'
 import { portableRoot, zeroExe } from 'backend/constants/portable'
@@ -530,7 +531,8 @@ async function addNonSteamGameViaSteamClient(props: {
  * @returns boolean
  */
 export async function addNonSteamGame(game: Game): Promise<boolean> {
-  const gameInfo = game.getGameInfo()
+  const info = attachOverrides(game.getGameInfo())
+  const gameInfo = { ...info, title: info.overrides?.title || info.title }
   const steamPath = getSteamPath()
   const steamUserdataDir = join(steamPath, 'userdata')
 

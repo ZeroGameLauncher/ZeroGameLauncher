@@ -308,7 +308,8 @@ export default class LegendaryGame implements Game {
       this.currentDownloadSize = parseFloat(downloadSizeMatch[1])
     }
 
-    // original is in bytes, convert to MiB with 2 decimals
+    // original is in bytes, convert to MiB with 2 decimals. An update has none,
+    // as only Legendary knows how much of the game is new
     const total =
       Math.round((totalDownloadSize / 1024 / 1024) * 100) / 100 ||
       (this.currentDownloadSize ?? 0)
@@ -390,15 +391,12 @@ export default class LegendaryGame implements Game {
    * Does NOT check for online connectivity.
    */
   async update(): Promise<InstallResult> {
-    const { manifest } = await this.library.getInstallInfo(
-      this.appName,
-      this.getGameInfo().install.platform!
-    )
     // Without it legendary installs all DLCs the account owns
     const options = ['--skip-dlcs', '--skip-sdl']
-    let res = await this.download('update', options, manifest?.download_size)
+    let res = await this.download('update', options)
     for (const dlc of this.library.outdatedDlcs(this.appName)) {
       if (res.abort || res.error) break
+      this.progress.restart('updating')
       res = await this.download('update', options, 0, dlc)
     }
     if (res.abort) return { status: 'abort' }

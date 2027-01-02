@@ -441,6 +441,9 @@ export default class GOGLibraryManager implements LibraryManager {
       return result
     }
 
+    // The account may own new DLCs
+    installInfoStore.clear()
+
     // Older versions kept complete answers in this file
     if (!apiInfoCache.has('games')) apiInfoCache.clear()
     const known = apiInfoCache.get('games', {})

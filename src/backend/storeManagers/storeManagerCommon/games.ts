@@ -219,6 +219,17 @@ export class DownloadProgress {
     private readonly logPrefix: LogPrefix
   ) {}
 
+  /** The next part of the download counts from zero */
+  restart(status: 'installing' | 'updating') {
+    this.progress = { bytes: undefined, eta: '' }
+    sendProgressUpdate({
+      appName: this.appName,
+      runner: this.runner,
+      status,
+      progress: { eta: '' }
+    })
+  }
+
   read(
     status: 'installing' | 'updating',
     data: string,

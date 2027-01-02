@@ -1,5 +1,5 @@
 import { axiosClient } from 'backend/utils'
-import { apiInfoCache, libraryStore } from '../electronStores'
+import { apiInfoCache, installInfoStore, libraryStore } from '../electronStores'
 import GOGLibraryManager from '../library'
 import { GOGUser } from '../user'
 
@@ -86,4 +86,10 @@ it('keeps only what the library needs', async () => {
   const saved = JSON.stringify(apiInfoCache.get('games'))
   expect(saved).toContain('Game 1')
   expect(saved).not.toMatch(/screenshots|Beschreibung|releases/)
+})
+
+it('forgets which DLCs the account owned', async () => {
+  installInfoStore.set('1_windows_null_undefined_', {} as never)
+  await refresh()
+  expect(installInfoStore.get('1_windows_null_undefined_')).toBeUndefined()
 })

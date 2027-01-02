@@ -3,10 +3,15 @@ import {
   mkdirSync,
   mkdtempSync,
   readFileSync,
-  rmSync
+  readdirSync,
+  rmSync,
+  writeFileSync
 } from 'graceful-fs'
 import { join } from 'path'
 import { tmpdir } from 'os'
+import { pathToFileURL } from 'url'
+import { gameOverridesStore } from 'backend/game_overrides'
+import { getWikiGameInfo } from 'backend/wiki_game_info/wiki_game_info'
 import { addNonSteamGame, removeNonSteamGame } from '../nonesteamgame'
 import { showDialogBoxModalAuto } from 'backend/dialog'
 import { GlobalConfig } from 'backend/config'
@@ -105,6 +110,26 @@ describe('NonSteamGame', () => {
 
     expect(between).toContain('MyGame')
     expect(after).toBe(before)
+  })
+
+  test('uses the name and the covers of the user', async () => {
+    const cover = join(tmpDir, 'own.jpg')
+    writeFileSync(cover, 'own')
+    const url = pathToFileURL(cover).href
+    jest
+      .spyOn(gameOverridesStore, 'peek')
+      .mockReturnValue({ Game: { title: 'My name', art_square: url } } as never)
+    jest
+      .mocked(getWikiGameInfo)
+      .mockResolvedValueOnce({ pcgamingwiki: { steamID: '1' } } as never)
+
+    await addNonSteamGame(makeGameMock())
+    expect(read()).toContain('My name')
+    expect(read()).not.toContain('MyGame')
+    const grid = join(userFile(), '..', 'grid')
+    const own = readdirSync(grid).find((file) => file.endsWith('p.jpg'))!
+    expect(readFileSync(join(grid, own), 'utf-8')).toBe('own')
+    jest.restoreAllMocks()
   })
 
   test('creates a missing shortcuts.vdf', async () => {

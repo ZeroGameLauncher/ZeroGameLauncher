@@ -69,7 +69,7 @@ import {
 import { GOGUser } from '../gog/user'
 import { dialog } from 'electron'
 import i18next from 'i18next'
-import type { AppSettings, InstallArgs } from 'common/types'
+import type { AppSettings, GameStatus, InstallArgs } from 'common/types'
 import type { InstallResult } from 'common/types/game_manager'
 
 const PROGRAMS = {
@@ -738,6 +738,28 @@ describe('DLCs of Epic', () => {
     expect(await updates()).toEqual(['game'])
   })
 
+  test('a new list forgets which ones the account owned', async () => {
+    setup({ game: '1' })
+    jest.spyOn(LegendaryUser, 'isLoggedIn').mockReturnValue(true)
+    jest.spyOn(utils, 'isEpicServiceOffline').mockResolvedValue(false)
+    fakeProgram('legendary', 'exit 1')
+    await libraryManagerMap.legendary.refresh()
+    expect(installStore.get('game_Windows')).toBeDefined()
+    fakeProgram('legendary', '')
+    await libraryManagerMap.legendary.refresh()
+    expect(installStore.get('game_Windows')).toBeUndefined()
+  })
+
+  test('an update shows how much of itself is done', async () => {
+    setup({ game: '2' })
+    installStore.set('game_Windows', {
+      manifest: { download_size: 20_000 * 1024 ** 2, tag_download_size: [] }
+    } as never)
+    fakeProgram('legendary', print(PROGRESS.legendary))
+    await run('legendary', 'update')
+    expect(progress()).toMatchObject([{ progress: { percent: 50 } }])
+  })
+
   test('all in the newest version need nothing', async () => {
     setup({ game: '1', dlc1: '1', dlc2: '1', other: '5' })
     fakeProgram('legendary', '')
@@ -755,10 +777,16 @@ describe('DLCs of Epic', () => {
     expect(updated()).toEqual(['game', 'dlc1', 'dlc2'])
     expect(calls().every((call) => call.includes('--skip-dlcs'))).toBe(true)
     // All on the card of the game
-    expect(progress()).toHaveLength(3)
-    for (const sent of progress()) {
-      expect(sent).toMatchObject({ appName: 'game', progress: { percent: 50 } })
-    }
+    const sent = progress() as GameStatus[]
+    expect(sent.every(({ appName }) => appName === 'game')).toBe(true)
+    expect(sent.map(({ progress }) => progress?.percent)).toEqual([
+      50,
+      // Each of them starts from zero again
+      undefined,
+      50,
+      undefined,
+      50
+    ])
   })
 
   test('the newest ones are left alone', async () => {

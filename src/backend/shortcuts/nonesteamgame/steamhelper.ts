@@ -54,9 +54,12 @@ export async function prepareImagesForSteam(props: {
 
   const errors: string[] = []
 
+  // What the user chose, before the pictures of Steam and the store
+  const { overrides, art_cover, art_square } = props.gameInfo
+
   let bkgDataUrl = ''
   if (!props.steamID) {
-    await generateImage(props.gameInfo.art_cover)
+    await generateImage(overrides?.art_cover || art_cover)
       .then((img) => (bkgDataUrl = img))
       .catch((error) =>
         errors.push(`Failed to generate background image with ${error}`)
@@ -65,15 +68,17 @@ export async function prepareImagesForSteam(props: {
   const images = new Map<string, string>([
     [
       coverArt,
-      props.steamID
-        ? `${steamDBBaseURL}/${props.steamID}/library_600x900_2x.jpg`
-        : props.gameInfo.art_square
+      overrides?.art_square ||
+        (props.steamID
+          ? `${steamDBBaseURL}/${props.steamID}/library_600x900_2x.jpg`
+          : art_square)
     ],
     [
       headerArt,
-      props.steamID
-        ? `${steamDBBaseURL}/${props.steamID}/header.jpg`
-        : props.gameInfo.art_cover
+      overrides?.art_cover ||
+        (props.steamID
+          ? `${steamDBBaseURL}/${props.steamID}/header.jpg`
+          : art_cover)
     ],
     [
       backGroundArt,

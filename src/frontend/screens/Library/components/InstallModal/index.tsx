@@ -56,7 +56,7 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
   const [sideloadTitle, setSideloadTitle] = useState(t('sideload.field.title'))
   const [preset, setPreset] = useState<SideloadPreset>()
   const [customFlow, setCustomFlow] = useState(false)
-  const [presetBusy, setPresetBusy] = useState(false)
+  const [installerRunning, setInstallerRunning] = useState(false)
 
   const [steamPlatforms, setSteamPlatforms] = useState<
     InstallPlatform[] | null
@@ -193,25 +193,24 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
   const isImportMode = action === 'import'
 
   const closeModal = () => {
-    if (presetBusy) {
-      askToLeaveInstaller(t, showDialogModal, closeInstallGameModal)
-    } else {
-      closeInstallGameModal()
-    }
+    if (!installerRunning) return closeInstallGameModal()
+    askToLeaveInstaller(t, showDialogModal, closeInstallGameModal)
+    // Stays open until the question is answered
+    return false
   }
 
   const showPresetPicker =
     isSideload && !appName && !preset && !customFlow && !isImportMode
 
   const handlePresetSelect = (selectedPreset: SideloadPreset) => {
-    setPresetBusy(false)
+    setInstallerRunning(false)
     setPreset(selectedPreset)
     setSideloadTitle(selectedPreset.title)
     setPlatformToInstall(getSideloadPresetPlatform(selectedPreset))
   }
 
   const handleBackToPresets = () => {
-    setPresetBusy(false)
+    setInstallerRunning(false)
     setPreset(undefined)
     setCustomFlow(false)
     setSideloadTitle(t('sideload.field.title'))
@@ -301,7 +300,7 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
         wineSelector={wineSelector}
         preset={preset}
         onBackToPresets={preset ? handleBackToPresets : undefined}
-        onPresetBusyChange={setPresetBusy}
+        onBusyChange={setInstallerRunning}
       />
     )
   }

@@ -141,6 +141,9 @@ export default class LegendaryLibraryManager implements LibraryManager {
 
     if (res.error) {
       logError(['Failed to refresh library:', res.error], LogPrefix.Legendary)
+    } else if (!res.abort && !res.exitCode) {
+      // The account may own new DLCs
+      installStore.clear()
     }
     return res
   }
