@@ -123,8 +123,7 @@ export const AltAureliaBin = altBinary(
 
 export const LegendaryApiTimeout = () => {
   const { t } = useTranslation()
-  // 10 seconds is Legendary's own default
-  const [apiTimeout, setApiTimeout] = useSetting('legendaryApiTimeout', 10)
+  const [apiTimeout, setApiTimeout] = useSetting('legendaryApiTimeout', 60)
 
   return (
     <SliderField

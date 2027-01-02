@@ -398,8 +398,32 @@ export default class LegendaryLibraryManager implements LibraryManager {
       return []
     }
 
-    // `legendary list` wrote the newest versions to `assets.json`, one list
-    // for each platform
+    const installed = this.outdatedApps().map((name) => this.baseGameOf(name))
+    const updateable = [...new Set(installed)]
+    logInfo(`Found ${updateable.length} game(s) to update`, LogPrefix.Legendary)
+    return updateable
+  }
+
+  /** The installed DLCs of a game with a newer version */
+  outdatedDlcs = (appName: string) =>
+    this.outdatedApps().filter(
+      (name) => name !== appName && this.baseGameOf(name) === appName
+    )
+
+  /** The game a DLC belongs to, a game itself stays the same */
+  private baseGameOf(appName: string): string {
+    try {
+      const { mainGameItem } = this.loadGameMetadata(appName).metadata
+      return mainGameItem?.releaseInfo[0]?.appId ?? appName
+    } catch {
+      return appName
+    }
+  }
+
+  /** The installed games and DLCs with a newer version */
+  private outdatedApps(): string[] {
+    // Legendary writes the newest versions to `assets.json`, one list for each
+    // platform
     const assets =
       readLegendaryJson<{ app_name: string; build_version: string }[]>(
         'assets.json'
@@ -413,7 +437,7 @@ export default class LegendaryLibraryManager implements LibraryManager {
       )
     )
 
-    const updateable = Object.entries(
+    return Object.entries(
       readLegendaryJson<InstalledJsonMetadata>('installed.json')
     ).flatMap(([appName, { version, platform }]) => {
       const newest = newestVersions.get(`${platform}:${appName}`)
@@ -434,8 +458,6 @@ export default class LegendaryLibraryManager implements LibraryManager {
       )
       return appName
     })
-    logInfo(`Found ${updateable.length} game(s) to update`, LogPrefix.Legendary)
-    return updateable
   }
 
   /**
@@ -621,13 +643,11 @@ export default class LegendaryLibraryManager implements LibraryManager {
     options.env ??= {}
     options.env['LEGENDARY_CONFIG_PATH'] = legendaryConfigPath
 
-    // Unset (0) keeps Legendary's own default of 10 seconds
-    const { legendaryApiTimeout = 0 } = GlobalConfig.get().getSettings()
-    const timeout =
-      legendaryApiTimeout > 0 ? ['-A', `${legendaryApiTimeout}`] : []
+    // Legendary's own default of 10 seconds is too short for large libraries
+    const { legendaryApiTimeout = 60 } = GlobalConfig.get().getSettings()
 
     return callRunner(
-      [...timeout, ...commandParts],
+      ['-A', `${legendaryApiTimeout}`, ...commandParts],
       { name: 'legendary', logPrefix: LogPrefix.Legendary, bin, dir },
       options
     )

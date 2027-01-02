@@ -314,6 +314,16 @@ export default class GOGGame implements Game {
         ? 'osx'
         : (platformToInstall.toLowerCase() as GogInstallPlatform)
 
+    const installInfo = await this.library.getInstallInfo(this.id, platform, {
+      branch,
+      build
+    })
+    const { folder_name } = this.getGameInfo()
+    if (!installInfo || !folder_name) {
+      logError('No install info or folder in GOG install', LogPrefix.Gog)
+      return { status: 'error' }
+    }
+
     const res = await this.download('install', {
       platform,
       path,
@@ -327,21 +337,13 @@ export default class GOGGame implements Game {
 
     // Installation succeded
     // Save new game info to installed games store
-    const installInfo = await this.library.getInstallInfo(this.id, platform, {
-      branch,
-      build
-    })
     const gameInfo = this.getGameInfo()
-    if (!installInfo || !gameInfo.folder_name) {
-      logError('No install info or folder in GOG install', LogPrefix.Gog)
-      return { status: 'error' }
-    }
 
     const isLinuxNative = platform === 'linux'
     const linuxInstaller = isLinuxNative
       ? await this.library.getLinuxInstallerInfo(this.id)
       : undefined
-    const install_path = join(path, gameInfo.folder_name)
+    const install_path = join(path, folder_name)
     const sizeOnDisk = await getPathDiskSize(install_path)
 
     const installedData: InstalledInfo = {

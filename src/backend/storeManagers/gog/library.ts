@@ -569,7 +569,8 @@ export default class GOGLibraryManager implements LibraryManager {
 
     const storeKey = `${appName}_${installPlatform}_${branch}_${build}_${password}`
     const cache = installInfoStore.get(storeKey)
-    if (cache) {
+    // An installation needs the folder, which comes with a new answer
+    if (cache && this.getGameInfo(appName)?.folder_name) {
       logInfo(
         `Got install info from cache for ${appName} on ${installPlatform} platform`,
         LogPrefix.Gog

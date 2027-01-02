@@ -46,10 +46,12 @@ import * as utils from 'backend/utils'
 import { getFileSize } from 'backend/utils'
 import { callAbortController } from 'backend/utils/aborthandler'
 import { sendFrontendMessage } from 'backend/ipc'
+import { isOnline } from 'backend/online_monitor'
 import * as common from '../storeManagerCommon/games'
 import { addShortcuts, removeShortcuts } from 'backend/shortcuts/shortcuts'
 import { libraryManagerMap } from '..'
 import { installStore } from '../legendary/electronStores'
+import { LegendaryUser } from '../legendary/user'
 import {
   epicRedistPath,
   legendaryInstalled,
@@ -58,12 +60,15 @@ import {
 } from '../legendary/constants'
 import { nileInstalled, nileLibrary } from '../nile/constants'
 import {
+  installInfoStore,
   installedGamesStore,
+  libraryStore,
   privateBranchesStore,
   syncStore
 } from '../gog/electronStores'
 import { GOGUser } from '../gog/user'
 import { dialog } from 'electron'
+import i18next from 'i18next'
 import type { AppSettings, InstallArgs } from 'common/types'
 import type { InstallResult } from 'common/types/game_manager'
 
@@ -113,10 +118,12 @@ const progress = () =>
     .mock.calls.filter(([channel]) => channel === 'progressUpdate')
     .map(([, payload]) => payload)
 
-const calls = () =>
+const allCalls = () =>
   existsSync(join(folder, 'calls'))
     ? readFileSync(join(folder, 'calls'), 'utf-8').trim().split('\n')
     : []
+/** Without the time limit every command of legendary starts with */
+const calls = () => allCalls().map((call) => call.replace(/^-A 60 /, ''))
 
 const installedFile = { legendary: legendaryInstalled, nile: nileInstalled }
 
@@ -273,7 +280,7 @@ const COMMANDS: Record<Store, Record<string, string>> = {
   legendary: {
     install:
       'install game -y --max-workers 3 --platform Windows --base-path $ --skip-dlcs --skip-sdl',
-    update: 'update game -y --max-workers 3 --skip-sdl',
+    update: 'update game -y --max-workers 3 --skip-dlcs --skip-sdl',
     repair: 'repair game -y --max-workers 3 --skip-sdl',
     uninstall: 'uninstall game -y',
     import: 'import game $/Game --with-dlcs --platform Windows',
@@ -669,6 +676,123 @@ test('legendary: tries again with more memory', async () => {
   expect(calls()).toHaveLength(2)
 })
 
+test('legendary: waits 60 seconds for Epic, or as long as it is set', async () => {
+  prepare('legendary', true)
+  fakeProgram('legendary', '')
+  await run('legendary', 'update')
+  setConfigValue('legendaryApiTimeout', 15)
+  await run('legendary', 'update')
+  setConfigValue('legendaryApiTimeout', undefined)
+  expect(allCalls()[0]).toMatch(/^-A 60 update game/)
+  expect(allCalls()[1]).toMatch(/^-A 15 update game/)
+})
+
+describe('DLCs of Epic', () => {
+  const app = (app_name: string, version: string) => ({
+    ...installed.legendary(version).game,
+    app_name
+  })
+  /** The game in version 1 with two installed DLCs, and one which is not */
+  const setup = (newest: Record<string, string>) => {
+    prepare('legendary', true)
+    const game = JSON.parse(
+      readFileSync(join(legendaryMetadata, 'game.json'), 'utf-8')
+    )
+    for (const name of ['dlc1', 'dlc2', 'other']) {
+      writeJson(join(legendaryMetadata, `${name}.json`), {
+        metadata: {
+          ...game.metadata,
+          mainGameItem: { releaseInfo: [{ appId: 'game' }] }
+        }
+      })
+    }
+    writeJson(legendaryInstalled, {
+      game: app('game', '1'),
+      dlc1: app('dlc1', '1'),
+      dlc2: app('dlc2', '1')
+    })
+    writeJson(join(dirname(legendaryInstalled), 'assets.json'), {
+      Windows: Object.entries(newest).map(([app_name, build_version]) => ({
+        app_name,
+        build_version
+      }))
+    })
+  }
+  const updates = async () => {
+    jest.mocked(isOnline).mockReturnValue(true)
+    jest.spyOn(LegendaryUser, 'isLoggedIn').mockReturnValue(true)
+    jest.spyOn(utils, 'isEpicServiceOffline').mockResolvedValue(false)
+    return libraryManagerMap.legendary.listUpdateableGames()
+  }
+  const updated = () => calls().map((call) => call.split(' ')[1])
+  afterEach(() => {
+    for (const name of ['dlc1', 'dlc2', 'other']) {
+      rmSync(join(legendaryMetadata, `${name}.json`))
+    }
+    rmSync(join(dirname(legendaryInstalled), 'assets.json'))
+  })
+
+  test('their updates are updates of the game', async () => {
+    setup({ game: '1', dlc1: '1', dlc2: '2', other: '5' })
+    fakeProgram('legendary', '')
+    expect(await updates()).toEqual(['game'])
+  })
+
+  test('all in the newest version need nothing', async () => {
+    setup({ game: '1', dlc1: '1', dlc2: '1', other: '5' })
+    fakeProgram('legendary', '')
+    expect(await updates()).toEqual([])
+  })
+
+  test('only the installed ones are updated, after the game', async () => {
+    setup({ game: '2', dlc1: '2', dlc2: '2', other: '5' })
+    fakeProgram('legendary', print(PROGRESS.legendary))
+    expect(await updates()).toEqual(['game'])
+    // The list of a minute ago is used again
+    rmSync(join(folder, 'calls'), { force: true })
+
+    expect(await run('legendary', 'update')).toEqual({ status: 'done' })
+    expect(updated()).toEqual(['game', 'dlc1', 'dlc2'])
+    expect(calls().every((call) => call.includes('--skip-dlcs'))).toBe(true)
+    // All on the card of the game
+    expect(progress()).toHaveLength(3)
+    for (const sent of progress()) {
+      expect(sent).toMatchObject({ appName: 'game', progress: { percent: 50 } })
+    }
+  })
+
+  test('the newest ones are left alone', async () => {
+    setup({ game: '1', dlc1: '1', dlc2: '2' })
+    fakeProgram('legendary', '')
+    await run('legendary', 'update')
+    expect(updated()).toEqual(['game', 'dlc2'])
+  })
+
+  test('a failed one is a failed update', async () => {
+    setup({ game: '2', dlc1: '2', dlc2: '2' })
+    fakeProgram('legendary', 'case "$*" in *dlc1*) exit 1;; esac')
+    expect(await run('legendary', 'update')).toMatchObject({ status: 'error' })
+    expect(updated()).toEqual(['game', 'dlc1'])
+  })
+
+  test('a failed game leaves them alone', async () => {
+    setup({ game: '2', dlc1: '2', dlc2: '2' })
+    fakeProgram('legendary', 'exit 1')
+    expect(await run('legendary', 'update')).toMatchObject({ status: 'error' })
+    expect(updated()).toEqual(['game'])
+  })
+
+  test('a stop ends all of it', async () => {
+    setup({ game: '2', dlc1: '2', dlc2: '2' })
+    fakeProgram('legendary', `touch '${folder}/started'; exec sleep 20`)
+    const result = run('legendary', 'update')
+    await started()
+    callAbortController('game')
+    expect(await result).toEqual({ status: 'abort' })
+    expect(updated()).toEqual(['game'])
+  })
+})
+
 test('legendary: passes the chosen parts and the setting for HTTP', async () => {
   setConfigValue('downloadNoHttps', true)
   prepare('legendary', false)
@@ -689,6 +813,44 @@ test('legendary: passes the chosen parts and the setting for HTTP', async () => 
 describe('gog', () => {
   const saved = () => installedGamesStore.get('installed', [])[0]
   afterEach(() => privateBranchesStore.clear())
+
+  /** Info from the program itself, saved without the folder before */
+  const withoutFolder = (folder_name: string) => {
+    prepare('gog', false)
+    jest.mocked(libraryManagerMap.gog.getInstallInfo).mockRestore()
+    i18next.languages = ['en']
+    jest.mocked(isOnline).mockReturnValue(true)
+    delete libraryManagerMap.gog.getGameInfo('game')!.folder_name
+    libraryStore.set('games', [{ app_name: 'game' } as never])
+    installInfoStore.set('game_windows_null_undefined_', {} as never)
+    const info = JSON.stringify({
+      folder_name,
+      languages: ['en-US'],
+      dlcs: [],
+      size: {},
+      versionName: '2',
+      buildId: 'b2'
+    })
+    fakeProgram(
+      'gog',
+      `case "$*" in *info*) echo '${info}';; *) mkdir '${folder}/Game';; esac`
+    )
+  }
+  const commands = () =>
+    calls().map((call) => /\b(info|download) game/.exec(call)?.[1])
+
+  test('asks for a missing folder before the download', async () => {
+    withoutFolder('Game')
+    expect(await run('gog', 'install')).toEqual({ status: 'done' })
+    expect(commands()).toEqual(['info', 'download'])
+    expect(saved().install_path).toBe(join(folder, 'Game'))
+  })
+
+  test('downloads nothing without a folder', async () => {
+    withoutFolder('')
+    expect(await run('gog', 'install')).toEqual({ status: 'error' })
+    expect(commands()).toEqual(['info'])
+  })
 
   test('installs the chosen version, branch, language and DLCs', async () => {
     prepare('gog', false)

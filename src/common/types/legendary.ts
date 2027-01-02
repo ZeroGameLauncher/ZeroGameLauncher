@@ -67,6 +67,7 @@ export interface GameMetadataInner {
 }
 
 interface ReleaseInfo {
+  appId?: string
   platform?: LegendaryInstallPlatform[]
 }
 

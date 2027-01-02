@@ -309,7 +309,9 @@ export default class LegendaryGame implements Game {
     }
 
     // original is in bytes, convert to MiB with 2 decimals
-    const total = Math.round((totalDownloadSize / 1024 / 1024) * 100) / 100
+    const total =
+      Math.round((totalDownloadSize / 1024 / 1024) * 100) / 100 ||
+      (this.currentDownloadSize ?? 0)
 
     this.progress.read(
       action,
@@ -327,11 +329,12 @@ export default class LegendaryGame implements Game {
   private async download(
     subcommand: 'install' | 'update' | 'repair',
     options: string[],
-    downloadSize = 0
+    downloadSize = 0,
+    appName = this.appName
   ): Promise<ExecResult> {
     const { maxWorkers, downloadNoHttps } = GlobalConfig.get().getSettings()
     const logWriter = await createGameLogWriter(
-      this.appName,
+      appName,
       'legendary',
       subcommand
     )
@@ -339,7 +342,7 @@ export default class LegendaryGame implements Game {
       this.library.runRunnerCommand(
         [
           subcommand,
-          this.appName,
+          appName,
           '-y',
           ...(maxWorkers ? ['--max-workers', `${maxWorkers}`] : []),
           ...(downloadNoHttps ? ['--no-https'] : []),
@@ -357,7 +360,7 @@ export default class LegendaryGame implements Game {
               downloadSize
             )
           },
-          logMessagePrefix: `Running ${subcommand} of ${this.appName}`
+          logMessagePrefix: `Running ${subcommand} of ${appName}`
         }
       )
 
@@ -375,7 +378,7 @@ export default class LegendaryGame implements Game {
     ])
     if (res.error && !res.abort) {
       logError(
-        [`Failed to ${subcommand} ${this.appName}:`, res.error],
+        [`Failed to ${subcommand} ${appName}:`, res.error],
         LogPrefix.Legendary
       )
     }
@@ -383,7 +386,7 @@ export default class LegendaryGame implements Game {
   }
 
   /**
-   * Update game.
+   * Updates the game, then its installed DLCs which need it.
    * Does NOT check for online connectivity.
    */
   async update(): Promise<InstallResult> {
@@ -391,11 +394,13 @@ export default class LegendaryGame implements Game {
       this.appName,
       this.getGameInfo().install.platform!
     )
-    const res = await this.download(
-      'update',
-      ['--skip-sdl'],
-      manifest?.download_size
-    )
+    // Without it legendary installs all DLCs the account owns
+    const options = ['--skip-dlcs', '--skip-sdl']
+    let res = await this.download('update', options, manifest?.download_size)
+    for (const dlc of this.library.outdatedDlcs(this.appName)) {
+      if (res.abort || res.error) break
+      res = await this.download('update', options, 0, dlc)
+    }
     if (res.abort) return { status: 'abort' }
     if (res.error) return { status: 'error', error: res.error }
     await removeOldManifests(this.appName)
