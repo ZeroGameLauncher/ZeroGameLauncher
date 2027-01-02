@@ -13,6 +13,9 @@ const LOG_LEVEL_LOGGING_FUNC: Record<LogLevel, (message: string) => unknown> = {
   ERROR: console.error
 }
 
+/** A game which repeats the same error would fill the disk otherwise */
+const MAX_LOG_SIZE = 10 * 1024 * 1024
+
 export default class LogWriter {
   /** The log file path the writer should write into */
   public readonly logFilePath: string
@@ -22,7 +25,7 @@ export default class LogWriter {
    * Whether logs are disabled. If they are, calls to {@link logBase} that don't
    * have the {@link LogOptions#forceLog} option set aren't logged
    */
-  readonly #logsDisabled: boolean
+  public isDisabled: boolean
 
   readonly #isGeneralLog: boolean
 
@@ -30,17 +33,19 @@ export default class LogWriter {
   #isPrepared = false
   /** Whether the log file was closed by calling {@link close} */
   #isClosed = false
+  /** Bytes taken so far, nothing more is once they reach the limit */
+  #size = 0
   /** Messages are written one after the other, in the order they came in */
   #queue: Promise<unknown> = Promise.resolve()
 
   public constructor(
     logFilePath: string,
     outputToOsStreams: boolean,
-    logsDisabled: boolean
+    isDisabled: boolean
   ) {
     this.logFilePath = logFilePath
     this.#outputToOsStreams = outputToOsStreams
-    this.#logsDisabled = logsDisabled
+    this.isDisabled = isDisabled
     this.#isGeneralLog = logFilePath === getLogFilePath({})
   }
 
@@ -59,6 +64,13 @@ export default class LogWriter {
       logDebug(`Logging to file(s) ${this.logFilePath}`, LogPrefix.Backend)
   }
 
+  /** Returns whether this text is the one which reaches the limit */
+  #count(text: string): boolean {
+    const wasFull = this.#size >= MAX_LOG_SIZE
+    this.#size += Buffer.byteLength(text)
+    return !wasFull && this.#size >= MAX_LOG_SIZE
+  }
+
   /**
    * Writes a string to the log file, waiting for any previous messages in the
    * queue to be written first. Never fails, since a full disk or a locked file
@@ -68,19 +80,25 @@ export default class LogWriter {
     message: string | Promise<string>,
     forceLog: boolean = false
   ): Promise<void> {
-    if (this.#isClosed || (this.#logsDisabled && !forceLog)) return
+    if (this.#isClosed || this.#size >= MAX_LOG_SIZE) return
+    if (this.isDisabled && !forceLog) return
 
     // It may fail before its turn, which is handled below
     if (message instanceof Promise) message.catch(() => undefined)
 
+    // Counted before its turn, what waits for the disk is kept in the memory
+    let isLast = typeof message === 'string' && this.#count(message)
+
     const write = async () => {
       const text = await message
+      if (message instanceof Promise) isLast = this.#count(text)
       if (!text.trim().length) return
 
       await this.#prepareLogFile()
       // Messages may bring their own line breaks
       const line = text.endsWith('\n') ? text : `${text}\n`
-      await appendFile(this.logFilePath, line, 'utf-8')
+      const end = isLast ? '===== Log stopped, it reached 10 MB =====\n' : ''
+      await appendFile(this.logFilePath, line + end, 'utf-8')
     }
     this.#queue = this.#queue
       .then(write)

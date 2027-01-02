@@ -62,6 +62,13 @@ export async function createGameLogWriter(
   )
 }
 
+function logSystemInfo() {
+  appLogWriter.logInfo(
+    ['System Information:', getSystemInfo().then(formatSystemInfo)],
+    LogPrefix.Backend
+  )
+}
+
 export function init() {
   // Add a basic error handler to our stdout/stderr. If we don't do this,
   // the main `process.on('uncaughtException', ...)` handler catches them (and
@@ -101,13 +108,14 @@ export function init() {
     )
 
   // Reading it starts a few programs
-  if (!globalSettings.disableLogs)
-    appLogWriter.logInfo(
-      ['System Information:', getSystemInfo().then(formatSystemInfo)],
-      LogPrefix.Backend
-    )
+  if (!globalSettings.disableLogs) logSystemInfo()
 
-  backendEvents.on('settingChanged', ({ key, oldValue, newValue }) =>
+  backendEvents.on('settingChanged', ({ key, oldValue, newValue }) => {
+    if (key === 'disableLogs') {
+      for (const writer of [appLogWriter, ...runnerLogWriters.values()])
+        writer.isDisabled = Boolean(newValue)
+      if (!newValue) logSystemInfo()
+    }
     appLogWriter.logInfo([
       'Settings key',
       key,
@@ -116,5 +124,5 @@ export function init() {
       'to',
       newValue
     ])
-  )
+  })
 }

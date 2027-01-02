@@ -249,6 +249,7 @@ export class GlobalConfig {
       beforeLaunchScriptPath: '',
       afterLaunchScriptPath: '',
       disableUMU: false,
+      disableLogs: true,
       verboseLogs: true,
       defaultSteamRuntime: false,
       downloadProtonToSteam: false,

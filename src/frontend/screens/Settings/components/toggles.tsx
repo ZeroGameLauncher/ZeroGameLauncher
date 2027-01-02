@@ -426,10 +426,14 @@ export const DownloadNoHTTPS = toggle('downloadNoHttps', (t) => ({
   description: t('setting.download-no-https-description')
 }))
 
-export const DisableLogs = toggle('disableLogs', (t) => ({
-  title: t('setting.disable_logs'),
-  info: t('help.disable_logs')
-}))
+export const DisableLogs = toggle(
+  'disableLogs',
+  (t) => ({
+    title: t('setting.disable_logs'),
+    info: t('help.disable_logs')
+  }),
+  { initial: true }
+)
 
 export const DisableDiscounts = toggle(
   'disableDiscounts',
